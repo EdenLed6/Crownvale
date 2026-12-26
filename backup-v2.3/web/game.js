@@ -1,0 +1,526 @@
+'use strict';
+const $=id=>document.getElementById(id),hud=$('hud'),pins=$('pins'),modal=$('modal'),canvas=renderer.domElement;
+const key='crownvale-v1';
+let storageOK=true;
+function restore(){
+ try{return readKingdom(localStorage,key)}
+ catch(err){storageOK=false;console.error(err);return fresh()}
+}
+let state=restore(),placement=null,goal=null,stick=null,toastTimer,lastSave=0,buttonHeld=false;
+function save(){
+ try{
+  storeKingdom(localStorage,key,state);storageOK=true;lastSave=performance.now();
+ }catch(err){console.error(err);storageOK=false;toast('Storage unavailable. Progress is temporary.')}
+}
+function toast(msg){
+ $('toast').textContent=msg;$('toast').className='on';clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('toast').className='',2500);
+}
+const icon=n=>'<i>'+art(n)+'</i>';
+const iconLine=path=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+const gear=iconLine('<path d="m13 3 6 0 1 4 3 2 4-1 3 6-3 2v2l3 3-4 5-4-1-3 2-1 3h-5l-1-4-3-2-4 1-3-5 3-3v-3l-3-3 4-5 4 2 2-1Z"/><circle cx="16" cy="16" r="5"/>');
+const centerIcon=iconLine('<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 2v6m0 16v6M2 16h6m16 0h6"/>');
+const meter=(v,max,id='')=>'<div class="meter"><div id="'+id+'" style="width:'+clamp(100*v/max,0,100)+'%"></div></div>';
+const btn=(a,label,cls='',aria='',disabled=false)=>'<button type="button" data-do="'+a+'" class="'+cls+'" '+(aria?'aria-label="'+aria+'"':'')+(disabled?' disabled':'')+'>'+label+'</button>';
+const cta=(a,label,cls='primary',off=false)=>btn(a,label,'cta '+cls,'',off);
+const row=(a,pic,title,info,off=false)=>btn(a,icon(pic)+'<span><strong>'+title+'</strong><small>'+info+'</small></span><b>'+(off?'':'›')+'</b>','row','',off);
+const prices=(c,check=false)=>'<div class="prices">'+[...goods,'steel'].filter(k=>c[k]).map(k=>'<span class="'+(check&&(state[k]||0)<c[k]?'lack':'')+'">'+icon(k)+c[k]+(k==='steel'?' steel':'')+'</span>').join('')+'</div>';
+const short=n=>n<10000?n:Math.floor(n/1000)+'k';
+const inventory=()=>prices(state);
+const chapter=()=>story[state.chapter],complete=()=>chapter()?.[4](state);
+const xpNeed=l=>45*(l-1)**2;
+const qTitle=()=>complete()?'Claim reward':chapter()?.[0]||sagaNext(state).text;
+function panel(title,pic,body,showTrail=true){
+ if(state.journey&&!state.journey.rooms||title==='Settings'||body.includes('class="hrBook"'))showTrail=false;
+ stick=null;buttonHeld=false;$('toast').className='';
+ modal.hidden=false;
+ modal.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+title+'" class="card"><header><div class="headrow">'+icon(pic)+'<h2>'+title+'</h2>'+btn('close','×','round','Close')+'</div>'+(showTrail&&title!=='Privacy'&&title!=='Licenses'?trailBar():'')+'</header>'+body+'</section>';
+ const nub=document.querySelector('.stick div');if(nub)nub.style.transform='';
+}
+function closePanel(){paneHistory.length=0;modal.hidden=true;modal.innerHTML=''}
+function screen(){
+ soundtrack.sceneMix();
+ const j=state.journey;
+ if(!j&&townEditor){drawWorkshop();makePins();if(placement)ghost();return}
+ if(j?.road)return roadView();
+ const controls=btn('settings',gear,'round settings','Settings');
+ if(j){
+  hud.innerHTML=btn('status',icon('heart')+'<span><b id="health"></b>'+meter(j.hp,health(state),'life')+'</span>','hp smallframe')+
+   btn('leave','Return','cta exitRun','Return to kingdom')+
+   (j.wild?wildHead(j):btn('status',j.rooms?icon('map')+'<div><strong>'+zones[j.id][0]+' · '+visited(j)+'/'+Object.keys(j.rooms).length+'</strong><span></span></div><b>›</b>':'','area '+(j.rooms?'roomName':''),'Expedition map and objective'))+
+   '<div class="stick" aria-label="Move"><div></div></div><div class="actions">'+
+   btn('evade',icon('shield')+'<span id="roll">Dodge</span>','action mini dodge')+
+   btn('drink',icon('potion')+'<span id="dose">'+state.potion+'</span>','action mini tonic')+
+   btn('act','','action strike','Interact or attack')+'</div>'+heroHUD(state);
+ }else{
+  const l=level(state);
+  const res=btn('realm',goods.map(g=>'<span class="stat">'+icon(g)+short(state[g])+'</span>').join(''),'frame resources','Resources and production');
+  if(brush){hud.innerHTML=streetHUD()}
+  else if(placement){
+   hud.innerHTML=res+'<section class="frame place">'+(placement.index>=0?'Move ':'Place ')+structures[placement.t][0]+(nextStep(state).op==='plan:'+placement.t?' · Quest':'')+'<small id="valid"></small><div class="split">'+cta('cancel','Cancel','')+cta('rotatePlan','Rotate','')+cta('put',placement.index>=0?'Move':'Build')+'</div></section>';
+  }else{
+   const nav=(a,pic,label,cls='')=>btn(a,icon(pic)+label+((a==='quest'&&complete()||a==='bag'&&hrReadyItem(state))?'<b class="dot">!</b>':''),cls);
+   hud.innerHTML=btn('bag','<i class="knight"></i><span><strong>Crownvale</strong><small>Level '+l+'</small>'+meter(state.xp-xpNeed(l),xpNeed(l+1)-xpNeed(l))+'</span>','frame profile','Hero and equipment')+res+controls+
+    btn('quest',icon(complete()?'chest':'quest')+'<span><small class="tracking">'+(chapter()?'Chapter '+(state.chapter+1)+' / 10':'Royal chronicle')+'</small><strong>'+qTitle()+'</strong>'+(complete()?chapter()[0]:chapter()?.[1]||sagaNext(state).detail)+'</span><b>›</b>','frame quest '+(complete()?'ready':''))+
+    '<div class="tools">'+btn('cityMap',icon('map'),'round','City map')+btn('home',centerIcon,'round','Center on Highkeep')+btn('all',icon('chest'),'round','Collect all')+'</div>'+
+    '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Quests')+nav('travel','map','World','hero')+nav('bag','bag','Bag')+nav('realm','crown','Upgrades')+'</nav>';
+  }
+ }
+ makePins();if(placement)ghost();if(j)fieldHUD();
+}
+let pinList=[];
+function makePins(){
+ pins.innerHTML='';pinList=[];
+ const j=state.journey;
+ if(townEditor||placement||brush||styling>=0)return;
+ (j?j.nodes:state.town).forEach((n,i)=>{
+  if(n.done||n.t==='trap'||!j&&!ready(n))return;
+  const hit=j&&enemy(n);
+  const el=document.createElement(hit?'div':'button');
+  el.className=hit?'enemy':'pin'+(j?' little':'');
+  if(hit)el.innerHTML=(n.heroName?escapeVale(n.heroName):n.legend?'Pale king':n.t==='boss'?'Orrek':'')+meter(n.hp,n.max,'life'+i);
+  else{
+   el.dataset.do=(j?'target:':'get:')+i;
+   el.setAttribute('aria-label',j?n.t:'Collect from '+structures[n.t][0]);
+   el.innerHTML=icon(j?.wild&&wildProps[n.t]?wildProps[n.t][2]:j?({track:'wolf',camp:'fire',rune:'brassKey',shrine:j.id===1?'brassKey':'fire'}[n.t]||n.t):yields[n.t]);
+  }
+  const y=j?.wild&&wildProps[n.t]?wildProps[n.t][3]:j?(hit?n.beast?(n.elite?3.5:2.35):n.legend?2.42:n.t==='boss'?3:1.48:{wood:2.64,stone:1.02,rune:1.62,camp:1.32,shrine:2.45,track:.24}[n.t]||.92):({farm:3.28,house:2.88,market:2.5}[n.t]||2.35);
+  pins.append(el);pinList.push({el,n,y,hit,i});
+ });
+ if(j?.rooms)doorMarkers(j);else if(!j)townFocus();
+ positionPins();
+}
+function positionPins(){
+ for(const {el,n,y,hit,i,door,banner} of pinList){
+  el.hidden=!!(n.done||n.legend&&!state.journey?.tracked||state.journey?.wild&&!wildCanTap(state.journey,n));if(el.hidden)continue;
+  const [x,z]=screenAt(n.x,y,n.z);
+  if(hit&&state.journey?.wild&&z<154&&x>innerWidth-101){el.hidden=true;continue}
+  let px=door?clamp(x,33,innerWidth-33):x,pz=door?clamp(z,55,innerHeight-34):z;
+  if(door&&n.z<0&&state.journey?.nodes.some(q=>q.t==='shrine'&&!q.done)){
+   // Keep the arch and its touch area clear of the shrine directly below.
+   px+=60;
+  }
+  el.style.left=px+'px';el.style.top=pz+'px';
+  if(banner){el.hidden=innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60}
+  if(hit){$('life'+i).style.width=100*n.hp/n.max+'%';el.classList.toggle('warning',!!n.wind&&n.wind<=dodgeWindow)}
+ }
+}
+function pop(n,msg){
+ const el=document.createElement('b');el.className='pop';el.textContent=msg;
+ const [x,z]=screenAt(n.x,1.56,n.z);el.style.left=x+'px';el.style.top=z+'px';
+ pins.append(el);el.onanimationend=()=>el.remove();
+}
+function recenter(x=0,z=0){
+ focus={x,z};zoom=1;updateCam();positionPins();
+}
+function refresh(){
+ closePanel();save();rebuild();screen();
+}
+function questPanel(){
+ panel(chapter()?.[0]||'Crown of the Vale','quest',questDetail()+verdictPanel(),false);
+ modal.firstElementChild.classList.add('journalPage');
+}
+function buildPanel(){catalog()}
+function inspect(i){management(i)}
+function bagPanel(){
+ hrPage=hrFresh();heroPanel();
+}
+function realmPanel(){upgrades()}
+function market(){
+ stationView('market','service',inventory()+goods.slice(0,3).map(g=>'<div class="marketLine">'+icon(g)+'<b>'+supplyNames[g]+'</b></div>'+
+ '<div class="split">'+cta('buy:'+g,'+10 · '+icon('gold')+'5','primary',state.gold<5)+cta('sell:'+g,'-10 · '+icon('gold')+'3','',state[g]<10)+'</div>'+
+ '<div class="split">'+cta('bulkBuy:'+g,'+50 · '+icon('gold')+'25','primary',state.gold<25)+cta('bulkSell:'+g,'-50 · '+icon('gold')+'15','',state[g]<50)+'</div>').join('')+stationRecipes('market'));
+}
+function status(){
+ if(state.journey.road)return roadView();
+ if(state.journey.wild)return wildMap();
+ if(state.journey.rooms)return mapPanel();
+ const j=state.journey;
+ panel(zones[j.id][0],'map','<p>'+zones[j.id][1]+'</p>'+prices({...j.loot,steel:j.steelEarned})+'<p>'+j.kills+' defeated · '+j.xp+' XP</p><small>Tap to walk or use the stick. Tap a resource to approach it. Hold Strike near enemies. Dodge out of the red circle before the blow lands.</small>'+cta('close','Resume')+cta('leave','Return to Crownvale',''));
+}
+function homecoming(fell=false){
+ const j=state.journey;state.journey=null;if(state.vault?.region)delete state.vault;goal=null;stick=null;buttonHeld=false;recenter();refresh();
+ const gained=level(state)-(j.startLevel||level(state));
+ const title=j.medal?'Trial star earned':j.trophy?'Pale king slain':fell?'Rescued at dusk':j.wild&&j.cleared?'Journey complete':j.cleared?'Sanctum cleared':'Home again';
+ const relic=j.expanse!=null&&j.cleared?'<h3>'+(j.run?'+'+j.steelEarned+' steel':regions23[j.expanse].gift+' · '+relicEffect(j.expanse))+'</h3>':'';
+ panel(title,fell?'heart':j.cleared?'crown':'bag',relic+(fell?'<small>Supplies saved · Try a camp ward</small>':'')+
+ (j.saga?sagaRecap(j):'')+(j.heroReward?'<p class="gold">'+escapeVale(j.heroReward)+'</p>':'')+(j.insight?'<div class="benefit">'+icon('quest')+'+'+j.insight+' insight '+(j.ore?icon('stone')+'+'+j.ore+' ore':'')+'</div>':'')+
+ (j.wild?'<div class="rank">'+(j.expanse!=null?regions23[j.expanse]:wildRegions[j.wild]).name+' · '+exploration(j)+'% mapped</div>':j.rooms?'<div class="rank">'+visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored</div>':'')+prices({...j.loot,steel:j.steelEarned})+'<p>'+j.kills+' defeated · +'+j.xp+' XP</p>'+
+ (gained?'<h3>Level '+level(state)+' · +'+(gained*2)+' attack, +'+(gained*5)+' health</h3>':'')+
+ (j.oath?'<h3>'+(j.oathReward?'Oath fulfilled · bonus included':'Oath incomplete')+'</h3>':'')+(j.convoy?'<h3>Convoy secured · bonus included</h3>':'')+(j.medal?'<p>'+zones[j.id][0]+' · '+medals(state)[j.id]+' of 3 stars</p>':'')+(j.trophy?'<p>Pale Fang equipped · +4 damage</p>':'')+
+ cta('close',complete()?'Back to town · Reward ready':'Back to town'),false);
+}
+function settings(){
+ panel('Settings','helm',soundtrack.options()+cta('hr:aid:0',icon('heart')+'Combat assist · '+(state.hero.assist?'28% less damage':'Off'),'')+cta('graphics',state.quality?'Graphics · High':'Graphics · Battery saver','')+cta('help','How to play','')+'<p>'+(storageOK?'Saved locally · '+Math.floor((state.activeMs||0)/3600000)+'h '+Math.floor((state.activeMs||0)/60000)%60+'m active':'Storage blocked. Keep this session open.')+'</p><small>Crownvale 2.3 · Three.js · Cinzel · Nunito</small>'+cta('privacy','Privacy & credits','')+cta('records','Save transfer & recovery','')+cta('reset','New game','red'));
+}
+function help(){
+ panel('Field guide','quest',compactGuide(),false);
+}
+function plan(t,index=-1){
+ if(index<0&&(lockReason(state,t,0)||!canPay(state,price(t,0))))return buildingOffer(t);
+ closePanel();
+ let at=index>=0?state.town[index]:null;
+ if(!at){
+  const local=Math.abs(focus.x)>14||focus.z>13||focus.z< -12;
+  const choices=[...(local?[[focus.x,focus.z]]:[]),[5.9,-2.7],[6.5,5.6],[-2.1,9.4],[9.6,1.4],[6.6,9.8],[1.9,10.3],[-3.6,-6.1],[4.3,-7.2],[10.4,-5]];
+  for(const r of [12,22,34])for(let z=-r;z<=r;z+=.5)for(let x=-r;x<=r;x+=.5)choices.push([x,z]);
+  const valid=choices.find(([x,z])=>!plot(state,x,z));
+  if(!valid)return estates();
+  at={x:valid[0],z:valid[1]};
+ }
+ placement={t,index,x:at.x,z:at.z,turn:at.turn||0};
+ if(index>=0)root3.children.find(o=>o.userData.build===index).visible=false;
+ streetScene();recenter(at.x,at.z);zoom=.84;updateCam();
+ const p=bake(plannedModel(t,at,index));p.rotation.y=(at.turn||0)*PI/2;preview=new T.Group();preview.add(p);
+ const tile=box3(preview,0x29dd67,0,.15,0,3.42,.1,3.42);tile.material=new T.MeshBasicMaterial({color:0x29dd67});
+ p.position.y=.21;
+ for(const d of [-1,1]){
+  const a=box3(preview,0x29dd67,0,.31,1.74*d,3.56,.16,.11);a.material=tile.material;
+  const b=box3(preview,0x29dd67,1.74*d,.31,0,.11,.16,3.56);b.material=tile.material;
+ }
+ p.material=new T.MeshLambertMaterial({flatShading:true,vertexColors:true,transparent:true,opacity:.73});
+ root3.add(preview);screen();
+}
+function ghost(){
+ const {x,z,index}=placement,issue=plot(state,x,z,index);
+ preview.position.set(x,0,z);preview.children[1].material.color.set(issue?0xeb3943:0x29dd67);
+ $('valid').textContent=plotHint(x,z,issue);
+ document.querySelector('[data-do=put]').disabled=!!issue;
+}
+function leavePlan(reset=true){
+ if(placement.index>=0)root3.children.find(o=>o.userData.build===placement.index).visible=true;
+ preview.children[0].material.dispose();preview.children[1].material.dispose();
+ preview.children[0].geometry.dispose();preview.removeFromParent();preview=null;placement=null;
+ if(reset)recenter();
+}
+function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
+function action(a){
+ const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
+ tone(440,.055);
+ if(j?.road)return roadAction(op);
+ if(!j&&typeof workshopAction==='function'&&workshopAction(op,arg,i))return;
+ if(typeof worldAction==='function'&&worldAction(op,arg,i))return;
+ if(domainAction(a)||archiveAction(op)||heroAction(a)||sagaAction(a)||townAction(op,arg,i))return;
+ switch(op){
+  case 'skyHint':return puzzleUI.sky(j,true);
+  case 'unseal':j.order.pop();save();return puzzle(j);
+  case 'unsky':j.code.pop();save();return alignPanel();
+  case 'close':closePanel();return;
+  case 'home':recenter();return;
+  case 'settings':return settings();
+  case 'audio':s.sound=!s.sound;if(s.sound)soundtrack.unlock();soundtrack.sceneMix();save();return settings();
+  case 'graphics':s.quality=!s.quality;resize();save();return settings();
+  case 'help':return help();
+  case 'reset':return panel('New game','helm','<p>Erase your local kingdom, quest progress and equipment? This cannot be undone.</p>'+cta('close','Keep my kingdom')+cta('erase','Erase and start over','red'));
+  case 'erase':state=fresh();recenter();return refresh();
+  case 'quest':return questPanel();
+  case 'tales':return sidePanel();
+  case 'legend':return legendPanel();
+  case 'startHunt':if(depart(s,0,true))startRoad();return;
+  case 'pickLock':case 'safeGold':return resolveChest(op==='pickLock');
+  case 'nine':selected=s.tiles.indexOf(0);return ninePanel();
+  case 'nineHint':return ninePanel(true);
+  case 'nineReset':s.tiles=[...fixedTablets];selected=1;save();return ninePanel();
+  case 'tile':selected=i;setTablet(s,i,0);save();return ninePanel();
+  case 'digit':if(setTablet(s,selected,i)){selected=s.tiles.indexOf(0);save()}return ninePanel();
+  case 'checkNine':if(winNine(s)){fanfare();save();screen();return ninePanel()}return toast('Some lines still do not total 15.');
+  case 'build':return buildPanel();
+  case 'realm':return realmPanel();
+  case 'inspect':return inspect(i);
+  case 'keep':return lvl(s,'quarry')?inspect(0):buildPanel();
+  case 'forge':return smithy();
+  case 'market':return market();
+  case 'bag':return bagPanel();
+  case 'smith':return smithy();
+  case 'survey':return cityMap(true);
+  case 'cityMap':return cityMap();
+  case 'locate':closePanel();recenter(s.town[i].x,s.town[i].z);return toast(structures[s.town[i].t][0]+' · Lv '+s.town[i].l);
+  case 'travel':return worldAtlas();
+  case 'outdoors':return outdoorAtlas();
+  case 'oaths':return oathBoard();
+  case 'oathBrief':return oathBrief(i);
+  case 'swear':if(swear(s,i))startRoad();return;
+  case 'wildBrief':return wildBrief(arg);
+  case 'wild':if(startWild(s,arg))startRoad();return;
+  case 'selectSky':if(!j.code.includes(i))j.code.push(i);save();return alignPanel();
+  case 'clearSky':j.code=[];save();return alignPanel();
+  case 'solveSky':if(alignSky(s))return wildComplete(j);return toast('The rings grind to a halt. Check the clues.');
+  case 'status':return status();
+  case 'leave':
+   if(j?.wild&&!j.cleared)return panel('End the journey?','map','<p>Supplies and experience stay with you. The field map and quest steps reset if you leave.</p>'+prices(j.loot)+cta('close','Keep exploring')+cta('confirmLeave','Return to Crownvale',''),false);
+   if(j?.rooms&&(!j.cleared||j.trial&&!j.medal))return panel('Leave the dungeon?','map','<p>All collected supplies and experience stay with you. The room map, key and blessing reset on return.</p>'+prices(j.loot)+cta('close','Stay in the dungeon')+cta('confirmLeave','Return to Crownvale',''));
+   return homecoming();
+  case 'confirmLeave':return homecoming();
+  case 'target':return approach(j.nodes[i]);
+  case 'act':return interact();
+  case 'drink':if(j.oath&&j.id===3)return toast('The empty flask · No tonics');if(tonic(s)){tone(792,.27);save();fieldHUD()}else toast(s.potion?'Already at full health':'Brew at the Alchemist');return;
+  case 'evade':if(evade(j,stick)){goal=null;tone(244,.23,'triangle')}return;
+  case 'plan':return plan(arg);
+  case 'move':return plan(s.town[i].t,i);
+  case 'rotatePlan':placement.turn=(placement.turn+1)%4;preview.children[0].rotation.y=placement.turn*PI/2;return;
+  case 'cancel':leavePlan();streetScene();screen();return;
+  case 'put':{
+   const {x,z,t,index}=placement;
+   if(!construct(s,t,x,z,index))return toast('Cannot build here');
+   s.town[index<0?s.town.length-1:index].turn=placement.turn;
+   leavePlan(false);fanAndRefresh(structures[t][0]+(index<0?' built':' moved'));startConstruction(index<0?s.town.length-1:index);return;
+  }
+  case 'up':
+   if(!upgrade(s,i))return toast('Check the upgrade requirements');
+   save();rebuild();screen();management(i,true);soundCue('gear');startConstruction(i,true);return;
+  case 'judgment':if(passJudgment(s,arg)){save();screen();questPanel();fanfare()}return;
+  case 'claim':
+   if(claim(s)){fanfare();save();screen();questPanel()}return;
+  case 'all':{
+   const before={...s};s.town.forEach((_,i)=>collect(s,i));
+   closePanel();screen();save();tone(876,.14);
+   return toast(goods.filter(g=>s[g]>before[g]).map(g=>'+'+(s[g]-before[g])+' '+g).join(' · ')||'Stores are filling');
+  }
+  case 'get':{
+   const b=s.town[i],n=collect(s,i);if(!n)return inspect(i);
+   screen();save();tone(890,.16);if(!modal.hidden)return management(i);pop(b,'+'+n+' '+yields[b.t]);return;
+  }
+  case 'buy':case 'sell':{
+   if(s.journey||!lvl(s,'market')||!goods.slice(0,3).includes(arg))return;
+   const buying=op==='buy';
+   if(!pay(s,buying?{gold:5}:{[arg]:10}))return toast('Not enough '+(buying?'gold':arg));
+   give(s,buying?{[arg]:10}:{gold:3});screen();save();market();return;
+  }
+  case 'craft':{
+   if(!craft(s,arg))return toast('Check workshop and supplies');
+   save();screen();if(arg==='potion')brewHouse();else smithy();soundCue('gear');toast(crafts[arg][0]+' crafted');return;
+  }
+  case 'brief':return briefing(i);
+  case 'training':return trainingPanel();
+  case 'train':
+   if(!train(s,arg))return toast('Need '+(shortages(tuition(s,arg))||'a training point'));
+   save();screen();trainingPanel();fanfare();return;
+  case 'trials':return trialsPanel();
+  case 'trial':
+   if(trialStart(s,i))startRoad();
+   return;
+  case 'door':return roomDoor(arg);
+  case 'seek':closePanel();return approach(threat(j));
+  case 'pledge':if(pledge(s,arg)){closePanel();save();makePins();fieldHUD();fanfare();toast('Blessing active until you return')}return;
+  case 'privacy':return privacyPanel();
+  case 'licenses':return panel('Licenses','quest','<pre class="legal"></pre>')||showLicenses();
+  case 'zone':
+   if(depart(s,i))startRoad();return;
+  case 'seal':if(!j.order.includes(seals[i]))j.order.push(seals[i]);break;
+  case 'light':j.lights=toggle(j.lights,i);tone(j.lights[i]?680:188,.13);break;
+  case 'clear':j.order=[];j.lights=[false,true,false,false,true];break;
+  case 'hint':return puzzle(j,true);
+  case 'solve':{
+   const n=j.nodes.find(n=>n.t==='shrine');
+   if(!harvest(s,n))return toast('The stones are silent. Try a different order.');
+   fanfare();save();fieldHUD();return panel('The bell awakens','brassKey','<p>The bronze sings again. A hidden chamber opens under the stones.</p>'+prices({...cost(5,6,1,4),steel:j.steelEarned})+cta('leave','Return home')+cta('close','Keep exploring',''));
+  }
+  default:return;
+ }
+ save();puzzle(j);
+}
+function fanAndRefresh(msg){refresh();fanfare();toast(msg)}
+function approach(n){
+ if(!n||n.done||n.t==='trap'||state.journey?.wild&&!wildCanTap(state.journey,n))return;
+ if(dist(state.journey,n)<(enemy(n)?heroReach(state):1.92)){goal=null;return interact(n)}
+ goal={target:n,x:n.x,z:n.z};
+}
+function reachable(j){
+ const foe=nextTarget(j,true);if(foe&&dist(foe,j)<=heroReach(state))return foe;
+ const n=nextTarget(j);return n&&dist(n,j)<=2.15?n:null;
+}
+function interact(n=reachable(state.journey)){
+ const j=state.journey;
+ if(j.expanse!=null&&!enemy(n||{}))return useField(j,n);
+ if(j.wild&&!n)return scout(j);
+ if(j.wild&&wildProps[n.t])return interactWild(j,n);
+ if(!n&&j.rooms)return threat(j)?approach(threat(j)):j.cleared?action('leave'):status();
+ if(!n){const t=nextTarget(j);if(t)approach(t);else toast('Area cleared. Return to town.');return}
+ if(enemy(n)){
+  const dmg=attack(state,n);
+  if(dmg){tone(n.done?172:94,.16,'triangle');if(!j.shot)pop(n,'-'+dmg);
+   if(!n.beast&&n.enraged&&!n.announced){n.announced=true;toast(n.t==='boss'?'Armor shattered · Watch for double strikes':'Frenzy · Dodge the double strike')}
+   if(n.done){if(j.cleared)soundCue('victory');toast((n.heroName|| (n.legend?'Pale king':n.t==='boss'?'Orrek':zones[j.id][4]))+' defeated · +'+(n.deadXP??(n.legend?77:n.t==='boss'?100:12))+' XP');save()}
+  }
+ }else if(n.t==='shrine')puzzle(j);
+ else if(n.t==='camp'){if(j.oath&&j.id===3)return toast('The empty flask · No blessings');campPanel()}
+ else{
+  if(n.t==='chest')return lockPanel();
+  const c=harvest(state,n);if(!c)return;
+  soundCue(n.t);save();
+  if(n.t==='track')toast('Fresh tracks · +5 damage this hunt');
+  else if(n.t==='rune'){fanfare();toast('Brass key found · Sanctuary unlocked')}
+  else pop(n,'+'+c[n.t]+' '+n.t);
+ }
+ fieldHUD();
+}
+function fieldHUD(){
+ const j=state.journey,n=reachable(j),act=document.querySelector('.strike'),area=document.querySelector('.area');
+ heroVitals(state);
+ document.querySelector('.dodge').classList.toggle('counter',combatCue(j).includes('Dodge!'));
+ if(j.wild)return wildernessHUD(j,n,act);
+ const type=n?.t||'search';
+ if(act.dataset.mode!==type){
+  act.dataset.mode=type;
+  const [pic,txt]=!n?['map',j.rooms?j.cleared?'Home':threat(j)?'Engage':'Map':'Seek']:enemy(n)?['sword','Strike']:({camp:['fire','Rest'],rune:['brassKey','Key'],chest:['chest','Open'],track:['wolf','Track'],shrine:['brassKey','Solve'],food:['food','Pick']}[type]||['axe','Gather']);
+  act.innerHTML=icon(pic)+txt;
+ }
+ const target=j.nodes.find(n=>!n.done&&(n.t==='shrine'||j.legend&&(j.tracked?n.legend:n.t==='track')))||nextTarget(j,true)||nextTarget(j);
+ let guide='Area cleared';
+ if(target){
+  const dx=target.x-j.x,dz=target.z-j.z;
+  const angle=Math.atan2(dz*38+dx*12,dx*38-dz*12);
+  guide=(target.legend?'Pale king':target.t==='shrine'?'Shrine':target.t==='boss'?'Orrek':enemy(target)?zones[j.id][4]:target.t)+' '+['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(angle*4/Math.PI)+8)%8]+' '+Math.ceil(dist(target,j))+' m';
+ }
+ const title=(j.legend?'Wild hunt':zones[j.id][0])+' · '+(j.trophy?'Trophy won':!j.legend&&complete()?'Quest complete':guide);
+ if(j.rooms)updateRoomHUD(j);else if(area.textContent!==title)area.textContent=title;
+ captureVitals(j);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b?.dataset.do==='act'&&e.detail&&consumedStrike){consumedStrike=false;return}
+ if(b&&!b.disabled)openPane(b.dataset.do);
+ else if(e.target===modal)closePanel();
+});
+window.gameBack=()=>{
+ if(townEditor){workshopBack();return true}
+ if(!modal.hidden&&modal.querySelector('.worldSheet')){dismissWorldSheet();return true}
+ if(!modal.hidden&&heroBack())return true;
+ if(!modal.hidden&&modal.querySelector('.dvBack'))openPane('goBack');
+ else if(!modal.hidden)closePanel();
+ else if(styling>=0)action('lookDone');
+ else if(brush)action('cancelStreets');
+ else if(placement)action('cancel');
+ else if(state.journey?.road)roadAction('roadPause');
+ else if(state.journey)status();
+ else return false;
+ return true;
+};
+const pointers=new Map(),keys=new Set();
+let pinch=0,stickId,dragged=false,attackId=null,consumedStrike=false;
+function direction(x,z){
+ const l=Math.hypot(x,z);if(!l)return null;
+ if(state.journey?.rooms||state.journey?.wild)return {x:x/l,z:z/l};
+ return {x:(x*.953+z*.301)/l,z:(z*.953-x*.301)/l};
+}
+function steering(e){
+ const base=document.querySelector('.stick');if(!base)return;
+ const r=base.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,z=e.clientY-r.top-r.height/2,l=Math.hypot(x,z),k=Math.min(1,36/(l||1));
+ base.firstChild.style.transform='translate('+x*k+'px,'+z*k+'px)';stick=l<6?null:direction(x,z);goal=null;
+}
+hud.onpointerdown=e=>{
+ const pad=e.target.closest('.stick');
+ if(pad){stickId=e.pointerId;pad.setPointerCapture(e.pointerId);steering(e)}
+ if(e.target.closest('.strike')){
+  attackId=e.pointerId;buttonHeld=true;
+  consumedStrike=!!state.journey&&enemy(reachable(state.journey)||{});
+  if(consumedStrike){goal=null;interact()}
+ }
+};
+hud.onpointermove=e=>{if(e.pointerId===stickId)steering(e)};
+function release(e){
+ if(e.pointerId===stickId){
+  stick=null;stickId=null;const nub=document.querySelector('.stick div');if(nub)nub.style.transform='';
+ }else if(e.pointerId===attackId){buttonHeld=false;attackId=null}
+}
+window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+function changeZoom(z){zoom=clamp(z,state.journey?.rooms?.94:.69,1.68);updateCam();positionPins()}
+function span(){const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.z-b.z)}
+// A new dialog can appear under a lifted finger before the browser dispatches its synthetic click.
+canvas.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+canvas.onpointerdown=e=>{
+ canvas.setPointerCapture(e.pointerId);
+ const x=e.clientX,z=e.clientY;
+ pointers.set(e.pointerId,{x,z,ox:x,oz:z});if(pointers.size===1)dragged=false;
+ if(pointers.size===2){dragged=true;pinch=span()}
+};
+canvas.onpointermove=e=>{
+ const p=pointers.get(e.pointerId);if(!p)return;
+ const x=e.clientX,z=e.clientY,prev=ground(p.x,p.z);
+ p.x=x;p.z=z;
+ if(pointers.size===2){const d=span();if(pinch>0)changeZoom(zoom*d/pinch);pinch=d;return}
+ if(Math.hypot(p.ox-x,p.oz-z)>6)dragged=true;
+ if(dragged&&!state.journey){
+  const a=ground(x,z);focus.x=clamp(focus.x+prev.x-a.x,-34,34);focus.z=clamp(focus.z+prev.z-a.z,-32,33);updateCam();positionPins();
+ }
+};
+canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+canvas.onpointerup=e=>{
+ if(!pointers.delete(e.pointerId)||dragged)return;
+ const x=e.clientX,y=e.clientY,p=ground(x,y),j=state.journey;
+ if(townEditor&&!placement&&!brush)return workshopPick();
+ if(styling>=0)return;
+ if(brush)return setStreet(p);
+ if(placement){Object.assign(placement,snapPlot(p,placement.index));ghost();return}
+ if(j){
+  const hit=actors.find(({obj,n})=>n!==j&&!n.done&&obj.visible&&ray.intersectObject(obj).length);
+  if(hit)approach(hit.n);else {const b=j.expanse!=null?60:j.wild?16:j.rooms?5:9;goal={x:clamp(p.x,-b,b),z:clamp(p.z,-b,b)}}
+ }else{
+  const hit=ray.intersectObjects(root3.children.filter(o=>o.userData.build!=null),true)[0];
+  if(hit)openPane('inspect:'+hit.object.parent.userData.build);
+ }
+};
+canvas.onwheel=e=>{e.preventDefault();changeZoom(zoom*Math.exp(-e.deltaY*.0015))};
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape')window.gameBack();
+ if(!modal.hidden||!state.journey||state.journey.road)return;
+ keys.add(e.key.toLowerCase());if(!e.repeat&&e.key===' ')interact();if(e.key==='Shift')action('evade');
+});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+function tick(dt){
+ const j=state.journey;
+ j.walk=false;
+ const k=key=>keys.has(key)?1:0;
+ const dir=stick||direction(k('d')-k('a')+k('arrowright')-k('arrowleft'),k('s')-k('w')+k('arrowdown')-k('arrowup'));
+ if(dir){
+  moveTo(j,dir.x,dir.z,dt*4.5*(1+.04*lvl(state,'stable')));goal=null;
+  if(j.rooms)for(const d of Object.keys(current(j).exits)){
+   const [x,z]=cardinal[d];
+   if(dir.x*x+dir.z*z>.65&&dist(j,gateAt(d))<.56&&!barred(j,d))return enterRoom(d);
+  }
+ }
+ else if(goal){
+  const t=goal.target||goal;
+  if(dist(t,j)>(goal.target?1.57:.08)){
+   const speed=dt*4.5*(1+.04*lvl(state,'stable'));
+   if(j.expanse!=null)followField(j,t,speed);else moveTo(j,t.x-j.x,t.z-j.z,speed);
+  }
+  else{goal=null;if(t.door)return enterRoom(t.door);if(t.t&&!t.done)interact(t)}
+ }
+ if(!modal.hidden)return;
+ if((buttonHeld||k(' '))&&enemy(reachable(j)||{})&&!j.cool){if(buttonHeld)consumedStrike=true;goal=null;interact()}
+ const hit=advance(state,dt);
+ if(hit){if(j.broken&&!j.notified){j.notified=true;toast('Oath broken · Standard loot remains')}pop(j,'-'+hit);tone(68,.27,'triangle')}
+ if(j.hp<=0)return homecoming(true);
+ const f=1-Math.exp(-dt*12);focus.x+=(j.x-focus.x)*f;focus.z+=(j.z-focus.z)*f;
+ updateCam();positionPins();fieldHUD();
+ if(performance.now()-lastSave>3000)save();
+}
+let last=0;
+function frame(t){
+ requestAnimationFrame(frame);
+ if(t-last<(state.quality?16:32))return;
+ const elapsed=(t-last)/1000,dt=Math.min(.1,elapsed);last=t;
+ if(!modal.hidden){if(modal.querySelector('.cvTerrain')&&t*.001-atlas23.rendered>.12)drawAtlas(t*.001);return}
+ if(state.journey?.road){tickRoad(elapsed);if(state.journey?.road)drawAtlas(t*.001);return}
+ if(state.journey)tick(dt);
+ animateWorld(t*.001);
+}
+window.addEventListener('resize',()=>{resize();positionPins();animateWorld(last*.001)});
+window.crownPause=()=>{playClock(state,performance.now(),true);soundtrack.pause();keys.clear();buttonHeld=false;stick=null;goal=null;save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
+window.crownResume=()=>{soundtrack.resume();last=performance.now();resize();positionPins();animateWorld(last*.001)};
+window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)window.crownPause();else window.crownResume()
+});
+window.addEventListener('blur',()=>{keys.clear();stick=null;buttonHeld=false});
+setInterval(()=>{hallClock();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
+if(state.journey&&!state.journey.rooms)focus={x:state.journey.x,z:state.journey.z};
+resize();rebuild();screen();animateWorld(0);$('boot').remove();requestAnimationFrame(frame);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();save();toast('Graphics interrupted. Progress saved.')});
+canvas.addEventListener('webglcontextrestored',()=>{resize();rebuild();screen();animateWorld(last*.001)});
+if(!storageOK)toast('Storage unavailable. Progress is temporary.');
+if(state.journey&&!state.journey.road)status();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net'){
+ navigator.serviceWorker.register('./sw.js').catch(err=>{console.warn(err);toast('Offline installation unavailable')});
+}

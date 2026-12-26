@@ -1,0 +1,250 @@
+package games.crownvale.realm;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.pm.PackageInfo;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.DisplayCutout;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.MimeTypeMap;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.window.OnBackInvokedDispatcher;
+
+import java.io.IOException;
+import java.util.Collections;
+import java.util.Locale;
+
+public final class RealmActivity extends Activity {
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String START = "https://" + HOST + "/index.html";
+    private static final String PAUSE = "typeof window.crownPause === 'function' && window.crownPause()";
+    private static final String RESUME = "typeof window.crownResume === 'function' && window.crownResume()";
+    private FrameLayout bounds;
+    private WebView game;
+    private AlertDialog dialog;
+    private boolean backPending, resumed;
+    private String renderer = "Unavailable";
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+        } else if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams params = getWindow().getAttributes();
+            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER;
+            getWindow().setAttributes(params);
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
+        bounds = new FrameLayout(this);
+        if (Build.VERSION.SDK_INT >= 28) {
+            bounds.setOnApplyWindowInsetsListener((v, insets) -> {
+                DisplayCutout cutout = insets.getDisplayCutout();
+                if (cutout == null) v.setPadding(0, 0, 0, 0);
+                else v.setPadding(cutout.getSafeInsetLeft(), cutout.getSafeInsetTop(),
+                    cutout.getSafeInsetRight(), cutout.getSafeInsetBottom());
+                return insets.consumeDisplayCutout();
+            });
+        }
+        setContentView(bounds);
+        try {
+            PackageInfo engine = WebView.getCurrentWebViewPackage();
+            if (engine != null) renderer = engine.versionName;
+            game = new WebView(this);
+        } catch (RuntimeException unavailable) {
+            Log.e("Crownvale", "WebView unavailable", unavailable);
+            showFailure("CV01", "Enable or update Android System WebView, then try again.");
+            return;
+        }
+        game.setBackgroundColor(Color.rgb(16, 28, 38));
+        WebSettings settings = game.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setBlockNetworkLoads(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setTextZoom(100);
+        game.setWebChromeClient(new WebChromeClient());
+        game.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return !START.equals(request.getUrl().toString());
+            }
+
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri url = request.getUrl();
+                String path = url.getPath();
+                if (isLocal(url) && path != null && path.startsWith("/") && !path.contains("..")) {
+                    String asset = path.equals("/") ? "index.html" : path.substring(1);
+                    try {
+                        String type = mime(asset);
+                        String charset = type.startsWith("text/") ? "UTF-8" : null;
+                        return new WebResourceResponse(type, charset, 200, "OK",
+                            Collections.singletonMap("Cache-Control", "no-store"), getAssets().open(asset));
+                    } catch (IOException error) {
+                        Log.w("Crownvale", "Missing packaged asset " + asset, error);
+                    }
+                }
+                return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
+                    Collections.emptyMap(), null);
+            }
+
+            @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame() && game == view) {
+                    showFailure("CV02", "The game page could not open. Check that WebView is enabled.");
+                }
+            }
+
+            @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse error) {
+                if (request.isForMainFrame() && game == view) {
+                    showFailure("CV03", "The installed game files are incomplete. Install a compatible update.");
+                }
+            }
+
+            @Override public void onPageFinished(WebView view, String url) {
+                if (game != view || !START.equals(url)) return;
+                view.evaluateJavascript("typeof window.gameBack === 'function'", value -> {
+                    if (view == game && !"true".equals(value)) {
+                        showFailure("CV04", "The game could not start. Update WebView and check WebGL support.");
+                    }
+                });
+            }
+
+            @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                if (view == game) {
+                    releaseGame();
+                    showFailure(detail.didCrash() ? "CV05" : "CV06",
+                        "The graphics process stopped. Close other apps and retry from your last save.");
+                }
+                return true;
+            }
+        });
+        bounds.addView(game);
+        game.loadUrl(START);
+    }
+
+    private void showFailure(String code, String suggestion) {
+        if (isFinishing() || isDestroyed()) return;
+        Log.e("Crownvale", code + " on API " + Build.VERSION.SDK_INT + " with WebView " + renderer);
+        if (dialog != null) dialog.dismiss();
+        dialog = new AlertDialog.Builder(this)
+            .setTitle("Crownvale interrupted")
+            .setMessage(suggestion + "\n\n" + code + "  /  Android API " + Build.VERSION.SDK_INT
+                + "\nWebView " + renderer)
+            .setCancelable(false)
+            .setNegativeButton("Exit", (d, button) -> finish())
+            .setPositiveButton("Retry", (d, button) -> recreate())
+            .show();
+    }
+
+    private void releaseGame() {
+        WebView old = game;
+        game = null;
+        if (old != null) {
+            bounds.removeView(old);
+            old.destroy();
+        }
+    }
+
+    private static boolean isLocal(Uri url) {
+        return "https".equals(url.getScheme()) && HOST.equals(url.getAuthority());
+    }
+
+    private static String mime(String file) {
+        String ext = file.substring(file.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
+        switch (ext) {
+            case "js": case "mjs": return "text/javascript";
+            case "css": return "text/css";
+            case "html": return "text/html";
+            case "svg": return "image/svg+xml";
+            case "webmanifest": return "application/manifest+json";
+            case "woff2": return "font/woff2";
+            default:
+                String type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+                return type == null ? "application/octet-stream" : type;
+        }
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (!focused) return;
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController bars = getWindow().getInsetsController();
+            if (bars != null) {
+                bars.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                bars.hide(WindowInsets.Type.systemBars());
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        }
+    }
+
+    @Override public void onBackPressed() {
+        handleBack();
+    }
+
+    private void handleBack() {
+        if (backPending || game == null || dialog != null || !resumed) return;
+        backPending = true;
+        game.evaluateJavascript("typeof window.gameBack === 'function' && window.gameBack()", value -> {
+            backPending = false;
+            if ("true".equals(value) || isFinishing() || isDestroyed() || game == null || dialog != null || !resumed) return;
+            game.evaluateJavascript(PAUSE, null);
+            dialog = new AlertDialog.Builder(this)
+                .setTitle("Leave Crownvale?")
+                .setNegativeButton("Stay", null)
+                .setPositiveButton("Exit", (d, button) -> finish())
+                .create();
+            dialog.setOnDismissListener(d -> {
+                if (dialog != d) return;
+                dialog = null;
+                if (game != null && resumed && !isFinishing() && !isDestroyed()) {
+                    game.evaluateJavascript(RESUME, null);
+                }
+            });
+            dialog.show();
+        });
+    }
+
+    @Override protected void onPause() {
+        resumed = false;
+        if (game != null) {
+            game.evaluateJavascript(PAUSE, null);
+            game.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        resumed = true;
+        if (game != null) {
+            game.onResume();
+            if (dialog == null) game.evaluateJavascript(RESUME, null);
+        }
+    }
+
+    @Override protected void onDestroy() {
+        if (dialog != null) dialog.dismiss();
+        releaseGame();
+        super.onDestroy();
+    }
+}

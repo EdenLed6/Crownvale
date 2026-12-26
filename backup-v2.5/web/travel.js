@@ -1,0 +1,147 @@
+'use strict';
+// Distance in walking seconds, then danger. A road belongs to a place, across its variants.
+const trailTable={
+ 'zone:0':[4,1],'zone:1':[10,2],'zone:2':[16,3],'zone:3':[23,5],
+ 'wild:wood':[3,1],'wild:coast':[6,1],'wild:dunes':[11,2],'wild:frost':[16,3],
+ 'wild:ember':[20,4],'wild:marsh':[13,3],'wild:peaks':[15,3],'wild:isles':[17,3],
+ 'wild:ash':[25,5],'wild:hollow':[21,4],'wild:thorn':[18,4],'wild:veil':[24,5]
+};
+for(let r=0;r<12;r++)trailTable['saga:'+r]=[12+r,Math.min(5,2+Math.floor(r/3))];
+regions23.forEach((r,i)=>trailTable['land:'+i]=[4+i,r.risk]);
+const trailKey=j=>j.expanse!=null?'land:'+j.expanse:j.saga?'saga:'+j.saga.region:j.wild?'wild:'+j.wild:'zone:'+j.id;
+function routeInfo(key,s=state){
+ const [base,risk]=trailTable[key], [type,n]=key.split(':');
+ const known=!!(s.routes?.includes(key)||(type==='land'?s.outlands?.[n]:type==='wild'?s.explorations?.[n]:type==='saga'?s.saga?.books[n]?.story:[s.alpha,s.seals,s.fire,s.boss][n]));
+ const roads=Math.min(20,s.trim?.filter(p=>p.t==='road').length||0);
+ const horse=lvl(s,'stable'),towns=(s.districts?.length||0)+(s.honors?.length||0);
+ const seconds=Math.max(2,Math.ceil(base/(1+horse*.05)));
+ const fast=known?Math.max(1,Math.round(base*.56/(1+roads*.04+horse*.13+Math.min(2,towns*.14)))):0;
+ const name=type==='land'?regions23[n].name:type==='saga'?sagaBooks[n].name:type==='wild'?wildRegions[n].name:zones[n][0];
+ return {name,risk,seconds,known,fast,roads,horse,towns};
+}
+
+function routeTag(key){
+ const t=routeInfo(key);
+ if(state.journey?.expanse!=null&&trailKey(state.journey)===key)t.risk=state.journey.tier;
+ return '<div class="routeTag">'+icon('sword')+'Risk '+t.risk+'/5 <b>'+t.seconds+'s</b>'+(t.fast?icon('wolf')+'Ride '+t.fast+'s':'')+'</div>';
+}
+const crossings=[
+ ['wood','Fallen oak','Climb','-HP'],['gold','Rope ferry','Pay','gold'],['food','A lost mule','Feed','food'],
+ ['wolf','Wolves at the ford','Dash','-HP'],['food','Hungry scouts','Share','food'],['gold','Toll gate','Pass','gold'],
+ ['stone','Rockslide','Scramble','-HP'],['heart','Thorn thicket','Push through','-HP']
+];
+function validRoad(s){
+ if(s.routes!=null&&(!Array.isArray(s.routes)||s.routes.length>48||s.routes.some(k=>typeof k!=='string'||!Object.hasOwn(trailTable,k))||new Set(s.routes).size!==s.routes.length))return false;
+ const j=s.journey,r=j?.road;
+ if(r===undefined)return true;
+ if(!r||typeof r!=='object'||!Object.hasOwn(trailTable,trailKey(j)))return false;
+ const count=Math.ceil(routeInfo(trailKey(j),s).seconds/6);
+ return (r.detour===undefined||typeof r.detour==='boolean')&&
+  (r.riding?r.stage===0:r.progress>=r.stage/count&&r.progress<(r.stage+1)/count)&&Number.isFinite(r.progress)&&r.progress>=0&&r.progress<1&&
+  Number.isInteger(r.stage)&&r.stage>=0&&r.stage<Math.ceil(routeInfo(trailKey(j),s).seconds/6)&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<crossings.length&&
+  typeof r.riding==='boolean'&&(!r.riding||routeInfo(trailKey(j),s).known);
+}
+let roadMoving=false;
+function startRoad(){
+ const j=state.journey;
+ j.road={progress:0,stage:0,seed:Math.floor(Math.random()*crossings.length),riding:false};
+ keys.clear();goal=stick=null;buttonHeld=false;
+ recenter();refresh();
+}
+function roadEvent(){
+ const j=state.journey,r=j.road,t=routeInfo(trailKey(j)),count=Math.ceil(t.seconds/6);
+ const [pic,name,verb,cost]=crossings[(r.seed+3*(r.stage-1))%crossings.length]||[];
+ if(j.tier)t.risk=j.tier;
+ const hp=cost==='-HP',qty=hp?Math.ceil(health(state)*(.025+.012*t.risk)):1+Math.floor(t.risk/2);
+ return {pic,name,verb,cost,hp,qty,t,count,can:hp?j.hp>qty:state[cost]>=qty};
+}
+function roadView(){
+ const j=state.journey,r=j.road,ev=roadEvent(),{t,count}=ev;
+ pins.innerHTML='';pinList=[];roadMoving=false;
+ const fork=r.stage>0&&!r.detour&&!r.riding&&r.progress===r.stage/count;
+ const options=fork?'<strong>'+icon(ev.pic)+ev.name+'</strong><div class="split">'+
+  cta('walkRoad',icon('shield')+'Detour','')+cta('cutRoad',icon(ev.hp?'heart':ev.cost)+'<span>'+ev.verb+' -'+ev.qty+'<br>'+Math.round(t.seconds*.6/count)+'s faster</span>','primary',!ev.can)+'</div>':
+  '<div class="split">'+cta('walkRoad',icon('map')+(r.progress?'Resume':'Walk · '+t.seconds+'s'),'primary')+
+   (!r.progress&&t.fast?cta('rideRoad',icon('wolf')+'Ride · '+t.fast+'s',''):'')+'</div>';
+ hud.innerHTML='<div class="roadScene"><div class="roadName">'+btn('roadPause','‹','round','Travel options')+'<div><small>Risk '+(j.tier||t.risk)+'/5 · '+(r.riding?'Riding':t.known?'Charted':'Uncharted')+'</small><h2>'+t.name+'</h2></div><b id="roadETA"></b></div>'+
+  '<section class="roadDesk"><div id="roadOptions">'+options+'</div>'+cta('roadPause','Pause','')+'</section></div>';
+ drawRoad();drawAtlas(last*.001);
+}
+function drawRoad(){
+ const j=state.journey,r=j.road,t=routeInfo(trailKey(j));
+ const eta=Math.ceil((1-r.progress)*(r.riding?t.fast:t.seconds))+'s';
+ if($('roadETA').textContent!==eta)$('roadETA').textContent=eta;
+}
+function tickRoad(dt){
+ if(!roadMoving||document.hidden)return;
+ const j=state.journey,r=j.road,{count,t}=roadEvent(),edge=r.riding?1:(r.stage+1)/count;
+ r.progress=Math.min(edge,r.progress+dt/(r.riding?t.fast:t.seconds));
+ if(r.progress>=1){
+  const k=trailKey(j);if(!(state.routes??=[]).includes(k))state.routes.push(k);
+  roadMoving=false;delete j.road;save();screen();animateWorld(last*.001);
+  soundCue('gear');
+  if(j.saga)toast(sagaEvents[j.saga.encounter.id][0]);
+  else if(j.oath)toast(oaths[j.id][2]);
+  else if(j.trial)toast('Trial · All rooms + sanctum');
+  else if(j.legend)toast('Find the pale king’s tracks');
+  return;
+ }
+ if(r.progress>=edge){r.stage++;r.detour=false;save();roadView();return}
+ drawRoad();
+}
+function roadAction(op){
+ const j=state.journey,r=j.road,{t,can,qty,hp,cost,count}=roadEvent();
+ if(op==='turnHome'){
+  roadMoving=false;state.journey=null;recenter();refresh();return;
+ }
+ if(op==='roadPause'){
+  roadMoving=false;save();roadView();
+  panel(t.name,'map',routeTag(trailKey(j))+'<div class="kit">'+icon('build')+t.roads+'/20 '+icon('wolf')+t.horse+' '+icon('crown')+t.towns+'</div><small>Chart a route to ride it. Roads, stables, districts and charters shorten rides.</small>'+cta('close','Back to trail')+cta('turnHome','Return to town',''),false);return;
+ }
+ if(op==='close'){closePanel();return}
+ if(roadMoving||!['walkRoad','cutRoad','rideRoad'].includes(op))return;
+ if(op==='rideRoad'){if(!t.fast||r.progress)return;r.riding=true}
+ if(op==='cutRoad'){
+  if(!r.stage||r.detour||!can||r.progress!==r.stage/count)return;
+  if(hp)j.hp-=qty;else state[cost]-=qty;
+  r.progress+=.6/count;
+ }
+ if(op==='walkRoad'&&r.stage>0)r.detour=true;
+ roadMoving=true;$('roadOptions').hidden=true;hud.querySelector('.roadName small').textContent='Risk '+(j.tier||t.risk)+'/5 · '+(r.riding?'Riding':'Walking');save();
+}
+
+
+// North is negative z. Work in plot coordinates so an annex or moved site changes the map immediately.
+function cityMap(full=false){
+ const s=state,span=full?72:Math.min(32,Math.max(19,...s.town.flatMap(b=>[Math.abs(b.x)*2+4,Math.abs(b.z)*2+4]))),mid=span/2;
+ const water=Array.from({length:73},(_,i)=>river(i-36)+','+(i-36)).join(' ');
+ const land=[];
+ for(let z=-32;z<=33;z++){
+  let start=-34;
+  for(let x=-34;x<=35;x++){
+   const a=districtAt(start,z);
+   if(x===35||a!==districtAt(x,z)){
+    if(!a||s.districts.includes(a))land.push('<rect x="'+(start-.5)+'" y="'+(z-.5)+'" width="'+(x-start)+'" height="1.05" fill="'+(!a?'#cca96b':'#b4b46a')+'"/>');
+    start=x;
+   }
+  }
+ }
+ let contour='';
+ for(let i=1;i<320;i++){
+  const x=(i*11.391)%66-33,z=(i*i*17.832)%66-33;
+  if(Math.abs(x-river(z))<2)continue;
+  if(districtAt(x,z)&&!s.districts.includes(districtAt(x,z)))contour+='<path transform="translate('+x+' '+z+')" fill="#304e3e" d="M0 -1.25L-.72 .38H.72Z"/>';
+  else contour+='<path transform="translate('+x+' '+z+')" stroke="#957834" stroke-width=".06" fill="none" d="M-.23 -.21L0 0L.13 -.25"/>';
+ }
+ const marks=s.trim.map(p=>'<rect x="'+(p.x-.52)+'" y="'+(p.z-.52)+'" width="1.04" height="1.04" fill="'+({wall:'#493332',gate:'#77351c',hedge:'#286342',road:'#ffe7a5',bridge:'#774d35',lamp:'#fff98c',flag:'#e64630'}[p.t])+'"/>').join('');
+ const svg='<svg viewBox="'+[-mid,-mid,span,span].join(' ')+'" class="townSurvey"><rect x="-36" y="-36" width="72" height="72" fill="#456c54"/><g shape-rendering="crispEdges">'+land.join('')+'</g>'+contour+'<polyline points="'+water+'" fill="none" stroke="#e4ce8f" stroke-width="3.6"/><polyline points="'+water+'" fill="none" stroke="#459299" stroke-width="3.2"/><g transform="translate('+(river(6.5)-3.2)+' 5.8)"><rect width="6.4" height="1.4" fill="#a4642c" stroke="#693922" stroke-width=".18"/><path stroke="#6b3a24" stroke-width=".15" d="M.8 0v1.4M1.6 0v1.4M2.4 0v1.4M3.2 0v1.4M4 0v1.4M4.8 0v1.4M5.6 0v1.4"/></g>'+marks+'</svg>';
+ const dots=s.town.map((b,i)=>{
+  if(!full&&(Math.abs(b.x)>14||b.z>13||b.z< -12))return '';
+  const text=structures[b.t][0]+' · '+b.l;
+  return '<button type="button" data-do="locate:'+i+'" aria-label="'+text+'" class="townDot" style="--size:'+(3.4/span*100)+'%;left:'+(50+100*b.x/span)+'%;top:'+(50+100*b.z/span)+'%">'+(full?'<b></b>':modelTile(b.t,b,i))+(ready(b)?'<em></em>':'')+'</button>';
+ }).join('');
+ panel('City map','build','<div class="townChart '+(full?'wide':'')+'">'+svg+dots+'<strong>▲ N</strong></div>'+
+ '<div class="tierLine">'+s.town.length+' sites · '+s.districts.length+'/8 districts '+btn(full?'cityMap':'survey',full?'Center +':'All land -','surveyZoom')+'</div>'+
+ '<div class="hallTools">'+btn('build',icon('build')+'Build')+btn('streets',icon('map')+'Edit')+btn('travel',icon('crown')+'World')+'</div>',false);
+}
+

@@ -1,0 +1,70 @@
+'use strict';
+function unpackVale(data){
+ if(typeof data!=='string'||data.length>1800000)throw Error('Invalid size');
+ const s=JSON.parse(data,(k,v)=>{
+  if(k==='__proto__'||k==='constructor'||k==='prototype'||typeof v==='string'&&/[<>]/.test(v)||/[<>]/.test(k))throw Error('Invalid characters');
+  return v;
+ });
+ if(!checkSave(s))throw Error('Unrecognized kingdom');
+ const j=s.journey;
+ if(j?.rooms)current(j).nodes=j.nodes;
+ s.steel??=0;s.districts??=[];s.trim??=[];s.victories??=0;s.alpha??=s.wolves>=2||s.chapter>1;
+ develop(s);
+ if(!checkSave(s))throw Error('Migration failed');
+ return s;
+}
+function readKingdom(store,key){
+ for(const path of [key,key+'-backup',key+'-previous',key+'-legacy']){
+  const raw=store.getItem(path);
+  if(!raw)continue;
+  try{return unpackVale(raw)}
+  catch(err){console.warn('Save recovery',path,err.message)}
+ }
+ return fresh();
+}
+function storeKingdom(store,key,s){
+ const data=JSON.stringify(s),previous=store.getItem(key);
+ if(data===previous)return;
+ if(previous){
+  let old;
+  try{old=JSON.parse(previous);if(!checkSave(old))old=null}
+  catch(err){console.warn('Invalid prior slot',err.message)}
+  if(old){
+   if(old.v===1&&!store.getItem(key+'-legacy'))store.setItem(key+'-legacy',previous);
+   const backup=store.getItem(key+'-backup');
+   if(backup)store.setItem(key+'-previous',backup);
+   store.setItem(key+'-backup',previous);
+  }
+ }
+ store.setItem(key,data);
+}
+function archivePanel(){
+ panel('Kingdom records','quest','<p>Keep a copy of the entire text before changing phones. Anyone with the code can restore your kingdom.</p><textarea id="saveText" spellcheck="false" aria-label="Kingdom save code"></textarea>'+
+ '<div class="split">'+cta('copySave','Copy code')+cta('emptySave','Clear box','')+'</div>'+cta('readSave','Preview pasted code','')+cta('oldSave','Preview previous save','')+cta('settings','Settings',''));
+ $('saveText').value=JSON.stringify(state);
+}
+let loadedVale;
+function archiveAction(op){
+ if(state.journey)return false;
+ switch(op){
+ case 'records':archivePanel();break;
+ case 'copySave':{
+  const box=$('saveText');box.focus();box.select();
+  const ok=document.execCommand('copy');toast(ok?'Save code copied':'Long press the selected text and copy');break;
+ }
+ case 'emptySave':$('saveText').value='';$('saveText').focus();break;
+ case 'readSave':case 'oldSave':
+  try{
+   const v=unpackVale(op==='oldSave'?localStorage.getItem(key+'-backup'):$('saveText').value);
+   loadedVale=v;panel('Restore this town?','crown','<h3>'+v.town.length+' buildings · Highkeep '+lvl(v,'keep')+'</h3><p>'+v.victories+' victories · '+v.domain.known.length+' discoveries</p>'+prices(v)+cta('records','Cancel')+cta('commitSave','Replace current town','red'));
+  }catch(err){loadedVale=null;toast('Invalid or unavailable save. Town unchanged.')}
+  break;
+ case 'commitSave':
+  if(loadedVale){
+   try{storeKingdom(localStorage,key,loadedVale)}catch(err){toast('Save failed. Town unchanged.');return true}
+   state=loadedVale;loadedVale=null;recenter();refresh();if(state.journey)status();
+  }break;
+ default:return false;
+ }
+ return true;
+}

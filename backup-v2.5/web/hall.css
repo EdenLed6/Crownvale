@@ -1,0 +1,94 @@
+.hallTools,.hallFilter,.materials,.sites{display:grid;gap:7px;margin:12px 0}
+.hallTools,.hallFilter{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.hallTools button,.hallFilter button,.site{min-width:0;border-radius:11px;background:linear-gradient(160deg,#553b46,#30202e);border:1px solid #996848;box-shadow:0 2px #150e19,inset 0 1px #ffdc9a42;font-size:14px;gap:5px}
+.hallTools button,.hallFilter button{flex-direction:column;padding:7px 0;min-height:48px}
+.hallTools i,.site i{width:32px;height:32px}
+.hallFilter{gap:0;padding:3px;border-radius:12px;background:#1b131e}
+.hallFilter button{font-size:13px;line-height:1;background:none;border:none;box-shadow:none}
+.hallFilter i,.site em i,.blocker i,.receipt i{width:18px;height:18px;display:inline-flex;vertical-align:middle}
+.hallFilter .active{background:#624230;box-shadow:inset 0 0 0 1px #ffc473;color:#ffe3a0}
+.sites{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.site{position:relative;text-align:left;justify-content:flex-start;padding:12px 18px 14px 7px;min-height:72px;font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.siteMark{position:relative;flex:none;display:inline-flex}
+.siteMark b{font-size:12px;color:#ffe5b6;position:absolute;bottom:-9px;right:-2px;border-radius:6px;background:#281a26;border:1px solid #ddb474;min-width:19px;line-height:18px;text-align:center}
+.site em{position:absolute;top:6px;right:4px;color:#dac2ae}
+.site.ready,.receipt{background:linear-gradient(135deg,#275f55,#173336);border-color:#81d8a9;color:#b8ffd6}
+.site.ready em,.hallFilter button:nth-child(2) i{color:#92f4b7}
+.site.tracked{outline:2px solid #ffcb68}
+.site.locked{background:#332632;border-color:#745450}
+.site.cost{border-color:#dba55c}
+.station,.dvCard{font-variant-numeric:tabular-nums}
+.tierLine,.benefit,.receipt,.blocker,.volumes label{display:flex;align-items:center;gap:9px;font-size:16px}
+.tierLine{justify-content:space-between;margin:14px 0 7px;color:#ffd584}
+.lvRail{display:flex;gap:4px;margin:7px 0 12px}
+.lvRail i{height:7px;background:#180f1c;border-radius:2px;flex:1}
+.lvRail .lit{background:linear-gradient(#ffe8aa,#eea849)}
+.benefit{background:#21182399;padding:7px 11px;margin-top:4px;border-radius:8px}
+.benefit i,.materials i,.dvCrew i{width:25px;height:25px}
+.benefit span{flex:1;text-transform:capitalize;font-size:15px}
+.benefit strong,.benefit em{color:#8cecb6;font:800 19px Nunito}
+.materials{grid-template-columns:repeat(auto-fit,minmax(78px,1fr));margin-top:6px}
+.materials div{display:flex;flex-direction:column;gap:2px;align-items:center;padding:5px 1px;background:#182326;border-radius:8px;border:1px solid #577f67;color:#aff1c9;line-height:1.15;font-size:13px}
+.materials .short{background:#431f2b;border-color:#ad5f5e;color:#ffb8a9}
+.card .materials small{font-size:12px;color:#fff1d9;text-transform:capitalize}
+.blocker,.receipt{justify-content:center;font-weight:bold;text-align:center;padding:8px 4px;border-radius:9px;font-size:15px}
+.blocker{color:#ffd498;background:#2b1a20}
+.receipt{margin-top:10px;animation:revealGain .35s ease-out}
+@keyframes revealGain{from{opacity:.35;transform:translateY(6px)}}
+.card .dvCrew{display:flex;gap:6px;align-items:center}
+.dvCrew strong{flex:1;font:700 15px Nunito}
+.dvCrew strong small{display:block;font:600 12px Nunito}
+.dvCrew button{width:44px;min-height:44px;flex:none}
+.fold{margin:9px 0;border:1px solid #966643;background:#241923;border-radius:9px;padding:0 10px}
+.fold summary{padding:13px 2px;color:#ffd796;font-weight:bold;cursor:pointer;min-height:46px}
+.volumes label{min-height:44px}
+.volumes b{width:80px}
+.volumes input{flex:1;min-width:0;accent-color:#81d6ad;height:34px}
+.volumes output{min-width:34px;text-align:right}
+.card .dvBack{min-width:44px;min-height:44px}
+.card .headrow .round{flex-shrink:0}
+.card .headrow h2{min-width:0;overflow-wrap:anywhere}
+@media(max-width:355px){.headrow .dvBack+i{display:none}}
+.station .cta i{width:22px;height:22px;margin-right:5px}
+.station .cta:disabled,.dvCard .cta:disabled{opacity:.74;background:#30232e;border-color:#805b4a;box-shadow:none}
+@media(max-width:360px){.site{font-size:13px}.site i{width:26px;height:26px}.site em i{width:15px;height:15px}.hallTools button{font-size:13px}.card .dvCrew{gap:4px}.card .dvCrew>i{display:none}}
+@media(prefers-reduced-motion:reduce){.receipt{animation:none}}
+.currentTask,.craftRow>div:first-child{display:flex;gap:8px;align-items:center;font-size:15px}
+.currentTask{background:#173637;color:#d7efca;border-radius:8px;margin-top:6px;padding:5px 10px}
+.currentTask i,.craftRow .cta i{width:22px;height:22px}
+.craftRow{border-radius:12px;background:#21172277;margin-top:9px;padding:9px}
+.craftRow>div:first-child b{flex:1}
+.craftRow .cta{margin-top:4px;font-size:14px}
+.craftRow .prices{margin:3px auto}
+.steps div{background:#21172299;display:grid;justify-items:center;align-content:start;text-align:center;gap:3px;padding:10px 0;font-size:14px;border-radius:9px}
+.benefit small{display:block}
+.steps div i{width:38px;height:38px}
+.card .cta i{margin-right:5px}
+@media(max-height:450px){.card .currentTask{display:none}}
+.blocker small{display:block;font-size:13px;color:#fff3dc}
+.pinPlan{height:44px;padding:0 10px;font-size:14px;gap:3px;border:1px solid #986b45;border-radius:10px;color:#ffdb93;background:#271c26}
+.pinPlan i,.pinned small i{width:18px;height:18px}
+.station .tierLine{margin-top:6px}
+.studyTitle,.pinned{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pinned{margin:10px 0;width:100%;min-height:56px;padding:7px 10px;font-size:16px;text-align:left;border-radius:10px;border:1px solid #cb985a;background:linear-gradient(120deg,#4b3735,#251b28)}
+.pinned>span{flex:1}.pinned b,.pinned small{display:block}.pinned small span{white-space:nowrap}.pinned em{font:25px Georgia}
+.pinned small i{margin:0 2px}
+.pinned b{color:#ffda95}.pinned small{color:#f9eed5;font-size:14px}
+@media(max-width:350px){.pinned{padding:6px}.pinned small{font-size:13px}.pinned>i{width:25px;height:25px}}
+
+.card>header:has(.stationTabs){display:block}
+.card>header:has(.stationTabs) .headrow{width:100%}
+.stationTabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin:8px 0 0}
+.stationTabs button{min-width:0;min-height:48px;border-radius:9px;background:linear-gradient(155deg,#583744,#342433);border:1px solid #a26f42;font-size:13px;flex-direction:column;gap:3px}
+.stationTabs button.current{background:linear-gradient(#31766c,#174442);border-color:#ffdd87;color:#ffe597}
+.stationTabs i{width:21px;height:21px}.stationTabs.minor{margin:1px 0 9px}.minor button{flex-direction:row;background:none}
+.siteMark .modelTile{width:45px;height:45px}.sites .site>b{font-size:14px}.sites .site small{display:block;font-size:12px;color:#ffe6ad;margin-top:5px}.marketLine,.hrCrumb{display:flex;gap:9px;align-items:center;margin:12px 0 1px}
+.sitePanel .craftRow{display:block}.sitePanel .craftRow>div:first-child{display:flex;align-items:center;gap:7px}.sitePanel .craftRow>div:first-child small{margin-left:auto}
+.card .pinned{pointer-events:none;cursor:default}
+.sitePanel .hrBack{min-height:48px}
+@media(max-width:365px){.siteMark .modelTile{width:34px;height:34px}.sites .site{padding-right:12px}.sites .site>b{font-size:13px}.stationTabs button{font-size:12px}}
+@media(max-height:470px){.stationTabs button{flex-direction:row;min-height:44px}.card>header:has(.stationTabs){position:relative}}
+
+
+.sitePanel .recipeFlow,.sitePanel .recipeFlow .prices{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0}
+.sitePanel .recipeFlow i{width:20px;height:20px}

@@ -1,0 +1,135 @@
+.townbar,.tiers,.compare,.brushes>div,.streetTop{display:flex;align-items:stretch;gap:5px}
+.townbar{margin-bottom:10px}
+.townbar button,.plans button,.streetTop button,.brushes button,.estateMap button{background:linear-gradient(145deg,#48333d,#271d2a);border:1px solid #96613e;border-radius:9px;padding:6px}
+.townbar button,.brushes button{font-size:13px;flex-direction:column;flex:1;gap:1px}
+.townbar button{background:linear-gradient(#27504c,#193435);border-color:#a18451;min-height:60px}
+.townbar i{width:28px;height:28px}
+.modelTile{display:block;position:static;pointer-events:none;touch-action:auto;width:94px;height:94px;flex:none;filter:drop-shadow(0 4px 3px #090f179c)}
+.blueprint{position:relative;display:flex;justify-content:center;align-items:center;width:100%;min-height:94px;isolation:isolate;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 52% 76%,#79ac93 0,#336466 46%,#163138 87%);box-shadow:inset 0 0 0 1px #ecdda02b}
+.blueprint:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(27deg,#e5fff317 0 1px,transparent 1px 12px),repeating-linear-gradient(-27deg,#e5fff317 0 1px,transparent 1px 12px)}
+.blueprint b,.blueprint em{position:absolute;top:3px;padding:1px 5px;font:700 12px Nunito;border-radius:6px;background:#111e22db;color:#ffdfa4}
+.blueprint b{right:3px}.blueprint em{left:3px;color:#ffda58;font-size:16px}
+.planBenefits{display:grid;gap:2px;line-height:1.13;color:#ade6c7;font-size:13px}
+.planBenefits span,.planCost{display:flex;align-items:center;gap:3px}
+.planBenefits i,.planCost>i{width:19px;height:19px}
+.planCost{margin-top:auto;padding-top:5px;border-top:1px solid #e2c28942;color:#f6c791;font-size:13px;line-height:1.18}
+.planProfile{display:flex;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 20% 80%,#446765,#192a30);border-radius:12px;padding:8px}
+.planProfile .planBenefits{font-size:16px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.plans button{flex-direction:column;align-items:stretch;justify-content:start;text-align:left;padding:9px}
+.plans .planHead{display:flex;align-items:center;gap:4px}
+.planHead i{width:25px;height:25px}.planHead strong{font-size:14px;overflow-wrap:anywhere}
+.plans .prices{gap:1px 5px;margin-top:auto}.plans .prices span{font-size:13px}
+.plans .prices i{width:19px;height:19px}.plans small{font-size:13px}
+.plans .wanted,.brushes .using,.estateMap .owned,.streetTop .finish,.estateMap .ownKeep{background:linear-gradient(#296b5c,#173e3b);border-color:#ffd178}
+.tiers{margin:12px 0}.tiers b{flex:1;text-align:center;background:#201722;border:1px solid #75504b;padding:3px;border-radius:5px;color:#bea89a}
+.tiers .grown{background:linear-gradient(#fdd67c,#c4853b);color:#341d24}
+.compare{margin:8px 0 14px;align-items:center;gap:7px}.compare div{flex:1}.compare small,.compare b{display:block}
+.compare div:last-child,.compare em{color:#9aead0}.compare em{font-size:32px}
+.estateMap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px auto 14px;padding:12px;border-radius:10px;background:linear-gradient(110deg,#365541 30%,#398c98 31% 36%,#405836 37%)}
+.estateMap button{font-size:13px;min-height:55px;flex-direction:column;gap:0}
+.north{grid-column:2;grid-row:1}.west{grid-column:1;grid-row:2}.ownKeep{grid-column:2;grid-row:2}.east{grid-column:3;grid-row:2}.south{grid-column:2;grid-row:3}
+.streetTop,.brushes{position:absolute;left:50%;transform:translateX(-50%);text-align:center;padding:6px}
+.streetTop{top:var(--top);align-items:center;justify-content:space-between;width:min(390px,96%);font:700 14px Nunito}
+.streetTop button{min-height:46px;padding:4px 8px;flex:1}
+.streetTop b{font-size:12px;color:#fac37e}
+.drawTools{display:flex;align-items:center;gap:5px;justify-content:center;font:700 14px Nunito}
+.drawTools small{flex:1.8;color:#ffe7ad;font-size:13px}
+.brushes .drawTools button{font:700 15px Nunito;flex:1}
+.brushes button.using,.drawTools button.using{background:linear-gradient(#337668,#1a4940);color:#fff6cf;border-color:#ffcd66;box-shadow:inset 0 0 0 1px #ebbc5c}
+.brushes button.using i{filter:drop-shadow(0 1px 4px #ffdb7570)}
+.brushes .modelTile{width:30px;height:30px;filter:drop-shadow(0 2px 2px #130f13)}
+.plans button:disabled{opacity:.84;filter:grayscale(.32)}
+.brushes{width:min(450px,98%);bottom:var(--bottom)}.brushes>div{margin-top:4px;gap:3px}
+.brushes button{padding:4px 0;font-size:12px;text-transform:capitalize}.brushes i{width:27px;height:27px}
+@media(max-width:350px){.townbar button{font-size:12px;padding:3px}.plans button{padding:6px}.planHead strong{font-size:12px}.planHead i{width:21px;height:21px}}
+@media(max-height:490px){.brushes .drawTools button,.streetTop button{min-height:42px}.drawTools small{font-size:12px;line-height:1.2}}
+@media(prefers-reduced-motion:no-preference){.tiers .grown{animation:mint .35s ease-out backwards}.tiers .grown:nth-child(2){animation-delay:.07s}.tiers .grown:nth-child(3){animation-delay:.14s}.tiers .grown:nth-child(4){animation-delay:.21s}.tiers .grown:nth-child(5){animation-delay:.28s}}
+@keyframes mint{from{transform:scaleY(.2);opacity:.45}to{transform:scaleY(1);opacity:1}}
+.charterLink{width:100%;justify-content:space-between;border:1px solid #85604f;border-radius:10px;background:#211c29;padding:9px;margin:7px 0;font-size:14px}.charterLink span{color:#ffdc90}.charterLink.open{border-color:#f7c96a;background:#16514d}
+.policies{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.policies button{display:grid;grid-template-columns:30px auto;align-content:center;justify-content:start;text-align:left;background:#241924;border:1px solid #805740;border-radius:8px;padding:8px;gap:3px}.policies i{grid-row:span 2;width:27px;height:27px}.policies .chosen{border-color:#e7c066;background:#18574f}
+.policies small{font-size:12px}
+.action.dodge.counter{background:#126861;border-color:#fff6c0;box-shadow:0 0 0 4px #fff0ae,0 0 23px 9px #47eac0}
+.enemy.warning{filter:drop-shadow(0 0 6px #ff6339)}
+@media(prefers-reduced-motion:no-preference){.dodge.counter{animation:guardUp .24s ease-out}.pop{will-change:transform,opacity}}
+@keyframes guardUp{35%{transform:scale(1.14)}}
+.modelTile[data-model]{visibility:hidden}
+
+.workshop{--rim:#987144;--paper:#f4d58d;pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;font:700 14px Nunito}
+.workshop .frame{pointer-events:auto;font:700 14px Nunito}
+.workshop button{border-radius:9px;border:1px solid #957046;padding:4px 6px;min-height:44px;min-width:0;background:linear-gradient(#493442,#291e2b);font-weight:700}
+.workshop .active,.workshop .plotPay,.workshop button.using{background:linear-gradient(#327563,#184442);border-color:#f8cf80;color:#ffedb9}
+.workshop :is(.benchTop,.benchMenu,.benchRow,.benchTabs,.benchStock,.offer){display:flex;align-items:stretch;gap:4px}
+.workshop .benchTop,.workshop .benchStock{width:min(97%,440px);justify-content:space-between}
+.workshop .benchTop{align-items:center;padding:4px;margin-top:var(--top)}
+.benchTop button{min-width:44px;font-size:23px}.benchTop button:last-child{font-size:15px;min-width:62px}
+.benchTop .exitBench{color:#ffc495}.benchTop small{color:var(--paper);font-size:13px}
+.workshop .benchStock{color:#fff1c6;background:#201626dd;border-radius:15px;margin-top:5px;width:min(94%,407px);padding:3px 8px;pointer-events:auto;font-size:13px}
+.benchStock i{width:20px;height:20px;margin-right:1px}.benchStock span{white-space:nowrap}
+.workshop .benchDrawer{width:min(98%,565px);margin-top:auto;margin-bottom:var(--bottom);padding:6px;max-height:55%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pan-x}
+.benchMenu button,.benchTabs button,.benchRow button{flex:1;flex-direction:column;gap:1px}
+.benchMenu i,.adjust i{width:22px;height:22px}.benchMenu button{padding:3px;font-size:13px;min-height:46px}
+.workshop .benchTabs{margin:4px 0;gap:2px}
+.workshop .benchTabs button{font-size:12px;background:none;text-transform:capitalize;border:0;padding:1px;min-height:36px;color:#d6be9d}
+.workshop .benchTabs .active{color:var(--gold);background:#80644045;box-shadow:inset 0 -2px #e9bc67}
+.workshop .plans{display:flex;align-items:stretch;gap:6px;margin:0;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b38d58 #261c28}
+.workshop .plans button{flex:none;width:clamp(137px,41vw,164px);padding:5px;gap:3px;touch-action:pan-x;position:relative}
+.workshop .plans .modelTile{height:70px;width:70px}.workshop .blueprint{min-height:70px}
+.workshop .planHead strong{font:700 14px Nunito}.workshop .planBenefits{font-size:12px;gap:0}
+.workshop .planBenefits i,.workshop .prices i,.workshop .planCost i{width:16px;height:16px}
+.workshop .prices{gap:2px 4px;margin:0}.workshop .prices span{padding:0;font-size:12px}
+.workshop .planCost{padding-top:3px;font-size:12px}.workshop .planCost .prices{max-width:100%}
+.workshop .benchTitle{text-align:center;padding:7px;color:var(--gold);font:700 15px Nunito}
+.benchTitle small,.chooser small{display:block;color:#eddbbb;font-size:13px}
+.benchRow.chooser{align-items:center;text-align:center;margin:6px 0}
+.benchRow.chooser strong{flex:1;font-size:17px}.benchRow.chooser button{font-size:24px;flex:0 0 50px}
+.benchRow.adjust button{padding:4px 1px;font-size:13px}.benchRow.adjust b{font:23px/22px Nunito}
+.paintShade{box-sizing:border-box;background:#c78940;border:2px solid #f4dda7;border-radius:50%;width:20px;height:20px}.paintShade.p1{background:#3c9584}.paintShade.p2{background:#ba4137}.paintShade.p3{background:#7660be}
+.workshop .brushes{display:block;position:static;transform:none;width:100%;padding:0}
+.workshop .brushes>div{display:grid;grid-template-columns:repeat(4,1fr)}
+.workshop .brushes button{padding:2px 0;gap:0;font:700 12px Nunito}
+.workshop .drawTools{margin-top:4px}.workshop .drawTools small{line-height:1.05}
+.workshop .offer{align-items:center;justify-content:space-between;gap:8px;padding:6px}
+.offer .modelTile{width:78px;height:78px}.offer small{font-weight:bold;color:#ffbe83}
+.workshop .estates{margin-top:7px}
+.workshop .parcel{display:grid;min-width:142px;flex:1;gap:5px;grid-template-rows:1fr auto auto}
+.workshop .parcel button{width:100%;align-items:center;justify-content:center;padding:5px;font:700 13px Nunito}
+.workshop .parcel span{text-align:center;font-size:13px}
+.workshop .parcel b{font-size:22px;color:#a9e3c8}
+.workshop .parcel .surveyPlot{background:linear-gradient(155deg,#2b4645,#332936)}
+.workshop .parcel .prices{justify-content:center}.benchRow .danger{background:#6c2e2e}
+@media(max-height:650px) and (orientation:portrait){
+ .workshop .plans .modelTile{width:60px;height:60px}.workshop .blueprint{min-height:60px}
+ .workshop .benchDrawer{padding:4px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .workshop{align-items:start}
+ .workshop .benchTop{width:min(48%,390px);margin-left:var(--left)}
+ .workshop .benchStock{width:min(48%,390px);margin-left:var(--left);font-size:12px}
+ .workshop .benchDrawer{position:absolute;right:var(--right);width:min(47%,410px);top:var(--top);bottom:var(--bottom);max-height:none;margin:0;padding:5px}
+ .workshop .plans .modelTile{width:60px;height:60px}.workshop .blueprint{min-height:60px}
+ .workshop .benchTabs button{min-height:35px;font-size:11px}
+ .workshop .benchTop small{font-size:11px}.benchStock i{width:17px;height:17px}
+}
+
+.benchService{display:inline-block;font-size:12px;color:#ffdc8a}
+.workshop .swatches{margin:0 0 5px}
+.workshop .swatches button{border-radius:18px;min-height:42px}
+.workshop .swatches .paintShade{width:25px;height:25px}
+.workshop .swatches .active{box-shadow:inset 0 0 0 1px var(--gold)}
+.workshop .brushes .drawTools small{font:700 12px Nunito}
+@media(max-height:390px){.workshop .benchDrawer{scrollbar-width:none}}
+@media(orientation:landscape) and (max-width:555px){
+ .workshop .benchStock{font-size:11px;padding-inline:4px;gap:2px}
+ .workshop .benchTabs button{flex:auto;padding:0}
+}
+@media(orientation:landscape) and (max-height:285px){
+ .workshop .benchDrawer{padding:3px}
+ .workshop .benchMenu button{flex-direction:row;font-size:12px;min-height:40px}
+ .workshop .benchMenu i{display:none}
+ .workshop .benchTabs{margin:1px 0}
+ .workshop .plans .modelTile{height:42px;width:42px}
+ .workshop .blueprint{min-height:42px}
+ .workshop .plans button{gap:1px}
+}
+
