@@ -1,0 +1,12 @@
+
+BEGIN player15 2026-12-26T23:07:15.903Z
+focus contained true
+recovery [ 87, true, true, true ]
+PASS focus, recovery, previews, cover award
+
+PASS player15 2026-12-26T23:07:19.052Z
+
+BEGIN atelier12 2026-12-26T23:07:19.052Z
+PASS 150 distinct item and worn geometries, fitted preview rotation, 5 layouts, safe craft, inventory [ 150, 150, 13, 462 ]
+
+PASS atelier12 2026-12-26T23:07:21.709Z

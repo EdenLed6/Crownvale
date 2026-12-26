@@ -1,0 +1,8 @@
+Test,Result,Log
+hero15-protection,PASS,retry91-3.log
+player15,PASS,retry91-0.log
+city15,PASS,retry91-2.log
+world15-oath,PASS,retry91-4.log
+siege14,PASS,retry91-3.log
+experience15,PASS,retry91-1.log
+atelier12,PASS,retry91-0.log

@@ -1,0 +1,17 @@
+
+BEGIN hero15-protection 2026-12-26T23:07:15.913Z
+PASS Masterworks: 10 protected, worn across 3 kits and unworn, later gold persists, normal salvage allowed
+
+PASS hero15-protection 2026-12-26T23:07:17.823Z
+
+BEGIN siege14 2026-12-26T23:07:17.823Z
+PASS 12 solvable and losable battles, guarded lanes, raid, resume, stale turn, rewards, layouts and Back [
+  '0101',     '00201',
+  '00011',    '002101',
+  '002202',   '0001021',
+  '2111202',  '1220101',
+  '10202121', '01111100',
+  '01202100', '222112102'
+]
+
+PASS siege14 2026-12-26T23:07:20.554Z
