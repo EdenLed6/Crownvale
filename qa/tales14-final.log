@@ -1,0 +1,5 @@
+focus11 PASS selected tale stays primary through road, arrival, reload, clues and settled return
+story11-ui PASS touch opt-in, cancel, read evidence, reload, verdict, healing and scouting at 360 and 320
+tales14-ui PASS 5 road chapters by touch, field props, close, undo, wrong deduction, reload, poured amount retained, rewards and town colors
+story11 PASS 300 investigation routes, five mechanics, two lasting verdicts, save safety, malformed data and duplicate protection
+tales14 PASS { completed: 400, walks: 80, titles: 20, puzzles: 5 }

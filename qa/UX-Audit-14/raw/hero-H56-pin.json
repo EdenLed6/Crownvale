@@ -1,0 +1,107 @@
+{
+  "text": "Research\n×\nHusbandry\nMasonry\nTrade\nWarcraft\nPathfinding\nMysticism\nOR\nOR\nOR\nOR\nBee yards\nRotations\n+\n−\n1 / 20\nBee yards\nUnpin\n+1 food per saga win\nBriarwood · Stores\nHeal 25% now with wild honey\nInsight 129 / 3\nCoins 463 / 11\nDiscover",
+  "rect": [
+    525,
+    525
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "learn:0",
+      89,
+      48,
+      78,
+      "Husbandry · 1 of 20"
+    ],
+    [
+      "learn:1",
+      89,
+      48,
+      78,
+      "Masonry · 0 of 20"
+    ],
+    [
+      "learn:2",
+      89,
+      48,
+      78,
+      "Trade · 0 of 20"
+    ],
+    [
+      "learn:3",
+      89,
+      48,
+      130,
+      "Warcraft · 5 of 20"
+    ],
+    [
+      "learn:4",
+      89,
+      48,
+      130,
+      "Pathfinding · 0 of 20"
+    ],
+    [
+      "learn:5",
+      89,
+      48,
+      130,
+      "Mysticism · 0 of 20"
+    ],
+    [
+      "study:1",
+      130,
+      55,
+      202,
+      "Bee yards · Ready"
+    ],
+    [
+      "study:2",
+      130,
+      55,
+      202,
+      "Rotations · Highkeep 2"
+    ],
+    [
+      "studyZoom:1",
+      48,
+      48,
+      291,
+      "Zoom in"
+    ],
+    [
+      "studyZoom:-1",
+      48,
+      48,
+      291,
+      "Zoom out"
+    ],
+    [
+      "studyZoom:0",
+      48,
+      48,
+      291,
+      "Center selection"
+    ],
+    [
+      "pinStudy:1",
+      82,
+      48,
+      349,
+      "Unpin this goal"
+    ],
+    [
+      "studyPay:1",
+      262,
+      48,
+      481,
+      null
+    ]
+  ]
+}

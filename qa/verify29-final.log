@@ -1,0 +1,196 @@
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 4 cottages at 5 milestone ranks and distinct silhouettes for trade, guard and neutral schools of 36 buildings at 4, 8, 12
+PASS persistent facades and malformed or legacy save fallback
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":20.8,"p95":32.8,"draw":19,"tris":17019,"w":508,"h":1100,"resources":46,"growth":0}
+capital {"p50":20.7,"p95":29.4,"draw":17,"tris":12724,"w":508,"h":1100,"resources":74,"growth":0}
+forest {"p50":24.3,"p95":25,"draw":24,"tris":12006,"w":508,"h":1100,"resources":61,"growth":0}
+dungeon {"p50":20.4,"p95":25.5,"draw":23,"tris":12014,"w":508,"h":1100,"resources":20,"growth":0}
+saver {"p50":34.7,"p95":35.6,"draw":19,"tris":15123,"w":319,"h":691,"resources":48,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":69259,"tris":17019,"cached":true,"light":125,"delta":3.02},"hall":{"base":42877,"tris":12014,"cached":true,"light":67,"delta":5.95},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+PASS short start, locked gear, both Orrek outcomes, reload, validation, active time excluding idle and suspend
+PASS 36 hunts, variant routes, moving prey, early summons, double claim, joint objective, save validation
+PASS mobile hunt launch, clue, save, atlas ambush and live target
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+PASS pin, reload, supplies, expedition return, upgrade, study, unpin, completed levels, deletion and invalid imports
+PASS compact slots, selection and query restoration, compare, equip, talent focus and narrow layouts
+PASS tactical mix, parry, flank and warning spacing
+PASS embedded { metal: 12, valley: 36, ferry: 48 } signal, 3 bus mute, effects, save, scene and lifecycle
+PASS offline cache { metal: 12, valley: 36, ferry: 48 } signal, 3 bus mute, effects, save, scene and lifecycle
+PASS 192 spatial circuit checks and resets; 24 distinct paths
+PASS assignment recommendations + field choices {
+  wins: 672,
+  stages: 1054,
+  worst: 2,
+  goalsAndEnds: 40,
+  ends: { fight: 425, rune: 174, camp: 188, chest: 174, track: 93 },
+  encounters: {
+    '0': 150,
+    '1': 144,
+    '2': 91,
+    '3': 156,
+    '4': 23,
+    '5': 175,
+    '6': 169,
+    '7': 146
+  },
+  branches: 16
+}
+Navigation simulation substitutes combat victory and puzzle solutions.
+PASS all 16 tactical choices by touch with save validation
+PASS six in-world pressure plates, incorrect star, reload mid-route, full chain by touch
+{"policy":"skip","wins":672,"stages":1054,"doors":10646,"units":77532,"puzzles":287,"foes":4390,"interactions":2302,"events":0,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":40,"minPairsIn20":9}
+{"policy":"first","wins":672,"stages":1054,"doors":10248,"units":74825,"puzzles":418,"foes":4123,"interactions":2301,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+{"policy":"second","wins":672,"stages":1054,"doors":10651,"units":76463,"puzzles":310,"foes":4487,"interactions":2126,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+{"policy":"mix","wins":672,"stages":1054,"doors":10430,"units":75503,"puzzles":367,"foes":4297,"interactions":2213,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+PASS four complete ideal routes. Uses instant wins and puzzle answers. Units are straight-line distances between target and door nodes, excluding combat.
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 126, 20, 17291 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+PASS four puzzle boards, hints, edits, conflicts, sky rotations, touch sizes, reduced motion and keyboard focus
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+PASS single tap on garden roof, canopy and base opens only its own panel
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+wood 12 scout treeheart 3 -1.5 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.7 13.4
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.7 -9.1
+dunes 24 scout obelisk 3 9.5 -2.1
+PASS dunes 81 percent charted, completion and reload
+PASS offline service worker and 3D
+chapter 1 1.6s elapsed 1.6s chapter {"chapter":1,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":0,"loot":0,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+PASS hunt restored
+chapter 2 17.9s elapsed 16.3s chapter {"chapter":2,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":1,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":54,"stone":48,"food":33,"gold":31,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+PASS seven-room Briarwood convoy 1 47.9s {"chapter":2,"keep":1,"buildings":7,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":2,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":52,"stone":47,"food":54,"gold":28,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 3 48.2s elapsed 30.2s chapter {"chapter":3,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":2,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":25,"stone":32,"food":47,"gold":24,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 4 54.7s elapsed 6.6s chapter {"chapter":4,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":3,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":47,"stone":55,"food":53,"gold":40,"steel":4,"keepsakes":0,"hunts":0,"clears":3}
+PASS wood 67.8s
+PASS coast 84.6s
+PASS pale hunt 1 95.6s
+chapter 5 95.9s elapsed 41.2s chapter {"chapter":5,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":4,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":12,"stone":14,"food":50,"gold":40,"steel":0,"keepsakes":2,"hunts":1,"clears":4}
+chapter 6 103.7s elapsed 7.8s chapter {"chapter":6,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":5,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":40,"food":58,"gold":58,"steel":3,"keepsakes":2,"hunts":1,"clears":5}
+PASS seven-room Briarwood convoy 2 131.5s {"chapter":6,"keep":2,"buildings":10,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":6,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":66,"stone":54,"food":75,"gold":59,"steel":3,"keepsakes":2,"hunts":1,"clears":6}
+chapter 7 131.8s elapsed 28.0s chapter {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":6,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":37,"stone":33,"food":46,"gold":51,"steel":2,"keepsakes":2,"hunts":1,"clears":6}
+PASS seven-room Briarwood convoy 3 159.7s {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":7,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":94,"stone":81,"food":73,"gold":70,"steel":3,"keepsakes":2,"hunts":1,"clears":7}
+chapter 8 160.3s elapsed 28.5s chapter {"chapter":8,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":7,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":14,"stone":6,"food":73,"gold":7,"steel":1,"keepsakes":2,"hunts":1,"clears":7}
+chapter 9 174.2s elapsed 13.9s chapter {"chapter":9,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":8,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":45,"stone":37,"food":84,"gold":30,"steel":5,"keepsakes":2,"hunts":1,"clears":8}
+PASS dunes 196.7s
+PASS pale hunt 2 208.3s
+PASS pale hunt 3 218.3s
+chapter 10 218.8s elapsed 44.6s chapter {"chapter":10,"keep":3,"buildings":11,"upgrades":3,"sword":2,"mail":0,"discoveries":0,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":14,"stone":16,"food":62,"gold":23,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+First session 219.5s {"chapter":10,"keep":3,"buildings":12,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":9,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":5,"stone":4,"food":56,"gold":0,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+PASS full campaign through mobile controls offline, victory persisted 219.6s 36 dodge taps
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Matching APKs DE6D4EF149DBFB0E848EA326234809292E51782FDC7F72C8406DAA7592651B75
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Matching bundles 7C381B866E459921D9468937C3ABB2D840F22160BEAEE2F25BC72FC9393A8F6B
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 2.9 (14), target 36, no permissions, DEX, 57 matching assets.
+.\Crownvale.apk (2359248 bytes)
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: res/drawable/crown.xml
+		File: assets/THREE-LICENSE.txt
+		File: assets/archive.js
+		File: assets/art.js
+		File: assets/atlas.css
+		File: assets/atlas.js
+		File: assets/audio.js
+		File: assets/bestiary.js
+		File: assets/biomes.js
+		File: assets/buildings.js
+		File: assets/chambers.js
+		File: assets/cinzel-LICENSE.txt
+		File: assets/cinzel.woff2
+		File: assets/civic.js
+		File: assets/domain-ui.js
+		File: assets/dungeon.js
+		File: assets/expanse.js
+		File: assets/ferry.mp3
+		File: assets/game.css
+		File: assets/game.js
+		File: assets/game.webmanifest
+		File: assets/guide.js
+		File: assets/hall.css
+		File: assets/hall.js
+		File: assets/hero.css
+		File: assets/hero.js
+		File: assets/horizon.js
+		File: assets/hunt.js
+		File: assets/icon.png
+		File: assets/index.html
+		File: assets/landmarks.js
+		File: assets/legends.js
+		File: assets/marches.js
+		File: assets/metal.mp3
+		File: assets/nunito-LICENSE.txt
+		File: assets/nunito.woff2
+		File: assets/panorama.js
+		File: assets/progress.js
+		File: assets/puzzles.css
+		File: assets/puzzles.js
+		File: assets/realm.css
+		File: assets/realm.js
+		File: assets/roaming.css
+		File: assets/rules.js
+		File: assets/sagas.css
+		File: assets/sagas.js
+		File: assets/small.png
+		File: assets/splash.webp
+		File: assets/sw.js
+		File: assets/three.min.js
+		File: assets/town.css
+		File: assets/town.js
+		File: assets/travel.css
+		File: assets/travel.js
+		File: assets/valley.mp3
+		File: assets/vaults.js
+		File: assets/wild.js
+		File: assets/world.js
+		File: dex/classes.dex
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 2.9 (14), target 36, no permissions, DEX, 57 matching assets.
+.\release\android\Crownvale-unsigned.aab (2322520 bytes)
+Crownvale verification complete.

@@ -1,0 +1,16 @@
+PASS journal, touch, reload, outcomes, routes, duplicate and malformed state {
+  counts: { '0': 32, '1': 32, '2': 32, '3': 32, '4': 32, '5': 32 },
+  paths: 288
+}
+{"history":[{"style":0,"territory":13,"events":7,"alignments":4,"rulers":16},{"style":1,"territory":27,"events":7,"alignments":4,"rulers":61},{"style":2,"territory":38,"events":7,"alignments":4,"rulers":16},{"style":3,"territory":22,"events":7,"alignments":3,"rulers":57}],"incidents":15,"mixedOrders":1800}
+PASS 7800 active turns, invalid states, peace and war, interrupted decision, four touch layouts, workshop equipment
+PASS 24 household histories, 168 invalid saves, oath conditions, influence, loyalty, cross-family conflict and inheritance [[6,9],[5,10],[2,3,2,1,3,2],[1,0,1,2,0,1],[1,6],[1,11]]
+PASS six mobile layouts, touch, investigations, interrupted hearings, succession
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+PASS 10 runes, 20 molds, rank-3 mastery, 2 sockets, craft / forge touch and reload
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",157],["wild",67],["lands",78],["royal",12],["wild",17],["lands",28],["royal",15],["wild",19],["lands",28]]
+PASS 8 eras, 45 skill pairs, 6 heirlooms, kit persistence, first recruit and verdict weights
+PASS 42 prior-outcome puzzles, votes, epilogues, 42 calling alternatives, touch, interrupted play and reload
+PASS 1460 offer cycles, all 21 activities and death/grade limits [{"policy":0,"counts":[0,0,0,0,0,231,134,0,0],"stars":[3,3,3,3,3,3,3,3]},{"policy":1,"counts":[0,0,0,0,20,228,117,0,0],"stars":[3,3,3,3,3,3,3,3]},{"policy":2,"counts":[0,0,0,0,11,192,162,0,0],"stars":[3,3,3,3,3,3,3,3]},{"policy":3,"counts":[0,0,0,0,11,240,114,0,0],"stars":[3,3,3,3,3,3,3,3]}]

@@ -1,0 +1,9 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 443
+WaitTime: 444
+Complete

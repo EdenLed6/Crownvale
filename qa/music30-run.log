@@ -1,0 +1,9 @@
+[
+  [ 'glade', 0 ],
+  [ 'crypt', 0 ],
+  [ 'tide', 0 ],
+  [ 'peril', 0 ],
+  [ 'skirmish', 0 ],
+  [ 'warden', 0 ]
+]
+PASS music scenes, hidden enemies, three result cues, pause, loop seams

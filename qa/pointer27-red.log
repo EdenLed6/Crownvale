@@ -1,0 +1,27 @@
+Pointer faults [ 'Joystick continued after lost capture', 'old walk survives resize' ]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Joystick continued after lost capture',
++   'old walk survives resize'
++ ]
+- []
+
+    at .\tests\pointer27.cjs:34:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Joystick continued after lost capture',
+    'old walk survives resize'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

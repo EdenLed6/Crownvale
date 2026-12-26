@@ -1,0 +1,32 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'fading message covers map',
++   'missing second trail',
++   'keeps asking for tracks',
++   'gate objective hidden',
++   'stage transition hidden'
++ ]
+- []
+
+    at .\tests\hud28.cjs:34:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'fading message covers map',
+    'missing second trail',
+    'keeps asking for tracks',
+    'gate objective hidden',
+    'stage transition hidden'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

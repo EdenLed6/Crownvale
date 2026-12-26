@@ -1,0 +1,11 @@
+AssertionError [ERR_ASSERTION]: Stagnant late borders in linked strategies [{"plan":0,"cases":24,"orders":365,"events":365,"territories":11,"last100":1,"incomeBands":4,"laws":[1,1,1,1,1,1],"bytes":4782},{"plan":1,"cases":24,"orders":365,"events":365,"territories":22,"last100":1,"incomeBands":3,"laws":[2,2,2,2,2,2],"bytes":4719},{"plan":2,"cases":24,"orders":365,"events":365,"territories":20,"last100":4,"incomeBands":4,"laws":[1,2,1,2,1,2],"bytes":4784}]
+    at .\tests\linked-year7.cjs:82:2
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

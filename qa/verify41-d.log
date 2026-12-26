@@ -1,0 +1,77 @@
+BEGIN nav41.cjs
+Navigation {"routes":736,"stuck":0,"examples":[]}
+OK4 nav41.cjs
+BEGIN run41.cjs
+First auto run [
+  false,
+  'lair',
+  7,
+  8,
+  108,
+  true,
+  true,
+  2,
+  12,
+  [ 'camp', 'trap', 'trap', 'wolf' ]
+]
+PASS Auto Run, reserved chest, stop, map, manual bosses, trial victory and Return Home
+OK4 run41.cjs
+BEGIN jobs41.cjs
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Cannot read properties of null (reading 'classList')"
++ ]
+- []
+
+    at .\tests\jobs41.cjs:193:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+FAIL4 jobs41.cjs
+BEGIN boss41.cjs
+boss41 passed {
+  names: [
+    'Pack leader',
+    'Pale King',
+    'Veil brewer',
+    'Stoneheart',
+    'Cinder mage',
+    'Orrek'
+  ],
+  moves: [
+    'Pounce',
+    'Moon rush',
+    'Venom',
+    'Cave-in',
+    'Fire ring',
+    'Great cleave'
+  ],
+  prizes: [ 'pack', 'pale', 'alchemist', 'quarry', 'fire', 'captain' ]
+} reaction cooldown 6
+OK4 boss41.cjs
+BEGIN sites41.cjs
+{
+  sources: [
+    'firewood/millstone/flour/coffer',
+    'crate/tablet/elixir/archive',
+    'timber/silver/bread/coffer',
+    'firewood/slag/fish/armory'
+  ],
+  terrain: [ 64, 64, 64, 64 ],
+  awards: [
+    [ 0, 'food', 0, 0, ' · Rye' ],
+    [ 1, 'food', 1, 0, ' · +1 tonic' ],
+    [ 2, 'stone', 0, 2, ' · Silver +2 gold' ],
+    [ 3, 'stone', 0, 0, ' · Fuel +3 wood' ]
+  ],
+  patterns: 32,
+  reserves: [ 'food', 'gold', 'stone', 'wood' ]
+}
+PASS site stock, real rewards, 10 mobile views
+OK4 sites41.cjs

@@ -1,0 +1,7 @@
+PASS local report references 45 external URL syntax 46
+PASS exact expected gaps and archived screenshot counts
+PASS declined unrelated asset directory
+PASS policy text, layout 320 568
+PASS policy text, layout 390 844
+PASS policy text, layout 844 390
+PASS no external page requests

@@ -1,0 +1,87 @@
+
+BEGIN maps25 2026-12-26T22:47:13.326Z
+[]
+
+PASS maps25 2026-12-26T22:47:19.839Z
+
+BEGIN roundtrip10 2026-12-26T22:47:19.840Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-26T22:47:23.138Z
+
+BEGIN world15-stories 2026-12-26T22:47:23.138Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-26T22:47:25.620Z
+
+BEGIN player15 2026-12-26T22:47:25.621Z
+focus contained true
+recovery [ 87, true, true, true ]
+PASS focus, recovery, previews, cover award
+
+PASS player15 2026-12-26T22:47:28.611Z
+
+BEGIN world15-sagas 2026-12-26T22:47:28.611Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2026-12-26T22:47:31.346Z
+
+BEGIN watch13 2026-12-26T22:47:31.346Z
+Watches [unique region/duty/rule, regions, goals, rules, pairs, adjacent same land, longest duty run] {
+  rows: [
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      349, 20, 6, 5,
+       30,  0, 2
+    ]
+  ],
+  checks: 365
+}
+PASS 365 simulated returns, save gates, field rules, touch selection
+
+PASS watch13 2026-12-26T22:47:37.441Z
+
+BEGIN controls6 2026-12-26T22:47:37.441Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2026-12-26T22:47:40.138Z
+
+BEGIN combat42 2026-12-26T22:47:40.139Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-26T22:47:44.674Z
+
+BEGIN touch-city 2026-12-26T22:47:44.674Z
+PASS single tap on garden roof, canopy and base opens only its own panel
+
+PASS touch-city 2026-12-26T22:47:46.557Z
+
+BEGIN wayfinder11 2026-12-26T22:47:46.558Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-26T22:47:50.553Z
+
+BEGIN world91 2026-12-26T22:47:50.554Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-26T22:47:57.221Z
+
+BEGIN campaign9 2026-12-26T22:47:57.222Z
+Campaign spread { checked: 60, regions: 20, tasks: 8, pairs: 159 }
+PASS 60 verdicts, 1000 couriers, 4 layouts, interview, ruling, reload
+
+PASS campaign9 2026-12-26T22:48:01.942Z
+
+BEGIN gestures27 2026-12-26T22:48:01.942Z
+Gesture faults []
+
+PASS gestures27 2026-12-26T22:48:04.815Z

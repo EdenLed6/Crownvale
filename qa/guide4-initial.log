@@ -1,0 +1,20 @@
+locator.innerText: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('.questSteps')
+
+    at .\tests\fieldguide4.cjs:36:80 {
+  log: [ "  - waiting for locator('.questSteps')" ],
+  name: 'TimeoutError'
+}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert((await ev('modal.innerText')).split(/\s+/).length<36)
+
+    at .\tests\guide31.cjs:14:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

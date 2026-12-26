@@ -1,0 +1,21 @@
+entrance {
+  visible: 0,
+  names: [ 'Salvaged planks', 'Cut stone', 'Bread basket', 'track' ],
+  treeCount: 0,
+  unseen: 0,
+  spoils: false,
+  exits: 3
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Error: Wrong field find 1
+    at eval (eval at evaluate (:311:30), <anonymous>:21:90)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\doors30.cjs:44:24 {
+  log: []
+}
+
+Node.js v24.24.0

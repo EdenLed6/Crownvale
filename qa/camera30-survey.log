@@ -1,0 +1,11 @@
+{
+  full: false,
+  start: [ -53.52630615234375, 72.47369384765625 ],
+  after: [ -108.71052551269531, -80.28945922851562 ]
+}
+{
+  full: true,
+  start: [ -14.125, 19.125 ],
+  after: [ -28.6875, -21.1875 ]
+}
+PASS centered and full city survey gestures, reset and selection

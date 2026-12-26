@@ -1,0 +1,359 @@
+1792 room views 7616 buttons checked [[390,104,[[0,"entry",1.68,"target:0",null,-107,348],[0,"entry",1.68,"target:2",null,-107,258],[0,"entry",1.68,"target:1",null,461,403]]],[320,164,[[0,"entry",1.68,"target:0",null,-91,232],[0,"entry",1.68,"target:2",null,-91,158],[0,"entry",1.68,"target:1",null,375,247]]],[568,108,[[0,"entry",1.68,"door:W",null,80,223],[0,"entry",1.68,"target:0","status",155,15],[0,"entry",1.68,"target:2",null,155,-49]]],[844,70,[[0,"entry",1.68,"target:2",null,269,-52],[0,"entry",1.68,"target:3","status",408,28],[0,"cache",1.68,"target:0",null,314,-73]]],[360,134,[[0,"entry",1.68,"target:0",null,-101,266],[0,"entry",1.68,"target:2",null,-101,183],[0,"entry",1.68,"target:1",null,425,283]]],[640,70,[[0,"entry",1.68,"target:2",null,177,-51],[0,"entry",1.68,"target:3","status",306,23],[0,"cache",1.68,"target:0",null,219,-70]]],[720,70,[[0,"entry",1.68,"target:2",null,231,-49],[0,"entry",1.68,"target:3","status",345,16],[0,"cache",1.68,"target:0",null,268,-66]]],[600,116,[[0,"entry",1.68,"target:0",null,-70,365],[0,"entry",1.68,"target:2",null,-70,243],[0,"entry",1.68,"target:1",null,634,135]]]]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     390,
++     104,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:0',
++         undefined,
++         -107,
++         348
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         -107,
++         258
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:1',
++         undefined,
++         461,
++         403
++       ]
++     ]
++   ],
++   [
++     320,
++     164,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:0',
++         undefined,
++         -91,
++         232
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         -91,
++         158
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:1',
++         undefined,
++         375,
++         247
++       ]
++     ]
++   ],
++   [
++     568,
++     108,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'door:W',
++         undefined,
++         80,
++         223
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:0',
++         'status',
++         155,
++         15
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         155,
++         -49
++       ]
++     ]
++   ],
++   [
++     844,
++     70,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         269,
++         -52
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:3',
++         'status',
++         408,
++         28
++       ],
++       [
++         0,
++         'cache',
++         1.68,
++         'target:0',
++         undefined,
++         314,
++         -73
++       ]
++     ]
++   ],
++   [
++     360,
++     134,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:0',
++         undefined,
++         -101,
++         266
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         -101,
++         183
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:1',
++         undefined,
++         425,
++         283
++       ]
++     ]
++   ],
++   [
++     640,
++     70,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         177,
++         -51
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:3',
++         'status',
++         306,
++         23
++       ],
++       [
++         0,
++         'cache',
++         1.68,
++         'target:0',
++         undefined,
++         219,
++         -70
++       ]
++     ]
++   ],
++   [
++     720,
++     70,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         231,
++         -49
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:3',
++         'status',
++         345,
++         16
++       ],
++       [
++         0,
++         'cache',
++         1.68,
++         'target:0',
++         undefined,
++         268,
++         -66
++       ]
++     ]
++   ],
++   [
++     600,
++     116,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'target:0',
++         undefined,
++         -70,
++         365
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:2',
++         undefined,
++         -70,
++         243
++       ],
++       [
++         0,
++         'entry',
++         1.68,
++         'target:1',
++         undefined,
++         634,
++         135
++       ]
++     ]
++   ]
++ ]
+- []
+
+    at .\tests\pins25.cjs:40:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      390,
+      104,
+      [
+        [ 0, 'entry', 1.68, 'target:0', undefined, -107, 348 ],
+        [ 0, 'entry', 1.68, 'target:2', undefined, -107, 258 ],
+        [ 0, 'entry', 1.68, 'target:1', undefined, 461, 403 ]
+      ]
+    ],
+    [
+      320,
+      164,
+      [
+        [ 0, 'entry', 1.68, 'target:0', undefined, -91, 232 ],
+        [ 0, 'entry', 1.68, 'target:2', undefined, -91, 158 ],
+        [ 0, 'entry', 1.68, 'target:1', undefined, 375, 247 ]
+      ]
+    ],
+    [
+      568,
+      108,
+      [
+        [ 0, 'entry', 1.68, 'door:W', undefined, 80, 223 ],
+        [ 0, 'entry', 1.68, 'target:0', 'status', 155, 15 ],
+        [ 0, 'entry', 1.68, 'target:2', undefined, 155, -49 ]
+      ]
+    ],
+    [
+      844,
+      70,
+      [
+        [ 0, 'entry', 1.68, 'target:2', undefined, 269, -52 ],
+        [ 0, 'entry', 1.68, 'target:3', 'status', 408, 28 ],
+        [ 0, 'cache', 1.68, 'target:0', undefined, 314, -73 ]
+      ]
+    ],
+    [
+      360,
+      134,
+      [
+        [ 0, 'entry', 1.68, 'target:0', undefined, -101, 266 ],
+        [ 0, 'entry', 1.68, 'target:2', undefined, -101, 183 ],
+        [ 0, 'entry', 1.68, 'target:1', undefined, 425, 283 ]
+      ]
+    ],
+    [
+      640,
+      70,
+      [
+        [ 0, 'entry', 1.68, 'target:2', undefined, 177, -51 ],
+        [ 0, 'entry', 1.68, 'target:3', 'status', 306, 23 ],
+        [ 0, 'cache', 1.68, 'target:0', undefined, 219, -70 ]
+      ]
+    ],
+    [
+      720,
+      70,
+      [
+        [ 0, 'entry', 1.68, 'target:2', undefined, 231, -49 ],
+        [ 0, 'entry', 1.68, 'target:3', 'status', 345, 16 ],
+        [ 0, 'cache', 1.68, 'target:0', undefined, 268, -66 ]
+      ]
+    ],
+    [
+      600,
+      116,
+      [
+        [ 0, 'entry', 1.68, 'target:0', undefined, -70, 365 ],
+        [ 0, 'entry', 1.68, 'target:2', undefined, -70, 243 ],
+        [ 0, 'entry', 1.68, 'target:1', undefined, 634, 135 ]
+      ]
+    ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

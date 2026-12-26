@@ -1,0 +1,11 @@
+Imported [ 318, 12, 150, 120, 11368970, 0, 46115, true ]
+320 [["7470k",19,85,66,68],["7503k",91,157,66,72],["8878k",163,229,66,72],["11368k",235,301,66,76]]
+locator.tap: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('[data-do="close"]:visible').last()
+
+    at tap (.\tests\session28.cjs:8:132)
+    at .\tests\session28.cjs:29:11 {
+  log: [ `  - waiting for locator('[data-do="close"]:visible').last()` ],
+  name: 'TimeoutError'
+} []

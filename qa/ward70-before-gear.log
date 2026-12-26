@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: Reforged gear detail
+    at .\tests\wards7.cjs:71:64 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

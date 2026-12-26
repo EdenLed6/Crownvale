@@ -1,0 +1,25 @@
+BEGIN path42.cjs
+PASS held input, traversal, route priorities, untouched locks, persistence
+OK4 path42.cjs
+BEGIN sound42.cjs
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+OK4 sound42.cjs
+BEGIN combat42.cjs
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+OK4 combat42.cjs
+BEGIN lands42.cjs
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 15, tris: 24374, offset: 0 },
+  { i: 7, draw: 15, tris: 22055, offset: 0 },
+  { i: 3, draw: 14, tris: 18923, offset: 0 },
+  { i: 12, draw: 15, tris: 16708, offset: 0 },
+  { i: 2, draw: 15, tris: 19715, offset: 0 },
+  { i: 0, draw: 17, tris: 30419, offset: 0 }
+]
+OK4 lands42.cjs
+BEGIN city42.cjs
+PASS 32 choices, 9 invalid saves, all cargo and merchant recipes, anti-replay and location checks
+PASS lantern and lock puzzle touch, mid-puzzle reload, district assignment
+PASS 12 layouts, campaign and trade touch, mid-case and mid-shipment reload
+OK4 city42.cjs
+PASS verify42-d

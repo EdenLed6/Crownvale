@@ -1,0 +1,14 @@
+Test,Result,Log
+atlas6,PASS,retry91-3.log
+atlas7,PASS,retry91-4.log
+atlas4,PASS,retry91-2.log
+world91,PASS,retry91-0.log
+returns10,PASS,retry91-4.log
+atlas22,PASS,retry91-1.log
+roundtrip10,PASS,retry91-2.log
+campaign9,PASS,retry91-3.log
+wild26,PASS,retry91-1.log
+fieldguide4,PASS,retry91-3.log
+map31,PASS,retry91-0.log
+passage10,PASS,retry91-2.log
+world23,PASS,retry91-4.log

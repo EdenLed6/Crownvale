@@ -1,0 +1,21 @@
+
+BEGIN durable26 2026-12-26T22:44:36.378Z
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+
+PASS durable26 2026-12-26T22:44:40.265Z
+
+BEGIN seasons5 2026-12-26T22:44:40.266Z
+PASS seasons, placement, migration, invalid saves {
+  layouts: 800,
+  events: [ 160, 240, 120, 280 ],
+  seasons: 4,
+  shortcuts: 200
+}
+PASS touch, save, victory, build and return 0 [ 0, 1, 2 ]
+PASS touch, save, victory, build and return 7 [ 6, 4, 14 ]
+PASS touch, save, victory, build and return 6 [ 1, 0, 1, 1 ]
+PASS touch, save, victory, build and return 10 [ 17, 12, 7, 2 ]
+PASS solvability, evolving sites, career perks, early and late awards { boards: 720, returns: 120, stories: 2 }
+PASS 320x568 touch, Legend currents and sentry
+
+PASS seasons5 2026-12-26T22:44:50.260Z

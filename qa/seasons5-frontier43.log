@@ -1,0 +1,3 @@
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27538, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors

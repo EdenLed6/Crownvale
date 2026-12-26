@@ -1,0 +1,17 @@
+
+BEGIN lands42 2026-12-26T02:58:06.196Z
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 15, tris: 24374, offset: 0 },
+  { i: 7, draw: 15, tris: 22055, offset: 0 },
+  { i: 3, draw: 14, tris: 18923, offset: 0 },
+  { i: 12, draw: 15, tris: 16708, offset: 0 },
+  { i: 2, draw: 15, tris: 19715, offset: 0 },
+  { i: 0, draw: 17, tris: 30419, offset: 0 }
+]
+
+PASS lands42 2026-12-26T02:58:09.892Z
+
+BEGIN wayfinder11 2026-12-26T02:58:09.892Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-26T02:58:12.923Z

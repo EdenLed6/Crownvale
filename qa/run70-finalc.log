@@ -1,0 +1,316 @@
+START 12/25/2026 22:21:54
+BEGIN expeditions6
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+OK70 expeditions6
+BEGIN atlas6
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",53],["wild",44],["lands",135],["royal",12],["wild",23],["lands",37],["royal",9],["wild",19],["lands",33]]
+OK70 atlas6
+BEGIN mysteries7
+PASS 48 solutions, 192 verdicts, 64 councils, 5 distinct epilogues, journey credit and 248 corrupt saves
+PASS five phone layouts, touch, resume and outcomes
+OK70 mysteries7
+BEGIN seasons5
+PASS seasons, placement, migration, invalid saves {
+  layouts: 800,
+  events: [ 160, 240, 120, 280 ],
+  seasons: 4,
+  shortcuts: 200
+}
+PASS touch, save, victory, build and return 0 [ 0, 1, 2 ]
+PASS touch, save, victory, build and return 7 [ 6, 4, 14 ]
+PASS touch, save, victory, build and return 6 [ 1, 0, 1, 1 ]
+PASS touch, save, victory, build and return 10 [ 17, 12, 7, 2 ]
+PASS solvability, evolving sites, career perks, early and late awards { boards: 720, returns: 120, stories: 2 }
+PASS 320x568 touch, Legend currents and sentry
+OK70 seasons5
+BEGIN campaign5
+PASS 8 eras, 45 skill pairs, 6 heirlooms, kit persistence, first recruit and verdict weights
+OK70 campaign5
+BEGIN ios43
+Prepared 116 local files and 13 embedded clips for iOS
+PASS iOS source assets, local audio, offline Chromium phone smoke, simulated checkpoint eviction, stale mirror and pause/resume. No native run.
+OK70 ios43
+BEGIN access43
+PASS mobile controls, 5 layouts, text, save, audio compressor
+OK70 access43
+BEGIN duels43
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+OK70 duels43
+BEGIN sound42
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+OK70 sound42
+BEGIN city42
+PASS 32 choices, 9 invalid saves, all cargo and merchant recipes, anti-replay and location checks
+PASS lantern and lock puzzle touch, mid-puzzle reload, district assignment
+PASS 12 layouts, campaign and trade touch, mid-case and mid-shipment reload
+OK70 city42
+BEGIN jobs41
+PASS 3 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+OK70 jobs41
+BEGIN fieldguide4
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+OK70 fieldguide4
+BEGIN gear4
+AssertionError [ERR_ASSERTION]: Try on from the rack
+
+0 !== 1
+
+    at D:\CrownvaleQA-Android\temp\stage70-1798230101206\tests\gear4.cjs:116:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+FAIL70 gear4
+BEGIN controls32
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+OK70 controls32
+BEGIN charts32
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+OK70 charts32
+BEGIN map31
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+OK70 map31
+BEGIN research31
+PASS 121 legacy save prefixes, both routes in 24 forks, 120 discoveries, costs, locked paths, duplicate protection and save restoration
+OK70 research31
+BEGIN consequences30
+{
+  stock: 54,
+  wood: 63,
+  steel: 12,
+  xp: 80,
+  label: 'Defeat\n' +
+    '×\n' +
+    'Briar wolf · Rend\n' +
+    '−1\n' +
+    'Briarwood\n' +
+    '3\n' +
+    '2\n' +
+    '1\n' +
+    'Return here to recover your pack\n' +
+    '\n' +
+    'Briarwood · 1 of 7 rooms explored\n' +
+    '\n' +
+    '0\n' +
+    'Level 2\n' +
+    '+80 XP\n' +
+    '+2\n' +
+    '+5\n' +
+    'Delivered to Crownvale\n' +
+    '9\n' +
+    '6\n' +
+    '1\n' +
+    '4\n' +
+    'Back to town'
+}
+PASS defeat cause, secured XP and steel, reload, canceled trip, one recovery, malformed saves, 15 return layouts
+OK70 consequences30
+BEGIN pack-map30
+360 36 []
+320 36 []
+740 36 []
+844 36 []
+PASS 144 recovery pins clear of names and screen edges, 12 pack previews
+OK70 pack-map30
+BEGIN camera30
+new [[390,"city","1.571","1.41"],[390,"plans","1.571","1.18"],[390,"paint","1.571","1.18"],[390,"move","-1.571","1.18"],[390,"streets","-1.571","1.18"],[390,"expand","1.571","1.18"],[390,"placement","1.571","1.18"],[844,"city","1.571","1.41"],[844,"plans","1.571","1.18"],[844,"paint","1.571","1.18"],[844,"move","-1.571","1.18"],[844,"streets","-1.571","1.18"],[844,"expand","1.571","1.18"],[844,"placement","1.571","1.18"]] []
+PASS two-touch pan, rotation, zoom and cancel in city, plans, style, move, streets, expansion and placement
+OK70 camera30
+BEGIN doors30
+entrance {
+  visible: 0,
+  names: [ 'Salvaged planks', 'Cut stone', 'Bread basket', 'track' ],
+  treeCount: 0,
+  unseen: 0,
+  spoils: false,
+  exits: 3
+}
+{
+  models: [
+    'timber',   'masonry',
+    'bread',    'grain',
+    'firewood', 'millstone',
+    'flour',    'coffer',
+    'tablet',   'crate',
+    'elixir',   'archive',
+    'ore',      'fish',
+    'silver',   'slag',
+    'armory'
+  ],
+  rooms: 28,
+  stock: 48,
+  forests: 2,
+  treasuries: 4,
+  secret: 'W'
+}
+PASS physical tap, joystick, resume, discovered map, indoor loot and forest
+OK70 doors30
+BEGIN ride29
+360 [{"key":"zone:0","total":18506,"average":19551,"draws":15,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":70209,"average":22121,"draws":22,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":44427,"average":20954,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45620,"average":18864,"draws":23,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":18382,"average":19415,"draws":14,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":69929,"average":18680,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":44251,"average":18907,"draws":23,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45237,"average":19533,"draws":23,"peak":1,"height":0.06,"drift":0}]
+PASS four atlas modes, two orientations, camera velocity, marker height, frustum clipping and route alignment
+OK70 ride29
+BEGIN hazards28
+{ checks: 1202, unsafe: 0, covered: 0 }
+OK70 hazards28
+BEGIN drops28
+{ briefs: 480, missingGoal: 0, loot: [] }
+PASS all 150 gear patterns in 672 first clears, duplicate dust, missing item, tier and claim guards
+OK70 drops28
+BEGIN hud28
+PASS map message, objective, gate, next floor and victory HUD
+OK70 hud28
+BEGIN perf28
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":24.5,"wild":77.3,"lands":79.1,"dungeon":66,"forest":65.7,"town":36,"tile":10.8},"heap":[{"round":2,"usedSize":7336348,"backingStorageSize":20401438,"nodes":607,"jsEventListeners":40},{"round":5,"usedSize":7461812,"backingStorageSize":20401438,"nodes":607,"jsEventListeners":40}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}
+OK70 perf28
+BEGIN pointer27
+Pointer faults []
+OK70 pointer27
+BEGIN edges27
+PASS 40 supplemental checks
+OK70 edges27
+BEGIN city27
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 84 []
+OK70 city27
+BEGIN render26
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+OK70 render26
+BEGIN cache26
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+OK70 cache26
+BEGIN town26
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+OK70 town26
+BEGIN arrival25
+Entrances 960 doors covering hero 0
+OK70 arrival25
+BEGIN scene25
+Scene ownership []
+OK70 scene25
+BEGIN city25
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+OK70 city25
+BEGIN rules
+PASS unique tablet solution, locked clues, relics, safe chest, legendary hunt and scaling
+PASS economy, invalid saves, timers, placement, combat, crafting, puzzles, ten chapters, final keep
+OK70 rules
+BEGIN oaths
+PASS four elite oaths, food cost, vault gate, damage failure, no healing, counter armor, single payouts
+OK70 oaths
+BEGIN empire
+PASS price floor, saves, research prerequisites and transaction validation
+OK70 empire
+BEGIN roads
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+OK70 roads
+BEGIN year
+[arc,keep,tech,steel left,wins] [[1,3,35,130,58],[2,3,36,372,116],[3,3,36,546,174],[4,4,48,811,232],[5,5,60,1028,290],[6,6,72,1035,348],[7,7,84,1113,406],[8,8,96,1214,464],[9,9,108,1065,522],[10,10,120,894,580],[11,11,120,779,638],[12,12,120,468,696]]
+casual 200 profiles 696 wins 1078 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.2
+builder 200 profiles 720 wins 1102 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.9
+explorer 200 profiles 768 wins 1150 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.4
+fighter 200 profiles 744 wins 1126 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.6
+optimizer 200 profiles 672 wins 1054 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.6
+PASS 1000 economic profiles to chapter 96, all research, 12th keep. Uses saga payouts, civic bonuses and market buys and assumes expedition success. No human duration claims.
+OK70 year
+BEGIN build24
+PASS touch masking, pending tools, street routing, camera, resource and reload safety
+OK70 build24
+BEGIN session24
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+OK70 session24
+BEGIN editor23
+PASS one build drawer, color, move, rotate, purchases, undo/redo, cancellation, roof selection, wall flags, working gates both axes and river crossing {
+  alive: true,
+  ends: [ -10, -1 ],
+  flags: [ [ 7, 12, false ], [ 7, 12, true ] ],
+  span: 10
+}
+OK70 editor23
+BEGIN world23
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+OK70 world23
+BEGIN editor22
+PASS model pixels, benefits, snap, blocked routes, walls, erase, undo, bridge, cancel, back, reload, 4 layouts
+OK70 editor22
+BEGIN resume22
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+OK70 resume22
+BEGIN frontiers
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+OK70 frontiers
+BEGIN hall21
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+OK70 hall21
+BEGIN sound21
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  ferry: 48,
+  seasonair: 36,
+  triumph: 8,
+  lament: 9,
+  coronation: 14,
+  glade: 38,
+  crypt: 34,
+  tide: 32,
+  peril: 21,
+  skirmish: 32,
+  warden: 36
+} signal, 3 bus mute, effects, save, scene and lifecycle
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS offline cache {
+  triumph: 8,
+  metal: 12,
+  lament: 9,
+  coronation: 14,
+  peril: 21,
+  valley: 36,
+  seasonair: 36,
+  tide: 32,
+  skirmish: 32,
+  crypt: 34,
+  ferry: 48,
+  warden: 36,
+  glade: 38
+} signal, 3 bus mute, effects, save, scene and lifecycle
+OK70 sound21
+BEGIN realm-ui
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+OK70 realm-ui
+BEGIN layout
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 119, 19, 16971 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+OK70 layout
+BEGIN touch-city
+PASS single tap on garden roof, canopy and base opens only its own panel
+OK70 touch-city
+FAILURES gear4

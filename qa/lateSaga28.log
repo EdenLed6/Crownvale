@@ -1,0 +1,26 @@
+crownvale-37a8d49f234e 3692725 bytes
+START {"book":11,"story":8,"win":672,"loot":150,"level":57,"steel":127,"wood":16334,"stone":29822,"health":1325,"power":329,"potion":0,"active":302,"storageOK":true}
+Route sagaLight:11:0 4246 ms
+Progress 97 45 r15 escort 2 Reach the fire 2/2 1325
+WIN {"id":"sagaVow:11:0","elapsed":148,"seconds":145,"floors":3,"rooms":21,"tag":"escort","end":"fight","hp":1325,"book":11,"story":8,"win":673,"loot":150,"level":57,"steel":139,"wood":16573,"stone":30062,"health":1329,"power":329,"potion":0,"active":448,"storageOK":true}
+Route sagaLight:0:1 2072 ms
+WIN {"id":"sagaVow:0:1","elapsed":228,"seconds":79,"floors":3,"rooms":15,"tag":"elite","end":"fight","hp":1329,"book":11,"story":8,"win":674,"loot":150,"level":57,"steel":141,"wood":16694,"stone":30184,"health":1329,"power":330,"potion":0,"active":527,"storageOK":true}
+RESTORED 229 2
+Route sagaLight:7:2 3070 ms
+Progress 277 45 entry puzzle 2 North · Defeat the sentinel 1329
+WIN {"id":"sagaVow:7:2","elapsed":338,"seconds":109,"floors":3,"rooms":24,"tag":"puzzle","end":"fight","hp":1329,"book":11,"story":8,"win":675,"loot":150,"level":57,"steel":149,"wood":16867,"stone":30357,"health":1329,"power":330,"potion":0,"active":637,"storageOK":true}
+Route sagaLight:4:3 2073 ms
+Progress 394 45 lair chest 1 Open the treasury 1273
+WIN {"id":"sagaVow:4:3","elapsed":469,"seconds":130,"floors":3,"rooms":43,"tag":"guard","end":"fight","hp":1315,"book":11,"story":8,"win":676,"loot":150,"level":57,"steel":155,"wood":17009,"stone":30500,"health":1329,"power":330,"potion":0,"active":768,"storageOK":true}
+RESTORED 470 4
+Route sagaLight:8:0 3092 ms
+Progress 573 45 r17 camp 1 North · Trace the escape 1205
+WIN {"id":"sagaVow:8:0","elapsed":656,"seconds":186,"floors":3,"rooms":40,"tag":"escort","end":"fight","hp":1267,"book":11,"story":8,"win":677,"loot":150,"level":57,"steel":160,"wood":17190,"stone":30681,"health":1333,"power":330,"potion":0,"active":954,"storageOK":true}
+Route sagaLight:3:1 2065 ms
+Progress 744 45 lair guard 1 Counter after a timed dodge 1333
+WIN {"id":"sagaVow:3:1","elapsed":835,"seconds":179,"floors":3,"rooms":32,"tag":"hunt","end":"fight","hp":1333,"book":11,"story":8,"win":678,"loot":150,"level":57,"steel":164,"wood":17324,"stone":30815,"health":1333,"power":331,"potion":0,"active":1133,"storageOK":true}
+RESTORED 836 6
+Route sagaLight:6:2 3081 ms
+Progress 907 45 lair puzzle 1 Crossing secured · Choose a road 1333
+WIN {"id":"sagaVow:6:2","elapsed":966,"seconds":129,"floors":3,"rooms":31,"tag":"chest","end":"fight","hp":1333,"book":11,"story":8,"win":679,"loot":150,"level":57,"steel":170,"wood":17483,"stone":30974,"health":1333,"power":331,"potion":0,"active":1263,"storageOK":true}
+PASS {"elapsed":966,"wins":7,"losses":0,"stages":21,"rooms":206,"battles":162,"dodges":399,"taps":683,"puzzles":11,"upgrades":0,"book":11,"story":8,"win":679,"loot":150,"level":57,"steel":170,"wood":17483,"stone":30974,"health":1333,"power":331,"potion":0,"active":1263,"storageOK":true}

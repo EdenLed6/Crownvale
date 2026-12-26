@@ -1,0 +1,114 @@
+{
+  "text": "Craft\n×\nReady\nAll\nSupplies\nArms\nArmor\nTrinkets\nField medicine\nAlchemist\n+1\n☆\nField medicine 1\n+1 red tonic\nAlchemist\nResearch · Warcraft / Field tents\nFood\n24/6\nTimber\n54/3\n1\n5\nMax 0\nPin\nBuild Alchemist · Industry",
+  "rect": [
+    748,
+    748
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "",
+      228,
+      48,
+      82,
+      "Find item or building"
+    ],
+    [
+      "catalog:ready",
+      81,
+      48,
+      82,
+      null
+    ],
+    [
+      "catalog:filter-0",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-1",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-2",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-3",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-4",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:pick-r64",
+      71,
+      48,
+      230,
+      "Field medicine 1 · +1 red tonic · Build Alchemist · Industry"
+    ],
+    [
+      "☆",
+      48,
+      48,
+      513,
+      "Favorite Field medicine 1"
+    ],
+    [
+      "1",
+      48,
+      48,
+      645,
+      null
+    ],
+    [
+      "5",
+      48,
+      48,
+      645,
+      null
+    ],
+    [
+      "Max 0",
+      56,
+      48,
+      645,
+      null
+    ],
+    [
+      "Pin",
+      60,
+      48,
+      645,
+      "Pin project"
+    ],
+    [
+      "catalog:make-r64",
+      298,
+      48,
+      697,
+      null
+    ]
+  ]
+}

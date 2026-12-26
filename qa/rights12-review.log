@@ -1,0 +1,20 @@
+PASS feature.svg SVG 79894 bytes
+PASS feature.png 1024x500 24-bit sRGB 868024 bytes
+PASS icon.png 512x512 32-bit sRGB 474152 bytes
+PASS ../web/icon.png 512x512 32-bit sRGB 474152 bytes
+PASS ../web/small.png 192x192 32-bit sRGB 88108 bytes
+PASS asset inventory, upstream digests and complete bundled notices {
+  assets: 165,
+  dependencies: 3,
+  notices: 3,
+  tracks: 16,
+  likelyMatches: 15
+}
+Unmatched tracks [ 'seasonair.mp3' ] Unused source candidates [ 'music-36s-1579c1d8f749.wav', 'music-7s-ea43193d8ae8.wav' ]
+PASS local report references 45 external URL syntax 46
+PASS exact expected gaps and archived screenshot counts
+PASS declined unrelated asset directory
+PASS policy text, layout 320 568
+PASS policy text, layout 390 844
+PASS policy text, layout 844 390
+PASS no external page requests

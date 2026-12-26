@@ -1,0 +1,191 @@
+{
+  "text": "‹\nHero\n×\nRelics · Kit 1\nAntler clasp I\n×\nWisp lantern II\n×\nStag\n✓ Always\n+16 life\nCounter\nHeal 6% below half HP\nWin in Frontiers · Rank I / II / III at risk 1 / 3 / 5\nStag · +16 life\nor Heal 6% below half HP on counter\nAntler clasp I\nAlderfall\n+6 Stamina\n✓\nWisp lantern II\nWitchlight\n+1 Stamina/s\n✓\nTempest · +4 attack\nor +35% at 3 m or more on counter\nGlacier pin\nHigh Rime\n+0.05s Parry window\nCinder seal\nKilnheart\n+8% Counter\nWayfarer · +12 stamina\nor Reset dodge on counter\nDawn mirror\nRed Salt\n+0.18 m Reach\nReed crown\nMirewatch\n+1 HP on kill\nHarbour · -5% damage taken\nor Ward for 2s on counter\nFoam pearl\nGullscar\n-2% Damage taken\nShaft lamp\nDeepmark\n+6% Charge\nAurora · -10% art cost\nor Art timers -1.5s on counter\nQuartz eye\nPrism Deep\n-4% Art cost\nMason knot\nOld Vey\n+0.3s Buff duration\nRaven · +4 life per kill\nor Slow nearby foes for 3s on counter\nRook quill\nRook Camp\n+6% vs wounded\nBell shard\nQuiet Halls\n+4 Stamina on kill\nVanguard · +0.45 m reach\nor +30% within 2 m on counter\nGate medal\nLion Rampart\n+6% vs elites\nWind braid\nGolden Run\n-4% Art cooldown\nMonsoon · +2 stamina/s\nor Recover 20 stamina on counter\nRiver bead\nStillwater\n+0.6 Stamina/s\nStorm feather\nSkyreach\n+7 Stamina\nThistle · +20% counter\nor Guard for 0.8s on counter\nRose thorn\nBriar Rose\n+8% ATK below half HP\nDusk banner\nBroken Host\n+0.04s Parry window\nSovereign · +12% vs elites\nor +45% vs foes below 30% HP on counter\nTitan tooth\nColossus\n+10% Counter\nSunken diadem\nHollow Crown\n+7% vs elites",
+  "rect": [
+    748,
+    1874
+  ],
+  "buttons": [
+    [
+      "hr:back",
+      44,
+      44,
+      26,
+      "Back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      24,
+      "Close"
+    ],
+    [
+      "hr:relic:0",
+      148,
+      55,
+      131,
+      "Remove Antler clasp"
+    ],
+    [
+      "hr:relic:1",
+      148,
+      55,
+      131,
+      "Remove Wisp lantern"
+    ],
+    [
+      "bond43:passive",
+      143,
+      61,
+      220,
+      null
+    ],
+    [
+      "bond43:counter",
+      143,
+      61,
+      220,
+      null
+    ],
+    [
+      "hr:relic:0",
+      302,
+      51,
+      354,
+      "Antler clasp · Alderfall · +6 Stamina"
+    ],
+    [
+      "hr:relic:1",
+      302,
+      51,
+      409,
+      "Wisp lantern · Witchlight · +1 Stamina/s"
+    ],
+    [
+      "hr:relic:2",
+      302,
+      51,
+      511,
+      "Glacier pin · High Rime · +0.05s Parry window"
+    ],
+    [
+      "hr:relic:3",
+      302,
+      51,
+      566,
+      "Cinder seal · Kilnheart · +8% Counter"
+    ],
+    [
+      "hr:relic:4",
+      302,
+      51,
+      667,
+      "Dawn mirror · Red Salt · +0.18 m Reach"
+    ],
+    [
+      "hr:relic:5",
+      302,
+      51,
+      722,
+      "Reed crown · Mirewatch · +1 HP on kill"
+    ],
+    [
+      "hr:relic:6",
+      302,
+      51,
+      823,
+      "Foam pearl · Gullscar · -2% Damage taken"
+    ],
+    [
+      "hr:relic:7",
+      302,
+      51,
+      878,
+      "Shaft lamp · Deepmark · +6% Charge"
+    ],
+    [
+      "hr:relic:8",
+      302,
+      51,
+      980,
+      "Quartz eye · Prism Deep · -4% Art cost"
+    ],
+    [
+      "hr:relic:9",
+      302,
+      51,
+      1035,
+      "Mason knot · Old Vey · +0.3s Buff duration"
+    ],
+    [
+      "hr:relic:10",
+      302,
+      51,
+      1136,
+      "Rook quill · Rook Camp · +6% vs wounded"
+    ],
+    [
+      "hr:relic:11",
+      302,
+      51,
+      1191,
+      "Bell shard · Quiet Halls · +4 Stamina on kill"
+    ],
+    [
+      "hr:relic:12",
+      302,
+      51,
+      1293,
+      "Gate medal · Lion Rampart · +6% vs elites"
+    ],
+    [
+      "hr:relic:13",
+      302,
+      51,
+      1348,
+      "Wind braid · Golden Run · -4% Art cooldown"
+    ],
+    [
+      "hr:relic:14",
+      302,
+      51,
+      1449,
+      "River bead · Stillwater · +0.6 Stamina/s"
+    ],
+    [
+      "hr:relic:15",
+      302,
+      51,
+      1504,
+      "Storm feather · Skyreach · +7 Stamina"
+    ],
+    [
+      "hr:relic:16",
+      302,
+      51,
+      1606,
+      "Rose thorn · Briar Rose · +8% ATK below half HP"
+    ],
+    [
+      "hr:relic:17",
+      302,
+      51,
+      1661,
+      "Dusk banner · Broken Host · +0.04s Parry window"
+    ],
+    [
+      "hr:relic:18",
+      302,
+      51,
+      1762,
+      "Titan tooth · Colossus · +10% Counter"
+    ],
+    [
+      "hr:relic:19",
+      302,
+      51,
+      1817,
+      "Sunken diadem · Hollow Crown · +7% vs elites"
+    ]
+  ]
+}

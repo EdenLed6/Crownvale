@@ -1,0 +1,302 @@
+
+BEGIN outdoor 2026-12-26T03:04:59.483Z
+wood 12 scout treeheart 3 -1.6 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.8 13.4
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.7 -9.1
+dunes 24 scout obelisk 3 9.4 -2.1
+PASS dunes 80 percent charted, completion and reload
+
+PASS outdoor 2026-12-26T03:06:03.568Z
+
+BEGIN lantern24 2026-12-26T03:06:03.568Z
+PASS lit beacon remains visible after reload, spent, hidden outside fog
+
+PASS lantern24 2026-12-26T03:06:06.570Z
+
+BEGIN management24 2026-12-26T03:06:06.570Z
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+
+PASS management24 2026-12-26T03:06:10.496Z
+
+BEGIN hero-balance 2026-12-26T03:06:10.497Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-26T03:06:14.816Z
+
+BEGIN city25 2026-12-26T03:06:14.816Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-26T03:06:18.476Z
+
+BEGIN maps25 2026-12-26T03:06:18.477Z
+[]
+
+PASS maps25 2026-12-26T03:06:24.198Z
+
+BEGIN input25 2026-12-26T03:06:24.198Z
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+
+PASS input25 2026-12-26T03:06:26.545Z
+
+BEGIN combat26 2026-12-26T03:06:26.545Z
+Combat checks 74 []
+
+PASS combat26 2026-12-26T03:06:27.999Z
+
+BEGIN wild26 2026-12-26T03:06:27.999Z
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+
+PASS wild26 2026-12-26T03:06:31.936Z
+
+BEGIN durable26 2026-12-26T03:06:31.937Z
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+
+PASS durable26 2026-12-26T03:06:34.184Z
+
+BEGIN hero27 2026-12-26T03:06:34.184Z
+Combat and vaults { checks: 874, failures: [] }
+
+PASS hero27 2026-12-26T03:06:36.247Z
+
+BEGIN play27 2026-12-26T03:06:36.247Z
+{ issues: [], checks: 60 }
+
+PASS play27 2026-12-26T03:06:39.210Z
+
+BEGIN perf28 2026-12-26T03:06:39.211Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":24.3,"wild":45,"lands":76.6,"dungeon":78.9,"forest":82.9,"town":44.5,"tile":10.8},"heap":[{"round":2,"usedSize":7776688,"backingStorageSize":20636357,"nodes":668,"jsEventListeners":60},{"round":5,"usedSize":8324216,"backingStorageSize":20636357,"nodes":668,"jsEventListeners":60}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-26T03:06:44.039Z
+
+BEGIN hazards28 2026-12-26T03:06:44.039Z
+{ checks: 1202, unsafe: 0, covered: 0 }
+
+PASS hazards28 2026-12-26T03:06:44.267Z
+
+BEGIN travel-load29 2026-12-26T03:06:44.267Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-26T03:06:46.900Z
+
+BEGIN flicker29 2026-12-26T03:06:46.900Z
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":1,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":3,"checked":789655}]
+
+PASS flicker29 2026-12-26T03:06:48.956Z
+
+BEGIN hunt29 2026-12-26T03:06:48.957Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2829499999999974,
+    mesh: 1.2829499999999974,
+    ring: 1.2829499999999974,
+    shadow: 1.2829499999999974,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3792499999999999,
+    mesh: 1.3792499999999999,
+    ring: 1.3792499999999999,
+    shadow: 1.3792499999999999,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-26T03:07:00.962Z
+
+BEGIN research31-ui 2026-12-26T03:07:00.962Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-26T03:07:04.601Z
+
+BEGIN map31 2026-12-26T03:07:04.601Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-26T03:07:09.663Z
+
+BEGIN gather32 2026-12-26T03:07:09.663Z
+PASS auto gather { checks: 248, steps: 301, routes: 688, blocked: 0 }
+
+PASS gather32 2026-12-26T03:07:12.434Z
+
+BEGIN hud32 2026-12-26T03:07:12.435Z
+HUD layouts 60 []
+
+PASS hud32 2026-12-26T03:07:17.453Z
+
+BEGIN atlas4 2026-12-26T03:07:17.453Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 180 controls
+
+PASS atlas4 2026-12-26T03:07:20.868Z
+
+BEGIN sites41 2026-12-26T03:07:20.868Z
+{
+  sources: [
+    'firewood/millstone/flour/coffer',
+    'crate/tablet/elixir/archive',
+    'timber/silver/bread/coffer',
+    'firewood/slag/fish/armory'
+  ],
+  terrain: [ 64, 64, 64, 64 ],
+  awards: [
+    [ 0, 'food', 0, 0, ' · Rye' ],
+    [ 1, 'food', 1, 0, ' · +1 tonic' ],
+    [ 2, 'stone', 0, 2, ' · Silver +2 gold' ],
+    [ 3, 'stone', 0, 0, ' · Fuel +3 wood' ]
+  ],
+  patterns: 32,
+  reserves: [ 'food', 'gold', 'stone', 'wood' ]
+}
+PASS site stock, real rewards, 10 mobile views
+
+PASS sites41 2026-12-26T03:07:23.863Z
+
+BEGIN jobs41 2026-12-26T03:07:23.864Z
+PASS 3 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+
+PASS jobs41 2026-12-26T03:07:27.728Z
+
+BEGIN combat42 2026-12-26T03:07:27.728Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-26T03:07:32.316Z
+
+BEGIN people43 2026-12-26T03:07:32.317Z
+PASS town pair services, mobile controls, persistence, active rewards { pairs: 6, invalid: 9 }
+
+PASS people43 2026-12-26T03:07:35.099Z
+
+BEGIN frontier43 2026-12-26T03:07:35.099Z
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27532, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors
+
+PASS frontier43 2026-12-26T03:07:50.242Z
+
+BEGIN missions8 2026-12-26T03:07:50.242Z
+missions8 OK 400
+
+PASS missions8 2026-12-26T03:08:03.838Z
+
+BEGIN route91 2026-12-26T03:08:03.839Z
+Route audit {"runs":162,"ticks":192860,"transitions":190,"hits":416,"fallen":85,"why":{"handoff":22,"Scouted · Your turn":50,"death":85,"No safe trail":4,"No safe approach":1},"notes":[{"w":2,"id":20,"n":180,"stuck":0,"hp":18,"msg":"No safe approach","cell":590}],"faults":[]}
+PASS alternate weapons through four dungeons, three wildlands and twenty frontiers
+
+PASS route91 2026-12-26T03:08:21.040Z
+
+BEGIN branches10 2026-12-26T03:08:21.040Z
+PASS 128 route choices, four fork states, persistence, conditional ore, varied lead
+
+PASS branches10 2026-12-26T03:08:22.408Z
+
+BEGIN economy10 2026-12-26T03:08:22.408Z
+PASS catalog relaunch, exact favorites, project, bounded batch, stale and repeated payment, stores, seven-unit placement, supply, capped trade forecast
+
+PASS economy10 2026-12-26T03:08:28.861Z
+
+BEGIN battle10-wall 2026-12-26T03:08:28.861Z
+{
+  through: 0,
+  incoming: 0,
+  runs: [
+    { mode: 'held', leaked: false, around: true, hit: true, steps: 4 },
+    { mode: 'auto', leaked: false, around: true, hit: true, steps: 5 }
+  ]
+}
+
+PASS battle10-wall 2026-12-26T03:08:35.991Z
+
+BEGIN work11 2026-12-26T03:08:35.991Z
+PASS 128 new field decisions, simultaneous imports and stale workshop quotes
+
+PASS work11 2026-12-26T03:08:37.517Z
+
+BEGIN combat11 2026-12-26T03:08:37.517Z
+PASS bow and staff impact occlusion, counterplay and missed opportunities [
+  [ false, 'brew', false ],
+  [ false, 'rock', false ],
+  [ false, 'fire', false ],
+  [ false, 'axe', false ],
+  [ true, 'brew', true ],
+  [ true, 'rock', true ],
+  [ true, 'fire', true ],
+  [ true, 'axe', true ]
+]
+
+PASS combat11 2026-12-26T03:08:39.240Z
+
+BEGIN story11 2026-12-26T03:08:39.240Z
+PASS 300 investigation routes, five mechanics, two lasting verdicts, save safety, malformed data and duplicate protection
+
+PASS story11 2026-12-26T03:08:46.679Z

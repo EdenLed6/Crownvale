@@ -1,0 +1,5 @@
+{"policy":"skip","wins":672,"stages":1054,"doors":11574,"units":83573,"puzzles":287,"foes":4394,"interactions":2302,"events":0,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":40,"minPairsIn20":9}
+{"policy":"first","wins":672,"stages":1054,"doors":11157,"units":80767,"puzzles":418,"foes":4127,"interactions":2301,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+{"policy":"second","wins":672,"stages":1054,"doors":11579,"units":82483,"puzzles":310,"foes":4492,"interactions":2126,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+{"policy":"mix","wins":672,"stages":1054,"doors":11351,"units":81471,"puzzles":367,"foes":4301,"interactions":2213,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+PASS four complete ideal routes. Uses instant wins and puzzle answers. Units are straight-line distances between target and door nodes, excluding combat.

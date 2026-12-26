@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: Missing continuous painted terrain
+    at .\tests\atlas4.cjs:15:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

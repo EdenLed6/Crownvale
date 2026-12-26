@@ -1,0 +1,16 @@
+PASS 24 histories, 144 milestones, 18 challenge variants, save validation, shared skills, all three powers
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Companions heading wraps
+    at .\tests\bonds13.cjs:90:4 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

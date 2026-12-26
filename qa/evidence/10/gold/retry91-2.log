@@ -1,0 +1,30 @@
+
+BEGIN gestures27 2026-12-26T01:54:06.714Z
+Gesture faults []
+
+PASS gestures27 2026-12-26T01:54:09.661Z
+
+BEGIN returns10 2026-12-26T01:54:09.662Z
+PASS saved trip before return, audit privacy, 100 changing route recommendations
+
+PASS returns10 2026-12-26T01:54:11.997Z
+
+BEGIN sagas-ui 2026-12-26T01:54:11.997Z
+[] {"modal":"‹\nParty\n×\nSaga companions · 0/2\nOpen seat\nOpen seat\n\nTwo errands recruit a companion. Seated allies help automatically on Saga missions.\n\nRoster\nUna · Forager\n+4 base timber · Errands 0/2\nCourt votes","cue":null,"save":true}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.tap: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-do="sagas"]:visible').last()[22m
+
+    at tap (D:\CrownvaleQA-Android\temp\qa10\gold\tests\sagas-ui.cjs:8:123)
+    at D:\CrownvaleQA-Android\temp\qa10\gold\tests\sagas-ui.cjs:19:9 {
+  log: [ `  - waiting for locator('[data-do="sagas"]:visible').last()` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
+
+FAIL sagas-ui 2026-12-26T01:54:26.246Z

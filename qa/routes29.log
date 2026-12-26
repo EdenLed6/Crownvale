@@ -1,0 +1,15 @@
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999983930646718
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999408361300229
+}
+PASS walking, riding, camera and culling across all routes

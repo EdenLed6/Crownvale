@@ -1,0 +1,13 @@
+BEGIN mirror4
+PASS cold blank readback recovered and ordinary hero rendered
+OK4 mirror4
+BEGIN gear4
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+OK4 gear4
+BEGIN kit21
+PASS compact slots, selection and query restoration, compare, equip, talent focus and narrow layouts
+PASS tactical mix, parry, flank and warning spacing
+OK4 kit21
+BEGIN combat42
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+OK4 combat42

@@ -1,0 +1,19 @@
+PASS [
+  'early watch refusal',
+  'direct invalid launch',
+  'missing terrain',
+  'field',
+  'missing field victory',
+  'stale contract',
+  'launch',
+  'watch rule visible',
+  'corrupt victory',
+  'last bell',
+  'beast alarm',
+  'one alarm',
+  'hunt shortcut',
+  'scouting',
+  'bad sky',
+  'loose supplies',
+  'incorrect shrine'
+]

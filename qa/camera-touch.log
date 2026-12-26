@@ -1,0 +1,9 @@
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+PASS single tap on garden roof, canopy and base opens only its own panel
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 56, 23, 197632 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+PASS four puzzle boards, hints, edits, conflicts, sky rotations, touch sizes, reduced motion and keyboard focus
+PASS quest deep links, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration

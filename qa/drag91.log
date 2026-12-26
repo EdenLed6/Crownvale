@@ -1,0 +1,2 @@
+{"i":0,"a":[0,[["pointerdown",143,1],["gotpointercapture",171,1],["pointermove",171,1],["release"],["lostpointercapture",183,0],["pointermove",183,0]]],"after":[0,[["pointerdown",143,1],["gotpointercapture",171,1],["pointermove",171,1],["release"],["lostpointercapture",183,0],["pointermove",183,0],["pointermove",179,0]]]}
+{ pending: 0, stale: 0 }

@@ -1,0 +1,235 @@
+
+BEGIN flows 2026-12-26T02:04:26.100Z
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+
+PASS flows 2026-12-26T02:04:41.765Z
+
+BEGIN sagas-ui 2026-12-26T02:04:41.765Z
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+
+PASS sagas-ui 2026-12-26T02:05:14.789Z
+
+BEGIN target21 2026-12-26T02:05:14.790Z
+PASS pin, reload, supplies, expedition return, upgrade, study, unpin, completed levels, deletion and invalid imports
+
+PASS target21 2026-12-26T02:05:22.466Z
+
+BEGIN frontiers 2026-12-26T02:05:22.467Z
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+
+PASS frontiers 2026-12-26T02:05:28.206Z
+
+BEGIN travel22 2026-12-26T02:05:28.207Z
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+
+PASS travel22 2026-12-26T02:05:40.218Z
+
+BEGIN expanse23 2026-12-26T02:05:40.218Z
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+
+PASS expanse23 2026-12-26T02:05:56.394Z
+
+BEGIN build24 2026-12-26T02:05:56.394Z
+PASS touch masking, pending tools, street routing, camera, resource and reload safety
+
+PASS build24 2026-12-26T02:06:02.105Z
+
+BEGIN hero 2026-12-26T02:06:02.105Z
+PASS 150 patterns, eight slots, six weapon families, delayed hits, three kits, 90 talents, 14 arts, 36 foe types, 18 elites, 12 lords, reward and save checks
+
+PASS hero 2026-12-26T02:06:02.215Z
+
+BEGIN sagas 2026-12-26T02:06:02.215Z
+PASS 10000 reachable expeditions 10000 layouts, 8..24 rooms, 10 goals
+PASS 672 first clears, 1054 wings, 96 chapters, ending, migration, hero loot, 4 endings, optional wagers, stage restore, repeat safeguards. Navigation simulation substitutes combat wins and puzzle solutions.
+
+PASS sagas 2026-12-26T02:06:04.364Z
+
+BEGIN menus25 2026-12-26T02:06:04.364Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2026-12-26T02:06:12.155Z
+
+BEGIN sweep25 2026-12-26T02:06:12.156Z
+360 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+640 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+
+PASS sweep25 2026-12-26T02:06:34.023Z
+
+BEGIN context26 2026-12-26T02:06:34.024Z
+GPU loss and restoration with resize []
+
+PASS context26 2026-12-26T02:06:37.773Z
+
+BEGIN edges27 2026-12-26T02:06:37.774Z
+PASS 40 supplemental checks
+
+PASS edges27 2026-12-26T02:06:41.362Z
+
+BEGIN restore27 2026-12-26T02:06:41.363Z
+Recovery faults []
+
+PASS restore27 2026-12-26T02:06:43.983Z
+
+BEGIN progress28 2026-12-26T02:06:43.983Z
+{"contracts":480,"briefs":480,"titles":480,"chapter2Available":40}
+{"profile":"direct","fields":0,"unique":672,"losses":0,"retriesWon":0,"lostStages":0,"tonics":0,"marketOrders":0,"upgrades":19,"reloads":108,"largestSave":11590,"plates":876,"floors":1054,"puzzles":287,"doors":10591,"foes":4405,"elite":532,"armored":172,"repeated":29,"finishRepeats":193,"contractRepeats":0,"extra":0,"maxSupplyReplays":0,"missing":{},"snapshots":[{"arc":1,"keep":3,"research":35,"gear":19,"level":16,"hp":313,"power":75,"replays":0,"stock":[6875,5124,2978,2944,126],"medianHits":42,"p95Hits":111},{"arc":2,"keep":3,"research":36,"gear":30,"level":22,"hp":343,"power":87,"replays":0,"stock":[12389,9425,5842,7062,386],"medianHits":94,"p95Hits":218},{"arc":3,"keep":3,"research":36,"gear":48,"level":27,"hp":382,"power":100,"replays":0,"stock":[18687,14561,9168,11968,646],"medianHits":106,"p95Hits":252},{"arc":4,"keep":4,"research":48,"gear":60,"level":30,"hp":414,"power":107,"replays":0,"stock":[26364,20782,13221,17453,1055],"medianHits":92,"p95Hits":317},{"arc":5,"keep":5,"research":60,"gear":79,"level":34,"hp":491,"power":127,"replays":0,"stock":[34730,28068,18010,24593,1534],"medianHits":125,"p95Hits":297},{"arc":6,"keep":6,"research":60,"gear":90,"level":37,"hp":511,"power":135,"replays":0,"stock":[45840,37555,24463,32833,1967],"medianHits":151,"p95Hits":301},{"arc":7,"keep":7,"research":60,"gear":90,"level":40,"hp":540,"power":141,"replays":0,"stock":[59359,49608,32439,43505,2665],"medianHits":123,"p95Hits":268},{"arc":8,"keep":8,"research":60,"gear":109,"level":42,"hp":577,"power":150,"replays":0,"stock":[76081,64480,42069,56295,3567],"medianHits":118,"p95Hits":380},{"arc":9,"keep":9,"research":60,"gear":120,"level":45,"hp":597,"power":156,"replays":0,"stock":[95816,82286,53587,70041,4471],"medianHits":142,"p95Hits":307},{"arc":10,"keep":10,"research":60,"gear":120,"level":47,"hp":612,"power":160,"replays":0,"stock":[119385,103798,67224,86537,5633],"medianHits":163,"p95Hits":427},{"arc":11,"keep":11,"research":60,"gear":139,"level":50,"hp":668,"power":175,"replays":0,"stock":[147053,129356,83172,106455,7161],"medianHits":177,"p95Hits":416},{"arc":12,"keep":11,"research":60,"gear":150,"level":52,"hp":678,"power":179,"replays":0,"stock":[180875,160742,102388,129350,9045],"medianHits":153,"p95Hits":512}],"shapeCount":184,"stageMinutesNeeded":14.57,"projectedHours":[22,66,132,264]}
+{"profile":"builder","fields":0,"unique":696,"losses":114,"retriesWon":94,"lostStages":35,"tonics":104,"marketOrders":34,"upgrades":404,"reloads":108,"largestSave":11881,"plates":918,"floors":1113,"puzzles":304,"doors":11300,"foes":4725,"elite":568,"armored":187,"repeated":60,"finishRepeats":219,"contractRepeats":0,"extra":0,"maxSupplyReplays":0,"missing":{},"snapshots":[{"arc":1,"keep":3,"research":35,"gear":20,"level":18,"hp":393,"power":95,"replays":0,"stock":[390,5,152,938,8],"medianHits":43,"p95Hits":98},{"arc":2,"keep":3,"research":36,"gear":30,"level":23,"hp":418,"power":105,"replays":0,"stock":[6676,5154,3625,6158,276],"medianHits":75,"p95Hits":214},{"arc":3,"keep":3,"research":36,"gear":49,"level":28,"hp":457,"power":118,"replays":0,"stock":[13784,11166,7583,12149,544],"medianHits":81,"p95Hits":220},{"arc":4,"keep":4,"research":48,"gear":60,"level":32,"hp":538,"power":138,"replays":0,"stock":[16172,13185,9629,17182,806],"medianHits":88,"p95Hits":270},{"arc":5,"keep":5,"research":60,"gear":79,"level":36,"hp":641,"power":163,"replays":0,"stock":[14889,12615,10575,22683,1018],"medianHits":103,"p95Hits":228},{"arc":6,"keep":6,"research":72,"gear":90,"level":39,"hp":717,"power":193,"replays":0,"stock":[13885,12412,13655,29266,1020],"medianHits":100,"p95Hits":249},{"arc":7,"keep":7,"research":84,"gear":90,"level":42,"hp":856,"power":213,"replays":0,"stock":[11852,11836,17144,38168,1091],"medianHits":80,"p95Hits":202},{"arc":8,"keep":8,"research":96,"gear":109,"level":45,"hp":965,"power":238,"replays":0,"stock":[12504,14016,22804,50091,1185],"medianHits":83,"p95Hits":245},{"arc":9,"keep":9,"research":108,"gear":120,"level":48,"hp":1052,"power":258,"replays":0,"stock":[13449,17126,29765,62899,1027],"medianHits":86,"p95Hits":245},{"arc":10,"keep":10,"research":120,"gear":120,"level":51,"hp":1139,"power":278,"replays":0,"stock":[15656,21760,38373,78236,847],"medianHits":92,"p95Hits":264},{"arc":11,"keep":11,"research":120,"gear":139,"level":53,"hp":1245,"power":308,"replays":0,"stock":[19292,28444,48824,98246,721],"medianHits":115,"p95Hits":280},{"arc":12,"keep":12,"research":120,"gear":150,"level":56,"hp":1320,"power":327,"replays":0,"stock":[23200,35968,60732,120401,397],"medianHits":95,"p95Hits":284}],"shapeCount":190,"stageMinutesNeeded":13.13,"projectedHours":[24,73,146,293]}
+{"profile":"collector","fields":0,"unique":768,"losses":339,"retriesWon":232,"lostStages":80,"tonics":300,"marketOrders":1,"upgrades":404,"reloads":108,"largestSave":12080,"plates":1062,"floors":1230,"puzzles":339,"doors":12390,"foes":5178,"elite":612,"armored":204,"repeated":90,"finishRepeats":253,"contractRepeats":0,"extra":0,"maxSupplyReplays":0,"missing":{},"snapshots":[{"arc":1,"keep":3,"research":36,"gear":22,"level":18,"hp":393,"power":95,"replays":0,"stock":[846,5,368,1325,20],"medianHits":42,"p95Hits":105},{"arc":2,"keep":3,"research":36,"gear":30,"level":24,"hp":423,"power":107,"replays":0,"stock":[7768,5682,4128,7156,312],"medianHits":77,"p95Hits":182},{"arc":3,"keep":3,"research":36,"gear":51,"level":29,"hp":462,"power":120,"replays":0,"stock":[15584,12348,8417,13933,604],"medianHits":81,"p95Hits":261},{"arc":4,"keep":4,"research":48,"gear":60,"level":34,"hp":548,"power":142,"replays":0,"stock":[18866,15123,10893,19627,908],"medianHits":93,"p95Hits":267},{"arc":5,"keep":5,"research":60,"gear":81,"level":38,"hp":651,"power":167,"replays":0,"stock":[18693,15585,12405,26009,1174],"medianHits":101,"p95Hits":215},{"arc":6,"keep":6,"research":72,"gear":90,"level":41,"hp":727,"power":197,"replays":0,"stock":[19105,16642,16337,33890,1224],"medianHits":95,"p95Hits":275},{"arc":7,"keep":7,"research":84,"gear":90,"level":45,"hp":871,"power":219,"replays":0,"stock":[18806,17620,21000,44499,1373],"medianHits":77,"p95Hits":225},{"arc":8,"keep":8,"research":96,"gear":111,"level":48,"hp":980,"power":244,"replays":0,"stock":[21552,21720,28104,58179,1569],"medianHits":76,"p95Hits":247},{"arc":9,"keep":9,"research":108,"gear":120,"level":50,"hp":1062,"power":262,"replays":0,"stock":[25017,27026,36826,72877,1513],"medianHits":84,"p95Hits":218},{"arc":10,"keep":10,"research":120,"gear":120,"level":53,"hp":1149,"power":282,"replays":0,"stock":[30110,34345,47542,90790,1465],"medianHits":91,"p95Hits":269},{"arc":11,"keep":11,"research":120,"gear":141,"level":56,"hp":1274,"power":310,"replays":0,"stock":[37208,44275,60369,113653,1513],"medianHits":111,"p95Hits":243},{"arc":12,"keep":12,"research":120,"gear":150,"level":58,"hp":1344,"power":327,"replays":0,"stock":[45094,55567,74994,138929,1387],"medianHits":97,"p95Hits":232}],"shapeCount":202,"stageMinutesNeeded":10.98,"projectedHours":[29,87,175,350]}
+PASS projected outcomes only. Fights and gate puzzles resolved by fixture. Losses and timing are assumptions.
+
+PASS progress28 2026-12-26T02:06:45.821Z
+
+BEGIN hud28 2026-12-26T02:06:45.821Z
+PASS map message, objective, gate, next floor and victory HUD
+
+PASS hud28 2026-12-26T02:06:48.659Z
+
+BEGIN survey28 2026-12-26T02:06:48.659Z
+{"routes":1000,"total":18231,"backtrack":5659,"visitedRooms":13572,"worst":36,"large":0,"ratio":0.31040535351873183}
+
+PASS survey28 2026-12-26T02:06:49.053Z
+
+BEGIN drops28 2026-12-26T02:06:49.053Z
+{ briefs: 480, missingGoal: 0, loot: [] }
+PASS all 150 gear patterns in 672 first clears, duplicate dust, missing item, tier and claim guards
+
+PASS drops28 2026-12-26T02:06:49.126Z
+
+BEGIN interrupt28 2026-12-26T02:06:49.126Z
+PASS 50 pause-resume-pause races, exactly one resume after each final foreground event. Offline saves valid.
+
+PASS interrupt28 2026-12-26T02:06:52.714Z
+
+BEGIN ride29 2026-12-26T02:06:52.714Z
+360 [{"key":"zone:0","total":18506,"average":19551,"draws":15,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":70209,"average":22121,"draws":22,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":44427,"average":20954,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45620,"average":18864,"draws":23,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":18382,"average":19415,"draws":14,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":69929,"average":18680,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":44251,"average":18907,"draws":23,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45237,"average":19533,"draws":23,"peak":1,"height":0.06,"drift":0}]
+PASS four atlas modes, two orientations, camera velocity, marker height, frustum clipping and route alignment
+
+PASS ride29 2026-12-26T02:06:55.973Z
+
+BEGIN hunt29 2026-12-26T02:06:55.973Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2964500000000017,
+    mesh: 1.2964500000000017,
+    ring: 1.2964500000000017,
+    shadow: 1.2964500000000017,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2838500000000008,
+    mesh: 1.2838500000000008,
+    ring: 1.2838500000000008,
+    shadow: 1.2838500000000008,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-26T02:07:08.316Z
+
+BEGIN research31-ui 2026-12-26T02:07:08.317Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-26T02:07:12.498Z
+
+BEGIN dock31 2026-12-26T02:07:12.498Z
+PASS 12 layouts, 10 controls, 9 hit points per control
+
+PASS dock31 2026-12-26T02:07:14.408Z
+
+BEGIN locks32 2026-12-26T02:07:14.408Z
+PASS five lock grades, clean rewards, precise touch rotation, safe exit, wear, snap, reserve pick, suspend, restoration, invalid states, duplicate protection and 5 layouts
+
+PASS locks32 2026-12-26T02:07:24.855Z
+
+BEGIN depth4 2026-12-26T02:07:24.855Z
+Path checks { count: 5544, steps: 160, shapes: 55, sites: 4093 }
+PASS physical doors, offset chambers, raised paths, hidden stair puzzle by touch, save and reward
+
+PASS depth4 2026-12-26T02:07:35.057Z
+
+BEGIN nav41 2026-12-26T02:07:35.057Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-26T02:07:36.932Z
+
+BEGIN combat42 2026-12-26T02:07:36.933Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-26T02:07:41.893Z
+
+BEGIN people43 2026-12-26T02:07:41.893Z
+PASS town pair services, mobile controls, persistence, active rewards { pairs: 6, invalid: 9 }
+
+PASS people43 2026-12-26T02:07:45.129Z
+
+BEGIN frontier43 2026-12-26T02:07:45.130Z
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27532, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors
+
+PASS frontier43 2026-12-26T02:08:01.670Z
+
+BEGIN missions8 2026-12-26T02:08:01.670Z
+missions8 OK 400
+
+PASS missions8 2026-12-26T02:08:16.605Z
+
+BEGIN route91 2026-12-26T02:08:16.605Z
+Route audit {"runs":162,"ticks":192860,"transitions":190,"hits":416,"fallen":85,"why":{"handoff":22,"Scouted · Your turn":50,"death":85,"No safe trail":4,"No safe approach":1},"notes":[{"w":2,"id":20,"n":180,"stuck":0,"hp":18,"msg":"No safe approach","cell":590}],"faults":[]}
+PASS alternate weapons through four dungeons, three wildlands and twenty frontiers
+
+PASS route91 2026-12-26T02:08:35.096Z
+
+BEGIN battle10 2026-12-26T02:08:35.096Z
+PASS Auto intent lock, stationary resume, 3 handoff layouts, manual rehearsal, safety boundaries, 2 counter windows, one result across reload
+
+PASS battle10 2026-12-26T02:08:39.996Z
+
+BEGIN story10-ui 2026-12-26T02:08:39.997Z
+PASS town edit visibility, field actions and reload across 2 verdicts, 2 touch layouts
+
+PASS story10-ui 2026-12-26T02:08:45.148Z
+
+BEGIN battle10-wall 2026-12-26T02:08:45.148Z
+{
+  through: 0,
+  incoming: 0,
+  runs: [
+    { mode: 'held', leaked: false, around: true, hit: true, steps: 4 },
+    { mode: 'auto', leaked: false, around: true, hit: true, steps: 5 }
+  ]
+}
+
+PASS battle10-wall 2026-12-26T02:08:46.829Z

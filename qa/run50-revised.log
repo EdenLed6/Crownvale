@@ -1,0 +1,22 @@
+START 12/25/2026 21:12:26
+BEGIN stories5
+PASS 42 prior-outcome puzzles, votes, epilogues, 42 calling alternatives, touch, interrupted play and reload
+OK50 stories5
+BEGIN campaign5
+PASS 8 eras, 45 skill pairs, 6 heirlooms, kit persistence, first recruit and verdict weights
+OK50 campaign5
+BEGIN realms5
+{ turns: 1200, territoryPatterns: 16, wins: 83 }
+PASS border council touch, trust, intelligence, battle, citizen appeals, reload and four mobile layouts
+OK50 realms5
+BEGIN battle5
+PASS 31 combat and state assertions
+PASS tactical pause, touch orders, mounted movement, save resume, 10 layouts
+OK50 battle5
+BEGIN gear4
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+OK50 gear4
+BEGIN guide31
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+OK50 guide31
+FAILURES 

@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: suggested watch should open at eligible risk
+
+3 !== 4
+
+    at .\tests\watch13.cjs:17:37 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 4,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

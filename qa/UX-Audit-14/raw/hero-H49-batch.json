@@ -1,0 +1,1465 @@
+{
+  "text": "Craft\nField medicine 1 ×1\nReady\n×\n☆\nReady\nAll\nSupplies\nArms\nArmor\nTrinkets\nField medicine\nAlchemist\n+1\n+2\n+3\n+4\nSteel sword\nMail coat\nRed tonic\nTempered pick\nIron ingot\nTrail bread\nWindmill\n+11\n+22\n+33\n+44\nKiln packs\nQuarry\n+12\n+24\n+36\n+48\nTrade wagons\nBazaar\n+7\n+14\n+21\n+28\nPioneer tools\nCarpenter\n+12\n+24\n+36\n+48\nMoon vials\nAlchemist\n+1\n+2\n+3\n+4\nTanner’s Edge\nKindling\nReed Pike\nRowan Buckler\nForester’s Hood\nMoss Vest\nTrail Shoes\nWoodwright’s Gloves\nSpring Band\nStag Tooth\nGull Bow\nOyster Knives\nSalt Staff\nLimpet Shield\nReef Visor\nFishscale Coat\nTidewalkers\nNet Grips\nAnchor Ring\nShell Whistle\nKeystone\nQuarry Spear\nHazel Arc\nGate Plank\nStonecap\nSlate Mail\nPathfinders\nMiner’s Wraps\nOath Ring\nCairn Token\nSun Pins\nSong Rod\nDawn Saber\nNest Guard\nWingspan\nPinion Mantle\nWren Boots\nPlume Mitts\nAmber Loop\nFeather Bell\nIronwood Lance\nKiln Bow\nCinder Pair\nOven Door\nBrass Mask\nRiveted Apron\nCoal Treads\nFire Grips\nSmith’s Seal\nHot Ash\nMarsh Crook\nReed Blade\nFen Hatchet\nBog Shell\nWillow Veil\nWeeping Mail\nMudskippers\nSilt Claws\nFog Band\nRain Eye\nSnow Fang\nWhite Cleaver\nIcicle\nMirror Shield\nFrost Crown\nBlue Carapace\nRime Treads\nHail Gauntlets\nSeal of Winter\nFrozen Tear\nGoat Horn\nTwin Scree\nEagle Standard\nCliff Face\nRidge Helm\nBasalt Mantle\nPeak Walkers\nTalons\nSummit Ring\nMountain Heart\nDusk Splitter\nEast Star\nTwilight Arc\nMoon Disk\nGloom Circlet\nMidnight Coat\nShadow Steps\nStar Mitts\nComet Band\nEvening Star\nCutwater Pair\nSpindrift\nDeep Current\nKeelwall\nDiver’s Crown\nCoral Coat\nGale Striders\nStorm Grips\nBlack Pearl\nSea Glass\nBriar Sting\nThorn Arc\nAdder Fangs\nHawthorn\nNettle Mask\nPetal Weave\nFox Slippers\nRoot Knuckles\nVine Band\nLiving Seed\nBeacon Rod\nBeacon Flame\nDawn Breaker\nSunwheel\nGlow Cage\nGlintscale\nBeacon Boots\nSpark Gloves\nGuiding Ring\nLast Wick\nKingsbane\nHousebreaker\nGilt Spire\nRoyal Crest\nWar Crown\nKing’s Plate\nRegal Greaves\nCrown Fists\nDynasty Seal\nFounder’s Key\nEmber Rain\nBlack Talons\nPhoenix Branch\nObsidian\nFirebird\nLava Shell\nFlame Wings\nCoal Hands\nMolten Gold\nEternal Coal\nBell Ringer\nGrave Nail\nEcho Harp\nSilent Vault\nPale Halo\nShroud\nGhost Walkers\nBone Hands\nHushed Oath\nLast Chime\nRunes · Kit 2 · 0/2\nMasterworks · 1/10\n★\nField medicine 1\n+1 red tonic\nAlchemist\nFood\n524/30\nTimber\n542/15\n1\n5\nMax 87\nPin\nMake · +5 Tonic",
+  "rect": [
+    748,
+    748
+  ],
+  "buttons": [
+    [
+      "Field medicine 1 ×1\nReady",
+      189,
+      48,
+      20,
+      "Show project Field medicine 1"
+    ],
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "",
+      175,
+      48,
+      82,
+      "Find item or building"
+    ],
+    [
+      "catalog:stars",
+      48,
+      48,
+      82,
+      "Show favorites"
+    ],
+    [
+      "catalog:ready",
+      81,
+      48,
+      82,
+      null
+    ],
+    [
+      "catalog:filter-0",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-1",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-2",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-3",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-4",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:pick-r64",
+      70,
+      48,
+      230,
+      "Field medicine 1 · +1 red tonic · Ready"
+    ],
+    [
+      "catalog:pick-r69",
+      71,
+      48,
+      230,
+      "Field medicine 2 · +2 red tonics · Research · Warcraft / War drums"
+    ],
+    [
+      "catalog:pick-r74",
+      71,
+      48,
+      230,
+      "Field medicine 3 · +3 red tonics · Research · Warcraft / Shield knots"
+    ],
+    [
+      "catalog:pick-r79",
+      71,
+      48,
+      230,
+      "Field medicine 4 · +4 red tonics · Research · Warcraft / Royal command"
+    ],
+    [
+      "catalog:pick-blade",
+      99,
+      98,
+      289,
+      "Steel sword · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-coat",
+      99,
+      98,
+      289,
+      "Mail coat · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-potion",
+      99,
+      98,
+      289,
+      "Red tonic · Alchemist · Ready"
+    ],
+    [
+      "catalog:pick-pick",
+      99,
+      89,
+      392,
+      "Tempered pick · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-ingot",
+      99,
+      89,
+      392,
+      "Iron ingot · Smithy · Need 3 iron ore"
+    ],
+    [
+      "catalog:pick-r4",
+      70,
+      48,
+      521,
+      "Trail bread 1 · +11 food · Research · Husbandry / Grafting"
+    ],
+    [
+      "catalog:pick-r9",
+      71,
+      48,
+      521,
+      "Trail bread 2 · +22 food · Research · Husbandry / Winter wheat"
+    ],
+    [
+      "catalog:pick-r14",
+      71,
+      48,
+      521,
+      "Trail bread 3 · +33 food · Research · Husbandry / Deep wells"
+    ],
+    [
+      "catalog:pick-r19",
+      71,
+      48,
+      521,
+      "Trail bread 4 · +44 food · Research · Husbandry / Evergreen"
+    ],
+    [
+      "catalog:pick-r24",
+      70,
+      48,
+      615,
+      "Kiln packs 1 · +12 stone · Build Quarry · Industry"
+    ],
+    [
+      "catalog:pick-r29",
+      71,
+      48,
+      615,
+      "Kiln packs 2 · +24 stone · Build Quarry · Industry"
+    ],
+    [
+      "catalog:pick-r34",
+      71,
+      48,
+      615,
+      "Kiln packs 3 · +36 stone · Build Quarry · Industry"
+    ],
+    [
+      "catalog:pick-r39",
+      71,
+      48,
+      615,
+      "Kiln packs 4 · +48 stone · Build Quarry · Industry"
+    ],
+    [
+      "catalog:pick-r44",
+      70,
+      48,
+      709,
+      "Trade wagons 1 · +7 gold · Research · Trade / Minting"
+    ],
+    [
+      "catalog:pick-r49",
+      71,
+      48,
+      709,
+      "Trade wagons 2 · +14 gold · Research · Trade / Sea charts"
+    ],
+    [
+      "catalog:pick-r54",
+      71,
+      48,
+      709,
+      "Trade wagons 3 · +21 gold · Research · Trade / Treaties"
+    ],
+    [
+      "catalog:pick-r59",
+      71,
+      48,
+      709,
+      "Trade wagons 4 · +28 gold · Research · Trade / Merchant league"
+    ],
+    [
+      "catalog:pick-r84",
+      70,
+      48,
+      803,
+      "Pioneer tools 1 · +12 timber · Build Carpenter · Industry"
+    ],
+    [
+      "catalog:pick-r89",
+      71,
+      48,
+      803,
+      "Pioneer tools 2 · +24 timber · Build Carpenter · Industry"
+    ],
+    [
+      "catalog:pick-r94",
+      71,
+      48,
+      803,
+      "Pioneer tools 3 · +36 timber · Build Carpenter · Industry"
+    ],
+    [
+      "catalog:pick-r99",
+      71,
+      48,
+      803,
+      "Pioneer tools 4 · +48 timber · Build Carpenter · Industry"
+    ],
+    [
+      "catalog:pick-r104",
+      70,
+      48,
+      897,
+      "Moon vials 1 · +1 red tonic · Research · Mysticism / Sun glass"
+    ],
+    [
+      "catalog:pick-r109",
+      71,
+      48,
+      897,
+      "Moon vials 2 · +2 red tonics · Research · Mysticism / Relics"
+    ],
+    [
+      "catalog:pick-r114",
+      71,
+      48,
+      897,
+      "Moon vials 3 · +3 red tonics · Research · Mysticism / Seers"
+    ],
+    [
+      "catalog:pick-r119",
+      71,
+      48,
+      897,
+      "Moon vials 4 · +4 red tonics · Research · Mysticism / Ascension"
+    ],
+    [
+      "catalog:pick-g0",
+      99,
+      98,
+      956,
+      "Tanner’s Edge · Smithy · Owned"
+    ],
+    [
+      "catalog:pick-g1",
+      99,
+      98,
+      956,
+      "Kindling · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g2",
+      99,
+      98,
+      956,
+      "Reed Pike · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g3",
+      99,
+      112,
+      1058,
+      "Rowan Buckler · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g4",
+      99,
+      112,
+      1058,
+      "Forester’s Hood · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g5",
+      99,
+      112,
+      1058,
+      "Moss Vest · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g6",
+      99,
+      112,
+      1176,
+      "Trail Shoes · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g7",
+      99,
+      112,
+      1176,
+      "Woodwright’s Gloves · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g8",
+      99,
+      112,
+      1176,
+      "Spring Band · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g9",
+      99,
+      98,
+      1293,
+      "Stag Tooth · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g10",
+      99,
+      98,
+      1293,
+      "Gull Bow · Smithy · Owned"
+    ],
+    [
+      "catalog:pick-g11",
+      99,
+      98,
+      1293,
+      "Oyster Knives · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g12",
+      99,
+      98,
+      1396,
+      "Salt Staff · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g13",
+      99,
+      98,
+      1396,
+      "Limpet Shield · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g14",
+      99,
+      98,
+      1396,
+      "Reef Visor · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g15",
+      99,
+      98,
+      1499,
+      "Fishscale Coat · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g16",
+      99,
+      98,
+      1499,
+      "Tidewalkers · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g17",
+      99,
+      98,
+      1499,
+      "Net Grips · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g18",
+      99,
+      98,
+      1601,
+      "Anchor Ring · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g19",
+      99,
+      98,
+      1601,
+      "Shell Whistle · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g20",
+      99,
+      98,
+      1601,
+      "Keystone · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g21",
+      99,
+      98,
+      1704,
+      "Quarry Spear · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g22",
+      99,
+      98,
+      1704,
+      "Hazel Arc · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g23",
+      99,
+      98,
+      1704,
+      "Gate Plank · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g24",
+      99,
+      98,
+      1807,
+      "Stonecap · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g25",
+      99,
+      98,
+      1807,
+      "Slate Mail · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g26",
+      99,
+      98,
+      1807,
+      "Pathfinders · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g27",
+      99,
+      98,
+      1909,
+      "Miner’s Wraps · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g28",
+      99,
+      98,
+      1909,
+      "Oath Ring · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g29",
+      99,
+      98,
+      1909,
+      "Cairn Token · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g30",
+      99,
+      98,
+      2012,
+      "Sun Pins · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g31",
+      99,
+      98,
+      2012,
+      "Song Rod · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g32",
+      99,
+      98,
+      2012,
+      "Dawn Saber · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g33",
+      99,
+      98,
+      2115,
+      "Nest Guard · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g34",
+      99,
+      98,
+      2115,
+      "Wingspan · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g35",
+      99,
+      98,
+      2115,
+      "Pinion Mantle · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g36",
+      99,
+      98,
+      2218,
+      "Wren Boots · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g37",
+      99,
+      98,
+      2218,
+      "Plume Mitts · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g38",
+      99,
+      98,
+      2218,
+      "Amber Loop · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g39",
+      99,
+      112,
+      2320,
+      "Feather Bell · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g40",
+      99,
+      112,
+      2320,
+      "Ironwood Lance · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g41",
+      99,
+      112,
+      2320,
+      "Kiln Bow · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g42",
+      99,
+      98,
+      2438,
+      "Cinder Pair · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g43",
+      99,
+      98,
+      2438,
+      "Oven Door · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g44",
+      99,
+      98,
+      2438,
+      "Brass Mask · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g45",
+      99,
+      98,
+      2540,
+      "Riveted Apron · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g46",
+      99,
+      98,
+      2540,
+      "Coal Treads · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g47",
+      99,
+      98,
+      2540,
+      "Fire Grips · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g48",
+      99,
+      98,
+      2643,
+      "Smith’s Seal · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g49",
+      99,
+      98,
+      2643,
+      "Hot Ash · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g50",
+      99,
+      98,
+      2643,
+      "Marsh Crook · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g51",
+      99,
+      98,
+      2746,
+      "Reed Blade · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g52",
+      99,
+      98,
+      2746,
+      "Fen Hatchet · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g53",
+      99,
+      98,
+      2746,
+      "Bog Shell · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g54",
+      99,
+      98,
+      2849,
+      "Willow Veil · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g55",
+      99,
+      98,
+      2849,
+      "Weeping Mail · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g56",
+      99,
+      98,
+      2849,
+      "Mudskippers · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g57",
+      99,
+      98,
+      2951,
+      "Silt Claws · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g58",
+      99,
+      98,
+      2951,
+      "Fog Band · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g59",
+      99,
+      98,
+      2951,
+      "Rain Eye · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g60",
+      99,
+      98,
+      3054,
+      "Snow Fang · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g61",
+      99,
+      98,
+      3054,
+      "White Cleaver · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g62",
+      99,
+      98,
+      3054,
+      "Icicle · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g63",
+      99,
+      98,
+      3157,
+      "Mirror Shield · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g64",
+      99,
+      98,
+      3157,
+      "Frost Crown · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g65",
+      99,
+      98,
+      3157,
+      "Blue Carapace · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g66",
+      99,
+      98,
+      3260,
+      "Rime Treads · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g67",
+      99,
+      98,
+      3260,
+      "Hail Gauntlets · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g68",
+      99,
+      98,
+      3260,
+      "Seal of Winter · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g69",
+      99,
+      98,
+      3362,
+      "Frozen Tear · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g70",
+      99,
+      98,
+      3362,
+      "Goat Horn · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g71",
+      99,
+      98,
+      3362,
+      "Twin Scree · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g72",
+      99,
+      98,
+      3465,
+      "Eagle Standard · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g73",
+      99,
+      98,
+      3465,
+      "Cliff Face · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g74",
+      99,
+      98,
+      3465,
+      "Ridge Helm · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g75",
+      99,
+      98,
+      3568,
+      "Basalt Mantle · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g76",
+      99,
+      98,
+      3568,
+      "Peak Walkers · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g77",
+      99,
+      98,
+      3568,
+      "Talons · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g78",
+      99,
+      112,
+      3670,
+      "Summit Ring · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g79",
+      99,
+      112,
+      3670,
+      "Mountain Heart · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g80",
+      99,
+      112,
+      3670,
+      "Dusk Splitter · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g81",
+      99,
+      98,
+      3788,
+      "East Star · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g82",
+      99,
+      98,
+      3788,
+      "Twilight Arc · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g83",
+      99,
+      98,
+      3788,
+      "Moon Disk · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g84",
+      99,
+      98,
+      3890,
+      "Gloom Circlet · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g85",
+      99,
+      98,
+      3890,
+      "Midnight Coat · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g86",
+      99,
+      98,
+      3890,
+      "Shadow Steps · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g87",
+      99,
+      98,
+      3993,
+      "Star Mitts · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g88",
+      99,
+      98,
+      3993,
+      "Comet Band · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g89",
+      99,
+      98,
+      3993,
+      "Evening Star · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g90",
+      99,
+      98,
+      4096,
+      "Cutwater Pair · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g91",
+      99,
+      98,
+      4096,
+      "Spindrift · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g92",
+      99,
+      98,
+      4096,
+      "Deep Current · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g93",
+      99,
+      98,
+      4199,
+      "Keelwall · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g94",
+      99,
+      98,
+      4199,
+      "Diver’s Crown · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g95",
+      99,
+      98,
+      4199,
+      "Coral Coat · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g96",
+      99,
+      98,
+      4301,
+      "Gale Striders · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g97",
+      99,
+      98,
+      4301,
+      "Storm Grips · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g98",
+      99,
+      98,
+      4301,
+      "Black Pearl · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g99",
+      99,
+      98,
+      4404,
+      "Sea Glass · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g100",
+      99,
+      98,
+      4404,
+      "Briar Sting · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g101",
+      99,
+      98,
+      4404,
+      "Thorn Arc · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g102",
+      99,
+      98,
+      4507,
+      "Adder Fangs · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g103",
+      99,
+      98,
+      4507,
+      "Hawthorn · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g104",
+      99,
+      98,
+      4507,
+      "Nettle Mask · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g105",
+      99,
+      98,
+      4610,
+      "Petal Weave · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g106",
+      99,
+      98,
+      4610,
+      "Fox Slippers · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g107",
+      99,
+      98,
+      4610,
+      "Root Knuckles · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g108",
+      99,
+      98,
+      4712,
+      "Vine Band · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g109",
+      99,
+      98,
+      4712,
+      "Living Seed · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g110",
+      99,
+      98,
+      4712,
+      "Beacon Rod · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g111",
+      99,
+      98,
+      4815,
+      "Beacon Flame · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g112",
+      99,
+      98,
+      4815,
+      "Dawn Breaker · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g113",
+      99,
+      98,
+      4815,
+      "Sunwheel · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g114",
+      99,
+      98,
+      4918,
+      "Glow Cage · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g115",
+      99,
+      98,
+      4918,
+      "Glintscale · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g116",
+      99,
+      98,
+      4918,
+      "Beacon Boots · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g117",
+      99,
+      98,
+      5021,
+      "Spark Gloves · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g118",
+      99,
+      98,
+      5021,
+      "Guiding Ring · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g119",
+      99,
+      98,
+      5021,
+      "Last Wick · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g120",
+      99,
+      98,
+      5123,
+      "Kingsbane · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g121",
+      99,
+      98,
+      5123,
+      "Housebreaker · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g122",
+      99,
+      98,
+      5123,
+      "Gilt Spire · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g123",
+      99,
+      98,
+      5226,
+      "Royal Crest · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g124",
+      99,
+      98,
+      5226,
+      "War Crown · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g125",
+      99,
+      98,
+      5226,
+      "King’s Plate · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g126",
+      99,
+      98,
+      5329,
+      "Regal Greaves · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g127",
+      99,
+      98,
+      5329,
+      "Crown Fists · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g128",
+      99,
+      98,
+      5329,
+      "Dynasty Seal · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g129",
+      99,
+      98,
+      5432,
+      "Founder’s Key · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g130",
+      99,
+      98,
+      5432,
+      "Ember Rain · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g131",
+      99,
+      98,
+      5432,
+      "Black Talons · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g132",
+      99,
+      98,
+      5534,
+      "Phoenix Branch · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g133",
+      99,
+      98,
+      5534,
+      "Obsidian · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g134",
+      99,
+      98,
+      5534,
+      "Firebird · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g135",
+      99,
+      98,
+      5637,
+      "Lava Shell · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g136",
+      99,
+      98,
+      5637,
+      "Flame Wings · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g137",
+      99,
+      98,
+      5637,
+      "Coal Hands · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g138",
+      99,
+      98,
+      5740,
+      "Molten Gold · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g139",
+      99,
+      98,
+      5740,
+      "Eternal Coal · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g140",
+      99,
+      98,
+      5740,
+      "Bell Ringer · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g141",
+      99,
+      98,
+      5842,
+      "Grave Nail · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g142",
+      99,
+      98,
+      5842,
+      "Echo Harp · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g143",
+      99,
+      98,
+      5842,
+      "Silent Vault · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g144",
+      99,
+      98,
+      5945,
+      "Pale Halo · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g145",
+      99,
+      98,
+      5945,
+      "Shroud · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g146",
+      99,
+      98,
+      5945,
+      "Ghost Walkers · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g147",
+      99,
+      98,
+      6048,
+      "Bone Hands · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g148",
+      99,
+      98,
+      6048,
+      "Hushed Oath · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g149",
+      99,
+      98,
+      6048,
+      "Last Chime · Smithy · Win in region 11"
+    ],
+    [
+      "Runes · Kit 2 · 0/2",
+      286,
+      46,
+      6156,
+      null
+    ],
+    [
+      "",
+      54,
+      46,
+      6202,
+      "Briar hook"
+    ],
+    [
+      "",
+      54,
+      46,
+      6202,
+      "Moon reed"
+    ],
+    [
+      "",
+      54,
+      46,
+      6202,
+      "Rime tooth"
+    ],
+    [
+      "",
+      54,
+      46,
+      6202,
+      "Sun shard"
+    ],
+    [
+      "",
+      54,
+      46,
+      6202,
+      "Dune silk"
+    ],
+    [
+      "",
+      54,
+      46,
+      6252,
+      "Reed knot"
+    ],
+    [
+      "",
+      54,
+      46,
+      6252,
+      "Tide pearl"
+    ],
+    [
+      "",
+      54,
+      46,
+      6252,
+      "Split iron"
+    ],
+    [
+      "",
+      54,
+      46,
+      6252,
+      "Prism eye"
+    ],
+    [
+      "",
+      54,
+      46,
+      6252,
+      "Blood ash"
+    ],
+    [
+      "",
+      286,
+      46,
+      6481,
+      null
+    ],
+    [
+      "Masterworks · 1/10",
+      304,
+      44,
+      6213,
+      null
+    ],
+    [
+      "★",
+      48,
+      48,
+      533,
+      "Favorite Field medicine 1"
+    ],
+    [
+      "1",
+      48,
+      48,
+      645,
+      null
+    ],
+    [
+      "5",
+      48,
+      48,
+      645,
+      null
+    ],
+    [
+      "Max 87",
+      64,
+      48,
+      645,
+      null
+    ],
+    [
+      "Pin",
+      60,
+      48,
+      645,
+      "Pin project"
+    ],
+    [
+      "catalog:make-r64",
+      298,
+      48,
+      697,
+      null
+    ]
+  ]
+}

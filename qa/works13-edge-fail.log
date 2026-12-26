@@ -1,0 +1,11 @@
+page.evaluate: Error: elite seal + district bonus can be saved
+    at check (eval at evaluate (:311:30), <anonymous>:2:37)
+    at eval (eval at evaluate (:311:30), <anonymous>:79:3)
+    at eval (eval at evaluate (:311:30), <anonymous>:81:4)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (.\tests\works13.cjs:8:19)
+    at .\tests\works13.cjs:35:21 {
+  log: []
+}

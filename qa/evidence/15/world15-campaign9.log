@@ -1,0 +1,2 @@
+Campaign spread { checked: 60, regions: 20, tasks: 8, pairs: 159 }
+PASS 60 verdicts, 1000 couriers, 4 layouts, interview, ruling, reload

@@ -1,0 +1,20 @@
+BEGIN lands42
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 15, tris: 24374, offset: 0 },
+  { i: 7, draw: 15, tris: 22055, offset: 0 },
+  { i: 3, draw: 14, tris: 18923, offset: 0 },
+  { i: 12, draw: 15, tris: 16708, offset: 0 },
+  { i: 2, draw: 15, tris: 19715, offset: 0 },
+  { i: 0, draw: 17, tris: 30419, offset: 0 }
+]
+OK4 lands42
+BEGIN expanse23
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+OK4 expanse23
+BEGIN charts32
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+OK4 charts32
+BEGIN gather32
+PASS auto gather { checks: 243, steps: 301, routes: 688, blocked: 0 }
+OK4 gather32

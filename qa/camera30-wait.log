@@ -1,0 +1,11 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 5000ms exceeded.
+    at .\tests\camera30.cjs:57:35 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,12 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Error: Lost resume 0
+    at eval (eval at evaluate (:311:30), <anonymous>:14:47)
+    at async <anonymous>:337:30
+    at .\tests\interrupt28.cjs:14:24 {
+  log: []
+}
+
+Node.js v24.24.0

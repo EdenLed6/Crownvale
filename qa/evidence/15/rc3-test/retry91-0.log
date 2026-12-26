@@ -1,0 +1,20 @@
+
+BEGIN atelier12 2026-12-26T22:51:12.917Z
+PASS 150 distinct item and worn geometries, fitted preview rotation, 5 layouts, safe craft, inventory [ 150, 150, 13, 462 ]
+
+PASS atelier12 2026-12-26T22:51:16.758Z
+
+BEGIN craft6 2026-12-26T22:51:16.758Z
+PASS 10 runes, 20 molds, rank-3 mastery, 2 sockets, craft / forge touch and reload
+
+PASS craft6 2026-12-26T22:51:19.857Z
+
+BEGIN world15-stories 2026-12-26T22:51:19.857Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-26T22:51:22.913Z
+
+BEGIN city15 2026-12-26T22:51:22.913Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2026-12-26T22:51:26.146Z

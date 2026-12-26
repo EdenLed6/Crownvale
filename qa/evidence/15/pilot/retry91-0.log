@@ -1,0 +1,35 @@
+
+BEGIN player15 2026-12-26T22:25:51.510Z
+focus contained true
+recovery [ 87, true, true, true ]
+PASS focus, recovery, previews, cover award
+
+PASS player15 2026-12-26T22:25:55.593Z
+
+BEGIN bonds13 2026-12-26T22:25:55.593Z
+PASS 24 histories, 144 milestones, 18 challenge variants, save validation, shared skills, all three powers
+PASS Kingdom, 4 layouts, Wild lands, map hint, two partial returns, pact, undo, mid-board reload, finish, rest
+
+PASS bonds13 2026-12-26T22:26:00.117Z
+
+BEGIN controls32 2026-12-26T22:26:00.118Z
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+
+PASS controls32 2026-12-26T22:26:03.964Z
+
+BEGIN run41 2026-12-26T22:26:03.965Z
+First auto run [
+  false,
+  'lair',
+  7,
+  8,
+  80,
+  true,
+  true,
+  2,
+  12,
+  [ 'camp', 'trap', 'trap', 'wolf' ]
+]
+PASS Auto Run across 32 layouts, reserved chest, stop, map, manual bosses, trial victory and Return Home
+
+PASS run41 2026-12-26T22:26:18.500Z

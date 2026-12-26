@@ -1,0 +1,26 @@
+Fault injection ferry { bed: 1, music: 0 }
+Fault injection valley { bed: 0, music: 1 }
+Audio profile {"scenes":[["town","town"],["dungeon","cave"],["wood","woods"],["coast","surf"],["isles","surf"],["Alderfall","woods"],["Witchlight","woods"],["High Rime","woods"],["Kilnheart","woods"],["Red Salt","woods"],["Mirewatch","woods"],["Gullscar","surf"],["Deepmark","cave"],["Prism Deep","cave"],["Old Vey","woods"],["Rook Camp","woods"],["Quiet Halls","cave"],["Lion Rampart","woods"],["Golden Run","woods"],["Stillwater","woods"],["Skyreach","woods"],["Briar Rose","woods"],["Broken Host","woods"],["Colossus","woods"],["Hollow Crown","woods"]],"seams":{"town":{"seconds":8.52,"samples":[{"peak":0.014841392636299133,"rms":0.0019324868829471405,"seam":0}]},"cave":{"seconds":13.82,"samples":[{"peak":0.049072474241256714,"rms":0.0020930042126180107,"seam":0}]},"woods":{"seconds":10.02,"samples":[{"peak":0.014841392636299133,"rms":0.0019654790019018892,"seam":0}]},"surf":{"seconds":11.22,"samples":[{"peak":0.029238659888505936,"rms":0.0028828084988273034,"seam":0}]}},"running":"suspended"}
+Audio failures [ 'Pause and resume in one turn left audio suspended' ]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Pause and resume in one turn left audio suspended'
++ ]
+- []
+
+    at .\tests\audio28.cjs:86:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Pause and resume in one turn left audio suspended' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

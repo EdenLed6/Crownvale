@@ -1,0 +1,21 @@
+First auto run [
+  false,
+  'lair',
+  7,
+  8,
+  108,
+  true,
+  true,
+  2,
+  12,
+  [ 'camp', 'trap', 'trap', 'wolf' ]
+]
+AssertionError [ERR_ASSERTION]: id 1 seed 0 [false,"trial",3,2,108,true,null,1,5,["wood","stone","food","chest","camp","wood","trap","trap","chest","boar","stone","shrine"]]
+    at .\tests\run41.cjs:67:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,47 @@
+
+BEGIN foes14-ui 2026-12-26T15:57:47.900Z
+PASS 4 mobile handoffs, real tap to intercept boss, counterattack, Auto damage and Stop
+
+PASS foes14-ui 2026-12-26T15:57:56.684Z
+
+BEGIN tales14-ui 2026-12-26T15:57:56.684Z
+PASS 5 road chapters by touch, field props, close, undo, wrong deduction, reload, poured amount retained, rewards and town colors
+
+PASS tales14-ui 2026-12-26T15:58:04.396Z
+
+BEGIN kingdom91 2026-12-26T15:58:04.396Z
+PASS uncommitted merchant, receipt, stale cards, building preview and starter hero
+
+PASS kingdom91 2026-12-26T15:58:10.130Z
+
+BEGIN focus11 2026-12-26T15:58:10.130Z
+locator.tap: Error: strict mode violation: locator('.taleArchive11 summary') resolved to 6 elements:
+    1) <summary>…</summary> aka getByText('Roadside mysteries · 0/')
+    2) <summary>…</summary> aka getByText('The child of the red inn 0/')
+    3) <summary>…</summary> aka getByText('The ship that came ashore 0/')
+    4) <summary>…</summary> aka getByText('Paws under the ice 0/')
+    5) <summary>…</summary> aka getByText('Coin of two kings 0/')
+    6) <summary>…</summary> aka getByText('Frontier tales · 1/')
+
+Call log:
+[2m  - waiting for locator('.taleArchive11 summary')[22m
+
+    at D:\CrownvaleQA-Android\temp\qa14\pilot\tests\focus11.cjs:37:44 {
+  log: [ "  - waiting for locator('.taleArchive11 summary')" ]
+}
+
+FAIL focus11 2026-12-26T15:58:14.739Z
+
+BEGIN layout 2026-12-26T15:58:14.740Z
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 98, 19, 16971 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+
+PASS layout 2026-12-26T15:58:23.404Z
+
+BEGIN craft31 2026-12-26T15:58:23.405Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-26T15:58:28.674Z

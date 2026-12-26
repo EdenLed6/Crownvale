@@ -1,0 +1,37 @@
+{
+  stock: 54,
+  wood: 66,
+  steel: 12,
+  xp: 80,
+  label: 'Rescued at dusk\n' +
+    '×\n' +
+    'Supplies saved · Try a camp ward\n' +
+    '1 of 7 rooms explored\n' +
+    '12\n' +
+    '8\n' +
+    '1\n' +
+    '5\n' +
+    '\n' +
+    '0 defeated · +80 XP\n' +
+    '\n' +
+    'Level 2 · +2 attack, +5 health\n' +
+    'Back to town'
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+66 !== 63
+
+    at .\tests\consequences30.cjs:17:26 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 66,
+  expected: 63,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

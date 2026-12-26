@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'Ranks' !== 'Roles'
+
+    at .\tests\rank30.cjs:13:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Ranks',
+  expected: 'Roles',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

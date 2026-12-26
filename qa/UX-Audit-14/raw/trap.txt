@@ -1,0 +1,6 @@
+await setup('state.chapter=2;state.council13=newMarch13()');
+await run('realm','council13:open','siege14:open-0','siege14:start-0-0','siege14:2-0-0','#D20-tie','siege14:2-0-1','#D21-trapped','siege14:0-0-2','#D22-end','?');
+await setup("state.chapter=2;state.council13=newMarch13();state.town.push({t:'tower',l:1,x:-6,z:-7,at:Date.now()});state.trim=[-1,0,1].map(x=>({x,z:-5,t:x?'wall':'gate'}))");
+await run('realm','council13:open','siege14:open-0','#D23-cover','siege14:start-0-0','#D24-covered');
+await setup("state.chapter=2;state.council13=newMarch13()");
+await run('%320x568','realm','council13:open','#D25-phone','council13:works','↓','#D26-caption');

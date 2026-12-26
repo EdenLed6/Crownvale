@@ -1,0 +1,24 @@
+Run context26
+GPU loss and restoration with resize [ "Cannot read properties of null (reading 'trim')" ]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Cannot read properties of null (reading 'trim')"
++ ]
+- []
+
+    at .\tests\context26.cjs:34:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ "Cannot read properties of null (reading 'trim')" ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

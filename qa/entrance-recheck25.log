@@ -1,0 +1,39 @@
+node tests/targets23.cjs 
+PASS 192 room and screen combinations, all item and door centers tappable
+node tests/input25.cjs 
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+node tests/reward25.cjs 
+Frontier payout messages []
+node tests/session24.cjs 
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+node tests/sagas-ui.cjs 
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+node tests/variety.cjs --touch
+PASS 192 spatial circuit checks and resets; 24 distinct paths
+PASS assignment recommendations + field choices {
+  wins: 672,
+  stages: 1054,
+  worst: 2,
+  goalsAndEnds: 40,
+  ends: { fight: 425, rune: 174, camp: 188, chest: 174, track: 93 },
+  encounters: {
+    '0': 150,
+    '1': 144,
+    '2': 91,
+    '3': 156,
+    '4': 23,
+    '5': 175,
+    '6': 169,
+    '7': 146
+  },
+  branches: 16
+}
+Navigation simulation substitutes combat victory and puzzle solutions.
+node tests/flows.cjs 
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+node tests/layout.cjs 
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 131, 20, 17291 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action

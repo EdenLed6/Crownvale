@@ -1,0 +1,76 @@
+360 [{"key":"zone:0","total":30358,"average":31331,"draws":16,"peak":14.212,"height":1.17,"drift":0.055},{"key":"land:19","total":87946,"average":88888,"draws":14,"peak":3.977,"height":1.17,"drift":0.303},{"key":"saga:1","total":56007,"average":56961,"draws":15,"peak":4.556,"height":1.17,"drift":0.128},{"key":"wild:peaks","total":58427,"average":59371,"draws":14,"peak":4.289,"height":1.17,"drift":0.086}]
+780 [{"key":"zone:0","total":30227,"average":31187,"draws":15,"peak":15.269,"height":1.17,"drift":0.026},{"key":"land:19","total":87335,"average":88281,"draws":14,"peak":5.402,"height":1.17,"drift":0.071},{"key":"saga:1","total":55437,"average":56385,"draws":15,"peak":6.798,"height":1.17,"drift":0.076},{"key":"wild:peaks","total":58733,"average":59682,"draws":15,"peak":5.945,"height":1.17,"drift":0.081}]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Marker sticks through horse zone:0',
++   'Camera snaps zone:0',
++   'Uneven path speed zone:0',
++   'Marker sticks through horse land:19',
++   'Camera snaps land:19',
++   'Uneven path speed land:19',
++   'Offscreen cost 360',
++   'Marker sticks through horse saga:1',
++   'Camera snaps saga:1',
++   'Uneven path speed saga:1',
++   'Marker sticks through horse wild:peaks',
++   'Camera snaps wild:peaks',
++   'Uneven path speed wild:peaks',
++   'Marker sticks through horse zone:0',
++   'Camera snaps zone:0',
++   'Uneven path speed zone:0',
++   'Marker sticks through horse land:19',
++   'Camera snaps land:19',
++   'Uneven path speed land:19',
++   'Offscreen cost 780',
++   'Marker sticks through horse saga:1',
++   'Camera snaps saga:1',
++   'Uneven path speed saga:1',
++   'Marker sticks through horse wild:peaks',
++   'Camera snaps wild:peaks',
++   'Uneven path speed wild:peaks'
++ ]
+- []
+
+    at .\tests\ride29.cjs:57:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Marker sticks through horse zone:0',
+    'Camera snaps zone:0',
+    'Uneven path speed zone:0',
+    'Marker sticks through horse land:19',
+    'Camera snaps land:19',
+    'Uneven path speed land:19',
+    'Offscreen cost 360',
+    'Marker sticks through horse saga:1',
+    'Camera snaps saga:1',
+    'Uneven path speed saga:1',
+    'Marker sticks through horse wild:peaks',
+    'Camera snaps wild:peaks',
+    'Uneven path speed wild:peaks',
+    'Marker sticks through horse zone:0',
+    'Camera snaps zone:0',
+    'Uneven path speed zone:0',
+    'Marker sticks through horse land:19',
+    'Camera snaps land:19',
+    'Uneven path speed land:19',
+    'Offscreen cost 780',
+    'Marker sticks through horse saga:1',
+    'Camera snaps saga:1',
+    'Uneven path speed saga:1',
+    'Marker sticks through horse wild:peaks',
+    'Camera snaps wild:peaks',
+    'Uneven path speed wild:peaks'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,30 @@
+Control and renderer faults [
+  'walk continues without graphics',
+  'room change inherited obsolete joystick'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'walk continues without graphics',
++   'room change inherited obsolete joystick'
++ ]
+- []
+
+    at .\tests\control26.cjs:45:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'walk continues without graphics',
+    'room change inherited obsolete joystick'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

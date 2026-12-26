@@ -1,0 +1,1 @@
+await setup("state.chapter=10;state.xp=2300;sagaLaunch(state,0,'trial',0);recenter(state.journey.x,state.journey.z)");await run('status');await p.locator('summary').filter({hasText:'Field journal'}).last().tap();await run('↓','#P10-sagab')

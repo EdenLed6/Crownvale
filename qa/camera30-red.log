@@ -1,0 +1,36 @@
+old [[390,"city","0.000","1.41"]] [
+  'Invisible or permanent crossing',
+  'Old bridge still reserves the banks',
+  'city turn 390 0',
+  'city pivot 390'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Invisible or permanent crossing',
++   'Old bridge still reserves the banks',
++   'city turn 390 0',
++   'city pivot 390'
++ ]
+- []
+
+    at .\tests\camera30.cjs:80:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Invisible or permanent crossing',
+    'Old bridge still reserves the banks',
+    'city turn 390 0',
+    'city pivot 390'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

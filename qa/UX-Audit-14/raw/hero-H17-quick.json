@@ -1,0 +1,37 @@
+{
+  "text": "‹\nHero\n×\nGull Bow\nCommon · Bow\n+3 ATK · -4% Art cooldown\nStarter blade › Gull Bow\nPower\n20 › 23\nLife\n120 › 120\nStamina\n100 › 100\nReach\n2.24 › 6.5\n☆\nFavorite\n· Show first\nEquip · Kit 1\nRanged · Stronger beyond 4 m · ×1.18 / 0.88s\nShore pair · +1 stamina per second",
+  "rect": [
+    494,
+    494
+  ],
+  "buttons": [
+    [
+      "hr:back",
+      44,
+      44,
+      153,
+      "Back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      151,
+      "Close"
+    ],
+    [
+      "☆",
+      44,
+      48,
+      459,
+      "Favorite Gull Bow"
+    ],
+    [
+      "hr:equip:10",
+      302,
+      50,
+      517,
+      null
+    ]
+  ]
+}

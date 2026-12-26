@@ -1,0 +1,48 @@
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.037965212306472707, 0 ],
+  [ 1, true, 0.02652292610832682, 0 ],
+  [ 2, true, 0.028897048035578392, 0 ],
+  [ 3, true, 0.038906550284182904, 0 ]
+]
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  ferry: 48,
+  timber: 18,
+  festival: 50,
+  triumph: 8,
+  coronation: 14,
+  lament: 9,
+  seasonair: 36,
+  glade: 38,
+  crypt: 34,
+  tide: 32,
+  peril: 21,
+  skirmish: 32,
+  warden: 36,
+  harbor: 48
+} signal, 3 bus mute, effects, save, scene and lifecycle
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.037965212306472707, 0 ],
+  [ 1, true, 0.02652292610832682, 0 ],
+  [ 2, true, 0.028897048035578392, 0 ],
+  [ 3, true, 0.038906550284182904, 0 ]
+]
+PASS offline cache {
+  lament: 9,
+  triumph: 8,
+  metal: 12,
+  coronation: 14,
+  timber: 18,
+  peril: 21,
+  valley: 36,
+  skirmish: 32,
+  tide: 32,
+  crypt: 34,
+  harbor: 48,
+  warden: 36,
+  seasonair: 36,
+  glade: 38,
+  ferry: 48,
+  festival: 50
+} signal, 3 bus mute, effects, save, scene and lifecycle

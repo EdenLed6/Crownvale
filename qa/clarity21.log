@@ -1,0 +1,13 @@
+360 x 740, new save. Visible English tokens, scroll height in CSS pixels, enabled button count. Before -> after
+quest [ 54, 747, 6 ] [ 13, 509, 3 ]
+realm [ 50, 914, 15 ] [ 17, 569, 13 ]
+inspect:0 [ 42, 785, 10 ] [ 23, 698, 6 ]
+learn [ 63, 966, 30 ] [ 22, 638, 8 ]
+work [ 119, 1201, 11 ] [ 28, 731, 6 ]
+bag [ 54, 899, 9 ] [ 25, 845, 6 ]
+hero [ 67, 906, 19 ] [ 21, 521, 19 ]
+brief:0 [ 78, 606, 4 ] [ 17, 479, 3 ]
+help [ 196, 1093, 3 ] [ 50, 497, 1 ]
+build [ 182, 2934, 47 ] [ 106, 2144, 45 ]
+travel [ 49, 860, 8 ] [ 34, 625, 6 ]
+PASS pinned late-game layouts at four sizes and 44px tracked controls

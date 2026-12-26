@@ -1,0 +1,58 @@
+{
+  "text": "‹\nAlchemist\n×\nUpgrade\nBrew\nRoles\nRed tonic · 9\n+45 HP\nFood\n488 / 8\nGold\n463 / 2\nBrew\nRecipes\nMoon vials\nAcademy · Mysticism 5\nField medicine 1\n3\n6\n→\n1 tonic\n›",
+  "rect": [
+    506,
+    506
+  ],
+  "buttons": [
+    [
+      "goBack",
+      44,
+      44,
+      147,
+      "Go back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      145,
+      "Close"
+    ],
+    [
+      "station:upgrade",
+      99,
+      48,
+      201,
+      null
+    ],
+    [
+      "station:service",
+      99,
+      48,
+      201,
+      null
+    ],
+    [
+      "station:ranks",
+      99,
+      48,
+      201,
+      null
+    ],
+    [
+      "craft:potion",
+      284,
+      46,
+      408,
+      null
+    ],
+    [
+      "convert:64",
+      302,
+      66,
+      559,
+      null
+    ]
+  ]
+}

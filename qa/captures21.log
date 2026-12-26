@@ -1,0 +1,13 @@
+PASS compact slots, selection and query restoration, compare, equip, talent focus and narrow layouts
+PASS tactical mix, parry, flank and warning spacing
+PASS 36 hunts, variant routes, moving prey, early summons, double claim, joint objective, save validation
+PASS mobile hunt launch, clue, save, atlas ambush and live target
+PASS quest deep links, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+PASS 06-gloamwood
+PASS 07-windward
+PASS 08-saffron
+PASS feature.svg SVG 79894 bytes
+PASS feature.png 1024x500 24-bit sRGB 868024 bytes
+PASS icon.png 512x512 32-bit sRGB 474152 bytes
+PASS ../web/icon.png 512x512 32-bit sRGB 474152 bytes
+PASS ../web/small.png 192x192 32-bit sRGB 88108 bytes

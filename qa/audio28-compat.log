@@ -1,0 +1,3 @@
+PASS worker denial, transient missing audio retry, decoded clip end, no duplicated theme
+PASS embedded { metal: 12, valley: 36, ferry: 48 } signal, 3 bus mute, effects, save, scene and lifecycle
+PASS offline cache { metal: 12, valley: 36, ferry: 48 } signal, 3 bus mute, effects, save, scene and lifecycle

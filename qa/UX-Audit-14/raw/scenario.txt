@@ -1,0 +1,8 @@
+await setup('state.chapter=2;state.council13=newMarch13()');
+console.log(await ev(()=>{let list=[];
+for(let id=0;id<12;id++){
+ const score=m=>siegeState14({id,hp:fortitude14[id],moves:m,cover:[0,0,0]});
+ function walk(m){const a=score(m); if(a.over)return +a.won;const children=[0,1,2].map(x=>walk(m+x)),hp=[0,1,2].map(x=>score(m+x).hp),max=Math.max(...hp); if(children.some(x=>x)&&children.some((x,i)=>!x&&hp[i]===max)&&!list[id])list[id]=[id,m,a.hp,hp,children];return children.reduce((a,b)=>a+b,0)}
+ let wins=walk(''); list[id]=[wins,list[id]||null]}
+return list}));
+await run('realm','council13:open','council13:works','#D14-town','council13:court','#D15-pact','siege14:open-0','siege14:start-0-0','siege14:1-0-0','@.siege14 summary','#D16-quit','goBack','council13:pick-2','#D17-elsewhere','siege14:open-0','#D18-continue','siege14:2-0-1','#D19-mistake','?')

@@ -1,0 +1,31 @@
+START 12/25/2026 19:19:03
+BEGIN frontier43
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27538, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors
+OK43 frontier43
+BEGIN guide31
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+OK43 guide31
+BEGIN briefs25
+320 {"count":768,"buttons":4797,"failures":0,"examples":[]}
+568 {"count":768,"buttons":4797,"failures":0,"examples":[]}
+OK43 briefs25
+BEGIN menus25
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+OK43 menus25
+BEGIN access43
+PASS mobile controls, 5 layouts, text, save, audio compressor
+OK43 access43
+BEGIN echo43
+PASS journal, touch, reload, outcomes, routes, duplicate and malformed state {
+  counts: { '0': 32, '1': 32, '2': 32, '3': 32, '4': 32, '5': 32 },
+  paths: 288
+}
+OK43 echo43
+BEGIN people43
+PASS town pair services, mobile controls, persistence, active rewards { pairs: 6, invalid: 9 }
+OK43 people43
+FAILURES 

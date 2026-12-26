@@ -1,0 +1,79 @@
+{
+  "text": "Craft\n×\nReady\nAll\nSupplies\nArms\nArmor\nTrinkets\nNo matching recipesShow all\nHidden by Ready · Clear filters",
+  "rect": [
+    748,
+    748
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "",
+      228,
+      48,
+      82,
+      "Find item or building"
+    ],
+    [
+      "catalog:ready",
+      81,
+      48,
+      82,
+      null
+    ],
+    [
+      "catalog:filter-0",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-1",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-2",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-3",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-4",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:clear",
+      292,
+      46,
+      229,
+      null
+    ],
+    [
+      "Hidden by Ready · Clear f",
+      298,
+      48,
+      697,
+      null
+    ]
+  ]
+}

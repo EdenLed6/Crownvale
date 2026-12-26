@@ -1,0 +1,42 @@
+{
+  movement: { moved: 0, turns: 0, choice: false },
+  data: {
+    kept: false,
+    meter: 'Health 108 of 108',
+    health: 97,
+    loss: undefined,
+    heal: undefined,
+    still: false
+  },
+  bugs: [
+    'forced tactics',
+    'unnecessary priority',
+    'blocked by choice',
+    'unrelated key stopped travel',
+    'stale spoken HP',
+    'missing damage or stale loss after heal',
+    'reduce motion built passage'
+  ]
+}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'forced tactics',
++   'unnecessary priority',
++   'blocked by choice',
++   'unrelated key stopped travel',
++   'stale spoken HP',
++   'missing damage or stale loss after heal',
++   'reduce motion built passage'
++ ]
+- []
+
+    at .\tests\safety91.cjs:39:71 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

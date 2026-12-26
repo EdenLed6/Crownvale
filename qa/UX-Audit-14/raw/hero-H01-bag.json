@@ -1,0 +1,93 @@
+{
+  "text": "Hero\n×\n14\n108\n0\nWeapon\nShield\nHelm\nMail\nBoots\nGloves\nRing\nCharm\nFirst gear · Win a dungeon\nOptional skills\nRelics · 0/20\n0/2 ›\nRiposte · Strike after a parry or dodge\n+40% damage · 0.4s guard\nSupplies · 3 tonics",
+  "rect": [
+    633,
+    633
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      82,
+      "Close"
+    ],
+    [
+      "hr:slot:0",
+      58,
+      49,
+      235,
+      "Weapon · Empty"
+    ],
+    [
+      "hr:slot:1",
+      58,
+      49,
+      235,
+      "Shield · Empty"
+    ],
+    [
+      "hr:slot:2",
+      58,
+      49,
+      182,
+      "Helm · Empty"
+    ],
+    [
+      "hr:slot:3",
+      58,
+      49,
+      182,
+      "Mail · Empty"
+    ],
+    [
+      "hr:slot:4",
+      58,
+      49,
+      341,
+      "Boots · Empty"
+    ],
+    [
+      "hr:slot:5",
+      58,
+      49,
+      288,
+      "Gloves · Empty"
+    ],
+    [
+      "hr:slot:6",
+      58,
+      49,
+      341,
+      "Ring · Empty"
+    ],
+    [
+      "hr:slot:7",
+      58,
+      49,
+      288,
+      "Charm · Empty"
+    ],
+    [
+      "Optional skills",
+      284,
+      48,
+      457,
+      null
+    ],
+    [
+      "hr:relics",
+      302,
+      48,
+      518,
+      null
+    ],
+    [
+      "Supplies · 3 tonics",
+      280,
+      46,
+      632,
+      null
+    ]
+  ]
+}

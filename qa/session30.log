@@ -1,0 +1,26 @@
+BEFORE [ 12, 7, 0, 2164 ]
+AFTER [
+  11,
+  1,
+  0,
+  2164,
+  [ 'ferry', 'glade', 'crypt', 'skirmish', 'lament' ],
+  'Defeat\n' +
+    '×\n' +
+    'Briar wolf · Bite\n' +
+    '−8\n' +
+    'Briarwood\n' +
+    '1\n' +
+    'Return here to recover your pack\n' +
+    '\n' +
+    'Briarwood · 2 of 7 rooms explored\n' +
+    '\n' +
+    '0\n' +
+    'Level 7\n' +
+    '+2 XP\n' +
+    'Delivered to Crownvale\n' +
+    '6\n' +
+    'Back to town'
+]
+SCORE [ '', 'ferry', 'glade', 'crypt', 'skirmish', 'warden', 'coronation' ] 4
+PASS offline player controls, real defeat, reload, recovery, fight, key, wolf kill, persistent fourth victory

@@ -1,0 +1,163 @@
+{
+  "text": "Hero\n×\n21\n120\n51\nKit 1\nKit 2\nKit 3\nWeapon\n+\nShield\nHelm\nMail\nBoots\nGloves\nRing\nCharm\nDrag to equip · Tap to compare\n‹\nI\n★\n›\nEquip Gull Bow\n›\nSword · Training\n0/3\nOptional skills\nRelics · 2/20\n0/2 ›\nRiposte · Strike after a parry or dodge\n+40% damage · 0.4s guard\nAll gear · 2\nSupplies · 3 tonics",
+  "rect": [
+    748,
+    903
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      24,
+      "Close"
+    ],
+    [
+      "hr:kit:0",
+      98,
+      48,
+      124,
+      null
+    ],
+    [
+      "hr:kit:1",
+      98,
+      48,
+      124,
+      null
+    ],
+    [
+      "hr:kit:2",
+      98,
+      48,
+      124,
+      null
+    ],
+    [
+      "hr:slot:0",
+      58,
+      49,
+      233,
+      "Weapon · Equip"
+    ],
+    [
+      "hr:slot:1",
+      58,
+      49,
+      233,
+      "Shield · Empty"
+    ],
+    [
+      "hr:slot:2",
+      58,
+      49,
+      180,
+      "Helm · Empty"
+    ],
+    [
+      "hr:slot:3",
+      58,
+      49,
+      180,
+      "Mail · Empty"
+    ],
+    [
+      "hr:slot:4",
+      58,
+      49,
+      339,
+      "Boots · Empty"
+    ],
+    [
+      "hr:slot:5",
+      58,
+      49,
+      286,
+      "Gloves · Empty"
+    ],
+    [
+      "hr:slot:6",
+      58,
+      49,
+      339,
+      "Ring · Empty"
+    ],
+    [
+      "hr:slot:7",
+      58,
+      49,
+      286,
+      "Charm · Empty"
+    ],
+    [
+      "‹",
+      33,
+      54,
+      420,
+      "Previous gear"
+    ],
+    [
+      "I",
+      50,
+      54,
+      420,
+      "Gull Bow · Weapon"
+    ],
+    [
+      "★",
+      50,
+      54,
+      420,
+      "Tanner’s Edge · Weapon"
+    ],
+    [
+      "›",
+      33,
+      54,
+      420,
+      "Next gear"
+    ],
+    [
+      "hr:quick:10",
+      302,
+      48,
+      482,
+      null
+    ],
+    [
+      "Sword · Training\n0/3",
+      282,
+      48,
+      541,
+      null
+    ],
+    [
+      "Optional skills",
+      284,
+      48,
+      600,
+      null
+    ],
+    [
+      "hr:relics",
+      302,
+      48,
+      661,
+      null
+    ],
+    [
+      "hr:catalog",
+      302,
+      50,
+      785,
+      null
+    ],
+    [
+      "Supplies · 3 tonics",
+      280,
+      46,
+      845,
+      null
+    ]
+  ]
+}

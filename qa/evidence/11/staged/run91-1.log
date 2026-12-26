@@ -1,0 +1,389 @@
+
+BEGIN outdoor 2026-12-26T02:53:12.909Z
+wood 12 scout treeheart 3 -1.6 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.8 13.4
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.2
+dunes 24 scout obelisk 3 9.4 -2.1
+PASS dunes 80 percent charted, completion and reload
+
+PASS outdoor 2026-12-26T02:54:17.281Z
+
+BEGIN combat24 2026-12-26T02:54:17.282Z
+PASS frontier combat and traversal {
+  dormant: true,
+  rejectEarlyEscort: true,
+  rejectFalseProgress: true,
+  rejectNaNLoot: true,
+  reach: true,
+  oneCache: true,
+  noPeek: true,
+  noLootThroughWalls: true,
+  fixtureGrounded: true,
+  validEscort: true,
+  noRescueThroughWalls: true,
+  detour: true,
+  landing: true,
+  safeVictory: true,
+  treeFootprint: true,
+  footClearance: true,
+  legacyEscape: true,
+  edgeTap: true,
+  routes: true,
+  escorts: true
+}
+
+PASS combat24 2026-12-26T02:54:19.239Z
+
+BEGIN hero-balance 2026-12-26T02:54:19.239Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-26T02:54:23.581Z
+
+BEGIN city25 2026-12-26T02:54:23.582Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-26T02:54:27.309Z
+
+BEGIN sweep25 2026-12-26T02:54:27.310Z
+360 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+640 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+
+PASS sweep25 2026-12-26T02:54:43.750Z
+
+BEGIN context26 2026-12-26T02:54:43.750Z
+GPU loss and restoration with resize []
+
+PASS context26 2026-12-26T02:54:46.587Z
+
+BEGIN edges27 2026-12-26T02:54:46.587Z
+PASS 40 supplemental checks
+
+PASS edges27 2026-12-26T02:54:49.965Z
+
+BEGIN restore27 2026-12-26T02:54:49.965Z
+Recovery faults []
+
+PASS restore27 2026-12-26T02:54:52.532Z
+
+BEGIN perf28 2026-12-26T02:54:52.533Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":28.3,"wild":89.5,"lands":118,"dungeon":96,"forest":89.9,"town":59.9,"tile":15.3},"heap":[{"round":2,"usedSize":7903392,"backingStorageSize":20633612,"nodes":668,"jsEventListeners":60},{"round":5,"usedSize":8336956,"backingStorageSize":20633612,"nodes":668,"jsEventListeners":60}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-26T02:54:58.559Z
+
+BEGIN hazards28 2026-12-26T02:54:58.559Z
+{ checks: 1202, unsafe: 0, covered: 0 }
+
+PASS hazards28 2026-12-26T02:54:58.833Z
+
+BEGIN travel-load29 2026-12-26T02:54:58.834Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-26T02:55:02.301Z
+
+BEGIN flicker29 2026-12-26T02:55:02.301Z
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":1,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":3,"checked":789655}]
+
+PASS flicker29 2026-12-26T02:55:05.080Z
+
+BEGIN hunt29 2026-12-26T02:55:05.081Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.268100000000001,
+    mesh: 1.268100000000001,
+    ring: 1.268100000000001,
+    shadow: 1.268100000000001,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3765499999999982,
+    mesh: 1.3765499999999982,
+    ring: 1.3765499999999982,
+    shadow: 1.3765499999999982,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-26T02:55:17.574Z
+
+BEGIN research31-ui 2026-12-26T02:55:17.575Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-26T02:55:21.236Z
+
+BEGIN map31 2026-12-26T02:55:21.237Z
+locator.tap: Timeout 4500ms exceeded.
+Call log:
+[2m  - waiting for locator('#modal [data-do="tales"]:visible').first()[22m
+[2m    - locator resolved to <button class="" type="button" data-do="tales">…</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button" data-do="zone:0" class="cta primary">…</button> from <section class="worldSheet frame" data-destination="zone:0">…</section> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button" data-do="zone:0" class="cta primary">…</button> from <section class="worldSheet frame" data-destination="zone:0">…</section> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    9 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button" data-do="zone:0" class="cta primary">…</button> from <section class="worldSheet frame" data-destination="zone:0">…</section> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+
+    at tap (D:\CrownvaleQA-Android\temp\qa11\staged\tests\map31.cjs:10:90)
+    at D:\CrownvaleQA-Android\temp\qa11\staged\tests\map31.cjs:53:11 {
+  log: [
+    `  - waiting for locator('#modal [data-do="tales"]:visible').first()`,
+    '    - locator resolved to <button class="" type="button" data-do="tales">…</button>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button" data-do="zone:0" class="cta primary">…</button> from <section class="worldSheet frame" data-destination="zone:0">…</section> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button" data-do="zone:0" class="cta primary">…</button> from <section class="worldSheet frame" data-destination="zone:0">…</section> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    9 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button" data-do="zone:0" class="cta primary">…</button> from <section class="worldSheet frame" data-destination="zone:0">…</section> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+FAIL map31 2026-12-26T02:55:29.956Z
+
+BEGIN gather32 2026-12-26T02:55:29.957Z
+PASS auto gather { checks: 248, steps: 301, routes: 688, blocked: 0 }
+
+PASS gather32 2026-12-26T02:55:33.076Z
+
+BEGIN depth4 2026-12-26T02:55:33.076Z
+Path checks { count: 5544, steps: 160, shapes: 55, sites: 4093 }
+PASS physical doors, offset chambers, raised paths, hidden stair puzzle by touch, save and reward
+
+PASS depth4 2026-12-26T02:55:43.460Z
+
+BEGIN nav41 2026-12-26T02:55:43.460Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-26T02:55:45.244Z
+
+BEGIN lands42 2026-12-26T02:55:45.244Z
+page.evaluate: Error: legacy
+    at ok (eval at evaluate (:311:30), <anonymous>:2:31)
+    at eval (eval at evaluate (:311:30), <anonymous>:27:4)
+    at eval (eval at evaluate (:311:30), <anonymous>:50:4)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (D:\CrownvaleQA-Android\temp\qa11\staged\tests\lands42.cjs:7:16)
+    at D:\CrownvaleQA-Android\temp\qa11\staged\tests\lands42.cjs:13:22 {
+  log: []
+}
+
+FAIL lands42 2026-12-26T02:55:46.694Z
+
+BEGIN combat42 2026-12-26T02:55:46.694Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-26T02:55:51.484Z
+
+BEGIN duels43 2026-12-26T02:55:51.485Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2026-12-26T02:55:56.162Z
+
+BEGIN access43 2026-12-26T02:55:56.162Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2026-12-26T02:55:58.413Z
+
+BEGIN under43 2026-12-26T02:55:58.413Z
+PASS continuous routes, touch launch and reload, all nodes reached, varied layouts, single payout [
+  [ 7, 80, 1760 ],
+  [ 8, 80, 1760 ],
+  [ 9, 80, 1920 ],
+  [ 11, 80, 1760 ],
+  [ 12, 80, 1840 ]
+]
+
+PASS under43 2026-12-26T02:56:03.855Z
+
+BEGIN seasons5 2026-12-26T02:56:03.856Z
+PASS seasons, placement, migration, invalid saves {
+  layouts: 800,
+  events: [ 160, 240, 120, 280 ],
+  seasons: 4,
+  shortcuts: 200
+}
+PASS touch, save, victory, build and return 0 [ 0, 1, 2 ]
+PASS touch, save, victory, build and return 7 [ 6, 4, 14 ]
+PASS touch, save, victory, build and return 6 [ 1, 0, 1, 1 ]
+PASS touch, save, victory, build and return 10 [ 17, 12, 7, 2 ]
+PASS solvability, evolving sites, career perks, early and late awards { boards: 720, returns: 120, stories: 2 }
+PASS 320x568 touch, Legend currents and sentry
+
+PASS seasons5 2026-12-26T02:56:15.466Z
+
+BEGIN campaign9 2026-12-26T02:56:15.467Z
+Campaign spread { checked: 60, regions: 20, tasks: 8, pairs: 159 }
+PASS 60 verdicts, 1000 couriers, 4 layouts, interview, ruling, reload
+
+PASS campaign9 2026-12-26T02:56:19.421Z
+
+BEGIN kingdom91 2026-12-26T02:56:19.421Z
+PASS uncommitted merchant, receipt, stale cards, building preview and starter hero
+
+PASS kingdom91 2026-12-26T02:56:22.879Z
+
+BEGIN safety91 2026-12-26T02:56:22.880Z
+{
+  movement: { moved: 3.3448376324261697, turns: 0, choice: false },
+  data: {
+    kept: true,
+    meter: 'Health 97 of 108',
+    health: 97,
+    loss: '11',
+    heal: undefined,
+    still: true
+  },
+  bugs: []
+}
+PASS optional entry, one tap run, HP, controls, interruption and saved preference
+
+PASS safety91 2026-12-26T02:56:25.541Z
+
+BEGIN atlas7 2026-12-26T02:56:25.541Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-26T02:56:28.325Z
+
+BEGIN dominions7 2026-12-26T02:56:28.326Z
+{
+  paths: 25568,
+  policies: [
+    { strategy: 0, states: 88, wars: 5, diplomacy: 57, trades: 5 },
+    { strategy: 1, states: 243, wars: 6, diplomacy: 188, trades: 2 },
+    { strategy: 2, states: 43, wars: 6, diplomacy: 118, trades: 5 }
+  ]
+}
+PASS sea controls, reload, 12 phone layouts, 3600 turns, late strategies and endings
+
+PASS dominions7 2026-12-26T02:56:31.217Z
+
+BEGIN atlas6 2026-12-26T02:56:31.217Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",49],["wild",39],["lands",85],["royal",13],["wild",22],["lands",42],["royal",9],["wild",15],["lands",27]]
+
+PASS atlas6 2026-12-26T02:56:33.941Z
+
+BEGIN expeditions6 2026-12-26T02:56:33.941Z
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+
+PASS expeditions6 2026-12-26T02:56:42.394Z
+
+BEGIN story10-ui 2026-12-26T02:56:42.395Z
+PASS town edit visibility, field actions and reload across 2 verdicts, 2 touch layouts
+
+PASS story10-ui 2026-12-26T02:56:46.828Z
+
+BEGIN work11-ui 2026-12-26T02:56:46.828Z
+PASS 4 sizes, exact favorite tier, project materials, research, physical shortcuts, reload and Orrek
+
+PASS work11-ui 2026-12-26T02:56:53.153Z
+
+BEGIN wayfinder11 2026-12-26T02:56:53.154Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-26T02:56:55.827Z

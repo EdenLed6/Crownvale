@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Need a 3D object and a fitted hero before buying
+
+0 !== 2
+
+    at .\tests\atelier12.cjs:14:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

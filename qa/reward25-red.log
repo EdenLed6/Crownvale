@@ -1,0 +1,30 @@
+Frontier payout messages [
+  'Strike hid frontier reward true,Old Blackoak defeated · +38 XP',
+  'Arrow hid frontier reward true,Old Blackoak'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Strike hid frontier reward true,Old Blackoak defeated · +38 XP',
++   'Arrow hid frontier reward true,Old Blackoak'
++ ]
+- []
+
+    at .\tests\reward25.cjs:26:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Strike hid frontier reward true,Old Blackoak defeated · +38 XP',
+    'Arrow hid frontier reward true,Old Blackoak'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

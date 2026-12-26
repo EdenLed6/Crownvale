@@ -1,0 +1,67 @@
+crownvale-dda665126fa7 3323411 bytes
+Imported [ 318, 12, 150, 120, 11368970, 0, 46115, true ]
+units [
+  9999,   '10k',
+  '999k', '1M',
+  '1.9M', '10M',
+  '999M', '1B'
+]
+320 [["7.4M",8,312,0,0],["7.5M",8,312,0,0],["8.8M",8,312,0,0],["11M",8,312,0,0]]
+568 [["7.4M",8,560,0,0],["7.5M",8,560,0,0],["8.8M",8,560,0,0],["11M",8,560,0,0]]
+locator.tap: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('[data-do="doneBuild"]:visible').last()
+    - locator resolved to <button type="button" class="active" data-do="doneBuild">Done</button>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <path fill="none" stroke="#ffbb79" stroke-width="3" d="M43 17Q45 11 51 10"></path> from <section class="frame benchDrawer">…</section> subtree intercepts pointer events
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <path fill="none" stroke="#ffbb79" stroke-width="3" d="M43 17Q45 11 51 10"></path> from <section class="frame benchDrawer">…</section> subtree intercepts pointer events
+    - retrying tap action
+      - waiting 100ms
+    23 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <path fill="none" stroke="#ffbb79" stroke-width="3" d="M43 17Q45 11 51 10"></path> from <section class="frame benchDrawer">…</section> subtree intercepts pointer events
+     - retrying tap action
+       - waiting 500ms
+
+    at tap (.\tests\session28.cjs:8:132)
+    at .\tests\session28.cjs:33:11 {
+  log: [
+    `  - waiting for locator('[data-do="doneBuild"]:visible').last()`,
+    '    - locator resolved to <button type="button" class="active" data-do="doneBuild">Done</button>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <path fill="none" stroke="#ffbb79" stroke-width="3" d="M43 17Q45 11 51 10"></path> from <section class="frame benchDrawer">…</section> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <path fill="none" stroke="#ffbb79" stroke-width="3" d="M43 17Q45 11 51 10"></path> from <section class="frame benchDrawer">…</section> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    23 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <path fill="none" stroke="#ffbb79" stroke-width="3" d="M43 17Q45 11 51 10"></path> from <section class="frame benchDrawer">…</section> subtree intercepts pointer events',
+    '     - retrying tap action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+} []

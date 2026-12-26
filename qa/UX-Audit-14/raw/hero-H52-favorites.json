@@ -1,0 +1,86 @@
+{
+  "text": "‹\nHero\n×\n✦\nI\nII\nIII\nIV\nV\nTanner’s Edge\nAlder · +3 ATK · +4 Stamina\nOwned\nGull Bow\nShore · +3 ATK · -4% Art cooldown\nOwned",
+  "rect": [
+    334,
+    334
+  ],
+  "buttons": [
+    [
+      "hr:back",
+      44,
+      44,
+      233,
+      "Back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      231,
+      "Close"
+    ],
+    [
+      "",
+      263,
+      48,
+      303,
+      "Find gear"
+    ],
+    [
+      "hr:slot:0:-1:1",
+      47,
+      48,
+      359,
+      "All rarities"
+    ],
+    [
+      "hr:slot:0:0:1",
+      47,
+      48,
+      359,
+      "Common"
+    ],
+    [
+      "hr:slot:0:1:1",
+      47,
+      48,
+      359,
+      "Uncommon"
+    ],
+    [
+      "hr:slot:0:2:1",
+      47,
+      48,
+      359,
+      "Rare"
+    ],
+    [
+      "hr:slot:0:3:1",
+      47,
+      48,
+      359,
+      "Epic"
+    ],
+    [
+      "hr:slot:0:4:1",
+      47,
+      48,
+      359,
+      "Legendary"
+    ],
+    [
+      "hr:item:0",
+      302,
+      58,
+      415,
+      "Tanner’s Edge · Weapon · Sword · Alder · Common"
+    ],
+    [
+      "hr:item:10",
+      302,
+      66,
+      473,
+      "Gull Bow · Weapon · Bow · Shore · Common"
+    ]
+  ]
+}

@@ -1,0 +1,59 @@
+START 12/25/2026 21:42:46
+BEGIN controls6
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+OK60 controls6
+BEGIN expeditions6
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+OK60 expeditions6
+BEGIN sound21
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  ferry: 48,
+  triumph: 8,
+  seasonair: 36,
+  lament: 9,
+  coronation: 14,
+  glade: 38,
+  crypt: 34,
+  tide: 32,
+  peril: 21,
+  skirmish: 32,
+  warden: 36
+} signal, 3 bus mute, effects, save, scene and lifecycle
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS offline cache {
+  triumph: 8,
+  lament: 9,
+  metal: 12,
+  coronation: 14,
+  peril: 21,
+  valley: 36,
+  seasonair: 36,
+  tide: 32,
+  skirmish: 32,
+  crypt: 34,
+  ferry: 48,
+  warden: 36,
+  glade: 38
+} signal, 3 bus mute, effects, save, scene and lifecycle
+OK60 sound21
+BEGIN session24
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+OK60 session24
+BEGIN hud32
+HUD layouts 60 []
+OK60 hud32
+FAILURES 

@@ -1,0 +1,18 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Search follows the compass/. Input:
+
+'Clues & controls3 lights›Stag›TreeA woodcutter heard his daughter singing in three places at once. The old trees have caught her voice. Call the blue lights, then follow the white stag to the tree that holds them.Drag to walk. Scout follows the compass. Tap the map to return to a discovery.'
+
+    at .\tests\wild26.cjs:67:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Clues & controls3 lights›Stag›TreeA woodcutter heard his daughter singing in three places at once. The old trees have caught her voice. Call the blue lights, then follow the white stag to the tree that holds them.Drag to walk. Scout follows the compass. Tap the map to return to a discovery.',
+  expected: /Search follows the compass/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

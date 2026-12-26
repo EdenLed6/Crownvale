@@ -1,0 +1,36 @@
+Combat checks 4 [
+  'trap hit despite immunity at impact',
+  'lethal trap reports more damage than remaining health',
+  'camp revived a defeated player',
+  'natural 20 plus gold reserve shown as a failed roll'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'trap hit despite immunity at impact',
++   'lethal trap reports more damage than remaining health',
++   'camp revived a defeated player',
++   'natural 20 plus gold reserve shown as a failed roll'
++ ]
+- []
+
+    at .\tests\combat26.cjs:38:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'trap hit despite immunity at impact',
+    'lethal trap reports more damage than remaining health',
+    'camp revived a defeated player',
+    'natural 20 plus gold reserve shown as a failed roll'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

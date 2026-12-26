@@ -1,0 +1,26 @@
+START {"book":8,"story":0,"win":448,"loot":109,"level":47,"steel":1117,"wood":10004,"stone":11829,"health":975,"power":242,"potion":1,"active":302,"storageOK":true}
+Route sagaStart:8:story:0:-1 15233 ms
+WIN {"id":"sagaShow:8:story:0","elapsed":120,"seconds":118,"floors":3,"rooms":22,"tag":"track","end":"fight","hp":975,"book":8,"story":1,"win":449,"loot":109,"level":47,"steel":1137,"wood":10421,"stone":12218,"health":975,"power":242,"potion":1,"active":421,"storageOK":true}
+Route sagaStart:8:city:0:-1 4077 ms
+WIN {"id":"sagaShow:8:city:0","elapsed":190,"seconds":69,"floors":2,"rooms":11,"tag":"survey","end":"rune","hp":975,"book":8,"story":1,"win":450,"loot":109,"level":47,"steel":1154,"wood":10826,"stone":12595,"health":975,"power":242,"potion":1,"active":491,"storageOK":true}
+Route sagaStart:8:bond:0:-1 4077 ms
+Progress 299 45 lair chest 1 Light the refuge 975
+WIN {"id":"sagaShow:8:bond:0","elapsed":299,"seconds":108,"floors":2,"rooms":17,"tag":"chest","end":"camp","hp":975,"book":8,"story":1,"win":451,"loot":110,"level":47,"steel":1171,"wood":11234,"stone":12972,"health":975,"power":242,"potion":1,"active":599,"storageOK":true}
+Route sagaStart:8:trial:0:-1 4091 ms
+Progress 393 45 r7 hunt 1 East · Defeat the sentinel 975
+WIN {"id":"sagaShow:8:trial:0","elapsed":423,"seconds":124,"floors":2,"rooms":16,"tag":"hunt","end":"fight","hp":975,"book":8,"story":1,"win":452,"loot":110,"level":47,"steel":1191,"wood":11654,"stone":13361,"health":975,"power":242,"potion":1,"active":723,"storageOK":true}
+Route sagaStart:8:contract:0:-1 4075 ms
+WIN {"id":"sagaShow:8:contract:0","elapsed":471,"seconds":48,"floors":1,"rooms":14,"tag":"escort","end":"camp","hp":975,"book":8,"story":1,"win":453,"loot":110,"level":47,"steel":1208,"wood":12062,"stone":13738,"health":975,"power":242,"potion":1,"active":771,"storageOK":true}
+Route sagaStart:8:contract:1:-1 4071 ms
+WIN {"id":"sagaShow:8:contract:1","elapsed":532,"seconds":61,"floors":1,"rooms":10,"tag":"guard","end":"fight","hp":975,"book":8,"story":1,"win":454,"loot":111,"level":47,"steel":1225,"wood":12470,"stone":14115,"health":975,"power":242,"potion":1,"active":832,"storageOK":true}
+RESTORED 533 6
+Route sagaStart:8:contract:6:-1 4087 ms
+WIN {"id":"sagaShow:8:contract:6","elapsed":586,"seconds":52,"floors":1,"rooms":12,"tag":"rune","end":"fight","hp":975,"book":8,"story":1,"win":455,"loot":111,"level":47,"steel":1242,"wood":12878,"stone":14492,"health":975,"power":242,"potion":1,"active":886,"storageOK":true}
+Route sagaStart:8:contract:7:-1 4082 ms
+WIN {"id":"sagaShow:8:contract:7","elapsed":659,"seconds":72,"floors":1,"rooms":12,"tag":"puzzle","end":"chest","hp":975,"book":8,"story":1,"win":456,"loot":111,"level":47,"steel":1259,"wood":13286,"stone":14869,"health":975,"power":242,"potion":1,"active":958,"storageOK":true}
+Route sagaStart:8:story:1:-1 4090 ms
+Progress 830 45 r5 chest 2 North · Light the refuge 975
+WIN {"id":"sagaShow:8:story:1","elapsed":882,"seconds":223,"floors":3,"rooms":26,"tag":"chest","end":"camp","hp":945,"book":8,"story":2,"win":457,"loot":112,"level":47,"steel":1279,"wood":13706,"stone":15258,"health":975,"power":242,"potion":1,"active":1181,"storageOK":true}
+Route sagaStart:8:bond:1:-1 4100 ms
+WIN {"id":"sagaShow:8:bond:1","elapsed":974,"seconds":92,"floors":2,"rooms":20,"tag":"track","end":"fight","hp":975,"book":8,"story":2,"win":458,"loot":112,"level":47,"steel":1296,"wood":14114,"stone":15635,"health":975,"power":242,"potion":1,"active":1274,"storageOK":true}
+PASS {"elapsed":974,"wins":10,"losses":0,"stages":18,"rooms":160,"battles":146,"dodges":370,"taps":497,"puzzles":3,"upgrades":0,"book":8,"story":2,"win":458,"loot":112,"level":47,"steel":1296,"wood":14114,"stone":15635,"health":975,"power":242,"potion":1,"active":1274,"storageOK":true}

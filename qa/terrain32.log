@@ -1,0 +1,4 @@
+crownvale-a099e0945dc1 6792510 bytes
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier

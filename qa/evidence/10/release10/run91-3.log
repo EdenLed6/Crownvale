@@ -1,0 +1,485 @@
+
+BEGIN touch-city 2026-12-26T01:59:56.017Z
+PASS single tap on garden roof, canopy and base opens only its own panel
+
+PASS touch-city 2026-12-26T01:59:58.234Z
+
+BEGIN puzzles 2026-12-26T01:59:58.234Z
+PASS four puzzle boards, hints, edits, conflicts, sky rotations, touch sizes, reduced motion and keyboard focus
+
+PASS puzzles 2026-12-26T02:00:01.982Z
+
+BEGIN layout 2026-12-26T02:00:01.982Z
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 126, 19, 16971 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+
+PASS layout 2026-12-26T02:00:07.245Z
+
+BEGIN realm-ui 2026-12-26T02:00:07.245Z
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+
+PASS realm-ui 2026-12-26T02:00:13.287Z
+
+BEGIN sound21 2026-12-26T02:00:13.288Z
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  ferry: 48,
+  timber: 18,
+  festival: 50,
+  triumph: 8,
+  seasonair: 36,
+  coronation: 14,
+  lament: 9,
+  glade: 38,
+  crypt: 34,
+  tide: 32,
+  peril: 21,
+  skirmish: 32,
+  warden: 36,
+  harbor: 48
+} signal, 3 bus mute, effects, save, scene and lifecycle
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS offline cache {
+  lament: 9,
+  triumph: 8,
+  metal: 12,
+  timber: 18,
+  coronation: 14,
+  peril: 21,
+  tide: 32,
+  seasonair: 36,
+  valley: 36,
+  skirmish: 32,
+  crypt: 34,
+  harbor: 48,
+  warden: 36,
+  glade: 38,
+  ferry: 48,
+  festival: 50
+} signal, 3 bus mute, effects, save, scene and lifecycle
+
+PASS sound21 2026-12-26T02:00:26.329Z
+
+BEGIN hall21 2026-12-26T02:00:26.330Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-26T02:00:32.663Z
+
+BEGIN frontiers 2026-12-26T02:00:32.663Z
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+
+PASS frontiers 2026-12-26T02:00:37.430Z
+
+BEGIN travel22 2026-12-26T02:00:37.430Z
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+
+PASS travel22 2026-12-26T02:00:48.435Z
+
+BEGIN expanse23 2026-12-26T02:00:48.435Z
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+
+PASS expanse23 2026-12-26T02:01:02.451Z
+
+BEGIN lantern24 2026-12-26T02:01:02.453Z
+PASS lit beacon remains visible after reload, spent, hidden outside fog
+
+PASS lantern24 2026-12-26T02:01:04.966Z
+
+BEGIN combat24 2026-12-26T02:01:04.967Z
+PASS frontier combat and traversal {
+  dormant: true,
+  rejectEarlyEscort: true,
+  rejectFalseProgress: true,
+  rejectNaNLoot: true,
+  reach: true,
+  oneCache: true,
+  noPeek: true,
+  noLootThroughWalls: true,
+  fixtureGrounded: true,
+  validEscort: true,
+  noRescueThroughWalls: true,
+  detour: true,
+  landing: true,
+  safeVictory: true,
+  treeFootprint: true,
+  footClearance: true,
+  legacyEscape: true,
+  edgeTap: true,
+  routes: true,
+  escorts: true
+}
+
+PASS combat24 2026-12-26T02:01:07.218Z
+
+BEGIN build24 2026-12-26T02:01:07.218Z
+PASS touch masking, pending tools, street routing, camera, resource and reload safety
+
+PASS build24 2026-12-26T02:01:10.841Z
+
+BEGIN roads 2026-12-26T02:01:10.841Z
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+
+PASS roads 2026-12-26T02:01:10.935Z
+
+BEGIN vaults 2026-12-26T02:01:10.935Z
+PASS 10000 boards in 12 families, legal hints, solved replay, invalid inputs and completion locks
+
+PASS vaults 2026-12-26T02:01:11.495Z
+
+BEGIN dominion 2026-12-26T02:01:11.495Z
+Save recovery test Unrecognized kingdom
+PASS 396 paid upgrades across 36 plans, explicit prices, 120 discoveries, 8 districts, 100 legally placed buildings, v1 migration and corrupted primary recovery
+
+PASS dominion 2026-12-26T02:01:11.600Z
+
+BEGIN empire 2026-12-26T02:01:11.600Z
+PASS price floor, saves, research prerequisites and transaction validation
+
+PASS empire 2026-12-26T02:01:11.654Z
+
+BEGIN wild 2026-12-26T02:01:11.654Z
+PASS 12 field runs, fog, landmark gating, coast rescue, stag guide, unique sky orders, duplicate reward prevention, bounds, save shape
+
+PASS wild 2026-12-26T02:01:11.712Z
+
+BEGIN dungeon 2026-12-26T02:01:11.713Z
+PASS 32 dungeon routes, key and fight locks, fog, traps, camp, persistence, clear rewards and malformed maps
+PASS training costs, rank caps and trial prerequisites, all rooms and single star payout
+
+PASS dungeon 2026-12-26T02:01:11.774Z
+
+BEGIN oaths 2026-12-26T02:01:11.774Z
+PASS four elite oaths, food cost, vault gate, damage failure, no healing, counter armor, single payouts
+
+PASS oaths 2026-12-26T02:01:11.836Z
+
+BEGIN combat 2026-12-26T02:01:11.836Z
+Opening pack leader {"auto":{"hp":0,"win":false,"rolls":0,"strikes":9,"seconds":4.4,"follow":true,"enraged":false},"skilled":{"hp":108,"win":true,"rolls":7,"strikes":22,"seconds":9.6,"follow":true,"enraged":true}}
+PASS timed dodges in 30 fights across three frame intervals
+PASS phase timing, follow-up persistence, delayed frames, leaving range, Abbey healing, defeat lockout
+
+PASS combat 2026-12-26T02:01:11.898Z
+
+BEGIN city 2026-12-26T02:01:11.899Z
+PASS 20 charter seals, council policies and once-only convoy bonus
+PASS 14 buildings, five tiers, four annexes, ornament validation, legacy migration, steel gates and 600s passive cap
+
+PASS city 2026-12-26T02:01:11.941Z
+
+BEGIN field25 2026-12-26T02:01:11.941Z
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+
+PASS field25 2026-12-26T02:01:15.246Z
+
+BEGIN scene25 2026-12-26T02:01:15.246Z
+Scene ownership []
+
+PASS scene25 2026-12-26T02:01:17.813Z
+
+BEGIN arrival25 2026-12-26T02:01:17.813Z
+Entrances 960 doors covering hero 0
+
+PASS arrival25 2026-12-26T02:01:25.355Z
+
+BEGIN town26 2026-12-26T02:01:25.355Z
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+
+PASS town26 2026-12-26T02:01:32.655Z
+
+BEGIN control26 2026-12-26T02:01:32.656Z
+Control and renderer faults []
+
+PASS control26 2026-12-26T02:01:37.590Z
+
+BEGIN world27 2026-12-26T02:01:37.591Z
+World checks 537 []
+
+PASS world27 2026-12-26T02:01:43.007Z
+
+BEGIN restore27 2026-12-26T02:01:43.007Z
+Recovery faults []
+
+PASS restore27 2026-12-26T02:01:45.848Z
+
+BEGIN perf28 2026-12-26T02:01:45.849Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":30.3,"wild":90.5,"lands":110.2,"dungeon":92.6,"forest":88.3,"town":55.7,"tile":13.8},"heap":[{"round":2,"usedSize":7964504,"backingStorageSize":20582547,"nodes":658,"jsEventListeners":60},{"round":5,"usedSize":8248788,"backingStorageSize":20582547,"nodes":658,"jsEventListeners":60}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-26T02:01:51.640Z
+
+BEGIN hazards28 2026-12-26T02:01:51.640Z
+{ checks: 1202, unsafe: 0, covered: 0 }
+
+PASS hazards28 2026-12-26T02:01:51.880Z
+
+BEGIN travel-load29 2026-12-26T02:01:51.881Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-26T02:01:55.186Z
+
+BEGIN flicker29 2026-12-26T02:01:55.186Z
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":1,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":3,"checked":789655}]
+
+PASS flicker29 2026-12-26T02:01:57.757Z
+
+BEGIN hunt29 2026-12-26T02:01:57.758Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2820499999999984,
+    mesh: 1.2820499999999984,
+    ring: 1.2820499999999984,
+    shadow: 1.2820499999999984,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3873500000000007,
+    mesh: 1.3873500000000007,
+    ring: 1.3873500000000007,
+    shadow: 1.3873500000000007,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-26T02:02:11.064Z
+
+BEGIN guide31 2026-12-26T02:02:11.064Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-26T02:02:16.017Z
+
+BEGIN research31 2026-12-26T02:02:16.018Z
+PASS 121 legacy save prefixes, both routes in 24 forks, 120 discoveries, costs, locked paths, duplicate protection and save restoration
+
+PASS research31 2026-12-26T02:02:16.161Z
+
+BEGIN craft31 2026-12-26T02:02:16.161Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-26T02:02:21.087Z
+
+BEGIN tools32 2026-12-26T02:02:21.087Z
+PASS station and catalog pick, exact costs, persistence, tiers and invalid saves
+
+PASS tools32 2026-12-26T02:02:24.180Z
+
+BEGIN charts32 2026-12-26T02:02:24.181Z
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+
+PASS charts32 2026-12-26T02:02:29.784Z
+
+BEGIN depth4 2026-12-26T02:02:29.785Z
+Path checks { count: 5544, steps: 160, shapes: 55, sites: 4093 }
+PASS physical doors, offset chambers, raised paths, hidden stair puzzle by touch, save and reward
+
+PASS depth4 2026-12-26T02:02:40.470Z
+
+BEGIN boss41 2026-12-26T02:02:40.470Z
+boss41 passed {
+  names: [
+    'Pack leader',
+    'Pale King',
+    'Veil brewer',
+    'Stoneheart',
+    'Cinder mage',
+    'Orrek'
+  ],
+  moves: [
+    'Pounce',
+    'Moon rush',
+    'Venom',
+    'Cave-in',
+    'Fire ring',
+    'Great cleave'
+  ],
+  prizes: [ 'pack', 'pale', 'alchemist', 'quarry', 'fire', 'captain' ]
+} reaction cooldown 6
+
+PASS boss41 2026-12-26T02:02:43.930Z
+
+BEGIN lands42 2026-12-26T02:02:43.930Z
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 15, tris: 24374, offset: 0 },
+  { i: 7, draw: 15, tris: 22055, offset: 0 },
+  { i: 3, draw: 14, tris: 18923, offset: 0 },
+  { i: 12, draw: 15, tris: 16708, offset: 0 },
+  { i: 2, draw: 15, tris: 19715, offset: 0 },
+  { i: 0, draw: 17, tris: 30419, offset: 0 }
+]
+
+PASS lands42 2026-12-26T02:02:48.171Z
+
+BEGIN sound42 2026-12-26T02:02:48.172Z
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+
+PASS sound42 2026-12-26T02:02:50.966Z
+
+BEGIN people43 2026-12-26T02:02:50.966Z
+PASS town pair services, mobile controls, persistence, active rewards { pairs: 6, invalid: 9 }
+
+PASS people43 2026-12-26T02:02:54.483Z
+
+BEGIN frontier43 2026-12-26T02:02:54.483Z
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27532, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors
+
+PASS frontier43 2026-12-26T02:03:14.681Z
+
+BEGIN bonds8 2026-12-26T02:03:14.682Z
+PASS 36 settlements and divergent rehearsals, paths 14,13,3,3,4,6,13,18,3,3,8,5,3,4,6,10,13,26,4,3,12,8,22,13,9,10,13,34,5,4,12,11,30,13,4,5
+PASS six puzzle interfaces, five mobile layouts, 44px controls, saved moves and practice
+
+PASS bonds8 2026-12-26T02:03:24.970Z
+
+BEGIN paths8 2026-12-26T02:03:24.971Z
+PASS paths, payment, repeat prevention, diary, music, suspend/resume { paid: 300, points: [ 0, 0, 750, 608 ], freight: 64, builder: 3 }
+
+PASS paths8 2026-12-26T02:03:30.731Z
+
+BEGIN campaign9 2026-12-26T02:03:30.731Z
+Campaign spread { checked: 60, regions: 20, tasks: 8, pairs: 159 }
+PASS 60 verdicts, 1000 couriers, 4 layouts, interview, ruling, reload
+
+PASS campaign9 2026-12-26T02:03:43.358Z
+
+BEGIN combat91 2026-12-26T02:03:43.358Z
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 92, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 66, evade: 0 }
+  ],
+  death: true
+}
+One-tap Briarwood {
+  start: 108,
+  low: 80,
+  hits: 2,
+  evades: 0,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+PASS automatic and manual incoming damage, optional assistance, manual dodge, fatal blow, one-tap navigation, healing and boss handoff
+
+PASS combat91 2026-12-26T02:03:48.981Z
+
+BEGIN linked-year7 2026-12-26T02:03:48.981Z
+PASS three linked 365-win histories, weekly serialization, 72 cases, 123 deaths, 1095 save validations [{"plan":0,"combined":false,"cases":24,"orders":365,"events":365,"territories":35,"last100":9,"incomeBands":4,"laws":[1,1,1,1,1,1],"bytes":4892},{"plan":1,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":9,"incomeBands":3,"laws":[2,2,2,2,2,2],"bytes":4827},{"plan":2,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":14,"incomeBands":4,"laws":[1,2,1,2,1,2],"bytes":4890}]
+
+PASS linked-year7 2026-12-26T02:03:52.486Z
+
+BEGIN mysteries7 2026-12-26T02:03:52.487Z
+PASS 48 solutions, 192 verdicts, 64 councils, 5 distinct epilogues, journey credit and 248 corrupt saves
+PASS five phone layouts, touch, resume and outcomes
+
+PASS mysteries7 2026-12-26T02:04:01.451Z
+
+BEGIN craft6 2026-12-26T02:04:01.452Z
+PASS 10 runes, 20 molds, rank-3 mastery, 2 sockets, craft / forge touch and reload
+
+PASS craft6 2026-12-26T02:04:05.521Z
+
+BEGIN companions6 2026-12-26T02:04:05.522Z
+PASS 24 household histories, 168 invalid saves, oath conditions, influence, loyalty, cross-family conflict and inheritance [[6,9],[5,10],[2,3,2,1,3,2],[1,0,1,2,0,1],[1,6],[1,11]]
+PASS six mobile layouts, touch, investigations, interrupted hearings, succession
+
+PASS companions6 2026-12-26T02:04:16.089Z
+
+BEGIN story10-ui 2026-12-26T02:04:16.089Z
+PASS town edit visibility, field actions and reload across 2 verdicts, 2 touch layouts
+
+PASS story10-ui 2026-12-26T02:04:23.366Z
+
+BEGIN returns10 2026-12-26T02:04:23.367Z
+PASS saved trip before return, audit privacy, 100 changing route recommendations
+
+PASS returns10 2026-12-26T02:04:26.747Z

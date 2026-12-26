@@ -1,0 +1,206 @@
+
+BEGIN outdoor 2026-12-25T22:25:15.833Z
+wood 12 scout treeheart 3 -1.7 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.8 13.4
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.7 -9.1
+dunes 24 scout obelisk 3 9.5 -2.1
+PASS dunes 80 percent charted, completion and reload
+
+PASS outdoor 2026-12-25T22:26:19.656Z
+
+BEGIN hero-balance 2026-12-25T22:26:19.656Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-25T22:26:24.845Z
+
+BEGIN city25 2026-12-25T22:26:24.845Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-25T22:26:28.542Z
+
+BEGIN sweep25 2026-12-25T22:26:28.543Z
+360 {"routes":48,"buttons":913,"forks":91,"controls":13,"issues":[]}
+640 {"routes":48,"buttons":913,"forks":91,"controls":13,"issues":[]}
+
+PASS sweep25 2026-12-25T22:26:41.945Z
+
+BEGIN durable26 2026-12-25T22:26:41.946Z
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+
+PASS durable26 2026-12-25T22:26:44.521Z
+
+BEGIN world27 2026-12-25T22:26:44.521Z
+World checks 537 []
+
+PASS world27 2026-12-25T22:26:48.526Z
+
+BEGIN gestures27 2026-12-25T22:26:48.526Z
+Gesture faults []
+
+PASS gestures27 2026-12-25T22:26:51.275Z
+
+BEGIN hud28 2026-12-25T22:26:51.276Z
+PASS map message, objective, gate, next floor and victory HUD
+
+PASS hud28 2026-12-25T22:26:53.382Z
+
+BEGIN drops28 2026-12-25T22:26:53.382Z
+{ briefs: 480, missingGoal: 0, loot: [] }
+PASS all 150 gear patterns in 672 first clears, duplicate dust, missing item, tier and claim guards
+
+PASS drops28 2026-12-25T22:26:53.446Z
+
+BEGIN watch28 2026-12-25T22:26:53.447Z
+{ count: 96, floors: 288, names: 48, patterns: 96 }
+PASS post-oath campaigns, both choices, rewards, routes, retreat and restart
+
+PASS watch28 2026-12-25T22:26:56.447Z
+
+BEGIN routes29 2026-12-25T22:26:56.447Z
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999454576416679
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999817536852186
+}
+PASS walking, riding, camera and culling across all routes
+
+PASS routes29 2026-12-25T22:26:59.971Z
+
+BEGIN survey30 2026-12-25T22:26:59.971Z
+{
+  full: false,
+  start: [ -53.52630615234375, 72.47369384765625 ],
+  after: [ -108.71052551269531, -80.28945922851562 ]
+}
+{
+  full: true,
+  start: [ -14.125, 19.125 ],
+  after: [ -28.6875, -21.1875 ]
+}
+PASS centered and full city survey gestures, reset and selection
+
+PASS survey30 2026-12-25T22:27:02.361Z
+
+BEGIN camera30 2026-12-25T22:27:02.362Z
+new [[390,"city","1.571","1.41"],[390,"plans","1.571","1.18"],[390,"paint","1.571","1.18"],[390,"move","-1.571","1.18"],[390,"streets","-1.571","1.18"],[390,"expand","1.571","1.18"],[390,"placement","1.571","1.18"],[844,"city","1.571","1.41"],[844,"plans","1.571","1.18"],[844,"paint","1.571","1.18"],[844,"move","-1.571","1.18"],[844,"streets","-1.571","1.18"],[844,"expand","1.571","1.18"],[844,"placement","1.571","1.18"]] []
+PASS two-touch pan, rotation, zoom and cancel in city, plans, style, move, streets, expansion and placement
+
+PASS camera30 2026-12-25T22:27:07.054Z
+
+BEGIN packs30 2026-12-25T22:27:07.055Z
+{ walked: 24, rode: 24 }
+PASS loss and arrival ledger, unrelated packs retained, persistence and receipt across all destinations
+
+PASS packs30 2026-12-25T22:27:14.371Z
+
+BEGIN dock31 2026-12-25T22:27:14.372Z
+PASS 12 layouts, 10 controls, 9 hit points per control
+
+PASS dock31 2026-12-25T22:27:15.569Z
+
+BEGIN locks32 2026-12-25T22:27:15.569Z
+PASS five lock grades, clean rewards, precise touch rotation, safe exit, wear, snap, reserve pick, suspend, restoration, invalid states, duplicate protection and 5 layouts
+
+PASS locks32 2026-12-25T22:27:25.973Z
+
+BEGIN depth4 2026-12-25T22:27:25.973Z
+Path checks { count: 5544, steps: 160, shapes: 55, sites: 4093 }
+PASS physical doors, offset chambers, raised paths, hidden stair puzzle by touch, save and reward
+
+PASS depth4 2026-12-25T22:27:35.725Z
+
+BEGIN nav41 2026-12-25T22:27:35.726Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-25T22:27:37.294Z
+
+BEGIN lands42 2026-12-25T22:27:37.295Z
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 15, tris: 24374, offset: 0 },
+  { i: 7, draw: 15, tris: 22055, offset: 0 },
+  { i: 3, draw: 14, tris: 18923, offset: 0 },
+  { i: 12, draw: 15, tris: 16708, offset: 0 },
+  { i: 2, draw: 15, tris: 19715, offset: 0 },
+  { i: 0, draw: 17, tris: 30419, offset: 0 }
+]
+
+PASS lands42 2026-12-25T22:27:40.758Z
+
+BEGIN sound42 2026-12-25T22:27:40.758Z
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+
+PASS sound42 2026-12-25T22:27:42.891Z
+
+BEGIN duels43 2026-12-25T22:27:42.891Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2026-12-25T22:27:47.491Z
+
+BEGIN access43 2026-12-25T22:27:47.491Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2026-12-25T22:27:49.729Z
+
+BEGIN ios43 2026-12-25T22:27:49.730Z
+Prepared 121 local files and 14 embedded clips for iOS
+PASS iOS source assets, local audio, offline Chromium phone smoke, simulated checkpoint eviction, stale mirror and pause/resume. No native run.
+
+PASS ios43 2026-12-25T22:27:52.421Z
+
+BEGIN campaign5 2026-12-25T22:27:52.421Z
+PASS 8 eras, 45 skill pairs, 6 heirlooms, kit persistence, first recruit and verdict weights
+
+PASS campaign5 2026-12-25T22:27:54.775Z
+
+BEGIN seasons5 2026-12-25T22:27:54.775Z
+PASS seasons, placement, migration, invalid saves {
+  layouts: 800,
+  events: [ 160, 240, 120, 280 ],
+  seasons: 4,
+  shortcuts: 200
+}
+PASS touch, save, victory, build and return 0 [ 0, 1, 2 ]
+PASS touch, save, victory, build and return 7 [ 6, 4, 14 ]
+PASS touch, save, victory, build and return 6 [ 1, 0, 1, 1 ]
+PASS touch, save, victory, build and return 10 [ 17, 12, 7, 2 ]
+PASS solvability, evolving sites, career perks, early and late awards { boards: 720, returns: 120, stories: 2 }
+PASS 320x568 touch, Legend currents and sentry
+
+PASS seasons5 2026-12-25T22:28:06.361Z
+
+BEGIN tactics7 2026-12-25T22:28:06.361Z
+{ strokes: 15000, builds: 9, regions: 100, patterns: 720 }
+
+PASS tactics7 2026-12-25T22:28:10.099Z
+
+BEGIN wards7 2026-12-25T22:28:10.100Z
+PASS wards {"districts":9,"families":24,"pieces":10} lifecycle, setbacks, 10 reforges, matched pairs, four touch sizes, save reload
+
+PASS wards7 2026-12-25T22:28:13.219Z
+
+BEGIN expeditions6 2026-12-25T22:28:13.219Z
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+
+PASS expeditions6 2026-12-25T22:28:19.587Z

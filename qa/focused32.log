@@ -1,0 +1,9 @@
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+PASS five lock grades, clean rewards, precise touch rotation, safe exit, wear, snap, reserve pick, suspend, restoration, invalid states, duplicate protection and 5 layouts
+HUD layouts 60 []
+1792 room views 6866 buttons checked []
+PASS auto gather { checks: 248, steps: 312, routes: 687, blocked: 1 }
+PASS station and catalog pick, exact costs, persistence, tiers and invalid saves
+{ issues: [], checks: 60 }

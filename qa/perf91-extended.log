@@ -1,0 +1,8 @@
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":36,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":30.6,"wild":84.8,"lands":120,"dungeon":95.8,"forest":89.6,"town":55.4,"tile":12},"heap":[{"round":2,"usedSize":7370016,"backingStorageSize":20526943,"nodes":640,"jsEventListeners":43},{"round":36,"usedSize":8244632,"backingStorageSize":20526943,"nodes":640,"jsEventListeners":43}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}

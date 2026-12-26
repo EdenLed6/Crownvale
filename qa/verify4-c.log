@@ -1,0 +1,36 @@
+BEGIN outdoor.cjs
+wood 12 scout treeheart 3 -1.7 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.7 13.5
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.2
+dunes 24 scout obelisk 3 9.4 -2.1
+PASS dunes 81 percent charted, completion and reload
+OK4 outdoor.cjs
+BEGIN mobile.cjs
+PASS offline service worker and 3D
+chapter 1 2.5s elapsed 2.5s chapter {"chapter":1,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":0,"loot":0,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+PASS hunt restored
+chapter 2 21.6s elapsed 19.1s chapter {"chapter":2,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":1,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":54,"stone":48,"food":33,"gold":31,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+PASS seven-room Briarwood convoy 1 54.8s {"chapter":2,"keep":1,"buildings":7,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":2,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":52,"stone":47,"food":54,"gold":28,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 3 55.3s elapsed 33.7s chapter {"chapter":3,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":2,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":25,"stone":32,"food":47,"gold":24,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 4 64.3s elapsed 9.0s chapter {"chapter":4,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":3,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":47,"stone":55,"food":53,"gold":40,"steel":4,"keepsakes":0,"hunts":0,"clears":3}
+PASS wood 78.5s
+PASS coast 96.6s
+PASS pale hunt 1 109.6s
+chapter 5 110.0s elapsed 45.7s chapter {"chapter":5,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":4,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":12,"stone":14,"food":50,"gold":40,"steel":0,"keepsakes":2,"hunts":1,"clears":4}
+chapter 6 119.2s elapsed 9.2s chapter {"chapter":6,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":5,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":40,"food":58,"gold":58,"steel":3,"keepsakes":2,"hunts":1,"clears":5}
+PASS seven-room Briarwood convoy 2 150.8s {"chapter":6,"keep":2,"buildings":10,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":6,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":66,"stone":54,"food":75,"gold":59,"steel":3,"keepsakes":2,"hunts":1,"clears":6}
+chapter 7 151.2s elapsed 32.0s chapter {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":6,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":37,"stone":33,"food":46,"gold":51,"steel":2,"keepsakes":2,"hunts":1,"clears":6}
+PASS seven-room Briarwood convoy 3 182.3s {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":7,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":94,"stone":81,"food":73,"gold":70,"steel":3,"keepsakes":2,"hunts":1,"clears":7}
+chapter 8 182.8s elapsed 31.6s chapter {"chapter":8,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":7,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":14,"stone":6,"food":73,"gold":7,"steel":1,"keepsakes":2,"hunts":1,"clears":7}
+chapter 9 198.6s elapsed 15.8s chapter {"chapter":9,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":8,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":45,"stone":37,"food":84,"gold":30,"steel":5,"keepsakes":2,"hunts":1,"clears":8}
+PASS dunes 222.0s
+PASS pale hunt 2 235.4s
+PASS pale hunt 3 247.3s
+chapter 10 247.8s elapsed 49.2s chapter {"chapter":10,"keep":3,"buildings":11,"upgrades":3,"sword":2,"mail":0,"discoveries":0,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":14,"stone":16,"food":62,"gold":23,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+First session 248.6s {"chapter":10,"keep":3,"buildings":12,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":9,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":5,"stone":4,"food":56,"gold":0,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+PASS full campaign through mobile controls offline, victory persisted 248.8s 36 dodge taps
+OK4 mobile.cjs
+PASS verify4-c

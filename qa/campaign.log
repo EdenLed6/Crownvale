@@ -1,0 +1,18 @@
+PASS offline service worker and 3D
+chapter 1 1.8s elapsed 1.8s chapter {"chapter":1,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+PASS hunt restored
+chapter 2 18.8s elapsed 17.1s chapter {"chapter":2,"wood":72,"stone":72,"food":51,"gold":49,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+chapter 3 19.2s elapsed 0.3s chapter {"chapter":3,"wood":39,"stone":46,"food":61,"gold":39,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+chapter 4 30.0s elapsed 10.8s chapter {"chapter":4,"wood":91,"stone":98,"food":87,"gold":81,"steel":3,"keepsakes":0,"hunts":0,"clears":2}
+PASS wood 42.9s
+PASS coast 59.7s
+PASS pale hunt 1 74.6s
+chapter 5 74.9s elapsed 44.9s chapter {"chapter":5,"wood":96,"stone":103,"food":163,"gold":141,"steel":1,"keepsakes":2,"hunts":1,"clears":3}
+chapter 6 85.6s elapsed 10.7s chapter {"chapter":6,"wood":147,"stone":162,"food":188,"gold":185,"steel":4,"keepsakes":2,"hunts":1,"clears":4}
+chapter 7 85.9s elapsed 0.3s chapter {"chapter":7,"wood":141,"stone":142,"food":194,"gold":186,"steel":3,"keepsakes":2,"hunts":1,"clears":4}
+chapter 8 86.3s elapsed 0.4s chapter {"chapter":8,"wood":48,"stone":52,"food":222,"gold":154,"steel":1,"keepsakes":2,"hunts":1,"clears":4}
+chapter 9 102.1s elapsed 15.9s chapter {"chapter":9,"wood":114,"stone":118,"food":256,"gold":193,"steel":5,"keepsakes":2,"hunts":1,"clears":5}
+PASS dunes 125.8s
+PASS pale hunt 2 138.5s
+chapter 10 138.8s elapsed 36.6s chapter {"chapter":10,"wood":47,"stone":107,"food":284,"gold":237,"steel":0,"keepsakes":3,"hunts":2,"clears":6}
+PASS full campaign through mobile controls offline, victory persisted 138.9s 25 dodge taps

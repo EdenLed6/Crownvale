@@ -1,0 +1,49 @@
+
+BEGIN siege14 2026-12-26T22:25:51.515Z
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(await ev('modal.firstChild.scrollWidth<=modal.firstChild.clientWidth+1'))
+
+    at D:\CrownvaleQA-Android\temp\qa15\pilot\tests\siege14.cjs:56:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+FAIL siege14 2026-12-26T22:25:54.640Z
+
+BEGIN works13 2026-12-26T22:25:54.641Z
+PASS Great works { passes: 60, resumes: 60, modes: 10 } reachability, constraints, build, save, 4 widths
+
+PASS works13 2026-12-26T22:25:59.440Z
+
+BEGIN council13 2026-12-26T22:25:59.441Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Defense · Finish chapter 2'
+- 'Finish chapter 2'
+
+    at D:\CrownvaleQA-Android\temp\qa15\pilot\tests\council13.cjs:16:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Defense · Finish chapter 2',
+  expected: 'Finish chapter 2',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+FAIL council13 2026-12-26T22:26:01.067Z
+
+BEGIN controls6 2026-12-26T22:26:01.067Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2026-12-26T22:26:04.100Z
+
+BEGIN fieldguide4 2026-12-26T22:26:04.101Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-26T22:26:07.555Z

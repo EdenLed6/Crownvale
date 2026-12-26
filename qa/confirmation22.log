@@ -1,0 +1,6 @@
+PASS tools/pack.cjs
+PASS tests/resume22.cjs
+PASS tests/travel22.cjs
+PASS tests/editor22.cjs
+PASS tests/atlas22.cjs
+PASS tests/sound21.cjs

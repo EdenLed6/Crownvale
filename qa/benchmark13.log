@@ -1,0 +1,11 @@
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":21,"p95":22.6,"draw":19,"tris":16971,"w":508,"h":1100,"resources":45,"growth":0}
+capital {"p50":20.9,"p95":22.2,"draw":17,"tris":12676,"w":508,"h":1100,"resources":73,"growth":0}
+forest {"p50":25.9,"p95":27.2,"draw":25,"tris":12770,"w":508,"h":1100,"resources":62,"growth":0}
+dungeon {"p50":20.8,"p95":22.1,"draw":21,"tris":3202,"w":508,"h":1100,"resources":21,"growth":0}
+saver {"p50":27.7,"p95":29,"draw":18,"tris":14803,"w":319,"h":691,"resources":46,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":69234,"tris":16971,"cached":true,"light":126,"delta":2.91},"hall":{"base":16315,"tris":3202,"cached":true,"light":44,"delta":8.35},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership

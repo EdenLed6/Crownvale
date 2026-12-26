@@ -1,0 +1,36 @@
+
+BEGIN foes14 2026-12-26T15:57:47.885Z
+Regional foes {
+  models: 1000,
+  casts: 4500,
+  openings: 3600,
+  rays: 13500,
+  restores: 20
+}
+
+PASS foes14 2026-12-26T15:57:56.991Z
+
+BEGIN works13 2026-12-26T15:57:56.992Z
+PASS Great works { passes: 60, resumes: 60, modes: 10 } reachability, constraints, build, save, 4 widths
+
+PASS works13 2026-12-26T15:58:03.560Z
+
+BEGIN kingdom9 2026-12-26T15:58:03.561Z
+PASS district layout, blockers, 360 voyages, custody, legacy, malformed, restore { generations: 43 }
+
+PASS kingdom9 2026-12-26T15:58:09.973Z
+
+BEGIN story11-ui 2026-12-26T15:58:09.973Z
+PASS touch opt-in, cancel, read evidence, reload, verdict, healing and scouting at 360 and 320
+
+PASS story11-ui 2026-12-26T15:58:16.166Z
+
+BEGIN realm-ui 2026-12-26T15:58:16.166Z
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+
+PASS realm-ui 2026-12-26T15:58:26.405Z
+
+BEGIN research31-ui 2026-12-26T15:58:26.405Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-26T15:58:31.210Z

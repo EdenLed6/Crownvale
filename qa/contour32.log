@@ -1,0 +1,7 @@
+page.evaluate: Error: Terrain mismatch 0 / 33
+    at eval (eval at evaluate (:311:30), <anonymous>:28:67)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\charts32.cjs:64:26 {
+  log: []
+}

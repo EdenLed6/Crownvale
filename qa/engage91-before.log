@@ -1,0 +1,10 @@
+[{"w":4,"mode":"engage","engaged":false,"hit":true,"stopped":true},{"w":0,"mode":"engage","engaged":false,"hit":true,"stopped":true},{"w":1,"mode":"engage","engaged":false,"hit":true,"stopped":true},{"w":2,"mode":"engage","engaged":false,"hit":true,"stopped":true},{"w":3,"mode":"engage","engaged":false,"hit":false,"stopped":true},{"w":5,"mode":"engage","engaged":false,"hit":false,"stopped":true}]
+AssertionError [ERR_ASSERTION]: out of reach must approach and strike while pressed
+    at .\tests\engage91.cjs:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

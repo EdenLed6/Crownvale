@@ -1,0 +1,66 @@
+Run puzzles
+AssertionError [ERR_ASSERTION]: Keypad moved after placing a number
++ actual - expected
+
+  [
+    [
+      'digit:1',
+      26,
+      538.28125,
++     63.59375,
+-     52.15625,
+      46
+    ],
+    [
+      'digit:2',
++     94.59375,
+-     83.15625,
+      538.28125,
++     63.59375,
+-     52.171875,
+      46
+    ],
+    [
+      'digit:4',
++     163.1875,
+-     140.328125,
+      538.28125,
++     63.609375,
+-     52.171875,
+      46
+    ],
+    [
+      'digit:5',
++     231.796875,
+-     197.5,
+      538.28125,
++     63.59375,
+-     52.15625,
+      46
+    ],
+    [
+      'digit:6',
++     300.390625,
+-     254.65625,
+      538.28125,
++     63.59375,
+-     52.171875,
+      46
+    ],
+-   [
+-     'digit:7',
+-     311.828125,
+-     538.28125,
+-     52.171875,
+-     46
+-   ]
+  ]
+
+    at .\tests\puzzles.cjs:50:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

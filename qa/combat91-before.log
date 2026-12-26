@@ -1,0 +1,33 @@
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 0, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 0, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 0, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 0, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 0, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 0, evade: 0 }
+  ],
+  death: false
+}
+One-tap Briarwood {
+  start: 108,
+  low: 108,
+  hits: 0,
+  evades: 26,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+AssertionError [ERR_ASSERTION]: dungeon auto received different damage
+
+0 !== 14
+
+    at .\tests\combat91.cjs:56:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 14,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

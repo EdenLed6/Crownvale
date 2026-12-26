@@ -1,0 +1,103 @@
+START {"book":0,"story":0,"win":0,"loot":1,"level":7,"steel":0,"wood":5,"stone":4,"health":148,"power":47,"potion":3,"active":302,"storageOK":true}
+Route sagaStart:0:story:0:-1 12171 ms
+WIN {"id":"sagaShow:0:story:0","elapsed":42,"seconds":40,"floors":1,"rooms":7,"tag":"track","end":"fight","hp":148,"book":0,"story":1,"win":1,"loot":2,"level":8,"steel":5,"wood":214,"stone":164,"health":153,"power":49,"potion":3,"active":343,"storageOK":true}
+Route sagaStart:0:city:0:-1 6070 ms
+WIN {"id":"sagaShow:0:city:0","elapsed":104,"seconds":62,"floors":2,"rooms":17,"tag":"survey","end":"rune","hp":153,"book":0,"story":1,"win":2,"loot":2,"level":8,"steel":6,"wood":506,"stone":381,"health":153,"power":49,"potion":3,"active":404,"storageOK":true}
+Route sagaStart:0:bond:0:-1 6041 ms
+WIN {"id":"sagaShow:0:bond:0","elapsed":139,"seconds":35,"floors":2,"rooms":12,"tag":"chest","end":"camp","hp":153,"book":0,"story":1,"win":3,"loot":2,"level":8,"steel":8,"wood":706,"stone":529,"health":153,"power":49,"potion":3,"active":440,"storageOK":true}
+Route sagaStart:0:trial:0:-1 6053 ms
+WIN {"id":"sagaShow:0:trial:0","elapsed":205,"seconds":66,"floors":2,"rooms":18,"tag":"hunt","end":"fight","hp":153,"book":0,"story":1,"win":4,"loot":3,"level":8,"steel":10,"wood":980,"stone":740,"health":153,"power":49,"potion":3,"active":506,"storageOK":true}
+Route sagaStart:0:contract:3:-1 6074 ms
+WIN {"id":"sagaShow:0:contract:3","elapsed":230,"seconds":25,"floors":1,"rooms":8,"tag":"escort","end":"chest","hp":139,"book":0,"story":1,"win":5,"loot":3,"level":9,"steel":12,"wood":1035,"stone":792,"health":158,"power":51,"potion":3,"active":530,"storageOK":true}
+Route sagaStart:0:contract:0:-1 6069 ms
+WIN {"id":"sagaShow:0:contract:0","elapsed":265,"seconds":35,"floors":1,"rooms":9,"tag":"track","end":"fight","hp":162,"book":0,"story":1,"win":6,"loot":3,"level":9,"steel":13,"wood":1049,"stone":817,"health":162,"power":51,"potion":3,"active":565,"storageOK":true}
+RESTORED 265 6
+Route sagaStart:0:contract:2:-1 6062 ms
+WIN {"id":"sagaShow:0:contract:2","elapsed":346,"seconds":81,"floors":1,"rooms":28,"tag":"survey","end":"rune","hp":162,"book":0,"story":1,"win":7,"loot":4,"level":9,"steel":15,"wood":1104,"stone":869,"health":162,"power":51,"potion":3,"active":646,"storageOK":true}
+Route sagaStart:0:contract:1:-1 6060 ms
+WIN {"id":"sagaShow:0:contract:1","elapsed":398,"seconds":52,"floors":1,"rooms":11,"tag":"chest","end":"fight","hp":166,"book":0,"story":1,"win":8,"loot":4,"level":9,"steel":14,"wood":1091,"stone":876,"health":166,"power":51,"potion":3,"active":698,"storageOK":true}
+Route sagaStart:0:story:1:-1 6076 ms
+WIN {"id":"sagaShow:0:story:1","elapsed":465,"seconds":67,"floors":3,"rooms":19,"tag":"chest","end":"camp","hp":166,"book":0,"story":2,"win":9,"loot":4,"level":10,"steel":19,"wood":1303,"stone":1036,"health":171,"power":53,"potion":3,"active":766,"storageOK":true}
+Route sagaStart:0:contract:4:-1 6046 ms
+WIN {"id":"sagaShow:0:contract:4","elapsed":485,"seconds":19,"floors":1,"rooms":5,"tag":"guard","end":"chest","hp":175,"book":0,"story":2,"win":10,"loot":5,"level":10,"steel":20,"wood":1317,"stone":1061,"health":175,"power":53,"potion":3,"active":785,"storageOK":true}
+Route sagaStart:0:bond:1:-1 6072 ms
+WIN {"id":"sagaShow:0:bond:1","elapsed":621,"seconds":136,"floors":2,"rooms":49,"tag":"track","end":"fight","hp":175,"book":0,"story":2,"win":11,"loot":5,"level":10,"steel":22,"wood":1517,"stone":1209,"health":175,"power":53,"potion":3,"active":921,"storageOK":true}
+Route sagaStart:0:contract:5:-1 6065 ms
+WIN {"id":"sagaShow:0:contract:5","elapsed":672,"seconds":51,"floors":1,"rooms":10,"tag":"rune","end":"fight","hp":179,"book":0,"story":2,"win":12,"loot":5,"level":10,"steel":21,"wood":1508,"stone":1216,"health":179,"power":53,"potion":3,"active":972,"storageOK":true}
+RESTORED 673 12
+Route sagaStart:0:contract:6:-1 6078 ms
+WIN {"id":"sagaShow:0:contract:6","elapsed":702,"seconds":29,"floors":1,"rooms":8,"tag":"hunt","end":"chest","hp":179,"book":0,"story":2,"win":13,"loot":6,"level":10,"steel":23,"wood":1567,"stone":1268,"health":179,"power":53,"potion":3,"active":1001,"storageOK":true}
+Route sagaStart:0:contract:7:-1 6062 ms
+WIN {"id":"sagaShow:0:contract:7","elapsed":737,"seconds":35,"floors":1,"rooms":9,"tag":"elite","end":"chest","hp":165,"book":0,"story":2,"win":14,"loot":6,"level":11,"steel":24,"wood":1558,"stone":1270,"health":184,"power":55,"potion":3,"active":1037,"storageOK":true}
+Route sagaStart:0:story:2:-1 6048 ms
+WIN {"id":"sagaShow:0:story:2","elapsed":848,"seconds":111,"floors":3,"rooms":36,"tag":"hunt","end":"fight","hp":184,"book":0,"story":3,"win":15,"loot":6,"level":11,"steel":29,"wood":1774,"stone":1430,"health":184,"power":55,"potion":3,"active":1148,"storageOK":true}
+Route sagaStart:0:city:1:-1 6047 ms
+WIN {"id":"sagaShow:0:city:1","elapsed":910,"seconds":62,"floors":2,"rooms":17,"tag":"camp","end":"track","hp":184,"book":0,"story":3,"win":16,"loot":7,"level":11,"steel":28,"wood":2010,"stone":1591,"health":184,"power":55,"potion":3,"active":1210,"storageOK":true}
+Route sagaStart:0:trial:2:-1 6075 ms
+WIN {"id":"sagaShow:0:trial:2","elapsed":980,"seconds":70,"floors":2,"rooms":20,"tag":"puzzle","end":"fight","hp":184,"book":0,"story":3,"win":17,"loot":7,"level":11,"steel":33,"wood":2371,"stone":1850,"health":184,"power":55,"potion":3,"active":1280,"storageOK":true}
+Route sagaStart:0:contract:9:-1 6076 ms
+WIN {"id":"sagaShow:0:contract:9","elapsed":1117,"seconds":136,"floors":1,"rooms":38,"tag":"survey","end":"fight","hp":184,"book":0,"story":3,"win":18,"loot":7,"level":12,"steel":34,"wood":2379,"stone":1878,"health":189,"power":57,"potion":3,"active":1416,"storageOK":true}
+RESTORED 1117 18
+Route sagaStart:0:contract:11:-1 6064 ms
+WIN {"id":"sagaShow:0:contract:11","elapsed":1162,"seconds":45,"floors":1,"rooms":14,"tag":"track","end":"chest","hp":161,"book":0,"story":3,"win":19,"loot":8,"level":12,"steel":36,"wood":2438,"stone":1933,"health":189,"power":57,"potion":3,"active":1461,"storageOK":true}
+Route sagaStart:0:bond:2:-1 6074 ms
+WIN {"id":"sagaShow:0:bond:2","elapsed":1206,"seconds":44,"floors":2,"rooms":10,"tag":"hunt","end":"track","hp":189,"book":0,"story":3,"win":20,"loot":8,"level":12,"steel":35,"wood":2552,"stone":2039,"health":189,"power":57,"potion":3,"active":1505,"storageOK":true}
+Route sagaStart:0:contract:8:-1 6064 ms
+WIN {"id":"sagaShow:0:contract:8","elapsed":1234,"seconds":28,"floors":1,"rooms":8,"tag":"camp","end":"rune","hp":189,"book":0,"story":3,"win":21,"loot":8,"level":12,"steel":37,"wood":2611,"stone":2094,"health":189,"power":57,"potion":3,"active":1533,"storageOK":true}
+Route sagaStart:0:contract:10:-1 6082 ms
+WIN {"id":"sagaShow:0:contract:10","elapsed":1270,"seconds":35,"floors":1,"rooms":9,"tag":"puzzle","end":"rune","hp":189,"book":0,"story":3,"win":22,"loot":9,"level":12,"steel":36,"wood":2535,"stone":2029,"health":189,"power":57,"potion":3,"active":1569,"storageOK":true}
+Route sagaStart:0:story:3:-1 6073 ms
+WIN {"id":"sagaShow:0:story:3","elapsed":1362,"seconds":92,"floors":3,"rooms":21,"tag":"camp","end":"track","hp":189,"book":0,"story":4,"win":23,"loot":9,"level":12,"steel":41,"wood":2751,"stone":2192,"health":189,"power":57,"potion":3,"active":1661,"storageOK":true}
+Route sagaStart:0:bond:3:-1 6046 ms
+WIN {"id":"sagaShow:0:bond:3","elapsed":1531,"seconds":169,"floors":2,"rooms":55,"tag":"escort","end":"camp","hp":189,"book":0,"story":4,"win":24,"loot":9,"level":13,"steel":42,"wood":2883,"stone":2293,"health":194,"power":59,"potion":3,"active":1830,"storageOK":true}
+RESTORED 1531 24
+Route sagaStart:0:contract:12:-1 6069 ms
+WIN {"id":"sagaShow:0:contract:12","elapsed":1554,"seconds":22,"floors":1,"rooms":11,"tag":"chest","end":"camp","hp":194,"book":0,"story":4,"win":25,"loot":10,"level":13,"steel":44,"wood":2946,"stone":2348,"health":194,"power":59,"potion":3,"active":1853,"storageOK":true}
+Route sagaStart:0:contract:13:-1 6053 ms
+WIN {"id":"sagaShow:0:contract:13","elapsed":1627,"seconds":73,"floors":1,"rooms":13,"tag":"hunt","end":"fight","hp":194,"book":0,"story":4,"win":26,"loot":10,"level":13,"steel":43,"wood":2889,"stone":2320,"health":194,"power":59,"potion":3,"active":1926,"storageOK":true}
+Route sagaStart:0:contract:15:-1 6060 ms
+WIN {"id":"sagaShow:0:contract:15","elapsed":1666,"seconds":39,"floors":1,"rooms":9,"tag":"guard","end":"chest","hp":138,"book":0,"story":4,"win":27,"loot":10,"level":13,"steel":45,"wood":2952,"stone":2375,"health":194,"power":59,"potion":3,"active":1964,"storageOK":true}
+Route sagaStart:0:contract:18:-1 6065 ms
+WIN {"id":"sagaShow:0:contract:18","elapsed":1723,"seconds":57,"floors":1,"rooms":11,"tag":"elite","end":"fight","hp":194,"book":0,"story":4,"win":28,"loot":11,"level":13,"steel":46,"wood":2956,"stone":2415,"health":194,"power":59,"potion":3,"active":2022,"storageOK":true}
+Route sagaStart:0:story:4:-1 6038 ms
+WIN {"id":"sagaShow:0:story:4","elapsed":1820,"seconds":96,"floors":3,"rooms":22,"tag":"rune","end":"fight","hp":194,"book":0,"story":5,"win":29,"loot":11,"level":13,"steel":51,"wood":3176,"stone":2578,"health":194,"power":59,"potion":3,"active":2118,"storageOK":true}
+Route sagaStart:0:city:2:-1 6067 ms
+WIN {"id":"sagaShow:0:city:2","elapsed":1886,"seconds":66,"floors":2,"rooms":22,"tag":"escort","end":"camp","hp":194,"book":0,"story":5,"win":30,"loot":11,"level":14,"steel":50,"wood":3431,"stone":2795,"health":199,"power":61,"potion":3,"active":2184,"storageOK":true}
+RESTORED 1886 30
+Route sagaStart:0:bond:4:-1 6068 ms
+WIN {"id":"sagaShow:0:bond:4","elapsed":1952,"seconds":66,"floors":2,"rooms":18,"tag":"puzzle","end":"rune","hp":199,"book":0,"story":5,"win":31,"loot":12,"level":14,"steel":52,"wood":3639,"stone":2946,"health":199,"power":61,"potion":3,"active":2250,"storageOK":true}
+Route sagaStart:0:trial:3:-1 6053 ms
+WIN {"id":"sagaShow:0:trial:3","elapsed":2039,"seconds":87,"floors":2,"rooms":18,"tag":"guard","end":"fight","hp":199,"book":0,"story":5,"win":32,"loot":12,"level":14,"steel":56,"wood":3941,"stone":3110,"health":199,"power":63,"potion":3,"active":2337,"storageOK":true}
+Route sagaStart:0:contract:19:-1 6076 ms
+WIN {"id":"sagaShow:0:contract:19","elapsed":2053,"seconds":14,"floors":1,"rooms":4,"tag":"camp","end":"chest","hp":199,"book":0,"story":5,"win":33,"loot":12,"level":14,"steel":58,"wood":4004,"stone":3165,"health":199,"power":63,"potion":3,"active":2350,"storageOK":true}
+Route sagaStart:0:contract:16:-1 6070 ms
+WIN {"id":"sagaShow:0:contract:16","elapsed":2086,"seconds":33,"floors":1,"rooms":8,"tag":"rune","end":"fight","hp":199,"book":0,"story":5,"win":34,"loot":13,"level":14,"steel":57,"wood":3962,"stone":3062,"health":199,"power":65,"potion":3,"active":2384,"storageOK":true}
+Route sagaStart:0:contract:14:-1 6055 ms
+WIN {"id":"sagaShow:0:contract:14","elapsed":2121,"seconds":35,"floors":1,"rooms":9,"tag":"escort","end":"camp","hp":199,"book":0,"story":5,"win":35,"loot":13,"level":14,"steel":59,"wood":4025,"stone":3117,"health":199,"power":65,"potion":3,"active":2419,"storageOK":true}
+Route sagaStart:0:contract:17:-1 5054 ms
+WIN {"id":"sagaShow:0:contract:17","elapsed":2159,"seconds":38,"floors":1,"rooms":5,"tag":"puzzle","end":"fight","hp":199,"book":0,"story":5,"win":36,"loot":13,"level":14,"steel":60,"wood":4007,"stone":3109,"health":199,"power":65,"potion":3,"active":2457,"storageOK":true}
+RESTORED 2159 36
+Route sagaStart:0:story:5:-1 5072 ms
+WIN {"id":"sagaShow:0:story:5","elapsed":2228,"seconds":69,"floors":3,"rooms":24,"tag":"escort","end":"camp","hp":199,"book":0,"story":6,"win":37,"loot":14,"level":14,"steel":65,"wood":4227,"stone":3272,"health":199,"power":65,"potion":3,"active":2526,"storageOK":true}
+Route sagaStart:0:bond:5:-1 5055 ms
+WIN {"id":"sagaShow:0:bond:5","elapsed":2292,"seconds":63,"floors":2,"rooms":17,"tag":"guard","end":"chest","hp":204,"book":0,"story":6,"win":38,"loot":14,"level":15,"steel":64,"wood":4300,"stone":3318,"health":204,"power":67,"potion":3,"active":2589,"storageOK":true}
+Route sagaStart:0:contract:20:-1 5082 ms
+WIN {"id":"sagaShow:0:contract:20","elapsed":2328,"seconds":36,"floors":1,"rooms":9,"tag":"survey","end":"rune","hp":204,"book":0,"story":6,"win":39,"loot":14,"level":15,"steel":66,"wood":4367,"stone":3373,"health":204,"power":67,"potion":3,"active":2625,"storageOK":true}
+Route sagaStart:0:contract:22:-1 5059 ms
+WIN {"id":"sagaShow:0:contract:22","elapsed":2364,"seconds":36,"floors":1,"rooms":8,"tag":"track","end":"fight","hp":204,"book":0,"story":6,"win":40,"loot":15,"level":15,"steel":67,"wood":4368,"stone":3378,"health":204,"power":67,"potion":3,"active":2661,"storageOK":true}
+Route sagaStart:0:contract:23:-1 5073 ms
+WIN {"id":"sagaShow:0:contract:23","elapsed":2388,"seconds":24,"floors":1,"rooms":4,"tag":"chest","end":"chest","hp":204,"book":0,"story":6,"win":41,"loot":15,"level":15,"steel":69,"wood":4435,"stone":3433,"health":204,"power":67,"potion":3,"active":2685,"storageOK":true}
+Route sagaStart:0:contract:21:-1 5062 ms
+WIN {"id":"sagaShow:0:contract:21","elapsed":2428,"seconds":40,"floors":1,"rooms":11,"tag":"escort","end":"fight","hp":204,"book":0,"story":6,"win":42,"loot":15,"level":15,"steel":68,"wood":4393,"stone":3405,"health":204,"power":67,"potion":3,"active":2726,"storageOK":true}
+RESTORED 2429 42
+Route sagaStart:0:story:6:-1 5066 ms
+WIN {"id":"sagaShow:0:story:6","elapsed":2528,"seconds":99,"floors":3,"rooms":27,"tag":"puzzle","end":"rune","hp":204,"book":0,"story":7,"win":43,"loot":16,"level":15,"steel":73,"wood":4617,"stone":3568,"health":204,"power":67,"potion":3,"active":2825,"storageOK":true}
+Route sagaStart:0:bond:6:-1 5066 ms
+WIN {"id":"sagaShow:0:bond:6","elapsed":2579,"seconds":51,"floors":2,"rooms":15,"tag":"survey","end":"rune","hp":204,"book":0,"story":7,"win":44,"loot":16,"level":15,"steel":75,"wood":4829,"stone":3719,"health":204,"power":67,"potion":3,"active":2876,"storageOK":true}
+Route sagaStart:0:trial:1:-1 5061 ms
+WIN {"id":"sagaShow:0:trial:1","elapsed":2666,"seconds":87,"floors":2,"rooms":10,"tag":"elite","end":"fight","hp":204,"book":0,"story":7,"win":45,"loot":16,"level":15,"steel":80,"wood":5198,"stone":3978,"health":204,"power":67,"potion":3,"active":2963,"storageOK":true}
+Route sagaStart:0:contract:24:-1 5062 ms
+WIN {"id":"sagaShow:0:contract:24","elapsed":2698,"seconds":32,"floors":1,"rooms":9,"tag":"hunt","end":"track","hp":204,"book":0,"story":7,"win":46,"loot":17,"level":16,"steel":82,"wood":5265,"stone":4033,"health":209,"power":69,"potion":3,"active":2995,"storageOK":true}
+Route sagaStart:0:contract:26:-1 5062 ms
+WIN {"id":"sagaShow:0:contract:26","elapsed":2721,"seconds":23,"floors":1,"rooms":5,"tag":"guard","end":"chest","hp":209,"book":0,"story":7,"win":47,"loot":17,"level":16,"steel":84,"wood":5332,"stone":4088,"health":209,"power":69,"potion":3,"active":3018,"storageOK":true}
+PASS {"elapsed":2721,"wins":47,"losses":0,"stages":73,"rooms":727,"battles":411,"dodges":662,"taps":2071,"puzzles":15,"upgrades":21,"book":0,"story":7,"win":47,"loot":17,"level":16,"steel":84,"wood":5332,"stone":4088,"health":209,"power":69,"potion":3,"active":3018,"storageOK":true}

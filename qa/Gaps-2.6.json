@@ -1,0 +1,2550 @@
+[
+ {
+  "path": "web/atlas.js",
+  "oldLine": 54,
+  "oldIndex": 16,
+  "index": 16,
+  "name": "(callback)",
+  "line": 54,
+  "col": 15,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/atlas.js",
+  "oldLine": 67,
+  "oldIndex": 20,
+  "index": 20,
+  "name": "(callback)",
+  "line": 67,
+  "col": 60,
+  "ran": [
+   "session24",
+   "wild26",
+   "world23"
+  ]
+ },
+ {
+  "path": "web/audio.js",
+  "oldLine": 19,
+  "oldIndex": 3,
+  "index": 3,
+  "name": "(callback)",
+  "line": 19,
+  "col": 60,
+  "ran": [
+   "city-ui",
+   "flows",
+   "hall21",
+   "hero-ui",
+   "layout",
+   "outdoor",
+   "realm-ui",
+   "return21",
+   "sound21",
+   "target21"
+  ]
+ },
+ {
+  "path": "web/audio.js",
+  "oldLine": 50,
+  "oldIndex": 8,
+  "index": 8,
+  "name": "(callback)",
+  "line": 50,
+  "col": 23,
+  "ran": [
+   "audio26",
+   "flows",
+   "mobile",
+   "outdoor",
+   "target21"
+  ]
+ },
+ {
+  "path": "web/audio.js",
+  "oldLine": 60,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "(callback)",
+  "line": 64,
+  "col": 72,
+  "ran": [
+   "audio26",
+   "city-ui",
+   "flows",
+   "hall21",
+   "hero-ui",
+   "layout",
+   "mobile",
+   "outdoor",
+   "realm-ui",
+   "return21",
+   "sound21",
+   "target21"
+  ]
+ },
+ {
+  "path": "web/bestiary.js",
+  "oldLine": 172,
+  "oldIndex": 12,
+  "index": 12,
+  "name": "bestiaryImpact",
+  "line": 172,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/bestiary.js",
+  "oldLine": 245,
+  "oldIndex": 15,
+  "index": 15,
+  "name": "(callback)",
+  "line": 245,
+  "col": 26,
+  "ran": [
+   "bestiary23",
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/domain-ui.js",
+  "oldLine": 36,
+  "oldIndex": 13,
+  "index": 13,
+  "name": "(callback)",
+  "line": 36,
+  "col": 74,
+  "ran": [
+   "stations23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/domain-ui.js",
+  "oldLine": 139,
+  "oldIndex": 25,
+  "index": 25,
+  "name": "(callback)",
+  "line": 139,
+  "col": 42,
+  "ran": [
+   "stations23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/domain-ui.js",
+  "oldLine": 149,
+  "oldIndex": 27,
+  "index": 27,
+  "name": "newEraStep",
+  "line": 149,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 70,
+  "oldIndex": 13,
+  "index": 13,
+  "name": "(callback)",
+  "line": 70,
+  "col": 60,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 76,
+  "oldIndex": 14,
+  "index": 14,
+  "name": "passage",
+  "line": 76,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 104,
+  "oldIndex": 17,
+  "index": 17,
+  "name": "(callback)",
+  "line": 104,
+  "col": 55,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 117,
+  "oldIndex": 20,
+  "index": 20,
+  "name": "danger",
+  "line": 117,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 129,
+  "oldIndex": 21,
+  "index": 21,
+  "name": "pledge",
+  "line": 130,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 130,
+  "oldIndex": 22,
+  "index": 22,
+  "name": "(callback)",
+  "line": 131,
+  "col": 35,
+  "ran": [
+   "combat26",
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 139,
+  "oldIndex": 23,
+  "index": 23,
+  "name": "convoy",
+  "line": 140,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 141,
+  "oldIndex": 24,
+  "index": 24,
+  "name": "(callback)",
+  "line": 142,
+  "col": 83,
+  "ran": [
+   "combat26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 141,
+  "oldIndex": 25,
+  "index": 25,
+  "name": "(callback)",
+  "line": 142,
+  "col": 108,
+  "ran": [
+   "combat26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/dungeon.js",
+  "oldLine": 150,
+  "oldIndex": 27,
+  "index": 27,
+  "name": "(callback)",
+  "line": 151,
+  "col": 45,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 152,
+  "oldIndex": 37,
+  "index": 37,
+  "name": "(callback)",
+  "line": 154,
+  "col": 35,
+  "ran": [
+   "control26",
+   "mobile",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 164,
+  "oldIndex": 41,
+  "index": 41,
+  "name": "buildPanel",
+  "line": 166,
+  "col": 0,
+  "ran": [
+   "control26"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 237,
+  "oldIndex": 57,
+  "index": 57,
+  "name": "puzzle",
+  "line": 241,
+  "col": 0,
+  "ran": [
+   "control26",
+   "mobile",
+   "puzzles"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 328,
+  "oldIndex": 59,
+  "index": 59,
+  "name": "(callback)",
+  "line": 332,
+  "col": 38,
+  "ran": [
+   "control26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 330,
+  "oldIndex": 60,
+  "index": 60,
+  "name": "(callback)",
+  "line": 334,
+  "col": 29,
+  "ran": [
+   "control26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 330,
+  "oldIndex": 61,
+  "index": 61,
+  "name": "(callback)",
+  "line": 334,
+  "col": 52,
+  "ran": [
+   "control26"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 367,
+  "oldIndex": 62,
+  "index": 62,
+  "name": "(callback)",
+  "line": 371,
+  "col": 24,
+  "ran": [
+   "control26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 375,
+  "oldIndex": 63,
+  "index": 63,
+  "name": "fanAndRefresh",
+  "line": 379,
+  "col": 0,
+  "ran": [
+   "control26",
+   "touch-city"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 376,
+  "oldIndex": 64,
+  "index": 64,
+  "name": "approach",
+  "line": 380,
+  "col": 0,
+  "ran": [
+   "control26",
+   "lantern24",
+   "mobile",
+   "sagas-ui",
+   "town26",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 511,
+  "oldIndex": 81,
+  "index": 81,
+  "name": "(callback)",
+  "line": 517,
+  "col": 23,
+  "ran": [
+   "control26"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 530,
+  "oldIndex": 83,
+  "index": 83,
+  "name": "(callback)",
+  "line": 536,
+  "col": 55,
+  "ran": [
+   "control26",
+   "touch-city"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 534,
+  "oldIndex": 84,
+  "index": 84,
+  "name": "(callback)",
+  "line": 540,
+  "col": 15,
+  "ran": [
+   "control26"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 535,
+  "oldIndex": 85,
+  "index": 85,
+  "name": "(callback)",
+  "line": 541,
+  "col": 34,
+  "ran": [
+   "context26",
+   "control26",
+   "puzzles"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 540,
+  "oldIndex": 86,
+  "index": 86,
+  "name": "(callback)",
+  "line": 547,
+  "col": 32,
+  "ran": [
+   "context26",
+   "control26",
+   "puzzles"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 601,
+  "oldIndex": 98,
+  "index": 98,
+  "name": "(callback)",
+  "line": 609,
+  "col": 43,
+  "ran": [
+   "context26",
+   "control26"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 602,
+  "oldIndex": 99,
+  "index": 99,
+  "name": "(callback)",
+  "line": 610,
+  "col": 47,
+  "ran": [
+   "context26",
+   "control26",
+   "session24"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 609,
+  "oldIndex": 100,
+  "index": 100,
+  "name": "(callback)",
+  "line": 617,
+  "col": 34,
+  "ran": [
+   "context26",
+   "control26",
+   "session24"
+  ]
+ },
+ {
+  "path": "web/game.js",
+  "oldLine": 617,
+  "oldIndex": 101,
+  "index": 101,
+  "name": "(callback)",
+  "line": 625,
+  "col": 51,
+  "ran": [
+   "audio26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 7,
+  "oldIndex": 5,
+  "index": 5,
+  "name": "forge",
+  "line": 7,
+  "col": 13,
+  "ran": [
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 22,
+  "oldIndex": 6,
+  "index": 6,
+  "name": "shortages",
+  "line": 22,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 23,
+  "oldIndex": 7,
+  "index": 7,
+  "name": "(callback)",
+  "line": 23,
+  "col": 36,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 23,
+  "oldIndex": 8,
+  "index": 8,
+  "name": "(callback)",
+  "line": 23,
+  "col": 63,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 25,
+  "oldIndex": 9,
+  "index": 9,
+  "name": "affordText",
+  "line": 25,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 67,
+  "oldIndex": 16,
+  "index": 16,
+  "name": "briefing",
+  "line": 67,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 95,
+  "oldIndex": 24,
+  "index": 24,
+  "name": "campPanel",
+  "line": 95,
+  "col": 0,
+  "ran": [
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 99,
+  "oldIndex": 25,
+  "index": 25,
+  "name": "roomDoor",
+  "line": 99,
+  "col": 0,
+  "ran": [
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 104,
+  "oldIndex": 26,
+  "index": 26,
+  "name": "enterRoom",
+  "line": 104,
+  "col": 0,
+  "ran": [
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/guide.js",
+  "oldLine": 144,
+  "oldIndex": 32,
+  "index": 32,
+  "name": "(callback)",
+  "line": 144,
+  "col": 93,
+  "ran": [
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/hall.js",
+  "oldLine": 114,
+  "oldIndex": 29,
+  "index": 29,
+  "name": "(callback)",
+  "line": 114,
+  "col": 35,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/hall.js",
+  "oldLine": 116,
+  "oldIndex": 30,
+  "index": 30,
+  "name": "(callback)",
+  "line": 116,
+  "col": 33,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/hall.js",
+  "oldLine": 127,
+  "oldIndex": 32,
+  "index": 32,
+  "name": "(callback)",
+  "line": 127,
+  "col": 29,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 141,
+  "oldIndex": 36,
+  "index": 36,
+  "name": "heroVictory",
+  "line": 141,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 154,
+  "oldIndex": 37,
+  "index": 37,
+  "name": "(callback)",
+  "line": 154,
+  "col": 40,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 157,
+  "oldIndex": 38,
+  "index": 38,
+  "name": "(callback)",
+  "line": 157,
+  "col": 31,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 163,
+  "oldIndex": 39,
+  "index": 39,
+  "name": "heroRecipe",
+  "line": 163,
+  "col": 17,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 164,
+  "oldIndex": 40,
+  "index": 40,
+  "name": "heroEmbers",
+  "line": 164,
+  "col": 17,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 176,
+  "oldIndex": 43,
+  "index": 43,
+  "name": "(callback)",
+  "line": 176,
+  "col": 74,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 193,
+  "oldIndex": 44,
+  "index": 44,
+  "name": "(callback)",
+  "line": 193,
+  "col": 17,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 232,
+  "oldIndex": 47,
+  "index": 47,
+  "name": "heroWind",
+  "line": 232,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 276,
+  "oldIndex": 48,
+  "index": 48,
+  "name": "heroRecover",
+  "line": 276,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 309,
+  "oldIndex": 51,
+  "index": 51,
+  "name": "(callback)",
+  "line": 309,
+  "col": 18,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 313,
+  "oldIndex": 52,
+  "index": 52,
+  "name": "heroImpact",
+  "line": 313,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 318,
+  "oldIndex": 53,
+  "index": 53,
+  "name": "drain",
+  "line": 318,
+  "col": 14,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 319,
+  "oldIndex": 54,
+  "index": 54,
+  "name": "push",
+  "line": 319,
+  "col": 13,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 328,
+  "oldIndex": 55,
+  "index": 55,
+  "name": "(callback)",
+  "line": 328,
+  "col": 44,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 349,
+  "oldIndex": 57,
+  "index": 57,
+  "name": "(callback)",
+  "line": 349,
+  "col": 63,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 417,
+  "oldIndex": 63,
+  "index": 63,
+  "name": "heroMitigate",
+  "line": 417,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 622,
+  "oldIndex": 105,
+  "index": 105,
+  "name": "(callback)",
+  "line": 622,
+  "col": 97,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/hero.js",
+  "oldLine": 622,
+  "oldIndex": 106,
+  "index": 106,
+  "name": "(callback)",
+  "line": 622,
+  "col": 127,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 107,
+  "oldIndex": 9,
+  "index": 9,
+  "name": "frontierBadge",
+  "line": 107,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 109,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "tint",
+  "line": 109,
+  "col": 12,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 110,
+  "oldIndex": 11,
+  "index": 11,
+  "name": "ridge",
+  "line": 110,
+  "col": 13,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 111,
+  "oldIndex": 12,
+  "index": 12,
+  "name": "(callback)",
+  "line": 111,
+  "col": 38,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 127,
+  "oldIndex": 13,
+  "index": 13,
+  "name": "frontierCard",
+  "line": 127,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 131,
+  "oldIndex": 14,
+  "index": 14,
+  "name": "wildMenus",
+  "line": 131,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 132,
+  "oldIndex": 15,
+  "index": 15,
+  "name": "(callback)",
+  "line": 132,
+  "col": 29,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 135,
+  "oldIndex": 16,
+  "index": 16,
+  "name": "wildJournal",
+  "line": 135,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 137,
+  "oldIndex": 17,
+  "index": 17,
+  "name": "(callback)",
+  "line": 137,
+  "col": 29,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 150,
+  "oldIndex": 19,
+  "index": 19,
+  "name": "wildBrief",
+  "line": 150,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 154,
+  "oldIndex": 20,
+  "index": 20,
+  "name": "(callback)",
+  "line": 154,
+  "col": 27,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 162,
+  "oldIndex": 21,
+  "index": 21,
+  "name": "(callback)",
+  "line": 162,
+  "col": 32,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 182,
+  "oldIndex": 30,
+  "index": 30,
+  "name": "(callback)",
+  "line": 182,
+  "col": 61,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 182,
+  "oldIndex": 31,
+  "index": 31,
+  "name": "(callback)",
+  "line": 182,
+  "col": 235,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 199,
+  "oldIndex": 34,
+  "index": 34,
+  "name": "(callback)",
+  "line": 199,
+  "col": 15,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 221,
+  "oldIndex": 38,
+  "index": 38,
+  "name": "scout",
+  "line": 221,
+  "col": 0,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/horizon.js",
+  "oldLine": 264,
+  "oldIndex": 46,
+  "index": 46,
+  "name": "(callback)",
+  "line": 264,
+  "col": 254,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/hunt.js",
+  "oldLine": 108,
+  "oldIndex": 15,
+  "index": 15,
+  "name": "windUp",
+  "line": 108,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "mobile",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 5,
+  "oldIndex": 0,
+  "index": 0,
+  "name": "solvedNine",
+  "line": 5,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 6,
+  "oldIndex": 1,
+  "index": 1,
+  "name": "(callback)",
+  "line": 6,
+  "col": 51,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 6,
+  "oldIndex": 2,
+  "index": 2,
+  "name": "(callback)",
+  "line": 6,
+  "col": 151,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 6,
+  "oldIndex": 3,
+  "index": 3,
+  "name": "(callback)",
+  "line": 6,
+  "col": 169,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 12,
+  "oldIndex": 5,
+  "index": 5,
+  "name": "winNine",
+  "line": 12,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 34,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "lockPanel",
+  "line": 34,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 37,
+  "oldIndex": 11,
+  "index": 11,
+  "name": "resolveChest",
+  "line": 37,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/legends.js",
+  "oldLine": 38,
+  "oldIndex": 12,
+  "index": 12,
+  "name": "(callback)",
+  "line": 38,
+  "col": 42,
+  "ran": [
+   "combat26",
+   "mobile"
+  ]
+ },
+ {
+  "path": "web/marches.js",
+  "oldLine": 33,
+  "oldIndex": 12,
+  "index": 12,
+  "name": "(callback)",
+  "line": 33,
+  "col": 23,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/marches.js",
+  "oldLine": 46,
+  "oldIndex": 15,
+  "index": 15,
+  "name": "(callback)",
+  "line": 46,
+  "col": 60,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/marches.js",
+  "oldLine": 60,
+  "oldIndex": 23,
+  "index": 23,
+  "name": "marchReward",
+  "line": 60,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 3,
+  "oldIndex": 0,
+  "index": 0,
+  "name": "fieldEtching",
+  "line": 3,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 4,
+  "oldIndex": 1,
+  "index": 1,
+  "name": "seed",
+  "line": 4,
+  "col": 12,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 9,
+  "oldIndex": 2,
+  "index": 2,
+  "name": "ridge",
+  "line": 9,
+  "col": 13,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 9,
+  "oldIndex": 3,
+  "index": 3,
+  "name": "(callback)",
+  "line": 9,
+  "col": 79,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 10,
+  "oldIndex": 4,
+  "index": 4,
+  "name": "fir",
+  "line": 10,
+  "col": 11,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 11,
+  "oldIndex": 5,
+  "index": 5,
+  "name": "circle",
+  "line": 11,
+  "col": 14,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 12,
+  "oldIndex": 6,
+  "index": 6,
+  "name": "repeat",
+  "line": 12,
+  "col": 14,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 12,
+  "oldIndex": 7,
+  "index": 7,
+  "name": "(callback)",
+  "line": 12,
+  "col": 44,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 13,
+  "oldIndex": 8,
+  "index": 8,
+  "name": "(callback)",
+  "line": 13,
+  "col": 23,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 13,
+  "oldIndex": 9,
+  "index": 9,
+  "name": "(callback)",
+  "line": 13,
+  "col": 69,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 14,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "spire",
+  "line": 14,
+  "col": 13,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 15,
+  "oldIndex": 11,
+  "index": 11,
+  "name": "(callback)",
+  "line": 15,
+  "col": 34,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 16,
+  "oldIndex": 12,
+  "index": 12,
+  "name": "(callback)",
+  "line": 16,
+  "col": 294,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/panorama.js",
+  "oldLine": 20,
+  "oldIndex": 13,
+  "index": 13,
+  "name": "contract",
+  "line": 20,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/progress.js",
+  "oldLine": 10,
+  "oldIndex": 4,
+  "index": 4,
+  "name": "train",
+  "line": 10,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "stations23"
+  ]
+ },
+ {
+  "path": "web/progress.js",
+  "oldLine": 41,
+  "oldIndex": 11,
+  "index": 11,
+  "name": "awardTrial",
+  "line": 41,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/progress.js",
+  "oldLine": 75,
+  "oldIndex": 16,
+  "index": 16,
+  "name": "oathAward",
+  "line": 75,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/progress.js",
+  "oldLine": 78,
+  "oldIndex": 17,
+  "index": 17,
+  "name": "(callback)",
+  "line": 78,
+  "col": 36,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/progress.js",
+  "oldLine": 78,
+  "oldIndex": 18,
+  "index": 18,
+  "name": "(callback)",
+  "line": 78,
+  "col": 61,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/progress.js",
+  "oldLine": 88,
+  "oldIndex": 21,
+  "index": 21,
+  "name": "oathBrief",
+  "line": 88,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 58,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "(callback)",
+  "line": 58,
+  "col": 43,
+  "ran": [
+   "combat26",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 68,
+  "oldIndex": 18,
+  "index": 18,
+  "name": "assignHands",
+  "line": 68,
+  "col": 0,
+  "ran": [
+   "stations23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 73,
+  "oldIndex": 19,
+  "index": 19,
+  "name": "passJudgment",
+  "line": 73,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 92,
+  "oldIndex": 23,
+  "index": 23,
+  "name": "scholarYield",
+  "line": 92,
+  "col": 19,
+  "ran": [
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 92,
+  "oldIndex": 24,
+  "index": 24,
+  "name": "(callback)",
+  "line": 92,
+  "col": 130,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 104,
+  "oldIndex": 26,
+  "index": 26,
+  "name": "research",
+  "line": 104,
+  "col": 0,
+  "ran": [
+   "mobile",
+   "stations23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 129,
+  "oldIndex": 34,
+  "index": 34,
+  "name": "(callback)",
+  "line": 129,
+  "col": 51,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 131,
+  "oldIndex": 35,
+  "index": 35,
+  "name": "civicVictory",
+  "line": 131,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 136,
+  "oldIndex": 36,
+  "index": 36,
+  "name": "(callback)",
+  "line": 136,
+  "col": 66,
+  "ran": [
+   "combat26",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 136,
+  "oldIndex": 37,
+  "index": 37,
+  "name": "(callback)",
+  "line": 136,
+  "col": 95,
+  "ran": [
+   "combat26",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/realm.js",
+  "oldLine": 142,
+  "oldIndex": 39,
+  "index": 39,
+  "name": "refine",
+  "line": 142,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 69,
+  "oldIndex": 26,
+  "index": 26,
+  "name": "steelYield",
+  "line": 69,
+  "col": 17,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 70,
+  "oldIndex": 27,
+  "index": 27,
+  "name": "awardSteel",
+  "line": 70,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "control26",
+   "mobile",
+   "sagas-ui",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 102,
+  "oldIndex": 33,
+  "index": 33,
+  "name": "annex",
+  "line": 102,
+  "col": 0,
+  "ran": [
+   "build24",
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 131,
+  "oldIndex": 44,
+  "index": 44,
+  "name": "west",
+  "line": 131,
+  "col": 11,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 131,
+  "oldIndex": 45,
+  "index": 45,
+  "name": "east",
+  "line": 131,
+  "col": 34,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 143,
+  "oldIndex": 50,
+  "index": 50,
+  "name": "(callback)",
+  "line": 143,
+  "col": 49,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 200,
+  "oldIndex": 69,
+  "index": 69,
+  "name": "(callback)",
+  "line": 200,
+  "col": 75,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 204,
+  "oldIndex": 73,
+  "index": 73,
+  "name": "(callback)",
+  "line": 204,
+  "col": 115,
+  "ran": [
+   "build24",
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 205,
+  "oldIndex": 80,
+  "index": 80,
+  "name": "(callback)",
+  "line": 205,
+  "col": 1037,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 215,
+  "oldIndex": 89,
+  "index": 89,
+  "name": "(callback)",
+  "line": 215,
+  "col": 73,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 222,
+  "oldIndex": 97,
+  "index": 97,
+  "name": "(callback)",
+  "line": 222,
+  "col": 83,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 232,
+  "oldIndex": 107,
+  "index": 107,
+  "name": "charterCount",
+  "line": 232,
+  "col": 19,
+  "ran": [
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 232,
+  "oldIndex": 108,
+  "index": 108,
+  "name": "(callback)",
+  "line": 232,
+  "col": 41,
+  "ran": [
+   "mobile",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 233,
+  "oldIndex": 109,
+  "index": 109,
+  "name": "sealCharter",
+  "line": 233,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/rules.js",
+  "oldLine": 243,
+  "oldIndex": 114,
+  "index": 114,
+  "name": "enact",
+  "line": 243,
+  "col": 0,
+  "ran": [
+   "stations23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 263,
+  "oldIndex": 15,
+  "index": 15,
+  "name": "sagaEnding",
+  "line": 263,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 291,
+  "oldIndex": 19,
+  "index": 19,
+  "name": "sagaList",
+  "line": 291,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 292,
+  "oldIndex": 20,
+  "index": 20,
+  "name": "(callback)",
+  "line": 292,
+  "col": 42,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 292,
+  "oldIndex": 21,
+  "index": 21,
+  "name": "(callback)",
+  "line": 292,
+  "col": 59,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 337,
+  "oldIndex": 31,
+  "index": 31,
+  "name": "sagaClear",
+  "line": 337,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 339,
+  "oldIndex": 32,
+  "index": 32,
+  "name": "(callback)",
+  "line": 339,
+  "col": 98,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 468,
+  "oldIndex": 46,
+  "index": 46,
+  "name": "(callback)",
+  "line": 468,
+  "col": 46,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 507,
+  "oldIndex": 49,
+  "index": 49,
+  "name": "sagaAdvance",
+  "line": 507,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 522,
+  "oldIndex": 51,
+  "index": 51,
+  "name": "(callback)",
+  "line": 522,
+  "col": 42,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 555,
+  "oldIndex": 57,
+  "index": 57,
+  "name": "(callback)",
+  "line": 555,
+  "col": 28,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 656,
+  "oldIndex": 83,
+  "index": 83,
+  "name": "(callback)",
+  "line": 656,
+  "col": 49,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 822,
+  "oldIndex": 109,
+  "index": 109,
+  "name": "(callback)",
+  "line": 822,
+  "col": 50,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 827,
+  "oldIndex": 110,
+  "index": 110,
+  "name": "(callback)",
+  "line": 827,
+  "col": 18,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 853,
+  "oldIndex": 113,
+  "index": 113,
+  "name": "rememberFinish",
+  "line": 853,
+  "col": 0,
+  "ran": [
+   "combat26",
+   "sagas-ui"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 867,
+  "oldIndex": 116,
+  "index": 116,
+  "name": "(callback)",
+  "line": 867,
+  "col": 63,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sagas.js",
+  "oldLine": 910,
+  "oldIndex": 127,
+  "index": 127,
+  "name": "sagaArrival",
+  "line": 910,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 2,
+  "oldIndex": 0,
+  "index": 0,
+  "name": "(callback)",
+  "line": 2,
+  "col": 32,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 2,
+  "oldIndex": 1,
+  "index": 1,
+  "name": "(callback)",
+  "line": 2,
+  "col": 73,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 2,
+  "oldIndex": 2,
+  "index": 2,
+  "name": "(callback)",
+  "line": 2,
+  "col": 99,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 3,
+  "oldIndex": 3,
+  "index": 3,
+  "name": "(callback)",
+  "line": 3,
+  "col": 33,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 3,
+  "oldIndex": 4,
+  "index": 4,
+  "name": "(callback)",
+  "line": 3,
+  "col": 67,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 3,
+  "oldIndex": 5,
+  "index": 5,
+  "name": "(callback)",
+  "line": 3,
+  "col": 97,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 3,
+  "oldIndex": 6,
+  "index": 6,
+  "name": "(callback)",
+  "line": 3,
+  "col": 145,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 3,
+  "oldIndex": 7,
+  "index": 7,
+  "name": "(callback)",
+  "line": 3,
+  "col": 173,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 4,
+  "oldIndex": 8,
+  "index": 8,
+  "name": "(callback)",
+  "line": 4,
+  "col": 30,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 6,
+  "oldIndex": 9,
+  "index": 9,
+  "name": "(callback)",
+  "line": 6,
+  "col": 41,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/sw.js",
+  "oldLine": 6,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "(callback)",
+  "line": 6,
+  "col": 110,
+  "ran": [
+   "cache26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 52,
+  "oldIndex": 9,
+  "index": 9,
+  "name": "workshopPick",
+  "line": 52,
+  "col": 0,
+  "ran": [
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 53,
+  "oldIndex": 10,
+  "index": 10,
+  "name": "(callback)",
+  "line": 53,
+  "col": 54,
+  "ran": [
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 81,
+  "oldIndex": 13,
+  "index": 13,
+  "name": "apply",
+  "line": 81,
+  "col": 13,
+  "ran": [
+   "build24",
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 115,
+  "oldIndex": 14,
+  "index": 14,
+  "name": "(callback)",
+  "line": 115,
+  "col": 13,
+  "ran": [
+   "build24",
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 125,
+  "oldIndex": 15,
+  "index": 15,
+  "name": "(callback)",
+  "line": 125,
+  "col": 9,
+  "ran": [
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 130,
+  "oldIndex": 16,
+  "index": 16,
+  "name": "(callback)",
+  "line": 130,
+  "col": 9,
+  "ran": [
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 137,
+  "oldIndex": 17,
+  "index": 17,
+  "name": "(callback)",
+  "line": 137,
+  "col": 9,
+  "ran": [
+   "editor23",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 160,
+  "oldIndex": 20,
+  "index": 20,
+  "name": "snapPlot",
+  "line": 160,
+  "col": 0,
+  "ran": [
+   "build24",
+   "city25",
+   "control26",
+   "durable26",
+   "editor22",
+   "editor23",
+   "mobile",
+   "render26",
+   "session24",
+   "stations23",
+   "touch-city",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 171,
+  "oldIndex": 22,
+  "index": 22,
+  "name": "(callback)",
+  "line": 171,
+  "col": 33,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 388,
+  "oldIndex": 52,
+  "index": 52,
+  "name": "(callback)",
+  "line": 388,
+  "col": 35,
+  "ran": [
+   "editor22",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 561,
+  "oldIndex": 79,
+  "index": 79,
+  "name": "catalog",
+  "line": 561,
+  "col": 0,
+  "ran": [
+   "control26",
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 562,
+  "oldIndex": 80,
+  "index": 80,
+  "name": "estates",
+  "line": 562,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 563,
+  "oldIndex": 81,
+  "index": 81,
+  "name": "buildingOffer",
+  "line": 563,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 577,
+  "oldIndex": 86,
+  "index": 86,
+  "name": "charterLink",
+  "line": 577,
+  "col": 0,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/town.js",
+  "oldLine": 578,
+  "oldIndex": 87,
+  "index": 87,
+  "name": "(callback)",
+  "line": 578,
+  "col": 58,
+  "ran": [
+   "town26"
+  ]
+ },
+ {
+  "path": "web/travel.js",
+  "oldLine": 136,
+  "oldIndex": 16,
+  "index": 16,
+  "name": "(callback)",
+  "line": 136,
+  "col": 24,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/vaults.js",
+  "oldLine": 103,
+  "oldIndex": 22,
+  "index": 22,
+  "name": "sagaPuzzle",
+  "line": 103,
+  "col": 0,
+  "ran": [
+   "combat26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 173,
+  "oldIndex": 23,
+  "index": 23,
+  "name": "(callback)",
+  "line": 173,
+  "col": 44,
+  "ran": [
+   "roaming21",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 353,
+  "oldIndex": 60,
+  "index": 60,
+  "name": "(callback)",
+  "line": 353,
+  "col": 46,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 353,
+  "oldIndex": 61,
+  "index": 61,
+  "name": "(callback)",
+  "line": 353,
+  "col": 84,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 416,
+  "oldIndex": 64,
+  "index": 64,
+  "name": "skyAligned",
+  "line": 416,
+  "col": 0,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 418,
+  "oldIndex": 65,
+  "index": 65,
+  "name": "(callback)",
+  "line": 418,
+  "col": 28,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 418,
+  "oldIndex": 66,
+  "index": 66,
+  "name": "(callback)",
+  "line": 418,
+  "col": 73,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/wild.js",
+  "oldLine": 421,
+  "oldIndex": 67,
+  "index": 67,
+  "name": "alignSky",
+  "line": 421,
+  "col": 0,
+  "ran": [
+   "mobile",
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/world.js",
+  "oldLine": 302,
+  "oldIndex": 36,
+  "index": 36,
+  "name": "trail",
+  "line": 302,
+  "col": 1,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/world.js",
+  "oldLine": 303,
+  "oldIndex": 37,
+  "index": 37,
+  "name": "(callback)",
+  "line": 303,
+  "col": 48,
+  "ran": [
+   "wild26"
+  ]
+ },
+ {
+  "path": "web/world.js",
+  "oldLine": 390,
+  "oldIndex": 41,
+  "index": 41,
+  "name": "wilderness",
+  "line": 390,
+  "col": 0,
+  "ran": [
+   "wild26"
+  ]
+ }
+]

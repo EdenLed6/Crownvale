@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: Missing workshop must not hide the study requirement
+    at .\tests\bench14.cjs:15:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '☆\nField medicine 1\n+1 red tonic\nAlchemist\nFood\n24/6\nTimber\n54/3\n1\n5\n...',
+  expected: /Field tents/,
+  operator: 'match',
+  diff: 'simple'
+}

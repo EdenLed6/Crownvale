@@ -1,0 +1,163 @@
+{
+  "text": "‹\nAcademy\n×\nUpgrade\nResearch\nRoles\nHusbandry\nMasonry\nTrade\nWarcraft\nPathfinding\nMysticism\nOR\nOR\nOR\nOR\nRunes\nWards\nSigils\nCandle rites\nSun glass\nMoon vials 1\nVaults\n+\n−\n0 / 20\nRunes\nPin\n+6 health\nInsight 129 / 1\nCoins 463 / 3\nDiscover",
+  "rect": [
+    747,
+    747
+  ],
+  "buttons": [
+    [
+      "goBack",
+      44,
+      44,
+      23,
+      "Go back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      21,
+      "Close"
+    ],
+    [
+      "station:upgrade",
+      101,
+      48,
+      77,
+      null
+    ],
+    [
+      "station:service",
+      101,
+      48,
+      77,
+      null
+    ],
+    [
+      "station:ranks",
+      101,
+      48,
+      77,
+      null
+    ],
+    [
+      "learn:0",
+      103,
+      48,
+      138,
+      "Husbandry · 1 of 20"
+    ],
+    [
+      "learn:1",
+      103,
+      48,
+      138,
+      "Masonry · 0 of 20"
+    ],
+    [
+      "learn:2",
+      103,
+      48,
+      138,
+      "Trade · 0 of 20"
+    ],
+    [
+      "learn:3",
+      103,
+      48,
+      190,
+      "Warcraft · 5 of 20"
+    ],
+    [
+      "learn:4",
+      103,
+      48,
+      190,
+      "Pathfinding · 0 of 20"
+    ],
+    [
+      "learn:5",
+      103,
+      48,
+      190,
+      "Mysticism · 0 of 20"
+    ],
+    [
+      "study:100",
+      130,
+      55,
+      261,
+      "Runes · Ready"
+    ],
+    [
+      "study:101",
+      130,
+      55,
+      336,
+      "Wards · Runes first"
+    ],
+    [
+      "study:102",
+      130,
+      55,
+      336,
+      "Sigils · Runes first"
+    ],
+    [
+      "study:103",
+      130,
+      55,
+      411,
+      "Candle rites · Wards or Sigils first"
+    ],
+    [
+      "study:104",
+      160,
+      55,
+      487,
+      "Sun glass · Moon vials 1 · Candle rites first"
+    ],
+    [
+      "vaults",
+      48,
+      48,
+      529,
+      null
+    ],
+    [
+      "studyZoom:1",
+      48,
+      48,
+      529,
+      "Zoom in"
+    ],
+    [
+      "studyZoom:-1",
+      48,
+      48,
+      529,
+      "Zoom out"
+    ],
+    [
+      "studyZoom:0",
+      48,
+      48,
+      529,
+      "Center selection"
+    ],
+    [
+      "pinStudy:100",
+      64,
+      48,
+      589,
+      "Pin this goal"
+    ],
+    [
+      "studyPay:100",
+      294,
+      48,
+      696,
+      null
+    ]
+  ]
+}

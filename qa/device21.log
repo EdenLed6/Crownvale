@@ -1,0 +1,19 @@
+Android 16 emulator, adb install -r, offline
+games.crownvale.realm 2.1 (6), API 26 to target 36
+SHA-256 verified against installed base.apk
+8B5EBBFCD770BFB28217C05302BC1CA16EEF5ABB1CE044945032F0FD7727B3D0
+Bundle SHA-256 (unsigned staging AAB)
+F5F005E36F7B18132165106FEDE520F8B2DF4309952395F410D1BF0228EEB656
+Source service worker version
+const version='crownvale-2383cbdf5d9c'
+APK assets by extension
+.css 8
+.html 1
+.js 30
+.mp3 3
+.png 2
+.txt 3
+.webmanifest 1
+.webp 1
+.woff2 2
+PASS 51 exact files

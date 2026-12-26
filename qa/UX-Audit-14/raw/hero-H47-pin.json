@@ -1,0 +1,142 @@
+{
+  "text": "Craft\nField medicine 1 ×1\nPinned\n×\nReady\nAll\nSupplies\nArms\nArmor\nTrinkets\nField medicine\nAlchemist\n+1\n+2\n+3\n+4\n☆\nField medicine 1\n+1 red tonic\nAlchemist\nFood\n524/6\nTimber\n542/3\n1\n5\nMax 0\nUnpin\nResearch · Warcraft / Field tents",
+  "rect": [
+    748,
+    748
+  ],
+  "buttons": [
+    [
+      "Field medicine 1 ×1\nPinne",
+      189,
+      48,
+      20,
+      "Show project Field medicine 1"
+    ],
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "",
+      228,
+      48,
+      82,
+      "Find item or building"
+    ],
+    [
+      "catalog:ready",
+      81,
+      48,
+      82,
+      null
+    ],
+    [
+      "catalog:filter-0",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-1",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-2",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-3",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-4",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:pick-r64",
+      71,
+      48,
+      230,
+      "Field medicine 1 · +1 red tonic · Research · Warcraft / Field tents"
+    ],
+    [
+      "catalog:pick-r69",
+      71,
+      48,
+      230,
+      "Field medicine 2 · +2 red tonics · Research · Warcraft / War drums"
+    ],
+    [
+      "catalog:pick-r74",
+      71,
+      48,
+      230,
+      "Field medicine 3 · +3 red tonics · Research · Warcraft / Shield knots"
+    ],
+    [
+      "catalog:pick-r79",
+      71,
+      48,
+      230,
+      "Field medicine 4 · +4 red tonics · Research · Warcraft / Royal command"
+    ],
+    [
+      "☆",
+      48,
+      48,
+      533,
+      "Favorite Field medicine 1"
+    ],
+    [
+      "1",
+      48,
+      48,
+      645,
+      null
+    ],
+    [
+      "5",
+      48,
+      48,
+      645,
+      null
+    ],
+    [
+      "Max 0",
+      56,
+      48,
+      645,
+      null
+    ],
+    [
+      "Unpin",
+      78,
+      48,
+      645,
+      "Unpin project"
+    ],
+    [
+      "catalog:make-r64",
+      298,
+      48,
+      697,
+      null
+    ]
+  ]
+}

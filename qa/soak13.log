@@ -1,0 +1,8 @@
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":180,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":30.5,"wild":86.1,"lands":114.3,"dungeon":91.6,"forest":87,"town":55,"tile":12.4},"heap":[{"round":2,"usedSize":8079192,"backingStorageSize":20846738,"nodes":689,"jsEventListeners":60},{"round":36,"usedSize":9164756,"backingStorageSize":20846738,"nodes":689,"jsEventListeners":60},{"round":72,"usedSize":9732592,"backingStorageSize":20846738,"nodes":689,"jsEventListeners":60},{"round":108,"usedSize":9875120,"backingStorageSize":20846738,"nodes":689,"jsEventListeners":60},{"round":144,"usedSize":9992800,"backingStorageSize":20846738,"nodes":689,"jsEventListeners":60},{"round":180,"usedSize":10037036,"backingStorageSize":20846738,"nodes":689,"jsEventListeners":60}],"first":{"geometries":47,"textures":2,"programs":13,"materials":240,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":240,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":240,"models":5}],"errors":[]}

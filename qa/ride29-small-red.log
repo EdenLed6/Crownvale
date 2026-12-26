@@ -1,0 +1,28 @@
+360 [{"key":"zone:0","total":30358,"average":25503,"draws":29,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":87946,"average":32461,"draws":28,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":56007,"average":28030,"draws":29,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":58427,"average":27294,"draws":28,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":30227,"average":23964,"draws":28,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":87335,"average":30119,"draws":28,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":55437,"average":28689,"draws":29,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":58733,"average":29825,"draws":29,"peak":1,"height":0.06,"drift":0}]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Extra draw calls on the short ride 360',
++   'Extra draw calls on the short ride 780'
++ ]
+- []
+
+    at .\tests\ride29.cjs:58:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Extra draw calls on the short ride 360',
+    'Extra draw calls on the short ride 780'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

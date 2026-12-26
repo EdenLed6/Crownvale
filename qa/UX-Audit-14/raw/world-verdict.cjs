@@ -1,0 +1,3 @@
+module.exports=async({ev,snap,tap,shot,fresh,p,read,scroll})=>{
+await fresh(9,'state.boss=true');await tap('quest');await scroll('.card');await shot('79-verdict');await fresh(2);await tap('quest');await tap('#.chronicles9 summary');await p.getByRole('button',{name:'Pin',exact:true}).last().tap();await tap('close');await tap('travel');await tap('expeditions');await shot('80-pin');await tap('country:0');await shot('81-pinned');await fresh(2);await tap('quest');await tap('#.sideQuests summary');await tap('#[data-track="pale"]');await scroll('.card',0);await shot('82-active');await fresh(2);await tap('travel');await tap('find11');await tap('purpose11:tale');await tap('see11:land:0');await tap('dismissWorld');await shot('83-back');
+}

@@ -1,0 +1,26 @@
+Run puzzles
+PASS four puzzle boards, hints, edits, conflicts, sky rotations, touch sizes, reduced motion and keyboard focus
+Run play27
+{ issues: [], checks: 60 }
+Run layout
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 117, 20, 17291 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+Run wild26
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+Run hero27
+Combat and vaults { checks: 684, failures: [] }
+Run combat26
+Combat checks 73 []
+Run cache26
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+Run world27
+World checks 537 []
+Run sagas-ui
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+Run realm-ui
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+Run flows
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration

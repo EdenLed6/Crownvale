@@ -1,0 +1,20 @@
+AssertionError [ERR_ASSERTION]: Close finder preview must restore original map camera
++ actual - expected
+
+  [
++   'lands',
++   1,
+-   'royal',
+-   1.4,
+    false,
+    false
+  ]
+
+    at .\tests\way14.cjs:15:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

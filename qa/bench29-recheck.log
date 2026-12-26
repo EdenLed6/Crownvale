@@ -1,0 +1,6 @@
+{"version":"2.9","high":true,"key":"zone:0","ride":false,"width":682,"elapsed":4049,"gaps":181,"p50":22.9,"p95":23.7,"over100":0,"cpu":0.2,"triangles":31178,"draws":9}
+{"version":"2.9","high":true,"key":"zone:0","ride":true,"width":682,"elapsed":2032,"gaps":79,"p50":22.8,"p95":23.8,"over100":0,"cpu":0.2,"triangles":31338,"draws":16}
+{"version":"2.9","high":true,"key":"land:19","ride":true,"width":682,"elapsed":12986,"gaps":599,"p50":22.9,"p95":23.8,"over100":0,"cpu":0.2,"triangles":33352,"draws":28}
+{"version":"2.9","high":false,"key":"zone:0","ride":false,"width":373,"elapsed":4020,"gaps":103,"p50":38.3,"p95":39.8,"over100":0,"cpu":0.2,"triangles":31177,"draws":9}
+{"version":"2.9","high":false,"key":"zone:0","ride":true,"width":373,"elapsed":2004,"gaps":51,"p50":38.1,"p95":39.5,"over100":0,"cpu":0.2,"triangles":31333,"draws":16}
+{"version":"2.9","high":false,"key":"land:19","ride":true,"width":373,"elapsed":12966,"gaps":339,"p50":38.5,"p95":39.6,"over100":0,"cpu":0.2,"triangles":33498,"draws":28}

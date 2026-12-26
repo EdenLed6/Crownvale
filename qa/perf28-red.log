@@ -1,0 +1,13 @@
+{"source":"backup-v2.7/web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":529144,"vertices":263838},"stale":1,"medians":{"royal":12.9,"wild":21.9,"lands":32.1,"dungeon":50,"forest":59.9,"town":40.9,"tile":7.7},"heap":[{"usedSize":6042204,"backingStorageSize":21749290},{"usedSize":6485244,"backingStorageSize":21749304}],"first":{"geometries":48,"textures":2,"programs":10,"materials":274,"models":5},"last":{"geometries":48,"textures":2,"programs":10,"materials":274,"models":5},"errors":[]}
+AssertionError [ERR_ASSERTION]: Large temporary number arrays in map batching
+
+529144 !== 0
+
+    at .\tests\perf28.cjs:94:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 529144,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

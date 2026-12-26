@@ -1,0 +1,33 @@
+Gesture faults [
+  'legacy street Back trapped',
+  'legacy color Back trapped',
+  'stale Build command opens editor on expedition'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'legacy street Back trapped',
++   'legacy color Back trapped',
++   'stale Build command opens editor on expedition'
++ ]
+- []
+
+    at .\tests\gestures27.cjs:51:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'legacy street Back trapped',
+    'legacy color Back trapped',
+    'stale Build command opens editor on expedition'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,30 @@
+Recovery faults [
+  'failed checkpoint destroyed backup history',
+  'temporary failure replaced existing town on autosave'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'failed checkpoint destroyed backup history',
++   'temporary failure replaced existing town on autosave'
++ ]
+- []
+
+    at .\tests\restore27.cjs:55:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'failed checkpoint destroyed backup history',
+    'temporary failure replaced existing town on autosave'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

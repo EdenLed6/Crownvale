@@ -1,0 +1,10 @@
+    versionCode=14 minSdk=26 targetSdk=36
+    versionName=2.9
+096573f5ed8d87e9eca9fa8332fcdaa2a90bd9d16eaf1a4d28a69473875a4aa8  /data/app/~~LkUwJXeQmdzOktydR_hcrw==/games.crownvale.realm-VOoewQ_Bs1_fy5kBblHhdg==/base.apk
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 794
+WaitTime: 795
+Complete

@@ -1,0 +1,25 @@
+Run cache26
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+Run control26
+Control and renderer faults []
+Run render26
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+Run wild26
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+Run combat26
+Combat checks 73 []
+Run town26
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+Run input25
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+Run menus25
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+Run session24
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+Run management24
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+Run resume22
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes

@@ -1,0 +1,170 @@
+{
+  "text": "Hero\n×\n23\n120\n58\nKit 1\nKit 2\nKit 3\nWeapon\nI\nShield\nHelm\nMail\nBoots\nGloves\nRing\nCharm\nDrag to equip · Tap to compare\n‹\n✓\n›\nGull Bow · 6.5 m\n›\nBow · Training\n0/3\nWin a fight and finish · +1 mark\nChange region +1 · Risk 4+ +1\nFalcon\n+5% vs wounded\nWindrunner\n+0.4 stamina/s\nChoose at 3 marks\nOptional skills\nRelics · 0/20\n0/2 ›\nPin · Strike after a parry or dodge\nSlow for 4s · +50% at range\nAll gear · 1\nSupplies · 3 tonics",
+  "rect": [
+    748,
+    1034
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      24,
+      "Close"
+    ],
+    [
+      "hr:kit:0",
+      98,
+      48,
+      -105,
+      null
+    ],
+    [
+      "hr:kit:1",
+      98,
+      48,
+      -105,
+      null
+    ],
+    [
+      "hr:kit:2",
+      98,
+      48,
+      -105,
+      null
+    ],
+    [
+      "hr:slot:0",
+      58,
+      49,
+      4,
+      "Weapon · Gull Bow"
+    ],
+    [
+      "hr:slot:1",
+      58,
+      49,
+      4,
+      "Shield · Empty"
+    ],
+    [
+      "hr:slot:2",
+      58,
+      49,
+      -49,
+      "Helm · Empty"
+    ],
+    [
+      "hr:slot:3",
+      58,
+      49,
+      -49,
+      "Mail · Empty"
+    ],
+    [
+      "hr:slot:4",
+      58,
+      49,
+      110,
+      "Boots · Empty"
+    ],
+    [
+      "hr:slot:5",
+      58,
+      49,
+      57,
+      "Gloves · Empty"
+    ],
+    [
+      "hr:slot:6",
+      58,
+      49,
+      110,
+      "Ring · Empty"
+    ],
+    [
+      "hr:slot:7",
+      58,
+      49,
+      57,
+      "Charm · Empty"
+    ],
+    [
+      "‹",
+      33,
+      54,
+      191,
+      "Previous gear"
+    ],
+    [
+      "✓",
+      50,
+      54,
+      191,
+      "Gull Bow · Weapon worn"
+    ],
+    [
+      "›",
+      33,
+      54,
+      191,
+      "Next gear"
+    ],
+    [
+      "hr:slot:0:-1:-1",
+      302,
+      48,
+      253,
+      null
+    ],
+    [
+      "Bow · Training\n0/3",
+      282,
+      48,
+      312,
+      null
+    ],
+    [
+      "Falcon\n+5% vs wounded",
+      138,
+      57,
+      406,
+      null
+    ],
+    [
+      "Windrunner\n+0.4 stamina/s",
+      138,
+      57,
+      406,
+      null
+    ],
+    [
+      "Optional skills",
+      284,
+      48,
+      502,
+      null
+    ],
+    [
+      "hr:relics",
+      302,
+      48,
+      563,
+      null
+    ],
+    [
+      "hr:catalog",
+      302,
+      50,
+      687,
+      null
+    ],
+    [
+      "Supplies · 3 tonics",
+      280,
+      46,
+      747,
+      null
+    ]
+  ]
+}

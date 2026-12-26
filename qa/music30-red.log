@@ -1,0 +1,50 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   undefined,
++   undefined,
++   undefined,
++   undefined,
++   undefined,
++   undefined,
++   undefined,
++   undefined,
++   undefined
+-   'ferry',
+-   'glade',
+-   'tide',
+-   'crypt',
+-   'crypt',
+-   'peril',
+-   'warden',
+-   'skirmish',
+-   ''
+  ]
+
+    at .\tests\music30.cjs:22:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    undefined, undefined,
+    undefined, undefined,
+    undefined, undefined,
+    undefined, undefined,
+    undefined
+  ],
+  expected: [
+    'ferry',  'glade',
+    'tide',   'crypt',
+    'crypt',  'peril',
+    'warden', 'skirmish',
+    ''
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

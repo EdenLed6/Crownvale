@@ -1,0 +1,16 @@
+
+BEGIN hero-ui 2026-12-26T22:51:12.929Z
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+
+PASS hero-ui 2026-12-26T22:51:20.254Z
+
+BEGIN city27 2026-12-26T22:51:20.255Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 85 []
+
+PASS city27 2026-12-26T22:51:25.893Z
+
+BEGIN council13 2026-12-26T22:51:25.894Z
+PASS March towns, delayed claims, pacts, mobile controls, trade, six missions, invasion, branch gates, peace and cold reload { wins: 44, hold: 6, ruling: [ 1, 2, 1 ], compact: true }
+
+PASS council13 2026-12-26T22:51:29.387Z

@@ -1,0 +1,385 @@
+atlas22
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+maps25
+[]
+world23
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.tap: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('[data-do="walkRoad"]:visible').last()
+
+    at tap (.\tests\world23.cjs:7:91)
+    at .\tests\world23.cjs:34:8 {
+  log: [ `  - waiting for locator('[data-do="walkRoad"]:visible').last()` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
+FAIL
+map31
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+wild26
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+pack-map30
+360 36 [
+  'overlap Frostmere\n16s',
+  'overlap Cinder Gate\n23s',
+  'overlap Briarwood\n4s',
+  'overlap Amber Pass\n10s'
+]
+320 36 [
+  'overlap Frostmere\n16s',
+  'overlap Cinder Gate\n23s',
+  'overlap Briarwood\n4s',
+  'overlap Amber Pass\n10s'
+]
+740 36 [
+  'overlap Frostmere\n16s',
+  'overlap Cinder Gate\n23s',
+  'overlap Briarwood\n4s',
+  'overlap Amber Pass\n10s'
+]
+844 36 [
+  'overlap Frostmere\n16s',
+  'overlap Cinder Gate\n23s',
+  'overlap Briarwood\n4s',
+  'overlap Amber Pass\n10s'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'overlap Frostmere\n16s',
++   'overlap Cinder Gate\n23s',
++   'overlap Briarwood\n4s',
++   'overlap Amber Pass\n10s',
++   'overlap Alderfall\n4s',
++   'overlap Witchlight\n5s',
++   'overlap High Rime\n6s',
++   'overlap Kilnheart\n7s',
++   'overlap Red Salt\n8s',
++   'overlap Mirewatch\n9s',
++   'overlap Gullscar\n10s',
++   'overlap Deepmark\n11s',
++   'overlap Prism Deep\n12s',
++   'overlap Old Vey\n13s',
++   'overlap Rook Camp\n14s',
++   'overlap Quiet Halls\n15s',
++   'overlap Lion Rampart\n16s',
++   'overlap Golden Run\n17s',
++   'overlap Stillwater\n18s',
++   'overlap Skyreach\n19s',
++   'overlap Briar Rose\n20s',
++   'overlap Broken Host\n21s',
++   'overlap Colossus\n22s',
++   'overlap Hollow Crown\n23s',
++   'overlap Peaks\n15s',
++   'overlap Frostmere\n16s',
++   'overlap Emberfall\n20s',
++   'overlap Gloamwood\n3s',
++   'overlap Veiled Crown\n24s',
++   'overlap Thornwild\n18s',
++   'overlap Windward\n6s',
++   'overlap Marsh\n13s',
++   'overlap Hollow\n21s',
++   'overlap Isles\n17s',
++   'overlap Saffron\n11s',
++   'overlap Dominion\n25s',
++   'overlap Frostmere\n16s',
++   'overlap Cinder Gate\n23s',
++   'overlap Briarwood\n4s',
++   'overlap Amber Pass\n10s',
++   'overlap Alderfall\n4s',
++   'overlap Witchlight\n5s',
++   'overlap High Rime\n6s',
++   'overlap Kilnheart\n7s',
++   'overlap Red Salt\n8s',
++   'overlap Mirewatch\n9s',
++   'overlap Gullscar\n10s',
++   'overlap Deepmark\n11s',
++   'overlap Prism Deep\n12s',
++   'overlap Old Vey\n13s',
++   'overlap Rook Camp\n14s',
++   'overlap Quiet Halls\n15s',
++   'overlap Lion Rampart\n16s',
++   'overlap Golden Run\n17s',
++   'overlap Stillwater\n18s',
++   'overlap Skyreach\n19s',
++   'overlap Briar Rose\n20s',
++   'overlap Broken Host\n21s',
++   'overlap Colossus\n22s',
++   'overlap Hollow Crown\n23s',
++   'overlap Peaks\n15s',
++   'overlap Frostmere\n16s',
++   'overlap Emberfall\n20s',
++   'overlap Gloamwood\n3s',
++   'overlap Veiled Crown\n24s',
++   'overlap Thornwild\n18s',
++   'overlap Windward\n6s',
++   'overlap Marsh\n13s',
++   'overlap Hollow\n21s',
++   'overlap Isles\n17s',
++   'overlap Saffron\n11s',
++   'overlap Dominion\n25s',
++   'overlap Frostmere\n16s',
++   'overlap Cinder Gate\n23s',
++   'overlap Briarwood\n4s',
++   'overlap Amber Pass\n10s',
++   'overlap Alderfall\n4s',
++   'overlap Witchlight\n5s',
++   'overlap High Rime\n6s',
++   'overlap Kilnheart\n7s',
++   'overlap Red Salt\n8s',
++   'overlap Mirewatch\n9s',
++   'overlap Gullscar\n10s',
++   'overlap Deepmark\n11s',
++   'overlap Prism Deep\n12s',
++   'overlap Old Vey\n13s',
++   'overlap Rook Camp\n14s',
++   'overlap Quiet Halls\n15s',
++   'overlap Lion Rampart\n16s',
++   'overlap Golden Run\n17s',
++   'overlap Stillwater\n18s',
++   'overlap Skyreach\n19s',
++   'overlap Briar Rose\n20s',
++   'overlap Broken Host\n21s',
++   'overlap Colossus\n22s',
++   'overlap Hollow Crown\n23s',
++   'overlap Peaks\n15s',
++   'overlap Frostmere\n16s',
++   'overlap Emberfall\n20s',
++   'overlap Gloamwood\n3s',
++   'overlap Veiled Crown\n24s',
++   'overlap Thornwild\n18s',
++   'overlap Windward\n6s',
++   'overlap Marsh\n13s',
++   'overlap Hollow\n21s',
++   'overlap Isles\n17s',
++   'overlap Saffron\n11s',
++   'overlap Dominion\n25s',
++   'overlap Frostmere\n16s',
++   'overlap Cinder Gate\n23s',
++   'overlap Briarwood\n4s',
++   'overlap Amber Pass\n10s',
++   'overlap Alderfall\n4s',
++   'overlap Witchlight\n5s',
++   'overlap High Rime\n6s',
++   'overlap Kilnheart\n7s',
++   'overlap Red Salt\n8s',
++   'overlap Mirewatch\n9s',
++   'overlap Gullscar\n10s',
++   'overlap Deepmark\n11s',
++   'overlap Prism Deep\n12s',
++   'overlap Old Vey\n13s',
++   'overlap Rook Camp\n14s',
++   'overlap Quiet Halls\n15s',
++   'overlap Lion Rampart\n16s',
++   'overlap Golden Run\n17s',
++   'overlap Stillwater\n18s',
++   'overlap Skyreach\n19s',
++   'overlap Briar Rose\n20s',
++   'overlap Broken Host\n21s',
++   'overlap Colossus\n22s',
++   'overlap Hollow Crown\n23s',
++   'overlap Peaks\n15s',
++   'overlap Frostmere\n16s',
++   'overlap Emberfall\n20s',
++   'overlap Gloamwood\n3s',
++   'overlap Veiled Crown\n24s',
++   'overlap Thornwild\n18s',
++   'overlap Windward\n6s',
++   'overlap Marsh\n13s',
++   'overlap Hollow\n21s',
++   'overlap Isles\n17s',
++   'overlap Saffron\n11s',
++   'overlap Dominion\n25s'
++ ]
+- []
+
+    at .\tests\pack-map30.cjs:30:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'overlap Frostmere\n16s',
+    'overlap Cinder Gate\n23s',
+    'overlap Briarwood\n4s',
+    'overlap Amber Pass\n10s',
+    'overlap Alderfall\n4s',
+    'overlap Witchlight\n5s',
+    'overlap High Rime\n6s',
+    'overlap Kilnheart\n7s',
+    'overlap Red Salt\n8s',
+    'overlap Mirewatch\n9s',
+    'overlap Gullscar\n10s',
+    'overlap Deepmark\n11s',
+    'overlap Prism Deep\n12s',
+    'overlap Old Vey\n13s',
+    'overlap Rook Camp\n14s',
+    'overlap Quiet Halls\n15s',
+    'overlap Lion Rampart\n16s',
+    'overlap Golden Run\n17s',
+    'overlap Stillwater\n18s',
+    'overlap Skyreach\n19s',
+    'overlap Briar Rose\n20s',
+    'overlap Broken Host\n21s',
+    'overlap Colossus\n22s',
+    'overlap Hollow Crown\n23s',
+    'overlap Peaks\n15s',
+    'overlap Frostmere\n16s',
+    'overlap Emberfall\n20s',
+    'overlap Gloamwood\n3s',
+    'overlap Veiled Crown\n24s',
+    'overlap Thornwild\n18s',
+    'overlap Windward\n6s',
+    'overlap Marsh\n13s',
+    'overlap Hollow\n21s',
+    'overlap Isles\n17s',
+    'overlap Saffron\n11s',
+    'overlap Dominion\n25s',
+    'overlap Frostmere\n16s',
+    'overlap Cinder Gate\n23s',
+    'overlap Briarwood\n4s',
+    'overlap Amber Pass\n10s',
+    'overlap Alderfall\n4s',
+    'overlap Witchlight\n5s',
+    'overlap High Rime\n6s',
+    'overlap Kilnheart\n7s',
+    'overlap Red Salt\n8s',
+    'overlap Mirewatch\n9s',
+    'overlap Gullscar\n10s',
+    'overlap Deepmark\n11s',
+    'overlap Prism Deep\n12s',
+    'overlap Old Vey\n13s',
+    'overlap Rook Camp\n14s',
+    'overlap Quiet Halls\n15s',
+    'overlap Lion Rampart\n16s',
+    'overlap Golden Run\n17s',
+    'overlap Stillwater\n18s',
+    'overlap Skyreach\n19s',
+    'overlap Briar Rose\n20s',
+    'overlap Broken Host\n21s',
+    'overlap Colossus\n22s',
+    'overlap Hollow Crown\n23s',
+    'overlap Peaks\n15s',
+    'overlap Frostmere\n16s',
+    'overlap Emberfall\n20s',
+    'overlap Gloamwood\n3s',
+    'overlap Veiled Crown\n24s',
+    'overlap Thornwild\n18s',
+    'overlap Windward\n6s',
+    'overlap Marsh\n13s',
+    'overlap Hollow\n21s',
+    'overlap Isles\n17s',
+    'overlap Saffron\n11s',
+    'overlap Dominion\n25s',
+    'overlap Frostmere\n16s',
+    'overlap Cinder Gate\n23s',
+    'overlap Briarwood\n4s',
+    'overlap Amber Pass\n10s',
+    'overlap Alderfall\n4s',
+    'overlap Witchlight\n5s',
+    'overlap High Rime\n6s',
+    'overlap Kilnheart\n7s',
+    'overlap Red Salt\n8s',
+    'overlap Mirewatch\n9s',
+    'overlap Gullscar\n10s',
+    'overlap Deepmark\n11s',
+    'overlap Prism Deep\n12s',
+    'overlap Old Vey\n13s',
+    'overlap Rook Camp\n14s',
+    'overlap Quiet Halls\n15s',
+    'overlap Lion Rampart\n16s',
+    'overlap Golden Run\n17s',
+    'overlap Stillwater\n18s',
+    'overlap Skyreach\n19s',
+    'overlap Briar Rose\n20s',
+    'overlap Broken Host\n21s',
+    'overlap Colossus\n22s',
+    'overlap Hollow Crown\n23s',
+    'overlap Peaks\n15s',
+    'overlap Frostmere\n16s',
+    'overlap Emberfall\n20s',
+    'overlap Gloamwood\n3s',
+    ... 44 more items
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+FAIL
+guide31
+AssertionError [ERR_ASSERTION]: Show the tracked objective in the quest journal
+
+0 !== 1
+
+    at .\tests\guide31.cjs:13:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+FAIL
+flicker29
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":0,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":2,"checked":789655}]
+ride29
+360 [{"key":"zone:0","total":23448,"average":24568,"draws":17,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":71021,"average":21928,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":46364,"average":21697,"draws":26,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":47933,"average":20311,"draws":25,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":22365,"average":23471,"draws":16,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":70800,"average":20198,"draws":26,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":45871,"average":19776,"draws":25,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45403,"average":20248,"draws":25,"peak":1,"height":0.06,"drift":0}]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Extra draw calls on the short ride 360'
++ ]
+- []
+
+    at .\tests\ride29.cjs:58:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Extra draw calls on the short ride 360' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+FAIL
+routes29
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999993608787983
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999965089685878
+}
+PASS walking, riding, camera and culling across all routes
+perf28
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":213063},"stale":0,"medians":{"royal":15.1,"wild":33.8,"lands":62.8,"dungeon":54,"forest":46.8,"town":27.6,"tile":10.3},"heap":[{"round":2,"usedSize":6806864,"backingStorageSize":20015402,"nodes":499,"jsEventListeners":34},{"round":5,"usedSize":7004600,"backingStorageSize":20015402,"nodes":499,"jsEventListeners":34}],"first":{"geometries":47,"textures":2,"programs":13,"materials":237,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":237,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":237,"models":5}],"errors":[]}

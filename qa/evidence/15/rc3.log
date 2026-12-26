@@ -1,0 +1,26 @@
+crownvale-d3f47a58d2d5 9862411 bytes
+Note: D:\CrownvaleQA-Android\temp\qa15\rc3\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: D:\CrownvaleQA-Android\temp\qa15\rc3\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Matching APKs 7857C061E070FDD16011428951BC63787F682F02616AE6A542CEDBA27432165A
+Note: D:\CrownvaleQA-Android\temp\qa15\rc3\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: D:\CrownvaleQA-Android\temp\qa15\rc3\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Matching bundles E320292456F164F571907B7C9483D8B11DFCC9DB51C927B873F42F080B13FBE7
+Note: D:\CrownvaleQA-Android\temp\qa15\rc3\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 15.0 (33), target 36, no permissions, DEX, 192 matching assets.
+D:\CrownvaleQA-Android\temp\qa15\rc3\Crownvale.apk (6574478 bytes)
+crownvale-d3f47a58d2d5 9862411 bytes
+PASS 192 APK assets, standalone HTML rebuilt and identical. APK E8C325315C409BA50B961C40133DA34A498CDDD6C0BEE5CA992D98735D084065

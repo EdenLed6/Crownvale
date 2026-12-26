@@ -1,0 +1,23 @@
+entrance {
+  visible: 0,
+  names: [ 'Salvaged planks', 'Cut stone', 'Bread basket', 'track' ],
+  treeCount: 0,
+  unseen: 0,
+  spoils: false,
+  exits: 3
+}
+{
+  models: [
+    'timber',   'masonry',
+    'bread',    'grain',
+    'crate',    'coffer',
+    'firewood', 'tablet',
+    'archive',  'ore',
+    'armory'
+  ],
+  rooms: 28,
+  stock: 48,
+  forests: 2,
+  treasuries: 4
+}
+PASS physical tap, joystick, resume, discovered map, indoor loot and forest

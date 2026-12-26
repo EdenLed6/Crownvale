@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Opens in Chapter 2'
+- 'Finish chapter 2'
+
+    at .\tests\council13.cjs:16:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Opens in Chapter 2',
+  expected: 'Finish chapter 2',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

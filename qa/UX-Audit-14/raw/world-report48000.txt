@@ -1,0 +1,12 @@
+r can leave satisfied or select the stamina gift understanding that contracts are optional. [Late save](frames/W46-late.png) [Watchfires](frames/W64-watch.png) [web/sagas.js:269](./web/sagas.js#L269) [web/sagas.js:771](./web/sagas.js#L771) [web/sagas.js:783](./web/sagas.js#L783).
+
+### Verification boundaries and decision order
+
+**First protect commitment.** Test WU20, WU25 and WU46 with disposable saves. Verify spend, cancellation, reload, one-time choice and reward. Then compare WU06, WU15, WU27 and WU41 across Journal, Find, map, departure and result. Reuse **one objective emblem, one noun and one counter** at each step.
+
+**Then measure comprehension.** Give new players one intent at a time without naming the tab. Ask for steel for a sword, the missing child at Hearth Inn, the actual wolf boss, progress on two field orders together, an ally and the next regional episode. Record first tap, mistaken departures, reward predictions, reversals and use of hints. A proposed pilot threshold is 4 of 5 unaided correct first departures per task, zero accidental charges and zero irreversible choices that participants mistook for previews. Those are proposed gates, not results.
+
+**Counterpoint.** A permanent GPS arrow or an automatically selected expedition would reduce search time and also erase part of the investigation. Reveal the eligible activity and cost. Keep the route, clue and deduction with the player. Preserve existing content and offline progress.
+
+**Limits.** The set samples the distinct interfaces, not every permutation of destinations, voices, weather, loot, factions or endings. It does not measure Android hardware, system Back, scroll feel, thumb reach on a physical device, screen readers, frame pacing or human retention. The chapter and endgame captures do not demonstrate chronological progression or 200 hours of novelty. No gameplay changes were made for this review.
+

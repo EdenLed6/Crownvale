@@ -1,0 +1,22 @@
+<a id="first"></a>
+## 3. First five minutes | Put the next action in the world
+
+| Arrive | Check the goal | After paying |
+|---|---|---|
+| !{A01} | !{A05} | !{C07} |
+
+**Walk-through** - I arrive already in the city, see the castle and the large World button, and have a small but useful objective on the left. The direct route is Build, optionally Industry, Sawmill, choose a plot, Build, Done, then check the Journal. The tile already tells me output and cost in different places. My most likely detours are opening the tracked Journal card, looking among the Kingdom upgrades or trying the highlighted World entrance first. A newcomer should be able to recover from each without a guide.
+
+| ID | Where the interaction breaks | Proposed behavior and acceptance test |
+|---|---|---|
+| A-01 P1 | {A01} {A05} The ribbon has a chevron. Its action is Journal. Text points at Build. The largest navigation mark is World. [web/game.js:116] [web/game.js:120] [web/guide.js:91] | Keep the clue independent. Put a small matching sawmill silhouette on the Build tab and target plan until placed. Use a book mark on the ribbon. No forced navigation. Player finds Build even after closing Journal. |
+| A-02 P1 | {A02} {C04} {C18} Building, improving a roof and buying a new structure are all plausible interpretations of Kingdom. Build also contains Defense plans, while battles are in Marches. [web/works13.js:98] | Use physical verbs **Build**, **Upgrade**, **Defend** in their existing contexts. Fortification plans carry a wall icon. Border battles use crossed spears. A player asked to build a gate versus repel an attack takes different first steps. |
+| A-03 P2 | {A01} {C02} Eight counts with four zeroes, one portrait and level are dense. Tapping the portrait duplicates Hero. The whole quantity area is one stock button. [web/game.js:116] | Keep all eight. Give ore and ingots visibly different silhouettes, expand the touched resource in place with name, stored and source. Test identifying both from grayscale on the smallest phone. |
+| A-04 P2 | {A06} {C25} A chest on the right means Collect all. On a fresh start a press says Stores are filling without the next available collection amount or time. [web/game.js:118] | Draw its fill state, show the next actual output and time on touch, then show the net pickup at the same location. Test empty, mixed and capped producers. Preserve the one-tap harvest. |
+| A-05 P2 | {A01} {A03} {C03} Two map symbols open different scales. The nearby target means recenter. The Highkeep nameplate measured 103 x 28 CSS pixels, much shorter than the 44 x 44 rail controls. [web/game.js:118] | Give the city plan a roof silhouette and compass for World. Use a home reticle. Enlarge the nameplate hit region independently of its art and test adjacent roofs, pan, pinch and rotation for accidental taps. |
+| A-06 P1 | {C06} {C07} {A05} The sawmill costs 24 timber and 12 stone in the captured build, while its Journal line has 7 timber, 6 stone, 4 food, 3 gold and 45 XP. Numbers do different jobs. | Put a minus or **Cost** on the final placement, a wrapped gift and **Reward** in the Journal. Show the objective tick on placement and an unclaimed seal when leaving edit mode. Check Undo removes unearned credit. |
+| A-07 P2 | {A04} Chapter completion immediately competes with the next Saga, story, optional cases and a reward row. [web/game.js:226] | Make the completed chapter and reward a detachable strip above the new active story. Separate the past-tense achievement and future objective. Ask which one still needs action after reopening. |
+| A-08 P2 | {A01} {S02} {D01} A returning player may understandably see the same town after upgrading to 14.0. Version text is low in Settings and a flagship activity lives behind an unrelated label. | A dismissible **New** mark only on changed, available features. A locked feature shows its milestone on inspection. No launch modal, no recurring badge after viewing. Test migrated pre-unlock and post-unlock saves. |
+
+**A better first minute** - Let the town remain visible. A single mark on Build matches the illustrated Journal. Keep the plan card in view until a plot is chosen. A ghost mill shows the direction of the door and projected output. Confirmation spends resources once. A worker starts at the mill. A short stream of timber ends at the stock counter on actual collection. The Journal seal marks a separate reward. This teaches action, outcome and collection without blocking exploration.
+

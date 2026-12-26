@@ -1,0 +1,13 @@
+Shadow widths { initial: 2048, off: 2048, restored: 2048 }
+AssertionError [ERR_ASSERTION]: Saver mode retained a full shadow framebuffer
+
+2048 !== 0
+
+    at .\tests\perf28.cjs:77:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2048,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

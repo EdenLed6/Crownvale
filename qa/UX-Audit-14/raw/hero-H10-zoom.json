@@ -1,0 +1,128 @@
+{
+  "text": "Research\n×\nHusbandry\nMasonry\nTrade\nWarcraft\nPathfinding\nMysticism\nOR\nOR\nOR\nOR\nShield wall\nFootwork\nDrill\nVolley\nField tents\nField medicine 1\nPikes\n+\n−\n0 / 20\nField tents\nPin\n+6 health\nField medicine 1 · Alchemist → 1 Tonic\nInsight 0 / 13\nCoins 16 / 19\nAcademy required · Build › Lore",
+  "rect": [
+    741,
+    741
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      21,
+      "Close"
+    ],
+    [
+      "learn:0",
+      103,
+      48,
+      79,
+      "Husbandry · 0 of 20"
+    ],
+    [
+      "learn:1",
+      103,
+      48,
+      79,
+      "Masonry · 0 of 20"
+    ],
+    [
+      "learn:2",
+      103,
+      48,
+      79,
+      "Trade · 0 of 20"
+    ],
+    [
+      "learn:3",
+      103,
+      48,
+      131,
+      "Warcraft · 0 of 20"
+    ],
+    [
+      "learn:4",
+      103,
+      48,
+      131,
+      "Pathfinding · 0 of 20"
+    ],
+    [
+      "learn:5",
+      103,
+      48,
+      131,
+      "Mysticism · 0 of 20"
+    ],
+    [
+      "study:60",
+      109,
+      46,
+      198,
+      "Shield wall · Academy required"
+    ],
+    [
+      "study:61",
+      109,
+      46,
+      261,
+      "Footwork · Academy required"
+    ],
+    [
+      "study:62",
+      109,
+      46,
+      261,
+      "Drill · Academy required"
+    ],
+    [
+      "study:63",
+      109,
+      46,
+      324,
+      "Volley · Academy required"
+    ],
+    [
+      "study:64",
+      134,
+      46,
+      388,
+      "Field tents · Field medicine 1 · Academy required"
+    ],
+    [
+      "study:65",
+      109,
+      46,
+      454,
+      "Pikes · Academy required"
+    ],
+    [
+      "studyZoom:1",
+      48,
+      48,
+      514,
+      "Zoom in"
+    ],
+    [
+      "studyZoom:-1",
+      48,
+      48,
+      514,
+      "Zoom out"
+    ],
+    [
+      "studyZoom:0",
+      48,
+      48,
+      514,
+      "Center selection"
+    ],
+    [
+      "pinStudy:64",
+      64,
+      48,
+      575,
+      "Pin this goal"
+    ]
+  ]
+}

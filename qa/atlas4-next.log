@@ -1,0 +1,12 @@
+pack-map30
+360 36 []
+320 36 []
+740 36 []
+844 36 []
+PASS 144 recovery pins clear of names and screen edges, 12 pack previews
+ride29
+360 [{"key":"zone:0","total":23556,"average":24568,"draws":15,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":71129,"average":21928,"draws":22,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":46472,"average":21697,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":48041,"average":20311,"draws":23,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":22473,"average":23471,"draws":14,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":70908,"average":20198,"draws":24,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":45979,"average":19776,"draws":23,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45511,"average":20248,"draws":23,"peak":1,"height":0.06,"drift":0}]
+PASS four atlas modes, two orientations, camera velocity, marker height, frustum clipping and route alignment
+world23
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence

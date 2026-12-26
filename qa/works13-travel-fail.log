@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Hartwalk/. Input:
+
+'Read 3 tracks → defeat the boss'
+
+    at .\tests\works13.cjs:22:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Read 3 tracks → defeat the boss',
+  expected: /Hartwalk/,
+  operator: 'match',
+  diff: 'simple'
+}

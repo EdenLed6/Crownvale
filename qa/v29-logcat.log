@@ -1,0 +1,10 @@
+Matching crash, ANR, console, benchmark failure or Crownvale error lines: 4
+096573f5ed8d87e9eca9fa8332fcdaa2a90bd9d16eaf1a4d28a69473875a4aa8  /data/app/~~LkUwJXeQmdzOktydR_hcrw==/games.crownvale.realm-VOoewQ_Bs1_fy5kBblHhdg==/base.apk
+    versionCode=14 minSdk=26 targetSdk=36
+    versionName=2.9
+Runtime debugger unavailable on these launches: 4
+12-25 01:51:56.887  1898  1898 E crownvale.realm: Not starting debugger since process cannot load the jdwp agent.
+12-25 02:01:20.288  2268  2268 E crownvale.realm: Not starting debugger since process cannot load the jdwp agent.
+12-25 02:03:06.738  2498  2498 E crownvale.realm: Not starting debugger since process cannot load the jdwp agent.
+12-25 02:06:06.439  2781  2781 E crownvale.realm: Not starting debugger since process cannot load the jdwp agent.
+Remaining matches: 0

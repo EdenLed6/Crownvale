@@ -1,0 +1,33 @@
+Run outdoor
+wood 12 scout treeheart 3 -1.6 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.7 13.5
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.1
+dunes 24 scout obelisk 3 9.5 -2.1
+PASS dunes 80 percent charted, completion and reload
+Run briefs25
+320 {"count":768,"buttons":4308,"failures":0,"examples":[]}
+568 {"count":768,"buttons":4308,"failures":0,"examples":[]}
+Run pins25
+1792 room views 7616 buttons checked []
+Run arrival25
+Entrances 960 doors covering hero 0
+Run maps25
+[]
+Run scene25
+Scene ownership []
+Run reward25
+Frontier payout messages []
+Run city25
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+Run field25
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}

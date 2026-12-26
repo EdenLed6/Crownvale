@@ -1,0 +1,10 @@
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,56],[3,26,393,100,52],[4,30,415,113,111],[5,33,475,131,120],[6,36,569,161,49],[7,39,674,181,45],[8,42,755,200,63],[9,44,841,223,65],[10,47,924,242,101],[11,49,990,260,75],[12,51,1090,298,47]]
+Combat sample {
+  battles: 4245,
+  clears: 672,
+  rolls: 28373,
+  seconds: 45241,
+  holdWins: 0,
+  harms: 803
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.

@@ -1,0 +1,443 @@
+{
+  "text": "Craft\n×\nReady\nAll\nSupplies\nArms\nArmor\nTrinkets\nRunes · Kit 1 · 1/2\nMasterworks · 0/10\nOrchard\nFoundry\nHarbor\nSchool\nWatch\nKiln oath\n· Tools 0\nKiln Bow\n+26% counter\n7\n20\n3\nEarn a Foundry star\nRiveted Apron\n+0.09s parry\n9\n30\n5\nEarn a Foundry star\nWear both · +50% to these effects\nSpring Band\nStag Tooth\nAnchor Ring\nShell Whistle\nOath Ring\nCairn Token\nAmber Loop\nFeather Bell\nSmith’s Seal\nHot Ash\nFog Band\nRain Eye\nSeal of Winter\nFrozen Tear\nSummit Ring\nMountain Heart\nComet Band\nEvening Star\nBlack Pearl\nSea Glass\nVine Band\nLiving Seed\nGuiding Ring\nLast Wick\nDynasty Seal\nFounder’s Key\nMolten Gold\nEternal Coal\nHushed Oath\nLast Chime\nRing\nOn hero\n↔\n☆\nSpring Band\nRing · +1 ATK · -2% Damage taken · Common\nSmithy\nAlder pair · +8 health\nTimber\n542/6\nStone\n528/4\nGold\n483/5\nStarsteel\n143/1\nEmbers\n51/2\nCompare · Base gear\nPin\nForge · Spring Band",
+  "rect": [
+    748,
+    748
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "",
+      228,
+      48,
+      82,
+      "Find item or building"
+    ],
+    [
+      "catalog:ready",
+      81,
+      48,
+      82,
+      null
+    ],
+    [
+      "catalog:filter-0",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-1",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-2",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-3",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-4",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "Runes · Kit 1 · 1/2",
+      286,
+      46,
+      200,
+      null
+    ],
+    [
+      "",
+      54,
+      46,
+      246,
+      "Briar hook"
+    ],
+    [
+      "",
+      54,
+      46,
+      246,
+      "Moon reed"
+    ],
+    [
+      "",
+      54,
+      46,
+      246,
+      "Rime tooth"
+    ],
+    [
+      "",
+      54,
+      46,
+      246,
+      "Sun shard"
+    ],
+    [
+      "",
+      54,
+      46,
+      246,
+      "Dune silk"
+    ],
+    [
+      "",
+      54,
+      46,
+      296,
+      "Reed knot"
+    ],
+    [
+      "",
+      54,
+      46,
+      296,
+      "Tide pearl"
+    ],
+    [
+      "",
+      54,
+      46,
+      296,
+      "Split iron"
+    ],
+    [
+      "",
+      54,
+      46,
+      296,
+      "Prism eye"
+    ],
+    [
+      "",
+      54,
+      46,
+      296,
+      "Blood ash"
+    ],
+    [
+      "",
+      286,
+      46,
+      449,
+      null
+    ],
+    [
+      "Masterworks · 0/10",
+      304,
+      44,
+      257,
+      null
+    ],
+    [
+      "Orchard",
+      55,
+      44,
+      301,
+      null
+    ],
+    [
+      "Foundry",
+      55,
+      44,
+      301,
+      null
+    ],
+    [
+      "Harbor",
+      55,
+      44,
+      301,
+      null
+    ],
+    [
+      "School",
+      55,
+      44,
+      301,
+      null
+    ],
+    [
+      "Watch",
+      55,
+      44,
+      301,
+      null
+    ],
+    [
+      "Earn a Foundry star",
+      290,
+      44,
+      457,
+      null
+    ],
+    [
+      "Earn a Foundry star",
+      290,
+      44,
+      589,
+      null
+    ],
+    [
+      "catalog:pick-g8",
+      99,
+      98,
+      667,
+      "Spring Band · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g9",
+      99,
+      98,
+      667,
+      "Stag Tooth · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g18",
+      99,
+      98,
+      667,
+      "Anchor Ring · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g19",
+      99,
+      98,
+      770,
+      "Shell Whistle · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g28",
+      99,
+      98,
+      770,
+      "Oath Ring · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g29",
+      99,
+      98,
+      770,
+      "Cairn Token · Smithy · Ready"
+    ],
+    [
+      "catalog:pick-g38",
+      99,
+      98,
+      873,
+      "Amber Loop · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g39",
+      99,
+      98,
+      873,
+      "Feather Bell · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g48",
+      99,
+      98,
+      873,
+      "Smith’s Seal · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g49",
+      99,
+      98,
+      976,
+      "Hot Ash · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g58",
+      99,
+      98,
+      976,
+      "Fog Band · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g59",
+      99,
+      98,
+      976,
+      "Rain Eye · Smithy · Win in region 3"
+    ],
+    [
+      "catalog:pick-g68",
+      99,
+      98,
+      1078,
+      "Seal of Winter · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g69",
+      99,
+      98,
+      1078,
+      "Frozen Tear · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g78",
+      99,
+      98,
+      1078,
+      "Summit Ring · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g79",
+      99,
+      112,
+      1181,
+      "Mountain Heart · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g88",
+      99,
+      112,
+      1181,
+      "Comet Band · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g89",
+      99,
+      112,
+      1181,
+      "Evening Star · Smithy · Win in region 5"
+    ],
+    [
+      "catalog:pick-g98",
+      99,
+      98,
+      1298,
+      "Black Pearl · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g99",
+      99,
+      98,
+      1298,
+      "Sea Glass · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g108",
+      99,
+      98,
+      1298,
+      "Vine Band · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g109",
+      99,
+      98,
+      1401,
+      "Living Seed · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g118",
+      99,
+      98,
+      1401,
+      "Guiding Ring · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g119",
+      99,
+      98,
+      1401,
+      "Last Wick · Smithy · Win in region 8"
+    ],
+    [
+      "catalog:pick-g128",
+      99,
+      98,
+      1504,
+      "Dynasty Seal · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g129",
+      99,
+      98,
+      1504,
+      "Founder’s Key · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g138",
+      99,
+      98,
+      1504,
+      "Molten Gold · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g139",
+      99,
+      98,
+      1607,
+      "Eternal Coal · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g148",
+      99,
+      98,
+      1607,
+      "Hushed Oath · Smithy · Win in region 11"
+    ],
+    [
+      "catalog:pick-g149",
+      99,
+      98,
+      1607,
+      "Last Chime · Smithy · Win in region 11"
+    ],
+    [
+      "☆",
+      48,
+      48,
+      572,
+      "Favorite Spring Band"
+    ],
+    [
+      "Compare · Base gear",
+      234,
+      48,
+      705,
+      null
+    ],
+    [
+      "Pin",
+      60,
+      48,
+      705,
+      "Pin project"
+    ],
+    [
+      "catalog:make-g8",
+      298,
+      48,
+      697,
+      null
+    ]
+  ]
+}

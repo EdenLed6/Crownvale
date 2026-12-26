@@ -1,0 +1,86 @@
+Note: C:\Users\User\AppData\Local\Temp\CrownvaleProbe14278b9b56d842bca5e52e57c6d5a1cd\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+	for: CN=Crownvale Debug, O=Local, C=IL
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 2.9 (14), target 36, no permissions, DEX, 58 matching assets.
+C:\Users\User\AppData\Local\Temp\CrownvaleProbe14278b9b56d842bca5e52e57c6d5a1cd\Crownvale.apk (2363405 bytes)
+Note: C:\Users\User\AppData\Local\Temp\CrownvaleProbe14278b9b56d842bca5e52e57c6d5a1cd\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 2.9 (14), target 36, no permissions, DEX, 58 matching assets.
+C:\Users\User\AppData\Local\Temp\CrownvaleProbe14278b9b56d842bca5e52e57c6d5a1cd\Crownvale.apk (2363405 bytes)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.travelqa/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.travelqa/.RealmActivity
+TotalTime: 361
+WaitTime: 363
+Complete
+28 CV_PROBE {"quality":true,"key":"zone:0","frames":59,"span":1984,"width":687,"median":20.8,"p95":41.2,"over100":2}
+28 CV_PROBE {"quality":true,"key":"land:19","frames":405,"span":12951,"width":687,"median":30.5,"p95":37.6,"over100":1}
+28 CV_PROBE {"quality":false,"key":"zone:0","frames":50,"span":1950,"width":432,"median":33.5,"p95":52,"over100":2}
+28 CV_PROBE {"quality":false,"key":"land:19","frames":381,"span":12967,"width":432,"median":33.3,"p95":35.2,"over100":1}
+28 CV_PROBE DONE
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.travelqa/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.travelqa/.RealmActivity
+TotalTime: 375
+WaitTime: 391
+Complete
+29 CV_PROBE {"quality":true,"key":"zone:0","frames":60,"span":1804,"width":687,"median":23.4,"p95":32.6,"over100":1}
+29 CV_PROBE {"quality":true,"key":"land:19","frames":539,"span":12988,"width":512,"median":23.5,"p95":27.8,"over100":1}
+29 CV_PROBE {"quality":false,"key":"zone:0","frames":51,"span":1951,"width":376,"median":33.3,"p95":64.2,"over100":2}
+29 CV_PROBE {"quality":false,"key":"land:19","frames":381,"span":12951,"width":376,"median":33.4,"p95":34.9,"over100":1}
+29 CV_PROBE DONE
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.travelqa/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.travelqa/.RealmActivity
+TotalTime: 483
+WaitTime: 487
+Complete
+29 CV_PROBE {"quality":true,"key":"zone:0","frames":66,"span":1977,"width":687,"median":23.1,"p95":28,"over100":2}
+29 CV_PROBE {"quality":true,"key":"land:19","frames":528,"span":12987,"width":598,"median":24.2,"p95":28.2,"over100":1}
+29 CV_PROBE {"quality":false,"key":"zone:0","frames":54,"span":1932,"width":376,"median":33.4,"p95":61.5,"over100":1}
+29 CV_PROBE {"quality":false,"key":"land:19","frames":381,"span":12934,"width":376,"median":33.3,"p95":34.9,"over100":1}
+29 CV_PROBE DONE
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.travelqa/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.travelqa/.RealmActivity
+TotalTime: 402
+WaitTime: 414
+Complete
+28 CV_PROBE {"quality":true,"key":"zone:0","frames":54,"span":1969,"width":687,"median":23.2,"p95":85.2,"over100":2}
+28 CV_PROBE {"quality":true,"key":"land:19","frames":414,"span":12974,"width":687,"median":30.1,"p95":39.6,"over100":1}
+28 CV_PROBE {"quality":false,"key":"zone:0","frames":50,"span":1934,"width":432,"median":33.3,"p95":35.6,"over100":2}
+28 CV_PROBE {"quality":false,"key":"land:19","frames":381,"span":12950,"width":432,"median":33.3,"p95":35.3,"over100":1}
+28 CV_PROBE DONE
+Success
+PASS paired travel benchmark

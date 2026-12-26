@@ -1,0 +1,8 @@
+Run gestures27
+Gesture faults []
+Run pointer27
+Pointer faults []
+Run restore27
+Recovery faults []
+Run play27
+{ issues: [], checks: 60 }

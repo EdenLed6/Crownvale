@@ -1,0 +1,21 @@
+{
+  start: [ 0, 29.400000000000002 ],
+  inn: { x: 4.9, z: 24.5 },
+  entry: 768,
+  aid: 0
+}
+progress 0 0 Search 739 768 { hp: 108, mode: true, goal: undefined, hero: 0 }
+Doorway 4
+progress 1 0 Search 683 712 { hp: 108, mode: true, goal: undefined, hero: 4.483501199497863 }
+progress 1 9 Search 562 563 { hp: 108, mode: true, goal: undefined, hero: -4.499388440518594 }
+Physical approach 1 16
+progress 2 0 Search 557 586 { hp: 108, mode: true, goal: undefined, hero: -19.541660398121916 }
+progress 2 9 Gather 506 535 { hp: 108, mode: true, goal: undefined, hero: -2.87925292681831 }
+progress 2 19 Search 486 485 { hp: 108, mode: true, goal: undefined, hero: 17.085021210538226 }
+Physical approach 2 21
+progress 3 0 Search 486 487 { hp: 108, mode: true, goal: undefined, hero: 21.683659477873224 }
+progress 3 9 Search 253 282 { hp: 108, mode: true, goal: undefined, hero: 17.15000049129621 }
+progress 3 19 Search 187 188 { hp: 108, mode: true, goal: undefined, hero: 0.41563174367084343 }
+progress 3 29 Search 183 184 { hp: 94, mode: true, goal: undefined, hero: -9.419883787620348 }
+Physical approach 3 30
+PASS real travel, Red Inn, both witnesses, verdict and valid save

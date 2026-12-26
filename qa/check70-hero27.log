@@ -1,0 +1,16 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_FILE_NOT_FOUND at file:///./--shots
+Call log:
+  - navigating to "file:///./--shots", waiting until "load"
+
+    at .\tests\hero27.cjs:8:11 {
+  log: [
+    '  - navigating to "file:///./--shots", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.24.0

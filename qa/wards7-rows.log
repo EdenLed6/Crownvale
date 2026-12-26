@@ -1,0 +1,9 @@
+[
+  [ '', 175, 404, 'auto' ],
+  [ 'runes6', 179, 54, '1 / -1' ],
+  [ 'relics7', 240, 44, '1 / -1' ],
+  [ '', 241, 44, 'auto' ],
+  [ 'craftTile canMake', 291, 87, 'auto' ],
+  [ 'craftTile canMake', 291, 87, 'auto' ]
+]
+PASS wards {"districts":9,"families":24,"pieces":10} lifecycle, setbacks, 10 reforges, matched pairs, four touch sizes, save reload

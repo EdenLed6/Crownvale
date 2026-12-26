@@ -1,0 +1,214 @@
+crownvale-aa16449dcc07 3694243 bytes
+360 [{"key":"zone:0","total":30358,"average":31331,"draws":16,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":87946,"average":32461,"draws":28,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":56007,"average":28030,"draws":29,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":58427,"average":27294,"draws":28,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":30227,"average":31187,"draws":15,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":87335,"average":30119,"draws":28,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":55437,"average":28689,"draws":29,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":58733,"average":29825,"draws":29,"peak":1,"height":0.06,"drift":0}]
+PASS four atlas modes, two orientations, camera velocity, marker height, frustum clipping and route alignment
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":3,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":0,"checked":789655}]
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999983930646718
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999408361300229
+}
+PASS walking, riding, camera and culling across all routes
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2784500000000014,
+    mesh: 1.2784500000000014,
+    ring: 1.2784500000000014,
+    shadow: 1.2784500000000014,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.38825,
+    mesh: 1.38825,
+    ring: 1.38825,
+    shadow: 1.38825,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 109, 7 ],
+  warm: [ 110, 9 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":263838},"stale":0,"medians":{"royal":12.4,"wild":15.8,"lands":24.2,"dungeon":28.2,"forest":45.6,"town":28.1,"tile":6.7},"heap":[{"round":2,"usedSize":6691276,"backingStorageSize":21765424,"nodes":389,"jsEventListeners":30},{"round":5,"usedSize":6974452,"backingStorageSize":21765438,"nodes":389,"jsEventListeners":30}],"first":{"geometries":110,"textures":1,"programs":14,"materials":274,"models":5},"last":{"geometries":110,"textures":1,"programs":14,"materials":274,"models":5},"variants":[{"geometries":110,"textures":1,"programs":14,"materials":274,"models":5}],"errors":[]}
+PASS 40 supplemental checks
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":20.5,"p95":21.2,"draw":19,"tris":17019,"w":508,"h":1100,"resources":46,"growth":0}
+capital {"p50":20.6,"p95":29.1,"draw":17,"tris":12724,"w":508,"h":1100,"resources":74,"growth":0}
+forest {"p50":25.4,"p95":27.8,"draw":24,"tris":12006,"w":508,"h":1100,"resources":61,"growth":0}
+dungeon {"p50":21.1,"p95":23.7,"draw":23,"tris":12014,"w":508,"h":1100,"resources":20,"growth":0}
+saver {"p50":34.7,"p95":35.6,"draw":19,"tris":15123,"w":319,"h":691,"resources":48,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":69259,"tris":17019,"cached":true,"light":125,"delta":3.02},"hall":{"base":42877,"tris":12014,"cached":true,"light":67,"delta":5.95},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Matching APKs DE6D4EF149DBFB0E848EA326234809292E51782FDC7F72C8406DAA7592651B75
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Matching bundles 7C381B866E459921D9468937C3ABB2D840F22160BEAEE2F25BC72FC9393A8F6B
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 2.9 (14), target 36, no permissions, DEX, 57 matching assets.
+.\Crownvale.apk (2359248 bytes)
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: res/drawable/crown.xml
+		File: assets/THREE-LICENSE.txt
+		File: assets/archive.js
+		File: assets/art.js
+		File: assets/atlas.css
+		File: assets/atlas.js
+		File: assets/audio.js
+		File: assets/bestiary.js
+		File: assets/biomes.js
+		File: assets/buildings.js
+		File: assets/chambers.js
+		File: assets/cinzel-LICENSE.txt
+		File: assets/cinzel.woff2
+		File: assets/civic.js
+		File: assets/domain-ui.js
+		File: assets/dungeon.js
+		File: assets/expanse.js
+		File: assets/ferry.mp3
+		File: assets/game.css
+		File: assets/game.js
+		File: assets/game.webmanifest
+		File: assets/guide.js
+		File: assets/hall.css
+		File: assets/hall.js
+		File: assets/hero.css
+		File: assets/hero.js
+		File: assets/horizon.js
+		File: assets/hunt.js
+		File: assets/icon.png
+		File: assets/index.html
+		File: assets/landmarks.js
+		File: assets/legends.js
+		File: assets/marches.js
+		File: assets/metal.mp3
+		File: assets/nunito-LICENSE.txt
+		File: assets/nunito.woff2
+		File: assets/panorama.js
+		File: assets/progress.js
+		File: assets/puzzles.css
+		File: assets/puzzles.js
+		File: assets/realm.css
+		File: assets/realm.js
+		File: assets/roaming.css
+		File: assets/rules.js
+		File: assets/sagas.css
+		File: assets/sagas.js
+		File: assets/small.png
+		File: assets/splash.webp
+		File: assets/sw.js
+		File: assets/three.min.js
+		File: assets/town.css
+		File: assets/town.js
+		File: assets/travel.css
+		File: assets/travel.js
+		File: assets/valley.mp3
+		File: assets/vaults.js
+		File: assets/wild.js
+		File: assets/world.js
+		File: dex/classes.dex
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 2.9 (14), target 36, no permissions, DEX, 57 matching assets.
+.\release\android\Crownvale-unsigned.aab (2322606 bytes)
+PASS final build and hint checks

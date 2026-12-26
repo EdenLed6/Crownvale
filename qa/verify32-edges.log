@@ -1,0 +1,40 @@
+PASS 40 supplemental checks
+Combat and vaults { checks: 684, failures: [] }
+World checks 537 []
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 84 []
+GPU loss and restoration with resize []
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+Control and renderer faults []
+PASS worker denial, transient missing audio retry, decoded clip end, no duplicated theme
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+Combat checks 74 []
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+1792 room views 6866 buttons checked []
+Entrances 960 doors covering hero 240
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Entrance covered'
++ ]
+- []
+
+    at .\tests\arrival25.cjs:37:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Entrance covered' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

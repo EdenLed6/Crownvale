@@ -1,0 +1,149 @@
+{
+  "text": "Craft\n×\nReady\nAll\nSupplies\nArms\nArmor\nTrinkets\nGull Bow\nHazel Arc\nKiln Bow\nGoat Horn\nTwilight Arc\nThorn Arc\nEmber Rain\nEcho Harp\nBow\nOn hero\n↔\n☆\nGull Bow\nBow · +3 ATK · -4% Art cooldown · Common\nSmithy\nShore pair · +1 stamina per second\nTimber\n54/6\nStone\n36/4\nGold\n16/5\nStarsteel\n0/1\nEmbers\n0/2\nStarsteel · Briarwood · Clear for +1\nCompare · Base gear\nPin\nBuild Smithy · Industry",
+  "rect": [
+    748,
+    748
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      20,
+      "Close"
+    ],
+    [
+      "",
+      228,
+      48,
+      82,
+      "Find item or building"
+    ],
+    [
+      "catalog:ready",
+      81,
+      48,
+      82,
+      null
+    ],
+    [
+      "catalog:filter-0",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-1",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-2",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-3",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:filter-4",
+      61,
+      48,
+      135,
+      null
+    ],
+    [
+      "catalog:pick-g10",
+      99,
+      98,
+      195,
+      "Gull Bow · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g22",
+      99,
+      98,
+      195,
+      "Hazel Arc · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g41",
+      99,
+      98,
+      195,
+      "Kiln Bow · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g70",
+      99,
+      98,
+      298,
+      "Goat Horn · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g82",
+      99,
+      98,
+      298,
+      "Twilight Arc · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g101",
+      99,
+      98,
+      298,
+      "Thorn Arc · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g130",
+      99,
+      98,
+      400,
+      "Ember Rain · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "catalog:pick-g142",
+      99,
+      98,
+      400,
+      "Echo Harp · Smithy · Build Smithy · Industry"
+    ],
+    [
+      "☆",
+      48,
+      48,
+      572,
+      "Favorite Gull Bow"
+    ],
+    [
+      "Compare · Base gear",
+      234,
+      48,
+      724,
+      null
+    ],
+    [
+      "Pin",
+      60,
+      48,
+      724,
+      "Pin project"
+    ],
+    [
+      "catalog:make-g10",
+      298,
+      48,
+      697,
+      null
+    ]
+  ]
+}

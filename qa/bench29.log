@@ -1,0 +1,12 @@
+{"version":"2.8","high":true,"key":"zone:0","ride":false,"width":682,"elapsed":4068,"gaps":181,"p50":22.8,"p95":23.8,"over100":0,"cpu":0.2,"triangles":31177,"draws":9}
+{"version":"2.8","high":true,"key":"zone:0","ride":true,"width":682,"elapsed":2018,"gaps":81,"p50":23,"p95":23.8,"over100":0,"cpu":0.2,"triangles":31337,"draws":16}
+{"version":"2.8","high":true,"key":"land:19","ride":true,"width":682,"elapsed":12988,"gaps":595,"p50":23,"p95":23.8,"over100":0,"cpu":0.2,"triangles":88887,"draws":14}
+{"version":"2.9","high":true,"key":"zone:0","ride":false,"width":682,"elapsed":3996,"gaps":179,"p50":22.9,"p95":23.8,"over100":0,"cpu":0.2,"triangles":25542,"draws":23}
+{"version":"2.9","high":true,"key":"zone:0","ride":true,"width":682,"elapsed":2019,"gaps":91,"p50":22.7,"p95":23.7,"over100":0,"cpu":0.2,"triangles":25674,"draws":30}
+{"version":"2.9","high":true,"key":"land:19","ride":true,"width":682,"elapsed":12974,"gaps":597,"p50":22.9,"p95":23.8,"over100":0,"cpu":0.2,"triangles":33488,"draws":28}
+{"version":"2.9","high":false,"key":"zone:0","ride":false,"width":429,"elapsed":4014,"gaps":102,"p50":38.5,"p95":39.5,"over100":0,"cpu":0.2,"triangles":25520,"draws":23}
+{"version":"2.9","high":false,"key":"zone:0","ride":true,"width":429,"elapsed":2019,"gaps":51,"p50":38.3,"p95":39.7,"over100":0,"cpu":0.3,"triangles":25688,"draws":30}
+{"version":"2.9","high":false,"key":"land:19","ride":true,"width":429,"elapsed":12975,"gaps":338,"p50":38.6,"p95":39.7,"over100":0,"cpu":0.3,"triangles":33515,"draws":28}
+{"version":"2.8","high":false,"key":"zone:0","ride":false,"width":429,"elapsed":4016,"gaps":103,"p50":38.5,"p95":39.6,"over100":0,"cpu":0.2,"triangles":31177,"draws":9}
+{"version":"2.8","high":false,"key":"zone:0","ride":true,"width":429,"elapsed":1984,"gaps":50,"p50":38.6,"p95":39.5,"over100":0,"cpu":0.2,"triangles":31333,"draws":16}
+{"version":"2.8","high":false,"key":"land:19","ride":true,"width":429,"elapsed":12960,"gaps":338,"p50":38.5,"p95":39.7,"over100":0,"cpu":0.2,"triangles":88887,"draws":14}

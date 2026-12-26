@@ -1,0 +1,81 @@
+["Atlas still shows previous keep","Missing rune accepted 0","Overlapping rooms accepted 0","Unrenderable camp accepted 0","Null HP accepted 0","Missing rune accepted 1","Overlapping rooms accepted 1","Unrenderable camp accepted 1","Null HP accepted 1","Missing rune accepted 2","Overlapping rooms accepted 2","Unrenderable camp accepted 2","Null HP accepted 2","Missing rune accepted 3","Overlapping rooms accepted 3","Unrenderable camp accepted 3","Null HP accepted 3","Vault 0 jumps 340px on play","Vault 1 jumps 343px on play","Vault 2 jumps 283px on play","Vault 3 jumps 341px on play","Vault 4 jumps 341px on play","Vault 5 jumps 341px on play","Vault 6 jumps 375px on play","Vault 7 jumps 340px on play","Vault 8 jumps 341px on play","Vault 9 jumps 341px on play","Vault 10 jumps 283px on play","Vault 11 jumps 341px on play"]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Atlas still shows previous keep',
++   'Missing rune accepted 0',
++   'Overlapping rooms accepted 0',
++   'Unrenderable camp accepted 0',
++   'Null HP accepted 0',
++   'Missing rune accepted 1',
++   'Overlapping rooms accepted 1',
++   'Unrenderable camp accepted 1',
++   'Null HP accepted 1',
++   'Missing rune accepted 2',
++   'Overlapping rooms accepted 2',
++   'Unrenderable camp accepted 2',
++   'Null HP accepted 2',
++   'Missing rune accepted 3',
++   'Overlapping rooms accepted 3',
++   'Unrenderable camp accepted 3',
++   'Null HP accepted 3',
++   'Vault 0 jumps 340px on play',
++   'Vault 1 jumps 343px on play',
++   'Vault 2 jumps 283px on play',
++   'Vault 3 jumps 341px on play',
++   'Vault 4 jumps 341px on play',
++   'Vault 5 jumps 341px on play',
++   'Vault 6 jumps 375px on play',
++   'Vault 7 jumps 340px on play',
++   'Vault 8 jumps 341px on play',
++   'Vault 9 jumps 341px on play',
++   'Vault 10 jumps 283px on play',
++   'Vault 11 jumps 341px on play'
++ ]
+- []
+
+    at .\tests\maps25.cjs:62:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Atlas still shows previous keep',
+    'Missing rune accepted 0',
+    'Overlapping rooms accepted 0',
+    'Unrenderable camp accepted 0',
+    'Null HP accepted 0',
+    'Missing rune accepted 1',
+    'Overlapping rooms accepted 1',
+    'Unrenderable camp accepted 1',
+    'Null HP accepted 1',
+    'Missing rune accepted 2',
+    'Overlapping rooms accepted 2',
+    'Unrenderable camp accepted 2',
+    'Null HP accepted 2',
+    'Missing rune accepted 3',
+    'Overlapping rooms accepted 3',
+    'Unrenderable camp accepted 3',
+    'Null HP accepted 3',
+    'Vault 0 jumps 340px on play',
+    'Vault 1 jumps 343px on play',
+    'Vault 2 jumps 283px on play',
+    'Vault 3 jumps 341px on play',
+    'Vault 4 jumps 341px on play',
+    'Vault 5 jumps 341px on play',
+    'Vault 6 jumps 375px on play',
+    'Vault 7 jumps 340px on play',
+    'Vault 8 jumps 341px on play',
+    'Vault 9 jumps 341px on play',
+    'Vault 10 jumps 283px on play',
+    'Vault 11 jumps 341px on play'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,8 @@
+Run restore27
+Recovery faults []
+Run pointer27
+Pointer faults []
+Run durable26
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+Run input25
+PASS multitouch, canceled gestures, target lifetime, reset and settings

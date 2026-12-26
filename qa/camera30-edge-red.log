@@ -1,0 +1,36 @@
+360 { sky: 160, clipped: 0, samples: 256 }
+800 { sky: 152, clipped: 0, samples: 256 }
+320 { sky: 210, clipped: 128, samples: 256 }
+876 { sky: 160, clipped: 0, samples: 256 }
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Starting a twist on a collect pin failed',
++   'Uncovered map corners at 360',
++   'Uncovered map corners at 800',
++   'Uncovered map corners at 320',
++   'Uncovered map corners at 876'
++ ]
+- []
+
+    at .\tests\camera-edge30.cjs:45:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Starting a twist on a collect pin failed',
+    'Uncovered map corners at 360',
+    'Uncovered map corners at 800',
+    'Uncovered map corners at 320',
+    'Uncovered map corners at 876'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

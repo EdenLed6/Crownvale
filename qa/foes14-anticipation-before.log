@@ -1,0 +1,8 @@
+page.evaluate: Error: no body anticipation 5
+    at check (eval at evaluate (:311:30), <anonymous>:2:55)
+    at eval (eval at evaluate (:311:30), <anonymous>:33:8)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\foes14.cjs:11:23 {
+  log: []
+}

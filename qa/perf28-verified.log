@@ -1,0 +1,30 @@
+Run perf28
+Shadow widths { initial: 2048, off: 0, restored: 2048 }
+{"source":"web/index.html","rounds":36,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":263838},"stale":0,"medians":{"royal":8.2,"wild":12.6,"lands":18.9,"dungeon":31.1,"forest":47.7,"town":25,"tile":8.8},"heap":[{"usedSize":6273764,"backingStorageSize":21750555},{"usedSize":6970052,"backingStorageSize":21750569}],"first":{"geometries":48,"textures":1,"programs":12,"materials":274,"models":5},"last":{"geometries":48,"textures":1,"programs":12,"materials":274,"models":5},"errors":[]}
+Run performance
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":21.1,"p95":24.1,"draw":20,"tris":17019,"w":508,"h":1100,"resources":47,"growth":1}
+capital {"p50":20.8,"p95":22,"draw":18,"tris":12996,"w":508,"h":1100,"resources":75,"growth":0}
+forest {"p50":24.1,"p95":25.1,"draw":24,"tris":12006,"w":508,"h":1100,"resources":61,"growth":0}
+dungeon {"p50":20.8,"p95":22.2,"draw":23,"tris":12014,"w":508,"h":1100,"resources":20,"growth":0}
+saver {"p50":34.7,"p95":35.7,"draw":19,"tris":15123,"w":319,"h":691,"resources":48,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":69259,"tris":17019,"cached":true,"light":125,"delta":3.02},"hall":{"base":42877,"tris":12014,"cached":true,"light":67,"delta":5.95},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+Run architecture
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 432 district models, 144 styles/rotations, finite bounds, distinct rank geometry, maximum triangles 10768
+PASS 108 plots, 36 cached models, road cart, LOD, corner cameras, 12 region palettes, 36 enemy variants, 6 weapons, impacts and cleanup { calls: 77, triangles: 122169, textures: 2, geometries: 70 }
+Run world27
+World checks 537 []
+Run sweep25
+360 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+640 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+Run wild26
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+Run maps25
+[]
+Run context26
+GPU loss and restoration with resize []

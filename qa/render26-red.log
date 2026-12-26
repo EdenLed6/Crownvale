@@ -1,0 +1,29 @@
+{ valid: true, center: false, large: 27099, writes: 130, hidden: true }
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'New building leaves a clear centered plot',
++   'Allocated thousands of unused plot candidates',
++   'Unchanged forest markers still mutate the DOM'
++ ]
+- []
+
+    at .\tests\render26.cjs:37:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'New building leaves a clear centered plot',
+    'Allocated thousands of unused plot candidates',
+    'Unchanged forest markers still mutate the DOM'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

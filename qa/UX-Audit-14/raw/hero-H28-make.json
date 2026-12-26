@@ -1,0 +1,72 @@
+{
+  "text": "‹\nSmithy\n×\nUpgrade\nForge\nRoles\nBasics\nPatterns\nTanner’s Edge\nCommon · Sword\n+3 ATK · +4 Stamina\nGull Bow · -4% Art cooldown › Tanner’s Edge\nPower\n25 › 23\nLife\n136 › 136\nStamina\n106 › 110\nReach\n6.5 › 2.24\n☆\nFavorite\n· Show first\n6\n4\n5\n1 steel\n53/2\nForge\nBalanced · Extra counter damage · ×1 / 0.48s\nAlder pair · +8 health",
+  "rect": [
+    645,
+    645
+  ],
+  "buttons": [
+    [
+      "hr:back",
+      44,
+      44,
+      77,
+      "Back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      75,
+      "Close"
+    ],
+    [
+      "station:upgrade",
+      99,
+      48,
+      131,
+      null
+    ],
+    [
+      "station:service",
+      99,
+      48,
+      131,
+      null
+    ],
+    [
+      "station:ranks",
+      99,
+      48,
+      131,
+      null
+    ],
+    [
+      "smith",
+      149,
+      48,
+      203,
+      null
+    ],
+    [
+      "hr:catalog",
+      149,
+      48,
+      203,
+      null
+    ],
+    [
+      "☆",
+      44,
+      48,
+      496,
+      "Favorite Tanner’s Edge"
+    ],
+    [
+      "hr:make:0",
+      302,
+      50,
+      592,
+      null
+    ]
+  ]
+}

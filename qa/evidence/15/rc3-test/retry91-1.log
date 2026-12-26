@@ -1,0 +1,27 @@
+
+BEGIN gear4 2026-12-26T22:51:12.926Z
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+
+PASS gear4 2026-12-26T22:51:17.313Z
+
+BEGIN regalia13 2026-12-26T22:51:17.314Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2026-12-26T22:51:20.673Z
+
+BEGIN player15 2026-12-26T22:51:20.673Z
+focus contained true
+recovery [ 87, true, true, true ]
+PASS focus, recovery, previews, cover award
+
+PASS player15 2026-12-26T22:51:23.723Z
+
+BEGIN hero15-protection 2026-12-26T22:51:23.724Z
+PASS Masterworks: 10 protected, worn across 3 kits and unworn, later gold persists, normal salvage allowed
+
+PASS hero15-protection 2026-12-26T22:51:25.204Z
+
+BEGIN world15-oath 2026-12-26T22:51:25.205Z
+PASS WU20 food refund before walking, save and reload, paid cancellation after walking, regular trip
+
+PASS world15-oath 2026-12-26T22:51:28.807Z

@@ -1,0 +1,21 @@
+
+BEGIN way14 2026-12-26T15:57:47.923Z
+PASS 14.0 map camera, tracked hunt, return terms, insufficient risk, route exclusion, companion, 600 work and 1200 Watch admission comparisons
+
+PASS way14 2026-12-26T15:57:54.711Z
+
+BEGIN tales14 2026-12-26T15:57:54.712Z
+PASS { completed: 400, walks: 80, titles: 20, puzzles: 5 }
+
+PASS tales14 2026-12-26T15:58:08.171Z
+
+BEGIN returns10 2026-12-26T15:58:08.172Z
+PASS saved trip before return, audit privacy, 100 changing route recommendations
+
+PASS returns10 2026-12-26T15:58:12.105Z
+
+BEGIN route91 2026-12-26T15:58:12.105Z
+Route audit {"runs":162,"ticks":196622,"transitions":190,"hits":373,"fallen":85,"why":{"handoff":22,"Scouted · Your turn":51,"death":85,"No safe trail":4},"notes":[],"faults":[]}
+PASS alternate weapons through four dungeons, three wildlands and twenty frontiers
+
+PASS route91 2026-12-26T15:58:35.975Z

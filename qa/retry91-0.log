@@ -1,0 +1,12 @@
+
+BEGIN perf28 2026-12-26T00:59:03.905Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":14.8,"wild":54.2,"lands":69.6,"dungeon":53.7,"forest":47.9,"town":29.6,"tile":7.2},"heap":[{"round":2,"usedSize":7770676,"backingStorageSize":20527140,"nodes":640,"jsEventListeners":56},{"round":5,"usedSize":8146520,"backingStorageSize":20527140,"nodes":640,"jsEventListeners":56}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-26T00:59:07.368Z

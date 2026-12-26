@@ -1,0 +1,11 @@
+START 12/25/2026 21:13:41
+BEGIN campaign5
+PASS 8 eras, 45 skill pairs, 6 heirlooms, kit persistence, first recruit and verdict weights
+OK50 campaign5
+BEGIN stations23
+PASS station ownership, missing building refusals, 9 local services, recipes, persistence, 4 phone sizes, v2.2 import and 5 recovered stations
+OK50 stations23
+BEGIN hero-ui
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+OK50 hero-ui
+FAILURES 

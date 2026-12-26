@@ -1,0 +1,16 @@
+AssertionError [ERR_ASSERTION]: 568 [34]
++ actual - expected
+
++ [
++   34
++ ]
+- []
+
+    at .\tests\bench14.cjs:51:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

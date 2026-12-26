@@ -1,0 +1,19 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: roomSupply is not defined
+    at file:///./web/game.js:124:32
+    at Array.forEach (<anonymous>)
+    at makePins (file:///./web/game.js:122:25)
+    at screen (file:///./web/game.js:76:18)
+    at domainAction (file:///./web/domain-ui.js:78:10)
+    at action (file:///./web/game.js:251:5)
+    at eval (eval at evaluate (:311:30), <anonymous>:72:4)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\city27.cjs:10:24 {
+  log: []
+}
+
+Node.js v24.24.0

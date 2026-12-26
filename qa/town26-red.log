@@ -1,0 +1,36 @@
+Import failures [
+  'duplicate street cells',
+  'building outside playable land',
+  'two buildings on one site',
+  'missing district purchase'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Invalid import accepted: duplicate street cells',
++   'Invalid import accepted: building outside playable land',
++   'Invalid import accepted: two buildings on one site',
++   'Invalid import accepted: missing district purchase'
++ ]
+- []
+
+    at .\tests\town26.cjs:32:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Invalid import accepted: duplicate street cells',
+    'Invalid import accepted: building outside playable land',
+    'Invalid import accepted: two buildings on one site',
+    'Invalid import accepted: missing district purchase'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

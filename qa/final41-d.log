@@ -1,0 +1,24 @@
+BEGIN run41
+First auto run [
+  false,
+  'lair',
+  7,
+  8,
+  108,
+  true,
+  true,
+  2,
+  12,
+  [ 'camp', 'trap', 'trap', 'wolf' ]
+]
+PASS Auto Run, reserved chest, stop, map, manual bosses, trial victory and Return Home
+OK4 run41
+BEGIN hud28
+PASS map message, objective, gate, next floor and victory HUD
+OK4 hud28
+BEGIN hud32
+HUD layouts 60 []
+OK4 hud32
+BEGIN jobs41
+PASS 3 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+OK4 jobs41

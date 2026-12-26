@@ -1,0 +1,357 @@
+BEGIN town26.cjs
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+OK4 town26.cjs
+BEGIN input25.cjs
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+OK4 input25.cjs
+BEGIN pins25.cjs
+1792 room views 6866 buttons checked []
+OK4 pins25.cjs
+BEGIN arrival25.cjs
+Entrances 960 doors covering hero 0
+OK4 arrival25.cjs
+BEGIN maps25.cjs
+[]
+OK4 maps25.cjs
+BEGIN sweep25.cjs
+360 {"routes":48,"buttons":865,"forks":91,"controls":12,"issues":[]}
+640 {"routes":48,"buttons":865,"forks":91,"controls":12,"issues":[]}
+OK4 sweep25.cjs
+BEGIN scene25.cjs
+Scene ownership []
+OK4 scene25.cjs
+BEGIN briefs25.cjs
+320 {"count":768,"buttons":4791,"failures":0,"examples":[]}
+568 {"count":768,"buttons":4791,"failures":0,"examples":[]}
+OK4 briefs25.cjs
+BEGIN reward25.cjs
+Frontier payout messages []
+OK4 reward25.cjs
+BEGIN city25.cjs
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+OK4 city25.cjs
+BEGIN menus25.cjs
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+OK4 menus25.cjs
+BEGIN field25.cjs
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+OK4 field25.cjs
+BEGIN rules.cjs
+PASS unique tablet solution, locked clues, relics, safe chest, legendary hunt and scaling
+PASS economy, invalid saves, timers, placement, combat, crafting, puzzles, ten chapters, final keep
+OK4 rules.cjs
+BEGIN city.cjs
+PASS 20 charter seals, council policies and once-only convoy bonus
+PASS 14 buildings, five tiers, four annexes, ornament validation, legacy migration, steel gates and 600s passive cap
+OK4 city.cjs
+BEGIN combat.cjs
+Opening pack leader {"auto":{"hp":0,"win":false,"rolls":0,"strikes":9,"seconds":4.4,"follow":true,"enraged":false},"skilled":{"hp":108,"win":true,"rolls":7,"strikes":22,"seconds":9.6,"follow":true,"enraged":true}}
+PASS timed dodges in 30 fights across three frame intervals
+PASS phase timing, follow-up persistence, delayed frames, leaving range, Abbey healing, defeat lockout
+OK4 combat.cjs
+BEGIN oaths.cjs
+PASS four elite oaths, food cost, vault gate, damage failure, no healing, counter armor, single payouts
+OK4 oaths.cjs
+BEGIN dungeon.cjs
+PASS 32 dungeon routes, key and fight locks, fog, traps, camp, persistence, clear rewards and malformed maps
+PASS training costs, rank caps and trial prerequisites, all rooms and single star payout
+OK4 dungeon.cjs
+BEGIN wild.cjs
+PASS 12 field runs, fog, landmark gating, coast rescue, stag guide, unique sky orders, duplicate reward prevention, bounds, save shape
+OK4 wild.cjs
+BEGIN empire.cjs
+PASS price floor, saves, research prerequisites and transaction validation
+OK4 empire.cjs
+BEGIN dominion.cjs
+Save recovery test Unrecognized kingdom
+PASS 396 paid upgrades across 36 plans, explicit prices, 120 discoveries, 8 districts, 100 legally placed buildings, v1 migration and corrupted primary recovery
+OK4 dominion.cjs
+BEGIN vaults.cjs
+PASS 10000 boards in 12 families, legal hints, solved replay, invalid inputs and completion locks
+OK4 vaults.cjs
+BEGIN roads.cjs
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+OK4 roads.cjs
+BEGIN sagas.cjs
+PASS 10000 reachable expeditions 10000 layouts, 8..24 rooms, 10 goals
+PASS 672 first clears, 1054 wings, 96 chapters, ending, migration, hero loot, 4 endings, optional wagers, stage restore, repeat safeguards. Navigation simulation substitutes combat wins and puzzle solutions.
+OK4 sagas.cjs
+BEGIN hero.cjs
+PASS 150 patterns, eight slots, six weapon families, delayed hits, three kits, 90 talents, 14 arts, 36 foe types, 18 elites, 12 lords, reward and save checks
+OK4 hero.cjs
+BEGIN year.cjs
+[arc,keep,tech,steel left,wins] [[1,3,35,130,58],[2,3,36,372,116],[3,3,36,546,174],[4,4,48,811,232],[5,5,60,1028,290],[6,6,72,1035,348],[7,7,84,1113,406],[8,8,96,1214,464],[9,9,108,1065,522],[10,10,120,894,580],[11,11,120,779,638],[12,12,120,468,696]]
+casual 200 profiles 696 wins 1078 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.2
+builder 200 profiles 720 wins 1102 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.9
+explorer 200 profiles 768 wins 1150 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.4
+fighter 200 profiles 744 wins 1126 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.6
+optimizer 200 profiles 672 wins 1054 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.6
+PASS 1000 economic profiles to chapter 96, all research, 12th keep. Uses saga payouts, civic bonuses and market buys and assumes expedition success. No human duration claims.
+OK4 year.cjs
+BEGIN hero-balance.cjs
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+OK4 hero-balance.cjs
+BEGIN architecture.cjs
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 432 district models, 144 styles/rotations, finite bounds, distinct rank geometry, maximum triangles 10768
+PASS 108 plots, 36 cached models, road cart, LOD, corner cameras, 12 region palettes, 36 enemy variants, 6 weapons, impacts and cleanup { calls: 74, triangles: 122836, textures: 2, geometries: 67 }
+OK4 architecture.cjs
+BEGIN build24.cjs
+PASS touch masking, pending tools, street routing, camera, resource and reload safety
+OK4 build24.cjs
+BEGIN combat24.cjs
+PASS frontier combat and traversal {
+  dormant: true,
+  rejectEarlyEscort: true,
+  rejectFalseProgress: true,
+  rejectNaNLoot: true,
+  reach: true,
+  oneCache: true,
+  noPeek: true,
+  noLootThroughWalls: true,
+  fixtureGrounded: true,
+  validEscort: true,
+  noRescueThroughWalls: true,
+  detour: true,
+  landing: true,
+  safeVictory: true,
+  treeFootprint: true,
+  footClearance: true,
+  legacyEscape: true,
+  edgeTap: true,
+  routes: true,
+  escorts: true
+}
+OK4 combat24.cjs
+BEGIN management24.cjs
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+OK4 management24.cjs
+BEGIN session24.cjs
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+OK4 session24.cjs
+BEGIN lantern24.cjs
+PASS lit beacon remains visible after reload, spent, hidden outside fog
+OK4 lantern24.cjs
+BEGIN stations23.cjs
+PASS station ownership, missing building refusals, 9 local services, recipes, persistence, 4 phone sizes, v2.2 import and 5 recovered stations
+OK4 stations23.cjs
+BEGIN editor23.cjs
+PASS one build drawer, color, move, rotate, purchases, undo/redo, cancellation, roof selection, wall flags, working gates both axes and river crossing {
+  alive: true,
+  ends: [ -10, -1 ],
+  flags: [ [ 7, 12, false ], [ 7, 12, true ] ],
+  span: 10
+}
+OK4 editor23.cjs
+BEGIN bestiary23.cjs
+Bestiary {
+  names: 140,
+  bodies: 23,
+  moves: 21,
+  skilled: 80,
+  hold: 15,
+  rolls: 397,
+  seconds: 920
+}
+PASS 100 base encounters, 40 bosses across two tiers, 5000 stats, dormant lords, sight, patrols, telegraphs, delayed shots, rewards and region saves
+PASS 140 WebGL rigs, live warden warning, suspension, restore and touch strike on actual terrain
+OK4 bestiary23.cjs
+BEGIN targets23.cjs
+PASS 192 room and screen combinations, all item and door centers tappable
+OK4 targets23.cjs
+BEGIN world23.cjs
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+OK4 world23.cjs
+BEGIN expanse23.cjs
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 234, bosses: 40, relics: 20 }
+OK4 expanse23.cjs
+BEGIN life22.cjs
+PASS city scenery, people, trim and cache through all three edit modes
+PASS continuous street turns, rerouting, city growth and workshop motion {
+  start: 5,
+  upgraded: 19,
+  busy: 32,
+  saver: 14,
+  floor: 25632,
+  bridge: false,
+  smoke: 2,
+  columns: 8,
+  animated: {
+    flag: true,
+    windmill: true,
+    grain: true,
+    hoist: true,
+    flywheel: true,
+    hammer: true
+  },
+  disposed: 6,
+  horizontal: true,
+  vertical: true,
+  walking: true,
+  turns: 4,
+  strides: 112,
+  path: 7,
+  split: [ 3, 3 ],
+  blocked: false
+}
+OK4 life22.cjs
+BEGIN editor22.cjs
+PASS model pixels, benefits, snap, blocked routes, walls, erase, undo, bridge, cancel, back, reload, 4 layouts
+OK4 editor22.cjs
+BEGIN atlas22.cjs
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+OK4 atlas22.cjs
+BEGIN travel22.cjs
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+OK4 travel22.cjs
+BEGIN resume22.cjs
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+OK4 resume22.cjs
+BEGIN facades.cjs
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 4 cottages at 5 milestone ranks and distinct silhouettes for trade, guard and neutral schools of 36 buildings at 4, 8, 12
+PASS persistent facades and malformed or legacy save fallback
+OK4 facades.cjs
+BEGIN performance.cjs
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":25.6,"p95":29,"draw":19,"tris":16971,"w":508,"h":1100,"resources":45,"growth":0}
+capital {"p50":20.1,"p95":21.7,"draw":17,"tris":12676,"w":508,"h":1100,"resources":73,"growth":0}
+forest {"p50":26.6,"p95":28.8,"draw":24,"tris":12183,"w":508,"h":1100,"resources":61,"growth":0}
+dungeon {"p50":21,"p95":27.6,"draw":20,"tris":2615,"w":508,"h":1100,"resources":20,"growth":0}
+saver {"p50":34.7,"p95":35.8,"draw":18,"tris":14803,"w":319,"h":691,"resources":46,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":69234,"tris":16971,"cached":true,"light":126,"delta":2.91},"hall":{"base":15728,"tris":2615,"cached":true,"light":44,"delta":8.35},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+OK4 performance.cjs
+BEGIN frontiers.cjs
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+OK4 frontiers.cjs
+BEGIN return21.cjs
+PASS short start, locked gear, both Orrek outcomes, reload, validation, active time excluding idle and suspend
+OK4 return21.cjs
+BEGIN roaming21.cjs
+PASS 36 hunts, variant routes, moving prey, early summons, double claim, joint objective, save validation
+PASS mobile hunt launch, clue, save, atlas ambush and live target
+OK4 roaming21.cjs
+BEGIN hall21.cjs
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+OK4 hall21.cjs
+BEGIN target21.cjs
+PASS pin, reload, supplies, expedition return, upgrade, study, unpin, completed levels, deletion and invalid imports
+OK4 target21.cjs
+BEGIN kit21.cjs
+PASS compact slots, selection and query restoration, compare, equip, talent focus and narrow layouts
+PASS tactical mix, parry, flank and warning spacing
+OK4 kit21.cjs
+BEGIN sound21.cjs
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  triumph: 8,
+  coronation: 14,
+  lament: 9,
+  ferry: 48,
+  glade: 38,
+  crypt: 34,
+  peril: 21,
+  tide: 32,
+  skirmish: 32,
+  warden: 36
+} signal, 3 bus mute, effects, save, scene and lifecycle
+PASS offline cache {
+  metal: 12,
+  triumph: 8,
+  lament: 9,
+  coronation: 14,
+  peril: 21,
+  valley: 36,
+  skirmish: 32,
+  tide: 32,
+  ferry: 48,
+  crypt: 34,
+  warden: 36,
+  glade: 38
+} signal, 3 bus mute, effects, save, scene and lifecycle
+OK4 sound21.cjs
+BEGIN variety.cjs
+PASS 192 spatial circuit checks and resets; 24 distinct paths
+PASS assignment recommendations + field choices {
+  wins: 672,
+  stages: 1054,
+  worst: 2,
+  goalsAndEnds: 40,
+  ends: { fight: 425, rune: 174, camp: 188, chest: 174, track: 93 },
+  encounters: {
+    '0': 150,
+    '1': 144,
+    '2': 91,
+    '3': 156,
+    '4': 23,
+    '5': 175,
+    '6': 169,
+    '7': 146
+  },
+  branches: 16
+}
+Navigation simulation substitutes combat victory and puzzle solutions.
+PASS all 16 tactical choices by touch with save validation
+PASS six in-world pressure plates, incorrect star, reload mid-route, full chain by touch
+OK4 variety.cjs
+BEGIN pacing21.cjs
+{"policy":"skip","wins":672,"stages":1054,"doors":10646,"units":87419,"puzzles":287,"foes":4390,"interactions":2302,"events":0,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":40,"minPairsIn20":9}
+{"policy":"first","wins":672,"stages":1054,"doors":10248,"units":84352,"puzzles":418,"foes":4123,"interactions":2301,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+{"policy":"second","wins":672,"stages":1054,"doors":10651,"units":86357,"puzzles":310,"foes":4487,"interactions":2126,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+{"policy":"mix","wins":672,"stages":1054,"doors":10430,"units":85197,"puzzles":367,"foes":4297,"interactions":2213,"events":1054,"sameEnd":3,"sameEvent":4,"sameRoomGoal":2,"goalFinishPairs":41,"minPairsIn20":9}
+PASS four complete ideal routes. Uses instant wins and puzzle answers. Units are straight-line distances between target and door nodes, excluding combat.
+OK4 pacing21.cjs
+BEGIN realm-ui.cjs
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+OK4 realm-ui.cjs
+BEGIN sagas-ui.cjs
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+OK4 sagas-ui.cjs
+BEGIN hero-ui.cjs
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+OK4 hero-ui.cjs
+BEGIN layout.cjs
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 117, 19, 16971 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+OK4 layout.cjs
+BEGIN puzzles.cjs
+PASS four puzzle boards, hints, edits, conflicts, sky rotations, touch sizes, reduced motion and keyboard focus
+OK4 puzzles.cjs
+BEGIN city-ui.cjs
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+OK4 city-ui.cjs
+BEGIN touch-city.cjs
+PASS single tap on garden roof, canopy and base opens only its own panel
+OK4 touch-city.cjs
+BEGIN flows.cjs
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+OK4 flows.cjs
+PASS verify41-b

@@ -1,0 +1,15 @@
+START 12/25/2026 21:13:41
+BEGIN session24
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+OK50 session24
+BEGIN hud32
+HUD layouts 60 []
+OK50 hud32
+BEGIN battle5
+PASS 31 combat and state assertions
+PASS tactical pause, touch orders, mounted movement, save resume, 10 layouts
+OK50 battle5
+BEGIN access43
+PASS mobile controls, 5 layouts, text, save, audio compressor
+OK50 access43
+FAILURES 

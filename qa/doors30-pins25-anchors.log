@@ -1,0 +1,317 @@
+1792 room views 7076 buttons checked [[320,150,[[0,"entry","N","missed doorway",1,24,48],[0,"entry","N","missed doorway",1.68,-14,23],[0,"entry","N","missed doorway",0.94,24,49]]],[568,120,[[0,"entry","N","missed doorway",1,62,23],[0,"entry","W","missed doorway",1.68,-29,17],[0,"entry","E","missed doorway",1.68,43,59]]],[844,60,[[0,"entry","N","missed doorway",1,24,47],[0,"entry","N","missed doorway",0.94,24,48],[0,"hunt","N","missed doorway",1,24,47]]],[360,120,[[0,"entry","N","missed doorway",1,24,46],[0,"entry","N","missed doorway",0.94,24,47],[0,"hunt","N","missed doorway",1,24,46]]],[640,90,[[0,"entry","N","missed doorway",1,62,23],[0,"entry","W","missed doorway",1.68,-15,23],[0,"entry","N","missed doorway",0.94,24,49]]],[720,60,[[0,"entry","N","missed doorway",1,62,23],[0,"entry","N","missed doorway",0.94,62,23],[0,"hunt","N","missed doorway",1,62,23]]],[600,30,[[0,"entry","E","missed doorway",1.68,55,23],[0,"hunt","E","missed doorway",1.68,55,23],[0,"cache","E","missed doorway",1.68,55,23]]]]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     320,
++     150,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         24,
++         48
++       ],
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1.68,
++         -14,
++         23
++       ],
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         0.94,
++         24,
++         49
++       ]
++     ]
++   ],
++   [
++     568,
++     120,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         62,
++         23
++       ],
++       [
++         0,
++         'entry',
++         'W',
++         'missed doorway',
++         1.68,
++         -29,
++         17
++       ],
++       [
++         0,
++         'entry',
++         'E',
++         'missed doorway',
++         1.68,
++         43,
++         59
++       ]
++     ]
++   ],
++   [
++     844,
++     60,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         24,
++         47
++       ],
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         0.94,
++         24,
++         48
++       ],
++       [
++         0,
++         'hunt',
++         'N',
++         'missed doorway',
++         1,
++         24,
++         47
++       ]
++     ]
++   ],
++   [
++     360,
++     120,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         24,
++         46
++       ],
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         0.94,
++         24,
++         47
++       ],
++       [
++         0,
++         'hunt',
++         'N',
++         'missed doorway',
++         1,
++         24,
++         46
++       ]
++     ]
++   ],
++   [
++     640,
++     90,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         62,
++         23
++       ],
++       [
++         0,
++         'entry',
++         'W',
++         'missed doorway',
++         1.68,
++         -15,
++         23
++       ],
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         0.94,
++         24,
++         49
++       ]
++     ]
++   ],
++   [
++     720,
++     60,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         62,
++         23
++       ],
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         0.94,
++         62,
++         23
++       ],
++       [
++         0,
++         'hunt',
++         'N',
++         'missed doorway',
++         1,
++         62,
++         23
++       ]
++     ]
++   ],
++   [
++     600,
++     30,
++     [
++       [
++         0,
++         'entry',
++         'E',
++         'missed doorway',
++         1.68,
++         55,
++         23
++       ],
++       [
++         0,
++         'hunt',
++         'E',
++         'missed doorway',
++         1.68,
++         55,
++         23
++       ],
++       [
++         0,
++         'cache',
++         'E',
++         'missed doorway',
++         1.68,
++         55,
++         23
++       ]
++     ]
++   ]
++ ]
+- []
+
+    at .\tests\pins25.cjs:51:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      320,
+      150,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 24, 48 ],
+        [ 0, 'entry', 'N', 'missed doorway', 1.68, -14, 23 ],
+        [ 0, 'entry', 'N', 'missed doorway', 0.94, 24, 49 ]
+      ]
+    ],
+    [
+      568,
+      120,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 62, 23 ],
+        [ 0, 'entry', 'W', 'missed doorway', 1.68, -29, 17 ],
+        [ 0, 'entry', 'E', 'missed doorway', 1.68, 43, 59 ]
+      ]
+    ],
+    [
+      844,
+      60,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 24, 47 ],
+        [ 0, 'entry', 'N', 'missed doorway', 0.94, 24, 48 ],
+        [ 0, 'hunt', 'N', 'missed doorway', 1, 24, 47 ]
+      ]
+    ],
+    [
+      360,
+      120,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 24, 46 ],
+        [ 0, 'entry', 'N', 'missed doorway', 0.94, 24, 47 ],
+        [ 0, 'hunt', 'N', 'missed doorway', 1, 24, 46 ]
+      ]
+    ],
+    [
+      640,
+      90,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 62, 23 ],
+        [ 0, 'entry', 'W', 'missed doorway', 1.68, -15, 23 ],
+        [ 0, 'entry', 'N', 'missed doorway', 0.94, 24, 49 ]
+      ]
+    ],
+    [
+      720,
+      60,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 62, 23 ],
+        [ 0, 'entry', 'N', 'missed doorway', 0.94, 62, 23 ],
+        [ 0, 'hunt', 'N', 'missed doorway', 1, 62, 23 ]
+      ]
+    ],
+    [
+      600,
+      30,
+      [
+        [ 0, 'entry', 'E', 'missed doorway', 1.68, 55, 23 ],
+        [ 0, 'hunt', 'E', 'missed doorway', 1.68, 55, 23 ],
+        [ 0, 'cache', 'E', 'missed doorway', 1.68, 55, 23 ]
+      ]
+    ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

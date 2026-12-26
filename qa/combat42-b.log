@@ -1,0 +1,93 @@
+BEGIN combat
+Opening pack leader {"auto":{"hp":0,"win":false,"rolls":0,"strikes":9,"seconds":4.4,"follow":true,"enraged":false},"skilled":{"hp":108,"win":true,"rolls":7,"strikes":22,"seconds":9.6,"follow":true,"enraged":true}}
+PASS timed dodges in 30 fights across three frame intervals
+PASS phase timing, follow-up persistence, delayed frames, leaving range, Abbey healing, defeat lockout
+PASS42 combat
+BEGIN hero27
+Combat and vaults { checks: 874, failures: [] }
+PASS42 hero27
+BEGIN combat24
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Error: Unrecognized kingdom
+    at unpackVale (file:///./web/archive.js:10:25)
+    at eval (eval at evaluate (:311:30), <anonymous>:31:23)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\combat24.cjs:9:23 {
+  log: []
+}
+
+Node.js v24.24.0
+FAILED combat24
+BEGIN mirror4
+PASS cold blank readback recovered and ordinary hero rendered
+PASS42 mirror4
+BEGIN controls32
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+PASS42 controls32
+BEGIN hunt29
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2717000000000018,
+    mesh: 1.2717000000000018,
+    ring: 1.2717000000000018,
+    shadow: 1.2717000000000018,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.366649999999999,
+    mesh: 1.366649999999999,
+    ring: 1.366649999999999,
+    shadow: 1.366649999999999,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+PASS42 hunt29
+BEGIN hero
+PASS 150 patterns, eight slots, six weapon families, delayed hits, three kits, 90 talents, 14 arts, 36 foe types, 18 elites, 12 lords, reward and save checks
+PASS42 hero
+BEGIN hero-balance
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+PASS42 hero-balance
+BEGIN hud32
+HUD layouts 60 []
+PASS42 hud32

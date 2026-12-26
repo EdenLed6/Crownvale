@@ -1,0 +1,25 @@
+Run cache26
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+Run hall21
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+Run menus25
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+Run town26
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+Run city-ui
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+Run touch-city
+PASS single tap on garden roof, canopy and base opens only its own panel
+Run layout
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 129, 20, 17291 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+Run realm-ui
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+Run puzzles
+PASS four puzzle boards, hints, edits, conflicts, sky rotations, touch sizes, reduced motion and keyboard focus

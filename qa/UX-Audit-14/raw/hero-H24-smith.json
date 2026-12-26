@@ -1,0 +1,177 @@
+{
+  "text": "‹\nSmithy\n×\nUpgrade\nForge\nRoles\nBasics\nPatterns\nSteel sword\n+0 → 6 ATK\nTimber\n548 / 12\nStone\n532 / 14\nGold\n508 / 10\nForge\nMail coat\n+0 → 18 HP\nStone\n532 / 20\nFood\n524 / 10\nGold\n508 / 8\nForge\nTempered pick · 0\nOne retry per lock\nTimber\n548 / 3\nStone\n532 / 2\nGold\n508 / 4\nForge\nFoundry · 80 ingots\nOre\n0 / 3\nTimber\n548 / 5\nStone\n532 / 4\nSmelt 1\nAll · 0\nRunes · Kit 1 · 0/2",
+  "rect": [
+    748,
+    1061
+  ],
+  "buttons": [
+    [
+      "goBack",
+      44,
+      44,
+      26,
+      "Go back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      24,
+      "Close"
+    ],
+    [
+      "station:upgrade",
+      99,
+      48,
+      80,
+      null
+    ],
+    [
+      "station:service",
+      99,
+      48,
+      80,
+      null
+    ],
+    [
+      "station:ranks",
+      99,
+      48,
+      80,
+      null
+    ],
+    [
+      "smith",
+      149,
+      48,
+      152,
+      null
+    ],
+    [
+      "hr:catalog",
+      149,
+      48,
+      152,
+      null
+    ],
+    [
+      "craft:blade",
+      284,
+      46,
+      344,
+      null
+    ],
+    [
+      "craft:coat",
+      284,
+      46,
+      543,
+      null
+    ],
+    [
+      "forgePick",
+      284,
+      46,
+      750,
+      null
+    ],
+    [
+      "smelt:1",
+      147,
+      48,
+      941,
+      null
+    ],
+    [
+      "smelt:0",
+      147,
+      48,
+      941,
+      null
+    ],
+    [
+      "Runes · Kit 1 · 0/2",
+      282,
+      46,
+      1001,
+      null
+    ],
+    [
+      "",
+      53,
+      46,
+      1047,
+      "Briar hook"
+    ],
+    [
+      "",
+      53,
+      46,
+      1047,
+      "Moon reed"
+    ],
+    [
+      "",
+      53,
+      46,
+      1047,
+      "Rime tooth"
+    ],
+    [
+      "",
+      53,
+      46,
+      1047,
+      "Sun shard"
+    ],
+    [
+      "",
+      53,
+      46,
+      1047,
+      "Dune silk"
+    ],
+    [
+      "",
+      53,
+      46,
+      1097,
+      "Reed knot"
+    ],
+    [
+      "",
+      53,
+      46,
+      1097,
+      "Tide pearl"
+    ],
+    [
+      "",
+      53,
+      46,
+      1097,
+      "Split iron"
+    ],
+    [
+      "",
+      53,
+      46,
+      1097,
+      "Prism eye"
+    ],
+    [
+      "",
+      53,
+      46,
+      1097,
+      "Blood ash"
+    ],
+    [
+      "",
+      282,
+      46,
+      1326,
+      null
+    ]
+  ]
+}

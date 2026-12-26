@@ -1,0 +1,1178 @@
+{
+  "text": "‹\nSmithy\n×\nUpgrade\nForge\nRoles\nBasics\nPatterns\nAll\nOwned\nForge\n✦\nI\nII\nIII\nIV\nV\nGull Bow\nShore · +3 ATK · -4% Art cooldown\n✓ Worn\nTanner’s Edge\nAlder · +3 ATK · +4 Stamina\n2\nKindling\nAlder · +3 ATK · -4% Art cost\n2\nReed Pike\nAlder · +3 ATK · +4 Stamina on kill\n2\nRowan Buckler\nAlder · +5 HP · +6% vs elites\n2\nForester’s Hood\nAlder · +4 HP · +0.4 Stamina/s\n2\nMoss Vest\nAlder · +7 HP · -4% Art cooldown\n2\nTrail Shoes\nAlder · +3 HP · +0.12 m Reach\n2\nWoodwright’s Gloves\nAlder · +1 ATK · +6% ATK below half HP\n2\nSpring Band\nAlder · +1 ATK · -2% Damage taken\n2\nStag Tooth\nAlder · +3 HP · +8% Charge\n2\nOyster Knives\nShore · +3 ATK · +0.12 m Reach\n2\nSalt Staff\nShore · +3 ATK · +0.3s Buff duration\n2\nLimpet Shield\nShore · +5 HP · -2% Damage taken\n2\nReef Visor\nShore · +4 HP · +8% Charge\n2\nFishscale Coat\nShore · +7 HP · +8% Counter\n2\nTidewalkers\nShore · +3 HP · +6% ATK below half HP\n2\nNet Grips\nShore · +1 ATK · +0.05s Parry window\n2\nAnchor Ring\nShore · +1 ATK · +1 HP on kill\n2\nShell Whistle\nShore · +3 HP · +5% vs wounded\n2\nKeystone\nCairn · +3 ATK · +8% Counter\n2\nQuarry Spear\nCairn · +3 ATK · +0.3s Buff duration\n2\nHazel Arc\nCairn · +3 ATK · +0.05s Parry window\n2\nGate Plank\nCairn · +5 HP · +1 HP on kill\n2\nStonecap\nCairn · +4 HP · +5% vs wounded\n2\nSlate Mail\nCairn · +7 HP · +4 Stamina\n2\nPathfinders\nCairn · +3 HP · -4% Art cost\n2\nMiner’s Wraps\nCairn · +1 ATK · +4 Stamina on kill\n2\nOath Ring\nCairn · +1 ATK · +6% vs elites\n2\nCairn Token\nCairn · +3 HP · +0.4 Stamina/s\n2\nSun Pins\nLark · +6 ATK · -2.5% Damage taken\nZone 3\nSong Rod\nLark · +6 ATK · +10% Charge\nZone 3\nDawn Saber\nLark · +6 ATK · +10% Counter\nZone 3\nNest Guard\nLark · +10 HP · +0.35s Buff duration\nZone 3\nWingspan\nLark · +8 HP · +0.06s Parry window\nZone 3\nPinion Mantle\nLark · +14 HP · +2 HP on kill\nZone 3\nWren Boots\nLark · +6 HP · +6% vs wounded\nZone 3\nPlume Mitts\nLark · +2 ATK · +5 Stamina\nZone 3\nAmber Loop\nLark · +2 ATK · -5% Art cost\nZone 3\nFeather Bell\nLark · +6 HP · +5 Stamina on kill\nZone 3\nIronwood Lance\nHearth · +6 ATK · +2 HP on kill\nZone 3\nKiln Bow\nHearth · +6 ATK · +6% vs wounded\nZone 3\nCinder Pair\nHearth · +6 ATK · +5 Stamina\nZone 3\nOven Door\nHearth · +10 HP · -5% Art cost\nZone 3\nBrass Mask\nHearth · +8 HP · +5 Stamina on kill\nZone 3\nRiveted Apron\nHearth · +14 HP · +8% vs elites\nZone 3\nCoal Treads\nHearth · +6 HP · +0.5 Stamina/s\nZone 3\nFire Grips\nHearth · +2 ATK · -5% Art cooldown\nZone 3\nSmith’s Seal\nHearth · +2 ATK · +0.15 m Reach\nZone 3\nHot Ash\nHearth · +6 HP · +8% ATK below half HP\nZone 3\nMarsh Crook\nDrownmere · +6 ATK · +8% vs elites\nZone 3\nReed Blade\nDrownmere · +6 ATK · +0.5 Stamina/s\nZone 3\nFen Hatchet\nDrownmere · +6 ATK · -5% Art cooldown\nZone 3\nBog Shell\nDrownmere · +10 HP · +0.15 m Reach\nZone 3\nWillow Veil\nDrownmere · +8 HP · +8% ATK below half HP\nZone 3\nWeeping Mail\nDrownmere · +14 HP · -2.5% Damage taken\nZone 3\nMudskippers\nDrownmere · +6 HP · +10% Charge\nZone 3\nSilt Claws\nDrownmere · +2 ATK · +10% Counter\nZone 3\nFog Band\nDrownmere · +2 ATK · +0.35s Buff duration\nZone 3\nRain Eye\nDrownmere · +6 HP · +0.06s Parry window\nZone 3\nSnow Fang\nGlacier · +9 ATK · -6% Art cost\nZone 5\nWhite Cleaver\nGlacier · +9 ATK · +6 Stamina on kill\nZone 5\nIcicle\nGlacier · +9 ATK · +10% vs elites\nZone 5\nMirror Shield\nGlacier · +15 HP · +0.6 Stamina/s\nZone 5\nFrost Crown\nGlacier · +12 HP · -6% Art cooldown\nZone 5\nBlue Carapace\nGlacier · +21 HP · +0.18 m Reach\nZone 5\nRime Treads\nGlacier · +9 HP · +10% ATK below half HP\nZone 5\nHail Gauntlets\nGlacier · +3 ATK · -3% Damage taken\nZone 5\nSeal of Winter\nGlacier · +3 ATK · +12% Charge\nZone 5\nFrozen Tear\nGlacier · +9 HP · +12% Counter\nZone 5\nGoat Horn\nCrag · +9 ATK · +0.18 m Reach\nZone 5\nTwin Scree\nCrag · +9 ATK · +10% ATK below half HP\nZone 5\nEagle Standard\nCrag · +9 ATK · -3% Damage taken\nZone 5\nCliff Face\nCrag · +15 HP · +12% Charge\nZone 5\nRidge Helm\nCrag · +12 HP · +12% Counter\nZone 5\nBasalt Mantle\nCrag · +21 HP · +0.4s Buff duration\nZone 5\nPeak Walkers\nCrag · +9 HP · +0.07s Parry window\nZone 5\nTalons\nCrag · +3 ATK · +3 HP on kill\nZone 5\nSummit Ring\nCrag · +3 ATK · +7% vs wounded\nZone 5\nMountain Heart\nCrag · +9 HP · +6 Stamina\nZone 5\nDusk Splitter\nVesper · +9 ATK · +0.4s Buff duration\nZone 5\nEast Star\nVesper · +9 ATK · +0.07s Parry window\nZone 5\nTwilight Arc\nVesper · +9 ATK · +3 HP on kill\nZone 5\nMoon Disk\nVesper · +15 HP · +7% vs wounded\nZone 5\nGloom Circlet\nVesper · +12 HP · +6 Stamina\nZone 5\nMidnight Coat\nVesper · +21 HP · -6% Art cost\nZone 5\nShadow Steps\nVesper · +9 HP · +6 Stamina on kill\nZone 5\nStar Mitts\nVesper · +3 ATK · +10% vs elites\nZone 5\nComet Band\nVesper · +3 ATK · +0.6 Stamina/s\nZone 5\nEvening Star\nVesper · +9 HP · -6% Art cooldown\nZone 5\nCutwater Pair\nBrine · +12 ATK · +14% Charge\nZone 8\nSpindrift\nBrine · +12 ATK · +14% Counter\nZone 8\nDeep Current\nBrine · +12 ATK · +0.45s Buff duration\nZone 8\nKeelwall\nBrine · +20 HP · +0.08s Parry window\nZone 8\nDiver’s Crown\nBrine · +16 HP · +4 HP on kill\nZone 8\nCoral Coat\nBrine · +28 HP · +8% vs wounded\nZone 8\nGale Striders\nBrine · +12 HP · +7 Stamina\nZone 8\nStorm Grips\nBrine · +4 ATK · -7% Art cost\nZone 8\nBlack Pearl\nBrine · +4 ATK · +7 Stamina on kill\nZone 8\nSea Glass\nBrine · +12 HP · +12% vs elites\nZone 8\nBriar Sting\nThistle · +12 ATK · +8% vs wounded\nZone 8\nThorn Arc\nThistle · +12 ATK · +7 Stamina\nZone 8\nAdder Fangs\nThistle · +12 ATK · -7% Art cost\nZone 8\nHawthorn\nThistle · +20 HP · +7 Stamina on kill\nZone 8\nNettle Mask\nThistle · +16 HP · +12% vs elites\nZone 8\nPetal Weave\nThistle · +28 HP · +0.7 Stamina/s\nZone 8\nFox Slippers\nThistle · +12 HP · -7% Art cooldown\nZone 8\nRoot Knuckles\nThistle · +4 ATK · +0.21 m Reach\nZone 8\nVine Band\nThistle · +4 ATK · +12% ATK below half HP\nZone 8\nLiving Seed\nThistle · +12 HP · -3.5% Damage taken\nZone 8\nBeacon Rod\nLantern · +12 ATK · +0.7 Stamina/s\nZone 8\nBeacon Flame\nLantern · +12 ATK · -7% Art cooldown\nZone 8\nDawn Breaker\nLantern · +12 ATK · +0.21 m Reach\nZone 8\nSunwheel\nLantern · +20 HP · +12% ATK below half HP\nZone 8\nGlow Cage\nLantern · +16 HP · -3.5% Damage taken\nZone 8\nGlintscale\nLantern · +28 HP · +14% Charge\nZone 8\nBeacon Boots\nLantern · +12 HP · +14% Counter\nZone 8\nSpark Gloves\nLantern · +4 ATK · +0.45s Buff duration\nZone 8\nGuiding Ring\nLantern · +4 ATK · +0.08s Parry window\nZone 8\nLast Wick\nLantern · +12 HP · +4 HP on kill\nZone 8\nKingsbane\nSovereign · +15 ATK · +8 Stamina on kill\nZone 11\nHousebreaker\nSovereign · +15 ATK · +14% vs elites\nZone 11\nGilt Spire\nSovereign · +15 ATK · +0.8 Stamina/s\nZone 11\nRoyal Crest\nSovereign · +25 HP · -8% Art cooldown\nZone 11\nWar Crown\nSovereign · +20 HP · +0.24 m Reach\nZone 11\nKing’s Plate\nSovereign · +35 HP · +14% ATK below half HP\nZone 11\nRegal Greaves\nSovereign · +15 HP · -4% Damage taken\nZone 11\nCrown Fists\nSovereign · +5 ATK · +16% Charge\nZone 11\nDynasty Seal\nSovereign · +5 ATK · +16% Counter\nZone 11\nFounder’s Key\nSovereign · +15 HP · +0.5s Buff duration\nZone 11\nEmber Rain\nAshfall · +15 ATK · +14% ATK below half HP\nZone 11\nBlack Talons\nAshfall · +15 ATK · -4% Damage taken\nZone 11\nPhoenix Branch\nAshfall · +15 ATK · +16% Charge\nZone 11\nObsidian\nAshfall · +25 HP · +16% Counter\nZone 11\nFirebird\nAshfall · +20 HP · +0.5s Buff duration\nZone 11\nLava Shell\nAshfall · +35 HP · +0.09s Parry window\nZone 11\nFlame Wings\nAshfall · +15 HP · +5 HP on kill\nZone 11\nCoal Hands\nAshfall · +5 ATK · +9% vs wounded\nZone 11\nMolten Gold\nAshfall · +5 ATK · +8 Stamina\nZone 11\nEternal Coal\nAshfall · +15 HP · -8% Art cost\nZone 11\nBell Ringer\nHollow · +15 ATK · +0.09s Parry window\nZone 11\nGrave Nail\nHollow · +15 ATK · +5 HP on kill\nZone 11\nEcho Harp\nHollow · +15 ATK · +9% vs wounded\nZone 11\nSilent Vault\nHollow · +25 HP · +8 Stamina\nZone 11\nPale Halo\nHollow · +20 HP · -8% Art cost\nZone 11\nShroud\nHollow · +35 HP · +8 Stamina on kill\nZone 11\nGhost Walkers\nHollow · +15 HP · +14% vs elites\nZone 11\nBone Hands\nHollow · +5 ATK · +0.8 Stamina/s\nZone 11\nHushed Oath\nHollow · +5 ATK · -8% Art cooldown\nZone 11\nLast Chime\nHollow · +15 HP · +0.24 m Reach\nZone 11",
+  "rect": [
+    748,
+    9635
+  ],
+  "buttons": [
+    [
+      "hr:back",
+      44,
+      44,
+      26,
+      "Back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      24,
+      "Close"
+    ],
+    [
+      "station:upgrade",
+      99,
+      48,
+      80,
+      null
+    ],
+    [
+      "station:service",
+      99,
+      48,
+      80,
+      null
+    ],
+    [
+      "station:ranks",
+      99,
+      48,
+      80,
+      null
+    ],
+    [
+      "smith",
+      149,
+      48,
+      152,
+      null
+    ],
+    [
+      "hr:catalog",
+      149,
+      48,
+      152,
+      null
+    ],
+    [
+      "",
+      263,
+      48,
+      209,
+      "Find gear"
+    ],
+    [
+      "hr:slot:-1:-1:-1",
+      98,
+      48,
+      265,
+      null
+    ],
+    [
+      "hr:slot:-1:-1:1",
+      98,
+      48,
+      265,
+      null
+    ],
+    [
+      "hr:slot:-1:-1:0",
+      98,
+      48,
+      265,
+      null
+    ],
+    [
+      "hr:slot:-1:-1:-1",
+      47,
+      48,
+      321,
+      "All rarities"
+    ],
+    [
+      "hr:slot:-1:0:-1",
+      47,
+      48,
+      321,
+      "Common"
+    ],
+    [
+      "hr:slot:-1:1:-1",
+      47,
+      48,
+      321,
+      "Uncommon"
+    ],
+    [
+      "hr:slot:-1:2:-1",
+      47,
+      48,
+      321,
+      "Rare"
+    ],
+    [
+      "hr:slot:-1:3:-1",
+      47,
+      48,
+      321,
+      "Epic"
+    ],
+    [
+      "hr:slot:-1:4:-1",
+      47,
+      48,
+      321,
+      "Legendary"
+    ],
+    [
+      "hr:item:10",
+      302,
+      66,
+      377,
+      "Gull Bow · Weapon · Bow · Shore · Common"
+    ],
+    [
+      "hr:item:0",
+      302,
+      58,
+      443,
+      "Tanner’s Edge · Weapon · Sword · Alder · Common"
+    ],
+    [
+      "hr:item:1",
+      302,
+      58,
+      501,
+      "Kindling · Weapon · Axe · Alder · Common"
+    ],
+    [
+      "hr:item:2",
+      302,
+      58,
+      559,
+      "Reed Pike · Weapon · Spear · Alder · Common"
+    ],
+    [
+      "hr:item:3",
+      302,
+      58,
+      617,
+      "Rowan Buckler · Shield · Alder · Common"
+    ],
+    [
+      "hr:item:4",
+      302,
+      58,
+      675,
+      "Forester’s Hood · Helm · Alder · Common"
+    ],
+    [
+      "hr:item:5",
+      302,
+      58,
+      733,
+      "Moss Vest · Mail · Alder · Common"
+    ],
+    [
+      "hr:item:6",
+      302,
+      58,
+      791,
+      "Trail Shoes · Boots · Alder · Common"
+    ],
+    [
+      "hr:item:7",
+      302,
+      66,
+      849,
+      "Woodwright’s Gloves · Gloves · Alder · Common"
+    ],
+    [
+      "hr:item:8",
+      302,
+      58,
+      915,
+      "Spring Band · Ring · Alder · Common"
+    ],
+    [
+      "hr:item:9",
+      302,
+      58,
+      973,
+      "Stag Tooth · Charm · Alder · Common"
+    ],
+    [
+      "hr:item:11",
+      302,
+      58,
+      1031,
+      "Oyster Knives · Weapon · Knives · Shore · Common"
+    ],
+    [
+      "hr:item:12",
+      302,
+      58,
+      1089,
+      "Salt Staff · Weapon · Staff · Shore · Common"
+    ],
+    [
+      "hr:item:13",
+      302,
+      58,
+      1147,
+      "Limpet Shield · Shield · Shore · Common"
+    ],
+    [
+      "hr:item:14",
+      302,
+      58,
+      1205,
+      "Reef Visor · Helm · Shore · Common"
+    ],
+    [
+      "hr:item:15",
+      302,
+      58,
+      1263,
+      "Fishscale Coat · Mail · Shore · Common"
+    ],
+    [
+      "hr:item:16",
+      302,
+      66,
+      1321,
+      "Tidewalkers · Boots · Shore · Common"
+    ],
+    [
+      "hr:item:17",
+      302,
+      66,
+      1387,
+      "Net Grips · Gloves · Shore · Common"
+    ],
+    [
+      "hr:item:18",
+      302,
+      58,
+      1453,
+      "Anchor Ring · Ring · Shore · Common"
+    ],
+    [
+      "hr:item:19",
+      302,
+      58,
+      1511,
+      "Shell Whistle · Charm · Shore · Common"
+    ],
+    [
+      "hr:item:20",
+      302,
+      58,
+      1569,
+      "Keystone · Weapon · Axe · Cairn · Common"
+    ],
+    [
+      "hr:item:21",
+      302,
+      58,
+      1627,
+      "Quarry Spear · Weapon · Spear · Cairn · Common"
+    ],
+    [
+      "hr:item:22",
+      302,
+      66,
+      1685,
+      "Hazel Arc · Weapon · Bow · Cairn · Common"
+    ],
+    [
+      "hr:item:23",
+      302,
+      58,
+      1751,
+      "Gate Plank · Shield · Cairn · Common"
+    ],
+    [
+      "hr:item:24",
+      302,
+      58,
+      1809,
+      "Stonecap · Helm · Cairn · Common"
+    ],
+    [
+      "hr:item:25",
+      302,
+      58,
+      1867,
+      "Slate Mail · Mail · Cairn · Common"
+    ],
+    [
+      "hr:item:26",
+      302,
+      58,
+      1925,
+      "Pathfinders · Boots · Cairn · Common"
+    ],
+    [
+      "hr:item:27",
+      302,
+      58,
+      1983,
+      "Miner’s Wraps · Gloves · Cairn · Common"
+    ],
+    [
+      "hr:item:28",
+      302,
+      58,
+      2041,
+      "Oath Ring · Ring · Cairn · Common"
+    ],
+    [
+      "hr:item:29",
+      302,
+      58,
+      2099,
+      "Cairn Token · Charm · Cairn · Common"
+    ],
+    [
+      "hr:item:30",
+      302,
+      66,
+      2157,
+      "Sun Pins · Weapon · Knives · Lark · Uncommon"
+    ],
+    [
+      "hr:item:31",
+      302,
+      58,
+      2223,
+      "Song Rod · Weapon · Staff · Lark · Uncommon"
+    ],
+    [
+      "hr:item:32",
+      302,
+      58,
+      2281,
+      "Dawn Saber · Weapon · Sword · Lark · Uncommon"
+    ],
+    [
+      "hr:item:33",
+      302,
+      66,
+      2339,
+      "Nest Guard · Shield · Lark · Uncommon"
+    ],
+    [
+      "hr:item:34",
+      302,
+      66,
+      2405,
+      "Wingspan · Helm · Lark · Uncommon"
+    ],
+    [
+      "hr:item:35",
+      302,
+      58,
+      2471,
+      "Pinion Mantle · Mail · Lark · Uncommon"
+    ],
+    [
+      "hr:item:36",
+      302,
+      58,
+      2529,
+      "Wren Boots · Boots · Lark · Uncommon"
+    ],
+    [
+      "hr:item:37",
+      302,
+      58,
+      2587,
+      "Plume Mitts · Gloves · Lark · Uncommon"
+    ],
+    [
+      "hr:item:38",
+      302,
+      58,
+      2645,
+      "Amber Loop · Ring · Lark · Uncommon"
+    ],
+    [
+      "hr:item:39",
+      302,
+      58,
+      2703,
+      "Feather Bell · Charm · Lark · Uncommon"
+    ],
+    [
+      "hr:item:40",
+      302,
+      58,
+      2761,
+      "Ironwood Lance · Weapon · Spear · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:41",
+      302,
+      66,
+      2819,
+      "Kiln Bow · Weapon · Bow · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:42",
+      302,
+      58,
+      2884,
+      "Cinder Pair · Weapon · Knives · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:43",
+      302,
+      58,
+      2942,
+      "Oven Door · Shield · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:44",
+      302,
+      66,
+      3000,
+      "Brass Mask · Helm · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:45",
+      302,
+      58,
+      3066,
+      "Riveted Apron · Mail · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:46",
+      302,
+      58,
+      3124,
+      "Coal Treads · Boots · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:47",
+      302,
+      66,
+      3182,
+      "Fire Grips · Gloves · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:48",
+      302,
+      58,
+      3248,
+      "Smith’s Seal · Ring · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:49",
+      302,
+      66,
+      3306,
+      "Hot Ash · Charm · Hearth · Uncommon"
+    ],
+    [
+      "hr:item:50",
+      302,
+      66,
+      3372,
+      "Marsh Crook · Weapon · Staff · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:51",
+      302,
+      66,
+      3438,
+      "Reed Blade · Weapon · Sword · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:52",
+      302,
+      66,
+      3504,
+      "Fen Hatchet · Weapon · Axe · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:53",
+      302,
+      66,
+      3570,
+      "Bog Shell · Shield · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:54",
+      302,
+      66,
+      3636,
+      "Willow Veil · Helm · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:55",
+      302,
+      66,
+      3702,
+      "Weeping Mail · Mail · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:56",
+      302,
+      66,
+      3768,
+      "Mudskippers · Boots · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:57",
+      302,
+      66,
+      3834,
+      "Silt Claws · Gloves · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:58",
+      302,
+      66,
+      3900,
+      "Fog Band · Ring · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:59",
+      302,
+      66,
+      3966,
+      "Rain Eye · Charm · Drownmere · Uncommon"
+    ],
+    [
+      "hr:item:60",
+      302,
+      58,
+      4032,
+      "Snow Fang · Weapon · Sword · Glacier · Rare"
+    ],
+    [
+      "hr:item:61",
+      302,
+      66,
+      4090,
+      "White Cleaver · Weapon · Axe · Glacier · Rare"
+    ],
+    [
+      "hr:item:62",
+      302,
+      58,
+      4156,
+      "Icicle · Weapon · Spear · Glacier · Rare"
+    ],
+    [
+      "hr:item:63",
+      302,
+      58,
+      4214,
+      "Mirror Shield · Shield · Glacier · Rare"
+    ],
+    [
+      "hr:item:64",
+      302,
+      66,
+      4272,
+      "Frost Crown · Helm · Glacier · Rare"
+    ],
+    [
+      "hr:item:65",
+      302,
+      58,
+      4338,
+      "Blue Carapace · Mail · Glacier · Rare"
+    ],
+    [
+      "hr:item:66",
+      302,
+      66,
+      4396,
+      "Rime Treads · Boots · Glacier · Rare"
+    ],
+    [
+      "hr:item:67",
+      302,
+      66,
+      4461,
+      "Hail Gauntlets · Gloves · Glacier · Rare"
+    ],
+    [
+      "hr:item:68",
+      302,
+      58,
+      4527,
+      "Seal of Winter · Ring · Glacier · Rare"
+    ],
+    [
+      "hr:item:69",
+      302,
+      58,
+      4585,
+      "Frozen Tear · Charm · Glacier · Rare"
+    ],
+    [
+      "hr:item:70",
+      302,
+      58,
+      4643,
+      "Goat Horn · Weapon · Bow · Crag · Rare"
+    ],
+    [
+      "hr:item:71",
+      302,
+      66,
+      4701,
+      "Twin Scree · Weapon · Knives · Crag · Rare"
+    ],
+    [
+      "hr:item:72",
+      302,
+      66,
+      4767,
+      "Eagle Standard · Weapon · Staff · Crag · Rare"
+    ],
+    [
+      "hr:item:73",
+      302,
+      58,
+      4833,
+      "Cliff Face · Shield · Crag · Rare"
+    ],
+    [
+      "hr:item:74",
+      302,
+      58,
+      4891,
+      "Ridge Helm · Helm · Crag · Rare"
+    ],
+    [
+      "hr:item:75",
+      302,
+      66,
+      4949,
+      "Basalt Mantle · Mail · Crag · Rare"
+    ],
+    [
+      "hr:item:76",
+      302,
+      66,
+      5015,
+      "Peak Walkers · Boots · Crag · Rare"
+    ],
+    [
+      "hr:item:77",
+      302,
+      58,
+      5081,
+      "Talons · Gloves · Crag · Rare"
+    ],
+    [
+      "hr:item:78",
+      302,
+      58,
+      5139,
+      "Summit Ring · Ring · Crag · Rare"
+    ],
+    [
+      "hr:item:79",
+      302,
+      58,
+      5197,
+      "Mountain Heart · Charm · Crag · Rare"
+    ],
+    [
+      "hr:item:80",
+      302,
+      66,
+      5255,
+      "Dusk Splitter · Weapon · Axe · Vesper · Rare"
+    ],
+    [
+      "hr:item:81",
+      302,
+      66,
+      5321,
+      "East Star · Weapon · Spear · Vesper · Rare"
+    ],
+    [
+      "hr:item:82",
+      302,
+      58,
+      5387,
+      "Twilight Arc · Weapon · Bow · Vesper · Rare"
+    ],
+    [
+      "hr:item:83",
+      302,
+      66,
+      5445,
+      "Moon Disk · Shield · Vesper · Rare"
+    ],
+    [
+      "hr:item:84",
+      302,
+      58,
+      5511,
+      "Gloom Circlet · Helm · Vesper · Rare"
+    ],
+    [
+      "hr:item:85",
+      302,
+      58,
+      5569,
+      "Midnight Coat · Mail · Vesper · Rare"
+    ],
+    [
+      "hr:item:86",
+      302,
+      66,
+      5627,
+      "Shadow Steps · Boots · Vesper · Rare"
+    ],
+    [
+      "hr:item:87",
+      302,
+      58,
+      5693,
+      "Star Mitts · Gloves · Vesper · Rare"
+    ],
+    [
+      "hr:item:88",
+      302,
+      58,
+      5751,
+      "Comet Band · Ring · Vesper · Rare"
+    ],
+    [
+      "hr:item:89",
+      302,
+      66,
+      5809,
+      "Evening Star · Charm · Vesper · Rare"
+    ],
+    [
+      "hr:item:90",
+      302,
+      58,
+      5875,
+      "Cutwater Pair · Weapon · Knives · Brine · Epic"
+    ],
+    [
+      "hr:item:91",
+      302,
+      58,
+      5933,
+      "Spindrift · Weapon · Staff · Brine · Epic"
+    ],
+    [
+      "hr:item:92",
+      302,
+      66,
+      5991,
+      "Deep Current · Weapon · Sword · Brine · Epic"
+    ],
+    [
+      "hr:item:93",
+      302,
+      66,
+      6057,
+      "Keelwall · Shield · Brine · Epic"
+    ],
+    [
+      "hr:item:94",
+      302,
+      58,
+      6123,
+      "Diver’s Crown · Helm · Brine · Epic"
+    ],
+    [
+      "hr:item:95",
+      302,
+      58,
+      6181,
+      "Coral Coat · Mail · Brine · Epic"
+    ],
+    [
+      "hr:item:96",
+      302,
+      58,
+      6239,
+      "Gale Striders · Boots · Brine · Epic"
+    ],
+    [
+      "hr:item:97",
+      302,
+      58,
+      6297,
+      "Storm Grips · Gloves · Brine · Epic"
+    ],
+    [
+      "hr:item:98",
+      302,
+      58,
+      6355,
+      "Black Pearl · Ring · Brine · Epic"
+    ],
+    [
+      "hr:item:99",
+      302,
+      58,
+      6413,
+      "Sea Glass · Charm · Brine · Epic"
+    ],
+    [
+      "hr:item:100",
+      302,
+      66,
+      6471,
+      "Briar Sting · Weapon · Spear · Thistle · Epic"
+    ],
+    [
+      "hr:item:101",
+      302,
+      58,
+      6537,
+      "Thorn Arc · Weapon · Bow · Thistle · Epic"
+    ],
+    [
+      "hr:item:102",
+      302,
+      58,
+      6595,
+      "Adder Fangs · Weapon · Knives · Thistle · Epic"
+    ],
+    [
+      "hr:item:103",
+      302,
+      66,
+      6653,
+      "Hawthorn · Shield · Thistle · Epic"
+    ],
+    [
+      "hr:item:104",
+      302,
+      58,
+      6719,
+      "Nettle Mask · Helm · Thistle · Epic"
+    ],
+    [
+      "hr:item:105",
+      302,
+      58,
+      6777,
+      "Petal Weave · Mail · Thistle · Epic"
+    ],
+    [
+      "hr:item:106",
+      302,
+      66,
+      6835,
+      "Fox Slippers · Boots · Thistle · Epic"
+    ],
+    [
+      "hr:item:107",
+      302,
+      58,
+      6901,
+      "Root Knuckles · Gloves · Thistle · Epic"
+    ],
+    [
+      "hr:item:108",
+      302,
+      66,
+      6959,
+      "Vine Band · Ring · Thistle · Epic"
+    ],
+    [
+      "hr:item:109",
+      302,
+      66,
+      7024,
+      "Living Seed · Charm · Thistle · Epic"
+    ],
+    [
+      "hr:item:110",
+      302,
+      66,
+      7090,
+      "Beacon Rod · Weapon · Staff · Lantern · Epic"
+    ],
+    [
+      "hr:item:111",
+      302,
+      66,
+      7156,
+      "Beacon Flame · Weapon · Sword · Lantern · Epic"
+    ],
+    [
+      "hr:item:112",
+      302,
+      66,
+      7222,
+      "Dawn Breaker · Weapon · Axe · Lantern · Epic"
+    ],
+    [
+      "hr:item:113",
+      302,
+      66,
+      7288,
+      "Sunwheel · Shield · Lantern · Epic"
+    ],
+    [
+      "hr:item:114",
+      302,
+      66,
+      7354,
+      "Glow Cage · Helm · Lantern · Epic"
+    ],
+    [
+      "hr:item:115",
+      302,
+      58,
+      7420,
+      "Glintscale · Mail · Lantern · Epic"
+    ],
+    [
+      "hr:item:116",
+      302,
+      58,
+      7478,
+      "Beacon Boots · Boots · Lantern · Epic"
+    ],
+    [
+      "hr:item:117",
+      302,
+      66,
+      7536,
+      "Spark Gloves · Gloves · Lantern · Epic"
+    ],
+    [
+      "hr:item:118",
+      302,
+      66,
+      7602,
+      "Guiding Ring · Ring · Lantern · Epic"
+    ],
+    [
+      "hr:item:119",
+      302,
+      58,
+      7668,
+      "Last Wick · Charm · Lantern · Epic"
+    ],
+    [
+      "hr:item:120",
+      302,
+      66,
+      7726,
+      "Kingsbane · Weapon · Sword · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:121",
+      302,
+      66,
+      7792,
+      "Housebreaker · Weapon · Axe · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:122",
+      302,
+      66,
+      7858,
+      "Gilt Spire · Weapon · Spear · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:123",
+      302,
+      66,
+      7924,
+      "Royal Crest · Shield · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:124",
+      302,
+      66,
+      7990,
+      "War Crown · Helm · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:125",
+      302,
+      66,
+      8056,
+      "King’s Plate · Mail · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:126",
+      302,
+      66,
+      8122,
+      "Regal Greaves · Boots · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:127",
+      302,
+      66,
+      8188,
+      "Crown Fists · Gloves · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:128",
+      302,
+      66,
+      8253,
+      "Dynasty Seal · Ring · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:129",
+      302,
+      66,
+      8319,
+      "Founder’s Key · Charm · Sovereign · Legendary"
+    ],
+    [
+      "hr:item:130",
+      302,
+      66,
+      8385,
+      "Ember Rain · Weapon · Bow · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:131",
+      302,
+      66,
+      8451,
+      "Black Talons · Weapon · Knives · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:132",
+      302,
+      66,
+      8517,
+      "Phoenix Branch · Weapon · Staff · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:133",
+      302,
+      58,
+      8583,
+      "Obsidian · Shield · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:134",
+      302,
+      66,
+      8641,
+      "Firebird · Helm · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:135",
+      302,
+      66,
+      8707,
+      "Lava Shell · Mail · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:136",
+      302,
+      58,
+      8773,
+      "Flame Wings · Boots · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:137",
+      302,
+      66,
+      8831,
+      "Coal Hands · Gloves · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:138",
+      302,
+      58,
+      8897,
+      "Molten Gold · Ring · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:139",
+      302,
+      58,
+      8955,
+      "Eternal Coal · Charm · Ashfall · Legendary"
+    ],
+    [
+      "hr:item:140",
+      302,
+      66,
+      9013,
+      "Bell Ringer · Weapon · Axe · Hollow · Legendary"
+    ],
+    [
+      "hr:item:141",
+      302,
+      58,
+      9079,
+      "Grave Nail · Weapon · Spear · Hollow · Legendary"
+    ],
+    [
+      "hr:item:142",
+      302,
+      66,
+      9137,
+      "Echo Harp · Weapon · Bow · Hollow · Legendary"
+    ],
+    [
+      "hr:item:143",
+      302,
+      58,
+      9203,
+      "Silent Vault · Shield · Hollow · Legendary"
+    ],
+    [
+      "hr:item:144",
+      302,
+      58,
+      9261,
+      "Pale Halo · Helm · Hollow · Legendary"
+    ],
+    [
+      "hr:item:145",
+      302,
+      66,
+      9319,
+      "Shroud · Mail · Hollow · Legendary"
+    ],
+    [
+      "hr:item:146",
+      302,
+      58,
+      9385,
+      "Ghost Walkers · Boots · Hollow · Legendary"
+    ],
+    [
+      "hr:item:147",
+      302,
+      58,
+      9443,
+      "Bone Hands · Gloves · Hollow · Legendary"
+    ],
+    [
+      "hr:item:148",
+      302,
+      66,
+      9501,
+      "Hushed Oath · Ring · Hollow · Legendary"
+    ],
+    [
+      "hr:item:149",
+      302,
+      66,
+      9567,
+      "Last Chime · Charm · Hollow · Legendary"
+    ]
+  ]
+}

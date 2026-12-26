@@ -1,0 +1,479 @@
+{
+  "labels": [
+    "Hold",
+    "Swap left",
+    "Swap right"
+  ],
+  "data": [
+    {
+      "id": 0,
+      "title": "Antler Ford",
+      "direction": "North",
+      "waves": 4,
+      "sequences": 81,
+      "open": {
+        "count": 6,
+        "firstWin": "0101",
+        "ambiguities": 1,
+        "example": {
+          "path": "2",
+          "hp": 4,
+          "after": [
+            1,
+            2,
+            2
+          ],
+          "wins": [
+            1,
+            2,
+            0
+          ]
+        }
+      },
+      "protected": {
+        "count": 56,
+        "firstWin": "0000",
+        "ambiguities": 0
+      }
+    },
+    {
+      "id": 1,
+      "title": "Ash wagons",
+      "direction": "West",
+      "waves": 5,
+      "sequences": 243,
+      "open": {
+        "count": 13,
+        "firstWin": "00201",
+        "ambiguities": 0
+      },
+      "protected": {
+        "count": 137,
+        "firstWin": "00000",
+        "ambiguities": 1,
+        "example": {
+          "path": "012",
+          "hp": 4,
+          "after": [
+            2,
+            2,
+            2
+          ],
+          "wins": [
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Low tide",
+      "direction": "South",
+      "waves": 5,
+      "sequences": 243,
+      "open": {
+        "count": 17,
+        "firstWin": "00011",
+        "ambiguities": 0
+      },
+      "protected": {
+        "count": 126,
+        "firstWin": "00000",
+        "ambiguities": 0
+      }
+    },
+    {
+      "id": 3,
+      "title": "Eels at dusk",
+      "direction": "East",
+      "waves": 6,
+      "sequences": 729,
+      "open": {
+        "count": 10,
+        "firstWin": "002101",
+        "ambiguities": 8,
+        "example": {
+          "path": "0",
+          "hp": 6,
+          "after": [
+            4,
+            4,
+            4
+          ],
+          "wins": [
+            2,
+            0,
+            2
+          ]
+        }
+      },
+      "protected": {
+        "count": 248,
+        "firstWin": "000000",
+        "ambiguities": 4,
+        "example": {
+          "path": "0121",
+          "hp": 3,
+          "after": [
+            1,
+            2,
+            1
+          ],
+          "wins": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Tunnel bells",
+      "direction": "North",
+      "waves": 6,
+      "sequences": 729,
+      "open": {
+        "count": 5,
+        "firstWin": "002202",
+        "ambiguities": 1,
+        "example": {
+          "path": "0",
+          "hp": 4,
+          "after": [
+            2,
+            3,
+            3
+          ],
+          "wins": [
+            1,
+            0,
+            3
+          ]
+        }
+      },
+      "protected": {
+        "count": 177,
+        "firstWin": "000000",
+        "ambiguities": 0
+      }
+    },
+    {
+      "id": 5,
+      "title": "Copper rain",
+      "direction": "East",
+      "waves": 7,
+      "sequences": 2187,
+      "open": {
+        "count": 12,
+        "firstWin": "0001021",
+        "ambiguities": 18,
+        "example": {
+          "path": "1",
+          "hp": 5,
+          "after": [
+            4,
+            4,
+            4
+          ],
+          "wins": [
+            1,
+            2,
+            0
+          ]
+        }
+      },
+      "protected": {
+        "count": 736,
+        "firstWin": "0000000",
+        "ambiguities": 5,
+        "example": {
+          "path": "121",
+          "hp": 4,
+          "after": [
+            4,
+            3,
+            4
+          ],
+          "wins": [
+            1,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Thorn ambush",
+      "direction": "West",
+      "waves": 7,
+      "sequences": 2187,
+      "open": {
+        "count": 1,
+        "firstWin": "2111202",
+        "ambiguities": 2,
+        "example": {
+          "path": "",
+          "hp": 5,
+          "after": [
+            5,
+            3,
+            4
+          ],
+          "wins": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "protected": {
+        "count": 130,
+        "firstWin": "0001012",
+        "ambiguities": 4,
+        "example": {
+          "path": "201",
+          "hp": 4,
+          "after": [
+            2,
+            2,
+            2
+          ],
+          "wins": [
+            1,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Night toll",
+      "direction": "South",
+      "waves": 7,
+      "sequences": 2187,
+      "open": {
+        "count": 6,
+        "firstWin": "1220101",
+        "ambiguities": 2,
+        "example": {
+          "path": "",
+          "hp": 7,
+          "after": [
+            5,
+            5,
+            6
+          ],
+          "wins": [
+            0,
+            6,
+            0
+          ]
+        }
+      },
+      "protected": {
+        "count": 192,
+        "firstWin": "0010102",
+        "ambiguities": 18,
+        "example": {
+          "path": "20",
+          "hp": 5,
+          "after": [
+            4,
+            4,
+            4
+          ],
+          "wins": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Floodgates",
+      "direction": "East",
+      "waves": 8,
+      "sequences": 6561,
+      "open": {
+        "count": 5,
+        "firstWin": "10202121",
+        "ambiguities": 3,
+        "example": {
+          "path": "10202",
+          "hp": 3,
+          "after": [
+            2,
+            2,
+            2
+          ],
+          "wins": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "protected": {
+        "count": 124,
+        "firstWin": "01022021",
+        "ambiguities": 29,
+        "example": {
+          "path": "11",
+          "hp": 4,
+          "after": [
+            3,
+            3,
+            3
+          ],
+          "wins": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Ghost fleet",
+      "direction": "North",
+      "waves": 8,
+      "sequences": 6561,
+      "open": {
+        "count": 12,
+        "firstWin": "01111100",
+        "ambiguities": 4,
+        "example": {
+          "path": "0112",
+          "hp": 3,
+          "after": [
+            3,
+            2,
+            2
+          ],
+          "wins": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "protected": {
+        "count": 942,
+        "firstWin": "00000100",
+        "ambiguities": 46,
+        "example": {
+          "path": "0011",
+          "hp": 3,
+          "after": [
+            2,
+            1,
+            3
+          ],
+          "wins": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Red quarry",
+      "direction": "West",
+      "waves": 8,
+      "sequences": 6561,
+      "open": {
+        "count": 1,
+        "firstWin": "01202100",
+        "ambiguities": 3,
+        "example": {
+          "path": "",
+          "hp": 7,
+          "after": [
+            6,
+            5,
+            7
+          ],
+          "wins": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "protected": {
+        "count": 190,
+        "firstWin": "00100100",
+        "ambiguities": 8,
+        "example": {
+          "path": "11",
+          "hp": 6,
+          "after": [
+            3,
+            4,
+            4
+          ],
+          "wins": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "title": "The broken bell",
+      "direction": "South",
+      "waves": 9,
+      "sequences": 19683,
+      "open": {
+        "count": 6,
+        "firstWin": "222112102",
+        "ambiguities": 4,
+        "example": {
+          "path": "2221121",
+          "hp": 3,
+          "after": [
+            1,
+            1,
+            1
+          ],
+          "wins": [
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "protected": {
+        "count": 306,
+        "firstWin": "002020102",
+        "ambiguities": 118,
+        "example": {
+          "path": "00",
+          "hp": 7,
+          "after": [
+            6,
+            6,
+            6
+          ],
+          "wins": [
+            0,
+            0,
+            30
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{ full: false, start: [ -53.53125, 72.5 ], after: [ -53.53125, 72.5 ] }
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(Math.hypot(after[0]+1.5*start[1],after[1]-1.5*start[0])<1)
+
+    at .\tests\survey30.cjs:25:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

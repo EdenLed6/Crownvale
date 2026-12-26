@@ -1,0 +1,8 @@
+page.evaluate: Error: rank
+    at ok (eval at evaluate (:311:30), <anonymous>:2:33)
+    at eval (eval at evaluate (:311:30), <anonymous>:31:4)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\wards7.cjs:14:25 {
+  log: []
+}

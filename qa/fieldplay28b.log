@@ -1,0 +1,37 @@
+Route sagaField:0:contract:0 4069 ms
+Arrival 0 0:contract:0 Hunt the antler thief · 0/3
+0 { event: 'walk', x: 376.13744075829385, y: 421.9999999999997 } [ 0, 29.400000000000002, undefined, 148 ]
+Sites 0 steps 0
+Sites 1 steps 6
+Sites 2 steps 12
+Sites 3 steps 27
+40 { event: 'evade' } [ -8.269936185076562, -24.240126788791585, 'boar', 148 ]
+Victory 0 30 {"hops":25,"attacks":12,"rolls":2,"art":2,"sites":4,"tonics":0}
+Route sagaField:4:contract:1 20136 ms
+Arrival 4 4:contract:1 Banish the old court · 0/3
+0 { event: 'walk', x: 376.13744075829385, y: 421.9999999999997 } [ 0, 29.400000000000002, undefined, 543 ]
+Sites 0 steps 0
+Sites 1 steps 8
+Sites 2 steps 10
+Sites 3 steps 32
+40 { event: 'evade' } [ -11.691684975484902, -19.712325258604686, 'wolf', 535 ]
+Victory 4 37 {"hops":51,"attacks":40,"rolls":8,"art":7,"sites":8,"tonics":0}
+Route sagaField:8:contract:1 11067 ms
+Arrival 8 8:contract:1 Restore the burial rite · 0/3
+0 { event: 'walk', x: 195, y: 266.23022474953893 } [ 0, 29.400000000000002, undefined, 975 ]
+Sites 0 steps 0
+Sites 1 steps 5
+Sites 2 steps 32
+Sites 3 steps 34
+40 { event: 'walk', x: 376.13744058601986, y: 419.67439666616934 } [ 4.6602313524535204e-9, -29.3268442397285, undefined, 975 ]
+Victory 8 38 {"hops":82,"attacks":67,"rolls":15,"art":10,"sites":11,"tonics":0}
+Route sagaField:11:contract:33 5040 ms
+Arrival 12 11:contract:33 Read the desert stars · 0/3
+0 { event: 'walk', x: 195, y: 266.23022474953893 } [ 0, 29.400000000000002, undefined, 1325 ]
+Sites 0 steps 0
+Sites 1 steps 2
+Sites 2 steps 7
+Sites 3 steps 21
+40 { event: 'strike' } [ 27.18774681154908, -25.8438733906609, 'wolf', 1325 ]
+Victory 12 37 {"hops":103,"attacks":104,"rolls":26,"art":15,"sites":14,"tonics":0}
+PASS [ 0, 4, 8, 12 ] { hops: 103, attacks: 104, rolls: 26, art: 15, sites: 14, tonics: 0 }

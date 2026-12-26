@@ -1,0 +1,58 @@
+START 12/25/2026 21:40:45
+BEGIN mobile
+PASS offline service worker and 3D
+chapter 1 1.9s elapsed 1.9s chapter {"chapter":1,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":0,"loot":0,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+page.evaluate: ReferenceError: statusVoice6 is not defined
+    at fieldHUD (http://127.0.0.1:56938/game.js:521:2)
+    at screen (http://127.0.0.1:56938/game.js:118:86)
+    at tickRoad (http://127.0.0.1:56938/travel.js:87:10)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:6)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+PlaywrightError [ReferenceError]: statusVoice6 is not defined
+    at fieldHUD (http://127.0.0.1:56938/game.js:521:2)
+    at tick (http://127.0.0.1:56938/game.js:741:29)
+    at frame (http://127.0.0.1:56938/game.js:761:3) {
+  log: []
+}
+{"chapter":1,"stock":[37,30,28,19],"hero":[0,2.55,113],"goal":null,"foes":[],"dialog":"","note":"Audio unavailable. Toggle sound to retry."}
+PlaywrightError [ReferenceError]: statusVoice6 is not defined
+    at fieldHUD (http://127.0.0.1:56938/game.js:521:2)
+    at tick (http://127.0.0.1:56938/game.js:741:29)
+    at frame (http://127.0.0.1:56938/game.js:761:3) {
+  log: []
+}
+PlaywrightError [ReferenceError]: statusVoice6 is not defined
+    at fieldHUD (http://127.0.0.1:56938/game.js:521:2)
+    at tick (http://127.0.0.1:56938/game.js:741:29)
+    at frame (http://127.0.0.1:56938/game.js:761:3) {
+  log: []
+}
+PlaywrightError [ReferenceError]: statusVoice6 is not defined
+    at fieldHUD (http://127.0.0.1:56938/game.js:521:2)
+    at tick (http://127.0.0.1:56938/game.js:741:29)
+    at frame (http://127.0.0.1:56938/game.js:761:3) {
+  log: []
+}
+PlaywrightError [ReferenceError]: statusVoice6 is not defined
+    at fieldHUD (http://127.0.0.1:56938/game.js:521:2)
+    at tick (http://127.0.0.1:56938/game.js:741:29)
+    at frame (http://127.0.0.1:56938/game.js:761:3) {
+  log: []
+}
+FAIL60 mobile
+BEGIN outdoor
+wood 12 scout treeheart 3 -1.6 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.7 13.5
+coast 36 landing landing 3 0.7 13.5
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.1
+dunes 24 scout obelisk 3 9.5 -2.1
+PASS dunes 80 percent charted, completion and reload
+OK60 outdoor
+BEGIN flows
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+OK60 flows
+FAILURES mobile

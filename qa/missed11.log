@@ -1,0 +1,8 @@
+page.evaluate: Error: invisible destinations Skyreach, Briar Rose, Broken Host, Colossus, Hollow Crown
+    at check (eval at evaluate (:311:30), <anonymous>:2:35)
+    at eval (eval at evaluate (:311:30), <anonymous>:92:3)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at .\tests\ledgers11.cjs:9:26 {
+  log: []
+}

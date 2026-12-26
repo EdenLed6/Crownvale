@@ -1,0 +1,44 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Dodge two attacks/. Input:
+
+'‹\n' +
+  'Rook Camp\n' +
+  'Risk 4/5\n' +
+  '×\n' +
+  '★ Survey · Risk 4+\n' +
+  'Frontier · First clear\n' +
+  'Defeat 3 guards → defeat the boss\n' +
+  'On clear\n' +
+  '+5 steel\n' +
+  '+4 iron ore\n' +
+  '+3 insight\n' +
+  '+100 XP\n' +
+  'Unlock Black leather · +1 attack\n' +
+  'Scout\n' +
+  'Hunt\n' +
+  'Veteran\n' +
+  'Elite\n' +
+  'Legend\n' +
+  'Survey · Rough ground\n' +
+  'Map 42% of the region · A missed dodge takes an extra second to recover.\n' +
+  'Optional stories\n' +
+  'Loot & conditions\n' +
+  'Travel · 14s'
+
+    at .\tests\watch13.cjs:18:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '‹\n' +
+    'Rook Camp\n' +
+    'Risk 4/5\n' +
+    '×\n' +
+    '★ Survey · Risk 4+\n' +
+    'Frontier · First clear\n' +
+    'Defeat 3 guards → defeat the boss\n' +
+    'On clear\n' +
+    '+5 steel\n' +
+    '+4 iron ore\n' +
+    '...',
+  expected: /Dodge two attacks/,
+  operator: 'match',
+  diff: 'simple'
+}

@@ -1,0 +1,16 @@
+[{"mode":"royal","unstable":92,"all":722,"checked":789655},{"mode":"lands","unstable":6,"all":123,"checked":789655},{"mode":"saga","unstable":66,"all":554,"checked":789655},{"mode":"wild","unstable":81,"all":396,"checked":789655}]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Interior colours changed on whole-pixel pan
+    at .\tests\flicker29.cjs:42:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

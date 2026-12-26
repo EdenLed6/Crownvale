@@ -1,0 +1,22 @@
+{"source":"backup-v2.7/web/index.html","rounds":36,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":529144,"vertices":263838},"stale":1,"medians":{"royal":11.8,"wild":20.2,"lands":30,"dungeon":38.3,"forest":54.1,"town":36.2,"tile":10.4},"heap":[{"usedSize":6051112,"backingStorageSize":21749290},{"usedSize":6999648,"backingStorageSize":21749304}],"first":{"geometries":48,"textures":2,"programs":10,"materials":274,"models":5},"last":{"geometries":48,"textures":1,"programs":14,"materials":274,"models":5},"errors":[]}
+AssertionError [ERR_ASSERTION]: Repeatedly visiting the same scenes leaked resources
++ actual - expected
+
+  {
+    geometries: 48,
+    materials: 274,
+    models: 5,
++   programs: 14,
++   textures: 1
+-   programs: 10,
+-   textures: 2
+  }
+
+    at .\tests\perf28.cjs:93:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

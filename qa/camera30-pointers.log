@@ -1,0 +1,45 @@
+Pointer faults [
+  'soundtrack.follow is not a function',
+  'soundtrack.follow is not a function',
+  'soundtrack.follow is not a function',
+  'soundtrack.follow is not a function',
+  'soundtrack.follow is not a function',
+  'soundtrack.follow is not a function',
+  'soundtrack.follow is not a function'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'soundtrack.follow is not a function',
++   'soundtrack.follow is not a function',
++   'soundtrack.follow is not a function',
++   'soundtrack.follow is not a function',
++   'soundtrack.follow is not a function',
++   'soundtrack.follow is not a function',
++   'soundtrack.follow is not a function'
++ ]
+- []
+
+    at .\tests\pointer27.cjs:34:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'soundtrack.follow is not a function',
+    'soundtrack.follow is not a function',
+    'soundtrack.follow is not a function',
+    'soundtrack.follow is not a function',
+    'soundtrack.follow is not a function',
+    'soundtrack.follow is not a function',
+    'soundtrack.follow is not a function'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

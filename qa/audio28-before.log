@@ -1,0 +1,84 @@
+Fault injection ferry { bed: 0, music: 0 }
+Fault injection valley { bed: 0, music: 0 }
+Audio profile {"scenes":[["town","town"],["dungeon","cave"],["wood","woods"],["coast","surf"],["isles","woods"],["Alderfall","woods"],["Witchlight","woods"],["High Rime","woods"],["Kilnheart","woods"],["Red Salt","woods"],["Mirewatch","woods"],["Gullscar","woods"],["Deepmark","woods"],["Prism Deep","woods"],["Old Vey","woods"],["Rook Camp","woods"],["Quiet Halls","woods"],["Lion Rampart","woods"],["Golden Run","woods"],["Stillwater","woods"],["Skyreach","woods"],["Briar Rose","woods"],["Broken Host","woods"],["Colossus","woods"],["Hollow Crown","woods"]],"seams":{"town":{"seconds":8.6,"samples":[{"peak":0.014841392636299133,"rms":0.0019276367609833765,"seam":0.0003451532684266567}]},"cave":{"seconds":13.9,"samples":[{"peak":0.049072474241256714,"rms":0.0020928976231871523,"seam":0.002385886327829212}]},"woods":{"seconds":10.1,"samples":[{"peak":0.014841392636299133,"rms":0.001967824629851632,"seam":0.0002577726263552904}]},"surf":{"seconds":11.3,"samples":[{"peak":0.029238659888505936,"rms":0.002877806112333242,"seam":0.0022072852007397614}]}},"interruptions":[{"deferred":false,"afterSuspend":"suspended","resumeRequests":1,"running":"running"},{"deferred":true,"afterSuspend":"suspended","resumeRequests":0,"running":"suspended"}],"levels":{"music":{"dB":-38.48,"peak":0.1867855501174927},"strike":{"dB":-38.74,"peak":0.18735561072826387},"step":{"dB":-64.26,"peak":0.00556183772161603},"roll":{"dB":-63.62,"peak":0.008664162084460258},"cache":{"dB":-57.79,"peak":0.0414337120950222},"hurt":{"dB":-37.45,"peak":0.2557448774576187},"victory":{"dB":-36.51,"peak":0.3266846090555191},"town":{"dB":-59.09,"peak":0.01780967116355896},"cave":{"dB":-66.52,"peak":0.023064062893390653},"woods":{"dB":-56.15,"peak":0.024488297849893568},"surf":{"dB":-58.71,"peak":0.024560474306344986}}}
+Audio failures [
+  'Ambience silenced by missing ferry',
+  'Music silenced by missing valley',
+  'step differs from strike by 25.5 dB',
+  'roll differs from strike by 24.9 dB',
+  'cache differs from strike by 19.0 dB',
+  'town ambience differs from strike by 20.4 dB',
+  'cave ambience differs from strike by 27.8 dB',
+  'surf ambience differs from strike by 20.0 dB',
+  'One pause/resume must request exactly one resume, deferred = true',
+  'Pause and resume in one turn left audio suspended, deferred = true',
+  'isles played woods instead of surf',
+  'Gullscar played woods instead of surf',
+  'Deepmark played woods instead of cave',
+  'Prism Deep played woods instead of cave',
+  'Quiet Halls played woods instead of cave',
+  'town loop splice discontinuity 0.0003451532684266567',
+  'cave loop splice discontinuity 0.002385886327829212',
+  'woods loop splice discontinuity 0.0002577726263552904',
+  'surf loop splice discontinuity 0.0022072852007397614'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Ambience silenced by missing ferry',
++   'Music silenced by missing valley',
++   'step differs from strike by 25.5 dB',
++   'roll differs from strike by 24.9 dB',
++   'cache differs from strike by 19.0 dB',
++   'town ambience differs from strike by 20.4 dB',
++   'cave ambience differs from strike by 27.8 dB',
++   'surf ambience differs from strike by 20.0 dB',
++   'One pause/resume must request exactly one resume, deferred = true',
++   'Pause and resume in one turn left audio suspended, deferred = true',
++   'isles played woods instead of surf',
++   'Gullscar played woods instead of surf',
++   'Deepmark played woods instead of cave',
++   'Prism Deep played woods instead of cave',
++   'Quiet Halls played woods instead of cave',
++   'town loop splice discontinuity 0.0003451532684266567',
++   'cave loop splice discontinuity 0.002385886327829212',
++   'woods loop splice discontinuity 0.0002577726263552904',
++   'surf loop splice discontinuity 0.0022072852007397614'
++ ]
+- []
+
+    at .\tests\audio28.cjs:185:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Ambience silenced by missing ferry',
+    'Music silenced by missing valley',
+    'step differs from strike by 25.5 dB',
+    'roll differs from strike by 24.9 dB',
+    'cache differs from strike by 19.0 dB',
+    'town ambience differs from strike by 20.4 dB',
+    'cave ambience differs from strike by 27.8 dB',
+    'surf ambience differs from strike by 20.0 dB',
+    'One pause/resume must request exactly one resume, deferred = true',
+    'Pause and resume in one turn left audio suspended, deferred = true',
+    'isles played woods instead of surf',
+    'Gullscar played woods instead of surf',
+    'Deepmark played woods instead of cave',
+    'Prism Deep played woods instead of cave',
+    'Quiet Halls played woods instead of cave',
+    'town loop splice discontinuity 0.0003451532684266567',
+    'cave loop splice discontinuity 0.002385886327829212',
+    'woods loop splice discontinuity 0.0002577726263552904',
+    'surf loop splice discontinuity 0.0022072852007397614'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: completed field goal shown instead of warden reward
+    at .\tests\foes14-ui.cjs:25:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

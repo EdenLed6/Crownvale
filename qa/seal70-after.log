@@ -1,0 +1,9 @@
+{
+  paths: 3538,
+  policies: [
+    { strategy: 0, states: 6, wars: 5, diplomacy: 49, trades: 4 },
+    { strategy: 1, states: 31, wars: 6, diplomacy: 58, trades: 3 },
+    { strategy: 2, states: 20, wars: 6, diplomacy: 85, trades: 5 }
+  ]
+}
+PASS sea controls, reload, 12 phone layouts, 3600 turns, late strategies and endings

@@ -1,0 +1,33 @@
+Scene ownership [
+  'Resume while paused: room',
+  'Resize while paused: room',
+  'Return summary: room'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Resume while paused: room',
++   'Resize while paused: room',
++   'Return summary: room'
++ ]
+- []
+
+    at .\tests\scene25.cjs:28:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Resume while paused: room',
+    'Resize while paused: room',
+    'Return summary: room'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Secondary tracked hunt must have its own finder row
+
+0 !== 1
+
+    at .\tests\way14-extra.cjs:12:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

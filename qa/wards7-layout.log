@@ -1,0 +1,65 @@
+[
+  [ '', 175, 404, 'auto' ],
+  [ 'runes6', 179, 54, '1 / -1' ],
+  [ 'relics7', 240, 44, '1 / -1' ],
+  [ '', 241, 44, 'auto' ],
+  [ 'craftTile canMake', 247, 87, 'auto' ],
+  [ 'craftTile canMake', 247, 87, 'auto' ]
+]
+locator.tap: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('.relics7 summary')
+    - locator resolved to <summary>…</summary>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <svg width="100%" height="100%" stroke="#311d24" aria-hidden="true" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">…</svg> from <button type="button" class="craftTile canMake" data-do="catalog:pick-coat" aria-label="Mail coat · Smithy · Ready">…</button> subtree intercepts pointer events
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <svg width="100%" height="100%" stroke="#311d24" aria-hidden="true" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">…</svg> from <button type="button" class="craftTile canMake" data-do="catalog:pick-coat" aria-label="Mail coat · Smithy · Ready">…</button> subtree intercepts pointer events
+    - retrying tap action
+      - waiting 100ms
+    10 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <svg width="100%" height="100%" stroke="#311d24" aria-hidden="true" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">…</svg> from <button type="button" class="craftTile canMake" data-do="catalog:pick-coat" aria-label="Mail coat · Smithy · Ready">…</button> subtree intercepts pointer events
+     - retrying tap action
+       - waiting 500ms
+
+    at tap (.\tests\wards7.cjs:8:59)
+    at .\tests\wards7.cjs:64:297 {
+  log: [
+    "  - waiting for locator('.relics7 summary')",
+    '    - locator resolved to <summary>…</summary>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <svg width="100%" height="100%" stroke="#311d24" aria-hidden="true" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">…</svg> from <button type="button" class="craftTile canMake" data-do="catalog:pick-coat" aria-label="Mail coat · Smithy · Ready">…</button> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <svg width="100%" height="100%" stroke="#311d24" aria-hidden="true" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">…</svg> from <button type="button" class="craftTile canMake" data-do="catalog:pick-coat" aria-label="Mail coat · Smithy · Ready">…</button> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    10 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <svg width="100%" height="100%" stroke="#311d24" aria-hidden="true" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">…</svg> from <button type="button" class="craftTile canMake" data-do="catalog:pick-coat" aria-label="Mail coat · Smithy · Ready">…</button> subtree intercepts pointer events',
+    '     - retrying tap action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,45 @@
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: undefined,
+    scale: 1.84,
+    tracked: undefined
+  },
+  v: {
+    x: 1.4453999999999991,
+    mesh: 0,
+    ring: 0,
+    shadow: 1.4453999999999991,
+    visible: undefined,
+    scale: 1.84,
+    tracked: undefined
+  }
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   undefined,
+-   false,
+    true,
+    false
+  ]
+
+    at .\tests\hunt29.cjs:36:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ undefined, true, false ],
+  expected: [ false, true, false ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

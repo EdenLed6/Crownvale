@@ -1,0 +1,53 @@
+GPU loss and restoration with resize []
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+Control and renderer faults []
+PASS worker denial, transient missing audio retry, decoded clip end, no duplicated theme
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+Combat checks 73 []
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+1792 room views 6798 buttons checked []
+Entrances 960 doors covering hero 0
+[]
+360 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+640 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+Scene ownership []
+320 {"count":768,"buttons":4788,"failures":0,"examples":[]}
+568 {"count":768,"buttons":4788,"failures":0,"examples":[]}
+Frontier payout messages []
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+320 83 station views visited
+640 83 station views visited
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '320 academy service intercepted study:14',
++   '320 academy service intercepted study:15',
++   '640 academy service intercepted study:16',
++   '640 academy service intercepted study:17'
++ ]
+- []
+
+    at .\tests\menus25.cjs:100:38 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '320 academy service intercepted study:14',
+    '320 academy service intercepted study:15',
+    '640 academy service intercepted study:16',
+    '640 academy service intercepted study:17'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

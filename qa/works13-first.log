@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: survey point stays usable after a cache was depleted
+
+0 !== 1
+
+    at .\tests\works13.cjs:26:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

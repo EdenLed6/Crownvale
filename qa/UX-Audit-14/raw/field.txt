@@ -1,0 +1,1 @@
+await setup("state.chapter=10;depart(state,0);recenter(state.journey.x,state.journey.z)");await run('#F01-dungeon','?','status','#F02-chart','?')

@@ -1,0 +1,87 @@
+PASS offline service worker and 3D
+chapter 1 1.7s elapsed 1.7s chapter {"chapter":1,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":0,"loot":0,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+Route zone:0 4144 ms
+PASS hunt restored
+chapter 2 22.1s elapsed 20.4s chapter {"chapter":2,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":1,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":54,"stone":48,"food":33,"gold":31,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+Route zone:0 2072 ms
+PASS seven-room Briarwood convoy 1 54.1s {"chapter":2,"keep":1,"buildings":7,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":2,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":52,"stone":47,"food":54,"gold":28,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 3 54.4s elapsed 32.3s chapter {"chapter":3,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":2,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":25,"stone":32,"food":47,"gold":24,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+Route zone:1 10099 ms
+chapter 4 71.0s elapsed 16.7s chapter {"chapter":4,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":3,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":47,"stone":55,"food":53,"gold":40,"steel":4,"keepsakes":0,"hunts":0,"clears":3}
+Route wild:wood 3100 ms
+PASS wood 87.0s
+Route wild:coast 6037 ms
+PASS coast 109.8s
+Route startHunt 2068 ms
+PASS pale hunt 1 122.8s
+chapter 5 123.1s elapsed 52.0s chapter {"chapter":5,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":4,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":12,"stone":14,"food":50,"gold":40,"steel":0,"keepsakes":2,"hunts":1,"clears":4}
+Route zone:2 16106 ms
+chapter 6 146.9s elapsed 23.8s chapter {"chapter":6,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":5,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":40,"food":58,"gold":58,"steel":3,"keepsakes":2,"hunts":1,"clears":5}
+Route zone:0 2051 ms
+PASS seven-room Briarwood convoy 2 176.7s {"chapter":6,"keep":2,"buildings":10,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":6,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":66,"stone":54,"food":75,"gold":59,"steel":3,"keepsakes":2,"hunts":1,"clears":6}
+chapter 7 177.0s elapsed 30.2s chapter {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":6,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":37,"stone":33,"food":46,"gold":51,"steel":2,"keepsakes":2,"hunts":1,"clears":6}
+Route zone:0 2049 ms
+PASS seven-room Briarwood convoy 3 206.9s {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":7,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":94,"stone":81,"food":73,"gold":70,"steel":3,"keepsakes":2,"hunts":1,"clears":7}
+chapter 8 207.5s elapsed 30.5s chapter {"chapter":8,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":7,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":14,"stone":6,"food":73,"gold":7,"steel":1,"keepsakes":2,"hunts":1,"clears":7}
+Route zone:3 22156 ms
+chapter 9 243.5s elapsed 36.0s chapter {"chapter":9,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":8,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":45,"stone":37,"food":84,"gold":30,"steel":5,"keepsakes":2,"hunts":1,"clears":8}
+Route wild:dunes 11095 ms
+PASS dunes 277.1s
+Route startHunt 2061 ms
+PASS pale hunt 2 290.6s
+Route startHunt 2055 ms
+PASS pale hunt 3 302.6s
+chapter 10 303.1s elapsed 59.6s chapter {"chapter":10,"keep":3,"buildings":11,"upgrades":3,"sword":2,"mail":0,"discoveries":0,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":14,"stone":16,"food":62,"gold":23,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+First session 303.8s {"chapter":10,"keep":3,"buildings":12,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":9,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":5,"stone":4,"food":56,"gold":0,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+PASS full campaign through mobile controls offline, victory persisted 303.9s 36 dodge taps
+Route zone:0 2064 ms
+PASS seven-room Briarwood convoy 4 330.1s {"chapter":10,"keep":3,"buildings":12,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":60,"stone":61,"food":87,"gold":19,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+City project 330.6s {"chapter":10,"keep":3,"buildings":13,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":20,"stone":29,"food":75,"gold":9,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+City project 331.0s {"chapter":10,"keep":3,"buildings":14,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":9,"stone":14,"food":67,"gold":0,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+Route startHunt 2042 ms
+PASS pale hunt 4 344.5s
+City project 344.9s {"chapter":10,"keep":3,"buildings":15,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":11,"loot":1,"rankFive":0,"mastered":0,"charters":5,"stars":0,"wood":7,"stone":4,"food":53,"gold":1,"steel":3,"keepsakes":3,"hunts":4,"clears":12}
+Route zone:0 2078 ms
+PASS seven-room Briarwood convoy 5 372.5s {"chapter":10,"keep":3,"buildings":15,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":12,"loot":1,"rankFive":0,"mastered":0,"charters":5,"stars":0,"wood":64,"stone":59,"food":82,"gold":22,"steel":4,"keepsakes":3,"hunts":4,"clears":13}
+Route zone:0 2073 ms
+PASS seven-room Briarwood convoy 6 401.5s {"chapter":10,"keep":3,"buildings":15,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":13,"loot":1,"rankFive":0,"mastered":0,"charters":5,"stars":0,"wood":121,"stone":116,"food":111,"gold":41,"steel":5,"keepsakes":3,"hunts":4,"clears":14}
+City project 401.7s {"chapter":10,"keep":3,"buildings":16,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":13,"loot":1,"rankFive":0,"mastered":0,"charters":6,"stars":0,"wood":76,"stone":53,"food":81,"gold":16,"steel":3,"keepsakes":3,"hunts":4,"clears":14}
+Route zone:0 2066 ms
+PASS seven-room Briarwood convoy 7 429.3s {"chapter":10,"keep":3,"buildings":16,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":14,"loot":1,"rankFive":0,"mastered":0,"charters":6,"stars":0,"wood":131,"stone":110,"food":112,"gold":35,"steel":4,"keepsakes":3,"hunts":4,"clears":15}
+City project 429.5s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":14,"loot":1,"rankFive":0,"mastered":0,"charters":7,"stars":0,"wood":68,"stone":54,"food":82,"gold":5,"steel":1,"keepsakes":3,"hunts":4,"clears":15}
+Route zone:0 2036 ms
+PASS seven-room Briarwood convoy 8 454.0s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":15,"loot":1,"rankFive":0,"mastered":0,"charters":7,"stars":0,"wood":125,"stone":111,"food":113,"gold":26,"steel":2,"keepsakes":3,"hunts":4,"clears":16}
+City project 454.2s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":15,"loot":1,"rankFive":0,"mastered":0,"charters":8,"stars":0,"wood":90,"stone":91,"food":97,"gold":18,"steel":1,"keepsakes":3,"hunts":4,"clears":16}
+Route startHunt 2063 ms
+PASS pale hunt 5 467.6s
+City project 467.9s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":16,"loot":1,"rankFive":0,"mastered":0,"charters":8,"stars":0,"wood":76,"stone":90,"food":91,"gold":37,"steel":3,"keepsakes":3,"hunts":5,"clears":17}
+City project 468.1s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":16,"loot":1,"rankFive":0,"mastered":0,"charters":8,"stars":0,"wood":21,"stone":45,"food":73,"gold":23,"steel":0,"keepsakes":3,"hunts":5,"clears":17}
+Route startHunt 1059 ms
+PASS pale hunt 6 479.1s
+City project 479.5s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":17,"loot":1,"rankFive":0,"mastered":0,"charters":9,"stars":0,"wood":1,"stone":28,"food":59,"gold":24,"steel":1,"keepsakes":3,"hunts":6,"clears":18}
+Route trial:0 1057 ms
+PASS seven-room Briarwood convoy 9 505.2s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":18,"loot":1,"rankFive":0,"mastered":0,"charters":9,"stars":1,"wood":88,"stone":117,"food":105,"gold":73,"steel":7,"keepsakes":3,"hunts":6,"clears":19}
+City project 505.2s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":18,"loot":1,"rankFive":0,"mastered":0,"charters":9,"stars":1,"wood":88,"stone":117,"food":105,"gold":73,"steel":7,"keepsakes":3,"hunts":6,"clears":19}
+Route trial:0 1036 ms
+PASS seven-room Briarwood convoy 10 532.8s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":19,"loot":1,"rankFive":0,"mastered":0,"charters":9,"stars":2,"wood":175,"stone":204,"food":151,"gold":124,"steel":13,"keepsakes":3,"hunts":6,"clears":20}
+City project 532.8s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":19,"loot":1,"rankFive":0,"mastered":0,"charters":9,"stars":2,"wood":175,"stone":204,"food":151,"gold":124,"steel":13,"keepsakes":3,"hunts":6,"clears":20}
+Route trial:0 1050 ms
+PASS seven-room Briarwood convoy 11 561.5s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":20,"loot":1,"rankFive":0,"mastered":0,"charters":10,"stars":3,"wood":264,"stone":291,"food":195,"gold":175,"steel":19,"keepsakes":3,"hunts":6,"clears":21}
+City project 561.5s {"chapter":10,"keep":3,"buildings":17,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":20,"loot":1,"rankFive":0,"mastered":0,"charters":10,"stars":3,"wood":264,"stone":291,"food":195,"gold":175,"steel":19,"keepsakes":3,"hunts":6,"clears":21}
+City project 561.7s {"chapter":10,"keep":4,"buildings":17,"upgrades":4,"sword":2,"mail":0,"discoveries":1,"insight":20,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":19,"stone":74,"food":96,"gold":104,"steel":0,"keepsakes":3,"hunts":6,"clears":21}
+Route startHunt 1039 ms
+PASS pale hunt 7 575.8s
+City project 576.0s {"chapter":10,"keep":4,"buildings":17,"upgrades":5,"sword":2,"mail":0,"discoveries":1,"insight":21,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":7,"stone":78,"food":101,"gold":116,"steel":3,"keepsakes":3,"hunts":7,"clears":22}
+City project 576.4s {"chapter":10,"keep":4,"buildings":17,"upgrades":6,"sword":2,"mail":0,"discoveries":1,"insight":21,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":6,"stone":51,"food":83,"gold":97,"steel":2,"keepsakes":3,"hunts":7,"clears":22}
+City project 576.7s {"chapter":10,"keep":4,"buildings":17,"upgrades":7,"sword":2,"mail":0,"discoveries":1,"insight":21,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":5,"stone":24,"food":65,"gold":78,"steel":1,"keepsakes":3,"hunts":7,"clears":22}
+City project 577.3s {"chapter":10,"keep":4,"buildings":17,"upgrades":8,"sword":2,"mail":0,"discoveries":1,"insight":21,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":7,"stone":4,"food":25,"gold":11,"steel":0,"keepsakes":3,"hunts":7,"clears":22}
+Route startHunt 1070 ms
+PASS pale hunt 8 591.3s
+City project 591.6s {"chapter":10,"keep":4,"buildings":17,"upgrades":9,"sword":2,"mail":0,"discoveries":1,"insight":22,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":2,"stone":8,"food":29,"gold":30,"steel":3,"keepsakes":3,"hunts":8,"clears":23}
+Route zone:0 1048 ms
+Ten-minute snapshot 600.1s {"chapter":10,"keep":4,"buildings":17,"upgrades":9,"sword":2,"mail":0,"discoveries":1,"insight":22,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":35,"stone":28,"food":42,"gold":30,"steel":3,"keepsakes":3,"hunts":8,"clears":23}
+PASS seven-room Briarwood convoy 12 615.1s {"chapter":10,"keep":4,"buildings":17,"upgrades":9,"sword":2,"mail":0,"discoveries":1,"insight":23,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":62,"stone":65,"food":62,"gold":51,"steel":4,"keepsakes":3,"hunts":8,"clears":24}
+Route zone:0 1041 ms
+PASS seven-room Briarwood convoy 13 640.2s {"chapter":10,"keep":4,"buildings":17,"upgrades":9,"sword":2,"mail":0,"discoveries":1,"insight":24,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":124,"stone":122,"food":93,"gold":72,"steel":5,"keepsakes":3,"hunts":8,"clears":25}
+City project 640.5s {"chapter":10,"keep":4,"buildings":17,"upgrades":10,"sword":2,"mail":0,"discoveries":1,"insight":24,"loot":1,"rankFive":0,"mastered":0,"charters":11,"stars":3,"wood":9,"stone":2,"food":81,"gold":17,"steel":2,"keepsakes":3,"hunts":8,"clears":25}
+PASS active ten-minute route, late milestones still ahead

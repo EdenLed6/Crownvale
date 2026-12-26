@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Different trip.*Tales.*Pale King/. Input:
+
+'Briarwood\nRisk 1/5\n×\nDefeat the pack leader\n+1 steel\nTravel · 4s'
+
+    at .\tests\atlas4.cjs:21:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Briarwood\nRisk 1/5\n×\nDefeat the pack leader\n+1 steel\nTravel · 4s',
+  expected: /Different trip.*Tales.*Pale King/,
+  operator: 'match',
+  diff: 'simple'
+}

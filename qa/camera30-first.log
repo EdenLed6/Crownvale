@@ -1,0 +1,66 @@
+new [[390,"city","1.571","1.41"],[390,"plans","1.571","1.18"],[390,"paint","1.571","0.95"],[390,"move","-1.571","0.76"],[390,"streets","-1.571","0.76"],[390,"expand","1.571","0.70"],[390,"placement","1.571","0.70"],[844,"city","1.571","1.41"],[844,"plans","1.571","1.18"],[844,"paint","1.571","0.95"],[844,"move","-1.571","0.76"],[844,"streets","-1.571","0.76"],[844,"expand","1.571","0.70"],[844,"placement","1.571","0.70"]] [
+  'Reset city',
+  'plans reset',
+  'paint reset',
+  'move reset',
+  'streets reset',
+  'expand reset',
+  'Cancel did not restore camera',
+  'Reset city',
+  'plans reset',
+  'paint reset',
+  'move reset',
+  'streets reset',
+  'expand reset',
+  'Cancel did not restore camera'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Reset city',
++   'plans reset',
++   'paint reset',
++   'move reset',
++   'streets reset',
++   'expand reset',
++   'Cancel did not restore camera',
++   'Reset city',
++   'plans reset',
++   'paint reset',
++   'move reset',
++   'streets reset',
++   'expand reset',
++   'Cancel did not restore camera'
++ ]
+- []
+
+    at .\tests\camera30.cjs:80:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Reset city',
+    'plans reset',
+    'paint reset',
+    'move reset',
+    'streets reset',
+    'expand reset',
+    'Cancel did not restore camera',
+    'Reset city',
+    'plans reset',
+    'paint reset',
+    'move reset',
+    'streets reset',
+    'expand reset',
+    'Cancel did not restore camera'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

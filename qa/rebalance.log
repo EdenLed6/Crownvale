@@ -1,0 +1,23 @@
+PASS offline service worker and 3D
+chapter 1 1.7s elapsed 1.7s chapter {"chapter":1,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+PASS hunt restored
+chapter 2 18.8s elapsed 17.1s chapter {"chapter":2,"wood":54,"stone":48,"food":37,"gold":31,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+PASS seven-room Briarwood convoy 1 49.4s {"chapter":2,"wood":52,"stone":45,"food":62,"gold":28,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 3 49.6s elapsed 30.8s chapter {"chapter":3,"wood":25,"stone":30,"food":55,"gold":24,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 4 60.4s elapsed 10.7s chapter {"chapter":4,"wood":47,"stone":53,"food":63,"gold":40,"steel":4,"keepsakes":0,"hunts":0,"clears":3}
+PASS wood 73.3s
+PASS coast 90.1s
+PASS pale hunt 1 104.3s
+chapter 5 104.7s elapsed 44.3s chapter {"chapter":5,"wood":12,"stone":12,"food":64,"gold":40,"steel":0,"keepsakes":2,"hunts":1,"clears":4}
+chapter 6 115.5s elapsed 10.8s chapter {"chapter":6,"wood":37,"stone":38,"food":74,"gold":58,"steel":3,"keepsakes":2,"hunts":1,"clears":5}
+PASS seven-room Briarwood convoy 2 143.7s {"chapter":6,"wood":64,"stone":52,"food":97,"gold":57,"steel":3,"keepsakes":2,"hunts":1,"clears":6}
+chapter 7 143.9s elapsed 28.4s chapter {"chapter":7,"wood":35,"stone":31,"food":68,"gold":49,"steel":2,"keepsakes":2,"hunts":1,"clears":6}
+PASS seven-room Briarwood convoy 3 172.4s {"chapter":7,"wood":90,"stone":77,"food":101,"gold":68,"steel":3,"keepsakes":2,"hunts":1,"clears":7}
+PASS seven-room Briarwood convoy 4 199.8s {"chapter":7,"wood":64,"stone":51,"food":134,"gold":60,"steel":3,"keepsakes":2,"hunts":1,"clears":8}
+chapter 8 199.9s elapsed 56.0s chapter {"chapter":8,"wood":45,"stone":28,"food":140,"gold":44,"steel":2,"keepsakes":2,"hunts":1,"clears":8}
+chapter 9 215.0s elapsed 15.1s chapter {"chapter":9,"wood":76,"stone":59,"food":155,"gold":67,"steel":6,"keepsakes":2,"hunts":1,"clears":9}
+PASS dunes 237.9s
+PASS pale hunt 2 250.5s
+PASS pale hunt 3 263.5s
+chapter 10 263.9s elapsed 48.9s chapter {"chapter":10,"wood":15,"stone":28,"food":143,"gold":80,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+PASS full campaign through mobile controls offline, victory persisted 264.0s 47 dodge taps

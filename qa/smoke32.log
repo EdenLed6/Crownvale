@@ -1,0 +1,98 @@
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+PASS station and catalog pick, exact costs, persistence, tiers and invalid saves
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+PASS auto gather { checks: 248, steps: 312, routes: 687, blocked: 1 }
+Combat and vaults { checks: 684, failures: [] }
+Combat checks 74 []
+entrance {
+  visible: 0,
+  names: [ 'Salvaged planks', 'Cut stone', 'Bread basket', 'track' ],
+  treeCount: 0,
+  unseen: 0,
+  spoils: false,
+  exits: 3
+}
+{
+  models: [
+    'timber',   'masonry',
+    'bread',    'grain',
+    'crate',    'coffer',
+    'firewood', 'tablet',
+    'archive',  'ore',
+    'armory'
+  ],
+  rooms: 28,
+  stock: 48,
+  forests: 2,
+  treasuries: 4,
+  secret: 'W'
+}
+PASS physical tap, joystick, resume, discovered map, indoor loot and forest
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+1792 room views 6866 buttons checked [[568,30,[[0,"entry","N","missed doorway",1,60,23],[0,"hunt","N","missed doorway",1,60,23],[0,"cache","N","missed doorway",1,60,23]]]]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     568,
++     30,
++     [
++       [
++         0,
++         'entry',
++         'N',
++         'missed doorway',
++         1,
++         60,
++         23
++       ],
++       [
++         0,
++         'hunt',
++         'N',
++         'missed doorway',
++         1,
++         60,
++         23
++       ],
++       [
++         0,
++         'cache',
++         'N',
++         'missed doorway',
++         1,
++         60,
++         23
++       ]
++     ]
++   ]
++ ]
+- []
+
+    at .\tests\pins25.cjs:55:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      568,
+      30,
+      [
+        [ 0, 'entry', 'N', 'missed doorway', 1, 60, 23 ],
+        [ 0, 'hunt', 'N', 'missed doorway', 1, 60, 23 ],
+        [ 0, 'cache', 'N', 'missed doorway', 1, 60, 23 ]
+      ]
+    ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

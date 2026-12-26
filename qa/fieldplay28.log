@@ -1,0 +1,7 @@
+Route sagaField:0:contract:0 4062 ms
+Arrival 0 0:contract:0 Hunt the antler thief · 0/3
+Sites 0 steps 0
+Error: Field navigation stalled 0
+    at run (.\tests\fieldplay28.cjs:86:9)
+    at async .\tests\fieldplay28.cjs:93:34 []
+{"task":"Hunt the antler thief · 0/3","menu":"","x":-9.799999987783595,"z":17.157040436528504,"goal":null,"hp":148,"toast":""}

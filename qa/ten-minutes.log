@@ -1,0 +1,62 @@
+PASS offline service worker and 3D
+chapter 1 1.5s elapsed 1.5s chapter {"chapter":1,"keep":1,"buildings":6,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+PASS hunt restored
+chapter 2 18.4s elapsed 16.8s chapter {"chapter":2,"keep":1,"buildings":6,"mastered":0,"charters":0,"stars":0,"wood":54,"stone":48,"food":33,"gold":31,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+PASS seven-room Briarwood convoy 1 48.3s {"chapter":2,"keep":1,"buildings":7,"mastered":0,"charters":0,"stars":0,"wood":52,"stone":45,"food":52,"gold":28,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 3 48.6s elapsed 30.2s chapter {"chapter":3,"keep":1,"buildings":8,"mastered":0,"charters":0,"stars":0,"wood":25,"stone":30,"food":45,"gold":24,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 4 59.2s elapsed 10.6s chapter {"chapter":4,"keep":1,"buildings":8,"mastered":0,"charters":0,"stars":0,"wood":47,"stone":53,"food":51,"gold":40,"steel":4,"keepsakes":0,"hunts":0,"clears":3}
+PASS wood 72.0s
+PASS coast 88.7s
+PASS pale hunt 1 103.0s
+chapter 5 103.3s elapsed 44.2s chapter {"chapter":5,"keep":2,"buildings":9,"mastered":0,"charters":0,"stars":0,"wood":12,"stone":12,"food":48,"gold":40,"steel":0,"keepsakes":2,"hunts":1,"clears":4}
+chapter 6 114.1s elapsed 10.8s chapter {"chapter":6,"keep":2,"buildings":9,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":38,"food":56,"gold":58,"steel":3,"keepsakes":2,"hunts":1,"clears":5}
+PASS seven-room Briarwood convoy 2 142.3s {"chapter":6,"keep":2,"buildings":10,"mastered":0,"charters":1,"stars":0,"wood":64,"stone":52,"food":73,"gold":57,"steel":3,"keepsakes":2,"hunts":1,"clears":6}
+chapter 7 142.5s elapsed 28.4s chapter {"chapter":7,"keep":2,"buildings":11,"mastered":0,"charters":1,"stars":0,"wood":35,"stone":31,"food":44,"gold":49,"steel":2,"keepsakes":2,"hunts":1,"clears":6}
+PASS seven-room Briarwood convoy 3 170.9s {"chapter":7,"keep":2,"buildings":11,"mastered":0,"charters":1,"stars":0,"wood":90,"stone":77,"food":71,"gold":68,"steel":3,"keepsakes":2,"hunts":1,"clears":7}
+PASS seven-room Briarwood convoy 4 198.1s {"chapter":7,"keep":2,"buildings":11,"mastered":0,"charters":1,"stars":0,"wood":64,"stone":51,"food":92,"gold":60,"steel":3,"keepsakes":2,"hunts":1,"clears":8}
+chapter 8 198.3s elapsed 55.7s chapter {"chapter":8,"keep":2,"buildings":11,"mastered":0,"charters":1,"stars":0,"wood":45,"stone":28,"food":98,"gold":44,"steel":2,"keepsakes":2,"hunts":1,"clears":8}
+chapter 9 213.3s elapsed 15.0s chapter {"chapter":9,"keep":2,"buildings":11,"mastered":0,"charters":1,"stars":0,"wood":76,"stone":59,"food":109,"gold":67,"steel":6,"keepsakes":2,"hunts":1,"clears":9}
+PASS dunes 236.2s
+PASS pale hunt 2 248.7s
+PASS pale hunt 3 261.7s
+chapter 10 262.0s elapsed 48.7s chapter {"chapter":10,"keep":3,"buildings":11,"mastered":0,"charters":3,"stars":0,"wood":15,"stone":28,"food":87,"gold":80,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+PASS full campaign through mobile controls offline, victory persisted 262.2s 46 dodge taps
+City project 262.3s {"chapter":10,"keep":3,"buildings":11,"mastered":0,"charters":3,"stars":0,"wood":15,"stone":28,"food":87,"gold":80,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+City project 262.6s {"chapter":10,"keep":3,"buildings":12,"mastered":0,"charters":3,"stars":0,"wood":4,"stone":13,"food":79,"gold":71,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+PASS pale hunt 4 275.6s
+City project 275.9s {"chapter":10,"keep":3,"buildings":13,"mastered":0,"charters":4,"stars":0,"wood":2,"stone":3,"food":65,"gold":72,"steel":3,"keepsakes":3,"hunts":4,"clears":12}
+PASS seven-room Briarwood convoy 5 301.9s {"chapter":10,"keep":3,"buildings":13,"mastered":0,"charters":4,"stars":0,"wood":57,"stone":58,"food":92,"gold":91,"steel":4,"keepsakes":3,"hunts":4,"clears":13}
+City project 302.2s {"chapter":10,"keep":3,"buildings":14,"mastered":0,"charters":5,"stars":0,"wood":12,"stone":5,"food":62,"gold":61,"steel":2,"keepsakes":3,"hunts":4,"clears":13}
+PASS pale hunt 5 315.3s
+City project 315.7s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":7,"stars":0,"wood":5,"stone":8,"food":42,"gold":30,"steel":3,"keepsakes":3,"hunts":5,"clears":14}
+PASS seven-room Briarwood convoy 6 341.9s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":7,"stars":0,"wood":62,"stone":65,"food":69,"gold":49,"steel":4,"keepsakes":3,"hunts":5,"clears":15}
+City project 342.1s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":8,"stars":0,"wood":27,"stone":45,"food":53,"gold":41,"steel":3,"keepsakes":3,"hunts":5,"clears":15}
+City project 342.4s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":8,"stars":0,"wood":5,"stone":13,"food":37,"gold":21,"steel":1,"keepsakes":3,"hunts":5,"clears":15}
+PASS pale hunt 6 356.0s
+City project 356.3s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":8,"stars":0,"wood":8,"stone":9,"food":29,"gold":16,"steel":2,"keepsakes":3,"hunts":6,"clears":16}
+PASS pale hunt 7 370.3s
+City project 370.6s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":9,"stars":0,"wood":8,"stone":2,"food":15,"gold":2,"steel":3,"keepsakes":3,"hunts":7,"clears":17}
+PASS seven-room Briarwood convoy 7 398.5s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":9,"stars":1,"wood":95,"stone":89,"food":57,"gold":51,"steel":9,"keepsakes":3,"hunts":7,"clears":18}
+City project 398.5s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":9,"stars":1,"wood":95,"stone":89,"food":57,"gold":51,"steel":9,"keepsakes":3,"hunts":7,"clears":18}
+PASS seven-room Briarwood convoy 8 426.8s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":9,"stars":2,"wood":182,"stone":176,"food":99,"gold":100,"steel":15,"keepsakes":3,"hunts":7,"clears":19}
+City project 426.8s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":9,"stars":2,"wood":182,"stone":176,"food":99,"gold":100,"steel":15,"keepsakes":3,"hunts":7,"clears":19}
+PASS seven-room Briarwood convoy 9 457.1s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":10,"stars":3,"wood":269,"stone":263,"food":141,"gold":149,"steel":21,"keepsakes":3,"hunts":7,"clears":20}
+City project 457.1s {"chapter":10,"keep":3,"buildings":15,"mastered":0,"charters":10,"stars":3,"wood":269,"stone":263,"food":141,"gold":149,"steel":21,"keepsakes":3,"hunts":7,"clears":20}
+City project 457.3s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":24,"stone":46,"food":42,"gold":78,"steel":2,"keepsakes":3,"hunts":7,"clears":20}
+City project 457.6s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":4,"stone":19,"food":36,"gold":51,"steel":1,"keepsakes":3,"hunts":7,"clears":20}
+City project 457.9s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":3,"stone":2,"food":18,"gold":26,"steel":0,"keepsakes":3,"hunts":7,"clears":20}
+PASS pale hunt 8 471.9s
+City project 472.2s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":0,"stone":6,"food":10,"gold":50,"steel":3,"keepsakes":3,"hunts":8,"clears":21}
+PASS seven-room Briarwood convoy 10 499.1s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":57,"stone":63,"food":39,"gold":69,"steel":4,"keepsakes":3,"hunts":8,"clears":22}
+City project 499.4s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":9,"stone":13,"food":9,"gold":36,"steel":3,"keepsakes":3,"hunts":8,"clears":22}
+City project 499.8s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":5,"stone":6,"food":3,"gold":1,"steel":2,"keepsakes":3,"hunts":8,"clears":22}
+PASS pale hunt 9 514.4s
+PASS seven-room Briarwood convoy 11 541.4s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":93,"stone":94,"food":42,"gold":49,"steel":7,"keepsakes":3,"hunts":9,"clears":24}
+PASS seven-room Briarwood convoy 12 566.9s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":153,"stone":151,"food":71,"gold":68,"steel":8,"keepsakes":3,"hunts":9,"clears":25}
+City project 567.1s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":18,"stone":31,"food":59,"gold":23,"steel":5,"keepsakes":3,"hunts":9,"clears":25}
+PASS seven-room Briarwood convoy 13 594.0s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":78,"stone":88,"food":88,"gold":42,"steel":6,"keepsakes":3,"hunts":9,"clears":26}
+City project 594.2s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":6,"stone":38,"food":59,"gold":24,"steel":5,"keepsakes":3,"hunts":9,"clears":26}
+Ten-minute snapshot 601.1s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":28,"stone":48,"food":72,"gold":24,"steel":5,"keepsakes":3,"hunts":9,"clears":26}
+PASS seven-room Briarwood convoy 14 619.8s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":66,"stone":95,"food":90,"gold":43,"steel":6,"keepsakes":3,"hunts":9,"clears":27}
+City project 620.0s {"chapter":10,"keep":4,"buildings":15,"mastered":0,"charters":11,"stars":3,"wood":7,"stone":77,"food":66,"gold":43,"steel":5,"keepsakes":3,"hunts":9,"clears":27}
+PASS active ten-minute route, late milestones still ahead

@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: no star counter preview
+    at .\tests\foes14-ui.cjs:24:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

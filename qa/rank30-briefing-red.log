@@ -1,0 +1,42 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Forge a sword/. Input:
+
+'The pale king\n' +
+  '×\n' +
+  'Forge a sword and build a granary\n' +
+  'Risk 1/5\n' +
+  '4s\n' +
+  'Wolf\n' +
+  '384\n' +
+  '39\n' +
+  'Read the tracks. A brass key opens the den. Dodge when the Pale King lunges.\n' +
+  '\n' +
+  'First victory grants the Pale Fang, a permanent +4 damage.\n' +
+  '\n' +
+  'Enter the hunting groundsBack'
+
+    at [eval]:1:369 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'The pale king\n' +
+    '×\n' +
+    'Forge a sword and build a granary\n' +
+    'Risk 1/5\n' +
+    '4s\n' +
+    'Wolf\n' +
+    '384\n' +
+    '39\n' +
+    'Read the tracks. A brass key opens the den. Dodge when the Pale King lunges.\n' +
+    '\n' +
+    'First victory grants the Pale Fang, a permanent +4 damage.\n' +
+    '\n' +
+    'Enter the hunting groundsBack',
+  expected: /Forge a sword/,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

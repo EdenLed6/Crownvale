@@ -1,0 +1,61 @@
+START 12/25/2026 21:50:41
+BEGIN atlas6
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",182],["wild",74],["lands",89],["royal",15],["wild",22],["lands",39],["royal",24],["wild",28],["lands",41]]
+OK60 atlas6
+BEGIN atlas4
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 162 controls
+OK60 atlas4
+BEGIN routes43
+PASS 1,920 simulated frontier choices, all regions and objective types represented [ [ 20, 8 ], [ 20, 8 ], [ 20, 8 ], [ 20, 8 ] ]
+OK60 routes43
+BEGIN controls6
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+OK60 controls6
+BEGIN map31
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+OK60 map31
+BEGIN travel-load29
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+OK60 travel-load29
+BEGIN world27
+World checks 537 []
+OK60 world27
+BEGIN world23
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+OK60 world23
+BEGIN atlas22
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+OK60 atlas22
+BEGIN travel22
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+OK60 travel22
+BEGIN expanse23
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+OK60 expanse23
+FAILURES 

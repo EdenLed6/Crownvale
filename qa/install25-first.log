@@ -1,0 +1,14 @@
+1
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 548
+WaitTime: 562
+Complete
+    versionCode=10 minSdk=26 targetSdk=36
+    versionName=2.5
+e5aecae5aa63c20bab9e9d9721f7c1d9716a8ef20c2a5776e63ae06bc83b7d7b  /data/app/~~axUd0VRMLls3CcfwdMgYsA==/games.crownvale.realm-KmKAIi7opLEfCSYFqpQY9A==/base.apk
+E5AECAE5AA63C20BAB9E9D9721F7C1D9716A8EF20C2A5776E63AE06BC83B7D7B

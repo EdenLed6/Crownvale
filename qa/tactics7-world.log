@@ -1,0 +1,26 @@
+BEGIN expeditions6
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+OK expeditions6
+BEGIN expanse23
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+OK expanse23
+BEGIN seasons5
+page.evaluate: Error: legacy field
+    at ok (eval at evaluate (:311:30), <anonymous>:2:34)
+    at eval (eval at evaluate (:311:30), <anonymous>:29:67)
+    at eval (eval at evaluate (:311:30), <anonymous>:34:4)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (.\tests\seasons5.cjs:8:16)
+    at .\tests\seasons5.cjs:14:21 {
+  log: []
+}
+FAIL seasons5
+BEGIN access43
+PASS mobile controls, 5 layouts, text, save, audio compressor
+OK access43
+BEGIN hud32
+HUD layouts 60 []
+OK hud32

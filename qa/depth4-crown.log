@@ -1,0 +1,10 @@
+Path checks { count: 5544, steps: 160, shapes: 26, sites: 4093 }
+page.evaluate: ReferenceError: j4 is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:1)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (.\tests\depth4.cjs:9:17)
+    at .\tests\depth4.cjs:84:9 {
+  log: []
+}

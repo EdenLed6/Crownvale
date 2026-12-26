@@ -1,0 +1,26 @@
+entrance {
+  visible: 3,
+  names: [ 'wood', 'stone', 'food', 'track' ],
+  treeCount: 1,
+  unseen: 3,
+  spoils: true,
+  exits: 3
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+3 !== 0
+
+    at .\tests\doors30.cjs:25:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

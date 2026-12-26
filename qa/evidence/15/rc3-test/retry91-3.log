@@ -1,0 +1,15 @@
+
+BEGIN hero15-ui 2026-12-26T22:51:12.932Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-26T22:51:20.765Z
+
+BEGIN experience15 2026-12-26T22:51:20.765Z
+PASS save preview, licenses, undo, 12 accessible boards, health, hunt, zoom and reversible project/watch swaps
+
+PASS experience15 2026-12-26T22:51:25.754Z
+
+BEGIN world15-sagas 2026-12-26T22:51:25.754Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2026-12-26T22:51:29.024Z

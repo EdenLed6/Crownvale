@@ -1,0 +1,24 @@
+{ kept: false, protectedReset: false, reset: true, recovered: true }
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'kept',
++   'protectedReset'
++ ]
+- []
+
+    at .\tests\durable26.cjs:35:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'kept', 'protectedReset' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

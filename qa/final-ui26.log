@@ -1,0 +1,9 @@
+Run sweep25
+360 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+640 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+Run city-ui
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+Run hero-ui
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+Run sagas-ui
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports

@@ -1,0 +1,125 @@
+crownvale-77795c55edab 6996983 bytes
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 4.2 (20), target 36, no permissions, DEX, 92 matching assets.
+.\Crownvale.apk (4737138 bytes)
+Note: .\android\RealmActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: res/drawable/crown.xml
+		File: assets/THREE-LICENSE.txt
+		File: assets/archive.js
+		File: assets/art.js
+		File: assets/atlas.css
+		File: assets/atlas.js
+		File: assets/audio.js
+		File: assets/bestiary.js
+		File: assets/biomes.js
+		File: assets/boss41.css
+		File: assets/boss41.js
+		File: assets/buildings.js
+		File: assets/chambers.js
+		File: assets/charts.css
+		File: assets/charts.js
+		File: assets/cinzel-LICENSE.txt
+		File: assets/cinzel.woff2
+		File: assets/city42.css
+		File: assets/city42.js
+		File: assets/civic.js
+		File: assets/combat42.css
+		File: assets/combat42.js
+		File: assets/controls.css
+		File: assets/coronation.mp3
+		File: assets/crypt.mp3
+		File: assets/domain-ui.js
+		File: assets/dungeon.js
+		File: assets/endings.css
+		File: assets/endings.js
+		File: assets/expanse.js
+		File: assets/ferry.mp3
+		File: assets/game.css
+		File: assets/game.js
+		File: assets/game.webmanifest
+		File: assets/gather.js
+		File: assets/gear4.css
+		File: assets/gear4.js
+		File: assets/glade.mp3
+		File: assets/guide.js
+		File: assets/hall.css
+		File: assets/hall.js
+		File: assets/hero.css
+		File: assets/hero.js
+		File: assets/horizon.js
+		File: assets/hunt.js
+		File: assets/icon.png
+		File: assets/index.html
+		File: assets/jobs41.css
+		File: assets/jobs41.js
+		File: assets/journey41.css
+		File: assets/journey41.js
+		File: assets/lament.mp3
+		File: assets/landmarks.js
+		File: assets/lands42.css
+		File: assets/lands42.js
+		File: assets/legends.js
+		File: assets/locks.css
+		File: assets/marches.js
+		File: assets/metal.mp3
+		File: assets/mobile4.css
+		File: assets/nunito-LICENSE.txt
+		File: assets/nunito.woff2
+		File: assets/panorama.js
+		File: assets/path42.css
+		File: assets/path42.js
+		File: assets/peril.mp3
+		File: assets/progress.js
+		File: assets/puzzles.css
+		File: assets/puzzles.js
+		File: assets/quests4.js
+		File: assets/realm.css
+		File: assets/realm.js
+		File: assets/roaming.css
+		File: assets/rules.js
+		File: assets/sagas.css
+		File: assets/sagas.js
+		File: assets/sites41.js
+		File: assets/skirmish.mp3
+		File: assets/small.png
+		File: assets/splash.webp
+		File: assets/sw.js
+		File: assets/three.min.js
+		File: assets/tide.mp3
+		File: assets/town.css
+		File: assets/town.js
+		File: assets/travel.css
+		File: assets/travel.js
+		File: assets/triumph.mp3
+		File: assets/valley.mp3
+		File: assets/vaults.js
+		File: assets/warden.mp3
+		File: assets/wild.js
+		File: assets/world.js
+		File: dex/classes.dex
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verified signature, launcher and zip alignment.
+Verified version 4.2 (20), target 36, no permissions, DEX, 92 matching assets.
+.\release\android\Crownvale-unsigned.aab (4677121 bytes)

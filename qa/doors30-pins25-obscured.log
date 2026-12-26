@@ -1,0 +1,73 @@
+1792 room views 6828 buttons checked [[640,60,[[0,"entry",1.68,"door:W","status",74,70],[0,"entry","W","door visibility",1.68,98.37808219178079,93.19567695840317],[0,"hunt",1.68,"door:W","status",74,70]]]]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     640,
++     60,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'door:W',
++         'status',
++         74,
++         70
++       ],
++       [
++         0,
++         'entry',
++         'W',
++         'door visibility',
++         1.68,
++         98.37808219178079,
++         93.19567695840317
++       ],
++       [
++         0,
++         'hunt',
++         1.68,
++         'door:W',
++         'status',
++         74,
++         70
++       ]
++     ]
++   ]
++ ]
+- []
+
+    at .\tests\pins25.cjs:55:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      640,
+      60,
+      [
+        [ 0, 'entry', 1.68, 'door:W', 'status', 74, 70 ],
+        [
+          0,
+          'entry',
+          'W',
+          'door visibility',
+          1.68,
+          98.37808219178079,
+          93.19567695840317
+        ],
+        [ 0, 'hunt', 1.68, 'door:W', 'status', 74, 70 ]
+      ]
+    ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,23 @@
+{
+  "text": "‹\nHero\n×\nWeapon · Empty\nExpedition loot or Craft · Arms",
+  "rect": [
+    172,
+    172
+  ],
+  "buttons": [
+    [
+      "hr:back",
+      44,
+      44,
+      314,
+      "Back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      312,
+      "Close"
+    ]
+  ]
+}

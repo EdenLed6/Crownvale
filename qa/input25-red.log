@@ -1,0 +1,40 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Second thumb drink failed while steering',
++   'Second thumb dodge failed while steering',
++   'Off-button release consumed potion or previous dose failed',
++   'Primary tap following multitouch failed or doubled',
++   'Distant pointerup without move triggers walk',
++   'Walking toward completed objective',
++   'Old walk resumed after opening map',
++   'Cancel reset skips settings',
++   'Reset retains previous data'
++ ]
+- []
+
+    at .\tests\input25.cjs:44:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Second thumb drink failed while steering',
+    'Second thumb dodge failed while steering',
+    'Off-button release consumed potion or previous dose failed',
+    'Primary tap following multitouch failed or doubled',
+    'Distant pointerup without move triggers walk',
+    'Walking toward completed objective',
+    'Old walk resumed after opening map',
+    'Cancel reset skips settings',
+    'Reset retains previous data'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

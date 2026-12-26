@@ -1,0 +1,31 @@
+BEGIN fieldguide4
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+OK4 fieldguide4
+BEGIN guide31
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+OK4 guide31
+BEGIN map31
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+OK4 map31
+BEGIN atlas4
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 162 controls
+OK4 atlas4
+BEGIN briefs25
+320 {"count":768,"buttons":4791,"failures":0,"examples":[]}
+568 {"count":768,"buttons":4791,"failures":0,"examples":[]}
+OK4 briefs25
+BEGIN craft31
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+OK4 craft31
+BEGIN management24
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+OK4 management24
+BEGIN gear4
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+OK4 gear4
+BEGIN mirror4
+PASS cold blank readback recovered and ordinary hero rendered
+OK4 mirror4
+BEGIN resume22
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+OK4 resume22

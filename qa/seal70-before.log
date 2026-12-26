@@ -1,0 +1,9 @@
+page.evaluate: Error: first seal before any sea law must survive a save
+    at check (eval at evaluate (:311:30), <anonymous>:2:36)
+    at exercise7 (eval at evaluate (:311:30), <anonymous>:41:2)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (.\tests\dominions7.cjs:108:17)
+    at .\tests\dominions7.cjs:110:21 {
+  log: []
+}

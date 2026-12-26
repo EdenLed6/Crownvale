@@ -1,0 +1,121 @@
+{
+  "text": "Research\n×\nHusbandry\nMasonry\nTrade\nWarcraft\nPathfinding\nMysticism\nOR\nOR\nOR\nOR\nSeed bank\nBee yards\nRotations\nFurrows\nGrafting\nTrail bread 1\n+\n−\n1 / 20\nRotations\nPin\n+1 food per saga win\nFewer coins · Either path works\nBriarwood · Stores\nSkip the camp blessing · +6 food on clear\nInsight 129 / 6\nCoins 513 / 7\nHighkeep 2",
+  "rect": [
+    741,
+    741
+  ],
+  "buttons": [
+    [
+      "close",
+      48,
+      48,
+      21,
+      "Close"
+    ],
+    [
+      "learn:0",
+      103,
+      48,
+      79,
+      "Husbandry · 1 of 20"
+    ],
+    [
+      "learn:1",
+      103,
+      48,
+      79,
+      "Masonry · 0 of 20"
+    ],
+    [
+      "learn:2",
+      103,
+      48,
+      79,
+      "Trade · 0 of 20"
+    ],
+    [
+      "learn:3",
+      103,
+      48,
+      131,
+      "Warcraft · 0 of 20"
+    ],
+    [
+      "learn:4",
+      103,
+      48,
+      131,
+      "Pathfinding · 0 of 20"
+    ],
+    [
+      "learn:5",
+      103,
+      48,
+      131,
+      "Mysticism · 0 of 20"
+    ],
+    [
+      "study:0",
+      130,
+      55,
+      202,
+      "Seed bank · Discovered"
+    ],
+    [
+      "study:1",
+      130,
+      55,
+      277,
+      "Bee yards · Ready"
+    ],
+    [
+      "study:2",
+      130,
+      55,
+      277,
+      "Rotations · Highkeep 2"
+    ],
+    [
+      "study:3",
+      130,
+      55,
+      352,
+      "Furrows · Bee yards or Rotations first"
+    ],
+    [
+      "study:4",
+      160,
+      55,
+      428,
+      "Grafting · Trail bread 1 · Furrows first"
+    ],
+    [
+      "studyZoom:1",
+      48,
+      48,
+      466,
+      "Zoom in"
+    ],
+    [
+      "studyZoom:-1",
+      48,
+      48,
+      466,
+      "Zoom out"
+    ],
+    [
+      "studyZoom:0",
+      48,
+      48,
+      466,
+      "Center selection"
+    ],
+    [
+      "pinStudy:2",
+      64,
+      48,
+      526,
+      "Pin this goal"
+    ]
+  ]
+}

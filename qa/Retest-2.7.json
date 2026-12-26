@@ -1,0 +1,7389 @@
+[
+ {
+  "file": "web/archive.js",
+  "l": 3,
+  "c": 48,
+  "line": 3,
+  "col": 48,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "throw Error('Invalid size');"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 5,
+  "c": 110,
+  "line": 5,
+  "col": 110,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "throw Error('Invalid characters');"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 21,
+  "c": 18,
+  "line": 23,
+  "col": 18,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "throw Error('Migration failed');"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 36,
+  "c": 13,
+  "line": 38,
+  "col": 13,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "console.warn('Save recovery',path,err.message)}"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 78,
+  "c": 2,
+  "line": 90,
+  "col": 2,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "const box=$('saveText');box.focus();box.select();"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 78,
+  "c": 26,
+  "line": 90,
+  "col": 26,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "box.focus();box.select();"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 78,
+  "c": 38,
+  "line": 90,
+  "col": 38,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "box.select();"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 79,
+  "c": 2,
+  "line": 91,
+  "col": 2,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "const ok=document.execCommand('copy');toast(ok?'Save code copied':'Long press the selected text and copy');break;"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 79,
+  "c": 40,
+  "line": 91,
+  "col": 40,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "toast(ok?'Save code copied':'Long press the selected text and copy');break;"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 79,
+  "c": 109,
+  "line": 91,
+  "col": 109,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 86,
+  "c": 14,
+  "line": 98,
+  "col": 14,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "loadedVale=null;toast('Invalid or unavailable save. Town unchanged.')}"
+ },
+ {
+  "file": "web/archive.js",
+  "l": 86,
+  "c": 30,
+  "line": 98,
+  "col": 30,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "toast('Invalid or unavailable save. Town unchanged.')}"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 46,
+  "c": 79,
+  "line": 46,
+  "col": 79,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 49,
+  "c": 7,
+  "line": 49,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "a.offset[0]+=dx;a.offset[1]+=dy}"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 49,
+  "c": 23,
+  "line": 49,
+  "col": 23,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "a.offset[1]+=dy}"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 53,
+  "c": 33,
+  "line": 53,
+  "col": 33,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "e.stopPropagation();a.panning=false}else if(e.target===field)dismissWorldSheet()};"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 53,
+  "c": 53,
+  "line": 53,
+  "col": 53,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "a.panning=false}else if(e.target===field)dismissWorldSheet()};"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 53,
+  "c": 94,
+  "line": 53,
+  "col": 94,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "dismissWorldSheet()};"
+ },
+ {
+  "file": "web/atlas.js",
+  "l": 72,
+  "c": 12,
+  "line": 72,
+  "col": 12,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/audio.js",
+  "l": 56,
+  "c": 72,
+  "line": 56,
+  "col": 72,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 128,
+  "c": 18,
+  "line": 128,
+  "col": 18,
+  "ran": [
+   "edges27",
+   "hero27"
+  ],
+  "snippet": "return Math.hypot(j.x-b.aimX,j.z-b.aimZ)<=width;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 130,
+  "c": 2,
+  "line": 130,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const sn=Math.sin(n.face),cs=Math.cos(n.face),along=dx*sn+dz*cs;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 131,
+  "c": 2,
+  "line": 131,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return along>=0&&along<=n.range&&Math.abs(dx*cs-dz*sn)<=width;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 134,
+  "c": 14,
+  "line": 134,
+  "col": 14,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 135,
+  "c": 18,
+  "line": 135,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return d>=width;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 140,
+  "c": 66,
+  "line": 140,
+  "col": 66,
+  "ran": [
+   "edges27",
+   "hero27"
+  ],
+  "snippet": "q.beast.alarm=4;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 148,
+  "c": 51,
+  "line": 148,
+  "col": 51,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=.68;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 149,
+  "c": 32,
+  "line": 149,
+  "col": 32,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1.41;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 180,
+  "c": 36,
+  "line": 180,
+  "col": 36,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "moveTo(j,j.x-n.x,j.z-n.z,2.46);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 181,
+  "c": 18,
+  "line": 181,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "moveTo(j,n.x-j.x,n.z-j.z,1.81);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 182,
+  "c": 18,
+  "line": 182,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.cool=Math.max(j.cool,.92);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 183,
+  "c": 18,
+  "line": 183,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.roll=Math.max(j.roll,.59);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 185,
+  "c": 18,
+  "line": 185,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.counter=0;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 189,
+  "c": 2,
+  "line": 189,
+  "col": 2,
+  "ran": [
+   "edges27",
+   "hero27"
+  ],
+  "snippet": "b.lunge=.29;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 190,
+  "c": 2,
+  "line": 190,
+  "col": 2,
+  "ran": [
+   "edges27",
+   "hero27"
+  ],
+  "snippet": "b.toX=b.code==='C'?n.x+Math.sin(n.face)*n.range:b.aimX;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 191,
+  "c": 2,
+  "line": 191,
+  "col": 2,
+  "ran": [
+   "edges27",
+   "hero27"
+  ],
+  "snippet": "b.toZ=b.code==='C'?n.z+Math.cos(n.face)*n.range:b.aimZ;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 192,
+  "c": 2,
+  "line": 192,
+  "col": 2,
+  "ran": [
+   "edges27",
+   "hero27"
+  ],
+  "snippet": "b.jumping=b.code==='J';"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 196,
+  "c": 49,
+  "line": 196,
+  "col": 49,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.open=n.rest;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 456,
+  "c": 25,
+  "line": 456,
+  "col": 25,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "obj.position.y+=.868*Math.sin(Math.PI*b.lunge/.29);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 457,
+  "c": 38,
+  "line": 457,
+  "col": 38,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "obj.position.y-=.244;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 471,
+  "c": 18,
+  "line": 471,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 476,
+  "c": 2,
+  "line": 476,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const p=1-n.swing*4,d=Math.hypot(b.aimX-n.x,b.aimZ-n.z);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 477,
+  "c": 2,
+  "line": 477,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "u.fx.position.y=u.hy*(1-p)+Math.sin(Math.PI*p)*.75;"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 478,
+  "c": 2,
+  "line": 478,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "u.fx.position.z=d*p/obj.scale.z;u.fx.scale.setScalar(.79);"
+ },
+ {
+  "file": "web/bestiary.js",
+  "l": 478,
+  "c": 34,
+  "line": 478,
+  "col": 34,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "u.fx.scale.setScalar(.79);"
+ },
+ {
+  "file": "web/biomes.js",
+  "l": 587,
+  "c": 4,
+  "line": 587,
+  "col": 4,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "raft.position.set(j.x,.018+.013*Math.sin(t*3.338),j.z);"
+ },
+ {
+  "file": "web/biomes.js",
+  "l": 588,
+  "c": 4,
+  "line": 588,
+  "col": 4,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "raft.rotation.y=j.face||0;raft.rotation.z=.031*Math.sin(t*2.32);"
+ },
+ {
+  "file": "web/biomes.js",
+  "l": 588,
+  "c": 30,
+  "line": 588,
+  "col": 30,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "raft.rotation.z=.031*Math.sin(t*2.32);"
+ },
+ {
+  "file": "web/buildings.js",
+  "l": 1093,
+  "c": 6,
+  "line": 1093,
+  "col": 6,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "prism(face,trim,.073,.073,[[-.336,.178],[-.295,-.452],[.318,-.452],[.336,.178]]);"
+ },
+ {
+  "file": "web/buildings.js",
+  "l": 1094,
+  "c": 6,
+  "line": 1094,
+  "col": 6,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "drum(face,gold,0,-.116,.147,.233,.063,1,10).rotation.x=PI/2;"
+ },
+ {
+  "file": "web/buildings.js",
+  "l": 1095,
+  "c": 6,
+  "line": 1095,
+  "col": 6,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "box(face,pine,0,-.116,.188,.198,.198,.034,PI/4);"
+ },
+ {
+  "file": "web/chambers.js",
+  "l": 26,
+  "c": 88,
+  "line": 26,
+  "col": 88,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/civic.js",
+  "l": 24,
+  "c": 81,
+  "line": 24,
+  "col": 81,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/civic.js",
+  "l": 107,
+  "c": 73,
+  "line": 97,
+  "col": 72,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/civic.js",
+  "l": 242,
+  "c": 34,
+  "line": 242,
+  "col": 34,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return null;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 55,
+  "c": 31,
+  "line": 55,
+  "col": 31,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return true;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 61,
+  "c": 2,
+  "line": 61,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "const site=op==='pinSite',target=(site?'b:':'r:')+i;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 62,
+  "c": 2,
+  "line": 62,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if((site&&(!b||b.l>=12))||(!site&&(!studies[i]||d.known.includes(i))))break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 62,
+  "c": 72,
+  "line": 62,
+  "col": 72,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 63,
+  "c": 2,
+  "line": 63,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(s.targetPlan===target)delete s.targetPlan;else s.targetPlan=target;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 63,
+  "c": 27,
+  "line": 63,
+  "col": 27,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "delete s.targetPlan;else s.targetPlan=target;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 63,
+  "c": 52,
+  "line": 63,
+  "col": 52,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "s.targetPlan=target;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 64,
+  "c": 2,
+  "line": 64,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "save();screen();"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 64,
+  "c": 9,
+  "line": 64,
+  "col": 9,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "screen();"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 65,
+  "c": 2,
+  "line": 65,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(site)management(i);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 65,
+  "c": 10,
+  "line": 65,
+  "col": 10,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "management(i);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 66,
+  "c": 7,
+  "line": 66,
+  "col": 7,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "researchHall(studies[i].branch,'',i);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 67,
+  "c": 2,
+  "line": 67,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 70,
+  "c": 18,
+  "line": 70,
+  "col": 18,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "upgrades(index);break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 70,
+  "c": 34,
+  "line": 70,
+  "col": 34,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 71,
+  "c": 14,
+  "line": 71,
+  "col": 14,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "researchHall(i||0);break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 71,
+  "c": 33,
+  "line": 71,
+  "col": 33,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 74,
+  "c": 13,
+  "line": 74,
+  "col": 13,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "works();break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 74,
+  "c": 21,
+  "line": 74,
+  "col": 21,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 14,
+  "line": 76,
+  "col": 14,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(refine(s,i)){recordDeed(s,'Refined '+i+' ingots');save();screen();smithy();toast('+'+i+' ingots')}break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 30,
+  "line": 76,
+  "col": 30,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "recordDeed(s,'Refined '+i+' ingots');save();screen();smithy();toast('+'+i+' ingots')}break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 67,
+  "line": 76,
+  "col": 67,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "save();screen();smithy();toast('+'+i+' ingots')}break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 74,
+  "line": 76,
+  "col": 74,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "screen();smithy();toast('+'+i+' ingots')}break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 83,
+  "line": 76,
+  "col": 83,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "smithy();toast('+'+i+' ingots')}break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 92,
+  "line": 76,
+  "col": 92,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "toast('+'+i+' ingots')}break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 76,
+  "c": 115,
+  "line": 76,
+  "col": 115,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 81,
+  "c": 14,
+  "line": 81,
+  "col": 14,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "rankBook(i);break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 81,
+  "c": 26,
+  "line": 81,
+  "col": 26,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 83,
+  "c": 71,
+  "line": 83,
+  "col": 71,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 84,
+  "c": 34,
+  "line": 84,
+  "col": 34,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "toast('Need 20 coins to switch');break}"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 84,
+  "c": 67,
+  "line": 84,
+  "col": 67,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break}"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 90,
+  "c": 2,
+  "line": 90,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(i>0&&b&&sumCount(s,b.t)>1){"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 91,
+  "c": 3,
+  "line": 91,
+  "col": 3,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 91,
+  "c": 60,
+  "line": 91,
+  "col": 60,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "toast('Reassign workers first');break}"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 91,
+  "c": 92,
+  "line": 91,
+  "col": 92,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break}"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 92,
+  "c": 3,
+  "line": 92,
+  "col": 3,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(s.targetPlan?.startsWith('b:')){"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 93,
+  "c": 4,
+  "line": 93,
+  "col": 4,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "const pin=Number(s.targetPlan.slice(2));"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 94,
+  "c": 4,
+  "line": 94,
+  "col": 4,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(pin===i)delete s.targetPlan;else if(pin>i)s.targetPlan='b:'+(pin-1);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 94,
+  "c": 15,
+  "line": 94,
+  "col": 15,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "delete s.targetPlan;else if(pin>i)s.targetPlan='b:'+(pin-1);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 94,
+  "c": 40,
+  "line": 94,
+  "col": 40,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(pin>i)s.targetPlan='b:'+(pin-1);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 94,
+  "c": 49,
+  "line": 94,
+  "col": 49,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "s.targetPlan='b:'+(pin-1);"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 96,
+  "c": 3,
+  "line": 96,
+  "col": 3,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "s.town.splice(i,1);refresh();"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 96,
+  "c": 22,
+  "line": 96,
+  "col": 22,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "refresh();"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 97,
+  "c": 3,
+  "line": 97,
+  "col": 3,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 98,
+  "c": 17,
+  "line": 98,
+  "col": 17,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "catalog(index);break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 98,
+  "c": 32,
+  "line": 98,
+  "col": 32,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 100,
+  "c": 2,
+  "line": 100,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "const buy=op==='bulkBuy';"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 2,
+  "line": 101,
+  "col": 2,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(lvl(s,'market')&&goods.slice(0,3).includes(index)&&pay(s,buy?{gold:25}:{[index]:50})){give(s,buy?{[index]:50}:{gold:15});save();screen();market()}else toast('Insufficient supplies');break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 91,
+  "line": 101,
+  "col": 91,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "give(s,buy?{[index]:50}:{gold:15});save();screen();market()}else toast('Insufficient supplies');break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 126,
+  "line": 101,
+  "col": 126,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "save();screen();market()}else toast('Insufficient supplies');break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 133,
+  "line": 101,
+  "col": 133,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "screen();market()}else toast('Insufficient supplies');break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 142,
+  "line": 101,
+  "col": 142,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "market()}else toast('Insufficient supplies');break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 156,
+  "line": 101,
+  "col": 156,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "toast('Insufficient supplies');break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 101,
+  "c": 187,
+  "line": 101,
+  "col": 187,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 117,
+  "c": 37,
+  "line": 117,
+  "col": 37,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "closePanel();return;"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 128,
+  "c": 10,
+  "line": 128,
+  "col": 10,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "paneHistory.pop();"
+ },
+ {
+  "file": "web/domain-ui.js",
+  "l": 131,
+  "c": 60,
+  "line": 131,
+  "col": 60,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "paneHistory.shift();"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 21,
+  "c": 104,
+  "line": 21,
+  "col": 104,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 64,
+  "c": 8,
+  "line": 64,
+  "col": 8,
+  "ran": [
+   "hero27",
+   "play27"
+  ],
+  "snippet": "return 'No passage';"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 72,
+  "c": 38,
+  "line": 72,
+  "col": 38,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return 'Read the tracks in the entrance';"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 77,
+  "c": 39,
+  "line": 77,
+  "col": 39,
+  "ran": [
+   "hero27",
+   "play27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 84,
+  "c": 28,
+  "line": 84,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "sagaArrival(j);"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 118,
+  "c": 11,
+  "line": 118,
+  "col": 11,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return 0;"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 134,
+  "c": 19,
+  "line": 134,
+  "col": 19,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.hp=health(s);"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 135,
+  "c": 33,
+  "line": 135,
+  "col": 33,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.hp=Math.min(health(s),j.hp+Math.ceil(health(s)/4));"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 137,
+  "c": 28,
+  "line": 137,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "finishRoom(s);"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 143,
+  "c": 18,
+  "line": 143,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "s.steel+=2;j.steelEarned+=2}"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 143,
+  "c": 29,
+  "line": 143,
+  "col": 29,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.steelEarned+=2}"
+ },
+ {
+  "file": "web/dungeon.js",
+  "l": 150,
+  "c": 15,
+  "line": 150,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return convoy(s);"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 83,
+  "c": 32,
+  "line": 83,
+  "col": 32,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return spot(Math.max(0,lo-.06),Math.min(1,hi+.06),spacing-1);"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 150,
+  "c": 37,
+  "line": 151,
+  "col": 37,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 166,
+  "c": 26,
+  "line": 167,
+  "col": 26,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "goal=null;return}"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 166,
+  "c": 36,
+  "line": 167,
+  "col": 36,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return}"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 178,
+  "c": 17,
+  "line": 179,
+  "col": 17,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "goal=null;return}"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 178,
+  "c": 27,
+  "line": 179,
+  "col": 27,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return}"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 247,
+  "c": 15,
+  "line": 248,
+  "col": 15,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return action('leave');"
+ },
+ {
+  "file": "web/expanse.js",
+  "l": 251,
+  "c": 13,
+  "line": 252,
+  "col": 13,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 7,
+  "c": 12,
+  "line": 7,
+  "col": 28,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "storageOK=false;console.error(err);return fresh()}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 7,
+  "c": 28,
+  "line": 7,
+  "col": 44,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "console.error(err);return fresh()}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 7,
+  "c": 47,
+  "line": 7,
+  "col": 63,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "return fresh()}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 59,
+  "c": 12,
+  "line": 60,
+  "col": 12,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "hud.innerHTML=streetHUD()}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 185,
+  "c": 65,
+  "line": 186,
+  "col": 65,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "delete state.vault;goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 203,
+  "c": 64,
+  "line": 204,
+  "col": 64,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return buildingOffer(t);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 3,
+  "line": 212,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "search:for(const r of [12,22,34])for(let z=-r;z<=r;z+=.5)for(let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 10,
+  "line": 212,
+  "col": 10,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "for(const r of [12,22,34])for(let z=-r;z<=r;z+=.5)for(let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 14,
+  "line": 212,
+  "col": 14,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const r of [12,22,34])for(let z=-r;z<=r;z+=.5)for(let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 36,
+  "line": 212,
+  "col": 36,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "for(let z=-r;z<=r;z+=.5)for(let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 40,
+  "line": 212,
+  "col": 40,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "let z=-r;z<=r;z+=.5)for(let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 60,
+  "line": 212,
+  "col": 60,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "for(let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 64,
+  "line": 212,
+  "col": 64,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "let x=-r;x<=r;x+=.5)if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 84,
+  "line": 212,
+  "col": 84,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(!plot(state,x,z)){valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 105,
+  "line": 212,
+  "col": 105,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "valid=[x,z];break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 211,
+  "c": 117,
+  "line": 212,
+  "col": 117,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "break search}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 213,
+  "c": 12,
+  "line": 214,
+  "col": 12,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return estates();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 239,
+  "c": 10,
+  "line": 240,
+  "col": 10,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "recenter();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 269,
+  "c": 4,
+  "line": 270,
+  "col": 4,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "recenter();refresh();return toast('Reset complete. Old backups could not be erased.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 269,
+  "c": 15,
+  "line": 270,
+  "col": 15,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "refresh();return toast('Reset complete. Old backups could not be erased.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 269,
+  "c": 25,
+  "line": 270,
+  "col": 25,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "return toast('Reset complete. Old backups could not be erased.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 279,
+  "c": 18,
+  "line": 280,
+  "col": 18,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return ninePanel(true);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 280,
+  "c": 19,
+  "line": 281,
+  "col": 19,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "s.tiles=[...fixedTablets];selected=1;save();return ninePanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 280,
+  "c": 45,
+  "line": 281,
+  "col": 45,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "selected=1;save();return ninePanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 280,
+  "c": 56,
+  "line": 281,
+  "col": 56,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "save();return ninePanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 280,
+  "c": 63,
+  "line": 281,
+  "col": 63,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return ninePanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 283,
+  "c": 19,
+  "line": 284,
+  "col": 19,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(winNine(s)){fanfare();save();screen();return ninePanel()}return toast('Some lines still do not total 15.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 283,
+  "c": 34,
+  "line": 284,
+  "col": 34,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "fanfare();save();screen();return ninePanel()}return toast('Some lines still do not total 15.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 283,
+  "c": 44,
+  "line": 284,
+  "col": 44,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "save();screen();return ninePanel()}return toast('Some lines still do not total 15.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 283,
+  "c": 51,
+  "line": 284,
+  "col": 51,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "screen();return ninePanel()}return toast('Some lines still do not total 15.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 283,
+  "c": 60,
+  "line": 284,
+  "col": 60,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return ninePanel()}return toast('Some lines still do not total 15.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 283,
+  "c": 79,
+  "line": 284,
+  "col": 79,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('Some lines still do not total 15.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 284,
+  "c": 15,
+  "line": 285,
+  "col": 15,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return buildPanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 288,
+  "c": 15,
+  "line": 290,
+  "col": 15,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return smithy();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 289,
+  "c": 16,
+  "line": 291,
+  "col": 16,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return market();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 291,
+  "c": 15,
+  "line": 293,
+  "col": 15,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return smithy();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 298,
+  "c": 19,
+  "line": 300,
+  "col": 19,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return oathBrief(i);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 299,
+  "c": 15,
+  "line": 301,
+  "col": 15,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(swear(s,i))startRoad();return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 299,
+  "c": 29,
+  "line": 301,
+  "col": 29,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "startRoad();return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 299,
+  "c": 41,
+  "line": 301,
+  "col": 41,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 303,
+  "c": 18,
+  "line": 305,
+  "col": 18,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "j.code=[];save();return alignPanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 303,
+  "c": 28,
+  "line": 305,
+  "col": 28,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "save();return alignPanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 303,
+  "c": 35,
+  "line": 305,
+  "col": 35,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return alignPanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 304,
+  "c": 56,
+  "line": 306,
+  "col": 56,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('The rings grind to a halt. Check the clues.');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 313,
+  "c": 35,
+  "line": 315,
+  "col": 35,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('The empty flask · No tonics');if(tonic(s)){tone(792,.27);save();fieldHUD()}else toast(s.potion?'Already at full health':'Brew at the Alchemist');return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 313,
+  "c": 129,
+  "line": 315,
+  "col": 129,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "toast(s.potion?'Already at full health':'Brew at the Alchemist');return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 316,
+  "c": 14,
+  "line": 318,
+  "col": 14,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return plan(s.town[i].t,i);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 317,
+  "c": 20,
+  "line": 319,
+  "col": 20,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "placement.turn=(placement.turn+1)%4;preview.children[0].rotation.y=placement.turn*PI/2;return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 317,
+  "c": 56,
+  "line": 319,
+  "col": 56,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "preview.children[0].rotation.y=placement.turn*PI/2;return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 317,
+  "c": 107,
+  "line": 319,
+  "col": 107,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 318,
+  "c": 16,
+  "line": 320,
+  "col": 16,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "leavePlan();streetScene();screen();return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 318,
+  "c": 28,
+  "line": 320,
+  "col": 28,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "streetScene();screen();return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 318,
+  "c": 42,
+  "line": 320,
+  "col": 42,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "screen();return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 318,
+  "c": 51,
+  "line": 320,
+  "col": 51,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 321,
+  "c": 32,
+  "line": 323,
+  "col": 32,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('Cannot build here');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 326,
+  "c": 20,
+  "line": 328,
+  "col": 20,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('Check the upgrade requirements');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 328,
+  "c": 18,
+  "line": 330,
+  "col": 18,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(passJudgment(s,arg)){save();screen();questPanel();fanfare()}return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 328,
+  "c": 42,
+  "line": 330,
+  "col": 42,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "save();screen();questPanel();fanfare()}return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 328,
+  "c": 49,
+  "line": 330,
+  "col": 49,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "screen();questPanel();fanfare()}return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 328,
+  "c": 58,
+  "line": 330,
+  "col": 58,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "questPanel();fanfare()}return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 328,
+  "c": 71,
+  "line": 330,
+  "col": 71,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "fanfare()}return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 328,
+  "c": 81,
+  "line": 330,
+  "col": 81,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 337,
+  "c": 3,
+  "line": 339,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const b=s.town[i],n=collect(s,i);if(!n)return inspect(i);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 337,
+  "c": 36,
+  "line": 339,
+  "col": 36,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(!n)return inspect(i);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 337,
+  "c": 42,
+  "line": 339,
+  "col": 42,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return inspect(i);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 3,
+  "line": 340,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "screen();save();tone(890,.16);if(!modal.hidden)return management(i);pop(b,'+'+n+' '+yields[b.t]);return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 12,
+  "line": 340,
+  "col": 12,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "save();tone(890,.16);if(!modal.hidden)return management(i);pop(b,'+'+n+' '+yields[b.t]);return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 19,
+  "line": 340,
+  "col": 19,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "tone(890,.16);if(!modal.hidden)return management(i);pop(b,'+'+n+' '+yields[b.t]);return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 33,
+  "line": 340,
+  "col": 33,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(!modal.hidden)return management(i);pop(b,'+'+n+' '+yields[b.t]);return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 50,
+  "line": 340,
+  "col": 50,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return management(i);pop(b,'+'+n+' '+yields[b.t]);return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 71,
+  "line": 340,
+  "col": 71,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "pop(b,'+'+n+' '+yields[b.t]);return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 338,
+  "c": 100,
+  "line": 340,
+  "col": 100,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 341,
+  "c": 67,
+  "line": 343,
+  "col": 67,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 343,
+  "c": 41,
+  "line": 345,
+  "col": 41,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('Not enough '+(buying?'gold':arg));"
+ },
+ {
+  "file": "web/game.js",
+  "l": 347,
+  "c": 20,
+  "line": 349,
+  "col": 20,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('Check workshop and supplies');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 350,
+  "c": 15,
+  "line": 352,
+  "col": 15,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return briefing(i);"
+ },
+ {
+  "file": "web/game.js",
+  "l": 351,
+  "c": 18,
+  "line": 353,
+  "col": 18,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return trainingPanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 353,
+  "c": 20,
+  "line": 355,
+  "col": 20,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('Need '+(shortages(tuition(s,arg))||'a training point'));"
+ },
+ {
+  "file": "web/game.js",
+  "l": 357,
+  "c": 3,
+  "line": 359,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(trialStart(s,i))startRoad();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 357,
+  "c": 22,
+  "line": 359,
+  "col": 22,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "startRoad();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 358,
+  "c": 3,
+  "line": 360,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 375,
+  "c": 10,
+  "line": 377,
+  "col": 10,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 381,
+  "c": 80,
+  "line": 383,
+  "col": 80,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 395,
+  "c": 8,
+  "line": 397,
+  "col": 8,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const t=nextTarget(j);if(t)approach(t);else toast('Area cleared. Return to town.');return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 395,
+  "c": 30,
+  "line": 397,
+  "col": 30,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(t)approach(t);else toast('Area cleared. Return to town.');return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 395,
+  "c": 35,
+  "line": 397,
+  "col": 35,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "approach(t);else toast('Area cleared. Return to town.');return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 395,
+  "c": 52,
+  "line": 397,
+  "col": 52,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "toast('Area cleared. Return to town.');return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 395,
+  "c": 91,
+  "line": 397,
+  "col": 91,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 403,
+  "c": 43,
+  "line": 405,
+  "col": 43,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast('The empty flask · No blessings');campPanel()}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 406,
+  "c": 33,
+  "line": 408,
+  "col": 33,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 439,
+  "c": 31,
+  "line": 441,
+  "col": 31,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 442,
+  "c": 26,
+  "line": 444,
+  "col": 26,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "closePanel();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 446,
+  "c": 55,
+  "line": 448,
+  "col": 55,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "dismissWorldSheet();return true}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 446,
+  "c": 75,
+  "line": 448,
+  "col": 75,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return true}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 450,
+  "c": 20,
+  "line": 452,
+  "col": 20,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "action('lookDone');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 451,
+  "c": 15,
+  "line": 453,
+  "col": 15,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "action('cancelStreets');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 452,
+  "c": 19,
+  "line": 454,
+  "col": 19,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "action('cancel');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 454,
+  "c": 6,
+  "line": 456,
+  "col": 6,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "if(state.journey)status();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 454,
+  "c": 23,
+  "line": 456,
+  "col": 23,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "status();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 455,
+  "c": 6,
+  "line": 457,
+  "col": 6,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 466,
+  "c": 54,
+  "line": 468,
+  "col": 54,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 471,
+  "c": 17,
+  "line": 473,
+  "col": 17,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 476,
+  "c": 47,
+  "line": 478,
+  "col": 47,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 484,
+  "c": 47,
+  "line": 486,
+  "col": 47,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "steering(e)};"
+ },
+ {
+  "file": "web/game.js",
+  "l": 492,
+  "c": 42,
+  "line": 494,
+  "col": 42,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "consumedStrike=false;return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 492,
+  "c": 63,
+  "line": 494,
+  "col": 63,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 501,
+  "c": 85,
+  "line": 507,
+  "col": 85,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 512,
+  "c": 1,
+  "line": 518,
+  "col": 1,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "if(Math.hypot(p.ox-x,p.oz-z)>6)dragged=true;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 512,
+  "c": 32,
+  "line": 518,
+  "col": 32,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "dragged=true;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 513,
+  "c": 1,
+  "line": 519,
+  "col": 1,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "if(dragged&&!state.journey){"
+ },
+ {
+  "file": "web/game.js",
+  "l": 514,
+  "c": 2,
+  "line": 520,
+  "col": 2,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "const a=ground(x,z);focus.x=clamp(focus.x+prev.x-a.x,-34,34);focus.z=clamp(focus.z+prev.z-a.z,-32,33);updateCam();positionPins();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 514,
+  "c": 22,
+  "line": 520,
+  "col": 22,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "focus.x=clamp(focus.x+prev.x-a.x,-34,34);focus.z=clamp(focus.z+prev.z-a.z,-32,33);updateCam();positionPins();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 514,
+  "c": 63,
+  "line": 520,
+  "col": 63,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "focus.z=clamp(focus.z+prev.z-a.z,-32,33);updateCam();positionPins();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 514,
+  "c": 104,
+  "line": 520,
+  "col": 104,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "updateCam();positionPins();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 514,
+  "c": 116,
+  "line": 520,
+  "col": 116,
+  "ran": [
+   "pointer27"
+  ],
+  "snippet": "positionPins();"
+ },
+ {
+  "file": "web/game.js",
+  "l": 523,
+  "c": 15,
+  "line": 529,
+  "col": 15,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 527,
+  "c": 2,
+  "line": 533,
+  "col": 2,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "let hit,nearest=Infinity;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 528,
+  "c": 2,
+  "line": 534,
+  "col": 2,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "for(const actor of actors){"
+ },
+ {
+  "file": "web/game.js",
+  "l": 528,
+  "c": 6,
+  "line": 534,
+  "col": 6,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "const actor of actors){"
+ },
+ {
+  "file": "web/game.js",
+  "l": 529,
+  "c": 3,
+  "line": 535,
+  "col": 3,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "const {obj,n}=actor;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 530,
+  "c": 3,
+  "line": 536,
+  "col": 3,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "if(n===j||n.done||n.t==='trap'||!obj.visible||j.wild&&!wildCanTap(j,n))continue;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 530,
+  "c": 74,
+  "line": 536,
+  "col": 74,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "continue;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 531,
+  "c": 3,
+  "line": 537,
+  "col": 3,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "const point=ray.intersectObject(obj)[0];"
+ },
+ {
+  "file": "web/game.js",
+  "l": 532,
+  "c": 3,
+  "line": 538,
+  "col": 3,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "if(point&&point.distance<nearest){nearest=point.distance;hit=actor}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 532,
+  "c": 37,
+  "line": 538,
+  "col": 37,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "nearest=point.distance;hit=actor}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 532,
+  "c": 60,
+  "line": 538,
+  "col": 60,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "hit=actor}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 534,
+  "c": 2,
+  "line": 540,
+  "col": 2,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "if(hit)approach(hit.n);else {const b=j.expanse!=null?60:j.wild?16:j.rooms?5:9;goal={x:clamp(p.x,-b,b),z:clamp(p.z,b===9?-10:-b,b===9?10:b)}}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 534,
+  "c": 9,
+  "line": 540,
+  "col": 9,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "approach(hit.n);else {const b=j.expanse!=null?60:j.wild?16:j.rooms?5:9;goal={x:clamp(p.x,-b,b),z:clamp(p.z,b===9?-10:-b,b===9?10:b)}}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 534,
+  "c": 31,
+  "line": 540,
+  "col": 31,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "const b=j.expanse!=null?60:j.wild?16:j.rooms?5:9;goal={x:clamp(p.x,-b,b),z:clamp(p.z,b===9?-10:-b,b===9?10:b)}}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 534,
+  "c": 80,
+  "line": 540,
+  "col": 80,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "goal={x:clamp(p.x,-b,b),z:clamp(p.z,b===9?-10:-b,b===9?10:b)}}"
+ },
+ {
+  "file": "web/game.js",
+  "l": 543,
+  "c": 17,
+  "line": 549,
+  "col": 17,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/game.js",
+  "l": 545,
+  "c": 57,
+  "line": 551,
+  "col": 57,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "interact();if(e.key==='Shift')action('evade');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 545,
+  "c": 87,
+  "line": 551,
+  "col": 87,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "action('evade');"
+ },
+ {
+  "file": "web/game.js",
+  "l": 603,
+  "c": 45,
+  "line": 609,
+  "col": 45,
+  "ran": [
+   "gestures27"
+  ],
+  "snippet": "window.crownResume()"
+ },
+ {
+  "file": "web/game.js",
+  "l": 622,
+  "c": 14,
+  "line": 628,
+  "col": 14,
+  "ran": [
+   "restore27"
+  ],
+  "snippet": "toast('Storage unavailable. Progress is temporary.');"
+ },
+ {
+  "file": "web/guide.js",
+  "l": 68,
+  "c": 58,
+  "line": 68,
+  "col": 58,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/guide.js",
+  "l": 101,
+  "c": 8,
+  "line": 101,
+  "col": 8,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return toast(why);"
+ },
+ {
+  "file": "web/guide.js",
+  "l": 106,
+  "c": 18,
+  "line": 106,
+  "col": 18,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/guide.js",
+  "l": 108,
+  "c": 81,
+  "line": 108,
+  "col": 81,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "fanfare();toast('All seven rooms · Trial star earned')}tone(220,.24,'triangle');tone(330,.27,'sine',.09);"
+ },
+ {
+  "file": "web/guide.js",
+  "l": 108,
+  "c": 91,
+  "line": 108,
+  "col": 91,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "toast('All seven rooms · Trial star earned')}tone(220,.24,'triangle');tone(330,.27,'sine',.09);"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 39,
+  "c": 2,
+  "line": 39,
+  "col": 2,
+  "ran": [
+   "city27",
+   "mobile"
+  ],
+  "snippet": "const i=+el.dataset.do.split(':')[1],b=state.town[i];"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 40,
+  "c": 2,
+  "line": 40,
+  "col": 2,
+  "ran": [
+   "city27",
+   "mobile"
+  ],
+  "snippet": "el.innerHTML=outputClock(i);el.disabled=!ready(b);"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 40,
+  "c": 30,
+  "line": 40,
+  "col": 30,
+  "ran": [
+   "city27",
+   "mobile"
+  ],
+  "snippet": "el.disabled=!ready(b);"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 92,
+  "c": 18,
+  "line": 92,
+  "col": 18,
+  "ran": [
+   "city27",
+   "play27"
+  ],
+  "snippet": "return '<div class=\"benefit\">'+icon(state.verdict==='watch'?'shield':'quest')+(state.verdict==='watch'?'Orrek guards the ferry · +18 health':'The families know the truth · +2 insight / saga')+'</div>';"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 131,
+  "c": 22,
+  "line": 131,
+  "col": 22,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 152,
+  "c": 7,
+  "line": 152,
+  "col": 7,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hall.js",
+  "l": 153,
+  "c": 20,
+  "line": 153,
+  "col": 20,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return management(i);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 159,
+  "c": 15,
+  "line": 159,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "h.dust++;award++}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 159,
+  "c": 24,
+  "line": 159,
+  "col": 24,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "award++}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 166,
+  "c": 46,
+  "line": 166,
+  "col": 46,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 170,
+  "c": 2,
+  "line": 170,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(!heroInRange(id,0,2)||h.active===id)return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 170,
+  "c": 41,
+  "line": 170,
+  "col": 41,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 171,
+  "c": 2,
+  "line": 171,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "h.active=id;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 173,
+  "c": 2,
+  "line": 173,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "h.assist=!h.assist;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 178,
+  "c": 40,
+  "line": 178,
+  "col": 40,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "kit.bar[kit.bar.indexOf(-1)]=skill.art;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 180,
+  "c": 2,
+  "line": 180,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(!h.skills.length||!pay(s,cost(0,0,0,5)))return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 180,
+  "c": 45,
+  "line": 180,
+  "col": 45,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 181,
+  "c": 2,
+  "line": 181,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "h.skills=[];for(const k of h.kits)k.bar=[0,1,-1,-1];"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 181,
+  "c": 14,
+  "line": 181,
+  "col": 14,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "for(const k of h.kits)k.bar=[0,1,-1,-1];"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 181,
+  "c": 18,
+  "line": 181,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const k of h.kits)k.bar=[0,1,-1,-1];"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 181,
+  "c": 36,
+  "line": 181,
+  "col": 36,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "k.bar=[0,1,-1,-1];"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 183,
+  "c": 2,
+  "line": 183,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(!heroInRange(id,0,3)||!heroInRange(k,-1,13)||k>=0&&!heroKnows(h,k))return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 183,
+  "c": 72,
+  "line": 183,
+  "col": 72,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 184,
+  "c": 2,
+  "line": 184,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(k>=0&&kit.bar.includes(k))kit.bar[kit.bar.indexOf(k)]=kit.bar[id];"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 184,
+  "c": 31,
+  "line": 184,
+  "col": 31,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "kit.bar[kit.bar.indexOf(k)]=kit.bar[id];"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 185,
+  "c": 2,
+  "line": 185,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "kit.bar[id]=k;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 187,
+  "c": 128,
+  "line": 187,
+  "col": 128,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 190,
+  "c": 26,
+  "line": 190,
+  "col": 26,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 195,
+  "c": 7,
+  "line": 195,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(op==='gem'||op==='enchant'){"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 196,
+  "c": 2,
+  "line": 196,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const price=op==='gem'?2:3;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 197,
+  "c": 2,
+  "line": 197,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(!heroInRange(k,0,2)||k===item[op]||h.dust<price||lvl(s,'forge')<(op==='gem'?1:2))return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 197,
+  "c": 86,
+  "line": 197,
+  "col": 86,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 198,
+  "c": 2,
+  "line": 198,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "h.dust-=price;item[op]=k;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 198,
+  "c": 16,
+  "line": 198,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "item[op]=k;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 199,
+  "c": 7,
+  "line": 199,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 214,
+  "c": 65,
+  "line": 214,
+  "col": 65,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 242,
+  "c": 8,
+  "line": 242,
+  "col": 8,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(phase===3)n.force=Math.ceil(n.force*1.2);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 242,
+  "c": 21,
+  "line": 242,
+  "col": 21,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.force=Math.ceil(n.force*1.2);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 247,
+  "c": 31,
+  "line": 247,
+  "col": 31,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.range+=.85;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 248,
+  "c": 31,
+  "line": 248,
+  "col": 31,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.force=Math.ceil(n.force*1.2);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 249,
+  "c": 31,
+  "line": 249,
+  "col": 31,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.chain=true;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 250,
+  "c": 32,
+  "line": 250,
+  "col": 32,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.moveName='Belch';n.wind=n.windTotal=1.54;n.force=Math.ceil(n.force*1.33)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 250,
+  "c": 51,
+  "line": 250,
+  "col": 51,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.wind=n.windTotal=1.54;n.force=Math.ceil(n.force*1.33)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 250,
+  "c": 75,
+  "line": 250,
+  "col": 75,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.force=Math.ceil(n.force*1.33)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 255,
+  "c": 26,
+  "line": 255,
+  "col": 26,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.chain=true;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 260,
+  "c": 10,
+  "line": 260,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.range+=.9;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 260,
+  "c": 22,
+  "line": 260,
+  "col": 22,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 261,
+  "c": 10,
+  "line": 261,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.chain=true;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 261,
+  "c": 23,
+  "line": 261,
+  "col": 23,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 268,
+  "c": 16,
+  "line": 268,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.range+=1.25;n.windTotal=n.wind=1.22}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 268,
+  "c": 30,
+  "line": 268,
+  "col": 30,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.windTotal=n.wind=1.22}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 269,
+  "c": 16,
+  "line": 269,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.range+=.55;n.windTotal=n.wind=1.48;n.force=Math.round(n.force*1.15)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 269,
+  "c": 29,
+  "line": 269,
+  "col": 29,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.windTotal=n.wind=1.48;n.force=Math.round(n.force*1.15)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 269,
+  "c": 53,
+  "line": 269,
+  "col": 53,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.force=Math.round(n.force*1.15)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 270,
+  "c": 15,
+  "line": 270,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.chain=true;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 273,
+  "c": 16,
+  "line": 273,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.range+=.6;n.windTotal=n.wind=1.06}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 273,
+  "c": 28,
+  "line": 273,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.windTotal=n.wind=1.06}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 283,
+  "c": 1,
+  "line": 283,
+  "col": 1,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(n.tactic==='pounce'&&d>1.5)moveTo(n,j.x-n.x,j.z-n.z,Math.min(d-1.5,1.55));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 283,
+  "c": 31,
+  "line": 283,
+  "col": 31,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "moveTo(n,j.x-n.x,j.z-n.z,Math.min(d-1.5,1.55));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 284,
+  "c": 1,
+  "line": 284,
+  "col": 1,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(n.tactic==='slam'&&(d>=n.range||j.immune>0))n.open=1.82;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 284,
+  "c": 48,
+  "line": 284,
+  "col": 55,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.open=1.82;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 285,
+  "c": 1,
+  "line": 285,
+  "col": 1,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(n.tactic==='vault'&&d<=n.range)moveTo(n,j.z-n.z,n.x-j.x,1.1);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 285,
+  "c": 35,
+  "line": 285,
+  "col": 35,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "moveTo(n,j.z-n.z,n.x-j.x,1.1);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 301,
+  "c": 32,
+  "line": 301,
+  "col": 32,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "moveTo(n,-dz*side,dx*side,dt*pace*.73);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 304,
+  "c": 2,
+  "line": 304,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const reach=d/Math.max(.1,dist(j,partner));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 305,
+  "c": 2,
+  "line": 305,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "moveTo(n,dx+(partner.x-j.x)*reach,dz+(partner.z-j.z)*reach,dt*pace);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 315,
+  "c": 24,
+  "line": 315,
+  "col": 24,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.stamina=Math.max(0,(j.stamina??heroStats(s).stamina)-30);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 316,
+  "c": 23,
+  "line": 316,
+  "col": 23,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.shell=2;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 335,
+  "c": 2,
+  "line": 335,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.hp=Math.min(n.max,n.hp+Math.ceil(.016*n.max));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 343,
+  "c": 45,
+  "line": 343,
+  "col": 45,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1.5;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 344,
+  "c": 17,
+  "line": 344,
+  "col": 17,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1+.03*heroTraining(s,2,1);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 345,
+  "c": 10,
+  "line": 345,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=((j.hits||0)+1)%3===0?2:1;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 346,
+  "c": 10,
+  "line": 346,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1+.04*heroTraining(s,3,1);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 347,
+  "c": 13,
+  "line": 347,
+  "col": 13,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1.35;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 348,
+  "c": 43,
+  "line": 348,
+  "col": 43,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=n.tactic==='brace'&&n.wind>0?.31:.56;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 350,
+  "c": 15,
+  "line": 350,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(counter)n.shell=0;else force*=.5}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 350,
+  "c": 26,
+  "line": 350,
+  "col": 26,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.shell=0;else force*=.5}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 350,
+  "c": 41,
+  "line": 350,
+  "col": 41,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=.5}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 351,
+  "c": 21,
+  "line": 351,
+  "col": 21,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1+.06*sets[9]+.02*heroTraining(s,4,3);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 354,
+  "c": 14,
+  "line": 354,
+  "col": 14,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=1.5;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 355,
+  "c": 15,
+  "line": 355,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "force*=2+.05*(sets[8]+heroTraining(s,0,2));j.might=0}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 355,
+  "c": 58,
+  "line": 355,
+  "col": 58,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.might=0}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 363,
+  "c": 74,
+  "line": 363,
+  "col": 74,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 364,
+  "c": 86,
+  "line": 364,
+  "col": 86,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 366,
+  "c": 15,
+  "line": 366,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 375,
+  "c": 9,
+  "line": 375,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.might=4+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 375,
+  "c": 24,
+  "line": 375,
+  "col": 24,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 376,
+  "c": 9,
+  "line": 376,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.counter=2+time;j.cool=0;if(heroLinked(s,0))j.ward=Math.max(j.ward||0,2);break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 376,
+  "c": 26,
+  "line": 376,
+  "col": 26,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.cool=0;if(heroLinked(s,0))j.ward=Math.max(j.ward||0,2);break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 376,
+  "c": 35,
+  "line": 376,
+  "col": 35,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(heroLinked(s,0))j.ward=Math.max(j.ward||0,2);break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 376,
+  "c": 54,
+  "line": 376,
+  "col": 54,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.ward=Math.max(j.ward||0,2);break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 376,
+  "c": 83,
+  "line": 376,
+  "col": 83,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 377,
+  "c": 9,
+  "line": 377,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.haste=2+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 377,
+  "c": 24,
+  "line": 377,
+  "col": 24,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 378,
+  "c": 9,
+  "line": 378,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.ward=5+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 378,
+  "c": 23,
+  "line": 378,
+  "col": 23,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 379,
+  "c": 9,
+  "line": 379,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "for(const n of j.nodes)if(enemy(n))n.slow=5+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 379,
+  "c": 13,
+  "line": 379,
+  "col": 13,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const n of j.nodes)if(enemy(n))n.slow=5+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 379,
+  "c": 32,
+  "line": 379,
+  "col": 32,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(enemy(n))n.slow=5+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 379,
+  "c": 44,
+  "line": 379,
+  "col": 44,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "n.slow=5+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 379,
+  "c": 58,
+  "line": 379,
+  "col": 58,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 380,
+  "c": 9,
+  "line": 380,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.sightBuff=5+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 380,
+  "c": 28,
+  "line": 380,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 381,
+  "c": 9,
+  "line": 381,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.stamina=Math.min(stats.stamina,j.stamina+45);break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 381,
+  "c": 56,
+  "line": 381,
+  "col": 56,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 382,
+  "c": 9,
+  "line": 382,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.blaze=4+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 382,
+  "c": 24,
+  "line": 382,
+  "col": 24,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 383,
+  "c": 10,
+  "line": 383,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.ward=3+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 383,
+  "c": 24,
+  "line": 383,
+  "col": 24,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 385,
+  "c": 3,
+  "line": 385,
+  "col": 3,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.might=4+time;j.counter=2+time;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 385,
+  "c": 18,
+  "line": 385,
+  "col": 18,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.counter=2+time;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 386,
+  "c": 3,
+  "line": 386,
+  "col": 3,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(heroLinked(s,2)&&!(j.oath&&j.id===3))j.hp=Math.min(health(s),j.hp+Math.ceil(health(s)*.1));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 386,
+  "c": 43,
+  "line": 386,
+  "col": 43,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.hp=Math.min(health(s),j.hp+Math.ceil(health(s)*.1));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 387,
+  "c": 3,
+  "line": 387,
+  "col": 3,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 388,
+  "c": 10,
+  "line": 388,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.blaze=j.haste=3+time;break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 388,
+  "c": 33,
+  "line": 388,
+  "col": 33,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 426,
+  "c": 20,
+  "line": 426,
+  "col": 20,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.stamina=Math.min(stat.stamina,j.stamina+2*heroTraining(s,5,3));"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 471,
+  "c": 29,
+  "line": 471,
+  "col": 29,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroPanel();"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 474,
+  "c": 37,
+  "line": 474,
+  "col": 37,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 475,
+  "c": 55,
+  "line": 475,
+  "col": 55,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroPanel();break;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 476,
+  "c": 10,
+  "line": 476,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroPanel();"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 576,
+  "c": 7,
+  "line": 576,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 580,
+  "c": 15,
+  "line": 580,
+  "col": 15,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 587,
+  "c": 2,
+  "line": 587,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const need=heroLocks[p.tier],price=heroRecipe(p);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 588,
+  "c": 2,
+  "line": 588,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "body+='<div class=\"hrRecipe\">'+prices(price,true)+'<span class=\"'+(h.dust<heroEmbers(p)?'lack':'')+'\">'+icon('fire')+h.dust+'/'+heroEmbers(p)+'</span></div>'+"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 610,
+  "c": 21,
+  "line": 610,
+  "col": 21,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 636,
+  "c": 28,
+  "line": 636,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 655,
+  "c": 21,
+  "line": 655,
+  "col": 21,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "toast('Art unavailable');"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 659,
+  "c": 14,
+  "line": 659,
+  "col": 14,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return true;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 661,
+  "c": 64,
+  "line": 661,
+  "col": 64,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return true;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 662,
+  "c": 9,
+  "line": 662,
+  "col": 9,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "hrPage=hrFresh();heroPanel()}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 662,
+  "c": 26,
+  "line": 662,
+  "col": 26,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroPanel()}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 663,
+  "c": 35,
+  "line": 663,
+  "col": 35,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroPanel();"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 670,
+  "c": 23,
+  "line": 670,
+  "col": 23,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "hrPage.origin='home';heroInspect(id)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 670,
+  "c": 44,
+  "line": 670,
+  "col": 44,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroInspect(id)}"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 676,
+  "c": 16,
+  "line": 676,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "settings();"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 678,
+  "c": 23,
+  "line": 678,
+  "col": 23,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroTalents(hrPage.tree);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 679,
+  "c": 22,
+  "line": 679,
+  "col": 22,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroArtsPanel(id);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 682,
+  "c": 33,
+  "line": 682,
+  "col": 33,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "modal.querySelector('.card').scrollTop=scroll;"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 684,
+  "c": 7,
+  "line": 684,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(op==='break'&&hrPage.origin==='browse')heroBrowse(hrPage.slot,hrPage.tier,hrPage.owned,true);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 684,
+  "c": 49,
+  "line": 684,
+  "col": 49,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroBrowse(hrPage.slot,hrPage.tier,hrPage.owned,true);"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 685,
+  "c": 7,
+  "line": 685,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "heroPanel();"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 686,
+  "c": 7,
+  "line": 686,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "toast('Check requirements');"
+ },
+ {
+  "file": "web/hero.js",
+  "l": 697,
+  "c": 12,
+  "line": 697,
+  "col": 12,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/horizon.js",
+  "l": 70,
+  "c": 19,
+  "line": 70,
+  "col": 19,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "continue;"
+ },
+ {
+  "file": "web/horizon.js",
+  "l": 139,
+  "c": 10,
+  "line": 139,
+  "col": 10,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return contract(k);"
+ },
+ {
+  "file": "web/horizon.js",
+  "l": 222,
+  "c": 14,
+  "line": 222,
+  "col": 14,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return action('leave');"
+ },
+ {
+  "file": "web/horizon.js",
+  "l": 223,
+  "c": 34,
+  "line": 223,
+  "col": 34,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 23,
+  "c": 10,
+  "line": 23,
+  "col": 10,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 31,
+  "c": 34,
+  "line": 31,
+  "col": 34,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return 0;"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 39,
+  "c": 3,
+  "line": 39,
+  "col": 3,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.shot=.22;j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 39,
+  "c": 14,
+  "line": 39,
+  "col": 14,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 40,
+  "c": 3,
+  "line": 40,
+  "col": 3,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return dmg;"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 63,
+  "c": 69,
+  "line": 63,
+  "col": 69,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "s.alpha=true}"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 74,
+  "c": 11,
+  "line": 74,
+  "col": 11,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/hunt.js",
+  "l": 104,
+  "c": 64,
+  "line": 104,
+  "col": 64,
+  "ran": [
+   "hero27",
+   "play27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/landmarks.js",
+  "l": 310,
+  "c": 10,
+  "line": 310,
+  "col": 10,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "throw new RangeError('Unknown landmark: '+n.t);"
+ },
+ {
+  "file": "web/legends.js",
+  "l": 26,
+  "c": 16,
+  "line": 26,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/legends.js",
+  "l": 41,
+  "c": 7,
+  "line": 41,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 28,
+  "c": 80,
+  "line": 28,
+  "col": 80,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 30,
+  "c": 32,
+  "line": 30,
+  "col": 32,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 33,
+  "c": 47,
+  "line": 33,
+  "col": 47,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 35,
+  "c": 72,
+  "line": 35,
+  "col": 72,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 37,
+  "c": 9,
+  "line": 37,
+  "col": 9,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "m.camp.push(i);"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 40,
+  "c": 22,
+  "line": 40,
+  "col": 22,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "m.stores+=3;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 57,
+  "c": 117,
+  "line": 57,
+  "col": 117,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 96,
+  "c": 39,
+  "line": 96,
+  "col": 39,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 98,
+  "c": 47,
+  "line": 98,
+  "col": 47,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "marchPanel('Change road?','map','<p>Starting a different route abandons this trail.</p>'+cta('march:'+s.march.id,'Stay here')+cta('marchSwitch:'+i,'Switch road',''),'marchList');"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 103,
+  "c": 6,
+  "line": 103,
+  "col": 6,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(marchDo(s.march,op.slice(5).toLowerCase(),i)){"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 104,
+  "c": 2,
+  "line": 104,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(marchReward(s)){save();screen();marchList();toast('Charter earned · Ingots and steel secured')}"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 104,
+  "c": 21,
+  "line": 104,
+  "col": 21,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "save();screen();marchList();toast('Charter earned · Ingots and steel secured')}"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 104,
+  "c": 28,
+  "line": 104,
+  "col": 28,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "screen();marchList();toast('Charter earned · Ingots and steel secured')}"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 104,
+  "c": 37,
+  "line": 104,
+  "col": 37,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "marchList();toast('Charter earned · Ingots and steel secured')}"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 104,
+  "c": 49,
+  "line": 104,
+  "col": 49,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "toast('Charter earned · Ingots and steel secured')}"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 105,
+  "c": 7,
+  "line": 105,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "save();marchScreen()}"
+ },
+ {
+  "file": "web/marches.js",
+  "l": 105,
+  "c": 14,
+  "line": 105,
+  "col": 14,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "marchScreen()}"
+ },
+ {
+  "file": "web/progress.js",
+  "l": 33,
+  "c": 62,
+  "line": 33,
+  "col": 62,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/progress.js",
+  "l": 62,
+  "c": 88,
+  "line": 62,
+  "col": 88,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/puzzles.js",
+  "l": 34,
+  "c": 41,
+  "line": 34,
+  "col": 41,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/puzzles.js",
+  "l": 113,
+  "c": 12,
+  "line": 113,
+  "col": 12,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return panel('Moonstone','heart','<div class=\"pzPrize\">'+icon('heart')+'+15 maximum health</div>'+cta('close','Done'));"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 94,
+  "c": 7,
+  "line": 94,
+  "col": 7,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return 'Missing record';"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 97,
+  "c": 42,
+  "line": 97,
+  "col": 42,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return studies[t.id-1].name+' first';"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 98,
+  "c": 25,
+  "line": 98,
+  "col": 25,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return 'Highkeep '+t.rank;"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 99,
+  "c": 43,
+  "line": 99,
+  "col": 43,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return structures[t.site][0]+' '+Math.ceil(t.rank/2);"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 114,
+  "c": 1,
+  "line": 114,
+  "col": 1,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(distinctPlans(s)<need)return 'Building types '+distinctPlans(s)+'/'+need;"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 114,
+  "c": 26,
+  "line": 114,
+  "col": 26,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return 'Building types '+distinctPlans(s)+'/'+need;"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 115,
+  "c": 1,
+  "line": 115,
+  "col": 1,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "const marks=(l-5)*10;"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 116,
+  "c": 1,
+  "line": 116,
+  "col": 1,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(s.domain.known.length<marks)return 'Research '+s.domain.known.length+'/'+marks;"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 116,
+  "c": 32,
+  "line": 116,
+  "col": 32,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return 'Research '+s.domain.known.length+'/'+marks;"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 117,
+  "c": 1,
+  "line": 117,
+  "col": 1,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(s.districts.length<Math.min(8,l-2))return 'Districts '+s.districts.length+'/'+Math.min(8,l-2);"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 117,
+  "c": 39,
+  "line": 117,
+  "col": 39,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return 'Districts '+s.districts.length+'/'+Math.min(8,l-2);"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 118,
+  "c": 1,
+  "line": 118,
+  "col": 1,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 125,
+  "c": 35,
+  "line": 130,
+  "col": 35,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "continue;linked.add(k);"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 127,
+  "c": 98,
+  "line": 132,
+  "col": 169,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "q.push(n);"
+ },
+ {
+  "file": "web/realm.js",
+  "l": 148,
+  "c": 20,
+  "line": 153,
+  "col": 20,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 60,
+  "c": 66,
+  "line": 60,
+  "col": 66,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "throw RangeError('Invalid construction rank');"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 89,
+  "c": 19,
+  "line": 89,
+  "col": 19,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return 'Defeat Orrek';"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 113,
+  "c": 58,
+  "line": 113,
+  "col": 58,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 115,
+  "c": 24,
+  "line": 115,
+  "col": 24,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;marks.splice(i,1);return true}"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 125,
+  "c": 17,
+  "line": 125,
+  "col": 17,
+  "ran": [
+   "city27",
+   "play27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 135,
+  "c": 33,
+  "line": 135,
+  "col": 33,
+  "ran": [
+   "city27",
+   "play27"
+  ],
+  "snippet": "return 'Annex '+districts[d][0]+' first';"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 145,
+  "c": 26,
+  "line": 145,
+  "col": 26,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 148,
+  "c": 114,
+  "line": 148,
+  "col": 114,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 155,
+  "c": 56,
+  "line": 155,
+  "col": 56,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 159,
+  "c": 26,
+  "line": 159,
+  "col": 26,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "delete s.targetPlan;"
+ },
+ {
+  "file": "web/rules.js",
+  "l": 254,
+  "c": 31,
+  "line": 254,
+  "col": 31,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "n.done=true;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 275,
+  "c": 24,
+  "line": 275,
+  "col": 24,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Unknown commission';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 276,
+  "c": 16,
+  "line": 276,
+  "col": 16,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Complete chapter 2';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 277,
+  "c": 20,
+  "line": 277,
+  "col": 20,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Finish '+sagaBooks[r-1].name;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 278,
+  "c": 22,
+  "line": 278,
+  "col": 22,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Finish the royal story';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 279,
+  "c": 26,
+  "line": 279,
+  "col": 26,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Highkeep '+r;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 283,
+  "c": 17,
+  "line": 283,
+  "col": 17,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Finish chapter '+(b.story+1);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 341,
+  "c": 69,
+  "line": 341,
+  "col": 69,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 351,
+  "c": 4,
+  "line": 351,
+  "col": 4,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "b.choice=m.choice;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 352,
+  "c": 4,
+  "line": 352,
+  "col": 4,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(r===11){"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 353,
+  "c": 5,
+  "line": 353,
+  "col": 5,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "a.ending=sagaEnding(s);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 358,
+  "c": 62,
+  "line": 358,
+  "col": 62,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "a.followers[a.followers.indexOf(-1)]=r;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 432,
+  "c": 28,
+  "line": 432,
+  "col": 28,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "n.normalHit=n.damage;n.damage=Math.ceil(n.damage*1.25)}"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 432,
+  "c": 49,
+  "line": 432,
+  "col": 49,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "n.damage=Math.ceil(n.damage*1.25)}"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 465,
+  "c": 26,
+  "line": 465,
+  "col": 26,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "rooms.lair.nodes.push(guard(true,false,2.1,1.6));"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 497,
+  "c": 67,
+  "line": 497,
+  "col": 67,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 498,
+  "c": 78,
+  "line": 498,
+  "col": 78,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 509,
+  "c": 72,
+  "line": 509,
+  "col": 72,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 540,
+  "c": 29,
+  "line": 540,
+  "col": 29,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Open the map to solve the gate';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 623,
+  "c": 27,
+  "line": 623,
+  "col": 27,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return sagaAtlas();"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 635,
+  "c": 3,
+  "line": 635,
+  "col": 3,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "body+='<div class=\"sagaLead\">'+(b.choice?book.right:book.left)+' · +5 '+['wood','stone','food','coins'][r%2*2+b.choice]+'</div>';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 636,
+  "c": 3,
+  "line": 636,
+  "col": 3,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(r===11&&a.ending>=0)body+=sagaNote(sagaEndings[a.ending][0],sagaEndings[a.ending][1]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 636,
+  "c": 26,
+  "line": 636,
+  "col": 26,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "body+=sagaNote(sagaEndings[a.ending][0],sagaEndings[a.ending][1]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 637,
+  "c": 8,
+  "line": 637,
+  "col": 8,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(r<11)body+=cta(sagaBookDoor(r+1),'Next · '+sagaBooks[r+1].name);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 637,
+  "c": 16,
+  "line": 637,
+  "col": 16,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "body+=cta(sagaBookDoor(r+1),'Next · '+sagaBooks[r+1].name);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 681,
+  "c": 2,
+  "line": 681,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(k==='city'&&lock.startsWith('Build '))body+=cta('plan:'+sagaWorkers[r][i],lock);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 681,
+  "c": 43,
+  "line": 681,
+  "col": 43,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "body+=cta('plan:'+sagaWorkers[r][i],lock);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 682,
+  "c": 7,
+  "line": 682,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "body+='<div class=\"sagaLead\">'+lock+'</div>';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 730,
+  "c": 7,
+  "line": 730,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 734,
+  "c": 1,
+  "line": 734,
+  "col": 1,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return '<div class=\"sagaLead\">'+(e.option?b:a)[0]+(e.id===3?' · '+(e.complete?'✓':e.lost?'Lost':e.left+' doors'):'')+'</div>';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 774,
+  "c": 13,
+  "line": 774,
+  "col": 13,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 775,
+  "c": 42,
+  "line": 775,
+  "col": 42,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "sagaSheet('At the crossroads','map',sagaFieldOffer(j)+cta('close','Continue',''));"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 781,
+  "c": 54,
+  "line": 781,
+  "col": 54,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "sagaPuzzle(j);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 783,
+  "c": 3,
+  "line": 783,
+  "col": 3,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "const n=j.saga.floor+2;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 784,
+  "c": 3,
+  "line": 784,
+  "col": 3,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "panel('Road ahead','map',sagaBanner(j.saga.region,'Stage '+n+' / '+j.saga.floors)+' '+"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 788,
+  "c": 3,
+  "line": 788,
+  "col": 3,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "stick=null;goal=null;buttonHeld=false;recenter();refresh();toast('Map · '+sagaEvents[j.saga.encounter.id][0]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 788,
+  "c": 14,
+  "line": 788,
+  "col": 14,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "goal=null;buttonHeld=false;recenter();refresh();toast('Map · '+sagaEvents[j.saga.encounter.id][0]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 788,
+  "c": 24,
+  "line": 788,
+  "col": 24,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "buttonHeld=false;recenter();refresh();toast('Map · '+sagaEvents[j.saga.encounter.id][0]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 788,
+  "c": 41,
+  "line": 788,
+  "col": 41,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "recenter();refresh();toast('Map · '+sagaEvents[j.saga.encounter.id][0]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 788,
+  "c": 52,
+  "line": 788,
+  "col": 52,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "refresh();toast('Map · '+sagaEvents[j.saga.encounter.id][0]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 788,
+  "c": 62,
+  "line": 788,
+  "col": 62,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "toast('Map · '+sagaEvents[j.saga.encounter.id][0]);"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 797,
+  "c": 2,
+  "line": 797,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "const f=state.saga.followers;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 798,
+  "c": 2,
+  "line": 798,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(f.includes(r))f[f.indexOf(r)]=-1;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 798,
+  "c": 19,
+  "line": 798,
+  "col": 19,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "f[f.indexOf(r)]=-1;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 799,
+  "c": 7,
+  "line": 799,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(f.includes(-1))f[f.indexOf(-1)]=r;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 799,
+  "c": 25,
+  "line": 799,
+  "col": 25,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "f[f.indexOf(-1)]=r;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 800,
+  "c": 7,
+  "line": 800,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "toast('Dismiss a companion to free a seat');return true}"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 800,
+  "c": 51,
+  "line": 800,
+  "col": 51,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return true}"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 801,
+  "c": 2,
+  "line": 801,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "save();sagaCrew();"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 801,
+  "c": 9,
+  "line": 801,
+  "col": 9,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "sagaCrew();"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 814,
+  "c": 19,
+  "line": 814,
+  "col": 19,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return null;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 819,
+  "c": 26,
+  "line": 819,
+  "col": 26,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "continue;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 912,
+  "c": 33,
+  "line": 916,
+  "col": 42,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 914,
+  "c": 25,
+  "line": 918,
+  "col": 25,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "e.lost=true;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 917,
+  "c": 7,
+  "line": 921,
+  "col": 7,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(!e.left)e.lost=true;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 917,
+  "c": 18,
+  "line": 921,
+  "col": 18,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "e.lost=true;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 970,
+  "c": 5,
+  "line": 974,
+  "col": 5,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "q[camp].nodes=[chestAt('track',0,0)];q[camp].kind='cache';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 970,
+  "c": 42,
+  "line": 974,
+  "col": 42,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "q[camp].kind='cache';"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 977,
+  "c": 24,
+  "line": 981,
+  "col": 24,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "u.nodes.push(chestAt('track',1,0));"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 986,
+  "c": 22,
+  "line": 990,
+  "col": 22,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "u.nodes.push(chestAt('track',0,0));"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 991,
+  "c": 10,
+  "line": 995,
+  "col": 10,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/sagas.js",
+  "l": 993,
+  "c": 72,
+  "line": 997,
+  "col": 72,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "j.nodes.push(chestAt('track',-2,-2));"
+ },
+ {
+  "file": "web/town.js",
+  "l": 11,
+  "c": 30,
+  "line": 11,
+  "col": 30,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "townEditor.undo.shift();"
+ },
+ {
+  "file": "web/town.js",
+  "l": 40,
+  "c": 7,
+  "line": 40,
+  "col": 7,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 49,
+  "c": 41,
+  "line": 49,
+  "col": 41,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "townEditor.offer='';townEditor.remove=false;screen();return}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 49,
+  "c": 61,
+  "line": 49,
+  "col": 61,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "townEditor.remove=false;screen();return}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 49,
+  "c": 85,
+  "line": 49,
+  "col": 85,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "screen();return}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 49,
+  "c": 94,
+  "line": 49,
+  "col": 94,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 54,
+  "c": 9,
+  "line": 54,
+  "col": 9,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 64,
+  "c": 20,
+  "line": 64,
+  "col": 20,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 77,
+  "c": 18,
+  "line": 77,
+  "col": 18,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(state.town[i])workshopPage('style',i);return true}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 77,
+  "c": 35,
+  "line": 77,
+  "col": 35,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "workshopPage('style',i);return true}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 77,
+  "c": 59,
+  "line": 77,
+  "col": 59,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return true}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 82,
+  "c": 39,
+  "line": 82,
+  "col": 39,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 94,
+  "c": 47,
+  "line": 94,
+  "col": 47,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 96,
+  "c": 4,
+  "line": 96,
+  "col": 4,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "e.offer=t;screen();break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 96,
+  "c": 14,
+  "line": 96,
+  "col": 14,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "screen();break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 96,
+  "c": 23,
+  "line": 96,
+  "col": 23,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 104,
+  "c": 17,
+  "line": 104,
+  "col": 17,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 107,
+  "c": 33,
+  "line": 107,
+  "col": 33,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "toast('Cannot build here');break}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 107,
+  "c": 60,
+  "line": 107,
+  "col": 60,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 115,
+  "c": 31,
+  "line": 115,
+  "col": 31,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 118,
+  "c": 3,
+  "line": 118,
+  "col": 3,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "if(districts[arg]){"
+ },
+ {
+  "file": "web/town.js",
+  "l": 119,
+  "c": 4,
+  "line": 119,
+  "col": 4,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "focus={x:districts[arg][2],z:districts[arg][3]};zoom=.74;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 119,
+  "c": 52,
+  "line": 119,
+  "col": 52,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "zoom=.74;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 120,
+  "c": 4,
+  "line": 120,
+  "col": 4,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "updateCam();"
+ },
+ {
+  "file": "web/town.js",
+  "l": 121,
+  "c": 4,
+  "line": 121,
+  "col": 4,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 124,
+  "c": 51,
+  "line": 124,
+  "col": 51,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 128,
+  "c": 43,
+  "line": 128,
+  "col": 43,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 135,
+  "c": 62,
+  "line": 135,
+  "col": 62,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 136,
+  "c": 60,
+  "line": 136,
+  "col": 60,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "toast('Reassign workers first');break}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 136,
+  "c": 92,
+  "line": 136,
+  "col": 92,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 140,
+  "c": 16,
+  "line": 140,
+  "col": 16,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "delete s.targetPlan;else if(pin>i)s.targetPlan='b:'+(pin-1);"
+ },
+ {
+  "file": "web/town.js",
+  "l": 146,
+  "c": 13,
+  "line": 146,
+  "col": 13,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 150,
+  "c": 10,
+  "line": 150,
+  "col": 10,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 165,
+  "c": 28,
+  "line": 165,
+  "col": 28,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return {x:a,z:b};"
+ },
+ {
+  "file": "web/town.js",
+  "l": 240,
+  "c": 15,
+  "line": 240,
+  "col": 15,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 381,
+  "c": 3,
+  "line": 381,
+  "col": 3,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return null;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 385,
+  "c": 49,
+  "line": 385,
+  "col": 49,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "delete mark.banner;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 402,
+  "c": 38,
+  "line": 402,
+  "col": 38,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 404,
+  "c": 32,
+  "line": 404,
+  "col": 32,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return toast('Outside the valley');"
+ },
+ {
+  "file": "web/town.js",
+  "l": 406,
+  "c": 29,
+  "line": 406,
+  "col": 29,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return toast('Start on a clear tile');"
+ },
+ {
+  "file": "web/town.js",
+  "l": 413,
+  "c": 13,
+  "line": 413,
+  "col": 13,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "streetScene();screen();return toast(brush==='erase'?'No tiles to erase':'Already placed')}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 413,
+  "c": 27,
+  "line": 413,
+  "col": 27,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "screen();return toast(brush==='erase'?'No tiles to erase':'Already placed')}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 413,
+  "c": 36,
+  "line": 413,
+  "col": 36,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "return toast(brush==='erase'?'No tiles to erase':'Already placed')}"
+ },
+ {
+  "file": "web/town.js",
+  "l": 424,
+  "c": 18,
+  "line": 424,
+  "col": 18,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "council();break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 424,
+  "c": 28,
+  "line": 424,
+  "col": 28,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "break;"
+ },
+ {
+  "file": "web/town.js",
+  "l": 458,
+  "c": 24,
+  "line": 458,
+  "col": 24,
+  "ran": [
+   "city27"
+  ],
+  "snippet": "modelArt.delete(modelArt.keys().next().value);"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 84,
+  "c": 17,
+  "line": 84,
+  "col": 17,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "toast(oaths[j.id][2]);"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 85,
+  "c": 18,
+  "line": 85,
+  "col": 18,
+  "ran": [
+   "play27",
+   "world27"
+  ],
+  "snippet": "toast('Trial · All rooms + sanctum');"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 102,
+  "c": 64,
+  "line": 102,
+  "col": 64,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 103,
+  "c": 44,
+  "line": 103,
+  "col": 44,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;r.riding=true}"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 105,
+  "c": 58,
+  "line": 105,
+  "col": 58,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 106,
+  "c": 8,
+  "line": 106,
+  "col": 8,
+  "ran": [
+   "travel22",
+   "world27"
+  ],
+  "snippet": "j.hp-=qty;else state[cost]-=qty;"
+ },
+ {
+  "file": "web/travel.js",
+  "l": 139,
+  "c": 49,
+  "line": 139,
+  "col": 49,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 27,
+  "c": 16,
+  "line": 29,
+  "col": 16,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "wheel(v,0);"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 48,
+  "c": 62,
+  "line": 50,
+  "col": 62,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 52,
+  "c": 38,
+  "line": 54,
+  "col": 38,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 54,
+  "c": 7,
+  "line": 56,
+  "col": 7,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "if(a[v.focus]===a[i])v.trail.push(v.focus,i);v.focus=-1}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 54,
+  "c": 28,
+  "line": 56,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "v.trail.push(v.focus,i);v.focus=-1}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 54,
+  "c": 52,
+  "line": 56,
+  "col": 52,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "v.focus=-1}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 56,
+  "c": 71,
+  "line": 58,
+  "col": 71,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "v.trail=[];break;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 57,
+  "c": 47,
+  "line": 59,
+  "col": 47,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;a[p]=a[i];a[i]=8;break}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 58,
+  "c": 22,
+  "line": 60,
+  "col": 22,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;a[i]=1-a[i];break;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 92,
+  "c": 171,
+  "line": 94,
+  "col": 171,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 94,
+  "c": 49,
+  "line": 96,
+  "col": 49,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 99,
+  "c": 23,
+  "line": 101,
+  "col": 23,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 104,
+  "c": 28,
+  "line": 106,
+  "col": 28,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 105,
+  "c": 58,
+  "line": 107,
+  "col": 58,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "drawVault();"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 140,
+  "c": 75,
+  "line": 142,
+  "col": 75,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "drawVault();else openVault(i);return true}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 141,
+  "c": 35,
+  "line": 143,
+  "col": 35,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 142,
+  "c": 22,
+  "line": 144,
+  "col": 22,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "drawVault(true);return true}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 142,
+  "c": 38,
+  "line": 144,
+  "col": 38,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "return true}"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 145,
+  "c": 2,
+  "line": 147,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const actions=op==='vaultUndo'?v.actions.slice(0,-1):[];"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 146,
+  "c": 2,
+  "line": 148,
+  "col": 2,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "Object.assign(v,makeVault(v.kind,v.seed),{actions});for(const q of actions)vaultStep(v,q);"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 146,
+  "c": 54,
+  "line": 148,
+  "col": 54,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "for(const q of actions)vaultStep(v,q);"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 146,
+  "c": 58,
+  "line": 148,
+  "col": 58,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "const q of actions)vaultStep(v,q);"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 146,
+  "c": 77,
+  "line": 148,
+  "col": 77,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "vaultStep(v,q);"
+ },
+ {
+  "file": "web/vaults.js",
+  "l": 152,
+  "c": 63,
+  "line": 154,
+  "col": 63,
+  "ran": [
+   "hero27"
+  ],
+  "snippet": "vaultAction('vaults');"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 117,
+  "c": 40,
+  "line": 117,
+  "col": 40,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 118,
+  "c": 63,
+  "line": 118,
+  "col": 63,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Water rising · Try at low tide';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 119,
+  "c": 74,
+  "line": 119,
+  "col": 74,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Wait for the ferryman';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 122,
+  "c": 36,
+  "line": 122,
+  "col": 36,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "j.rescued=true;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 183,
+  "c": 54,
+  "line": 183,
+  "col": 54,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 237,
+  "c": 65,
+  "line": 237,
+  "col": 65,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 240,
+  "c": 27,
+  "line": 240,
+  "col": 27,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 360,
+  "c": 32,
+  "line": 360,
+  "col": 32,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 362,
+  "c": 2,
+  "line": 362,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(huntActive(j)||j.found!==3||j.hp<=0)return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 362,
+  "c": 41,
+  "line": 362,
+  "col": 41,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 363,
+  "c": 2,
+  "line": 363,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(j.wild==='wood'&&(!j.led||dist(j,findNode(j,'treeheart'))>2.15||dist(findNode(j,'stag'),findNode(j,'treeheart'))>3.5))return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 363,
+  "c": 123,
+  "line": 363,
+  "col": 123,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 364,
+  "c": 2,
+  "line": 364,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(j.wild==='coast'&&(!j.rescued||dist(j,findNode(j,'landing'))>2.15||dist(findNode(j,'survivor'),findNode(j,'landing'))>3.5))return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 364,
+  "c": 128,
+  "line": 364,
+  "col": 128,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 365,
+  "c": 2,
+  "line": 365,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(j.wild==='dunes'&&!skyAligned(j))return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 365,
+  "c": 38,
+  "line": 365,
+  "col": 38,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 366,
+  "c": 2,
+  "line": 366,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "j.steelEarned=j.hunt.rushed?5:3;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 367,
+  "c": 2,
+  "line": 367,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "s.steel=(s.steel||0)+j.steelEarned;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 368,
+  "c": 2,
+  "line": 368,
+  "col": 2,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "if(s.domain&&typeof recordDeed==='function')recordDeed(s,huntName(j)+' · +'+j.steelEarned+' starsteel');"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 368,
+  "c": 46,
+  "line": 368,
+  "col": 46,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "recordDeed(s,huntName(j)+' · +'+j.steelEarned+' starsteel');"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 380,
+  "c": 115,
+  "line": 380,
+  "col": 115,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 383,
+  "c": 23,
+  "line": 383,
+  "col": 23,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "flushQuarry(s);return huntName(j)}"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 383,
+  "c": 38,
+  "line": 383,
+  "col": 38,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return huntName(j)}"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 397,
+  "c": 37,
+  "line": 397,
+  "col": 37,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Lead the stag closer to the heart tree';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 401,
+  "c": 16,
+  "line": 401,
+  "col": 16,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'Light all three beacons to reach the fisher';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 402,
+  "c": 16,
+  "line": 402,
+  "col": 16,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'The landing is on the southern shore';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 405,
+  "c": 17,
+  "line": 405,
+  "col": 17,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return 'The fisher is still missing';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 413,
+  "c": 10,
+  "line": 413,
+  "col": 10,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return '';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 439,
+  "c": 18,
+  "line": 439,
+  "col": 18,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return n.t!=='lit';"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 441,
+  "c": 16,
+  "line": 441,
+  "col": 16,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/wild.js",
+  "l": 442,
+  "c": 78,
+  "line": 442,
+  "col": 78,
+  "ran": [
+   "world27"
+  ],
+  "snippet": "return false;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 170,
+  "c": 18,
+  "line": 170,
+  "col": 18,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "return null;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 438,
+  "c": 2,
+  "line": 438,
+  "col": 2,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "post(p,0x68412a,x,.773,.17,.05,.957);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 439,
+  "c": 2,
+  "line": 439,
+  "col": 2,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "for(const d of [-1,1]){"
+ },
+ {
+  "file": "web/world.js",
+  "l": 439,
+  "c": 6,
+  "line": 439,
+  "col": 6,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const d of [-1,1]){"
+ },
+ {
+  "file": "web/world.js",
+  "l": 440,
+  "c": 3,
+  "line": 440,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const head=piece3(p,roundGeo,metal,x+d*.118,1.066,.17,.171,.262,.113);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 441,
+  "c": 3,
+  "line": 441,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "head.rotation.z=-d*.138;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 443,
+  "c": 2,
+  "line": 443,
+  "col": 2,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "post(p,0xffb02d,x,1.067,.17,.071,.329);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 445,
+  "c": 2,
+  "line": 445,
+  "col": 2,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "for(const d of [-1,1])box3(p,0xe1a047,x,.567+d*.243,.289,.086,.573,.083).rotation.x=-d*.475;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 445,
+  "c": 6,
+  "line": 445,
+  "col": 6,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const d of [-1,1])box3(p,0xe1a047,x,.567+d*.243,.289,.086,.573,.083).rotation.x=-d*.475;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 445,
+  "c": 24,
+  "line": 445,
+  "col": 24,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "box3(p,0xe1a047,x,.567+d*.243,.289,.086,.573,.083).rotation.x=-d*.475;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 446,
+  "c": 2,
+  "line": 446,
+  "col": 2,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "box3(p,metal,x,.565,.161,.026,.973,.022);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 447,
+  "c": 2,
+  "line": 447,
+  "col": 2,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "box3(p,c,x,.569,.422,.099,.177,.085);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 451,
+  "c": 16,
+  "line": 451,
+  "col": 16,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "piece3(p,roundGeo,metal,x,1.521,.175,.138,.337,.088);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 462,
+  "c": 17,
+  "line": 462,
+  "col": 17,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "c=sagaStyles[region].cloth;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 498,
+  "c": 4,
+  "line": 498,
+  "col": 4,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const sides=3+region%4;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 499,
+  "c": 4,
+  "line": 499,
+  "col": 4,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "for(let i=0;i<sides;i++){"
+ },
+ {
+  "file": "web/world.js",
+  "l": 499,
+  "c": 8,
+  "line": 499,
+  "col": 8,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "let i=0;i<sides;i++){"
+ },
+ {
+  "file": "web/world.js",
+  "l": 500,
+  "c": 5,
+  "line": 500,
+  "col": 5,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const a=2*PI*i/sides;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 501,
+  "c": 5,
+  "line": 501,
+  "col": 5,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "const h=.278+Math.floor(region/4)*.148;"
+ },
+ {
+  "file": "web/world.js",
+  "l": 502,
+  "c": 5,
+  "line": 502,
+  "col": 5,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "cone(p,metal,.325*Math.cos(a),1.112+h/2,.325*Math.sin(a),.089,h);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 511,
+  "c": 3,
+  "line": 511,
+  "col": 3,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "blob(p,0x643e2e,0,.96,-.016,.24,.15,.236);post(p,0xd99336,0,1,0,.3,.057);cone(p,0xeab24b,0,1.1,0,.21,.21);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 511,
+  "c": 45,
+  "line": 511,
+  "col": 45,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "post(p,0xd99336,0,1,0,.3,.057);cone(p,0xeab24b,0,1.1,0,.21,.21);"
+ },
+ {
+  "file": "web/world.js",
+  "l": 511,
+  "c": 76,
+  "line": 511,
+  "col": 76,
+  "ran": [
+   "play27"
+  ],
+  "snippet": "cone(p,0xeab24b,0,1.1,0,.21,.21);"
+ }
+]

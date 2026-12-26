@@ -1,0 +1,26 @@
+Run city27
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Upgrade filters moved on ready at 320
++ actual - expected
+
+  {
+    height: 56,
+    width: 262,
+    x: 29,
++   y: 300.25
+-   y: 194.609375
+  }
+
+    at .\tests\city27.cjs:190:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: { x: 29, y: 300.25, width: 262, height: 56 },
+  expected: { x: 29, y: 194.609375, width: 262, height: 56 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

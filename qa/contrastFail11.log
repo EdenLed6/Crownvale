@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: Frontier tales contrast 1.114444128498358,1.114444128498358,12.471915260074551,1.114444128498358
+    at .\tests\focus11.cjs:48:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,156 @@
+{
+  "text": "‹\nAcademy\n×\nUpgrade\nResearch\nRoles\nHusbandry\nMasonry\nTrade\nWarcraft\nPathfinding\nMysticism\nOR\nOR\nOR\nOR\nSeed bank\nBee yards\nRotations\nFurrows\nVaults\n+\n−\n1 / 20\nBee yards\nUnpin\n+1 food per saga win\nLess insight · Either path works\nBriarwood · Stores\nHeal 25% now with wild honey\nInsight 129 / 3\nCoins 463 / 11\nDiscover",
+  "rect": [
+    747,
+    747
+  ],
+  "buttons": [
+    [
+      "goBack",
+      44,
+      44,
+      23,
+      "Go back"
+    ],
+    [
+      "close",
+      48,
+      48,
+      21,
+      "Close"
+    ],
+    [
+      "station:upgrade",
+      101,
+      48,
+      77,
+      null
+    ],
+    [
+      "station:service",
+      101,
+      48,
+      77,
+      null
+    ],
+    [
+      "station:ranks",
+      101,
+      48,
+      77,
+      null
+    ],
+    [
+      "learn:0",
+      103,
+      48,
+      138,
+      "Husbandry · 1 of 20"
+    ],
+    [
+      "learn:1",
+      103,
+      48,
+      138,
+      "Masonry · 0 of 20"
+    ],
+    [
+      "learn:2",
+      103,
+      48,
+      138,
+      "Trade · 0 of 20"
+    ],
+    [
+      "learn:3",
+      103,
+      48,
+      190,
+      "Warcraft · 5 of 20"
+    ],
+    [
+      "learn:4",
+      103,
+      48,
+      190,
+      "Pathfinding · 0 of 20"
+    ],
+    [
+      "learn:5",
+      103,
+      48,
+      190,
+      "Mysticism · 0 of 20"
+    ],
+    [
+      "study:0",
+      130,
+      55,
+      233,
+      "Seed bank · Discovered"
+    ],
+    [
+      "study:1",
+      130,
+      55,
+      308,
+      "Bee yards · Ready"
+    ],
+    [
+      "study:2",
+      130,
+      55,
+      308,
+      "Rotations · Highkeep 2"
+    ],
+    [
+      "study:3",
+      130,
+      55,
+      383,
+      "Furrows · Bee yards or Rotations first"
+    ],
+    [
+      "vaults",
+      48,
+      48,
+      463,
+      null
+    ],
+    [
+      "studyZoom:1",
+      48,
+      48,
+      463,
+      "Zoom in"
+    ],
+    [
+      "studyZoom:-1",
+      48,
+      48,
+      463,
+      "Zoom out"
+    ],
+    [
+      "studyZoom:0",
+      48,
+      48,
+      463,
+      "Center selection"
+    ],
+    [
+      "pinStudy:1",
+      82,
+      48,
+      523,
+      "Unpin this goal"
+    ],
+    [
+      "studyPay:1",
+      294,
+      48,
+      696,
+      null
+    ]
+  ]
+}

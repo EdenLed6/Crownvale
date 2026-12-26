@@ -1,0 +1,19 @@
+AssertionError [ERR_ASSERTION]: cancel invalidates pending restore records
++ actual - expected
+
+  [
++   10,
++   10,
+-   81,
+-   81,
+    false
+  ]
+
+    at .\tests\guest12.cjs:13:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

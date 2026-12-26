@@ -1,0 +1,191 @@
+1792 room views 7076 buttons checked [[568,30,[[0,"entry",1.68,"door:W","status",63,66],[0,"hunt",1.68,"door:W","status",63,66],[0,"camp",1.68,"door:W","status",63,66]]],[360,30,[[0,"hunt","S","missed doorway",1.68,50,23],[0,"trial","S","missed doorway",1.68,50,23],[0,"vault","S","missed doorway",1.68,50,23]]],[640,30,[[0,"entry",1.68,"door:W","status",74,70],[0,"hunt",1.68,"door:W","status",74,70],[0,"camp",1.68,"door:W","status",74,70]]],[720,8,[[3,"entry",1.68,"door:W","status",139,66],[3,"cache",1.68,"door:W","status",139,66],[3,"camp",1.68,"door:W","status",139,66]]]]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     568,
++     30,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'door:W',
++         'status',
++         63,
++         66
++       ],
++       [
++         0,
++         'hunt',
++         1.68,
++         'door:W',
++         'status',
++         63,
++         66
++       ],
++       [
++         0,
++         'camp',
++         1.68,
++         'door:W',
++         'status',
++         63,
++         66
++       ]
++     ]
++   ],
++   [
++     360,
++     30,
++     [
++       [
++         0,
++         'hunt',
++         'S',
++         'missed doorway',
++         1.68,
++         50,
++         23
++       ],
++       [
++         0,
++         'trial',
++         'S',
++         'missed doorway',
++         1.68,
++         50,
++         23
++       ],
++       [
++         0,
++         'vault',
++         'S',
++         'missed doorway',
++         1.68,
++         50,
++         23
++       ]
++     ]
++   ],
++   [
++     640,
++     30,
++     [
++       [
++         0,
++         'entry',
++         1.68,
++         'door:W',
++         'status',
++         74,
++         70
++       ],
++       [
++         0,
++         'hunt',
++         1.68,
++         'door:W',
++         'status',
++         74,
++         70
++       ],
++       [
++         0,
++         'camp',
++         1.68,
++         'door:W',
++         'status',
++         74,
++         70
++       ]
++     ]
++   ],
++   [
++     720,
++     8,
++     [
++       [
++         3,
++         'entry',
++         1.68,
++         'door:W',
++         'status',
++         139,
++         66
++       ],
++       [
++         3,
++         'cache',
++         1.68,
++         'door:W',
++         'status',
++         139,
++         66
++       ],
++       [
++         3,
++         'camp',
++         1.68,
++         'door:W',
++         'status',
++         139,
++         66
++       ]
++     ]
++   ]
++ ]
+- []
+
+    at .\tests\pins25.cjs:51:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      568,
+      30,
+      [
+        [ 0, 'entry', 1.68, 'door:W', 'status', 63, 66 ],
+        [ 0, 'hunt', 1.68, 'door:W', 'status', 63, 66 ],
+        [ 0, 'camp', 1.68, 'door:W', 'status', 63, 66 ]
+      ]
+    ],
+    [
+      360,
+      30,
+      [
+        [ 0, 'hunt', 'S', 'missed doorway', 1.68, 50, 23 ],
+        [ 0, 'trial', 'S', 'missed doorway', 1.68, 50, 23 ],
+        [ 0, 'vault', 'S', 'missed doorway', 1.68, 50, 23 ]
+      ]
+    ],
+    [
+      640,
+      30,
+      [
+        [ 0, 'entry', 1.68, 'door:W', 'status', 74, 70 ],
+        [ 0, 'hunt', 1.68, 'door:W', 'status', 74, 70 ],
+        [ 0, 'camp', 1.68, 'door:W', 'status', 74, 70 ]
+      ]
+    ],
+    [
+      720,
+      8,
+      [
+        [ 3, 'entry', 1.68, 'door:W', 'status', 139, 66 ],
+        [ 3, 'cache', 1.68, 'door:W', 'status', 139, 66 ],
+        [ 3, 'camp', 1.68, 'door:W', 'status', 139, 66 ]
+      ]
+    ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

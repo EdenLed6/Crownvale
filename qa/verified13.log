@@ -1,0 +1,24 @@
+PASS 200 checks and logs, device and package match, 174 web assets, weather source digest
+Scripted samples 23 seconds 345 inputs 537 {
+  menu: {
+    gaps: 618,
+    over100ms: 20,
+    peak: 0.16773918271064758,
+    audible: 2106
+  },
+  dungeon: {
+    gaps: 9893,
+    over100ms: 1,
+    peak: 0.1868675947189331,
+    audible: 24307
+  },
+  town: { gaps: 66, over100ms: 0, peak: 0.19571344554424286, audible: 254 },
+  build: { gaps: 64, over100ms: 0, peak: 0.1672215759754181, audible: 123 },
+  road: {
+    gaps: 4420,
+    over100ms: 0,
+    peak: 0.1617143154144287,
+    audible: 10827
+  },
+  wild: { gaps: 2692, over100ms: 0, peak: 0.1554042100906372, audible: 6611 }
+}

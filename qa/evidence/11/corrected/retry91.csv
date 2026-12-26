@@ -1,0 +1,7 @@
+Test,Result,Log
+lands42,PASS,retry91-1.log
+story11-ui,PASS,retry91-3.log
+world91,PASS,retry91-4.log
+map31,PASS,retry91-0.log
+mysteries7,PASS,retry91-2.log
+wayfinder11,PASS,retry91-1.log

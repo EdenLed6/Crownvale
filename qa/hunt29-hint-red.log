@@ -1,0 +1,18 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /head (north|south|east|west)/i. Input:
+
+'Read the tracks, then head north. The pale king is quick. Dodge before his attack lands. Bring steel and tonics.'
+
+    at .\tests\hunt29.cjs:21:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Read the tracks, then head north. The pale king is quick. Dodge before his attack lands. Bring steel and tonics.',
+  expected: /head (north|south|east|west)/i,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

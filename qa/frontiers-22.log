@@ -1,0 +1,11 @@
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+page.evaluate: TypeError: Cannot read properties of null (reading 'classList')
+    at fieldHUD (file:///./web/game.js:357:34)
+    at interactWild (file:///./web/horizon.js:216:37)
+    at interact (file:///./web/game.js:333:35)
+    at eval (eval at evaluate (:311:30), <anonymous>:8:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at checkFields (.\tests\frontiers.cjs:88:25) {
+  log: []
+}

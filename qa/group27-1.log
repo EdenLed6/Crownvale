@@ -1,0 +1,96 @@
+Run gestures27
+Gesture faults []
+Run pointer27
+Pointer faults []
+Run restore27
+Recovery faults []
+Run play27
+{ issues: [], checks: 60 }
+Run hero27
+Combat and vaults { checks: 684, failures: [] }
+Run world27
+World checks 537 []
+Run city27
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 83 []
+Run context26
+GPU loss and restoration with resize []
+Run durable26
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+Run render26
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+Run control26
+Control and renderer faults []
+Run audio26
+PASS worker denial, transient missing audio retry, decoded clip end, no duplicated theme
+Run cache26
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+Run wild26
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+Run combat26
+Combat checks 73 []
+Run town26
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+Run input25
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+Run pins25
+1792 room views 7616 buttons checked []
+Run arrival25
+Entrances 960 doors covering hero 0
+Run maps25
+[]
+Run sweep25
+360 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+640 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+Run scene25
+Scene ownership []
+Run briefs25
+320 {"count":768,"buttons":4308,"failures":0,"examples":[]}
+568 {"count":768,"buttons":4308,"failures":0,"examples":[]}
+Run reward25
+Frontier payout messages []
+Run city25
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+Run menus25
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+Run field25
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+Run rules
+PASS unique tablet solution, locked clues, relics, safe chest, legendary hunt and scaling
+PASS economy, invalid saves, timers, placement, combat, crafting, puzzles, ten chapters, final keep
+Run city
+PASS 20 charter seals, council policies and once-only convoy bonus
+PASS 14 buildings, five tiers, four annexes, ornament validation, legacy migration, steel gates and 600s passive cap
+Run combat
+Opening pack leader {"auto":{"hp":0,"win":false,"rolls":0,"strikes":9,"seconds":4.4,"follow":true,"enraged":false},"skilled":{"hp":108,"win":true,"rolls":7,"strikes":22,"seconds":9.6,"follow":true,"enraged":true}}
+PASS timed dodges in 30 fights across three frame intervals
+PASS phase timing, follow-up persistence, delayed frames, leaving range, Abbey healing, defeat lockout
+Run oaths
+PASS four elite oaths, food cost, vault gate, damage failure, no healing, counter armor, single payouts
+Run dungeon
+PASS 32 dungeon routes, key and fight locks, fog, traps, camp, persistence, clear rewards and malformed maps
+PASS training costs, rank caps and trial prerequisites, all rooms and single star payout
+Run wild
+PASS 12 field runs, fog, landmark gating, coast rescue, stag guide, unique sky orders, duplicate reward prevention, bounds, save shape
+Run empire
+PASS price floor, saves, research prerequisites and transaction validation
+Run dominion
+Save recovery test Unrecognized kingdom
+PASS 396 paid upgrades across 36 plans, explicit prices, 120 discoveries, 8 districts, 100 legally placed buildings, v1 migration and corrupted primary recovery
+Run vaults
+PASS 10000 boards in 12 families, legal hints, solved replay, invalid inputs and completion locks
+Run roads
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+Run sagas
+PASS 10000 reachable expeditions 10000 layouts, 8..24 rooms, 10 goals
+PASS 672 first clears, 1054 wings, 96 chapters, ending, migration, hero loot, 4 endings, optional wagers, stage restore, repeat safeguards. Navigation simulation substitutes combat wins and puzzle solutions.

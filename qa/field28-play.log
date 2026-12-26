@@ -1,0 +1,39 @@
+Route sagaField:0:contract:0 4086 ms
+Arrival 0 0:contract:0 Hunt the antler thief · 0/3
+0 { event: 'walk', x: 13.862559241706153, y: 421.9999999999997 } [ 0, 29.400000000000002, undefined, 148 ]
+Sites 0 steps 0
+Sites 1 steps 6
+Sites 2 steps 11
+Sites 3 steps 20
+40 { event: 'strike' } [ 12.249889348172625, -26.37650248400732, 'boar', 148 ]
+Victory 0 38 {"hops":29,"attacks":10,"rolls":2,"art":2,"sites":3,"tonics":0}
+Route sagaField:4:contract:1 20153 ms
+Arrival 4 4:contract:1 Banish the old court · 0/3
+0 { event: 'walk', x: 285.56872037914695, y: 344.1151123747694 } [ 0, 29.400000000000002, undefined, 543 ]
+Sites 0 steps 0
+Sites 1 steps 8
+Sites 2 steps 14
+Sites 3 steps 21
+40 { event: 'evade' } [ -19.000518757203835, -16.8580900101936, 'wolf', 543 ]
+Victory 4 33 {"hops":54,"attacks":42,"rolls":8,"art":4,"sites":6,"tonics":0}
+Route sagaField:8:contract:1 11083 ms
+Arrival 8 8:contract:1 Restore the burial rite · 0/3
+0 { event: 'walk', x: 13.862559241706153, y: 421.9999999999997 } [ 0, 29.400000000000002, undefined, 975 ]
+Sites 0 steps 0
+Sites 1 steps 5
+Sites 2 steps 18
+40 { event: 'walk', x: 13.86256596946858, y: 421.9999860774872 } [ -2.4500001819945982, -7.34999956204398, undefined, 975 ]
+Sites 3 steps 49
+80 { event: 'strike' } [ -24.500000001055877, -29.340755673020016, 'wolf', 966 ]
+Victory 8 49 {"hops":103,"attacks":82,"rolls":15,"art":9,"sites":9,"tonics":0}
+Route sagaField:11:contract:33 5029 ms
+Arrival 12 11:contract:33 Read the desert stars · 0/3
+0 { event: 'walk', x: 13.862559241706153, y: 421.9999999999997 } [ 0, 29.400000000000002, undefined, 1325 ]
+Sites 0 steps 0
+Sites 1 steps 5
+40 { event: 'walk', x: 120.48163461565792, y: 390.11941766906546 } [ 4.7251606989481045, 6.676723099252492, undefined, 1325 ]
+Sites 2 steps 58
+Sites 3 steps 63
+80 { event: 'strike' } [ 23.118762186055253, -27.324321498498822, 'wolf', 1325 ]
+Victory 12 40 {"hops":142,"attacks":134,"rolls":26,"art":13,"sites":13,"tonics":0}
+PASS [ 0, 4, 8, 12 ] { hops: 142, attacks: 134, rolls: 26, art: 13, sites: 13, tonics: 0 }

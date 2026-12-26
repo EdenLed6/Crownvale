@@ -1,0 +1,6 @@
+BEGIN gather32
+PASS auto gather { checks: 243, steps: 301, routes: 687, blocked: 1 }
+OK4 gather32
+BEGIN nav41
+Navigation {"routes":736,"stuck":0,"examples":[]}
+OK4 nav41

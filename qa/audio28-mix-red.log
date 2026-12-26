@@ -1,0 +1,45 @@
+Fault injection ferry { bed: 1, music: 0 }
+Fault injection valley { bed: 0, music: 1 }
+Audio profile {"scenes":[["town","town"],["dungeon","cave"],["wood","woods"],["coast","surf"],["isles","surf"],["Alderfall","woods"],["Witchlight","woods"],["High Rime","woods"],["Kilnheart","woods"],["Red Salt","woods"],["Mirewatch","woods"],["Gullscar","surf"],["Deepmark","cave"],["Prism Deep","cave"],["Old Vey","woods"],["Rook Camp","woods"],["Quiet Halls","cave"],["Lion Rampart","woods"],["Golden Run","woods"],["Stillwater","woods"],["Skyreach","woods"],["Briar Rose","woods"],["Broken Host","woods"],["Colossus","woods"],["Hollow Crown","woods"]],"seams":{"town":{"seconds":8.52,"samples":[{"peak":0.014841392636299133,"rms":0.0019324868829471405,"seam":0}]},"cave":{"seconds":13.82,"samples":[{"peak":0.049072474241256714,"rms":0.0020930042126180107,"seam":0}]},"woods":{"seconds":10.02,"samples":[{"peak":0.014841392636299133,"rms":0.0019654790019018892,"seam":0}]},"surf":{"seconds":11.22,"samples":[{"peak":0.029238659888505936,"rms":0.0028828084988273034,"seam":0}]}},"interruptions":[{"deferred":false,"afterSuspend":"suspended","resumeRequests":1,"running":"running"},{"deferred":true,"afterSuspend":"suspended","resumeRequests":1,"running":"running"}],"levels":{"music":{"dB":-38.48,"peak":0.1867855501174927},"strike":{"dB":-38.74,"peak":0.18735561072826387},"step":{"dB":-64.26,"peak":0.00556183772161603},"roll":{"dB":-63.62,"peak":0.008664162084460258},"cache":{"dB":-57.79,"peak":0.0414337120950222},"hurt":{"dB":-37.45,"peak":0.2557448774576187},"victory":{"dB":-36.51,"peak":0.3266846090555191},"town":{"dB":-59.07,"peak":0.01780967116355896},"cave":{"dB":-66.52,"peak":0.023064062893390653},"woods":{"dB":-56.16,"peak":0.024488297849893568},"surf":{"dB":-58.69,"peak":0.024560474306344986}}}
+Audio failures [
+  'step differs from strike by 25.5 dB',
+  'roll differs from strike by 24.9 dB',
+  'cache differs from strike by 19.0 dB',
+  'town ambience differs from strike by 20.3 dB',
+  'cave ambience differs from strike by 27.8 dB',
+  'surf ambience differs from strike by 19.9 dB'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'step differs from strike by 25.5 dB',
++   'roll differs from strike by 24.9 dB',
++   'cache differs from strike by 19.0 dB',
++   'town ambience differs from strike by 20.3 dB',
++   'cave ambience differs from strike by 27.8 dB',
++   'surf ambience differs from strike by 19.9 dB'
++ ]
+- []
+
+    at .\tests\audio28.cjs:131:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'step differs from strike by 25.5 dB',
+    'roll differs from strike by 24.9 dB',
+    'cache differs from strike by 19.0 dB',
+    'town ambience differs from strike by 20.3 dB',
+    'cave ambience differs from strike by 27.8 dB',
+    'surf ambience differs from strike by 19.9 dB'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

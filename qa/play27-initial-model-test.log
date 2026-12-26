@@ -1,0 +1,67 @@
+Run play27
+{
+  issues: [
+    'boss 0',
+    'boss 1',
+    'boss 2',
+    'boss 3',
+    'boss 4',
+    'boss 5',
+    'boss 6',
+    'boss 7',
+    'boss 8',
+    'boss 9',
+    'boss 10',
+    'boss 11',
+    'weapons and villager'
+  ],
+  checks: 59
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'boss 0',
++   'boss 1',
++   'boss 2',
++   'boss 3',
++   'boss 4',
++   'boss 5',
++   'boss 6',
++   'boss 7',
++   'boss 8',
++   'boss 9',
++   'boss 10',
++   'boss 11',
++   'weapons and villager'
++ ]
+- []
+
+    at .\tests\play27.cjs:105:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'boss 0',
+    'boss 1',
+    'boss 2',
+    'boss 3',
+    'boss 4',
+    'boss 5',
+    'boss 6',
+    'boss 7',
+    'boss 8',
+    'boss 9',
+    'boss 10',
+    'boss 11',
+    'weapons and villager'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

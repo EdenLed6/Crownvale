@@ -1,0 +1,61 @@
+Run context26
+GPU loss and restoration with resize [
+  "Uncaught TypeError: Cannot read properties of null (reading 'trim')\n" +
+    '    at D (file:///./web/three.min.js:6:338264)\n' +
+    '    at Ea.getUniforms (file:///./web/three.min.js:6:339505)\n' +
+    '    at <anonymous> (file:///./web/three.min.js:6:434508)\n' +
+    '    at renderBufferDirect (file:///./web/three.min.js:6:437074)\n' +
+    '    at $t (file:///./web/three.min.js:6:442087)\n' +
+    '    at Kt (file:///./web/three.min.js:6:441676)\n' +
+    '    at Jt (file:///./web/three.min.js:6:441317)\n' +
+    '    at render (file:///./web/three.min.js:6:445976)\n' +
+    '    at drawWorld (file:///./web/world.js:716:11)\n' +
+    '    at animateWorld (file:///./web/world.js:820:24)\n' +
+    '    at frame (file:///./web/game.js:585:1)'
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught TypeError: Cannot read properties of null (reading 'trim')\n" +
++     '    at D (file:///./web/three.min.js:6:338264)\n' +
++     '    at Ea.getUniforms (file:///./web/three.min.js:6:339505)\n' +
++     '    at <anonymous> (file:///./web/three.min.js:6:434508)\n' +
++     '    at renderBufferDirect (file:///./web/three.min.js:6:437074)\n' +
++     '    at $t (file:///./web/three.min.js:6:442087)\n' +
++     '    at Kt (file:///./web/three.min.js:6:441676)\n' +
++     '    at Jt (file:///./web/three.min.js:6:441317)\n' +
++     '    at render (file:///./web/three.min.js:6:445976)\n' +
++     '    at drawWorld (file:///./web/world.js:716:11)\n' +
++     '    at animateWorld (file:///./web/world.js:820:24)\n' +
++     '    at frame (file:///./web/game.js:585:1)'
++ ]
+- []
+
+    at .\tests\context26.cjs:34:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    "Uncaught TypeError: Cannot read properties of null (reading 'trim')\n" +
+      '    at D (file:///./web/three.min.js:6:338264)\n' +
+      '    at Ea.getUniforms (file:///./web/three.min.js:6:339505)\n' +
+      '    at <anonymous> (file:///./web/three.min.js:6:434508)\n' +
+      '    at renderBufferDirect (file:///./web/three.min.js:6:437074)\n' +
+      '    at $t (file:///./web/three.min.js:6:442087)\n' +
+      '    at Kt (file:///./web/three.min.js:6:441676)\n' +
+      '    at Jt (file:///./web/three.min.js:6:441317)\n' +
+      '    at render (file:///./web/three.min.js:6:445976)\n' +
+      '    at drawWorld (file:///./web/world.js:716:11)\n' +
+      '    at animateWorld (file:///./web/world.js:820:24)\n' +
+      '    at frame (file:///./web/game.js:585:1)'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,38 @@
+node tests/arrival25.cjs
+Entrances 960 doors covering hero 0
+node tests/pins25.cjs
+1792 room views 7616 buttons checked []
+node tests/input25.cjs
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+node tests/maps25.cjs
+[]
+node tests/reward25.cjs
+Frontier payout messages []
+node tests/city25.cjs
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+node tests/menus25.cjs
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+node tests/field25.cjs
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+node tests/session24.cjs
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+node tests/travel22.cjs
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+node tests/resume22.cjs
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+node tests/flows.cjs
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+node tests/world23.cjs
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+node tests/sweep25.cjs
+360 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
+640 {"routes":48,"buttons":753,"forks":91,"controls":10,"issues":[]}
