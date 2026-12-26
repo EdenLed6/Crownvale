@@ -1,0 +1,8 @@
+{
+  through: 0,
+  incoming: 0,
+  runs: [
+    { mode: 'held', leaked: false, around: true, hit: true, steps: 4 },
+    { mode: 'auto', leaked: false, around: true, hit: true, steps: 5 }
+  ]
+}

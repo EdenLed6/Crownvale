@@ -1,0 +1,21 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '320x568 visit:west clipped',
++   '568x320 build clipped vertically, visit:east clipped, visit:west clipped, visit:sunrise clipped',
++   '512x256 build clipped vertically, plan:guild clipped, plan:embassy clipped, plan:court clipped, plan:siege clipped, plan:fortress clipped, plan:harbor clipped, visit:east clipped, visit:west clipped, visit:sunrise clipped',
++   '844x390 visit:east clipped, visit:west clipped, visit:sunrise clipped',
++   '768x600 visit:east clipped, visit:west clipped, visit:sunrise clipped',
++   '390x844 visit:west clipped'
++ ]
+- []
+
+    at .\tests\city25.cjs:94:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

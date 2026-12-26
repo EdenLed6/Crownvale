@@ -1,0 +1,257 @@
+
+BEGIN outdoor 2026-12-25T23:25:16.279Z
+wood 12 scout treeheart 3 -1.6 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.8 13.3
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.2
+dunes 24 scout obelisk 3 9.5 -2.0
+PASS dunes 81 percent charted, completion and reload
+
+PASS outdoor 2026-12-25T23:26:21.054Z
+
+BEGIN management24 2026-12-25T23:26:21.055Z
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+
+PASS management24 2026-12-25T23:26:25.617Z
+
+BEGIN year 2026-12-25T23:26:25.617Z
+[arc,keep,tech,steel left,wins] [[1,3,35,130,58],[2,3,36,372,116],[3,3,36,546,174],[4,4,48,811,232],[5,5,60,1028,290],[6,6,72,1035,348],[7,7,84,1113,406],[8,8,96,1214,464],[9,9,108,1065,522],[10,10,120,894,580],[11,11,120,779,638],[12,12,120,468,696]]
+casual 200 profiles 696 wins 1078 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.2
+builder 200 profiles 720 wins 1102 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.9
+explorer 200 profiles 768 wins 1150 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.4
+fighter 200 profiles 744 wins 1126 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.6
+optimizer 200 profiles 672 wins 1054 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.6
+PASS 1000 economic profiles to chapter 96, all research, 12th keep. Uses saga payouts, civic bonuses and market buys and assumes expedition success. No human duration claims.
+
+PASS year 2026-12-25T23:26:32.831Z
+
+BEGIN reward25 2026-12-25T23:26:32.832Z
+Frontier payout messages []
+
+PASS reward25 2026-12-25T23:26:34.653Z
+
+BEGIN scene25 2026-12-25T23:26:34.653Z
+Scene ownership []
+
+PASS scene25 2026-12-25T23:26:37.624Z
+
+BEGIN arrival25 2026-12-25T23:26:37.625Z
+Entrances 960 doors covering hero 0
+
+PASS arrival25 2026-12-25T23:26:45.828Z
+
+BEGIN town26 2026-12-25T23:26:45.829Z
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+
+PASS town26 2026-12-25T23:26:53.499Z
+
+BEGIN control26 2026-12-25T23:26:53.500Z
+Control and renderer faults []
+
+PASS control26 2026-12-25T23:26:58.515Z
+
+BEGIN world27 2026-12-25T23:26:58.515Z
+World checks 537 []
+
+PASS world27 2026-12-25T23:27:03.734Z
+
+BEGIN gestures27 2026-12-25T23:27:03.735Z
+Gesture faults []
+
+PASS gestures27 2026-12-25T23:27:07.289Z
+
+BEGIN hud28 2026-12-25T23:27:07.290Z
+PASS map message, objective, gate, next floor and victory HUD
+
+PASS hud28 2026-12-25T23:27:10.015Z
+
+BEGIN drops28 2026-12-25T23:27:10.015Z
+{ briefs: 480, missingGoal: 0, loot: [] }
+PASS all 150 gear patterns in 672 first clears, duplicate dust, missing item, tier and claim guards
+
+PASS drops28 2026-12-25T23:27:10.087Z
+
+BEGIN watch28 2026-12-25T23:27:10.088Z
+{ count: 96, floors: 288, names: 48, patterns: 96 }
+PASS post-oath campaigns, both choices, rewards, routes, retreat and restart
+
+PASS watch28 2026-12-25T23:27:13.786Z
+
+BEGIN routes29 2026-12-25T23:27:13.787Z
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999454576416679
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999817536852186
+}
+PASS walking, riding, camera and culling across all routes
+
+PASS routes29 2026-12-25T23:27:18.566Z
+
+BEGIN survey30 2026-12-25T23:27:18.567Z
+{
+  full: false,
+  start: [ -53.52630615234375, 72.47369384765625 ],
+  after: [ -108.71052551269531, -80.28945922851562 ]
+}
+{
+  full: true,
+  start: [ -14.125, 19.125 ],
+  after: [ -28.6875, -21.1875 ]
+}
+PASS centered and full city survey gestures, reset and selection
+
+PASS survey30 2026-12-25T23:27:21.414Z
+
+BEGIN camera30 2026-12-25T23:27:21.415Z
+new [[390,"city","1.571","1.41"],[390,"plans","1.571","1.18"],[390,"paint","1.571","1.18"],[390,"move","-1.571","1.18"],[390,"streets","-1.571","1.18"],[390,"expand","1.571","1.18"],[390,"placement","1.571","1.18"],[844,"city","1.571","1.41"],[844,"plans","1.571","1.18"],[844,"paint","1.571","1.18"],[844,"move","-1.571","1.18"],[844,"streets","-1.571","1.18"],[844,"expand","1.571","1.18"],[844,"placement","1.571","1.18"]] []
+PASS two-touch pan, rotation, zoom and cancel in city, plans, style, move, streets, expansion and placement
+
+PASS camera30 2026-12-25T23:27:27.525Z
+
+BEGIN packs30 2026-12-25T23:27:27.526Z
+{ walked: 24, rode: 24 }
+PASS loss and arrival ledger, unrelated packs retained, persistence and receipt across all destinations
+
+PASS packs30 2026-12-25T23:27:37.737Z
+
+BEGIN locks32 2026-12-25T23:27:37.738Z
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(await ev(chest+'.pins.wear>0&&ticks===1'))
+
+    at D:\CrownvaleQA-Android\temp\cv90-gold\tests\locks32.cjs:53:30 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+FAIL locks32 2026-12-25T23:27:40.302Z
+
+BEGIN charts32 2026-12-25T23:27:40.303Z
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+
+PASS charts32 2026-12-25T23:27:46.517Z
+
+BEGIN depth4 2026-12-25T23:27:46.518Z
+Path checks { count: 5544, steps: 160, shapes: 55, sites: 4093 }
+PASS physical doors, offset chambers, raised paths, hidden stair puzzle by touch, save and reward
+
+PASS depth4 2026-12-25T23:27:57.285Z
+
+BEGIN boss41 2026-12-25T23:27:57.285Z
+boss41 passed {
+  names: [
+    'Pack leader',
+    'Pale King',
+    'Veil brewer',
+    'Stoneheart',
+    'Cinder mage',
+    'Orrek'
+  ],
+  moves: [
+    'Pounce',
+    'Moon rush',
+    'Venom',
+    'Cave-in',
+    'Fire ring',
+    'Great cleave'
+  ],
+  prizes: [ 'pack', 'pale', 'alchemist', 'quarry', 'fire', 'captain' ]
+} reaction cooldown 5.9607
+
+PASS boss41 2026-12-25T23:28:01.351Z
+
+BEGIN city42 2026-12-25T23:28:01.352Z
+PASS 32 choices, 9 invalid saves, all cargo and merchant recipes, anti-replay and location checks
+PASS lantern and lock puzzle touch, mid-puzzle reload, district assignment
+PASS 12 layouts, campaign and trade touch, mid-case and mid-shipment reload
+
+PASS city42 2026-12-25T23:28:07.851Z
+
+BEGIN path42 2026-12-25T23:28:07.853Z
+PASS held input, traversal, route priorities, untouched locks, persistence
+
+PASS path42 2026-12-25T23:28:16.876Z
+
+BEGIN routes43 2026-12-25T23:28:16.877Z
+PASS 1,920 simulated frontier choices, all regions and objective types represented [ [ 20, 8 ], [ 20, 8 ], [ 20, 8 ], [ 20, 8 ] ]
+
+PASS routes43 2026-12-25T23:28:19.155Z
+
+BEGIN ios43 2026-12-25T23:28:19.155Z
+Prepared 129 local files and 16 embedded clips for iOS
+PASS iOS source assets, local audio, offline Chromium phone smoke, simulated checkpoint eviction, stale mirror and pause/resume. No native run.
+
+PASS ios43 2026-12-25T23:28:22.730Z
+
+BEGIN stories5 2026-12-25T23:28:22.731Z
+PASS 42 prior-outcome puzzles, votes, epilogues, 42 calling alternatives, touch, interrupted play and reload
+
+PASS stories5 2026-12-25T23:28:25.998Z
+
+BEGIN realms5 2026-12-25T23:28:25.998Z
+{ turns: 1200, territoryPatterns: 16, wins: 83 }
+PASS border council touch, trust, intelligence, battle, citizen appeals, reload and four mobile layouts
+
+PASS realms5 2026-12-25T23:28:29.662Z
+
+BEGIN politics8 2026-12-25T23:28:29.662Z
+{
+  routes: 74798,
+  policies: [
+    { mode: 0, stories: 20, coasts: 23, last100: 11 },
+    { mode: 1, stories: 20, coasts: 23, last100: 22 },
+    { mode: 2, stories: 20, coasts: 24, last100: 33 }
+  ]
+}
+PASS 8.0 political branches, old saves, routes, reload and phone controls
+
+PASS politics8 2026-12-25T23:28:35.578Z
+
+BEGIN phone8 2026-12-25T23:28:35.578Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-25T23:28:40.349Z
+
+BEGIN paths8 2026-12-25T23:28:40.350Z
+PASS paths, payment, repeat prevention, diary, music, suspend/resume { paid: 300, points: [ 0, 0, 750, 608 ], freight: 64, builder: 3 }
+
+PASS paths8 2026-12-25T23:28:44.561Z
+
+BEGIN campaign9 2026-12-25T23:28:44.561Z
+Campaign spread { checked: 60, regions: 20, tasks: 8, pairs: 159 }
+PASS 60 verdicts, 1000 couriers, 4 layouts, interview, ruling, reload
+
+PASS campaign9 2026-12-25T23:28:50.124Z
+
+BEGIN tactics7 2026-12-25T23:28:50.125Z
+{ strokes: 15000, builds: 9, regions: 100, patterns: 720 }
+
+PASS tactics7 2026-12-25T23:28:55.479Z
+
+BEGIN atlas6 2026-12-25T23:28:55.479Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",63],["wild",55],["lands",179],["royal",13],["wild",31],["lands",46],["royal",14],["wild",25],["lands",40]]
+
+PASS atlas6 2026-12-25T23:28:59.308Z
+
+BEGIN living6 2026-12-25T23:28:59.308Z
+{"history":[{"style":0,"territory":13,"events":7,"alignments":4,"rulers":16},{"style":1,"territory":27,"events":7,"alignments":4,"rulers":61},{"style":2,"territory":38,"events":7,"alignments":4,"rulers":16},{"style":3,"territory":22,"events":7,"alignments":3,"rulers":57}],"incidents":15,"mixedOrders":1800}
+PASS 7800 active turns, invalid states, peace and war, interrupted decision, four touch layouts, workshop equipment
+
+PASS living6 2026-12-25T23:29:02.660Z

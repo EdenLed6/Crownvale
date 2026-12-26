@@ -1,0 +1,67 @@
+.realmTabs9 {position:relative;padding-top:59px;margin:4px 0 10px}
+.realmTabs9>.paths8,.realmTabs9>.wards7{margin:0;border:0;overflow:visible;background:none}
+.realmTabs9>.paths8[open],.realmTabs9>.wards7[open]{background:#1c222b;border-radius:12px;margin-top:9px;padding:10px 2px 0}
+.realmTabs9>.buildTab9,.realmTabs9>details>summary{width:calc((100% - 8px)/3);position:absolute;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;gap:3px;line-height:1.1;height:58px;background:#2a1f28;color:#e0c4a3;border:1px solid #755740;font-size:clamp(12px,3.55vw,14px);font-family:Nunito,sans-serif;font-weight:800}
+.realmTabs9>details>summary:after{content:none}
+.realmTabs9>details>summary b{position:absolute;right:10px;top:6px;color:#ffbc75}
+.realmTabs9>.buildTab9{left:0}
+.realmTabs9>.wards7>summary{left:calc((100% + 4px)/3)}
+.realmTabs9>.paths8>summary{right:0}
+.realmTabs9>details[open]>summary,.realmTabs9>.buildTab9[aria-pressed=true]{background:linear-gradient(#305d57,#163d3b);color:#fff3d4;border-color:#ffca73;box-shadow:inset 0 -3px #ffd582}
+.realmTabs9>.buildTab9 i,.realmTabs9>details>summary i{display:inline-flex;width:25px;height:25px}
+.buildingList9[hidden]{display:none}
+.buildingList9 .sites{margin-top:5px}
+.status9,.seal9{line-height:18px;display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0;font:700 14px Nunito;color:#f7dfa8}
+.status9 i{display:inline-flex;width:16px;height:16px}
+.seal9{margin:0;color:#9ce6d5}
+.buildingList9 .hallFilter{margin-top:6px;margin-bottom:8px}
+.buildingList9 .sites .site{gap:4px;min-height:82px;padding:10px 5px;flex-wrap:wrap;align-content:center;justify-content:center}
+.buildingList9 .site>b{min-width:0;text-align:center;flex:1}
+.buildingList9 .site .batch8{justify-content:center}
+.buildingList9 .site .reason9{font-weight:700;font-size:12px;line-height:1.1;color:#efb683}
+.buildingList9 .site.ready .reason9{color:#83f6b3}
+.buildingList9 .siteMark{align-self:center}
+.buildingList9 .site em{top:4px;left:4px;width:14px}
+.buildingList9 .site em i{width:14px;height:14px}
+.buildingList9 .site .siteRole{right:3px;left:auto;top:auto;bottom:2px}
+.buildingList9 .site:focus-visible{outline:2px solid #ffdf90}
+.preview9{display:flex;align-items:center;gap:6px;color:#90f6cb}
+.preview9 canvas{animation:nextRank9 .7s ease both}
+@keyframes nextRank9{from{transform:translateY(5px) scale(.87);opacity:.5}to{transform:translateY(0) scale(1);opacity:1}}
+.stationArt:has(.preview9){gap:6px}
+.stationArt:has(.preview9) .modelTile{width:clamp(50px,16.5vw,72px);height:clamp(50px,16.5vw,72px)}
+.stationArt:has(.preview9)>span{min-width:0;font-size:13px;line-height:1.2}
+.wardAtlas9{width:100%;max-width:298px;height:254px;margin:auto;position:relative}
+.wardAtlas9>svg{width:100%;height:100%}
+.districtPad9{position:absolute;inset:0;pointer-events:none}
+.wards7 .districtPad9 button{position:absolute;transform:translate(-50%,-50%);width:42px;height:44px;pointer-events:auto;border-radius:50%;background:#22202cd9;border:1px solid #a99575}
+.wards7 .districtPad9 button[aria-pressed=true]{background:transparent;border-color:#ffcf77}
+.wards7 .districtPad9 button[aria-pressed=true]:active{transform:translate(-50%,-50%)}
+.districtPad9 button b,.districtPad9 button span{position:absolute;right:-3px;top:-1px;color:#ffc169;background:#191721;border-radius:50%;width:19px;height:19px}
+.districtPad9 button span i{width:15px;height:15px}
+.wards7 .charters9{margin-top:6px;border-top:1px solid #675444}
+.wards7 .charters9 .settlements9{font-size:14px;background:#283940;color:#ffe2a6;width:100%}
+.charterBody9{display:grid;gap:6px}
+.realmTabs9>.wards7[open]>summary:after,.realmTabs9>.paths8[open]>summary:after{content:none}
+.realmTabs9 .paths8 .bar8{font:700 14px Nunito;align-items:center}
+.realmTabs9 .paths8 .bar8 strong{font:800 14px Nunito}
+.charterBody9 .meter{margin:0;width:100%}
+.charterBody9 .colonyScene9{width:100%;height:auto;border-radius:10px;display:block}
+.charterBody9 .send9,.charterBody9 .coasts9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.charterBody9 .coasts9{grid-template-columns:repeat(3,minmax(0,1fr))}
+.charterBody9 button{background:#49414b;flex-direction:column;font-size:13px;border:1px solid #8c6e4a}
+.charterBody9 .coasts9 button{font-size:clamp(11px,3.35vw,14px)}
+.charterBody9 .send9 button:not(:disabled){background:#21534a;border-color:#dcbd7a}
+.charterBody9 .send9 button span{display:flex;align-items:center;gap:4px}
+.restorePrompt9{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:6px;justify-content:space-between;padding:4px 6px;bottom:calc(var(--bottom) + 148px);left:50%;transform:translateX(-50%);width:min(312px,92%);font-size:13px}
+.restorePrompt9 button{min-height:44px;min-width:44px;padding:5px 8px;background:#382936;border:1px solid #b28c59;border-radius:8px}
+.restorePrompt9 button[data-restore9]{background:#225550}
+.workshop .plans{scroll-snap-type:x proximity;scrollbar-width:none}
+.workshop .plans:not(.estates)>button{width:calc((100% - 6px)/2);scroll-snap-align:start}
+.workshop .plans::-webkit-scrollbar{height:0}
+.workshop .scrollGuide9{height:4px;background:#231824;overflow:hidden;margin-top:5px;border-radius:8px}
+.workshop .scrollGuide9>div{height:100%;background:#ffd69b;border-radius:8px}
+@media(min-width:505px) and (min-height:561px){.workshop .plans:not(.estates)>button{width:calc((100% - 12px)/3)}}
+@media(orientation:landscape) and (max-height:560px) and (max-width:679px){.workshop .plans:not(.estates)>button{width:100%}}
+@media(max-width:360px){.buildingList9 .siteMark .modelTile{width:36px;height:36px}.buildingList9 .sites .site>b{font-size:12px}.realmTabs9>.wards7[open],.realmTabs9>.paths8[open]{padding-inline:0}}
+@media(max-height:430px){.workshop .scrollGuide9{margin-top:2px;height:3px}.restorePrompt9{bottom:50%}}

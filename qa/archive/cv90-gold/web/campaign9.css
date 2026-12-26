@@ -1,0 +1,50 @@
+.folio .chronicles9{border:1px solid #97633d;border-radius:10px;overflow:hidden;background:#ffedca8c;padding:0;margin:10px 0}
+.chronicles9 summary{display:flex;align-items:center;gap:6px;padding:6px 10px;font-weight:800;min-height:46px;cursor:pointer}
+.chronicles9 summary:after{content:'+'}.chronicles9[open] summary:after{content:'−'}
+.chronicles9 summary b,.chronicles9 li b{margin-left:auto}
+.chronicles9 section{padding:0 8px 8px}
+.chronicles9 summary i,.chronicles9 li i,.traceRoute9 i,.traceBanner9 i,.judged9 i,.traceCourier9 i,.witness9 i{display:inline-flex;width:22px;height:22px;flex:none;vertical-align:middle}
+.chronicles9 .traceStrip9,.traceProgress9,.traceRoute9,.traceBanner9,.traceCourier9{display:flex;align-items:center;gap:5px}
+.chronicles9 .traceStrip9 select,.chronicles9 button,.witness9 button{font:800 14px/1.2 Nunito;color:#ffedbb;background:#233b3a;border:1px solid #c19459;border-radius:8px;min-height:44px;padding:5px;min-width:44px}
+.chronicles9 .traceStrip9 select{flex:1;min-width:0;text-align:center}
+.chronicles9 .traceStrip9 button{font-size:23px}
+.chronicles9 .traceProgress9 button{margin-left:auto}
+.chronicles9 .traceProgress9 button[aria-pressed=true]{background:#795336}
+.chronicles9 .traceProgress9 span{display:flex;gap:5px;padding-inline:3px}
+.chronicles9 .traceProgress9 i{display:block;width:10px;height:10px;transform:rotate(45deg);background:#fce9c0;border:1px solid #6f3f21}
+.chronicles9 .traceProgress9 i.lit{background:#11685d;box-shadow:inset 0 0 0 1px #fff8a0}
+.chronicles9 ul,.chronicles9 p{padding:0;margin:6px 0;list-style:none;text-align:left;font:700 15px/1.25 Nunito;color:#41261c}
+.chronicles9 li{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px dashed #ab7649;font-size:14px}
+.chronicles9 li button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px}
+.chronicles9 li button b{white-space:nowrap}
+.chronicles9 .found9,.chronicles9 .judged9{color:#075447;font-weight:800}
+.chronicles9 small{display:block;font:700 13px/1.25 Nunito;color:#60402a;margin:5px 0}
+.chronicles9 .partner9{border-left:3px solid #97633d;padding:3px 6px}
+.traceRoute9{padding-top:6px;margin-top:6px;border-top:1px solid #97633d;font-size:14px}
+.traceRoute9 span{flex:1}
+.traceHero9{position:relative;overflow:hidden;margin-top:6px;border-radius:7px}
+.traceHero9 svg{display:block;width:100%;height:66px}
+.traceHero9 b{position:absolute;bottom:0;left:0;right:0;padding:12px 7px 5px;background:linear-gradient(transparent,#141822);color:#ffeed0;font:700 15px/1.2 Nunito}
+.traceBanner9,.traceCourier9,.witness9{font:700 14px/1.25 Nunito;color:#ffebc8;background:linear-gradient(120deg,#1a4342,#1a2431);border:1px solid #8e784f;border-radius:8px;margin-block:6px;padding:7px}
+.traceBanner9 span:first-of-type{flex:1}
+.traceBanner9 small,.witness9 small{display:block;margin:2px 0 0;text-align:left;font-size:13px;color:#b0ead3}
+.witness9 button{width:100%;margin-top:4px}
+.witness9 b{display:block;margin-top:6px;color:#ffdd8f}
+.atlasTask.case9{background:#143932f0;border-left:3px solid #f4cd80}
+.cvChart .cvPin.casePin9 .cvRibbon{border-color:#ffce72;box-shadow:0 0 0 2px #27685e,0 2px 8px #473014}
+.cvChart .casePin9 .cvRibbon>span:first-child{color:#fff0af}
+.folio .trackChoice[aria-pressed=true] b:before{content:'';display:block;margin:0 auto 2px;background:#ffda88;width:12px;height:17px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.cvChart .worldSheet{background:linear-gradient(135deg,#273738,#221b27 80%);border:1px solid #cca568}
+.cvChart .worldSheet .worldHead{border-bottom:1px solid #b3946559;padding-bottom:5px}
+.cvChart .worldSheet .riskLevels button{min-height:44px}
+.cvChart .worldSheet .split:has([data-do=venture]){position:sticky;bottom:0;z-index:1;background:#211b25;border-radius:9px}
+@media(max-height:420px){.cvChart .worldSheet .split:has([data-do=venture]){position:static}}
+.folio .chronicles9 small{letter-spacing:0;text-transform:none}
+.chronicles9 li button small{color:#a8e4cf;font-weight:700;margin:3px 0 0}
+.cvChart .cvPin.casePin9 .cvRibbon{background:linear-gradient(135deg,#783951,#42273b);border:2px solid #ffe998}
+.cvChart .cvPin.casePin9 .cvRibbon:before{content:'✦';position:absolute;top:-13px;left:-4px;border:1px solid #ffdd88;background:#842c42;color:#fff7bc;width:18px;height:18px;line-height:18px;border-radius:50%}
+.witnessRoom9{display:block;width:100%;height:auto;max-height:100px;margin-bottom:6px;border-radius:6px}
+@keyframes firelight9{from{transform:translateX(-1px)}to{transform:translate(1px,-2px)}}
+@media(prefers-reduced-motion:no-preference){html:not(.still6) .glow9{animation:firelight9 .7s ease-in-out infinite alternate}}
+@media(max-height:520px){.witnessRoom9{display:none}}
+.journalPage .folio .chronicles9 li button[data-trace9] small{color:#a8e4cf!important;letter-spacing:0;text-transform:none}

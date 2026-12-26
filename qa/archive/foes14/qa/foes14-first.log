@@ -1,0 +1,8 @@
+page.evaluate: Error: reused geometry 11,49
+    at check (eval at evaluate (:311:30), <anonymous>:2:55)
+    at eval (eval at evaluate (:311:30), <anonymous>:67:5)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at D:\CrownvaleQA-Android\temp\foes14\tests\foes14.cjs:11:23 {
+  log: []
+}

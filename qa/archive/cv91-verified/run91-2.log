@@ -1,0 +1,263 @@
+
+BEGIN flows 2026-12-26T00:49:31.582Z
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+
+PASS flows 2026-12-26T00:49:42.545Z
+
+BEGIN sagas-ui 2026-12-26T00:49:42.545Z
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+
+PASS sagas-ui 2026-12-26T00:50:06.700Z
+
+BEGIN roaming21 2026-12-26T00:50:06.701Z
+PASS 36 hunts, variant routes, moving prey, early summons, double claim, joint objective, save validation
+PASS mobile hunt launch, clue, save, atlas ambush and live target
+
+PASS roaming21 2026-12-26T00:50:10.773Z
+
+BEGIN performance 2026-12-26T00:50:10.774Z
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":27.9,"p95":31.5,"draw":19,"tris":16971,"w":508,"h":1100,"resources":45,"growth":0}
+capital {"p50":21.1,"p95":31.7,"draw":17,"tris":12676,"w":508,"h":1100,"resources":73,"growth":0}
+forest {"p50":33.1,"p95":66.6,"draw":24,"tris":12183,"w":457,"h":989,"resources":61,"growth":0}
+dungeon {"p50":20.5,"p95":27.3,"draw":20,"tris":2615,"w":457,"h":989,"resources":20,"growth":0}
+saver {"p50":27.8,"p95":28.7,"draw":18,"tris":14803,"w":287,"h":622,"resources":46,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":69234,"tris":16971,"cached":true,"light":126,"delta":2.95},"hall":{"base":15728,"tris":2615,"cached":true,"light":44,"delta":8.37},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+
+PASS performance 2026-12-26T00:50:23.370Z
+
+BEGIN life22 2026-12-26T00:50:23.370Z
+PASS city scenery, people, trim and cache through all three edit modes
+PASS continuous street turns, rerouting, city growth and workshop motion {
+  start: 5,
+  upgraded: 19,
+  busy: 32,
+  saver: 14,
+  floor: 25632,
+  bridge: false,
+  smoke: 2,
+  columns: 8,
+  animated: {
+    flag: true,
+    windmill: true,
+    grain: true,
+    hoist: true,
+    flywheel: true,
+    hammer: true
+  },
+  disposed: 6,
+  horizontal: true,
+  vertical: true,
+  walking: true,
+  turns: 4,
+  strides: 112,
+  path: 7,
+  split: [ 3, 3 ],
+  blocked: false
+}
+
+PASS life22 2026-12-26T00:50:25.975Z
+
+BEGIN world23 2026-12-26T00:50:25.975Z
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+
+PASS world23 2026-12-26T00:50:39.079Z
+
+BEGIN management24 2026-12-26T00:50:39.079Z
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+
+PASS management24 2026-12-26T00:50:42.782Z
+
+BEGIN hero-balance 2026-12-26T00:50:42.783Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-26T00:50:47.773Z
+
+BEGIN city25 2026-12-26T00:50:47.773Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-26T00:50:52.332Z
+
+BEGIN sweep25 2026-12-26T00:50:52.332Z
+360 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+640 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+
+PASS sweep25 2026-12-26T00:51:10.379Z
+
+BEGIN durable26 2026-12-26T00:51:10.379Z
+{ kept: true, protectedReset: true, reset: true, recovered: true }
+
+PASS durable26 2026-12-26T00:51:13.212Z
+
+BEGIN world27 2026-12-26T00:51:13.212Z
+World checks 537 []
+
+PASS world27 2026-12-26T00:51:18.547Z
+
+BEGIN gestures27 2026-12-26T00:51:18.548Z
+Gesture faults []
+
+PASS gestures27 2026-12-26T00:51:21.739Z
+
+BEGIN bells28 2026-12-26T00:51:21.739Z
+PASS paid once, save, locks, effects, 320px touch { raised: 12, cost: 65000, bonus: 2.25, models: 13 }
+
+PASS bells28 2026-12-26T00:51:24.574Z
+
+BEGIN drops28 2026-12-26T00:51:24.575Z
+{ briefs: 480, missingGoal: 0, loot: [] }
+PASS all 150 gear patterns in 672 first clears, duplicate dust, missing item, tier and claim guards
+
+PASS drops28 2026-12-26T00:51:24.656Z
+
+BEGIN watch28 2026-12-26T00:51:24.656Z
+{ count: 96, floors: 288, names: 48, patterns: 96 }
+PASS post-oath campaigns, both choices, rewards, routes, retreat and restart
+
+PASS watch28 2026-12-26T00:51:28.101Z
+
+BEGIN routes29 2026-12-26T00:51:28.102Z
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999454576416679
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999817536852186
+}
+PASS walking, riding, camera and culling across all routes
+
+PASS routes29 2026-12-26T00:51:31.949Z
+
+BEGIN survey30 2026-12-26T00:51:31.950Z
+{
+  full: false,
+  start: [ -53.52630615234375, 72.47369384765625 ],
+  after: [ -108.71052551269531, -80.28945922851562 ]
+}
+{
+  full: true,
+  start: [ -14.125, 19.125 ],
+  after: [ -28.6875, -21.1875 ]
+}
+PASS centered and full city survey gestures, reset and selection
+
+PASS survey30 2026-12-26T00:51:34.267Z
+
+BEGIN camera30 2026-12-26T00:51:34.267Z
+new [[390,"city","1.571","1.41"],[390,"plans","1.571","1.18"],[390,"paint","1.571","1.18"],[390,"move","-1.571","1.18"],[390,"streets","-1.571","1.18"],[390,"expand","1.571","1.18"],[390,"placement","1.571","1.18"],[844,"city","1.571","1.41"],[844,"plans","1.571","1.18"],[844,"paint","1.571","1.18"],[844,"move","-1.571","1.18"],[844,"streets","-1.571","1.18"],[844,"expand","1.571","1.18"],[844,"placement","1.571","1.18"]] []
+PASS two-touch pan, rotation, zoom and cancel in city, plans, style, move, streets, expansion and placement
+
+PASS camera30 2026-12-26T00:51:39.602Z
+
+BEGIN packs30 2026-12-26T00:51:39.602Z
+{ walked: 24, rode: 24 }
+PASS loss and arrival ledger, unrelated packs retained, persistence and receipt across all destinations
+
+PASS packs30 2026-12-26T00:51:48.888Z
+
+BEGIN map31 2026-12-26T00:51:48.888Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-26T00:51:54.963Z
+
+BEGIN gather32 2026-12-26T00:51:54.963Z
+PASS auto gather { checks: 243, steps: 301, routes: 688, blocked: 0 }
+
+PASS gather32 2026-12-26T00:51:58.611Z
+
+BEGIN hud32 2026-12-26T00:51:58.612Z
+HUD layouts 60 []
+
+PASS hud32 2026-12-26T00:52:05.250Z
+
+BEGIN inquiries4 2026-12-26T00:52:05.251Z
+PASS 3 cases, 6 crime scenes, 18 clues, 6 choices, wrong answers, replay, quest credit, 3 layouts, mid-case reload and save validation
+
+PASS inquiries4 2026-12-26T00:52:16.784Z
+
+BEGIN nav41 2026-12-26T00:52:16.785Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-26T00:52:19.226Z
+
+BEGIN lands42 2026-12-26T00:52:19.226Z
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 15, tris: 24374, offset: 0 },
+  { i: 7, draw: 15, tris: 22055, offset: 0 },
+  { i: 3, draw: 14, tris: 18923, offset: 0 },
+  { i: 12, draw: 15, tris: 16708, offset: 0 },
+  { i: 2, draw: 15, tris: 19715, offset: 0 },
+  { i: 0, draw: 17, tris: 30419, offset: 0 }
+]
+
+PASS lands42 2026-12-26T00:52:23.920Z
+
+BEGIN sound42 2026-12-26T00:52:23.921Z
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+
+PASS sound42 2026-12-26T00:52:26.839Z
+
+BEGIN people43 2026-12-26T00:52:26.839Z
+PASS town pair services, mobile controls, persistence, active rewards { pairs: 6, invalid: 9 }
+
+PASS people43 2026-12-26T00:52:30.584Z
+
+BEGIN frontier43 2026-12-26T00:52:30.584Z
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27532, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors
+
+PASS frontier43 2026-12-26T00:52:49.659Z
+
+BEGIN bonds8 2026-12-26T00:52:49.660Z
+page.evaluate: Error: award favor 0,["The hollow cradle · 1/3 clues · Journal","Kit · A map for the pupils · +2 insight · Trust secured"],1
+    at ok (eval at evaluate (:311:30), <anonymous>:2:31)
+    at exercise (eval at evaluate (:311:30), <anonymous>:59:4)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at D:\CrownvaleQA-Android\temp\cv91-verified\tests\bonds8.cjs:101:19 {
+  log: []
+}
+
+FAIL bonds8 2026-12-26T00:52:51.596Z
+
+BEGIN phone8 2026-12-26T00:52:51.597Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-26T00:52:54.993Z
+
+BEGIN field9 2026-12-26T00:52:54.994Z
+PASS field contracts, escape, touch, handedness, trials { posts: 600, pacts: 320 }
+
+PASS field9 2026-12-26T00:53:01.024Z
+
+BEGIN shell9 2026-12-26T00:53:01.025Z
+PASS shell [ 84, 84, 84, 84, 84, 84 ]
+
+PASS shell9 2026-12-26T00:53:05.447Z
+
+BEGIN route91 2026-12-26T00:53:05.448Z
+Route audit {"runs":162,"ticks":192860,"transitions":190,"hits":416,"fallen":85,"why":{"handoff":22,"Scouted · Your turn":50,"death":85,"No safe trail":4,"No safe approach":1},"notes":[{"w":2,"id":20,"n":180,"stuck":0,"hp":18,"msg":"No safe approach","cell":590}],"faults":[]}
+PASS alternate weapons through four dungeons, three wildlands and twenty frontiers
+
+PASS route91 2026-12-26T00:53:23.614Z

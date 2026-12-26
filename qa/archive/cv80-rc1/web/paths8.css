@@ -1,0 +1,26 @@
+.paths8,.diary8{margin:6px 0;background:linear-gradient(110deg,#20383a,#20212e 65%);color:#fff0d1;border:1px solid #b69459;border-radius:12px;overflow:hidden}
+.paths8 summary,.diary8 summary{min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;color:#ffdb88;font-weight:800}
+.paths8 summary:after,.diary8 summary:after{content:"+"}.paths8[open] summary:after,.diary8[open] summary:after{content:"−"}
+.paths8 section,.diary8 section{display:grid;padding:0 8px 8px;gap:7px;text-align:center}
+.paths8 small,.diary8 small{color:#f9e3bc;font-size:13px}
+.paths8 i,.diary8 i{display:inline-flex;width:21px;height:21px;flex:none;vertical-align:middle}
+.pathTabs8,.diary8 section div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.diary8 section div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paths8 button,.diary8 button{min-height:44px;color:#ffe3ae;border:1px solid #997348;background:#403039;border-radius:8px;min-width:0;font:700 13px Nunito,sans-serif;padding:4px;line-height:1.2}
+.paths8 button[aria-pressed=true]{background:#18534d;color:#fff9e2;border-color:#fed189}
+.paths8 .pathTabs8 button{display:grid;justify-items:center;gap:4px;padding:6px 0;font-size:clamp(11px,3.4vw,14px)}
+.paths8 .bar8{display:flex;justify-content:space-between}
+.paths8 .meter{width:100%;margin:0}
+.paths8 [data-ship8]:disabled{opacity:.75}
+.paths8 button:active,.diary8 button:active{background:#86522e}
+.chronicle:has(svg){background:#193844;overflow:hidden}
+.chronicle svg{width:100%;height:100%;display:block}
+.card:not(.journalPage):not(.mapWindow)>header:has(.headrow){background:linear-gradient(110deg,#264549,#23222e 70%);box-shadow:inset 0 -1px #ad8a57}
+.card:not(.journalPage) .headrow>i:first-child{border-radius:30%;background:linear-gradient(140deg,#413441,#211b27);box-shadow:0 0 0 1px #d5ae75;padding:3px}
+.card .headrow>.round{min-height:44px;min-width:44px}
+.sites .site small.batch8{display:flex;align-items:center;gap:2px;font-size:12px;color:#adedd1;flex-wrap:wrap}
+.sites .batch8 i{width:16px;height:16px;display:inline-flex}
+.sites .site{padding-right:15px}
+.sites .site.locked{background:linear-gradient(150deg,#3e3038,#251d29)}
+@media(max-width:360px){.sites .site>b{font-size:12px}.siteMark .modelTile{width:36px;height:36px}.sites .site{padding-left:4px}}
+@media(max-height:440px){.card .headrow>.round{min-height:38px;min-width:38px}}

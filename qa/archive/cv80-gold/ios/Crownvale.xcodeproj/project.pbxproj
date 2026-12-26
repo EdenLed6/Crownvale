@@ -1,0 +1,117 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        DDDDDDDDDDDDDDDDDDDDDD10 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Crownvale.swift; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDD11 = { isa = PBXFileReference; lastKnownFileType = folder; path = GameWeb; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDD12 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDD13 = { isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Checkpoint.js; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDD14 = { isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDD15 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDD20 = { isa = PBXBuildFile; fileRef = DDDDDDDDDDDDDDDDDDDDDD10; };
+        DDDDDDDDDDDDDDDDDDDDDD21 = { isa = PBXBuildFile; fileRef = DDDDDDDDDDDDDDDDDDDDDD11; };
+        DDDDDDDDDDDDDDDDDDDDDD22 = { isa = PBXBuildFile; fileRef = DDDDDDDDDDDDDDDDDDDDDD12; };
+        DDDDDDDDDDDDDDDDDDDDDD23 = { isa = PBXBuildFile; fileRef = DDDDDDDDDDDDDDDDDDDDDD13; };
+        DDDDDDDDDDDDDDDDDDDDDD24 = { isa = PBXBuildFile; fileRef = DDDDDDDDDDDDDDDDDDDDDD14; };
+        DDDDDDDDDDDDDDDDDDDDDDD1 = {
+            isa = PBXProject;
+            attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2600; LastUpgradeCheck = 2600; };
+            buildConfigurationList = DDDDDDDDDDDDDDDDDDDDDDD8;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (en, Base, );
+            mainGroup = DDDDDDDDDDDDDDDDDDDDDDD2;
+            productRefGroup = DDDDDDDDDDDDDDDDDDDDDDD3;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (DDDDDDDDDDDDDDDDDDDDDDD5, );
+        };
+        DDDDDDDDDDDDDDDDDDDDDDD2 = { isa = PBXGroup; children = (DDDDDDDDDDDDDDDDDDDDDD10, DDDDDDDDDDDDDDDDDDDDDD11, DDDDDDDDDDDDDDDDDDDDDD12, DDDDDDDDDDDDDDDDDDDDDD13, DDDDDDDDDDDDDDDDDDDDDD14, DDDDDDDDDDDDDDDDDDDDDD15, DDDDDDDDDDDDDDDDDDDDDDD3, ); sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDDD3 = { isa = PBXGroup; children = (DDDDDDDDDDDDDDDDDDDDDDD4, ); name = Products; sourceTree = "<group>"; };
+        DDDDDDDDDDDDDDDDDDDDDDD4 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Crownvale.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        DDDDDDDDDDDDDDDDDDDDDDD5 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = DDDDDDDDDDDDDDDDDDDDDDD9;
+            buildPhases = (DDDDDDDDDDDDDDDDDDDDDDD6, DDDDDDDDDDDDDDDDDDDDDDDA, DDDDDDDDDDDDDDDDDDDDDDD7, );
+            buildRules = ();
+            dependencies = ();
+            name = Crownvale;
+            productName = Crownvale;
+            productReference = DDDDDDDDDDDDDDDDDDDDDDD4;
+            productType = "com.apple.product-type.application";
+        };
+        DDDDDDDDDDDDDDDDDDDDDDD6 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (DDDDDDDDDDDDDDDDDDDDDD20, ); runOnlyForDeploymentPostprocessing = 0; };
+        DDDDDDDDDDDDDDDDDDDDDDD7 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (DDDDDDDDDDDDDDDDDDDDDD21, DDDDDDDDDDDDDDDDDDDDDD22, DDDDDDDDDDDDDDDDDDDDDD23, DDDDDDDDDDDDDDDDDDDDDD24, ); runOnlyForDeploymentPostprocessing = 0; };
+        DDDDDDDDDDDDDDDDDDDDDDDA = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        DDDDDDDDDDDDDDDDDDDDDDD8 = { isa = XCConfigurationList; buildConfigurations = (DDDDDDDDDDDDDDDDDDDDDD30, DDDDDDDDDDDDDDDDDDDDDD31, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        DDDDDDDDDDDDDDDDDDDDDDD9 = { isa = XCConfigurationList; buildConfigurations = (DDDDDDDDDDDDDDDDDDDDDD32, DDDDDDDDDDDDDDDDDDDDDD33, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        DDDDDDDDDDDDDDDDDDDDDD30 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+                SDKROOT = iphoneos;
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_TESTABILITY = YES;
+                ONLY_ACTIVE_ARCH = YES;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+            name = Debug;
+        };
+        DDDDDDDDDDDDDDDDDDDDDD31 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+                SDKROOT = iphoneos;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                SWIFT_COMPILATION_MODE = wholemodule;
+                VALIDATE_PRODUCT = YES;
+            };
+            name = Release;
+        };
+        DDDDDDDDDDDDDDDDDDDDDD32 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 25;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = Info.plist;
+                MARKETING_VERSION = 8.0;
+                PRODUCT_BUNDLE_IDENTIFIER = games.crownvale.realm;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SUPPORTS_MACCATALYST = NO;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        DDDDDDDDDDDDDDDDDDDDDD33 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 25;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = Info.plist;
+                MARKETING_VERSION = 8.0;
+                PRODUCT_BUNDLE_IDENTIFIER = games.crownvale.realm;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+                SUPPORTS_MACCATALYST = NO;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+    };
+    rootObject = DDDDDDDDDDDDDDDDDDDDDDD1;
+}

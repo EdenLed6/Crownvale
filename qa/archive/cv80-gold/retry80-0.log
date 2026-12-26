@@ -1,0 +1,58 @@
+
+BEGIN sound21 2026-12-25T22:23:44.312Z
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  ferry: 48,
+  festival: 50,
+  triumph: 8,
+  coronation: 14,
+  seasonair: 36,
+  lament: 9,
+  glade: 38,
+  crypt: 34,
+  tide: 32,
+  peril: 21,
+  skirmish: 32,
+  warden: 36
+} signal, 3 bus mute, effects, save, scene and lifecycle
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.029402483784302984, 0 ],
+  [ 1, true, 0.029966201851206672, 0 ],
+  [ 2, true, 0.03240910184460121, 0 ],
+  [ 3, true, 0.03829695458214185, 0 ]
+]
+PASS offline cache {
+  lament: 9,
+  triumph: 8,
+  metal: 12,
+  coronation: 14,
+  peril: 21,
+  seasonair: 36,
+  valley: 36,
+  crypt: 34,
+  skirmish: 32,
+  tide: 32,
+  ferry: 48,
+  festival: 50,
+  warden: 36,
+  glade: 38
+} signal, 3 bus mute, effects, save, scene and lifecycle
+
+PASS sound21 2026-12-25T22:23:56.958Z
+
+BEGIN atlas7 2026-12-25T22:23:56.958Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-25T22:24:00.049Z
+
+BEGIN controls32 2026-12-25T22:24:00.049Z
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+
+PASS controls32 2026-12-25T22:24:04.072Z

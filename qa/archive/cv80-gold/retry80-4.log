@@ -1,0 +1,31 @@
+
+BEGIN phone8 2026-12-25T22:23:44.325Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-25T22:23:47.761Z
+
+BEGIN paths8 2026-12-25T22:23:47.761Z
+PASS paths, payment, repeat prevention, diary, music, suspend/resume { paid: 300, points: [ 0, 0, 750, 608 ], freight: 64, builder: 3 }
+
+PASS paths8 2026-12-25T22:23:51.210Z
+
+BEGIN controls6 2026-12-25T22:23:51.210Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2026-12-25T22:23:54.283Z
+
+BEGIN nav41 2026-12-25T22:23:54.283Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-25T22:23:56.004Z
+
+BEGIN city27 2026-12-25T22:23:56.005Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 84 []
+
+PASS city27 2026-12-25T22:24:01.718Z
+
+BEGIN hud32 2026-12-25T22:24:01.719Z
+HUD layouts 60 []
+
+PASS hud32 2026-12-25T22:24:06.257Z

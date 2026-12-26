@@ -1,0 +1,402 @@
+
+BEGIN city-ui 2026-12-25T23:25:16.288Z
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+
+PASS city-ui 2026-12-25T23:25:22.979Z
+
+BEGIN hero-ui 2026-12-25T23:25:22.979Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
++   undefined,
++   undefined
+  ]
+
+    at bounds (D:\CrownvaleQA-Android\temp\cv90-gold\tests\hero-ui.cjs:17:10)
+    at async launch (D:\CrownvaleQA-Android\temp\cv90-gold\tests\hero-ui.cjs:41:21) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL hero-ui 2026-12-25T23:25:27.236Z
+
+BEGIN sagas-ui 2026-12-25T23:25:27.236Z
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+
+PASS sagas-ui 2026-12-25T23:25:50.818Z
+
+BEGIN frontiers 2026-12-25T23:25:50.819Z
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+
+PASS frontiers 2026-12-25T23:25:55.414Z
+
+BEGIN resume22 2026-12-25T23:25:55.414Z
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+
+PASS resume22 2026-12-25T23:25:58.961Z
+
+BEGIN atlas22 2026-12-25T23:25:58.961Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-25T23:26:04.647Z
+
+BEGIN life22 2026-12-25T23:26:04.647Z
+PASS city scenery, people, trim and cache through all three edit modes
+PASS continuous street turns, rerouting, city growth and workshop motion {
+  start: 5,
+  upgraded: 19,
+  busy: 32,
+  saver: 14,
+  floor: 25632,
+  bridge: false,
+  smoke: 2,
+  columns: 8,
+  animated: {
+    flag: true,
+    windmill: true,
+    grain: true,
+    hoist: true,
+    flywheel: true,
+    hammer: true
+  },
+  disposed: 6,
+  horizontal: true,
+  vertical: true,
+  walking: true,
+  turns: 4,
+  strides: 112,
+  path: 7,
+  split: [ 3, 3 ],
+  blocked: false
+}
+
+PASS life22 2026-12-25T23:26:06.473Z
+
+BEGIN targets23 2026-12-25T23:26:06.473Z
+PASS 192 room and screen combinations, all item and door centers tappable
+
+PASS targets23 2026-12-25T23:26:09.272Z
+
+BEGIN bestiary23 2026-12-25T23:26:09.272Z
+Bestiary {
+  names: 140,
+  bodies: 23,
+  moves: 21,
+  skilled: 80,
+  hold: 15,
+  rolls: 397,
+  seconds: 920
+}
+PASS 100 base encounters, 40 bosses across two tiers, 5000 stats, dormant lords, sight, patrols, telegraphs, delayed shots, rewards and region saves
+PASS 140 WebGL rigs, live warden warning, suspension, restore and touch strike on actual terrain
+
+PASS bestiary23 2026-12-25T23:26:12.064Z
+
+BEGIN editor23 2026-12-25T23:26:12.065Z
+PASS one build drawer, color, move, rotate, purchases, undo/redo, cancellation, roof selection, wall flags, working gates both axes and river crossing {
+  alive: true,
+  ends: [ -10, -1 ],
+  flags: [ [ 7, 12, false ], [ 7, 12, true ] ],
+  span: 10
+}
+
+PASS editor23 2026-12-25T23:26:16.810Z
+
+BEGIN stations23 2026-12-25T23:26:16.810Z
+PASS station ownership, missing building refusals, 9 local services, recipes, persistence, 4 phone sizes, v2.2 import and 5 recovered stations
+
+PASS stations23 2026-12-25T23:26:24.993Z
+
+BEGIN hero-balance 2026-12-25T23:26:24.993Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-25T23:26:31.698Z
+
+BEGIN city25 2026-12-25T23:26:31.698Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-25T23:26:36.573Z
+
+BEGIN sweep25 2026-12-25T23:26:36.574Z
+360 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+640 {"routes":48,"buttons":933,"forks":91,"controls":14,"issues":[]}
+
+PASS sweep25 2026-12-25T23:26:56.193Z
+
+BEGIN context26 2026-12-25T23:26:56.193Z
+GPU loss and restoration with resize []
+
+PASS context26 2026-12-25T23:26:59.569Z
+
+BEGIN edges27 2026-12-25T23:26:59.570Z
+PASS 40 supplemental checks
+
+PASS edges27 2026-12-25T23:27:02.659Z
+
+BEGIN restore27 2026-12-25T23:27:02.660Z
+Recovery faults []
+
+PASS restore27 2026-12-25T23:27:05.065Z
+
+BEGIN perf28 2026-12-25T23:27:05.066Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 6 ],
+  warm: [ 46, 8 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":32.3,"wild":97.4,"lands":120.6,"dungeon":84.4,"forest":84.4,"town":54.7,"tile":11.2},"heap":[{"round":2,"usedSize":7217000,"backingStorageSize":20522009,"nodes":640,"jsEventListeners":42},{"round":5,"usedSize":7676648,"backingStorageSize":20522009,"nodes":640,"jsEventListeners":42}],"first":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":238,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-25T23:27:10.843Z
+
+BEGIN hazards28 2026-12-25T23:27:10.844Z
+{ checks: 1202, unsafe: 0, covered: 0 }
+
+PASS hazards28 2026-12-25T23:27:11.181Z
+
+BEGIN travel-load29 2026-12-25T23:27:11.182Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-25T23:27:14.773Z
+
+BEGIN flicker29 2026-12-25T23:27:14.773Z
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":1,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":3,"checked":789655}]
+
+PASS flicker29 2026-12-25T23:27:17.811Z
+
+BEGIN hunt29 2026-12-25T23:27:17.811Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3212000000000017,
+    mesh: 1.3212000000000017,
+    ring: 1.3212000000000017,
+    shadow: 1.3212000000000017,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.38375,
+    mesh: 1.38375,
+    ring: 1.38375,
+    shadow: 1.38375,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-25T23:27:30.881Z
+
+BEGIN guide31 2026-12-25T23:27:30.881Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-25T23:27:35.200Z
+
+BEGIN research31 2026-12-25T23:27:35.201Z
+PASS 121 legacy save prefixes, both routes in 24 forks, 120 discoveries, costs, locked paths, duplicate protection and save restoration
+
+PASS research31 2026-12-25T23:27:35.332Z
+
+BEGIN craft31 2026-12-25T23:27:35.332Z
+locator.isDisabled: Error: strict mode violation: locator('#craftDetail button') resolved to 2 elements:
+    1) <button type="button" data-fav9="blade" aria-pressed="false" aria-label="Favorite Steel sword">☆</button> aka getByRole('button', { name: 'Favorite Steel sword' })
+    2) <button disabled type="button" class="cta primary" data-do="catalog:make-blade">…</button> aka getByRole('button', { name: 'Build Smithy · Industry', exact: true })
+
+Call log:
+[2m  - waiting for locator('#craftDetail button')[22m
+
+    at D:\CrownvaleQA-Android\temp\cv90-gold\tests\craft31.cjs:20:49 {
+  log: [ "  - waiting for locator('#craftDetail button')" ]
+}
+
+FAIL craft31 2026-12-25T23:27:37.428Z
+
+BEGIN map31 2026-12-25T23:27:37.429Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-25T23:27:43.911Z
+
+BEGIN hud32 2026-12-25T23:27:43.912Z
+HUD layouts 60 [[320,"field",["blocked hrArt","hrArt vs take9 smallframe"]],[320,"field",["blocked hrArt","hrArt vs take9 smallframe"]],[360,"field",["hrArt vs take9 smallframe"]]]
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     320,
++     'field',
++     [
++       'blocked hrArt',
++       'hrArt vs take9 smallframe'
++     ]
++   ],
++   [
++     320,
++     'field',
++     [
++       'blocked hrArt',
++       'hrArt vs take9 smallframe'
++     ]
++   ],
++   [
++     360,
++     'field',
++     [
++       'hrArt vs take9 smallframe'
++     ]
++   ]
++ ]
+- []
+
+    at D:\CrownvaleQA-Android\temp\cv90-gold\tests\hud32.cjs:35:87 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL hud32 2026-12-25T23:27:50.386Z
+
+BEGIN gear4 2026-12-25T23:27:50.387Z
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+
+PASS gear4 2026-12-25T23:27:54.774Z
+
+BEGIN fieldguide4 2026-12-25T23:27:54.774Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-25T23:27:58.755Z
+
+BEGIN jobs41 2026-12-25T23:27:58.755Z
+PASS 3 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+
+PASS jobs41 2026-12-25T23:28:04.388Z
+
+BEGIN combat42 2026-12-25T23:28:04.389Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-25T23:28:10.243Z
+
+BEGIN duels43 2026-12-25T23:28:10.243Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2026-12-25T23:28:15.774Z
+
+BEGIN access43 2026-12-25T23:28:15.774Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2026-12-25T23:28:18.704Z
+
+BEGIN under43 2026-12-25T23:28:18.704Z
+PASS continuous routes, touch launch and reload, all nodes reached, varied layouts, single payout [
+  [ 7, 80, 1760 ],
+  [ 8, 80, 1760 ],
+  [ 9, 80, 1920 ],
+  [ 11, 80, 1760 ],
+  [ 12, 80, 1840 ]
+]
+
+PASS under43 2026-12-25T23:28:25.932Z
+
+BEGIN battle5 2026-12-25T23:28:25.932Z
+PASS 31 combat and state assertions
+PASS tactical pause, touch orders, mounted movement, save resume, 10 layouts
+
+PASS battle5 2026-12-25T23:28:31.099Z
+
+BEGIN bonds8 2026-12-25T23:28:31.100Z
+PASS 36 settlements and divergent rehearsals, paths 14,13,3,3,4,6,13,18,3,3,8,5,3,4,6,10,13,26,4,3,12,8,22,13,9,10,13,34,5,4,12,11,30,13,4,5
+PASS six puzzle interfaces, five mobile layouts, 44px controls, saved moves and practice
+
+PASS bonds8 2026-12-25T23:28:41.067Z
+
+BEGIN field9 2026-12-25T23:28:41.068Z
+PASS field contracts, escape, touch, handedness, trials { posts: 600, pacts: 320 }
+
+PASS field9 2026-12-25T23:28:47.793Z
+
+BEGIN linked-year7 2026-12-25T23:28:47.794Z
+PASS three linked 365-win histories, weekly serialization, 72 cases, 123 deaths, 1095 save validations [{"plan":0,"combined":false,"cases":24,"orders":365,"events":365,"territories":35,"last100":9,"incomeBands":4,"laws":[1,1,1,1,1,1],"bytes":4892},{"plan":1,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":9,"incomeBands":3,"laws":[2,2,2,2,2,2],"bytes":4827},{"plan":2,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":14,"incomeBands":4,"laws":[1,2,1,2,1,2],"bytes":4890}]
+
+PASS linked-year7 2026-12-25T23:28:50.462Z
+
+BEGIN mysteries7 2026-12-25T23:28:50.463Z
+PASS 48 solutions, 192 verdicts, 64 councils, 5 distinct epilogues, journey credit and 248 corrupt saves
+PASS five phone layouts, touch, resume and outcomes
+
+PASS mysteries7 2026-12-25T23:28:58.121Z
+
+BEGIN expeditions6 2026-12-25T23:28:58.122Z
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+
+PASS expeditions6 2026-12-25T23:29:07.677Z

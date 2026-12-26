@@ -1,0 +1,77 @@
+/* Keep confirmation fixed while recipe details scroll on short phones. */
+#modal .craftBook{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(68px,1fr) minmax(0,auto)}
+#modal .craftBook:has(#craftDetail:empty){grid-template-rows:auto minmax(68px,1fr)}
+#modal #craftDetail:not(:empty){display:flex;flex-direction:column;min-width:0;min-height:0;max-height:min(43dvh,320px);overflow:hidden}
+#modal #craftDetail>.cta,#modal #craftDetail>.craftReceipt{flex:none}
+#modal #craftDetail>.cta{min-height:48px;margin-top:4px}
+.craftBody10{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+#modal .craftBook :is(.craftFilters button,.craftReady,.packs9 button,[data-fav9],input){min-height:48px}
+#modal .craftBook [data-fav9]{min-width:48px}
+.batch10,.projectTool10:not([hidden]){display:flex;align-items:center;gap:4px;margin-top:5px}
+#modal :is(.batch10,.projectTool10) button,#modal [data-clear10],.compare10 summary{display:flex;align-items:center;gap:4px;background:#152a30;color:#f5deb6;border:1px solid #7c755d;border-radius:9px;min-height:48px;min-width:48px;padding:4px 7px;font:700 14px/1.15 Nunito;box-shadow:none}
+.batch10 button[data-plan10]{margin-left:auto}
+#modal .batch10 button[aria-pressed=true]{background:#1d5a51;color:#fff1be;border-color:#e4c581}
+#modal .batch10 button:disabled{opacity:.62}
+.batch10 i,.projectTool10 i,.projectReceipt10 i{width:19px;height:19px;flex:none}
+.craftExtras10{display:flex;align-items:flex-start;gap:4px}
+.craftExtras10 .batch10{flex:1;min-width:0}
+.craftExtras10 .compare10{flex:1 1 67%;min-width:0}
+.craftExtras10 .compare10+.batch10{flex:0 0 auto}
+.craftExtras10:has(.compare10[open]){display:block}
+.headrow:has(.projectTool10:not([hidden]))>i{display:none}
+.headrow:has(.projectTool10:not([hidden])) h2{flex:none;font-size:16px}
+.projectTool10:not([hidden]){min-width:0;flex:1;margin-top:0}
+.projectTool10 button:first-child{flex:1;justify-content:flex-start;min-width:0}
+.projectTool10 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.projectTool10 b{margin-left:auto;font-size:12px;color:#a7e8d0}
+#modal .projectTool10 button{font-size:13px}
+.headrow .projectTool10 i{width:18px;height:18px}
+.either10 text{font:800 11px Nunito}
+html.large43 .either10{visibility:hidden}
+#modal .researchMap{height:calc(100% - 48px)}
+@media(max-height:630px) and (max-width:549px){
+ #modal .researchOnly .scholar{grid-template-rows:auto minmax(126px,1fr) auto;height:clamp(456px,calc(100dvh - var(--top) - var(--bottom) - 92px),535px)}
+}
+@media(max-height:545px) and (min-width:550px){
+ #modal .researchOnly .researchBoard{height:max(150px,calc(100dvh - var(--top) - var(--bottom) - 142px))}
+ #modal .sitePanel:not(.researchOnly) .researchBoard{height:max(146px,calc(100dvh - var(--top) - var(--bottom) - 216px))}
+ #modal .schools button{padding:2px}
+}
+@media(max-height:630px){
+ #modal .studySelection{padding:3px 6px 4px}
+ #modal .studySelection .studyTitle{margin:0}
+ #modal .studySelection .studyCost{margin:4px 0;padding-top:3px}
+ #modal .studySelection .studyNeed{min-height:32px;padding:3px 7px;font-size:13px}
+ #modal .studySelection .trailStudy10{padding:2px 0;margin:1px 0;line-height:1.15}
+ #modal .studySelection:has(.trailStudy10)>small{display:none}
+}
+#modal .from10,.stockEntry .rate10{display:block;font:700 12px Nunito;color:#9fe1c9;margin-top:3px}
+#modal .from10{text-align:center}
+#modal .craftCosts span{min-width:0;overflow-wrap:anywhere;text-align:center}
+#modal .craftCosts b{font-size:12px}
+.compare10 summary{margin:5px 0;list-style:none}
+.compare10 summary span{flex:1}
+.compare10 summary:after{content:'+';font-size:21px}
+.compare10[open] summary:after{content:'−'}
+.compare10 summary>i{flex:none;width:34px;height:34px}
+.compare10 .hrCompare{margin:4px 0}
+#modal .send9 button:has(.next10){height:auto;min-height:92px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;padding:8px;overflow-wrap:anywhere}
+#modal .send9 .need10{color:#ffc6ac}
+#modal .send9 .next10{color:#a8e6d3;border-top:1px solid #98b9a857;padding-top:4px}
+#modal .send9 button:has(.next10):disabled{opacity:1;filter:none;background:#162831}
+.impact10{display:block;margin-top:3px;font-size:13px;color:#abf6d5;white-space:normal}
+@media(max-height:510px) and (min-width:530px){
+ #modal .craftBook,#modal .craftBook:has(#craftDetail:empty){grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(72px,1fr)}
+ #modal .craftTools{grid-template-columns:1fr 1.1fr}
+ #modal #craftDetail:not(:empty){max-height:none}
+}
+@media(max-height:485px){
+ #modal .craftBook{gap:3px}
+ #modal .craftBook .craftTools{gap:2px}
+}
+@media(max-width:350px){
+ #modal .batch10 button{font-size:12px;padding:4px}
+ .batch10{gap:3px}
+ .projectTool10 i,.compare10 summary>i{display:none}
+ #modal .craftBook .craftCosts small{font-size:10px}
+}

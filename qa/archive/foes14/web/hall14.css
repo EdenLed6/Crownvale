@@ -1,0 +1,53 @@
+.card.hall14{display:flex;flex-direction:column;align-self:start;height:min(100%,790px);overflow:hidden;padding:0 10px 8px;background:linear-gradient(153deg,#1c333c,#11222a 62%,#0f1d27);border:2px solid #d3ad6d}
+.card.hall14>header{margin:0 -10px;padding:5px 10px;flex:none}
+.hall14 .headrow{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:0 9px;align-items:center}
+.hall14 .headrow>i,.hall14 .headrow>.dvBack,.hall14 .headrow>.round{grid-row:1/3}
+.hall14 .headrow>.round{grid-column:-2}
+.hall14 .headrow>h2,.hall14 .king14{grid-column:2;justify-self:start;text-align:left;margin:0;line-height:1.05}
+.hall14 .king14{font:800 11px Nunito;letter-spacing:2px;color:#dfbf85;text-transform:uppercase;align-self:end}
+.hall14 .headrow>h2{align-self:start}
+.shelf14{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#957951 transparent;min-height:0;flex:auto;padding:0 2px}
+.hall14 .realmTabs9{padding-top:46px;margin:2px 0}
+.hall14 .realmTabs9>.buildTab9,.hall14 .realmTabs9>details>summary{height:46px;min-height:46px;background:none;border:0;border-radius:0;box-shadow:inset 0 -1px #ffffff30;color:#bdc9c8;font-size:clamp(12px,3.6vw,15px)}
+.hall14 .realmTabs9>.buildTab9 i,.hall14 .realmTabs9>details>summary i{display:none}
+.hall14 .realmTabs9>details>summary b{right:0;top:0}
+.hall14 .realmTabs9>details[open]>summary,.hall14 .realmTabs9>.buildTab9[aria-pressed=true]{color:#ffdf98;box-shadow:inset 0 -3px #efbf65;background:linear-gradient(transparent,#ffd78912)}
+.hall14 .hallFilter{margin:7px 0;padding:0;border-radius:10px;background:#0a1b25}
+.hall14 .hallFilter button{font-size:clamp(12px,3.5vw,14px);padding:0;min-height:44px;color:#c3d0d5}
+.hall14 .hallFilter .active{box-shadow:inset 0 0 0 1px #73c6b8;color:#d5ffee;background:#245651}
+.hall14 .sites{grid-template-columns:1fr;gap:5px;margin-bottom:6px}
+.hall14 .buildingList9 .sites .site{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(58px,28%);padding:8px 6px;min-height:72px;gap:8px;align-items:center;background:linear-gradient(105deg,#25404a,#1b303a);border:1px solid #405763;box-shadow:0 1px 1px #09161b}
+.hall14 .buildingList9 .site.ready{border-color:#569d82;background:linear-gradient(105deg,#285047,#1d3f40)}
+.hall14 .buildingList9 .site>b{justify-self:stretch;text-align:left;font-size:15px;color:#ffedce}
+.hall14 .siteMark .modelTile{width:50px;height:50px}
+.hall14 .sites .site .yield14,.hall14 .sites .site .reason9{display:flex;align-items:center;font:700 12px/1.28 Nunito;gap:3px;color:#b4e8df}
+.hall14 .sites .site .yield14 i,.hall14 .sites .site .reason9 i{display:inline-flex;flex:none;width:16px;height:16px}
+.hall14 .sites .site .reason9{margin:0;color:#efd3ae;text-align:center;justify-content:center;flex-wrap:wrap}
+.hall14 .sites .site.ready .reason9{color:#96f4c4}
+.hall14 .site .siteRole{left:1px;top:2px;right:auto;bottom:auto}
+.hall14 .realmRoad13{flex:none;margin:0;padding-top:6px;border-top:1px solid #bb996761}
+.hall14 .realmRoad13 button{position:relative;font:800 clamp(11px,3.4vw,14px)/1.15 Nunito;background:#243741;border-color:#495761;border-radius:8px;min-height:54px;color:#ffdfaa}
+.hall14 .realmRoad13 button small{font-size:11px;color:#9ef0bd}
+.hall14 .realmRoad13 button i,.hall14 .realmRoad13 button svg{width:21px;height:21px}
+.exit14{display:grid;gap:8px}
+.exit14>div,.card .gains14{padding:10px 12px;color:#a6f2ce;background:#173e3c;border:1px solid #508878;border-radius:11px;text-align:left;font:800 15px/1.35 Nunito}
+.exit14>div+div{background:#402f32;color:#ffd49b;border-color:#906049}
+.exit14 i,.bank14 i{display:inline-flex;width:20px;height:20px;vertical-align:middle;margin-right:6px}
+.exit14 b,.card .gains14 small{display:block;color:#fff2de;margin:4px 0 0 26px}
+.card .gains14 p{color:inherit;text-align:left;margin:2px 0}
+.card .receipt10:has(strong){background:#413137;color:#ffdaad}
+@media(max-width:330px){
+ .card.hall14{padding-inline:6px}
+ .card.hall14>header{margin-inline:-6px}
+ .hall14 .buildingList9 .sites .site{grid-template-columns:39px minmax(0,1fr) minmax(52px,28%);gap:5px;padding-inline:3px}
+ .hall14 .buildingList9 .site>b{font-size:13px}
+ .hall14 .siteMark .modelTile{width:38px;height:38px}
+ .hall14 .realmTabs9>details>summary,.hall14 .realmTabs9>.buildTab9{font-size:11px}
+ .hall14 .realmRoad13 button{font-size:10.5px}
+}
+@media(max-height:420px){
+ .hall14 .realmRoad13 button{min-height:44px;flex-direction:row;gap:5px}
+ .hall14 .realmRoad13 button small{margin:0}
+ .hall14 .sites{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}
+ .card.hall14{width:min(660px,100%)}
+}

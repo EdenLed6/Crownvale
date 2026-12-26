@@ -1,0 +1,76 @@
+/* Salt-glazed teal, pale brass and ink. Paper stays exclusive to the journal. */
+:root{--deep9:#101d25;--sea9:#164047;--brass9:#ceac70;--light9:#f7e9c9;--line9:#52625e;--jade9:#9de8c2;--shale9:linear-gradient(150deg,#243e46,#132630)}
+#hud .headStock .resources,#hud .headStock .profile,#hud .headStock~.quest,#hud .headStock~.tools button,#hud .headStock~.settings,#hud .cityServices button,#hud .nav{
+ background:linear-gradient(165deg,#254249f7,#10232afc 70%);border:1.5px solid var(--brass9);color:var(--light9);box-shadow:0 2px 4px #0d120e75,inset 0 1px #ffffff1f
+}
+#hud .headStock .resources{border-left-color:#ffffff24}
+#hud .headStock~.quest{border-left:4px solid #f2bc60;border-radius:6px 16px 16px 6px;text-align:left}
+#hud .headStock~.quest.ready{background:linear-gradient(130deg,#146a54,#15352d);border-color:#97f6bf}
+#hud .headStock~.quest strong{color:#ffe4a6;font-family:Nunito,sans-serif;font-weight:900;letter-spacing:.02em}
+#hud .headStock~.quest small{color:#b9e6d8}
+#hud .headStock~.tools button{border-radius:15px}
+#hud .nav{background:linear-gradient(180deg,#213c40 0%,#0c1b25 100%);border-radius:18px}
+#hud .nav:before,#hud .nav:after{display:none}
+#hud .nav button{font:800 clamp(11px,3.45vw,14px)/1.12 Nunito,sans-serif;color:#fff0d3;letter-spacing:.01em;text-shadow:none}
+#hud .nav .hero i{background:radial-gradient(ellipse at 30% 15%,#388976,#175252 58%,#152e34);box-shadow:inset 0 0 0 3px #10333b,0 0 0 2px #13252b; border:2px solid #efd391}
+#hud .nav button:not(.hero) i{filter:drop-shadow(0 2px 1px #101720)}
+#hud .cityServices button{font:800 14px Nunito,sans-serif;border-radius:13px}
+#hud .nav button:active,#hud .cityServices button:active{background:#226855}
+#hud .nav button:active i{transform:translateY(2px)}
+#modal .card:not(.journalPage):not(.mapWindow):has(.hrBook,.craftBook,.researchOnly,.access43,.paths8,.stockGrid){
+ background:linear-gradient(165deg,#203940,#101923 75%);border-color:#d1b580;box-shadow:0 7px 20px #0a0a1077;color:var(--light9)
+}
+.card:not(.journalPage) .headrow h2{color:#ffe7ae}
+.card:not(.journalPage):not(.mapWindow)>header:has(.headrow){background:linear-gradient(110deg,#234749,#152533 80%);box-shadow:inset 0 -1px #716546}
+.card:not(.journalPage) .headrow>i:first-child{background:transparent;box-shadow:none}
+.card .headrow .round{background:#0c1b2580;color:#fae0ac;border:1px solid #a58d68;box-shadow:none}
+#modal :is(.hrBook,.craftBook,.researchOnly,.access43) .cta:not(:disabled):not(.red),#modal .card:has(.access43)>.cta:not(.red){background:var(--shale9);border:1px solid #79877d;color:var(--light9);box-shadow:inset 0 1px #ffffff21;font:800 16px Nunito,sans-serif}
+#modal :is(.hrBook,.craftBook,.researchOnly) .cta.primary:not(:disabled){background:linear-gradient(#267760,#14534c);border-color:#e6cf8f}
+#modal :is(.hrBook,.craftBook,.researchOnly) .cta:disabled{background:#16252b;color:#dcc7a8;opacity:1;border:1px solid #695f50;box-shadow:none;font:700 14px Nunito,sans-serif}
+#modal #craftList{background:#0c1920;grid-auto-rows:max-content}
+#modal .craftTile:not([aria-pressed=true]),#modal .hrBook .hrSlot:not(.hrFitted),#modal .hrBook .hrTab:not(.hrOn),#modal .schools button:not(.chosen),#modal .access43 button:not([aria-pressed=true]){background:var(--shale9);border:1px solid #496062;box-shadow:none}
+#modal .hrBook .hrSlot.hrFitted{border-color:#c3aa75;background:radial-gradient(ellipse,#365454,#142a35)}
+#modal .craftTile[aria-pressed=true],#modal .hrBook .hrTab.hrOn,#modal .schools button.chosen{background:linear-gradient(#28675c,#154640);border:1px solid #cce9ae;color:#fff1cf;box-shadow:inset 0 0 0 1px #b4ae7077}
+#modal .craftBook .craftTile.canMake{border-color:#60997c}
+#modal #craftDetail{background:#243f43;border-color:#6b7869}
+.packs9{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#162d34;padding:6px;border-radius:10px}
+.packs9>div{display:flex;align-items:center;gap:6px;grid-column:1/-1;font:800 14px Nunito}
+.packs9>div i{width:25px;height:25px;display:flex}
+.packs9>div small{margin-left:auto;font:700 12px Nunito;color:#cfdbc9}
+.packs9 button.craftTile{min-height:45px;justify-content:center;gap:2px;font:800 14px Nunito;flex-direction:row}
+.packs9 button.craftTile>span{position:static;display:flex}
+#modal button[data-fav9]{border:0;box-shadow:none;background:#0d1f2ac9;border-radius:10px;min-height:48px;min-width:44px;font:25px/1 Arial;color:#f2c77e;padding:0}
+#modal button[data-fav9][aria-pressed=true]{background:#62442e;color:#ffda80}
+.craftResult [data-fav9]{order:3}.craftResult>div{min-width:0;overflow-wrap:anywhere}
+.itemStar9{display:flex;align-items:center;gap:7px;font:700 14px Nunito}
+#modal .hrBook :is(.hrTrait,.calling5,.relicDoor42,.hrCompared,.hrCompare,.hrHint,.hrFocus){border-color:#7a846e;background:#162d34}
+#modal .gearGlass{background:radial-gradient(ellipse at 50% 55%,#487176,#1d3d49 58%,#10252c);border-color:#a18d69}
+#modal .hrHint:has(span){border-color:#9ddebc;background:#1a5349}
+#modal .hrBook .hrCompare span{background:#101e28}
+.style9{border-radius:12px;border:1px solid #597470;background:#142a31;text-align:center;padding:0 9px;margin:7px 0}
+.style9 summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:48px;font:800 14px Nunito}
+.style9 summary b{margin-left:auto;color:#ffe6ad}.style9 summary:after{content:"+"}.style9[open] summary:after{content:"−"}
+.style9 summary i{width:26px;height:26px;display:block}
+.style9 section,.switches9{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.style9:not([open]) section{display:none}
+.style9 button,.switches9 button{border-radius:10px;background:#1a3840;color:#fff1d4;border:1px solid #678580;min-height:50px;display:flex;flex-direction:column;font:800 14px Nunito}
+.style9 button[aria-pressed=true]{background:#216348;border-color:#aee9c4}
+.style9 small{display:block;color:#dfd9c6;font:700 13px Nunito;margin:5px 0}
+.switches9 b,.access43 button b{color:#aae9c9;font:800 14px Nunito}
+.access43 button b{background:#11242d;padding:4px 7px;border-radius:8px}
+.access43 button[aria-pressed=true] b{background:#a8ecc8;color:#173e36}
+#modal .researchMap{background:radial-gradient(ellipse at top,#193e42,#0b1722)}
+#modal .researchPlane .thread.trace9{stroke:var(--school);stroke-width:3.3;stroke-dasharray:6 3;opacity:1}
+#modal .researchPlane .thread.trace9.lit{stroke:#96f7ce;stroke-dasharray:none}
+#modal .researchPlane .selected{outline:2px solid var(--school);outline-offset:2px}
+#modal .researchPlane button.sealed:not(.selected){opacity:1;color:#e5d8c6;background:#203238}
+#modal .researchPlane button.recipeNode{border-style:double;border-width:3px}
+#modal .studySelection{background:#15383b}
+html.large43 #modal :is(.hrBook,.craftBook,.studySelection,.paths8,.wards7,.duty8,.access43) :is(button,small,summary){font-size:16px;line-height:1.18;overflow-wrap:anywhere;white-space:normal}
+html.large43 #hud .quest strong{font-size:16px}
+html[data-controls9="2"] #hud .action{scale:.89}
+@media(min-width:360px) and (min-height:655px){html[data-controls9="1"] #hud .action{scale:1.09}}
+@media(max-width:350px){#modal .packs9 .craftTile{font-size:12px}.craftResult>i{display:none}#modal .nav button{font-size:11px}}
+@media(max-height:480px){#hud .cityServices button{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){html:not(.still6) .craftReceipt{animation:receipt9 .35s ease-out} @keyframes receipt9{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
+#modal .access43 button b{white-space:nowrap;flex:none;font-size:13px;padding:4px 5px}#modal .access43 button{font-size:14px;gap:3px}
