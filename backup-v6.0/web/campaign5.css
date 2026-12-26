@@ -1,0 +1,12 @@
+.calling5{border:1px solid #a67a48;border-radius:12px;margin:6px 0 10px;background:linear-gradient(125deg,#163034,#241d2d);padding:2px 8px;color:#ffedbb}
+.calling5 summary,.calling5 button{min-height:48px;padding:6px 4px;color:inherit;font:800 15px/1.2 Nunito,sans-serif;display:flex;align-items:center;gap:9px;width:100%;text-align:left;white-space:normal}
+.calling5:not([open])>:not(summary){display:none}
+.calling5 summary:after{content:'+';font-size:19px}.calling5[open] summary:after{content:'−'}
+.calling5 span{flex:1}.calling5 i{width:29px;height:29px;flex:none}
+.calling5 .callingTabs{display:flex;gap:5px;margin:5px 0}
+.calling5 button{border-radius:7px;background:#312832;border:1px solid #675346;margin:4px 0;padding:6px 9px}
+.calling5 button:disabled{opacity:1;background:#211d26;color:#dbceae}
+.calling5 .callingTabs button{justify-content:center;text-align:center;min-height:48px}
+.calling5 button[aria-pressed=true]{color:#ffeab8;background:#13534b;border-color:#96debe}
+.calling5 button b{font-size:20px;color:#99d6bf}
+.calling5 button small{font-size:14px;color:#f2d9aa}

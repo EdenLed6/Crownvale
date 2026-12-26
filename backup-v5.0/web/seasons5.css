@@ -1,0 +1,25 @@
+.weather5{display:flex;width:100%;min-width:0;gap:8px;align-items:center;background:#102e35;color:#fff6d6;border:1px solid #6fa997;border-radius:10px;margin:6px 0;padding:7px;font:800 14px/1.16 Nunito,sans-serif;overflow-wrap:anywhere;text-align:left}
+.weather5 i,.visit5 i{display:inline-flex;width:25px;height:25px;flex:0 0 25px;vertical-align:middle}
+.weather5>div:last-child{margin-left:auto;text-align:right}
+.weather5.activity5>div:last-child{margin-left:0;text-align:left}
+.worldSheet .weather5 small,.weather5 small,.visit5 small{color:#aae5d5;font:700 12px/1.25 Nunito,sans-serif;display:block;margin:3px 0 0;text-align:inherit}
+.visit5{background:radial-gradient(ellipse at top,#2f4651,#122637 82%);border:1px solid #967553;border-radius:13px;text-align:center;color:#ffdf9d;padding:11px 6px 8px}
+.visit5 h3,.visit5 p{margin:5px 0;color:inherit;font:800 16px Nunito,sans-serif}
+.visit5 button{padding:0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;font:bold 21px Nunito,sans-serif;border:1px solid #b6936b;background:#583d31;color:#fff9d8;border-radius:9px;line-height:1.02;touch-action:manipulation}
+.visit5 button:active{background:#143}
+.visit5 button.decision5,.visit5 button.reset5{margin:7px auto;width:95%;padding:8px 9px;font-size:15px}
+.visit5 button.decision5{justify-content:space-between;text-align:left;gap:7px}
+.visit5 button.decision5>div{flex:1}
+.visit5 button.reset5{color:#ffeaa6;background:#203349}
+.visit5 .dig5,.visit5 .currents5,.visit5 .patrol5,.visit5 .rudder5{margin:0 auto 8px;display:grid;width:min(100%,290px);grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.visit5 .dig5{grid-template-columns:repeat(4,minmax(0,1fr))}
+.visit5 .dig5 button{height:54px;color:#f6cf78}
+.visit5 .dig5 .dug5,.visit5 .patrol5 button:disabled{opacity:1;background:#332c36;border-color:#75614e}
+.visit5 .patrol5 .safe5{background:#176951}
+.visit5 .patrol5 button.danger5{border:2px solid #ffa276;background:#972d26}
+.visit5 .currents5 b{height:37px;display:grid;place-items:center;border-radius:5px;background:#196481;color:#abf1ff;font-size:20px}
+.visit5 .currents5 b.wake5{background:#1a846f}
+.visit5 .rudder5{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;gap:6px}
+.visit5 .rudder5 button{background:#165b5b}
+@media(max-width:340px){.weather5{font-size:13px;gap:5px}.visit5{padding-inline:3px}.visit5 .patrol5{gap:2px}}
+@media(orientation:landscape) and (max-height:440px){.visit5 .patrol5 button{min-height:40px}.visit5 .currents5 b{height:27px}}

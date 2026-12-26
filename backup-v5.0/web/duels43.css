@@ -1,0 +1,5 @@
+.duelMode43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;max-width:390px;margin-inline:auto}
+.duelMode43 button{display:block;white-space:normal;min-width:0;min-height:58px;line-height:1.14;color:#ffe9bd;font-size:14px;padding:6px;background:#352235;border:1px solid #ab895a;border-radius:9px}
+.duelMode43 button[aria-pressed=true]{color:#eaffec;background:linear-gradient(#35655d,#18342f);border:2px solid #9cdcc1}
+.duelMode43 small,.bond42 small{display:block;font:700 12px/1.18 Nunito;margin-top:3px}
+.bond42 small{color:#bddbcc}

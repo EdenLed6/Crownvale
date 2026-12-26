@@ -1,0 +1,35 @@
+.riverPin7{display:flex;gap:6px;align-items:center;padding:5px 8px;margin:4px 0;background:#224943;color:#ffeeb5;border-radius:10px;font:800 13px Nunito,sans-serif}.riverPin7 i{width:23px;height:23px}
+.folio .river7{margin:9px 0;padding:4px 8px;background:linear-gradient(150deg,#143c43,#242136);border-radius:12px;border:1px solid #81552f;color:#ffedc0;font:800 14px/1.25 Nunito,sans-serif;text-align:left;text-shadow:none;box-shadow:inset 0 0 0 2px #fff4b014}
+.folio .river7 summary{display:flex;align-items:center;gap:8px;cursor:pointer;color:#ffedc0;min-height:48px;padding:2px 0;font:800 15px Nunito,sans-serif}
+.folio .river7 summary:after{content:'+';margin-left:auto;font-size:20px}.folio .river7[open]>summary:after,.folio .river7 details[open]>summary:after{content:'−'}
+.folio .river7 section{background:none;border:none;padding:0;margin:6px 0}
+.folio .river7 i{width:28px;height:28px;flex:none}.folio .river7 span{min-width:0;color:inherit}
+.folio .river7 header{text-align:left;color:#ffdf97;font:800 16px/1.3 Cinzel,serif;margin-bottom:5px}
+.folio .river7 p,.folio .river7 small,.folio .river7 output{color:#ffefd2;letter-spacing:0;text-transform:none;font:700 14px/1.25 Nunito,sans-serif;margin:6px 0}
+.folio .river7 small{display:block;font-size:12px;color:#f7d598;margin:1px 0}.folio .river7 output{display:block;background:#1c1b2c;color:#ffed9e;text-align:center;padding:6px 0;border-radius:7px}
+.folio .river7 .scene7{overflow:hidden;width:100%;height:auto;max-height:120px;background:#19182a;border-radius:8px;display:block}
+.folio .river7 button{width:100%;min-height:46px;height:auto;color:#fff2bd;background:#433749;text-shadow:none;font:800 14px/1.18 Nunito,sans-serif;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:4px 0;border:1px solid #a37f4f;border-radius:9px;white-space:normal;min-width:0}
+.folio .river7 button.case7{flex-direction:row;text-align:left;gap:8px}.folio .river7 button.case7 span{flex:1}.folio .river7 button.case7 b{font-size:20px;color:#ffd78b}.folio .river7 button.case7:disabled{opacity:.8;background:#244742}
+.folio .river7 .faces7{display:flex;justify-content:space-around;gap:3px;flex-wrap:wrap;padding:6px 0;font-size:13px}
+.folio .river7 .brief7{padding:0 6px;border-radius:8px;margin:5px 0;background:#162931;border:1px solid #42565a}.folio .river7 .brief7 p{padding:4px 0;border-top:1px solid #9579577d}.folio .river7 .brief7.conflict7{background:#512b39}
+.folio .river7 .board7,.folio .river7 .row7{display:grid;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr));margin:7px 0}
+.folio .river7 .row7,.folio .river7 .board7.rule7-10{grid-template-columns:repeat(3,minmax(0,1fr))}.folio .river7 .board7.rule7-5{grid-template-columns:24px repeat(4,minmax(0,1fr))}.folio .river7 .board7.rule7-3{grid-template-columns:1fr}
+.folio .river7 .board7 button,.folio .river7 .row7 button{margin:0;padding:0;min-height:44px;height:100%}
+.folio .river7 .board7 button{font-size:23px;color:#fff3cb;border:1px solid transparent}
+.folio .river7 .board7 button:disabled{opacity:1;filter:none}
+.folio .river7 .board7 button svg{max-height:40px;max-width:100%}
+.folio .river7 .board7.rule7-3 button{font-size:14px;padding:5px}
+.folio .river7 .board7 .pitch7{display:grid;place-items:center;font-size:13px;font-weight:900;background:#402c32;color:#ffdf9c;border-radius:6px;padding:3px 0}
+.folio .river7 .board7 .pitch7.met7{background:#216655;color:#edffcd}
+.folio .river7 button.ri7-stone{background:repeating-linear-gradient(135deg,#242737,#242737 6px,#343745 6px,#343745 9px)}
+.folio .river7 button.ri7-blue{background:#226783}.folio .river7 button.ri7-dark{background:#1d2233}.folio .river7 button.ri7-red{background:#9e372d}.folio .river7 button.ri7-amber{background:#825226}
+.folio .river7 button.ri7-gold{background:#9a623c;border:2px solid #ffdc7a}.folio .river7 button.ri7-beam{background:#7c7130}.folio .river7 button.ri7-green,.folio .river7 button.decree7{background:#215e54}.folio .river7 button.ri7-violet{background:#584372}
+.folio .river7 .board7 button:enabled{border-color:#c4b995}.folio .river7 .board7 button.ri7-gold{border-color:#ffdc7a}
+.folio .river7 button:focus-visible{outline:3px solid #ffe7ac;outline-offset:1px}.folio .river7 button:active:enabled{background:#865738}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) .river7 .ripple7{animation:ripple7 2s ease-in-out alternate infinite}
+ html:not(.still6) .river7 .skiff7{animation:skiff7 8s ease-in-out alternate infinite}
+ html:not(.still6) .river7 .won7{animation:ink7 .25s ease-out}
+}
+@keyframes ripple7{to{transform:translateX(16px)}}@keyframes skiff7{to{transform:translate(26px,-3px)}}@keyframes ink7{from{opacity:.3;transform:translateY(4px)}}
+

@@ -1,0 +1,188 @@
+'use strict';
+const specialIcon={health:'heart',power:'sword',hands:'helm',ink:'gem',alloy:'stone',ore:'stone',bars:'steel'};
+const emblems={
+ lock:'<rect x="6" y="13" width="20" height="16" rx="3"/><path d="M10 13V9a6 6 0 0 1 12 0v4M16 20v3"/>',
+ rise:'<path d="M16 28V5M6 15 16 5l10 10"/>',
+ move:'<path d="M3 16h26M16 3v26M8 11l-5 5 5 5M24 11l5 5-5 5M11 8l5-5 5 5M11 24l5 5 5-5"/>',
+ style:'<path d="M4 27c6 0 2-7 9-7l3 3c-1 6-6 6-12 4ZM13 20 25 4q6-3 4 3L16 23Z"/>',
+ check:'<path d="m5 17 7 7L27 8"/>'
+};
+const glyph=k=>emblems[k]?'<i>'+iconLine(emblems[k])+'</i>':icon(specialIcon[k]||k);
+function stockCount(k){return ['ink','ore','bars'].includes(k)?state.domain[k]:state[k]||0}
+function materials(c){
+ const names={...supplyNames,ink:'insight',ore:'ore',bars:'ingots'};
+ return '<div class="materials">'+Object.entries(c).filter(([,n])=>n).map(([k,n])=>{
+  const have=stockCount(k),ok=have>=n,word=names[k]||k;
+  return '<div class="'+(ok?'enough':'short')+'" aria-label="'+have+' of '+n+' '+word+'">'+glyph(k)+'<small>'+word+'</small><b>'+short(have)+' / '+n+'</b></div>';
+ }).join('')+'</div>';
+}
+function buildingStats(t,l){
+ const e=expansions[t],line=(pic,name,n)=>[pic,name,n];
+ if(e)return [line(e[4],bonusName[e[4]]+(['health','power','hands'].includes(e[4])?'':' / saga'),l*e[5]),...(t==='mine'?[line('ore','Ore / saga',l)]:[])];
+ if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Workers',2*l)]:[])];
+ return ({
+  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Workers',l)],
+  tower:[line('sword','Attack',2*l)],forge:[line('fire','Gear rank',l)],barracks:[line('sword','Attack',2*l)],
+  abbey:[line('potion','Tonic healing',5*l)],stable:[line('wolf','Speed',4*l+'%')],
+  granary:[line('food','Food / harvest',l)],guild:[line('wood','Wood / win',2*l),line('stone','Stone / win',2*l)],
+  garden:[line('food','Tonic cost',Math.max(1,8-l)),line('heart','Health',2*Math.max(0,l-7))]
+ })[t];
+}
+function outputClock(i){
+ const b=state.town[i],qty=ready(b);
+ const wait=Math.ceil((300000-Math.max(0,Date.now()-b.at)%300000)/1000);
+ return icon(yields[b.t])+(qty?'Collect '+qty:'Next · '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
+}
+function hallClock(){
+ if(modal.hidden||document.hidden)return;
+ for(const el of modal.querySelectorAll('.batch')){
+  const i=+el.dataset.do.split(':')[1],b=state.town[i];
+  el.innerHTML=outputClock(i);el.disabled=!ready(b);
+ }
+}
+function management(i,paid=false){
+ const b=state.town[i],{t,l}=b,[name,pic]=structures[t],max=l===12;
+ const c={...price(t,l),bars:refineNeeded(b)},lock=lockReason(state,t,l);
+ const missing=Object.keys(c).filter(k=>stockCount(k)<c[k]);
+ const rail='<div class="lvRail">'+Array.from({length:12},(_,n)=>'<i class="'+(n<l?'lit':'')+'"></i>').join('')+'</div>';
+ const shared=['forge','garden','granary'].includes(t)&&sumCount(state,t)>1;
+ const best=shared?lvl(state,t):l;
+ const now=buildingStats(t,best),after=max?now:buildingStats(t,Math.max(best,l+1));
+ const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
+ const req=lock||(!missing.length?'':missing.includes('bars')?'Smithy · Foundry':missing.includes('steel')?'Win starsteel in dungeons':'Gather supplies on adventures');
+ const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Upgrades · Highkeep':lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Quests':'';
+ const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
+ stationView(i,'upgrade','<div class="station">'+
+ (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
+ '<div class="stationArt">'+modelTile(t,b,i)+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+3*l:now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+  '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
+  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+
+ (!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade','primary',!!req):'')+
+ (yields[t]?cta('get:'+i,outputClock(i),'batch',!ready(b)):'')+
+ '</div>');
+}
+function upgrades(filter='all'){
+ const a=nextStep(state),counts={},sites=state.town.map((b,i)=>{
+  const {t,l}=b,[name,pic]=structures[t],lock=lockReason(state,t,l);
+  const rank=l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
+  const marker={ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
+  const id=sumCount(state,t)>1?' '+(counts[t]=(counts[t]||0)+1):'';
+  const title=name+id,desc={ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
+  return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+(stationInfo[t]?'<small>'+stationInfo[t][1]+'</small>':'')+'</b><em>'+glyph(marker)+'</em>','site '+rank+(goal?' tracked':''),title+', level '+l+', '+desc)};
+ });
+ const legend=[['all','crown','All'],['ready','rise','Ready'],['cost','bag','Cost'],['locked','lock','Locked']];
+ const cards=sites.filter(v=>filter==='all'||v.rank===filter);
+ panel('Upgrades','crown',pinnedGoal()+
+ (!sites.some(v=>v.rank==='ready')&&sites[0].rank==='locked'?'<div class="blocker">'+glyph('lock')+'Highkeep · '+lockReason(state,'keep',state.town[0].l)+'</div>':'')+
+ '<h3>Buildings · '+sites.length+'</h3><div class="hallFilter">'+legend.map(([id,k,n])=>btn('viewSites:'+id,glyph(k)+n,id===filter?'active':'')).join('')+'</div>'+
+ (cards.length?'<div class="sites">'+cards.map(v=>v.html).join('')+'</div>':'<p>No matches</p>'),false);
+}
+function makePlayClock(){
+ let previous,owner;
+ return (s,t,stop=false)=>{
+  const dt=Math.floor(t-previous);
+  if(owner===s&&dt>0&&dt<=45000)s.activeMs=Math.min(Number.MAX_SAFE_INTEGER,(s.activeMs||0)+dt);
+  previous=t;owner=stop?null:s;
+ };
+}
+const playClock=makePlayClock();
+for(const event of ['pointerdown','pointerup','keydown'])document.addEventListener(event,()=>{if(!document.hidden)playClock(state,performance.now())},{passive:true});
+function verdictPanel(){
+ if(!state.boss||state.chapter<9)return '';
+ if(state.verdict)return '<div class="benefit">'+icon(state.verdict==='watch'?'shield':'quest')+(state.verdict==='watch'?'Orrek guards the ferry · +18 health':'The families know the truth · +2 insight / saga')+'</div>';
+ return '<h3>Orrek broke the dam</h3><small>Choose once. His sentence stands.</small><div class="split">'+
+ cta('judgment:watch',icon('shield')+'River duty<br>+18 HP','')+cta('judgment:witness',icon('quest')+'Testify<br>+2 insight / saga','')+'</div>';
+}
+function taskRibbon(){
+ const a=nextStep(state);
+ return '<div class="currentTask">'+icon(a.pic)+'<b>'+(complete()?'Reward ready':chapter()?.[1]||sagaNext(state).text)+'</b></div>';
+}
+function compactGuide(){
+ return [['build','Build','Choose a plan. Tap clear land, then Build.'],['crown','Upgrade','Tap a roof. Green arrows mean ready.'],['bag','Equipment','Equip in Bag. Forge at the Smithy.'],['potion','Tonics','Brew at the Alchemist.'],['map','Explore','Drag to walk. Search beyond the mist.'],['sword','Strike','Hold to attack. Dodge when red flashes.'],['chest','Claim','Open Quests to take your reward.']].map(([pic,name,msg])=>'<div class="benefit">'+icon(pic)+'<div><b>'+name+'</b><small>'+msg+'</small></div></div>').join('');
+}
+function pinButton(kind,i){
+ const marked=state.targetPlan===kind+':'+i;
+ return btn((kind==='b'?'pinSite:':'pinStudy:')+i,'<i>'+iconLine('<path d="M7 4h18v25l-9-6-9 6Z" '+(marked?'fill="currentColor"':'')+'/>')+'</i>'+(marked?'Unpin':'Pin'),'pinPlan',(marked?'Unpin':'Pin')+' this goal');
+}
+function pinnedGoal(){
+ if(!state.targetPlan||!validTarget(state))return '';
+ const [kind,id]=state.targetPlan.split(':'),site=kind==='b';
+ const b=state.town[id],q=studies[id];
+ const [label,pic]=site?structures[b.t]:[q.name,q.pic];
+ const c=site?{...price(b.t,b.l),bars:refineNeeded(b)}:{ink:q.ink,gold:q.gold};
+ const block=site?lockReason(state,b.t,b.l):studyBlock(state,q);
+ const needs=Object.keys(c).filter(k=>stockCount(k)<c[k]);
+ return '<div class="pinned">'+icon(pic)+'<span><b>'+label+(site?' · '+(b.l+1):'')+'</b><small>'+
+ (needs.length?'Need '+needs.map(k=>'<span>'+glyph(k)+(c[k]-stockCount(k))+'</span>').join(' '):block||'Ready ↑')+'</small></span></div>';
+}
+
+const stationInfo={
+ keep:['quest','Charters'],forge:['fire','Forge'],alchemist:['potion','Brew'],market:['gold','Trade'],barracks:['sword','Train'],
+ academy:['quest','Research'],council:['helm','Workers'],farm:['food','Bake'],quarry:['stone','Kiln'],carpenter:['wood','Tools']
+};
+function stationIndex(t){
+ if(typeof t==='number')return t;
+ const selected=modal.querySelector('.sitePanel')?.dataset.site;
+ if(selected!==undefined&&state.town[selected]?.t===t)return +selected;
+ return state.town.findIndex(b=>b.t===t&&b.l===lvl(state,t));
+}
+function stationView(id,tab,content,returnTo=''){
+ const i=stationIndex(id),b=state.town[i];
+ if(!b||state.journey)return;
+ const service=stationInfo[b.t],tabs=[['upgrade','rise','Upgrade'],...(service?[['service',...service]]:[]),['ranks','quest','Ranks']];
+ const [name,pic]=structures[b.t];
+ const nav='<div class="stationTabs">'+tabs.map(([key,p,label])=>btn('station:'+key,glyph(p)+label,tab===key?'current':'')).join('')+'</div>';
+ const frame=modal.querySelector('.sitePanel');
+ if(frame&&+frame.dataset.site===i){
+  const local=modal.querySelector('.headrow .hrBack,.headrow .siteBack');
+  if(local) local.outerHTML=paneHistory.length>1?btn('goBack','‹','dvBack','Go back'):'';
+  frame.dataset.mode=tab;
+  frame.innerHTML=content;
+  modal.querySelector('.stationTabs').outerHTML=nav;
+  modal.firstChild.scrollTop=0;
+ }else{
+  panel(name,pic,'<section class="sitePanel" data-site="'+i+'" data-mode="'+tab+'">'+content+'</section>',false);
+  modal.querySelector('header').insertAdjacentHTML('beforeend',nav);
+ }
+ modal.querySelector('.sitePanel').dataset.returnTo=returnTo||'';
+ if((returnTo||tab==='remove')&&!modal.querySelector('.headrow .dvBack'))modal.querySelector('.headrow').insertAdjacentHTML('afterbegin',btn('goBack','‹','dvBack siteBack','Go back'));
+}
+function stationSelect(tab){
+ const i=Number(modal.querySelector('.sitePanel')?.dataset.site),b=state.town[i];
+ if(!b)return;
+ if(tab==='upgrade')return management(i);
+ if(tab==='ranks')return rankBook(i);
+ const services={keep:council,forge:smithy,market,alchemist:brewHouse,barracks:trainingPanel,academy:researchHall,council:works};
+ if(services[b.t])services[b.t]();else stationView(i,tab,stationRecipes(b.t));
+}
+function craftLine(t){
+ const s=state,[name,pic]=crafts[t],c=craftCost(s,t),tonic=t==='potion';
+ const full=!tonic&&s[t]>=12,locked=!tonic&&s[t]>=lvl(s,'forge');
+ const boost=tonic?'+'+(45+5*lvl(s,'abbey')+10*bellRank(s,3)+4*heroTraining(s,4,0)+3*heroStats(s).sets[4])+' HP':t==='blade'?'+6 attack':'+18 HP';
+ const label=full?'Mastered':locked?'Smithy '+(s[t]+1):tonic?'Brew':'Forge';
+ return '<section class="craftRow"><div>'+icon(pic)+'<b>'+name+' · '+s[t]+'</b><small>'+boost+'</small></div>'+
+ (full||locked?'':materials(c))+cta('craft:'+t,locked&&!full?glyph('lock')+label:label,'primary',locked||!canPay(s,c))+'</section>';
+}
+function brewHouse(){
+ stationView('alchemist','service',craftLine('potion')+(lvl(state,'garden')?'<div class="benefit">'+icon('food')+'Herb garden · -'+Math.min(7,lvl(state,'garden'))+' food</div>':'')+stationRecipes('alchemist'));
+}
+function smithy(){
+ const s=state,d=s.domain,cap=Math.min(Math.floor(d.ore/3),Math.floor(s.wood/5),Math.floor(s.stone/4));
+ hrPage={...hrFresh(),site:'forge'};
+ stationView('forge','service',forgeTabs(false)+craftLine('blade')+craftLine('coat')+
+ '<h3>Foundry · '+d.bars+' ingots</h3>'+materials({ore:3,wood:5,stone:4})+
+ '<div class="split">'+cta('smelt:1','Smelt 1','primary',!cap)+cta('smelt:'+cap,'All · '+cap,'',cap<2)+'</div>');
+}
+function forgeTabs(patterns){
+ return '<div class="stationTabs minor">'+btn('smith',icon('sword')+'Basics',!patterns?'current':'')+btn('hr:catalog',icon('fire')+'Patterns',patterns?'current':'')+'</div>';
+}
+function trainingTabs(active){
+ return '<div class="stationTabs minor">'+[['train','Training'],['tree','Talents'],['bar','Arts']].map(([id,label])=>btn(id==='train'?'training':'hr:'+id,label,id===active?'current':'')).join('')+'</div>';
+}
+function stationRecipes(t){
+ const available=artisanRecipes().filter(r=>r.site===t);
+ const locked=recipeSites.map((site,i)=>site===t&&!state.domain.known.includes(i*20+4)?
+  '<div class="blocker">'+glyph('lock')+'<div><b>'+recipeBooks[i]+'</b><small>Academy · '+colleges[i][0]+' 5</small></div></div>':'').join('');
+ return '<h3>Recipes</h3>'+locked+available.map(r=>row('convert:'+r.i,'build',r.name,'<span class="recipeFlow">'+prices(r.c)+' → '+(r.out.potion?icon('potion')+r.out.potion+(r.out.potion===1?' tonic':' tonics'):prices(r.out))+'</span>',!canPay(state,r.c))).join('');
+}
+

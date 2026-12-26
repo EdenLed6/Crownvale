@@ -1,0 +1,19 @@
+.access43{margin:8px 0;text-align:left;padding:0 5px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border:1px solid #af8952;border-radius:9px;min-width:0}
+.access43 legend{font:800 16px/46px Nunito,sans-serif}
+.access43 button{display:flex;justify-content:space-between;width:100%;min-height:46px;background:#34202a;color:#ffefc8;padding:5px;min-width:0;white-space:normal;overflow-wrap:anywhere;margin:4px 0;border:1px solid #9f754c;border-radius:9px;font:800 16px Nunito,sans-serif}
+.access43 button[aria-pressed=true]{background:#154944;color:white}
+html.large43 .journalPage .folio :is(p,small,button,.journalGoal,summary,.rule41,.route43,.step41){font-size:17px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+html.large43 .journalPage .folio :is(summary,.route43){padding-block:10px}
+html.large43 .journalPage .folio .tiles43 button{font-size:21px}
+html.contrast43 :is(button,.stick,.radar){box-shadow:0 0 0 1px #151019,0 0 0 3px #ffebaa}
+html.contrast43 button[aria-pressed=true],html.contrast43 button.active{outline:3px solid #7affe1}
+html.contrast43 button:focus-visible{outline:3px solid #7affe1;outline-offset:3px}
+html.left43 #hud .stick,html.left43 #hud .autoRun41,html.left43 #hud .bossAct41{left:auto;right:var(--right)}
+html.left43 #hud button.autoGather{left:auto;right:calc(var(--right) + 72px)}
+html.left43 #hud .actions{right:auto;left:var(--left);transform-origin:bottom left}
+html.left43 #hud .strike{right:auto;left:2px}
+html.left43 #hud .tonic{right:auto;left:9px}
+html.left43 #hud .dodge{right:auto;left:98px}
+html.left43 #hud .hrBattle{right:auto;left:var(--left)}
+@media(orientation:landscape) and (max-height:550px){html.left43 #hud .hrBattle{left:calc(var(--left) + 150px);bottom:var(--bottom);top:auto}}
+@media(prefers-reduced-motion:reduce){.card button,#hud .cta{transition:none}}

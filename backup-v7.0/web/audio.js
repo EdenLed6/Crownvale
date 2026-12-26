@@ -1,0 +1,224 @@
+'use strict';
+const soundtrack=(()=>{
+ const localClips=null;
+ const mix={Music:42,Ambience:48,Effects:55};
+ const sheet={
+  seal7:['metal',.21,.37,.68],forge7:['metal',6.47,1.17,.68],charter7:['metal',2.29,.84,.54],
+  tap:['metal',.24,.23,.36],gear:['metal',4.46,.81,.76],victory:['metal',9.43,.88,.75],
+  strike:['metal',2.38,.67,.55],hurt:['metal',7.02,.74,.65],step:['valley',23.1,.37,4.3],
+  cache:['valley',24.1,.58,4.4],roll:['valley',26.05,.54,6.9]
+ };
+ let context,master,limiter,loading,suspending,scene='',bed,theme,nextTheme=0,paused=false;
+ const buffers={},buses={},last={},loops={};
+ const scores=['glade','crypt','tide','peril','skirmish','warden'];
+ const finales=['coronation','triumph','lament'];
+ const celebrated=new WeakSet();
+ let score='',resultCue='',checkAt=0,holdUntil=0;
+ function musicLoop(clip){
+  const overlap=Math.round(clip.sampleRate*.42);
+  const out=context.createBuffer(clip.numberOfChannels,clip.length-overlap,clip.sampleRate);
+  for(let channel=0;channel<clip.numberOfChannels;channel++){
+   const src=clip.getChannelData(channel),dest=out.getChannelData(channel);
+   dest.set(src.subarray(overlap));
+   for(let n=0;n<overlap;n++){
+    const at=dest.length-overlap+n,x=n/(overlap-1),weight=x*x*(3-2*x);
+    dest[at]+=(src[n+1]-dest[at])*weight;
+   }
+  }
+  return out;
+ }
+ const silent=()=>paused||document.hidden||!state.sound;
+ function levels(){
+  for(const k in mix)mix[k]=Number.isFinite(state.mix?.[k])?clamp(state.mix[k],0,100):({Music:42,Ambience:48,Effects:55})[k];
+  if(!context)return;
+  master.gain.value=state.sound?1:0;
+  limiter.threshold.value=state.access43?.quiet?-24:-2;limiter.ratio.value=state.access43?.quiet?5:12;
+  for(const k in buses)buses[k].gain.value=mix[k]/100;
+ }
+ async function read(k){
+  const data=localClips?Uint8Array.from(atob(localClips[k]),x=>x.charCodeAt(0)).buffer:await fetch(k+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+k);return r.arrayBuffer()});
+  const decoded=await context.decodeAudioData(data);
+  buffers[k]=scores.includes(k)?musicLoop(decoded):decoded;
+ }
+ function ambience(zone,start,length,key='valley'){
+  if(loops[zone])return loops[zone];
+  const clip=buffers[key],rate=clip.sampleRate,offset=Math.round(rate*start);
+  const size=Math.round(rate*length),overlap=Math.round(rate*.08);
+  const loop=context.createBuffer(clip.numberOfChannels,size-overlap,rate);
+  // Blend the last 80 ms into the head, leaving the original effects sheet untouched.
+  for(let c=0;c<clip.numberOfChannels;c++){
+   const src=clip.getChannelData(c),dst=loop.getChannelData(c);
+   dst.set(src.subarray(offset+overlap-1,offset+size-1));
+   for(let i=0;i<overlap;i++){
+    const x=i/(overlap-1),w=x*x*(3-2*x),p=dst.length-overlap+i;
+    dst[p]+=(src[offset+i]-dst[p])*w;
+   }
+  }
+  return loops[zone]=loop;
+ }
+ function layer(k,bus,start,length,vol,loop=false,fade=.01,pan=null){
+  const source=context.createBufferSource(),gain=context.createGain(),t=context.currentTime;
+  source.buffer=k==='seasonair'?ambience('air'+start,start,length,k):loop&&k==='valley'?ambience(scene,start,length):buffers[k];source.connect(gain);
+  if(pan!=null&&context.createStereoPanner){
+   const stereo=context.createStereoPanner();stereo.pan.value=pan;gain.connect(stereo).connect(buses[bus]);
+  }else gain.connect(buses[bus]);
+  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(vol,t+fade);
+  if(loop){source.loop=true;source.start(t)}
+  else{gain.gain.setValueAtTime(vol,t+length-fade);gain.gain.linearRampToValueAtTime(0,t+length);source.start(t,start,length)}
+  return {source,gain};
+ }
+ function fadeOut(track){
+  if(!track)return;
+  const t=context.currentTime,g=track.gain.gain;
+  g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.09);track.source.stop(t+.55);
+ }
+ let airTrack,weather=-1;
+ function weatherMix(j,zone){
+  const next=buffers.seasonair&&zone!=='cave'&&!j?.road&&!j?.deep6?.below?(j?.season5?.weather??-1):-1;
+  if(next===weather)return;
+  fadeOut(airTrack);weather=next;
+  airTrack=weather<0?null:layer('seasonair','Ambience',weather*9+.65,7.65,.46,true,1.25);
+ }
+ function sceneMix(){
+  if(!context)return;
+  levels();
+  if(silent()){
+   if(!suspending){
+    suspending=context.suspend();
+    suspending.then(()=>{suspending=null});
+   }
+   return;
+  }
+  const j=state.journey,terrain=j?.expanse!=null?regions23[j.expanse]?.art:j?.wild;
+  const zone=!j?'town':['coast','isles','reef'].includes(terrain)?'surf':
+   j.rooms||['mine','prism','tomb'].includes(terrain)?'cave':'woods';
+  if(buffers.valley&&scene!==zone){
+   fadeOut(bed);scene=zone;
+   const [start,len,vol]={town:[12.3,8.6,2.15],woods:[11.97,10.1,2.65],surf:[0,11.3,1.7],cave:[21.8,13.9,1.76]}[zone];
+   bed=layer('valley','Ambience',start,len,vol,true,.65);
+  }
+  weatherMix(j,zone);
+  if(j?.road)resultCue='';
+  chooseScore(resultCue||musicFor(j,zone));
+ }
+ function musicFor(j,zone){
+  if(!j)return 'ferry';
+  if(j.cleared||j.trophy)return '';
+  if(j.road)return 'glade';
+  let nearby=false,fighting=false;
+  for(const n of j.nodes||[]){
+   if(n.done||!enemy(n)||n.legend&&!j.tracked||j.wild&&!inSight(j,n))continue;
+   const distance=dist(j,n);
+   if(n.wind||n.hit>0||distance<4.5){
+    if(n.legend||n.t==='boss'||n.role==='lord'||n.heroBoss!=null||n.elite)return 'warden';
+    fighting=true;
+   }else if(distance<7.5)nearby=true;
+  }
+  if(fighting)return 'skirmish';
+  if(nearby)return 'peril';
+  return zone==='surf'?'tide':zone==='cave'?'crypt':'glade';
+ }
+ function chooseScore(key){
+  if(score===key&&theme)return;
+  if(!buffers[key]||!mix.Music||key==='ferry'&&context.currentTime<nextTheme)key='';
+  if(theme){fadeOut(theme);theme=null}
+  score=key;if(!key)return;
+  const loop=scores.includes(key),result=finales.includes(key);
+  const track=layer(key,'Music',0,buffers[key].duration,result?.79:loop?.43:.56,loop,result?.06:.45);
+  theme=track;
+  if(key==='ferry')nextTheme=context.currentTime+185;
+  track.source.onended=()=>{
+   if(theme!==track)return;
+   theme=null;score='';
+   if(result){resultCue='';sceneMix()}
+  };
+ }
+ function result(key){
+  if(!context||silent()||!mix.Music||!buffers[key])return;
+  resultCue=key;chooseScore(key);
+ }
+ function follow(j,t){
+  if(!context||silent()||t<checkAt)return;
+  checkAt=t+180;
+  weatherMix(j,scene);
+  const won=victoryKind(j);
+  if(won&&!celebrated.has(j)){
+   celebrated.add(j);result(won);return;
+  }
+  if(resultCue)return;
+  const next=musicFor(j,scene);
+  if(next===score){holdUntil=t+650;return}
+  if(t<holdUntil&&['warden','skirmish','peril'].includes(score)&&!['warden','skirmish'].includes(next))return;
+  chooseScore(next);
+ }
+ async function unlock(retry=false){
+  if(silent()||(!localClips&&location.protocol==='file:'))return;
+  if(!context){
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   context=new Audio({sampleRate:24000});master=context.createGain();
+   limiter=context.createDynamicsCompressor();limiter.knee.value=6;limiter.attack.value=.004;limiter.release.value=.18;
+   master.connect(limiter);limiter.connect(context.destination);
+   for(const k in mix){buses[k]=context.createGain();buses[k].connect(master)}
+   levels();
+  }
+  if(!loading||retry===true){
+   const missing=[];
+   for(const k of ['metal','valley','ferry','seasonair',...finales,...scores])if(!buffers[k])missing.push(k);
+   if(missing.length)loading=Promise.allSettled(missing.map(read)).then(results=>{
+    let failed=false;
+    for(const r of results)if(r.status==='rejected'){failed=true;console.error(r.reason)}
+    if(failed)toast('Audio unavailable. Toggle sound to retry.');
+    sceneMix();
+   });
+  }
+  // A quick resume can see "running" before the previous suspend settles.
+  if(suspending)await suspending;
+  if(silent())return;
+  if(context.state!=='running')await context.resume();
+  sceneMix();
+ }
+ function at(name,j,n,strength=1){
+  if(!n||!j)return play(name);
+  const x=n.x-j.x,z=n.z-j.z,d=Math.hypot(x,z);
+  const pan=j.rooms?x:(x*.953-z*.301);
+  if(Number.isFinite(d))play(name,clamp(pan/4,-.86,.86),strength/(1+.032*d*d));
+ }
+ const alarms=new WeakSet();
+ let footstep=0;
+ function foley(j,t){
+  if(!context||silent()||!mix.Effects)return;
+  for(const foe of j.nodes){
+   if(foe.done||!enemy(foe))continue;
+   if(!foe.wind){alarms.delete(foe);continue}
+   if(alarms.has(foe)||foe.legend&&!j.tracked||j.wild&&!inSight(j,foe))continue;
+   alarms.add(foe);
+   at(foe.elite||foe.role==='lord'?'gear':'roll',j,foe,.48);
+  }
+  if(!j.walk||t<footstep)return;
+  footstep=t+385;
+  const ground=j.rooms&&typeof siteOf==='function'?siteOf(j):'';
+  play(['forge','abbey','bastion','quarry'].includes(ground)?'tap':'step',0,.24);
+ }
+ function play(name,pan=null,strength=1){
+  if(!context||!state.sound||paused||document.hidden||!mix.Effects)return;
+  const [key,offset,len,volume]=sheet[name]||sheet.cache;
+  if(!buffers[key]||context.currentTime-(last[name]??-1)<.09)return;
+  last[name]=context.currentTime;
+  layer(key,'Effects',offset,len,volume*strength,false,.01,pan);
+ }
+ function options(){
+  levels();
+  return cta('audio',state.sound?'Sound on':'Sound off','')+'<div class="volumes">'+Object.entries(mix).map(([k,v])=>'<label><b>'+k+'</b><input type="range" data-mix="'+k+'" min="0" max="100" value="'+v+'" '+(state.sound?'':'disabled')+'><output>'+v+'</output></label>').join('')+'</div>';
+ }
+ document.addEventListener('pointerdown',unlock,{passive:true});
+ document.addEventListener('input',e=>{
+  const k=e.target.dataset.mix;if(!Object.hasOwn(mix,k))return;
+  state.mix={...mix,[k]:+e.target.value};e.target.nextElementSibling.value=e.target.value;levels();
+ });
+ document.addEventListener('change',e=>{if(e.target.dataset.mix){save();play('tap');sceneMix()}});
+ return {play,at,foley,options,sceneMix,unlock,result,follow,pause(){paused=true;sceneMix()},resume(){paused=false;if(context)unlock()},
+  get status(){return {context,master,limiter,buses,buffers,loading,scene,score,weather,airTrack}}};
+})();
+function tone(hz){soundtrack.play(hz===440?'tap':hz===68?'hurt':hz===94||hz===172?'strike':hz===244?'roll':hz<=300?'step':'cache')}
+function fanfare(){soundtrack.play('victory')}
+function soundCue(name){soundtrack.play(name)}

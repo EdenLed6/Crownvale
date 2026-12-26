@@ -1,0 +1,43 @@
+.lockOffer{text-align:center}
+.lockGrade,.pickReadout,.pickKeys,.pickReadout span{display:flex;align-items:center}
+.lockGrade{gap:8px;justify-content:center;margin-block:12px;font:700 16px Cinzel;color:#ffe1a1}
+.lockGrade b{font:13px Nunito;color:#e8ac55}
+.lockOffer small{display:block;margin-top:7px;color:#b9e4ce}
+.card:has(.pickBench){padding:0 12px 12px}
+.card:has(.pickBench) header{margin:0 -12px 9px}
+.card:has(.pickBench) h2{font-size:clamp(15px,4.8vw,21px)}
+.pickBench{display:grid;gap:9px}
+.lockDial{touch-action:none;cursor:grab;width:min(100%,59dvh);aspect-ratio:320/214;justify-self:center;position:relative;overflow:hidden;border-radius:12px;
+ background:radial-gradient(ellipse at 50% 68%,#3d4442,#18151e 77%),#161824;box-shadow:inset 0 0 0 1px #bf935262,inset 0 0 28px #110c17}
+.lockDial:active{cursor:grabbing}
+.lockDial:focus-visible{outline:2px solid #f9d78e}
+.lockDial svg{width:100%;height:100%;display:block;pointer-events:none}
+#pinTravel{stroke:#9af4c0}
+.binding #pinTravel{stroke:#ff9759}
+.binding #pinHint{color:#ffbea2}
+.binding .lockDial{box-shadow:inset 0 0 0 1px #cd7749,inset 0 0 25px #9c2516a8}
+@media(prefers-reduced-motion:no-preference){
+ .binding #tumblerPick{animation:tumblerQuiver 95ms ease-in-out infinite alternate}
+ @keyframes tumblerQuiver{from{translate:-1.3px}to{translate:1.3px}}
+}
+.pickReadout{justify-content:space-between;font-weight:700;letter-spacing:.25px}
+.pickReadout i{width:25px;height:25px;margin-right:5px}
+.pinStrain{height:9px;margin-block:6px;border-radius:7px;background:#100f17;box-shadow:0 0 0 1px #a4754a;overflow:hidden}
+.pinStrain>div{height:100%;border-radius:6px;background:linear-gradient(#ffe78a,#e18b46)}
+.pinStrain>div.hot{background:linear-gradient(#ffb08c,#c93025)}
+#pinHint{color:#f6dcad;font-weight:700;min-height:24px;text-align:center;margin-block:9px}
+.pickKeys{gap:8px}
+.pickKeys button{border:1px solid #dba75d;background:linear-gradient(#50333d,#2f202a);border-radius:11px;min-width:48px;min-height:54px;font:30px Georgia;color:#ffe59e;margin:0;touch-action:none}
+#turnLock{font:700 16px Cinzel;min-height:54px;padding-inline:4px;color:#fff4d0}
+.turning #turnLock{background:linear-gradient(#10413b,#398774);box-shadow:inset 0 1px 5px #100d18}
+@media(min-width:495px) and (max-height:520px){
+ .card:has(.pickBench){width:min(98%,740px)}
+ .pickBench{grid-template-columns:1.2fr 1fr;align-items:center}
+ .lockDial{width:100%}
+ #turnLock{font-size:13px}
+ .pickKeys{gap:4px}
+ .pickKeys button{min-width:43px}
+ .pickReadout{font-size:14px}
+ #pinHint{font-size:14px;margin-block:6px}
+}
+@media(max-width:350px){#turnLock{font-size:13px}}

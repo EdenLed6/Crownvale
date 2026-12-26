@@ -1,0 +1,48 @@
+#modal.epilogue{place-items:end center;background:linear-gradient(#10152808,#180e1b00 30%,#120c1db3);padding-top:0}
+body:has(.epilogue) :is(#pins,#hud,#toast){visibility:hidden}
+body:has(.fallen) canvas{animation:fadeVale 1.6s both}
+@keyframes fadeVale{to{filter:grayscale(.84) brightness(.78)}}
+.epilogue .card{max-height:58dvh;width:min(420px,100%);background:linear-gradient(#352637f7,#151323fa);text-align:center;animation:riseVale .48s ease-out both}
+.epilogue .card>header{background:linear-gradient(#58402d,#302333);justify-content:center}
+.epilogue.fallen .card>header{background:linear-gradient(#563040,#2b1827)}
+.epilogue.royalWin .card{border-color:#ffdf98}
+.epilogue .cta{position:sticky;bottom:0;margin-bottom:0}
+.epilogue .card p{margin:7px auto;font-size:14px}
+.endStats,.lastBlow,.levelBonus,.relicGain,.recoverBag strong,.packReceipt,.lostAt,.chapterSeal{display:flex;align-items:center;justify-content:center;gap:8px}
+.endStats,.lastBlow{justify-content:space-between;font-size:14px}
+.endStats span,.lastBlow b{display:flex;align-items:center;gap:4px}
+.endStats i,.lastBlow i,.levelBonus i,.relicGain i,.recoverBag i,.lostAt i,.lostMarker i{width:23px;height:23px;display:inline-flex;flex-shrink:0}
+.endStats b,.levelBonus,.relicGain,.recoverBag strong,.chapterSeal strong{color:var(--gold)}
+.earnBar .meter{height:6px;margin:7px 0;width:100%}
+.earnBar .meter div{background:linear-gradient(90deg,#3a9b91,#92f9d8);transform-origin:left;animation:xpVale .8s .32s both}
+@keyframes xpVale{from{transform:scaleX(0)}}
+.recoverBag,.relicGain,.chapterSeal{padding:9px 7px;background:#402333;border:1px solid #965b4e;border-radius:10px;margin:8px 0}
+.relicGain,.chapterSeal{background:linear-gradient(102deg,#513129,#624732,#332238);border-color:#e2ad51;animation:riseVale .54s .32s both}
+.chapterSeal>i{display:inline-flex;width:34px;height:34px}
+.chapterSeal small,.chapterSeal strong{display:block}
+.chapterSeal.crowned{box-shadow:0 0 20px #ffc55a59;background:linear-gradient(115deg,#692439,#90612e,#502536)}
+.secured{text-align:center;margin-top:7px}
+.secured .prices,.packReceipt .prices,.recoverBag .prices{justify-content:center;flex-wrap:wrap}
+.secured .prices>span,.packReceipt,.levelBonus{animation:riseVale .36s .16s ease-out both}
+.secured .prices>span:nth-child(2){animation-delay:.24s}
+.secured .prices>span:nth-child(3){animation-delay:.32s}
+.secured .prices>span:nth-child(4){animation-delay:.4s}
+.secured .prices>span:nth-child(5){animation-delay:.5s}
+.packReceipt{position:absolute;left:50%;top:25%;translate:-50%;background:#142832f5;border:1px solid var(--gold);border-radius:14px;flex-direction:column;padding:10px 16px;width:max-content;max-width:90%;pointer-events:none!important}
+.lostAt{flex-wrap:wrap;color:var(--gold);font-size:14px}
+@keyframes riseVale{from{opacity:0;transform:translateY(8px)}}
+@media(min-aspect-ratio:5/4){
+ #modal.epilogue{place-items:center end;padding-top:var(--top)}
+ .epilogue .card{width:52%;max-height:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.fallen) canvas,.epilogue *,.chapterSeal,.packReceipt{animation:none!important}
+}
+.card .chapterSeal small{color:var(--ivory)}
+.journalPage .chapterSeal+.prices{color:#482818;justify-content:center}
+.journalPage .chapterSeal+.prices span{color:#482818}
+.journalPage .chapterSeal.crowned{background:linear-gradient(115deg,#612335,#72451e,#502536)}
+.cvRibbon .roamOffer.lostMarker{top:auto;bottom:calc(100% - 4px);right:calc(50% - 10px);width:20px;height:20px;background:#492733;margin:0;padding:0;pointer-events:none}
+.cvRibbon .lostMarker i{width:17px;height:17px}
+.worldSheet .lostAt{margin-bottom:8px;gap:5px}
+.worldSheet .lostAt .prices{justify-content:center;margin:0}

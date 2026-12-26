@@ -1,0 +1,116 @@
+.hrBook{--sea:#8de6d1;--muted:#dfcda9;--rim:#88633f;--ink:#211825;line-height:1.25}
+.hrBook small{display:block;font:13px/1.2 Nunito;color:var(--muted);margin-top:3px}
+.hrBook small[hidden],.hrPattern[hidden]{display:none}
+.hrBook .cta,.hrBag{min-height:48px}
+.hrBag,:is(.hrHint,.relicDoor42){display:flex;gap:9px;width:100%;padding:6px 11px;color:var(--gold);background:linear-gradient(145deg,#284f4b,#16302f);border:1px solid #84c5aa;border-radius:11px;box-shadow:0 2px 0 1px #160e16}
+.hrBag{margin-top:11px}
+.hrBag span,:is(.hrHint,.relicDoor42) span{flex:1;text-align:left}
+.hrBag em{font-style:normal;font-size:13px;color:#a3f2da}
+.hrBag b,:is(.hrHint,.relicDoor42) b{font-size:23px}
+:is(.hrHint,.relicDoor42){min-height:48px;font-size:15px;margin-bottom:10px}
+:is(.hrHint,.relicDoor42) .hrSeal{width:30px;height:33px}
+.hrTabs,.hrSlots,.hrTrees,.hrTree,.hrStrip,.hrFocus,.hrPattern,.hrFind,.hrNode,.hrNav,.hrTools,.hrCompare,.hrBar{display:grid;align-items:stretch;gap:7px}
+.hrTabs,.hrStrip,.hrTrees,.hrCompare,.hrBar{grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.hrTabs,.hrBar{margin:8px 0}
+.hrTab,.hrNode,.hrSlot,.hrFocus,.hrWorn,.hrFind input,.hrLibrary{padding:6px 4px;text-align:center;min-height:48px;border:1px solid var(--rim);border-radius:9px;background:linear-gradient(165deg,#49303a,#261b27);box-shadow:0 2px #180f1d,inset 0 1px #ffdb8a45;line-height:1.15;font-size:14px;overflow-wrap:anywhere}
+.hrTab.hrOn,.hrNode.hrOn,.hrPattern.hrOn,.hrNew{background:linear-gradient(160deg,#21554f,#172c30);color:var(--sea);border-color:#80cdb8;box-shadow:inset 0 0 0 1px #13352c,0 2px #140e14}
+.hrBack{min-height:48px;font-size:28px;color:var(--gold);font-family:Georgia,serif}
+.hrNav{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.hrNav .hrTab,.hrBar .hrTab{flex-direction:column;gap:1px;position:relative;font-size:13px}
+.hrNav i,.hrBar i{width:24px;height:24px}
+.hrNav em{position:absolute;top:1px;right:1px;border-radius:9px;padding:3px 5px;background:#bb4333;color:#fff4d8;font:12px/12px Nunito}
+.hrStrip{align-items:center;font-size:15px;color:var(--gold);margin:8px 0}
+.hrStrip span{display:flex;align-items:center;justify-content:center;gap:4px}
+.hrStrip i,.hrTrees i{width:25px;height:25px}
+.hrSlots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hrSlot,.hrSeal{position:relative}
+.hrSlot{min-height:78px;flex-direction:column;gap:1px;border-color:#7b5b47;background:linear-gradient(135deg,#281c29,#191622);font-size:12px;color:var(--muted)}
+.hrSlot b{position:absolute;top:4px;right:5px;font:bold 11px Georgia;color:var(--gold)}
+.hrSlot.hrNew b{font-size:17px;color:var(--sea)}
+.hrFitted{background:radial-gradient(circle at 50% 45%,#8b67422b,transparent 75%),linear-gradient(#382735,#281b28);border-color:#d6a65e;color:var(--ivory)}
+.hrSeal{width:41px;height:43px;display:grid;place-items:center;color:var(--hue)}
+.hrSeal svg{width:100%;height:100%}
+.hrSlot:not(.hrFitted,.hrNew) .hrSeal{opacity:.7}
+.hrTools,.hrTree{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.hrLibrary{display:flex;align-items:center;justify-content:start;padding:7px 9px;text-align:left;font-size:14px}
+.hrLibrary i{width:30px;height:30px}
+.hrLibrary small{font-size:12px}
+.hrPattern,.hrFocus,.hrNode{width:100%;display:grid;align-items:center;text-align:left;grid-template-columns:auto minmax(0,1fr)}
+.hrPattern{grid-template-columns:auto minmax(0,1fr) auto;min-height:58px;border-bottom:1px solid #805e44;font-size:15px;padding:6px 4px;overflow-wrap:anywhere}
+.hrPattern em,.hrWorn{color:var(--gold)}
+.hrPattern em{font-size:13px;font-style:normal;text-align:right}
+.hrPattern em i,.hrMod i,.hrEmbers i,.hrRecipe>span i{width:19px;height:19px}
+.hrPattern.hrRecent{box-shadow:inset 3px 0 #efc976}
+.hrFind{grid-template-columns:auto 1fr;align-items:center;margin:8px auto}
+.hrFind input{color:var(--ivory);background:var(--ink);font:16px Nunito;min-width:0;text-align:left;padding:5px 10px}
+.hrFind input::placeholder{color:#c6b298}
+.hrRarity .hrTabs,.hrTrees{gap:4px}
+.hrRarity .hrTab{font-family:Cinzel,Georgia,serif}
+.hrRarity .hrTab:nth-child(3){color:#87d3a8}
+.hrRarity .hrTab:nth-child(4){color:#8fcdf6}
+.hrRarity .hrTab:nth-child(5){color:#d1a2fa}
+.hrRarity .hrTab:nth-child(6){color:#ffd05d}
+.hrFocus{padding:7px;background:radial-gradient(circle at 10% 70%,#69443890,transparent 48%),linear-gradient(140deg,#3e3347,#191823);color:var(--hue);border-color:var(--hue)}
+.hrFocus .hrSeal{width:57px;height:58px}
+.hrCompared{margin:10px 0 7px;text-align:center;color:var(--gold);font-size:14px}
+.hrCompare{gap:4px}
+.hrCompare span{padding:5px 0;border-radius:7px;background:#1b1320;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px}
+.hrCompare small{margin:1px 0;font-size:12px}
+.hrCompare i{width:22px;height:22px}
+.hrCompare em{font-style:normal}
+.hrGain{color:#71e2af}.hrLoss{color:#ff9582}
+.hrTrait{text-align:center;font-size:13px;color:var(--muted);margin:10px 0}
+.hrMod,.hrEmbers,.hrRecipe,.hrLine{display:flex;align-items:center;gap:3px;font-size:14px;color:var(--gold)}
+.hrMod,.hrEmbers{margin-top:9px;min-height:22px}
+.hrEmbers{float:right}
+.hrRecipe{justify-content:center;flex-wrap:wrap;gap:8px;margin-top:7px}
+.hrRecipe .prices{justify-content:center;gap:5px}
+.hrLine{gap:9px;margin:12px 0}
+.hrLine .meter{flex:1}
+.hrWorn{border:1px solid #6d4938;border-radius:7px;min-height:0;margin-top:7px;padding:7px;background:var(--ink)}
+.hrTree{margin:12px 0;background:linear-gradient(90deg,transparent 24.5%,#b08657 24.5% 25%,transparent 25% 75%,#b08657 75% 75.5%,transparent 75.5%)}
+.hrNode{min-height:54px;grid-template-columns:minmax(0,1fr) auto;padding:6px 8px}
+.hrNode.hrRoot{grid-column:span 2}
+.hrNode b{color:var(--gold);font-size:17px}
+.hrNode.hrKnown{border-color:#5fa181;color:#9aeac9;background:#19352f}
+.hrTree .hrNode.hrOn{border-color:var(--gold);box-shadow:inset 0 0 8px #db9c4566}
+.hrBook .hrDelta{margin-top:9px;color:var(--sea);text-align:center;font-size:14px}
+.hrBattle{position:absolute;right:var(--right);bottom:calc(var(--bottom) + 182px);padding:4px 3px;background:#271824d6;border-radius:11px;box-shadow:0 2px 4px #160e1ac2}
+.hrBattle>div+div{display:flex;gap:5px}
+.hrMeter{height:5px;width:calc(100% - 5px);background:#110d1e;border-radius:5px;margin:1px auto 6px;overflow:hidden}
+#hrEnergy{height:100%;background:linear-gradient(90deg,#42cdb2,#d2f5bc)}
+.hrArt{position:relative;width:51px;height:50px;border:1px solid var(--gold);border-radius:9px;flex-direction:column;gap:0;background:linear-gradient(155deg,#34474b,#18242a)}
+.hrArt i{width:28px;height:28px}
+.hrArt small{font-size:11px}
+.hrArt b:not(:empty){position:absolute;inset:0;display:grid;place-items:center;border-radius:8px;color:white;background:#130e1caf;font-size:20px}
+.hrArt:active{background:#348477}
+.strike.hrWindow{border-color:#defba0;background:radial-gradient(circle at 50% 35%,#699443,#173622);box-shadow:0 0 0 3px #314323,0 0 16px #bcff5e}
+.strike.hrWindow:after{content:"×1.35";position:absolute;right:-5px;top:-8px;border-radius:9px;color:#2d2114;font:bold 13px Nunito;padding:1px 6px;background:#ebffaf;text-shadow:none}
+#pins .enemy{width:max-content;min-width:58px}
+#pins .enemy .meter{width:58px;margin:1px auto}
+@media(max-width:385px){
+ .hrSlot{padding:4px;gap:3px;font-size:12px}
+ .hrSeal{width:32px;height:38px}
+ .hrNav,.hrSlots,.hrTabs,.hrTools,.hrTrees{gap:4px}
+ .hrBook .hrTab{font-size:13px;padding:5px 3px}
+ .hrTab span small,.hrNode small,.hrCompare span{font-size:12px}
+ .hrLibrary{padding:6px 4px;font-size:13px}
+ .hrLibrary i{width:24px;height:24px}
+}
+@media(orientation:landscape){
+ .hrBattle>div+div{display:grid;grid-template-columns:repeat(2,51px);gap:3px}
+ .hrBattle{bottom:calc(var(--bottom) + 174px)}
+}
+@media(max-height:380px) and (orientation:landscape) and (max-width:720px){
+ .hrBattle{bottom:calc(var(--bottom) + 140px);padding:2px}
+ .hrMeter{height:4px;margin:0 auto 3px}
+ .hrArt{height:48px}
+}
+@media(max-height:340px) and (orientation:landscape) and (min-width:721px){
+ .hrBattle>div+div{display:flex}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hrNew .hrSeal,.hrFocus .hrSeal,.hrTree .hrOn{animation:hrReveal .32s ease-out}
+ @keyframes hrReveal{0%{filter:brightness(1.7);transform:translateY(-3px)}100%{filter:brightness(1);transform:none}}
+}
+.hrBook .cta{min-height:48px}

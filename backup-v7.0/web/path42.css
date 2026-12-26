@@ -1,0 +1,20 @@
+.trailSettings42{background:#1b1925b3;padding:0 7px;border:1px solid #90663b;border-radius:12px;margin:9px 0;color:#f8e7c3;font:bold 13px Nunito}
+.trailSettings42 summary,.trailSettings42 summary b,.trailSettings42>div,.trailSettings42 button{display:flex;align-items:center;justify-content:center;gap:5px}
+.trailSettings42 summary{min-height:44px;cursor:pointer}
+.trailSettings42 summary b{margin-left:auto;color:#efc777;text-transform:capitalize}
+.trailSettings42 summary:after{content:'▼';font-size:11px;margin-left:4px}
+.trailSettings42[open] summary:after{content:'▲'}
+.trailSettings42>div{padding-bottom:7px;gap:4px}
+.trailSettings42 button{flex:1;min-width:0;min-height:48px;padding:2px;border-radius:8px;border:1px solid #815d40;color:#f6e5c5;background:#372832;font:bold 12px/1.1 Nunito}
+.trailSettings42>div:first-of-type button{flex-direction:column;gap:2px}
+.trailSettings42 i{width:23px;height:23px;flex-shrink:0}
+.trailSettings42 button[aria-pressed=true]{background:#1a5652;border-color:#ffda84;color:#fff7dd}
+@media(max-width:340px){.trailSettings42{padding:0 3px}.trailSettings42 button{font-size:11px}}
+.extra43{display:flex;align-items:center;gap:7px;padding:7px 6px;background:#172e34;border-radius:9px;color:#edf7e7;font:700 13px/1.24 Nunito;text-align:left;border:1px solid #448477;margin:8px 0}
+.extra43 i{width:25px;height:25px;flex:none}
+.extra43>div{flex:1}
+.extra43>b{text-align:center;color:#a0f4de;white-space:nowrap}
+.extra43 small{display:block;font-size:12px;color:#e8d9ad}
+.favor43{border:1px solid #c6ac78;border-radius:9px;background:#281d29;color:#f9e6be;font:700 13px Nunito;text-align:center}
+.favor43 summary{padding:13px 4px;min-height:45px;cursor:pointer}
+.favor43 button{margin:0 0 6px;width:96%}

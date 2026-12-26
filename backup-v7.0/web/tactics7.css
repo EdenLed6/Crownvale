@@ -1,0 +1,24 @@
+.school7{background:linear-gradient(128deg,#34404d,#252437);color:#ffedc3;border:1px solid #ad9061;border-radius:11px;padding:5px 9px;margin-bottom:8px;text-align:left}
+.school7>summary{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px}
+.school7>summary>span:first-of-type{flex:1}
+.school7 summary:after{content:'+';font-size:19px}.school7[open] summary:after{content:'−'}
+.school7 i,.school7 svg{width:22px;height:22px}
+.school7 small{display:block;font:700 12px/1.22 Nunito,sans-serif;letter-spacing:0;text-transform:none;color:#d8e6dd}
+.school7 .pips7{display:flex;gap:6px}
+.pips7 b{display:block;width:10px;height:10px;border:1px solid #b89c6a;background:#181727;transform:rotate(45deg)}
+.pips7 b.full{background:#76edd9;border-color:#c8ffea}
+.picks7,.switch7{display:grid;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+.switch7{grid-template-columns:repeat(2,minmax(0,1fr))}
+.school7 button{min-height:45px;padding:5px 3px;border-radius:7px;font:800 13px/1.18 Nunito,sans-serif;text-transform:none;text-shadow:none;color:#fceece;background:#1a2736;border:1px solid #786e63;white-space:normal}
+.school7 button[aria-pressed=true]{background:#175643;border-color:#a9ffdd}
+.school7 button:disabled{filter:grayscale(1);opacity:.68}
+.school7 button i{display:block;margin:0 auto 3px}
+.schoolHint7,.school7 .crest7{display:block;text-align:center;font:700 13px/1.3 Nunito,sans-serif;margin:6px 0 2px}
+.school7 .crest7{font-size:12px;color:#f2dcad}
+#hud .tactics5[data-style7]:not([data-style7=""]):before{content:'';position:absolute;top:0;left:11%;height:3px;border-radius:3px;width:var(--fill7);background:#85f6e1}
+#hud button.tactics5[data-style7$="-3"]{border-color:#76ffdb;background:#1b5b4c;color:#ffefd8}
+.enemy[data-mark5="Marked"]::after,.enemy[data-mark5="Break!"]::after,.enemy[data-mark5="Return!"]::after{color:#ffdcaf;background:#711e25;border-color:#ef8264}
+
+.school7 .switch7 button{display:block;line-height:1.3}
+.school7 .switch7 button small{margin-top:2px}
+@media(max-width:350px){.school7 .picks7 button{display:block}.school7 .picks7 svg{display:block;margin:0 auto}}

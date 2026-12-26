@@ -1,0 +1,28 @@
+.relicList42{color:#f7dfab;text-align:center}
+.relicList42 h3{margin:5px 0 10px}
+.relicDoor42{color:#ffe4ae;background:linear-gradient(125deg,#594148,#281d30);border-color:#c39156}
+.relicList42 .rack42{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.socket42,.relicPromise42,.relicRow42,.technique42{display:flex;align-items:center;gap:6px;text-align:left;color:#f9e1b3;border-radius:10px;padding:6px 8px;margin:4px 0;background:#211825c4;border:1px solid #b08351}
+.socket42{justify-content:center;padding:4px;gap:4px;font-size:13px;line-height:1.05;min-height:55px;min-width:0}
+.socket42 span{overflow-wrap:anywhere}
+.socket42 strong{font-size:12px}
+.socket42 small{display:none}
+.socket42 i,.relicPromise42 i,.relicRow42 i,.relicDoor42 i,.technique42 i{flex:none;width:24px;height:24px}
+.relicGem42 svg{display:block;width:100%;height:100%}
+.relicGem42{background:linear-gradient(155deg,#ffecbc,var(--jewel) 64%);box-shadow:inset 0 -4px 5px #36162985,0 0 0 1px #d7b267;border-radius:50%;padding:2px}
+.bond42{margin:15px 0 4px;text-align:left;font:bold 13px/1.1 Nunito;color:#ffd390}
+.relicRow42,.relicPromise42{width:100%;font:bold 13px/1.1 Nunito;min-height:51px}
+.relicPromise42{margin:7px auto;min-height:44px;max-width:390px}
+.relicRow42 span,.relicPromise42 span,.technique42 span{flex:1;min-width:0}
+.relicRow42 strong,.relicPromise42 strong{font-size:14px}
+.relicRow42 small,.relicPromise42 small,.technique42 small{display:block;color:#dfc29b;font-size:12px;margin-top:2px}
+.relicRow42 b,.relicPromise42 b{max-width:35%;text-align:right;color:#b1eddb}
+.relicRow42:disabled{opacity:.85;filter:saturate(.6)}
+.relicRow42.fitted42{border-color:#90dcbd;background:linear-gradient(#35645e,#153432)}
+.relicRow42 .glyph,.relicRow42>svg{width:16px;height:16px}
+.bonus42{font-weight:800;color:#bef7da;padding:5px;font-size:15px}
+.relicList42>small{font-size:12px;color:#e4bf8d}
+.technique42{font:bold 13px/1.2 Nunito;margin-bottom:10px}
+#hud .strike:is([data-mode=wolf],[data-mode=boar],[data-mode=boss],[data-mode=Strike])[data-technique42]:not([data-technique42=""]){font-size:0;background:radial-gradient(circle at 50% 30%,#3d8875,#123b38);box-shadow:0 0 14px #f0cb65,inset 0 0 0 2px #ffe09b}
+#hud .strike:is([data-mode=wolf],[data-mode=boar],[data-mode=boss],[data-mode=Strike])[data-technique42]:not([data-technique42=""]):after{content:attr(data-technique42);display:block;font:bold 13px/1 Nunito;color:#fff1ac}
+

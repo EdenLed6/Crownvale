@@ -1,0 +1,366 @@
+'use strict';
+// Shared livery for the city portrait, dressing mirror, travel, combat and epilogues.
+// Main plate, cloak and trim for each family in heroSets.
+const gearDyes=[
+ [0x378a61,0x194b3f,0xffd47a],[0x4ca4c1,0x25406a,0xffddd2],[0x8192a8,0x493338,0xe2b878],
+ [0xeda436,0x7f4034,0xffeeac],[0xbd6045,0x601f2b,0xfed592],[0x458480,0x37234f,0xa8f7bc],
+ [0x9adbff,0x355880,0xe2faff],[0x97674d,0x383548,0xffcb5c],[0x8261d8,0x281e49,0xffbc85],
+ [0x21649a,0x121c47,0x78f5e6],[0xb55d95,0x4f234f,0xd6f67a],[0xc59158,0x46324f,0xffee87],
+ [0xf6bf58,0x8e172b,0xffefc4],[0xde5934,0x491531,0xffb721],[0xb6a1e1,0x19334e,0x69f5e9]
+];
+function gearPaint(s,slot,fallback,channel=0){
+ const p=heroCatalog[heroKit(s)?.wear[slot]];
+ return p?gearDyes[p.set][channel]:fallback;
+}
+const gearHex=n=>'#'+n.toString(16).padStart(6,'0');
+function gearPortrait(s){
+ const ids=heroKit(s)?.wear||heroLayout().wear;
+ const dye=(i,c,k=0)=>gearHex(gearPaint(s,i,c,k));
+ const head=dye(2,0x9ebfd8),trim=dye(2,0xffbb42,2),plume=dye(2,0xd53536,1);
+ const mail=dye(3,s.coat?0x768597:0x637f9b),gem=dye(7,0xf8c451);
+ const weapon=dye(0,s.blade?0xf6b355:0xe8f6ff),buckler=dye(1,0x7c2534),grip=dye(5,0x4b3a43);
+ const silhouette=[
+  'M2 8L6 12L10 27L13 27L13 29L5 31L5 29L7 28L2 14Z',
+  'M1 10L8 8L11 16L6 15L10 31L7 32L4 16L0 18Z',
+  'M2 4L7 11L5 14L10 31L8 32L3 15L.5 13Z',
+  'M1 9Q14 19 7 33L5 32Q10 19 1 9ZM1 10L6 32L4 29Z',
+  'M2 17L6 20L10 31L7 32L3 22ZM38 17L34 20L30 31L33 32L37 22Z',
+  'M2 6L8 10L6 14L10 31L8 32L3 15L.5 13Z'
+ ][heroWeapon(s)];
+ const accents=[4,6].map((slot,i)=>ids[slot]<0?'':'<path fill="'+dye(slot,0)+'" d="M'+(i?32:5)+' 27l2 3-2 3-2-3Z"/>').join('');
+ return '<i class="knight gearFace"><svg viewBox="0 0 40 40" aria-hidden="true">'+
+  '<circle cx="20" cy="20" r="20" fill="#18303a"/><path fill="'+plume+'" d="M17 12Q12 2 30 0L27 3Q37 5 36 13Q27 6 22 12Z"/>'+
+  '<path fill="'+mail+'" stroke="#111d26" d="M1 40L4 31Q8 25 20 24Q35 25 39 35L38 40Z"/>'+
+  '<path fill="'+head+'" stroke="#152133" stroke-width="1.4" d="M8 18Q8 8 19 8Q30 8 30 20L29 26L19 32L9 26Z"/>'+
+  '<path fill="#ffffff60" d="M10 18Q11 10 18 10L15 17Z"/><path fill="#131929" d="M8 18L31 17L30 22L20 25L8 22Z"/>'+
+  '<path fill="'+trim+'" d="M7 16L18 15L20 8L22 15L31 15V18H22L20 30L18 18L7 19Z"/>'+
+  '<path fill="#f8ffff" d="M10 20L16 20V22ZM24 20L29 19L24 22Z"/>'+
+  '<path fill="'+weapon+'" stroke="#112133" d="'+silhouette+'"/><circle fill="'+grip+'" cx="9" cy="33" r="4"/>'+
+  (ids[1]>=0?'<path d="M26 28L34 25L41 28L35 40H28Z" fill="'+buckler+'" stroke="'+dye(1,0xdab371,2)+'" stroke-width="2"/>':'')+
+  '<path fill="'+gem+'" d="M16 33L20 31L24 33L20 39Z"/>'+accents+'</svg></i>';
+}
+
+// A field pawn stays a single baked mesh. The end scene alone needs a separate arm pivot.
+function gearedPawn(s,rig){
+ const model=new T.Group(),arm=new T.Group(),ids=heroKit(s)?.wear||heroLayout().wear;
+ const family=i=>heroCatalog[ids[i]]?.set??-1;
+ const paint=(i,c,k=0)=>gearPaint(s,i,c,k);
+ const blade=heroWeapon(s),steel=paint(0,s.blade?0xc7eeff:0xd5e4ea),edge=paint(0,s.blade?0xffc45a:0xbd803a,2);
+ const cloth=paint(3,0xa21e35,1),plate=paint(3,s.coat?0x6c839e:0x734633),rim=paint(3,0xf5b43c,2);
+ const glove=paint(5,0x704138),boot=paint(4,0x493039),cuff=paint(5,0x322328,1);
+ const cap=paint(2,0xc3dcea),brass=paint(2,0xffc045,2),crest=paint(2,0xd93240,1);
+ const dark=0x222034,leather=0x502b28;
+ // Legs, buckled boots, split cape and layered pauldrons.
+ for(const d of [-1,1]){
+  const x=.117*d;
+  box3(model,dark,x,.243,0,.167,.32,.17);
+  post(model,boot,x,.148,0,.113,.206);
+  box3(model,boot,x,.093,.046,.194,.134,.28);
+  box3(model,dark,x,.035,.046,.2,.05,.286);
+  if(ids[4]>=0){
+   post(model,paint(4,0,2),x,.234,0,.123,.046);
+   box3(model,paint(4,0,1),x,.103,.154,.19,.08,.082);
+  }
+  box3(model,cloth,d*.132,.511,-.245,.268,.679,.061).rotation.x=.22;
+  box3(model,rim,d*.245,.514,-.246,.033,.673,.069).rotation.x=.22;
+  blob(model,dark,d*.276,.682,0,.158,.178,.17);
+  blob(model,plate,d*.278,.75,0,.196,.143,.198);
+  if(ids[3]>=0||s.coat){
+   blob(model,rim,d*.292,.785,0,.176,.12,.184);
+   blob(model,plate,d*.287,.804,.006,.172,.119,.17);
+   if(family(3)%3===2)cone(model,rim,d*.363,.888,0,.061,.162).rotation.z=-d*.27;
+  }
+  const limb=d<0?arm:model;
+  box3(limb,cuff,d*.336,.59,.076,.154,.24,.145).rotation.x=-.35;
+  blob(limb,glove,d*.367,.545,.159,.108,.114,.114);
+  if(ids[5]>=0){
+   post(limb,paint(5,0,2),d*.337,.602,.093,.119,.047);
+   box3(limb,glove,d*.445,.545,.132,.052,.186,.148);
+  }
+ }
+ post(model,plate,0,.593,0,.252,.435);
+ post(model,leather,0,.436,0,.266,.084);
+ box3(model,rim,0,.436,.258,.117,.083,.035);
+ post(model,cloth,0,.808,0,.237,.106);
+ for(const d of [-1,1])box3(model,rim,d*.09,.698,.229,.038,.236,.033).rotation.z=-d*.87;
+ if(ids[7]>=0){
+  const jewel=paint(7,0);
+  for(const d of [-1,1]){
+   box3(model,paint(7,0,2),0,.644,.269*d,.145,.145,.055).rotation.z=PI/4;
+   piece3(model,roundGeo,jewel,0,.644,.317*d,.086,.118,.074);
+  }
+ }
+ if(ids[6]>=0){
+  post(arm,paint(6,0),-.371,.537,.182,.125,.049).rotation.x=PI/2;
+  piece3(arm,roundGeo,paint(6,0,2),-.467,.552,.189,.065,.059,.057);
+ }
+ // Visor, cheek guards and five distinct crest silhouettes.
+ post(model,cap,0,1.029,0,.268,.308);
+ blob(model,cap,0,1.145,0,.274,.176,.274);
+ post(model,dark,0,1.039,0,.28,.088);
+ post(model,brass,0,1.098,0,.286,.035);
+ box3(model,brass,0,1.028,.27,.044,.255,.041);
+ for(const d of [-1,1]){
+  box3(model,0xf2ffff,d*.093,1.041,.264,.076,.022,.017).rotation.z=d*.11;
+  box3(model,cap,d*.145,.942,.205,.137,.144,.057).rotation.y=d*.49;
+ }
+ const helm=family(2);
+ if(helm<0||helm%5===0){
+  blob(model,crest,0,1.317,-.099,.091,.143,.236);
+  blob(model,helm<0?0xff4530:paint(2,0),0,1.32,-.276,.087,.105,.194).rotation.x=-.4;
+ }else if(helm%5===1){
+  for(const d of [-1,1])for(let j=0;j<3;j++)cone(model,j===1?crest:brass,d*(.25+.024*j),1.202+j*.044,-j*.069,.061,.263).rotation.z=-d*.581;
+ }else if(helm%5===2){
+  post(model,crest,0,1.179,0,.292,.086);
+  for(let i=0;i<7;i++)cone(model,brass,.231*Math.cos(i*.898),1.276,.231*Math.sin(i*.898),.073,.229);
+ }else if(helm%5===3){
+  cone(model,crest,0,1.288,0,.362,.406).rotation.x=-.28;
+  post(model,brass,0,1.129,0,.328,.046);
+ }else{
+  for(const d of [-1,1])cone(model,brass,d*.257,1.199,0,.1,.368).rotation.z=-d*.48;
+  box3(model,crest,0,1.286,0,.08,.132,.466);
+ }
+ // Scabbards, round shields and kites remain visible with ranged weapons equipped.
+ const shield=family(1);
+ if(shield>=0){
+  const disc=new T.Group(),r=paint(1,0,2),face=paint(1,0);
+  const stowed=blade>=3;
+  disc.position.set(stowed?0:.342,stowed?.552:.547,stowed?-.322:.286);
+  disc.rotation.y=stowed?PI:.218;
+  if(shield%3===0){
+   post(disc,r,0,0,0,.297,.082).rotation.x=PI/2;
+   post(disc,face,0,0,.051,.251,.04).rotation.x=PI/2;
+  }else{
+   const height=shield%3===1?.454:.541;
+   box3(disc,r,0,.031,0,.449,height,.085);
+   box3(disc,face,0,.031,.044,.393,height-.062,.039);
+   if(shield%3===1){
+    box3(disc,r,0,-.161,0,.316,.316,.085).rotation.z=PI/4;
+    box3(disc,face,0,-.142,.043,.274,.274,.041).rotation.z=PI/4;
+   }
+  }
+  box3(disc,r,0,0,.09,.051,.369,.046);
+  box3(disc,r,0,.05,.09,.278,.048,.043);
+  piece3(disc,roundGeo,paint(1,0,1),0,.048,.135,.092,.082,.066);
+  model.add(disc);
+ }
+ heldWeapon(arm,blade,steel,edge);
+ if(!blade){
+  box3(arm,0xfff6d9,-.416,.842,.275,.023,.714,.028).rotation.x=.26;
+  cone(arm,steel,-.39,1.232,.338,.071,.177).rotation.x=.26;
+ }
+ if(ids[0]>=0||s.blade){
+  piece3(arm,roundGeo,edge,-.39,.454,.167,.077,.091,.073);
+
+  if(blade===5)piece3(arm,roundGeo,paint(0,0,1),-.391,1.478,.321,.084,.11,.071);
+ }
+ if(rig){
+  rig.arm=new T.Group();rig.arm.position.set(-.3,.67,0);
+  arm.position.set(.3,-.67,0);rig.arm.add(arm);
+ }else model.add(arm);
+ return bake(model,false);
+}
+
+
+// A single reusable off-screen target avoids another WebGL context. Draw on demand.
+let gearTarget;
+function mountMirror(canvas,hero){
+ const stage=new T.Scene(),model=gearedPawn(hero);
+ const n=256,camera=new T.OrthographicCamera(-.814,.814,.97,-.97,.1,14);
+ const h=306,buffer=new Uint8Array(n*h*4),image=new ImageData(n,h);
+ const key=new T.DirectionalLight(0xffefd0,2.24),rim=new T.DirectionalLight(0x98d8ff,2);
+ key.position.set(-4,6,4);rim.position.set(3,4,-4);
+ stage.add(model,key,rim,new T.HemisphereLight(0xfff5e7,0xe4bdad,1.82));
+ camera.position.set(0,1.27,5);camera.lookAt(0,.788,0);
+ canvas.width=n;canvas.height=h;
+ const ctx=canvas.getContext('2d');
+ let angle=hrPage.pose??.29,frame=0,grip;
+ function draw(){
+  frame=0;
+  if(!canvas.isConnected||graphicsLost)return;
+  gearTarget??=new T.WebGLRenderTarget(n,h,{colorSpace:T.SRGBColorSpace,samples:2});
+  const prior=renderer.getRenderTarget(),alpha=renderer.getClearAlpha(),shadows=renderer.shadowMap.needsUpdate;
+  model.rotation.y=angle;
+  try{
+   renderer.shadowMap.needsUpdate=false;
+   renderer.setClearAlpha(0);renderer.setRenderTarget(gearTarget);
+   renderer.render(stage,camera);renderer.readRenderTargetPixels(gearTarget,0,0,n,h,buffer);
+   // Some Android WebViews return an empty first multisample resolve.
+   if(!buffer.some(v=>v)){
+    renderer.setRenderTarget(prior);gearTarget.dispose();
+    gearTarget=new T.WebGLRenderTarget(n,h,{colorSpace:T.SRGBColorSpace});
+    renderer.setRenderTarget(gearTarget);renderer.render(stage,camera);
+    renderer.readRenderTargetPixels(gearTarget,0,0,n,h,buffer);
+   }
+  }finally{
+   renderer.setRenderTarget(prior);renderer.setClearAlpha(alpha);renderer.shadowMap.needsUpdate=shadows;
+  }
+  for(let y=0;y<h;y++)image.data.set(buffer.subarray(y*n*4,(y+1)*n*4),(h-y-1)*n*4);
+  ctx.putImageData(image,0,0);
+ }
+ draw();
+ const surface=renderer.domElement;
+ surface.addEventListener('webglcontextrestored',draw);
+ const watcher=new MutationObserver(()=>{
+  if(canvas.isConnected)return;
+  watcher.disconnect();surface.removeEventListener('webglcontextrestored',draw);cancelAnimationFrame(frame);model.geometry.dispose();
+ });
+ watcher.observe(modal,{childList:true,subtree:true});
+ function pose(next){
+  angle=hrPage.pose=next;
+  if(!frame)frame=requestAnimationFrame(draw);
+ }
+ canvas.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||grip)return;
+  canvas.setPointerCapture(e.pointerId);
+  grip={id:e.pointerId,start:e.clientX,angle};
+ };
+ canvas.onpointermove=e=>{
+  if(grip?.id===e.pointerId)pose(grip.angle+(e.clientX-grip.start)*.025);
+ };
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(grip?.id===e.pointerId)grip=null};
+ canvas.onkeydown=e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();pose(angle+(e.key==='ArrowLeft'?-1:1)*.32);
+ };
+}
+function gearBase(s,slot){
+ if(slot!==0&&slot!==3)return;
+ const sword=slot===0,level=sword?s.blade:s.coat;
+ if(!level)return;
+ return {id:sword?-2:-3,slot,level,weapon:sword?0:null,tier:Math.min(4,Math.floor(level/3)),
+  name:(sword?'Steel sword':'Chain mail')+' '+level};
+}
+function gearWardrobe(worn,h,kit){
+ const pieces=h.bag.map(v=>heroCatalog[v.id]);
+ for(const i of [0,3]){
+  const p=gearBase(state,i);if(p)pieces.push(p);
+ }
+ const tips=pieces.length?'Drag to equip · Tap to compare':'Win an expedition for your first weapon';
+ const rack=pieces.map(p=>{
+  const on=kit.wear[p.slot]===(p.level?-1:p.id);
+  const mark=p.level?'Lv '+p.level:hrRoman[p.tier];
+  return '<button type="button" data-gear="'+p.id+'" aria-label="'+p.name+' · '+heroSlots[p.slot]+(on?' worn':'')+'" class="gearTile'+(on?' worn':'')+'">'+
+   heroToken(p,p.slot)+'<b>'+(on?'✓':mark)+'</b></button>';
+ }).join('');
+ return '<div class="gearDesk"><div class="hrSlots gearStage">'+
+  '<div class="gearGlass"><canvas id="wearModel" tabindex="0" aria-label="Rotate your hero by dragging or using arrow keys"></canvas><span aria-hidden="true"><svg viewBox="0 0 60 12"><path d="M1 2Q30 18 59 2M7 1L1 2L4 8M53 1L59 2L56 8" stroke="#ffdc8b" stroke-width="1.7" fill="none"/></svg></span></div>'+
+  worn+'</div><div class="gearBench">'+
+  (pieces.length?'<div class="gearNote" role="status">'+tips+'</div><div class="gearTray">'+
+   '<button aria-label="Previous gear" type="button">‹</button><div class="gearRack">'+rack+'</div><button aria-label="Next gear" type="button">›</button></div>':'')+
+  '</div></div>';
+}
+function mountGear(){
+ const canvas=$('wearModel');
+ mountMirror(canvas,state);
+ // Chromium may drop the next synthetic click after a flick. Commit stationary
+ // touches once, only when the finger lifts inside the original control.
+ const book=canvas.closest('.hrBook');
+ let finger;
+ book.addEventListener('touchstart',e=>{
+  const b=e.target.closest('button'),t=e.touches[0];
+  finger=e.touches.length===1&&b?{b,x:t.clientX,y:t.clientY}:null;
+ },{passive:true});
+ book.addEventListener('touchend',e=>{
+  const end=e.changedTouches[0],start=finger;finger=null;
+  if(!start||!end||e.defaultPrevented||!e.cancelable||e.touches.length||start.b.disabled)return;
+  if(Math.hypot(start.x-end.clientX,start.y-end.clientY)>6||!start.b.contains(document.elementFromPoint(end.clientX,end.clientY)))return;
+  e.preventDefault();start.b.click();
+ },{passive:false});
+ const rack=modal.querySelector('.gearRack');
+ if(!rack)return;
+ const tray=rack.parentElement,desk=tray.closest('.gearDesk'),note=desk.querySelector('.gearNote');
+ const hint=note.textContent,slots=Array.from(desk.querySelectorAll('.hrSlot'));
+ const previous=tray.firstElementChild,next=tray.lastElementChild;
+ function arrows(){
+  previous.disabled=rack.scrollLeft<2;
+  next.disabled=rack.scrollLeft+rack.clientWidth>=rack.scrollWidth-2;
+  hrPage.offset=rack.scrollLeft;
+ }
+ function slide(dir){rack.scrollLeft+=dir*Math.max(1,Math.floor(rack.clientWidth/54))*54;arrows()}
+ previous.onclick=()=>slide(-1);next.onclick=()=>slide(1);
+ rack.onscroll=arrows;
+ rack.scrollLeft=hrPage.offset||0;
+ arrows();
+ const observer=new ResizeObserver(arrows);
+ observer.observe(rack);
+ const lifetime=new MutationObserver(()=>{
+  if(rack.isConnected)return;
+  lifetime.disconnect();observer.disconnect();if(grip)clearDrag();
+ });
+ lifetime.observe(modal,{childList:true,subtree:true});
+ const subject=id=>id<0?gearBase(state,id===-2?0:3):heroCatalog[id];
+ function commit(p){
+  const city=state,wear=heroKit(city)?.wear;
+  if(city.journey||!wear||!rack.isConnected||modal.hidden)return;
+  const old=wear[p.slot],id=p.level?-1:p.id;
+  if(id===old){note.textContent='Worn · '+p.name;return}
+  if(!heroChange(city,'equip',p.level?old:id))return;
+  const scroll=modal.firstElementChild.scrollTop;
+  hrPage.offset=rack.scrollLeft;
+  save();screen();heroPanel();
+  modal.firstElementChild.scrollTop=scroll;
+  modal.querySelector('.gearNote').textContent='Equipped · '+p.name;
+ }
+ let grip=null,skipTap=false;
+ function clearDrag(){
+  if(!grip)return;
+  grip.ghost?.remove();grip.el.classList.remove('held');
+  slots[grip.p.slot].classList.remove('gearMatch','gearOver');
+  desk.classList.remove('gearOver');grip=null;
+ }
+ rack.onpointerdown=e=>{
+  const el=e.target.closest('[data-gear]');
+  if(grip||!el||e.button!==0||!e.isPrimary)return;
+  skipTap=false;
+  const p=subject(+el.dataset.gear);
+  if(!p)return;
+  el.setPointerCapture(e.pointerId);
+  grip={x:e.clientX,y:e.clientY,id:e.pointerId,offset:rack.scrollLeft,p,el};
+  note.textContent=p.name+' · '+heroSlots[p.slot];
+  slots[p.slot].classList.add('gearMatch');
+ };
+ const target=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.gearGlass,.hrSlot');
+ rack.onpointermove=e=>{
+  if(grip?.id!==e.pointerId)return;
+  const dx=e.clientX-grip.x,dy=e.clientY-grip.y;
+  if(!grip.mode&&Math.hypot(dx,dy)>6){
+   skipTap=true;
+   grip.mode=Math.abs(dx)>Math.abs(dy)*1.6&&rack.scrollWidth>rack.clientWidth?'scroll':'wear';
+  }
+  if(!grip.mode)return;
+  if(grip.mode==='scroll'&&Math.abs(dy)<28&&!target(e)){rack.scrollLeft=grip.offset-dx;return}
+  grip.mode='wear';
+  if(!grip.ghost){
+   const ghost=grip.ghost=document.createElement('div');
+   ghost.className='gearGhost';ghost.innerHTML=heroToken(grip.p,grip.p.slot);
+   modal.append(ghost);grip.el.classList.add('held');
+  }
+  grip.ghost.style.transform='translate('+(e.clientX-26)+'px,'+(e.clientY-53)+'px)';
+  const drop=target(e);
+  slots[grip.p.slot].classList.toggle('gearOver',drop===slots[grip.p.slot]);
+  desk.classList.toggle('gearOver',drop?.classList.contains('gearGlass')||false);
+ };
+ rack.onpointerup=rack.onpointercancel=rack.onlostpointercapture=e=>{
+  if(grip?.id!==e.pointerId)return;
+  const {p,mode}=grip,drop=e.type==='pointerup'&&mode==='wear'?target(e):null;
+  clearDrag();note.textContent=hint;
+  if(!drop)return;
+  if(drop===slots[p.slot]||drop.classList.contains('gearGlass'))commit(p);
+  else note.textContent='Use '+heroSlots[p.slot]+' · '+p.name;
+ };
+ rack.addEventListener('touchend',e=>{if(skipTap&&e.cancelable)e.preventDefault()},{passive:false});
+ rack.onclick=e=>{
+  const el=e.target.closest('[data-gear]');
+  if(!el||skipTap&&e.detail)return;
+  const p=subject(+el.dataset.gear);
+  if(!p)return;
+  if(p.level){
+   note.textContent=p.name+' · All kits +'+(p.slot?18:6)*p.level+(p.slot?' HP':' ATK');
+   return;
+  }
+  hrPage.offset=rack.scrollLeft;hrPage.origin='home';heroInspect(p.id);
+ };
+}
+

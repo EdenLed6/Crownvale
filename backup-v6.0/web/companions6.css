@@ -1,0 +1,31 @@
+.folio .book5 .house6{background:linear-gradient(150deg,#142e38,#282237);border:1px solid #d4ae60;border-radius:12px;color:#ffebbb;padding:4px 7px;margin:4px 0 8px;line-height:1.2}
+.folio .book5 .house6 summary,.folio .book5 .house6 h3,.folio .book5 .house6 p{color:#ffebbb}
+.folio .book5 .house6 p{font:700 14px/1.28 Nunito,sans-serif}
+.folio .book5 .house6[open]>summary:after{content:'−'}
+.folio .house6 section{padding:0;background:none;margin:0}
+.folio .book5 .house6 button{display:flex;flex-direction:column;min-height:46px;gap:2px;background:#43344a;color:#ffeab4;border-color:#9e825b;line-height:1.2}
+.folio .book5 .house6 small{color:#fff0cf;font-size:13px}
+.folio .book5 .house6 button[aria-pressed=true]{background:#225b52;border-color:#fff5ad;opacity:1}
+.folio .house6 .names6,.folio .house6 .tools6,.folio .house6 .grid6{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.folio .house6 .tools6{grid-template-columns:1fr 1fr}.folio .house6 .grid6{grid-template-columns:repeat(4,minmax(0,1fr));margin:7px 0}
+.folio .book5 .house6 .grid6 button,.folio .book5 .house6 .names6 button{margin:0;min-width:0;padding:1px}
+.folio .book5 .house6 .grid6 button{font-size:20px}.folio .book5 .house6 .sceneGame6 button{filter:none;border:none;background:transparent;opacity:1}
+.folio .book5 .house6 .tile6 svg{display:block;max-width:84%}.folio .book5 .house6 .tile6{height:46px;display:grid;align-items:center;justify-items:center;border-radius:7px;font-size:24px;font-family:Arial,sans-serif;background:#386557;color:#fff2be;line-height:1;width:100%;min-height:46px}
+.folio .house6 .tile6.hot{background:#a73f2c;color:white}.folio .house6 .tile6.fire{background:#892416;color:#ffce5d}
+.folio .house6 .tile6.stone{background:#33374e;color:#969fbc}.folio .house6 .tile6.water,.folio .house6 .tile6.wave,.folio .house6 .tile6.boat{background:#215378;color:#97e6ff}
+.folio .house6 .tile6.flag{background:#852e36;color:#ffdeb7}.folio .house6 .tile6.lit,.folio .house6 .tile6.beacon,.folio .house6 .tile6.beam{background:#c79141;color:#291530}
+.folio .house6 .tile6.land{border:1px solid #72a792}.folio .house6 .tile6.person,.folio .house6 .tile6.pier{background:#764870;color:#ffe8a9}
+.folio .book5 .house6 .won6,.folio .house6 .trust6{display:block;text-align:center;background:#1b514c;color:#ffe8b6;margin:7px 0;padding:7px;border-radius:7px}
+.folio .house6 .stage6{position:relative;overflow:hidden;border:1px solid #ba9251;border-radius:9px}
+.folio .house6 .stage6 svg{display:block;width:100%;height:auto}
+.folio .house6 .stage6>div{position:absolute;width:20%;min-width:46px;max-width:64px;transform:translate(-50%,-50%)}
+.folio .book5 .house6 .stage6 button{min-height:44px;aspect-ratio:1;border-radius:50%;padding:0;background:#2c29353d;border:1px dashed #fff0b788;margin:0}
+.folio .book5 .house6 .stage6 button[aria-pressed=true]{border:2px solid #ffe394;background:#1b3535;box-shadow:0 0 9px #ffe395}
+.folio .book5 .house6 button:focus-visible{outline:3px solid #ffdd82;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){
+ .stage6 .turn6{animation:houseWheel6 36s linear infinite}.stage6 .wake6{animation:houseWake6 2s ease-in-out infinite alternate}
+ .stage6 button[aria-pressed=true],.house6 .tile6.beacon,.house6 .tile6.boat,.house6 .won6{animation:houseRise6 .27s ease-out}
+}
+@keyframes houseWheel6{to{transform:rotate(360deg)}}@keyframes houseWake6{to{transform:translateX(13px)}}
+@keyframes houseRise6{from{opacity:.4;transform:translateY(4px)}}
+

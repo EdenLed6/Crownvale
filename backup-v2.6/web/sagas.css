@@ -1,0 +1,102 @@
+.sagaHero{isolation:isolate;position:relative;overflow:hidden;min-height:108px;display:flex;align-items:center;border:1px solid #b28655;border-radius:12px;margin:8px 0 14px;background:linear-gradient(155deg,#1d2035,var(--saga-sky) 58%,#f7c67b)}
+.sagaHero svg,.sagaHero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sagaHero:after{content:"";background:linear-gradient(90deg,#111225de 0%,#11122588 46%,transparent 87%)}
+.sagaHero div{padding:12px;max-width:84%;text-shadow:0 2px 2px #231828}
+.sagaHero small{color:#9cebd9;display:block;font-size:12px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
+.sagaHero strong{display:block;color:#fff0bd;font:700 clamp(18px,5.3vw,24px) Cinzel;margin:4px 0}
+.sagaHero span{color:#ffefda;font:15px Nunito}
+.sagaChain,.sagaGrid,.sagaTabs,.sagaMap{display:grid;gap:7px}
+.sagaChain{grid-template-columns:repeat(8,1fr)}
+.sagaChain b,.sagaRoute b{border:1px solid #927054;border-radius:50%;color:#d4b995;background:#23172a;display:grid;place-items:center;font:14px Nunito;aspect-ratio:1}
+.sagaChain .done{background:#17413f;color:#9aeecf;border-color:#5fb99f}
+.sagaChain .now{background:#5a3321;color:#ffdc75;border-color:#ffe38b}
+.card .sagaText{line-height:1.42;font-size:15px;color:#fae7d6;margin:10px 0}
+.card .sagaLead{display:block;color:#9ee6d7;margin-top:10px}
+.sagaGrid,.sagaTabs{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.sagaTile,.sagaTab{border-radius:9px;border:1px solid #856457;background:#231a29;padding:10px 7px;min-height:48px}
+.sagaTile{text-align:left;display:flex;align-items:center;gap:6px}
+.sagaTile i{width:29px;height:29px;flex-shrink:0}
+.sagaTile span{font:16px Nunito;color:#ffe5ac}
+.sagaTile small{font-size:13px;display:block}
+.sagaTile.needed,.sagaTab.selected{background:#193836;border-color:#bbaf74}
+.sagaTile.needed small{color:#adfbe8}
+.sagaRoute{margin:10px 0;padding:6px 9px;background:#261b2a;border-radius:9px}
+.sagaRoute div,.sagaFavor{display:flex;align-items:center;gap:9px;padding:5px}
+.sagaRoute b{width:25px;color:#ffd47f}
+.sagaFavor{justify-content:space-between;padding:9px;border-bottom:1px solid #896953}
+.sagaMap{grid-template:repeat(5,48px)/repeat(5,minmax(44px,1fr));margin:14px 0;gap:8px}
+.sagaMap>div{position:relative}
+.sagaMap .cell{position:relative;font:21px Nunito}
+.sagaMap .known:disabled{opacity:1;filter:none}
+.sagaMap span{position:absolute;background:#b69154;width:9px;height:9px}
+.sagaMap .linkE{top:42%;right:-9px}.sagaMap .linkW{top:42%;left:-9px}
+.sagaMap .linkN{top:-9px;left:calc(50% - 4px)}.sagaMap .linkS{bottom:-9px;left:calc(50% - 4px)}
+@media(prefers-reduced-motion:no-preference){.sagaHero svg{animation:dawnIn .52s ease-out}.sagaChain .now{animation:pzBreathe 1.6s infinite alternate}}
+@keyframes dawnIn{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+@media(max-width:360px){.sagaTile i{display:none}.sagaChain{gap:4px}.sagaMap{gap:5px}}
+.sagaSheet .sagaHero{min-height:83px;margin:0 0 10px}
+.sagaSheet .sagaHero div{padding:9px 12px}
+.sagaSheet .sagaHero small{font-size:11px}
+.sagaSheet .sagaHero strong{line-height:1.15}
+.sagaSheet .sagaHero span{font-weight:bold;font-size:14px;display:block;line-height:1.25}
+.sagaSheet .sagaTile{min-width:0;min-height:50px;width:100%;display:flex;align-items:center}
+.sagaSheet .sagaTile>span{min-width:0;overflow-wrap:anywhere;line-height:1.15}
+.sagaSheet .sagaTile i,.sagaSheet .sagaMap i{width:28px;height:28px;display:inline-flex;flex-shrink:0}
+.sagaSheet .sagaTile span b{font-size:15px}
+.sagaSheet .sagaTile small{margin-top:3px;line-height:1.2}
+.sagaSheet .sagaTile+.sagaTile{margin-top:5px}
+.sagaSheet .sagaGrid .sagaTile{margin-top:0}
+.sagaSheet .sagaGrid{margin:9px 0}
+.sagaSheet .sagaMap .cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:0}
+.sagaMap .charted{background:#242d42;border-color:#6aa6be;border-style:dashed}
+.sagaMap .charted:disabled{opacity:.8;filter:none}
+.sagaNext .sagaTile{margin:12px 0;border-color:#dfb459;padding:10px 14px;box-shadow:inset 0 2px 4px #fdf2bb22}
+.sagaNext .sagaTile:after{content:"›";margin-left:auto;font:26px Georgia;color:#ffdf96}
+.sagaNext .sagaTile i{width:36px;height:36px}
+.sagaBar{display:flex;align-items:stretch;gap:6px;justify-content:space-around;padding:8px 0 0;margin-top:9px;border-top:1px solid #725047}
+.sagaBar button,.sagaNote summary{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;font:14px Nunito;color:#ffe9b7}
+.sagaBar button i,.sagaNote i,.sagaLegend i{width:24px;height:24px;flex-shrink:0;display:inline-flex}
+.sagaSheet .sagaTab{font:14px Nunito;min-height:48px;padding:7px 3px}
+.sagaSheet .sagaTile:active,.sagaSheet .sagaTab:active{background:#513742}
+.sagaNote{margin:8px 0;color:#ebdac4;border-block:1px solid #815b4d}
+.sagaNote summary{justify-content:flex-start;cursor:pointer;list-style:none;text-align:left;padding:2px 5px}
+.sagaNote summary::-webkit-details-marker{display:none}
+.sagaNote summary:after{content:"+";margin-left:auto;font-size:20px}
+.sagaNote[open] summary:after{content:"-"}
+.sagaNote>div{padding:3px 5px 10px;font:15px/1.35 Nunito;text-align:left}
+.sagaRows{margin:8px 0}
+.sagaSheet .sagaRows .sagaTile{margin:0;border:0;border-bottom:1px solid #87543d88;border-radius:0;padding-block:6px;background:transparent}
+.sagaRows .sagaTile span{display:flex;text-align:left;gap:8px;align-items:center;justify-content:space-between;flex:1}
+.sagaRows .sagaTile small{text-align:right;flex-shrink:0;max-width:50%;color:#cddfb7}
+.sagaStatus{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:15px;color:#ffdfa3}
+.sagaStatus span{color:#b8efde}
+.sagaSequence{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;margin:12px 0}
+.sagaSequence div{display:flex;gap:3px;flex-direction:column;color:#fce7be;align-items:center;font:13px Nunito;min-width:0}
+.sagaSequence i{display:inline-flex;width:31px;height:31px}
+.sagaSequence div+div{padding-left:10px;border-left:1px solid #915831}
+.sagaSheet .sgTactics .sagaTile{text-align:left;align-items:flex-start;padding:8px}
+.sagaSheet .sgTactics .sagaTile i{width:22px;height:22px}
+.sagaSheet .sgTactics small{font-size:13px}
+.sagaLegend{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.sagaLegend div{display:flex;align-items:center;gap:7px}
+@media(max-width:355px){
+ .sagaSheet .sagaTile i{width:22px;height:22px}
+ .sagaSheet .sagaBar i{width:17px;height:17px}
+ .sagaSheet .sagaBar .sagaTab{font-size:13px}
+ .sagaSequence{gap:7px}.sagaSequence div+div{padding-left:7px}
+ .sagaSheet .sagaGrid .sagaTile b{font-size:14px}
+ .sagaSheet .sgTactics .sagaTile{display:block}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .sagaSheet .sagaHero{min-height:54px}
+ .sagaSheet .sagaHero div{display:flex;align-items:center;gap:9px}
+ .sagaSheet .sagaHero small{display:none}
+ .sagaSheet .sagaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sagaSheet .sagaChain{max-width:300px;margin-inline:auto}
+}
+#pins .sagaPlate{display:grid;place-items:center;transform:translate(-50%,-45%);width:44px;height:44px;background:radial-gradient(#294653,#12232e);border:2px solid #72d8dc;box-shadow:0 0 0 3px #161322,0 0 20px #79eff144;color:#b1ffff;font:700 28px/1 Georgia;text-shadow:0 2px 3px #111}
+#pins .sagaPlate[hidden]{display:none}
+#pins .sagaPlate:after{content:none}
+#pins .sagaPlate.sagaStart{color:#ffe5a3;border-color:#ffca5e;background:radial-gradient(#8e5922,#3a2020);box-shadow:0 0 0 3px #1a1b26,0 0 24px #ffd562}
+@media(prefers-reduced-motion:no-preference){#pins .sagaStart{animation:sgGlow 1s infinite alternate}}
+@keyframes sgGlow{to{box-shadow:0 0 0 4px #584022,0 0 30px #ffcc4c;filter:brightness(1.3)}}

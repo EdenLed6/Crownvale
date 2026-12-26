@@ -1,0 +1,29 @@
+.dais5{margin:8px 0;border:1px solid #a78454;background:radial-gradient(circle at 48% 22%,#304250,#17212c 75%);border-radius:12px;color:#ffe6b6;text-shadow:none;font:700 14px/1.25 Nunito,sans-serif;overflow:hidden}
+.dais5:not([open])>.council5{display:none}
+.dais5 summary{font:800 15px/1.25 Nunito;padding:11px 9px;min-height:46px;cursor:pointer}
+.dais5 i,.dais5 .goods42 i{display:inline-grid;vertical-align:middle;place-items:center;width:22px;height:22px;flex:none;margin:0 3px 0 0}
+.dais5 i svg{height:100%;width:100%}
+.council5{padding:0 8px 9px}
+.council5 .realmChart5{width:100%;display:block;max-height:167px;overflow:visible;margin:4px 0 8px;font:800 13px/1 Nunito}
+.council5 :is(.tabs5,.courts5,.pair5,.needs5){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
+.council5 .courts5{grid-template-columns:repeat(3,minmax(0,1fr))}
+.council5 .needs5{grid-template-columns:repeat(4,minmax(0,1fr))}
+.council5 .needs5 button{text-align:center;padding:4px 1px;border:1px solid #664e48;background:#2b2431}
+.council5 .needs5 button.served5{background:#262f39;color:#948e7f;border-color:#43414b}
+.council5 .needs5 button.active5{border:1px solid #ffe191;border-radius:9px;background:#244849}
+.council5 button{display:block;min-height:44px;width:100%;min-width:0;font:800 15px/1.17 Nunito;white-space:normal;overflow-wrap:anywhere;text-shadow:none;border:1px solid #926933;background:#34253a;color:#fff0ca;border-radius:9px;padding:5px 3px}
+.council5 .courts5 button{background:#1f1928}
+.council5 button.hot5,.council5 button.active5{background:linear-gradient(#2e6557,#143f3c);color:#fff7c6;border-color:#f2cd86}
+.council5 button.active5{background:#201e25;box-shadow:inset 0 0 0 1px #ffde85}
+.council5 button:disabled{opacity:1;background:#232734;color:#c4c1b7;border-color:#4b4651}
+.council5 :is(.season5,.report5,.loyal5){display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 1px}
+.council5 .loyal5 .meter{flex:1;min-width:50px}
+.council5 small,.council5 .season5 small,.council5 button small{display:block;font:700 13px/1.23 Nunito;color:#f0e4cc;text-transform:none;letter-spacing:normal;white-space:normal}
+.council5 .season5{color:#88efcf}
+.council5 article,.council5 .dispatch5{padding:7px 9px;border-radius:8px;background:#272637;box-shadow:none}
+.council5 .dispatch5{background:#124c42;color:#c0ffe6;font-size:14px;text-align:center}
+.council5 article p{font:700 14px/1.28 Nunito;color:#fff5d1;margin:4px auto}
+.council5 button .goods42{white-space:nowrap;font-size:14px}
+.council5 .fort5{margin-top:6px}
+.council5 button:focus-visible,.dais5 summary:focus-visible{outline:3px solid #fce490;outline-offset:-2px}
+@media(max-width:360px){.council5 button{font-size:14px}.council5 .needs5{grid-template-columns:repeat(2,minmax(0,1fr))}.council5 :is(.tabs5,.courts5,.pair5){gap:4px}.council5 .goods42 i{width:17px;height:17px}}

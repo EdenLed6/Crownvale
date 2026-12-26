@@ -1,0 +1,26 @@
+.jobRow41{display:flex;align-items:stretch;gap:5px;margin:6px 0}
+.jobRow41 .trackChoice{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
+.jobRow41 .pin41,.send41{border:1px solid #815726;border-radius:9px;background:#f3dfaf;color:#583319;text-shadow:none}
+.jobRow41 .pin41{width:44px;min-height:44px;font:700 22px Nunito}
+.jobRow41 .pin41[aria-pressed=true]{color:#fff2bf;background:#1b594c}
+.jobRow41 .pin41:disabled{opacity:.48}
+.board41{margin:10px 0;padding:0 8px 4px;border:1px solid #976632;border-radius:12px;background:#eed5a0;color:#44281a;text-align:left}
+.board41 summary{font:800 15px/1.2 Nunito;min-height:44px;align-content:center;padding:10px 0;color:#45270e}
+.rule41{font:700 13px/1.25 Nunito;color:#5b3c29;padding:0 0 6px}
+.step41{display:flex;justify-content:space-between;border-top:1px solid #79542a66;padding-top:6px;font:800 13px Nunito}
+.step41 span{color:#1a5b42}
+.send41{width:100%;margin:3px 0 8px;min-height:44px;background:#195147;color:#fff0c9;font:800 15px Nunito}
+.sagaSheet .jobRow41 .trackChoice{min-height:62px;gap:7px;text-align:left;color:#44281a;background:#fff2cb8a;text-shadow:none;padding:6px;border:1px solid #976632;border-radius:10px}
+.sagaSheet .jobRow41 .trackChoice[aria-pressed=true]{background:#195147;color:#fff0c9}
+.sagaSheet .jobRow41 .trackChoice:disabled{opacity:.8}
+.board41 .jobRow41 .trackChoice{margin:0;gap:5px}
+.board41 .jobRow41 .trackChoice i{width:27px;height:27px}
+.board41 .jobRow41 .trackChoice b{padding:3px}
+@media(max-width:360px){.jobRow41 .trackChoice{display:grid;grid-template-columns:auto 1fr;gap:0 6px!important}.jobRow41 .trackChoice b{grid-column:2;text-align:left;width:fit-content;margin-top:4px}}
+
+.pinStrip41{display:flex;gap:4px;margin:4px 0 8px}
+.pinStrip41 button{background:#20544d;min-height:44px;border-radius:8px;color:#fff3cc;gap:6px;padding:5px 7px;font:700 13px Nunito;text-align:left;flex:1;min-width:0}
+.pinStrip41 button i{width:24px;height:24px}
+.pinStrip41 span{flex:1;overflow-wrap:anywhere}
+.receipt41{font:800 13px Nunito;padding:4px 7px;margin-bottom:8px;color:#f6edcc;background:#1d544d;border-radius:6px}
+

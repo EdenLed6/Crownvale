@@ -1,0 +1,18 @@
+.roamSteps,.roamKey,.roamOffer,.roamSteps span,.roamCard strong{display:flex;align-items:center;justify-content:center}
+.roamSteps{justify-content:space-around;color:#ffe6a9;gap:3px;padding:10px 3px;font-size:14px}
+.roamSteps span{flex:1;flex-direction:column;gap:4px;text-align:center}
+.roamSteps b{font:24px Georgia;color:#b99353}
+.roamPaw{width:29px;height:29px;fill:#ffd275;filter:drop-shadow(0 2px #753f21)}
+.roamOffer{margin-top:5px;gap:5px;color:var(--gold);justify-content:flex-start;font-size:14px}
+.roamOffer .roamPaw{width:19px;height:19px}
+.roamCard{background:linear-gradient(138deg,#143c39,#18282e);padding:8px 10px 11px;border:1px solid #769779;border-radius:12px;text-align:center;margin-top:10px;color:#ffe594}
+.roamCard .cta{font-size:15px;min-height:48px}
+.roamCard .cta i,.roamCard strong i{width:25px;height:25px}
+.roamCard strong{gap:6px;font-size:16px}
+.roamCard small{display:block;color:#c2e6d3;margin:4px 0}
+.roamCard .roamSteps{padding-bottom:0}
+.roamTale summary{padding:14px 0;color:#ffd275;min-height:48px}
+.roamKey{gap:6px;font-size:14px;margin-bottom:8px;color:#fff}
+.roamKey b:nth-child(2){color:#ffe28a}.roamKey b:last-child{color:#fa6462}
+@media(max-width:350px){.roamSteps,.roamCard .cta,.roamOffer{font-size:13px}.roamCard strong{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.fieldTag .roamPaw{animation:trailPulse 1.5s ease-in-out infinite alternate}@keyframes trailPulse{from{transform:scale(.9)}to{transform:scale(1.12)}}}

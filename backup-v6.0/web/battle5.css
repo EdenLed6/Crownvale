@@ -1,0 +1,37 @@
+#hud button.tactics5{position:absolute;left:var(--left);bottom:calc(var(--bottom) + 195px);display:grid;place-items:center;width:67px;height:46px;padding:1px 0 3px;border:1px solid #e4c27b;border-radius:14px;color:#ffe6a0;background:linear-gradient(#49425a,#201a2e);font:bold 13px/1 Nunito}
+#hud button.tactics5 b{font:900 17px/1 Georgia}
+html.left43 #hud button.tactics5{left:auto;right:var(--right)}
+@media(max-width:370px){#hud button.tactics5{bottom:calc(var(--bottom) + 167px)}}
+@media(orientation:landscape) and (max-height:550px){#hud button.tactics5{bottom:calc(var(--bottom) + 169px)}}
+.orders5{padding:8px 0 0;font:bold 14px/1.2 Nunito}
+.pause5,.aim5{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:10px}
+.pause5 span{letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.aim5 button{flex:1;min-width:0;min-height:48px;padding:5px;background:#e8c897;color:#392222;font:800 14px/1.15 Nunito}
+.aim5 b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.aim5 button.chosen5{background:#64312e;color:#ffe6ae}
+.options5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.options5 button.order5{display:grid;grid-template-columns:25px auto auto;gap:4px 3px;align-items:center;min-height:66px;padding:6px;border:1px solid #cd9c5c;color:#ffebba;background:linear-gradient(#3c5262,#1c2938);border-radius:13px;text-align:left;font:800 15px/1.15 Nunito}
+.order5 i,.order5 svg{width:23px;height:23px}
+.order5 i.steed5{font:24px/1 Georgia;text-align:center}
+.order5 b{color:#99ebe7;text-align:right;font-size:13px}
+.order5 small{grid-column:1/-1;color:#fff1d9;font:700 12px/1.1 Nunito}
+.options5 button.order5:disabled{opacity:.78;filter:grayscale(1)}
+.hint5,.foe5{text-align:center;padding:7px 0;font-size:13px}
+@media(max-width:350px){.options5 button.order5{font-size:13px;padding:5px}}
+
+.enemy[data-mark5]::after{content:attr(data-mark5);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#153f49e6;border:1px solid #76d2d8;border-radius:7px;color:#f5fdff;padding:2px 5px;white-space:nowrap;pointer-events:none;font:bold 12px/1 Nunito}
+.enemy[data-mark5="Rally!"]::after,.enemy[data-mark5="Linked"]::after{background:#641f22eb;border-color:#ffb083}
+
+.aim5 button{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:2px}
+.aim5 small{white-space:nowrap}
+#pins .enemy{overflow:visible}
+@media(max-height:520px){
+ .orders5{padding-top:2px}
+ .orders5 .pause5,.orders5 .aim5{margin-bottom:4px}
+ .options5 button.order5{min-height:53px;gap:2px 3px;padding-block:3px}
+ .orders5 .hint5,.orders5 .foe5{padding:4px 0}
+}
+@media(orientation:landscape) and (max-height:282px){
+ #hud button.tactics5{bottom:calc(var(--bottom) + 115px);left:calc(var(--left) + 132px)}
+ html.left43 #hud button.tactics5{left:auto;right:calc(var(--right) + 132px)}
+}

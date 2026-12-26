@@ -1,0 +1,48 @@
+/* The top edge holds navigation. Thumb controls stay at the bottom. */
+#hud:has(.autoGather){--chart:min(25vw,100px)}
+#hud button.radar{left:auto;right:var(--right);top:var(--top);width:var(--chart);height:var(--chart);padding:0;isolation:isolate}
+#hud .exitRun{right:calc(var(--right) + var(--chart) + 9px);min-height:45px;height:45px;font-size:13px;padding:0 9px}
+#hud .hp{height:45px;max-width:calc(100% - var(--chart) - var(--left) - var(--right) - 91px);padding:5px 9px;gap:5px}
+#hud .hp span{min-width:62px;width:91px}
+#hud .area{top:calc(var(--top) + 52px);max-width:calc(100% - var(--left) - var(--right) - var(--chart) - 10px);padding:6px 9px;gap:6px;left:var(--left);transform:none}
+#hud .area>i,#hud .area>b{display:none}
+#hud .area strong,#hud .area span{display:block;font-size:13px;line-height:1.2}
+#hud .area span{margin-top:2px}
+#hud .autoGather{position:absolute;left:var(--left);bottom:calc(var(--bottom) + 142px);height:46px;min-width:96px;border-radius:23px;padding:0 9px;gap:4px;font:bold 14px Nunito;color:#ffe3a0}
+.autoGather i{width:27px;height:27px}
+.autoGather:after{content:"";border-radius:50%;width:9px;height:9px;border:1px solid #f0ca77;background:#211a21}
+.autoGather.active{background:linear-gradient(#216f63,#122d30);border-color:#98e9a2}
+.autoGather.active:after{background:#a0ffaf;box-shadow:0 0 9px #8bffbe}
+#hud .strike[data-mode="search"],#hud .strike[data-mode="scout"]{font:bold 14px Nunito}
+@media(max-width:370px){
+ #hud .autoGather{bottom:calc(var(--bottom) + 113px);min-width:90px}
+ #hud .hp{font-size:13px;padding-inline:5px}
+ #hud .hp i{width:23px;height:23px}
+ #hud .exitRun{font-size:12px;padding-inline:6px}
+ #hud .area strong,#hud .area span{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #hud:has(.autoGather){--chart:clamp(56px,18vh,80px)}
+ #hud .area{top:var(--top);left:calc(var(--left) + 157px);max-width:calc(100% - var(--left) - var(--right) - var(--chart) - 260px);min-height:44px}
+ #hud .area strong,#hud .area span{font-size:12px}
+ #hud .hp{width:147px}
+ #hud .autoGather{bottom:calc(var(--bottom) + 115px)}
+ #hud .hrBattle{bottom:auto;top:calc(var(--top) + var(--chart) + 7px)}
+}
+@media(orientation:landscape) and (max-height:380px){
+ #hud .actions{transform:scale(.83);transform-origin:bottom right}
+ #hud .hrBattle>div+div{display:grid;grid-template-columns:repeat(2,49px);gap:2px}
+ #hud .hrBattle{padding:2px}
+ #hud .hrMeter{height:4px;margin:0 auto 2px}
+ #hud .hrArt{width:49px;height:clamp(39px,12.5vh,47px)}
+ #hud .hrArt i{width:24px;height:24px}
+}
+@media(orientation:landscape) and (max-height:310px){
+ #hud .hrBattle{top:calc(var(--top) + 49px);right:calc(var(--right) + 65px)}
+ #hud .exitRun{min-height:41px;height:41px}
+ #hud .area{left:calc(var(--left) + 147px);padding:3px 5px;max-width:calc(100% - var(--left) - var(--right) - 318px)}
+ #hud .hp{width:138px}
+ #hud .area strong,#hud .area span{line-height:1;margin-top:0}
+}
+#hud .autoGather span{font-size:12px;line-height:1.05}
+#hud .autoGather.active span{color:#caffcd}

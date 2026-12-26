@@ -1,0 +1,76 @@
+#hud .profile>i.knight.gearFace{background:transparent;display:flex;align-items:center;justify-content:center}
+#hud .gearFace svg{width:100%;height:100%}
+.card:has(.gearDesk)>header{margin-bottom:6px}
+.gearDesk{margin:4px 0 10px}
+.hrSlots.gearStage{
+ display:grid;grid-template-columns:clamp(54px,16vw,68px) minmax(0,1fr) clamp(54px,16vw,68px);
+ grid-template-rows:repeat(4,49px);gap:4px 6px;position:relative
+}
+.gearStage .hrSlot{padding:1px;gap:0;min-height:48px;height:49px;font:700 12px/1 Nunito;transition:border-color .12s,background .12s}
+.gearStage .hrSlot .hrSeal{width:31px;height:31px}
+.gearStage .hrSlot b{top:3px;right:3px;font-size:10px}
+.gearStage .hrSlot.hrNew b{font-size:15px}
+.gearStage .hrSlot:nth-of-type(1){grid-area:2 / 1}
+.gearStage .hrSlot:nth-of-type(2){grid-area:2 / 3}
+.gearStage .hrSlot:nth-of-type(3){grid-area:1 / 1}
+.gearStage .hrSlot:nth-of-type(4){grid-area:1 / 3}
+.gearStage .hrSlot:nth-of-type(5){grid-area:4 / 1}
+.gearStage .hrSlot:nth-of-type(6){grid-area:3 / 1}
+.gearStage .hrSlot:nth-of-type(7){grid-area:4 / 3}
+.gearStage .hrSlot:nth-of-type(8){grid-area:3 / 3}
+.gearGlass{
+ grid-area:1 / 2 / 5 / 3;border-radius:82px 82px 15px 15px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 87%,#78ceb253 0 16%,transparent 17%),
+ radial-gradient(ellipse at 50% 44%,#568a85,#21434d 58%,#122632 75%,#131c2d);
+ border:1px solid #cc9d5b;box-shadow:inset 0 0 0 3px #1d202b,inset 0 0 0 4px #c28b484f;
+ display:flex;align-items:center;justify-content:center
+}
+.gearGlass:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid #b9f9da40;box-shadow:0 0 0 6px #78bfc524,0 0 0 23px #78bfc50f}
+ .gearGlass:after{content:"";position:absolute;width:74%;height:9%;bottom:5%;border:1px solid #93c8b5b3;border-radius:50%;background:#13192485;box-shadow:0 4px 0 #322634}
+.gearGlass span{width:52px;height:12px;bottom:3px;position:absolute;color:#f7de92;z-index:1;pointer-events:none}
+#wearModel{position:relative;inset:auto;display:block;z-index:1;touch-action:none;max-width:100%;width:auto;height:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #0005)}
+.gearNote{font:700 13px/1.2 Nunito;text-align:center;color:#abeada;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 6px;min-height:16px}
+.gearTray{display:grid;grid-template-columns:39px minmax(0,1fr) 39px;gap:4px;align-items:center}
+.gearTray>button{font:26px Georgia;min-height:54px;border:1px solid #785640;background:#211927;color:var(--gold);border-radius:9px}
+.gearTray>button:disabled{opacity:.42}
+.gearRack{display:flex;align-items:center;gap:4px;overflow:auto hidden;scrollbar-width:none;touch-action:none;padding:2px 0}
+.gearTile{position:relative;flex:none;border:1px solid #987247;background:linear-gradient(#49313d,#241927);border-radius:9px;color:var(--ivory);width:50px;min-height:54px;touch-action:none;cursor:grab;box-shadow:inset 0 0 0 2px #1b1521}
+.gearTile .hrSeal{height:37px;width:37px}
+.gearTile b{position:absolute;right:2px;bottom:2px;font:700 11px Georgia;background:#241927;color:var(--gold);padding:1px;border-radius:3px}
+.gearTile.worn{border-color:#77dec0;background:#244941}
+.gearTile.worn b{color:#8af7c9;font:bold 13px/1 Nunito}
+.gearTile.held{opacity:.4}
+.gearGhost{display:grid;place-items:center;position:fixed;left:0;top:0;pointer-events:none;z-index:20;width:52px;height:52px;background:#1e3034f0;border-radius:12px;border:2px solid #9ef2ce;box-shadow:0 4px 9px #120915a0}
+.gearStage .gearMatch{border-color:#a0f2c2;background:#2b5756}
+.gearStage .gearOver,.gearOver .gearGlass{box-shadow:inset 0 0 0 2px #77efb3,0 0 9px #94ffd749}
+@media(orientation:landscape) and (max-height:500px){
+ .card:has(.gearDesk){width:min(740px,100%);padding-bottom:12px}
+ .hrBook:has(.gearDesk){display:grid;grid-template-columns:minmax(225px,1.2fr) minmax(205px,1fr);column-gap:12px;align-content:start}
+ .gearDesk,.gearBench{display:contents}
+ .gearStage{grid-column:1;grid-row:1/6}
+ .hrBook:has(.gearDesk)>:not(.gearDesk),.gearBench>*{grid-column:2;margin:2px 0}
+ .gearBench>.gearNote{margin:4px 0}
+}
+@media(max-width:360px){
+ .gearTray{grid-template-columns:33px minmax(0,1fr) 33px}
+ .gearStage .hrSlot{font-size:11px}
+ .gearDesk{margin-bottom:6px}
+}
+
+.hrFocus:has(#gearTry){grid-template-columns:clamp(94px,28vw,110px) minmax(0,1fr);gap:8px}
+#gearTry{position:relative;inset:auto;width:100%;height:auto;display:block;touch-action:none;cursor:grab;background:radial-gradient(ellipse,#306363,#112030);border-radius:55px 55px 8px 8px;border:1px solid #c6a45e}
+
+@media(orientation:landscape) and (max-width:555px){
+ .card:has(.gearDesk){padding-inline:10px}
+ .hrBook:has(.gearDesk){grid-template-columns:minmax(194px,1.16fr) minmax(0,1fr);column-gap:7px}
+ .gearStage.hrSlots{grid-template-columns:53px minmax(0,1fr) 53px;column-gap:2px}
+ .gearTray{grid-template-columns:30px minmax(0,1fr) 30px}
+ .gearBench>.gearNote{font-size:11px}
+ .gearStage .hrSlot{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:290px){
+ .card:has(.gearDesk)>header{margin:0 -8px 3px;padding:2px 5px}
+ .gearStage.hrSlots{grid-template-rows:repeat(4,48px);row-gap:2px}
+ .gearStage .hrSlot{height:48px}
+}
+

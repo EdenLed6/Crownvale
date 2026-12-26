@@ -1,0 +1,22 @@
+.folio .echo43{margin:10px 0;padding:8px;border-radius:12px;border:1px solid #73522b;background:linear-gradient(155deg,#f6e9c1,#e7c587);color:#3a2518;box-shadow:inset 0 0 0 3px #fff4ce72;text-align:left;text-shadow:none;font:700 14px Nunito,sans-serif}
+.folio .echo43 p,.folio .echo43 h3,.folio .echo43 small{color:inherit;margin:6px 0;font:inherit;line-height:1.35;letter-spacing:normal;text-transform:none}
+.folio .echo43 small{display:block;font-size:12px}
+.folio .echo43 h3{font:700 17px Cinzel,serif}
+.echo43 button,.echo43 .route43{min-width:0;min-height:44px;border-radius:9px;padding:6px;border:1px solid #906337;background:#fff0c7;color:#42230f;display:flex;align-items:center;justify-content:center;gap:5px;text-shadow:none;font:800 14px Nunito,sans-serif}
+.echo43 i{width:26px;height:26px;flex:none}.echo43 .vote43,.echo43 .offer43,.echo43 .route43{width:100%;text-align:left;margin:4px 0}
+.echo43 .offer43,.echo43 .vote43,.echo43 .lit{background:linear-gradient(#245e57,#123932);border:1px solid #14342c;color:#fff3cc}
+.echo43 .offer43 span,.echo43 .vote43 span,.echo43 .route43 b{flex:1}
+.echo43 .route43 span{max-width:52%;text-align:right}
+.echo43 .tiles43{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:278px;margin:6px auto}
+.echo43 .tiles43 button{font-size:19px}.echo43 .pattern2 button{font-size:30px}.echo43 button:disabled{opacity:.55}.echo43 .lit:disabled{opacity:1}
+.echo43 .measure43,.echo43 .echoTools{display:flex;gap:5px}
+.echo43 .measure43 b{flex:1;line-height:36px;background:linear-gradient(to top,#68b4b2 var(--fill,0%),#fff6d9 var(--fill,0%));text-align:center;border:1px solid #91643b;border-radius:5px}
+.echo43 .echoTools button{flex:1}.folio .echo43 details{background:none;border:0;margin:0;padding:0;color:inherit}
+.folio .echo43 summary{min-height:42px;line-height:42px;color:#51331e;font:700 13px/42px Nunito,sans-serif}
+.echoTrip43{font:800 14px Nunito,sans-serif;padding:6px;border-radius:8px;background:#113c37;color:#fff1bc;text-align:center}
+.cvPin.echoRoute43 .cvRibbon{outline:3px double #ffe7a3;box-shadow:0 0 12px 3px #ffd15a}
+.cvPin.echoRoute43 .cvRibbon:before{content:"✦ ";color:#ffe5a0}
+@media(prefers-reduced-motion:no-preference){.echo43 .lit{animation:seal43 .21s ease-out}@keyframes seal43{from{transform:scale(.9)}}}
+.worldSheet .vault43{display:flex;gap:9px;align-items:center;padding:6px 12px;background:#241929;border:1px solid #ad8656;min-height:48px;border-radius:10px;width:100%;text-align:left;font:800 15px Nunito;color:#ffeaaf}
+.worldSheet .vault43[aria-pressed=true]{background:#15483e;border-color:#8dedd4}.vault43 i{width:30px;height:30px}.vault43 span{flex:1}.worldSheet .vault43 small{display:block;font:700 13px Nunito}
+.cvPin.freshRoute43 .cvRibbon{outline:2px solid #83eace}.cvPin.freshRoute43 .cvRibbon:before{content:"✧ ";color:#80ffef}
