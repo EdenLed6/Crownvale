@@ -1,0 +1,15 @@
+# Local secrets, signing material and tool caches
+*.keystore
+*.jks
+*.pem
+*.pfx
+*.p12
+*.key
+.env
+.env.*
+node_modules/
+android/.build/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

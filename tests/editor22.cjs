@@ -1,0 +1,64 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message+' '+e.stack));p.setDefaultTimeout(10000);
+ const ev=s=>p.evaluate(s),tap=op=>p.locator('[data-do="'+op+'"]:visible').last().tap();
+ const land=async(x,z)=>p.touchscreen.tap(...await ev('screenAt('+x+',0,'+z+')'));
+ const shot=async id=>{if(process.argv.includes('--captures'))await p.screenshot({path:'qa/v23-'+id+'.png'})};
+ try{
+  await p.goto(require('url').pathToFileURL(require('path').resolve('web/index.html')).href);
+  await ev('state.sound=false;save();document.fonts.ready');
+  await tap('build');await p.waitForFunction('!hud.querySelector("[data-model]")');
+  assert.equal(await ev('hud.querySelectorAll(".plans canvas.modelTile").length'),await ev('buildingOrder.length-1'));
+  assert.equal(await ev('new Set([...hud.querySelectorAll(".plans canvas")].map(c=>c.toDataURL())).size'),await ev('buildingOrder.length-1'));
+  assert(await ev('[...modelArt.values()].every(image=>image.data.filter((v,i)=>i%4===3&&v>0).length>2000)'));
+  assert.match(await p.locator('[data-do="plan:mill"]').innerText(),/5 min/);
+  assert.match(await p.locator('[data-do="plan:mine"]').innerText(),/saga win/i);
+  assert(await ev('renderer.getRenderTarget()===null'));
+  await shot('plans');
+  await tap('category:craft');await p.waitForFunction('!hud.querySelector("[data-model]")');
+  await tap('plan:mill');await land(1.83,-5.72);
+  assert.deepEqual(await ev('[placement.x,placement.z]'),[2,-6]);
+  await shot('build');
+  await land(0,0);assert(await ev('hud.querySelector("[data-do=put]").disabled'));
+  await tap('cancel');await tap('build');await tap('streets');await tap('draw:line');
+  await p.waitForFunction('!hud.querySelector("[data-model]")');
+  assert.equal(await ev('new Set([...hud.querySelectorAll(".brushes canvas")].map(c=>c.toDataURL())).size'),7);
+  assert(await ev('tryStroke([{x:0,z:-5},{x:16,z:-5}])===null'));
+  assert(await ev('tryStroke([{x:Math.round(river(6.5)),z:6}])?.[0].t==="bridge"'));
+  assert(await ev('!state.trim.length'));
+  await land(-2,-5);assert(await ev('!!lineStart&&!state.trim.length'));
+  await shot('endpoint');await land(3,-5);
+  assert.equal(await ev('state.trim.length'),6);
+  await tap('brush:wall');await land(-2,-4);await land(3,-4);
+  assert.equal(await ev('state.trim.filter(p=>p.t==="wall").length'),6);
+  await tap('brush:erase');await land(0,-4);await land(2,-4);
+  assert.equal(await ev('state.trim.length'),9);
+  await tap('undoMark');assert.equal(await ev('state.trim.length'),12);
+  await tap('brush:road');await land(-3,-5);await land(0,0);
+  assert(await ev('!!lineStart&&state.trim.length===12'),'Blocked lines leave no partial road');
+  await tap('undoMark');assert(await ev('!lineStart&&state.trim.length===12'));
+  await shot('streets');
+  await tap('cancelStreets');assert(await ev('!brush&&!state.trim.length&&!gridLayer'));
+  await tap('build');await tap('streets');await tap('draw:line');
+  await ev('setStreet({x:-14,z:-7});setStreet({x:-5,z:-7})');
+  assert(await ev('state.trim.length===10&&state.trim.some(p=>p.t==="bridge")'));
+  await tap('finishStreets');await p.reload();
+  assert.equal(await ev('state.trim.length'),10);
+  await tap('build');await tap('streets');await tap('brush:erase');
+  await ev('setStreet({x:-14,z:-7})');assert.equal(await ev('state.trim.length'),9);
+  await ev('gameBack()');assert.equal(await ev('state.trim.length'),10);
+  for(const [width,height] of [[320,568],[568,320],[844,390],[390,844]]){
+   await p.setViewportSize({width,height});await tap('build');
+   assert(await ev('hud.firstChild.scrollWidth<=hud.firstChild.clientWidth+1'));
+   await tap('streets');
+   assert(await ev('[...hud.querySelectorAll("button")].every(b=>{const r=b.getBoundingClientRect();return r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})'),'Controls at '+width);
+   await tap('finishStreets');
+  }
+  assert.deepEqual(errors,[]);
+  console.log('PASS model pixels, benefits, snap, blocked routes, walls, erase, undo, bridge, cancel, back, reload, 4 layouts');
+ }finally{await browser.close()}
+})();

@@ -1,0 +1,126 @@
+#modal:has(.cvChart){padding:0;background:transparent;display:block}
+body:has(.cvChart,.mapWindow) :is(#hud,#pins){visibility:hidden}
+.card.cvChart{width:100%;height:100%;max-width:none;max-height:none;padding:0;overflow:hidden;background:none;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
+.cvChart header,.cvChart footer{margin:0;display:flex;gap:6px;align-items:center;padding:6px var(--right) 6px var(--left);position:relative;background:var(--wood);border-block:2px solid #dcab5e}
+.cvChart header{padding-top:var(--top)}.cvChart footer{padding-bottom:var(--bottom);justify-content:space-between}
+.atlasTabs,.atlasTools,.riskLevels,.atlasScale,.worldHead,.atlasFacts{display:flex;align-items:center;gap:4px}
+.atlasTabs,.atlasTools{flex:1}.atlasTabs button,.atlasTools button,.riskLevels button{border:1px solid #95683b;border-radius:9px;flex:1;min-height:45px;flex-direction:column;gap:2px;font:bold 13px Nunito;background:#362531ed}
+.atlasTabs button{font-size:14px}.atlasTabs .chosen,.riskLevels .chosen{background:#186254;color:var(--gold);border-color:var(--gold)}
+.atlasTools button{border:none}.cvChart header i,.atlasTools i{width:24px;height:24px}
+.cvChart header .round,.worldHead .round{flex:none;height:44px;width:44px}
+.atlasScale{position:absolute;top:-49px;right:var(--right);gap:2px;background:#1a2027c9;border-radius:8px}
+.atlasScale button{width:42px;height:42px;font-size:24px;color:#ffde94}
+.cvTerrain{position:relative;flex:1;touch-action:none;overflow:hidden;margin-bottom:46px}
+.cvTerrain .cvPin{position:absolute;transform:translate(-50%,-50%);width:clamp(86px,26vw,118px);min-height:44px;touch-action:none;gap:0;overflow:visible;isolation:isolate;filter:none}
+.cvPin>i{display:none}.cvRibbon{display:grid;justify-items:center;padding:3px 6px;background:linear-gradient(#573943,#291e29);border:1px solid #ffd77d;border-radius:9px;box-shadow:0 3px 4px #261d2266;min-width:78%;font:bold 13px Nunito;color:#fff1c9;white-space:nowrap}
+.cvPin.shut{opacity:1}.cvPin.shut .cvRibbon{background:#362e32cb;border-color:#dbcbb1;color:#efe5d7}
+.cvPin.known .cvRibbon{background:#14463c}.cvRibbon small{font-size:12px;display:flex;align-items:center;gap:5px}.cvRisk{display:flex;gap:3px}.cvRisk b{width:5px;height:5px;transform:rotate(45deg);background:#8c7166}.cvRisk .hot{background:#ff995b}
+.cvRibbon :is(em,.roamOffer){position:absolute;right:2px;top:-8px;background:#155850;border:1px solid #ffe1aa;border-radius:50%;padding:2px;display:flex;align-items:center;justify-content:center;height:23px;width:23px}
+.worldSheet{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(94%,440px);max-height:88%;overflow-y:auto;padding:14px;z-index:6}
+.worldHead,.atlasFacts{justify-content:space-between;gap:10px}.atlasFacts{font:15px Nunito;margin-block:9px}.atlasFacts b{display:flex;align-items:center;gap:4px;color:#ffdb88;text-align:right}.worldSheet .cta{font-size:15px}.worldSheet small{display:block;text-align:center;margin-top:7px}.worldSheet .riskLevels button{font-size:13px}
+#hud .roadScene{background:linear-gradient(#102a32c4,transparent 24%,transparent 72%,#151323a6);grid-template-rows:auto 1fr auto;grid-template-columns:1fr;align-items:start}
+#hud .roadName{grid-area:1/1;align-self:start}#hud .roadDesk{grid-area:3/1;align-self:end}#roadOptions strong,.roadName{background:#271e28e8;box-shadow:var(--edge);padding:6px;border:1px solid var(--border);border-radius:12px}
+.survey23{display:block;position:relative;width:100%;height:auto;border-radius:12px;margin:10px 0}
+#pins .enemy{width:max-content;min-width:58px;max-width:140px;text-align:center;font-size:12px}
+#pins .enemy .meter{width:58px;margin:3px auto 0}
+@media(max-height:480px){.card.cvChart{display:grid;grid-template-columns:95px minmax(0,1fr) 75px}.cvChart header,.cvChart footer{flex-direction:column;gap:3px;padding:6px;justify-content:center;border:0}.atlasTabs,.atlasTools{flex-direction:column;align-items:stretch;justify-content:center;flex:0;width:100%}.cvTerrain{margin:0;height:100%}.atlasScale{position:relative;top:0;right:0;flex-wrap:wrap;justify-content:center}.atlasScale button{width:45px;height:38px}.atlasScale:has(+.atlasTools){display:none}.atlasTools button{font-size:12px}.cvRibbon{font-size:12px}.cvPin{max-width:90px}.worldSheet{max-height:96%;bottom:2%}.cvChart .atlasTabs button{font-size:12px}}
+@media(max-width:365px){.cvRibbon{font-size:12px}.atlasTabs button{font-size:12px}.cvChart header,.cvChart footer{padding-inline:6px}.cvChart header .round{width:44px}.riskLevels button{min-width:0}}
+
+.cvTerrain .cvPin{display:flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+.cvTerrain .cvRibbon{flex:none;width:auto;line-height:1.22;min-width:85%;padding-inline:4px}
+.cvTerrain .cvPin.contract{width:clamp(92px,26vw,120px)}
+.cvChart .routeTag{margin:0;color:var(--gold);flex:none;font:bold 13px Nunito}
+.cvChart .worldHead h2{font-size:clamp(15px,4.3vw,20px)}
+.cvChart .cvTerrain:has([data-do^="country:"]) .cvPin{width:clamp(76px,22vw,104px)}
+@media(max-width:389px){.cvChart .cvTerrain:has([data-do^="country:"]) .cvRibbon{font-size:11px;padding-inline:2px}}
+@media(max-height:480px){.card.cvChart{display:flex;flex-direction:column}.cvChart header,.cvChart footer,.atlasTabs,.atlasTools{flex-direction:row;padding:0;min-height:44px}.cvChart header,.cvChart footer{padding-inline:var(--left)}.atlasTabs,.atlasTools{flex:1}.atlasTabs button,.atlasTools button{flex-direction:row;min-height:44px}.atlasScale{flex-wrap:nowrap}.cvChart .cvTerrain{height:auto}.atlasScale button{height:42px}.atlasScale:has(+.atlasTools){display:flex}}
+.atlasCompass{position:absolute;bottom:6%;left:24%;transform:translateX(-50%);text-align:center;display:grid;pointer-events:none;color:#fff0b9;text-shadow:1px 1px 2px #120d16,-1px -1px 2px #120d16;font:bold 13px Georgia}
+@media(orientation:landscape){.atlasCompass{left:50%}}
+@media(max-width:365px){.cvChart .cvTerrain:has([data-do^="country:"]) .cvRibbon{font-size:10.6px;letter-spacing:-.2px}}
+@media(max-height:480px){.cvChart .cvTerrain:has([data-do^="country:"]) .cvPin{width:clamp(85px,17vw,103px)}}
+.cvTerrain .atlasCompass{bottom:auto;transform:translate(-50%,-50%)}
+
+/* Quest ink stays on the map controls, away from hit testing and the 3D scene. */
+.cvChart button.questRoute,.cvChart .cvPin.questArea .cvRibbon{
+ color:#fff5ce;background:linear-gradient(#9b5124,#64301a);border:2px solid #ffde7a;
+ box-shadow:0 0 0 2px #482515,0 0 14px #ffc44dba;position:relative
+}
+.cvChart .cvPin.questArea:before{
+ content:"";position:absolute;inset:-26% -8%;z-index:-1;border-radius:50%;
+ background:radial-gradient(ellipse,#fabc3877 40%,#ffdb584d 56%,transparent 65%);
+ border:1.5px dashed #ffe08c;pointer-events:none
+}
+.cvChart button.questRoute:after,.cvChart .questArea .cvRibbon:after{
+ content:"✦";position:absolute;right:-6px;top:-8px;width:17px;height:17px;border-radius:50%;
+ background:#532812;color:#ffdf76;font:15px/17px Georgia;border:1px solid #ffde7a;pointer-events:none
+}
+.folio .trackChoice{
+ width:100%;min-height:62px;text-align:left;gap:9px;color:#44281a;text-shadow:none;
+ padding:7px;border:1px solid #976632;border-radius:10px;margin:6px 0;background:#fff5cd63
+}
+.trackChoice>span{flex:1;min-width:0;font:14px/1.22 Nunito}
+.trackChoice strong{display:block;font:700 16px/1.18 Nunito;margin-bottom:3px}
+.trackChoice b{font:700 13px Nunito;border:1px solid #8e5e32;border-radius:6px;padding:4px 7px}
+.trackChoice b:empty{display:none}
+.folio .trackChoice[aria-pressed=true]{color:#ffedc6;background:linear-gradient(115deg,#14453f,#1a5549);border-color:#533824}
+.trackChoice[aria-pressed=true] b{color:#ffdc82;border:0;padding:0}
+.folio .trackChoice:disabled{opacity:1;background:#a78b651f;color:#554136;filter:none}
+.folio .sideQuests summary{line-height:44px}
+@media(max-width:365px){.folio .trackChoice{gap:5px}.trackChoice i{width:26px;height:26px}.trackChoice strong{font-size:15px}}
+
+
+.cvChart .questArea .cvRibbon:after{top:-15px;right:-5px;text-align:center}
+.cvTerrain .cvPin.contract:after{content:none}
+.cvTerrain .cvPin.contract small{display:flex;margin-top:0;font-size:12px}
+.quest>b>em{display:none}
+@media(max-height:720px){
+ .quest>b{display:flex;align-items:center;gap:4px;margin:0;font-size:19px}
+ .quest>b>em{display:block;color:#a2ded6;font:700 12px Nunito}
+}
+
+
+/* Royal survey. Keep the cartouche and magnifier outside the tappable map. */
+.cvChart header,.cvChart footer{background:linear-gradient(#3e2d2d,#211e26);border-color:#c2934d}
+.cvChart header{box-shadow:0 3px 10px #27120075;z-index:1}
+.cvChart .atlasTabs button,.cvChart .atlasTools button,.cvChart .atlasExit{background:none;border-color:transparent;min-width:0}
+.cvChart .atlasTabs .chosen{border:1px solid #e1bf7a;background:linear-gradient(#236452,#144638);box-shadow:inset 0 0 0 2px #08262155}
+.cvChart .atlasTools button{font-size:12px;padding-inline:0;min-width:0}
+.cvChart .atlasTools button+button{border-left:1px solid #f0cc8536;border-radius:0}
+.cvChart .atlasTools .questRoute{border:1px solid #fdd781;border-radius:6px;background:linear-gradient(#995a29,#5a321c)}
+.cvChart .cvTerrain{box-shadow:inset 0 0 16px 3px #71380775;isolation:isolate}
+.cvChart footer{box-shadow:0 -3px 10px #27120052}
+.cvChart .cvRibbon{position:relative;border-radius:4px;background:linear-gradient(#433038,#241921);border:1px solid #edcb85;box-shadow:0 1px 0 1px #452615,0 4px 4px #4b2b1f60}
+.cvChart .cvPin.shut .cvRibbon{background:#514032eb;color:#fff1cb;border:1px solid #dac391}
+.cvChart .cvPin.known .cvRibbon{background:#164a40}
+.cvChart .cvPin.questArea .cvRibbon{border-radius:5px;box-shadow:0 0 0 1px #542911,0 2px 8px #5e330582,0 0 13px #fdb43d88}
+.cvChart .cvPin.questArea:before{border:1px dashed #7b3d15;inset:-15% -4%}
+.cvChart .cvRibbon .cvRisk b{background:#907666}.cvChart .cvRisk b.hot{background:#ffab62}
+.cvChart .cvRibbon small{font-size:11px}
+.cvChart .atlasCompass{display:flex;justify-content:center;align-items:center;width:clamp(46px,14vw,72px);aspect-ratio:1;border:1px solid #583819;border-radius:100%;background:#ffdd9f9e;box-shadow:0 0 0 2px #f3d495,0 0 0 3px #684225;color:#5a2e1c;text-shadow:none;font:700 11px Georgia}
+.atlasCompass b{position:absolute;top:-14px;text-shadow:1px 1px 1px #ffdd9f,-1px -1px 1px #ffdd9f}
+.cvChart .atlasCompass svg{width:100%;height:100%}
+.atlasTask{position:absolute;bottom:calc(100% + 4px);left:var(--left);width:calc(100% - 150px - var(--left) - var(--right));max-width:345px;box-sizing:border-box;padding:4px 8px;height:42px;background:#241b21eb;border-radius:6px;color:var(--gold);font:700 13px/16px Nunito;pointer-events:none}
+.atlasTask>*{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.atlasTask small{color:#fff2d0;font-size:12px}
+.atlasMatch{font:bold 14px Nunito;color:#ffce5e}
+@media(max-width:379px){.cvChart .atlasTools{gap:1px}.cvChart .atlasTools button{font-size:11px;letter-spacing:-.25px}.cvChart .atlasTabs button{font-size:12px}}
+@media(max-height:480px){
+ .cvChart .atlasTask{display:none}
+ .cvChart .atlasTabs button,.cvChart .atlasTools button{min-height:42px;line-height:1;font-size:12px}
+ .cvChart .atlasTools{gap:1px}
+ .cvChart .atlasScale{gap:0}
+ .cvChart .atlasScale button{width:40px;height:41px}
+ .cvChart .atlasCompass{width:49px}
+}
+@media(max-height:480px) and (max-width:620px){
+ .cvChart .atlasTools button{flex-direction:column;font-size:11px;letter-spacing:-.2px}
+ .cvChart .atlasTools i{width:20px;height:20px}
+}
+
+.cvChart .atlasTask strong{font:800 13px/17px Nunito}
+.cvChart .atlasTask small{font:700 12px/16px Nunito}
+.cvChart .cvRibbon .roamOffer.lostMarker{bottom:100%}
+.cvChart .cvPin.questArea .cvRibbon:has(.lostMarker):after{right:-9px;top:-9px}
+
+.card.cvChart.paperMode7{background:#352635}
+.cvTerrain canvas.atlasPaper7{pointer-events:none;position:absolute;inset:auto;transform:translate(-50%,-50%);max-width:none;max-height:none;display:block}

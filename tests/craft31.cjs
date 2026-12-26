@@ -1,0 +1,95 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+  const p=await browser.newPage({viewport:{width:360,height:740},hasTouch:true,isMobile:true});
+  const ev=source=>p.evaluate(source),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);
+  const capture=async tag=>process.argv.includes('--captures')&&p.screenshot({path:'qa/craft31-'+tag+'.png',animations:'disabled'});
+  await p.goto(require('node:url').pathToFileURL(require('node:path').resolve('web/index.html')).href);
+  await ev('document.fonts.ready');
+  assert.equal(await ev('typeof craftCatalog'),'function','Craft must be accessible in one place');
+  await ev('state.sound=false');
+  await tap('catalog');
+  assert.equal(await ev('document.querySelectorAll(".craftTile").length'),179);
+  assert.equal(await ev('new Set([...document.querySelectorAll(".craftTile")].map(b=>b.dataset.do)).size'),179);
+  await capture('first');
+  const txt=()=>p.locator('#craftDetail').innerText();
+  assert.match(await txt(),/Build Smithy · Industry/);
+  assert(await p.locator('#craftDetail button[data-do^=catalog]').isDisabled());
+  await ev('action("catalog:make-blade")');
+  assert.equal(await ev('state.blade'),0);
+  await tap('catalog:filter-1');
+  assert.equal(await ev('document.querySelectorAll(".craftTile").length'),27);
+  await tap('catalog:pick-r4');
+  assert.match(await txt(),/Research/);
+  await capture('study');
+  const find=p.locator('#craftSearch');
+  await find.fill('no matching recipe');
+  assert.equal(await ev('document.querySelectorAll(".craftTile").length'),0);
+  await tap('catalog:clear');
+  await find.fill('smithy');
+  assert.equal(await ev('document.querySelectorAll(".craftTile").length'),154);
+  await find.fill("Tanner's");
+  assert.equal(await ev('document.querySelectorAll(".craftTile").length'),1);
+  assert.match(await txt(),/Tanner/);
+  await tap('close');
+  await ev(`state.town[0].l=3;for(const [i,t] of ['forge','alchemist','academy','quarry','carpenter'].entries())
+   state.town.push({t,x:10-i*4,z:-9,l:1,at:Date.now()});
+   state.domain.known=[0,1,2,3,4];state.hero.dust=10;state.hero.lands=1;state.steel=40;state.domain.ore=3;
+   give(state,cost(600,600,600,600));refresh();action('catalog:make-blade')`);
+  assert.equal(await ev('state.blade'),0,'Reject action when catalog closed');
+  await tap('catalog');
+  await tap('catalog:make-blade');
+  assert.equal(await ev('state.blade'),1);
+  assert.match(await txt(),/Smithy.*2/);
+  await ev('action("catalog:make-blade")');
+  assert.equal(await ev('state.blade'),1,'Cannot exceed smithy level');
+  await tap('catalog:pick-potion');
+  const tonic=await ev('state.potion');
+  await tap('catalog:make-potion');
+  assert.equal(await ev('state.potion'),tonic+1);
+  await tap('catalog:pick-ingot');
+  await tap('catalog:make-ingot');
+  assert.deepEqual(await ev('[state.domain.ore,state.domain.bars]'),[0,1]);
+  await tap('catalog:pick-r4');
+  const supply=await ev('[state.wood,state.food]');
+  await tap('catalog:make-r4');
+  assert.deepEqual(await ev('[state.wood,state.food]'),[supply[0]-12,supply[1]+11]);
+  await tap('catalog:filter-2');
+  await tap('catalog:pick-g0');
+  await capture('gear');
+  await tap('catalog:make-g0');
+  await ev('action("catalog:make-g0")');
+  assert.deepEqual(await ev('[state.hero.dust,state.hero.bag.filter(v=>v.id===0).length]'),[8,1]);
+  await tap('catalog:ready');
+  assert(await ev('[...document.querySelectorAll(".craftTile")].every(b=>b.classList.contains("canMake"))'));
+  await tap('catalog:pick-g1');
+  await tap('catalog:make-g1');
+  assert.equal(await ev('state.hero.bag.length'),2);
+  assert.equal(await ev('document.querySelectorAll("#craftDetail button[data-do^=catalog]:enabled").length'),0,'A second tap must not buy the next pattern');
+  await tap('catalog:ready');
+  await tap('catalog:filter-0');
+  await find.fill('Legendary');
+  assert.equal(await ev('document.querySelectorAll(".craftTile").length'),30);
+  for(const [width,height] of [[320,568],[393,852],[740,360],[568,320],[320,430]]){
+   await p.setViewportSize({width,height});
+   await tap('catalog:pick-g122');
+   await capture(height===430?'keyboard':width);
+   assert(await ev(`['.craftBook','#craftList','#craftDetail','.craftTools'].every(s=>{const e=document.querySelector(s);return e.clientWidth+1>=e.scrollWidth&&e.clientHeight>40})`),'Overflow at '+width);
+   assert(await ev('document.querySelector("#craftDetail").getBoundingClientRect().bottom<=document.querySelector(".card").getBoundingClientRect().bottom'),'Inaccessible payment at '+height);
+   assert(await ev('document.querySelector("#craftDetail button[data-do^=catalog]").getBoundingClientRect().bottom<=document.querySelector("#craftDetail").getBoundingClientRect().bottom'),'Craft button clipped at '+height);
+  }
+  await ev('state.gold=0;state.hero.lands=15;action("catalog:make-g122")');
+  assert.equal(await ev('state.hero.bag.length'),2);
+  assert.deepEqual(await ev(`(()=>{
+   state.blade=0;state.hero.bag=[];state.domain.known=studies.map(q=>q.id);
+   state.hero.dust=state.domain.ore=state.steel=10000;give(state,cost(10000,10000,10000,10000));
+   const missing=workshopRecipes().filter(r=>r.block||!r.make()).map(r=>r.id);
+   return [missing,state.hero.bag.length,workshopRecipes().filter(r=>r.done==='Owned').length]
+  })()`),[[],150,150]);
+  assert.deepEqual(errors,[]);
+  console.log('PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

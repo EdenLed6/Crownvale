@@ -1,0 +1,63 @@
+The first quest opens a sawmill plan in one tap. The story sits behind a disclosure. The opening screen fell from 54 English words to 13.
+The current rank, next effect, inventory, cost and requirement now appear on the same building card. Red counts mark missing supplies.
+The first plan has a star and appears first. See whether newcomers spend their first minute collecting bubbles anyway.
+A pinned building or discovery survives a cold restart and shows missing supplies in Quests, Adventure and Upgrades. Workers also has a history.
+Upgrades opens a fixed building grid. Arrows mark affordable upgrades. The bag marks costs and the lock marks prerequisites.
+A short objective replaces the secondary navigation button in the shop. A pinned goal follows the player into the expedition list and back home.
+Opening tasks lead to the actual plan, item, upgrade or dungeon briefing. The frontier hub highlights a recommended assignment.
+Buying levels, assigning workers and collecting within the building keep the current panel. Back restores scroll position and the active filter.
+The tracked controls passed 44 CSS pixel minimum heights at four sizes. A separate check taps three parts of the herb garden roof and base.
+A roof opens management. A floating resource collects. The next batch timer updates while the management card stays open.
+The upgrade action stays disabled when blocked. Stock and cost share one tile. The chapter, building or missing ingot appears above the action.
+The needed plan appears first in its category. The full catalog is still 2,144 CSS pixels tall on a fresh 360 by 740 viewport.
+Highkeep previews the change in level cap, health and available workers side by side with the rank rail.
+Four cottage styles persist across demolitions. Trade and guard choices at ranks 4, 8 and 12 change the silhouettes.
+Roads can link buildings to Highkeep for extra coins. Each restored work unlocks its own tactical route. Road placement remains manual.
+The plot check guards district edges, the river and occupied land. Small decorative props do not all have collision geometry.
+The first valley awards additional construction supplies only for new non-contract clears. Early grants arrive when the royal story ends.
+Five simulated spending strategies reached chapter 96. The previous aggressive builder needed 159 extra clears at the median. The new median was zero.
+The building panel shows the next batch countdown or an enabled collection action. Collection refreshes the same selection.
+Trade offers ten or fifty units per transaction. The larger batch preserves the exchange rate.
+The bag highlights available training and opens a separate armory with six talent paths. Eight slots and three kits retain separate equipment.
+Craft rows expose the next benefit and missing ingredient or smithy level. A blocked row no longer launches another screen.
+Unspent training marks the bag. The armory signals a free slot or talent and compares equipment before equipping.
+The weapon family changes combat and the equipped silhouette. Buildings have guard and trade details. Some equipment ranks still share art.
+Ninety talent choices compete for a limited budget. Changing kits preserves the selected gear and combat arts.
+Fog hides the unopened dungeon. Outdoor journeys use a limited sight radius and reveal terrain during play.
+The room strip gives a direction and a short objective. The map shows available choices and visited passages.
+A tactical offer can open a shortcut or change a fight, reward or task. Returning outdoors can unlock a named hunt.
+The map uses neighboring doors. A selected field choice can grant special passage. That exception is deliberate.
+The graph check found 10,000 separate room arrangements, ranging from 8 to 24 rooms. Terrain and objectives still reuse common systems.
+An early simulation exposed 90 consecutive fight endings. Four final runs capped at three repeated endings and two repeated stage goals.
+Return asks before abandoning an unfinished journey. The dialogue identifies the progress at stake. Collected supplies stay in town.
+The room title offers a hint. Six floor arrows can be solved by observation. Measure when players reach for the map instead of reading the scene.
+Passive goods stay capped at three batches. Steel, ore and discoveries depend on active expeditions, hunts or puzzles.
+The pack leader remains a distinct target. Generic wolf kills no longer substitute for this milestone on a new save.
+Boss attacks use regional timing and pressure. The player can dodge on a tell and counter. The final trial keeps its named opponent.
+The lethal-hit regression checks that damage feedback does not trigger an extra interaction after a kill.
+The combat routine lost all twelve finales when holding Strike alone. Skilled timing cleared the tested route.
+Some foes flank and coordinate their attack cues. This is local combat movement. General obstacle pathfinding remains limited.
+Cipher chambers place six connected plates in the world. A bad step resets the chain and mid-sequence saves restore it.
+Eight field events offer sixteen choices including patrol diversion, hidden routes, rescue or cargo. Skipping a choice remains viable.
+The circuit test found 24 paths across 192 seeds. The board suite exercises twelve puzzle families. Some prologue answers stay fixed.
+After Orrek falls, choose river duty for 18 health or testimony for two insight per saga. Both outcomes survived reload. The fight remains mandatory.
+The homecoming card names the next action. A pinned project recalculates shortages and opens the exact building or discovery.
+Optional hunts allow an early ambush with a larger payout and require finishing the original journey. Contract wagers still change risk.
+The active clock stores an estimate locally. The 320-hour target still needs real sessions. Accelerated paths cannot establish enjoyment.
+The three founding lands now vary route and sight conditions on return visits. The field map reveals ground within sight.
+A common illustrated icon set links town benefits, gear, materials and blessings. The three-dimensional village shows selected specializations.
+Wooden taps, metal strikes and environmental details are recorded samples. Automatic checks verified a signal, channel muting and pause.
+The build includes a 48-second instrumental, 36 seconds of ambience and a 12-second effects sheet. Music rests between town plays.
+Nine layout profiles passed. Field testing still needs left and right thumb reach on small screens and around cutouts.
+Labels accompany major icons. Navigating the 3D world and timing combat without sight remain incomplete.
+The current release uses English labels. Shortening those labels does not supply localized text or right-to-left layout.
+Legacy save tests cover old field journeys, active dungeons and the original kingdom format. Import rejects invalid goal IDs.
+The emulator kept a level-two player, chapter two, buildings and resources through an offline upgrade. Matching private signatures allow an update.
+Suspending saves progress, drops held inputs and pauses audio. A cold restart kept the pinned goal and a changed music level.
+Export a private code in Settings before switching devices. Import previews the town and checks its shape. There is no cloud recovery.
+The final emulator sample recorded 34 ms median frame time and 48 ms at p95 in town. A physical thermal and GPU run remains necessary.
+The Android build checks version code 6, API 36 targeting, no permissions, the launcher and every packaged web asset.
+A signed private APK is included. The staging AAB needs the owner's upload key before a production submission.
+The privacy text and store listing are drafts. The developer must supply an approved contact and public policy address.
+No public rollout or external testing was initiated. Console enrollment and feedback from real testers remain open.
+The Apple checklist covers native lifecycle, data handling, screenshots and signing. An iPhone build and hardware testing remain open.

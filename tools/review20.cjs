@@ -1,0 +1,35 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const audit=fs.readFileSync('docs/audit.psv','utf8').trim().split(/\r?\n/).map(s=>s.split('|'));
+const areas=[
+ [1,4,'First steps','Follow the sawmill prompt through the first reward. The journal keeps twelve recent deeds visible. A returning player still needs to open Council for history.','tests/flows.cjs, web/domain-ui.js'],
+ [5,9,'Wayfinding','Primary tasks open relevant screens. The arrow returns through ordinary town menus. Actions that change the world clear the trail.','tests/realm-ui.cjs, tests/touch-city.cjs'],
+ [10,16,'Settlement','36 types with 11 upgrades each. Members of one profession can choose different specializations. Connected roads pay on victories. River, bridge and territory rules protect placements.','tests/dominion.cjs, tests/architecture.cjs, web/realm.js'],
+ [17,20,'Economy','Research, ingots and equipment compete for expedition rewards. Market stacks of 50 are available. The simulator compares five spending strategies.','tests/year.cjs, tests/empire.cjs'],
+ [21,25,'Character','Three loadouts, eight slots, 150 items, six talent disciplines. Equip a weapon to change combat reach and behavior. The 54 point budget requires choices.','tests/hero.cjs, tests/hero-ui.cjs'],
+ [26,33,'Journeys','The original four sanctums remain for onboarding. Frontier missions use branching paths, fog, special goals, wagers and secret chambers.','tests/sagas.cjs, tests/sagas-ui.cjs'],
+ [34,39,'Fighting','Compare holding Strike and timing defensive moves in all regional finales. Enemy groups and attack timing change by region.','tests/combat.cjs, tests/hero-balance.cjs'],
+ [40,43,'Decisions','The original story remains intact. Twelve new vault families use visual puzzles. Companion quests, optional stakes and regional verdicts shape the new campaign.','tests/vaults.cjs, tests/sagas.cjs'],
+ [44,46,'Long game','48 Crown roads maps, companion benefits, four endings and alternative loadouts. A year of enjoyment still needs longitudinal observation.','tests/roads.cjs, tests/year.cjs'],
+ [47,50,'Presentation','Architecture changes each rank. Climates, weapon visuals, carts, workshops and gestures provide motion. The original audio cues remain.','tests/architecture.cjs, tests/frontiers.cjs'],
+ [51,53,'Accessibility','Touch, scale and motion checks cover common phone sizes. English is the current language. Test reach and accessibility on actual devices.','tests/layout.cjs, tests/puzzles.cjs'],
+ [54,58,'Resilience','Rotating local copies, validated transfer codes and recovery for an interrupted journey. The APK retained the same private signer across the upgrade.','tests/dominion.cjs, tests/realm-ui.cjs, qa/Review-2.0.md'],
+ [59,63,'Distribution','Rebuild and verify Android package and staging bundle. Account ownership, contact, testing and publish approval remain release gates. iOS has a checklist.','docs/RELEASE.md, android/README.md']
+];
+const open={3:'Observe first-time taps',4:'Test returning after one week',9:'Hardware tap testing',14:'Housing uses a common base model',16:'Some decorative props remain traversable',18:'Need real player spending data',19:'Panel counts refresh when reopened',24:'Some ranks use the same weapon model',33:'Test guide dependence',39:'Formation and collision need device playtesting',42:'Original shrine solutions remain learnable',43:'The original Orrek fight is still compulsory',46:'Unvalidated year-long pacing',49:'Original cues only',50:'New soundtrack could not be saved locally',51:'Physical reach unverified',52:'Full nonvisual exploration unavailable',53:'English only',55:'Emulator upgrade passed, hardware unverified',57:'Transfer depends on saving the code outside the game',58:'Physical performance open',60:'Production signing and upload',61:'Verified support details and hosted policy',62:'Human tests and console approval',63:'Native Apple build outside this Android milestone'};
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+assert.equal(audit.length,63);
+const cards=audit.map(([area,priority,prior,issue],i)=>{
+ const id=i+1,[,,label,change,tests]=areas.find(([a,b])=>id>=a&&id<=b);
+ const status=id>=60?'Gate':open[id]?'Review':'Implemented';
+ return '<article data-state="'+status+'"><small>'+id+' · '+esc(area)+' · '+priority+' · '+status+'</small><h3>'+esc(issue)+'</h3><p>'+change+'</p>'+(open[id]?'<strong>'+open[id]+'</strong><br>':'')+'<code>'+tests+'</code></article>';
+});
+const media=['v20-update','v20-worker','v20-stars','v20-restored'].map(n=>'<img alt="'+n+'" src="qa/'+n+'.png">').join('');
+fs.writeFileSync('Crownvale-2.0-Review.html',`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Crownvale · Review 2.0</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#171722;color:#f3ddae;font:16px/1.45 system-ui;padding:16px;max-width:1100px}h1,h2,h3{font-family:Georgia;color:#ffe0a3}h1{font-size:clamp(32px,6vw,63px);margin:18px 0}p{color:#dfd9d1}article{background:#2d2330;padding:18px;border-radius:12px;border:1px solid #685444}article h3{margin:9px 0}code,small,a{color:#8fdfcb;overflow-wrap:anywhere}aside{display:flex;gap:5px;overflow:auto}img{width:24%;min-width:143px;height:auto;border-radius:10px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:10px}header{padding:14px 0;background:#171722;position:sticky;top:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}input,select{background:#2b4142;border:none;border-radius:6px;padding:12px;color:white;font-size:16px;max-width:100%}input{flex:1;min-width:90px}</style>
+<small>CROWNVALE / ANDROID / PRIVATE PLAYTEST</small><h1>From village to empire</h1><p>Version 2.0 tracks 63 original findings. The four screens below show the Android 16 emulator after an in-place update. Try Upgrades, Council, Vault of Symbols and then Research.</p><aside>${media}</aside>
+<h2>The year-long target remains open</h2><p>672 frontier victories are required. The ideal combat simulation spent 16.7 hours fighting. Choices, exploration, losses and building add time. Only real sessions can establish retention and duration. <a href="qa/Review-2.0.md">Evidence and limitations</a> · <a href="qa/verification20.log">Full test output</a></p>
+<header><input aria-label="Search" id="needle" placeholder="Search findings"><select id="filter" aria-label="Status"><option value="">All statuses</option><option>Implemented</option><option>Review</option><option>Gate</option></select><b id="hits">63 / 63</b></header><main>${cards.join('')}</main><script>
+function update(){let n=0;document.querySelectorAll('article').forEach(e=>{e.hidden=!!filter.value&&filter.value!==e.dataset.state||!e.textContent.toLowerCase().includes(needle.value.toLowerCase());if(!e.hidden)n++});hits.textContent=n+' / 63'}needle.oninput=filter.onchange=update</script></html>`);
+console.log('PASS reclassified',cards.length,'original findings including',Object.keys(open).length,'items with explicit limitations');
+

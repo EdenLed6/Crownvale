@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+ const p=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6500);
+ const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
+ const shot=n=>process.argv.includes('--captures')&&p.screenshot({path:'qa/v22-'+n+'.png'});
+ await p.goto(require('url').pathToFileURL(require('path').resolve('web/index.html')).href);
+ await tap('quest');
+ assert.deepEqual(await ev('[...modal.querySelectorAll("[data-do]")].map(b=>b.dataset.do)'),['close'],'Journal must never open a solution');
+ await shot('journal');await tap('close');await tap('cityMap');await p.waitForFunction('!document.querySelector("[data-model]")');await shot('city');
+ assert.equal(await p.locator('.townDot').count(),5);
+ await tap('locate:2');assert(await ev('modal.hidden&&focus.x===state.town[2].x'));
+ await tap('travel');await tap('brief:0');await tap('zone:0');
+ assert(await ev('!!state.journey.road&&!routeInfo("zone:0").known'));
+ await shot('road');await tap('walkRoad');
+ await p.waitForFunction('state.journey.road.progress>.12');
+ await ev('window.crownPause()');const pos=await ev('state.journey.road.progress');
+ await p.reload();assert.equal(await ev('state.journey.road.progress'),pos);
+ await tap('walkRoad');await p.waitForFunction('!state.journey.road');
+ assert(await ev('routeInfo("zone:0").known&&visited(state.journey)===1'));
+ await tap('leave');await tap('confirmLeave');await tap('close');
+ await tap('travel');await tap('brief:0');await tap('zone:0');await tap('rideRoad');
+ await p.waitForFunction('!state.journey.road');
+ await tap('leave');await tap('confirmLeave');await tap('close');
+ await ev('state.chapter=10;action("zone:3")');
+ assert(await ev('routeInfo("zone:3").seconds>routeInfo("zone:0").seconds&&routeInfo("zone:3").risk===5'));
+ assert(await ev('!checkSave({...state,routes:["bad"]})&&!checkSave({...state,journey:{...state.journey,road:{progress:-1}}})'));
+ await tap('walkRoad');await ev('tickRoad(8)');await shot('fork');
+ const hp=await ev('state.journey.hp');await tap('cutRoad');
+ assert(await ev('state.journey.hp<'+hp+'||state.food<24||state.gold<16'));
+ await ev('window.gameBack()');await tap('turnHome');assert(await ev('!state.journey&&!routeInfo("zone:3").known'));
+ await ev('state.routes.push("zone:3")');
+ const slow=await ev('routeInfo("zone:3").fast');
+ const road=await ev('state.trim=Array.from({length:20},(_,i)=>({x:i-10,z:-8,t:"road"}));routeInfo("zone:3").fast');
+ const mounts=await ev('state.town.push({t:"stable",l:5,x:8,z:1,at:Date.now()});routeInfo("zone:3").fast');
+ const charter=await ev('state.honors=[0,1,2,3];routeInfo("zone:3").fast');
+ assert(slow>road&&road>mounts&&mounts>charter,[slow,road,mounts,charter].join());
+ assert.deepEqual(errors,[]);
+ console.log('PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation');
+ }finally{await browser.close()}
+})();

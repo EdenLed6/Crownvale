@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Crownvale | Commercial model</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#17332e;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1190px;padding:32px 22px 45px}
+header,nav,.line,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}header{margin-bottom:20px}nav{justify-content:start}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.6px}h2{font-size:24px}p{color:#485f55;margin-top:9px;max-width:78ch}.kicker{display:flex;gap:10px;align-items:center;color:#855620;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:2px;margin-bottom:9px}
+button,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #abae9e;background:#fffdf8;min-height:44px}input{width:100%;text-align:right;padding:5px 8px}button{font-weight:600;font-size:14px;padding:7px 13px;cursor:pointer}button[aria-pressed=true],header button{color:white;background:#163d33}button:disabled{opacity:.5;cursor:default}button:hover{border-color:#152f2a}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d18a2a;outline-offset:3px}input:invalid{border:2px solid #a1341b}
+#notice{font-size:14px;padding:8px 0 6px;min-height:38px;font-weight:600}#notice[data-error=true]{color:#8c2b10}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.sheet,.summary{border-radius:15px;padding:22px;min-width:0}.sheet{background:#fffcf5;border:1px solid #d6d6c9}.summary{background:#12382f;color:#fffdf3}.summary p{color:#d9e7dd}.summary h2{font-size:17px;font-family:inherit}.hero{font-size:clamp(32px,4vw,48px);line-height:1.4;letter-spacing:-1px;font-weight:650;color:#b3ffcb;overflow-wrap:anywhere}.hero.loss{color:#ffc1aa}
+.row{border-top:1px solid #ffffff34;padding:9px 0;font-size:15px}.row strong{overflow-wrap:anywhere}.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.subhead{font-size:15px;font-weight:700;border-top:1px solid #d6d6c9;margin-top:13px;padding-top:10px}label{display:grid;align-content:space-between;gap:5px;font-size:14px;font-weight:550}label input{font-size:16px;font-weight:500}
+aside{position:sticky;top:12px;min-width:0}details{margin-top:18px;border-top:1px solid #d0d1c5;padding-top:12px}summary{font-weight:700;cursor:pointer;padding:8px 0}#mix{display:flex;overflow:hidden;background:#446058;border-radius:6px;height:13px;margin:14px 0}#mix span:nth-child(1),.gold{background:#e7b266}#mix span:nth-child(2),.mint{background:#88d8b4}#mix span:nth-child(3),.blue{background:#abbaf9}.swatch{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:7px}.legend{font-size:14px;padding-bottom:12px}.hint{font-size:14px}#action{border:1px solid #608179;padding:11px 14px;border-radius:10px;font-size:15px;margin:6px 0 13px;color:white}
+@media(max-width:790px){main{padding:20px 12px}.grid{display:flex;flex-direction:column;gap:14px}.sheet,aside{width:100%;position:static}.sheet,.summary{padding:17px}aside{order:-1}.hero{font-size:34px}.row{font-size:14px}nav button{padding-inline:9px}}
+@media(max-width:370px){.trio{grid-template-columns:1fr 1fr}.trio label:first-child{grid-column:1/-1}h1{font-size:28px}}
+@media print{aside{position:static}button,nav{display:none}.summary,.sheet{background:white;color:#111;padding:8px}.summary p,#action,.hero.loss,.hero{color:#111}main{padding:0}.row{font-size:12px;padding:5px 0}input{min-height:0}details{break-inside:avoid}}
+.jump{display:none}
+@media(max-width:790px){
+ .jump{display:flex;align-items:center;justify-content:space-between;border-radius:10px;min-height:48px;padding:8px 13px;background:#12382f;color:#fffef5;text-decoration:none;margin-top:14px;gap:9px}
+ .jump strong{overflow-wrap:anywhere}#result{scroll-margin-top:54px}
+}
+@media print{.jump{display:none}}
+</style>
+<main>
+<header><div><div class="kicker"><svg width="27" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M2 4l7 5L14 0l5 9 7-5-3 12H5zm3 14h18v3H5z"/></svg> Crownvale / 12.0</div>
+<h1>Can the kingdom pay for itself?</h1><p>USD • 90-day economics per new player • Steady monthly volume</p></div><button id="save">Export assumptions &amp; results</button></header>
+<nav aria-label="Replace values with a scenario"><button data-plan="stress">Downside</button><button data-plan="base">Base case</button><button data-plan="organic">No paid traffic</button><button data-plan="upside">Upside</button></nav>
+<div id="notice" role="status"></div>
+<div class="grid">
+<section class="sheet" aria-label="Assumptions" id="inputs">
+<h2>Player cohort</h2>
+<p class="hint">Each first open counts once. Use acquired first opens, excluding reinstalls. Monthly activity covers any return in the indicated 30-day window.</p>
+<div class="group" id="cohort"></div>
+<h2>Permanent purchases</h2>
+<p class="hint">Reach is the share of all starters who see the offer within 90 days. Buy is the share of those viewers who purchase once. Buyers may overlap.</p>
+<div id="offers"></div>
+<details open><summary>Fees &amp; operating costs</summary>
+<div class="group" id="cost"></div><p class="hint">Use full loaded costs including your own time. Include support for older cohorts and existing accounts under fixed operations. Update fees for each store and territory.</p>
+</details>
+<a class="jump" href="#result">Review result ↑ <strong id="mobile"></strong></a>
+</section>
+<aside><div class="summary">
+<h2>Monthly operating result</h2><div class="hero" id="result" aria-live="polite"></div>
+<p id="action"></p>
+<div class="line"><b>Gross purchases</b><b id="gross"></b></div><div id="mix" aria-hidden="true"><span></span><span></span><span></span></div>
+<div id="legend" class="legend"></div><div id="lines"></div>
+<p class="hint">Steady state assumes a new cohort of the same size every month. Sales from the first 90 days cover three overlapping months of players. No sales are counted beyond day 90. This excludes income tax and the launch ramp.</p>
+</div>
+<a class="jump" href="#inputs">Edit assumptions ↓</a>
+<details><summary>How to interpret these numbers</summary>
+<p>These are invented planning inputs. They do not come from paying users. Changing the price does not change the buy rate automatically. Model demand separately.</p>
+<p>Variable proceeds equal gross sales after refunds, included tax and platform fees. Unit margin subtracts active service and blended acquisition cost. Monthly break-even assumes unchanged acquisition mix, conversion and capacity.</p>
+<p>The paid ceiling excludes fixed costs. A paid cohort needs a cost per first open below its proceeds after service even if organic players make the project profitable. The model assumes identical paid and organic behavior. Verify this separately.</p>
+<p>Runway, upfront funding and payment delays need a separate cash plan. Payback starts only once steady state is reached. This tool has no tracking or automatic save. Export CSV before changing scenarios or closing it.</p>
+</details></aside>
+</div>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const products=[['arm','Heraldry set','gold'],['town','Town theme','mint'],['story','New story','blue']];
+const groups={
+ cohort:[['starts','First opens / month',10000000,1],['paid','Paid share (%)',100],['cpa','Cost / paid first open ($)'],['service','Cost / active month ($)',1000,.001],['m2','Active days 31 to 60 (%)',100],['m3','Active days 61 to 90 (%)',100]],
+ cost:[['tax','Tax included in price (%)',100],['fee','Platform fee (%)',100],['refund','Refunded sales (%)',100],['people','Content & labor / month ($)'],['infra','Hosting / month ($)'],['ops','Operations / month ($)'],['setup','Upfront outlay ($)']]
+};
+const base={starts:25000,paid:10,cpa:1.25,service:.01,m2:20,m3:12,armPrice:2.99,armReach:35,armBuy:4,townPrice:3.99,townReach:25,townBuy:3,storyPrice:4.99,storyReach:12,storyBuy:6,tax:10,fee:15,refund:3,people:2500,infra:100,ops:400,setup:15000};
+const plans={base,organic:{...base,paid:0},stress:{...base,starts:10000,paid:25,cpa:1.75,m2:10,m3:4,armReach:20,armBuy:2,townReach:12,townBuy:1.5,storyReach:6,storyBuy:3,fee:30,refund:6},upside:{...base,starts:90000,cpa:.65,m2:30,m3:20,armReach:50,armBuy:6,townReach:44,townBuy:5,storyReach:25,storyBuy:12,people:4500,infra:300,ops:700}};
+const labels={};
+function field(target,[id,label,maximum=100000000,step=.01],prefix=''){
+ const wrap=document.createElement('label'),el=document.createElement('input');
+ labels[id]=prefix+label;
+ wrap.textContent=label;
+ el.type='number';el.id=id;el.min=0;el.max=maximum;el.step=step;el.required=true;el.setAttribute('aria-label',labels[id]);
+ wrap.append(el);target.append(wrap);el.addEventListener('input',()=>render('custom'));
+}
+for(const [id,fields] of Object.entries(groups))for(const row of fields)field(by(id),row);
+for(const [key,name] of products){
+ const h=document.createElement('div'),cols=document.createElement('div');
+ h.textContent=name;h.className='subhead';cols.className='trio';
+ by('offers').append(h,cols);
+ field(cols,[key+'Price','Price ($)',10000],name+' ');
+ field(cols,[key+'Reach','Reach (%)',100],name+' ');
+ field(cols,[key+'Buy','Buy (%)',100],name+' ');
+}
+function compute(p){
+ const units=products.map(([key])=>p[key+'Reach']/100*p[key+'Buy']/100);
+ const spend=products.map(([key],i)=>p[key+'Price']*units[i]);
+ const grossPer=spend.reduce((a,b)=>a+b,0),gross=p.starts*grossPer;
+ const taxable=grossPer*(1-p.refund/100)/(1+p.tax/100);
+ const receipts=taxable*(1-p.fee/100),service=p.service*(1+p.m2/100+p.m3/100);
+ const ceiling=receipts-service,acquisition=p.cpa*p.paid/100;
+ // Use integer cents and basis points at the break-even boundary. A floating-point
+ // 57-cent margin can otherwise show 101 players as necessary to cover 57 dollars.
+ const bp=x=>BigInt(Math.round(x*100)),one=10000n;
+ const sales=products.reduce((sum,[key])=>sum+bp(p[key+'Price'])*bp(p[key+'Reach'])*bp(p[key+'Buy']),0n);
+ const denominator=100n*one**3n*(one+bp(p.tax));
+ const net=sales*(one-bp(p.refund))*(one-bp(p.fee));
+ const usage=BigInt(Math.round(p.service*1000))*(one+bp(p.m2)+bp(p.m3))*(denominator/(1000n*one));
+ const contribution=net-usage-bp(p.cpa)*bp(p.paid)*(denominator/(100n*one));
+ const overhead=(bp(p.people)+bp(p.infra)+bp(p.ops))*(denominator/100n);
+ const usd=x=>Number(x)/Number(denominator);
+ const fixed=usd(overhead),margin=usd(contribution),profit=usd(contribution*BigInt(p.starts)-overhead);
+ const breakEven=overhead===0n?0:contribution>0n?Number((overhead+contribution-1n)/contribution):null;
+ const payback=p.setup===0?0:profit>0?p.setup/profit:null;
+ return {units,spend,gross,grossPer,refund:gross*p.refund/100,tax:taxable*p.starts*p.tax/100,fees:taxable*p.starts*p.fee/100,
+   receipts,service,acquisition,ceiling,margin,fixed,profit,breakEven,payback};
+}
+const dollars=(v,d=2)=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+const number=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+function rows(key,list){
+ const host=by(key);host.replaceChildren();
+ for(const [label,value] of list){
+  const line=document.createElement('div'),name=document.createElement('span'),amount=document.createElement('strong');
+  line.className='row';name.textContent=label;amount.textContent=value;line.append(name,amount);host.append(line);
+ }
+}
+let csv;
+function render(choice){
+ for(const btn of document.querySelectorAll('[data-plan]'))btn.setAttribute('aria-pressed',btn.dataset.plan===choice);
+ const p={};let invalid;
+ for(const key in base){
+  const input=by(key);
+  if(!input.checkValidity()&&!invalid)invalid=key;
+  p[key]=input.valueAsNumber;
+ }
+ by('save').disabled=!!invalid;by('notice').dataset.error=!!invalid;
+ if(invalid){
+  by('mobile').textContent='Check inputs';
+  by('notice').textContent='Check '+labels[invalid]+'. Range 0 to '+by(invalid).max+' in steps of '+by(invalid).step+'.';
+  by('result').textContent='Check inputs';by('action').textContent='Results paused until the value is valid.';
+  by('gross').textContent='';by('legend').replaceChildren();by('lines').replaceChildren();
+  for(const bar of by('mix').children)bar.style.width='0';csv=null;return;
+ }
+ by('notice').textContent=(choice==='custom'?'Custom inputs. ':'')+'Illustrative assumptions only. Selecting a scenario replaces edits.';
+ const r=compute(p);
+ by('mobile').textContent=dollars(r.profit);
+ by('result').textContent=dollars(r.profit);by('result').classList.toggle('loss',r.profit<0);
+ by('action').textContent=r.margin<=0?'Each added player contributes zero or less. More volume alone cannot fix this.':r.profit<0?'Positive unit margin. More volume or lower fixed costs would be needed.':'Fixed costs covered at these inputs.';
+ if(p.paid>0&&p.cpa>r.ceiling)by('action').textContent+=' Paid traffic loses money on its own.';
+ by('gross').textContent=dollars(r.gross);
+ by('legend').replaceChildren();
+ const volume=[];
+ products.forEach(([key,name,colour],i)=>{
+  by('mix').children[i].style.width=(r.gross?r.spend[i]/r.grossPer*100:0)+'%';
+  const line=document.createElement('div'),swatch=document.createElement('i');
+  swatch.className='swatch '+colour;
+  line.append(swatch,name+' · '+number(r.units[i]*p.starts)+' orders · '+dollars(r.spend[i]*p.starts));by('legend').append(line);
+  volume.push([name+' orders',r.units[i]*p.starts],[name+' gross',r.spend[i]*p.starts]);
+ });
+ const sales=[['Gross purchases',r.gross],['Refunds',r.refund],['Included tax after refunds',r.tax],['Platform fees',r.fees],
+  ['Net receipts',p.starts*r.receipts],['Active service cost',p.starts*r.service],['Paid acquisition',p.starts*r.acquisition],['Fixed costs',r.fixed]];
+ const unit=[['Net receipts / starter',r.receipts],['Service / starter',r.service],['Max paid cost before fixed costs',Math.max(0,r.ceiling)],['Margin / starter',r.margin]];
+ const summary=[['Monthly break-even first opens',r.breakEven],['Upfront recovery (months)',r.payback]];
+ rows('lines',[...sales.slice(1).map(([k,v])=>[k,dollars(v)]),...unit.map(([k,v])=>[k,dollars(v,4)]),...summary.map(([k,v])=>[k,v===null?'Unreachable':number(v)])]);
+ csv=[['Scenario',choice],...Object.keys(base).map(k=>[labels[k],p[k]]),...volume,...sales,...unit,['Monthly result',r.profit],...summary];
+}
+for(const btn of document.querySelectorAll('[data-plan]'))btn.addEventListener('click',()=>{
+ for(const [key,val] of Object.entries(plans[btn.dataset.plan]))by(key).value=val;
+ render(btn.dataset.plan);
+});
+by('save').addEventListener('click',()=>{
+ if(!csv)return;
+ const output=['Metric,Value',...csv.map(([k,v])=>'"'+k+'",'+(v??'Unreachable'))].join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([output],{type:'text/csv;charset=utf-8'}));
+ link.download='Crownvale-economics.csv';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(link.href);
+});
+document.querySelector('[data-plan=base]').click();
+</script>
+</html>

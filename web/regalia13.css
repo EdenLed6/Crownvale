@@ -1,0 +1,20 @@
+.regalia13{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 5px;background:#192934;border:1px solid #536474;color:#f2dbba;border-radius:9px;padding:7px 9px;font:700 14px/1.2 Nunito;margin:6px 0;overflow-wrap:anywhere}
+.regalia13.live13{border-color:#c19453;background:linear-gradient(115deg,#144540,#172837 84%);color:#ffe097}
+.regalia13>span{font-size:12px;display:flex;align-items:center;gap:4px}
+.regalia13>span i{width:14px;height:14px}
+#modal .regalia13>small{display:block;grid-column:1/-1;color:#f0eadc;font:700 13px/1.25 Nunito}
+#modal .regalia13.live13>span{color:#98efcc}
+#modal .regalia13>small+small{color:#bdcdd6;font-size:12px}
+@media(orientation:portrait){
+ #modal #craftDetail:has(.regalia13){max-height:min(56dvh,437px)}
+ #modal #craftDetail:has(.regalia13) .stand12{height:clamp(92px,15dvh,148px)}
+}
+@keyframes stamp13{0%{transform:scale(.86);color:#ffd273}40%{transform:scale(1.04);color:#fff7cb}100%{transform:none}}
+@keyframes quench13{0%{filter:brightness(2.4) sepia(1);transform:translateY(-8%) rotate(7deg)}28%{transform:translateY(3%) rotate(-2deg)}70%{filter:brightness(1.2)}100%{transform:none}}
+@keyframes spark13{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) #modal .craftReceipt{animation:stamp13 .44s ease-out}
+ html:not(.still6) #modal .craftReceipt+.craftBody10 .piece12{animation:quench13 .63s ease-out}
+ html:not(.still6) #modal .craftReceipt+.craftBody10 .stand12:first-child{position:relative;overflow:hidden}
+ html:not(.still6) #modal .craftReceipt+.craftBody10 .stand12:first-child:after{content:"";pointer-events:none;position:absolute;left:50%;top:46%;width:4px;height:4px;background:#ffce5b;border-radius:100%;box-shadow:16px 28px #ffbc31,30px -15px #ffc742,-27px -22px #ffe8ba,5px -40px #fcb056,-42px 16px #ffdd82,48px 6px #ffcc7c,-9px 31px #fca340,-58px -9px #ffdd82;opacity:0;animation:spark13 .52s .12s ease-out}
+}

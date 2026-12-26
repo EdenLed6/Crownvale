@@ -1,0 +1,17 @@
+#modal .researchPlane .recipeNode{width:160px;margin-left:-15px;border-radius:15px}
+#modal .researchPlane .recipeNode span{gap:1px 3px;grid-template-columns:20px auto 16px}
+#modal .researchPlane .recipeNode span i:nth-child(3){width:16px;height:16px}
+#modal .researchPlane .recipeNode span small{grid-column:1/-1;color:#ffda8d;font:800 12px/1.15 Nunito;margin:0}
+#modal .studyRecipe14{display:block;line-height:1.25;color:#ffdc99;overflow-wrap:anywhere}
+#modal .studyRecipe14 i{display:inline-flex;vertical-align:middle;width:17px;height:17px;margin-right:4px}
+#modal .studySelection .studyTitle strong{min-width:0;overflow-wrap:anywhere}
+@media(min-width:550px) and (max-width:650px) and (max-height:545px){
+ #modal .studySelection .studyTitle strong{font-size:14px}
+ #modal .studyRecipe14{font-size:12px}
+ #modal .studyRecipe14 i{display:none}
+}
+@media(max-width:360px){
+ #modal .studyRecipe14{font-size:12px;letter-spacing:-.15px}
+ #modal .studyRecipe14 i{display:none}
+ #modal .scholar:has(.studyRecipe14) .studySelection{padding-inline:5px}
+}

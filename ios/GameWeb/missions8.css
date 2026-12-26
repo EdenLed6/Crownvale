@@ -1,0 +1,15 @@
+.duty8{display:block;padding:7px 9px;margin:0 0 8px;border:1px solid #ae9663;border-radius:12px;background:linear-gradient(125deg,#194449,#19292f);color:#ffeab9;font:800 14px/1.2 Nunito,sans-serif}
+.duty8 summary,.missionTitle8{display:flex;align-items:center;text-align:left;gap:9px;min-height:44px}
+.duty8 summary{cursor:pointer}.duty8 summary:after{content:'+';margin-left:auto;font-size:19px}.duty8[open] summary:after{content:'−'}
+.duty8 small,.duty8 em{display:block;font:700 12px/1.22 Nunito,sans-serif;letter-spacing:0;white-space:normal;text-transform:none;color:#e5f8ec}
+.duty8 em{color:#ffe2a7}.duty8>small{text-align:center;margin-top:5px}.duty8 i,.duty8 svg{width:23px;height:23px}
+.duty8 button{width:100%;min-height:45px;padding:6px;color:#ffefd1;background:#1c5b50;border:1px solid #9addb1;border-radius:8px;text-align:center;white-space:normal;font:800 14px/1.18 Nunito,sans-serif;text-transform:none;letter-spacing:0}
+.duty8 button:disabled{color:#e4ebe5;background:#24303a;border-color:#7d916b;opacity:1}.duty8 button:active{background:#9f562e}
+.cards8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.cards8 button{display:grid;justify-items:center;align-content:space-between;gap:4px;padding:7px 4px;background:#18383d;border-color:#417771}.cards8 button:first-child{background:#215852;border-color:#ebc079}
+.trail8{display:flex;position:relative;align-items:center;justify-content:space-around;margin:0 0 8px}
+.trail8:before{content:'';position:absolute;background:#a28250;height:2px;width:70%}
+.trail8 b{position:relative;display:grid;place-items:center;border:1px solid #ae9066;background:#26313d;width:24px;height:24px;border-radius:100%}
+.trail8 b.live{background:#ffe6aa;color:#47272a}.trail8 b.taken{background:#27766b;color:white}
+.duty8 small+button{margin-top:6px}
+#hud button.tactics5 b.cue8,#hud button.tactics5 b.warn8{font:900 12px/1 Nunito,sans-serif;color:#9ffce2;letter-spacing:0}
+#hud button.tactics5 b.warn8{color:#ffaf93;font-size:11px}

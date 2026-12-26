@@ -1,0 +1,7 @@
+.crossings42{color:#f6dda4;padding:6px 0;text-align:center;font:700 13px/1.2 Nunito}
+.crossings42>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
+.crossings42 span{display:flex;align-items:center;flex-direction:column;padding:5px 2px;background:#271923;border:1px solid #bc955780;border-radius:10px}
+.crossings42 .kept{background:#24574d;border-color:#efcf96}
+.crossings42 i{width:24px;height:24px}
+.crossings42 span b,.crossings42 small{font-size:11px;color:#fff1c9}
+.crossings42 small{display:block;line-height:1.22}

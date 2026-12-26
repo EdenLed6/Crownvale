@@ -1,0 +1,9 @@
+.wellNotes10,.wellRecap10{border:1px solid #82724b;border-radius:12px;background:#19262b;padding:6px 10px;margin:8px 0;text-align:left;color:#ffe29d}
+.wellNotes10 summary,.wellRecap10{display:flex;align-items:center;gap:8px;font-weight:700;min-height:48px;cursor:pointer}
+.wellNotes10 summary::after{content:'+';margin-left:auto;color:#f8c86a}
+.wellNotes10[open]>summary::after,.wellNotes10 details[open]>summary::after{content:'−'}
+.wellNotes10>svg{display:block;width:100%;max-height:84px;background:#152330;border-radius:8px}
+.wellNotes10 summary svg,.wellRecap10 svg{width:26px;height:26px;flex-shrink:0}
+.wellNotes10 small,.wellRecap10 small{display:block;color:#efdfc4;font:inherit;font-size:.88em;line-height:1.35;margin:5px 0}
+.wellNotes10 details{border-top:1px solid #5a594a;margin-top:6px}
+.wellRecap10{cursor:default}

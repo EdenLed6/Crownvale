@@ -1,0 +1,99 @@
+/* Keep the destination and payment on the same map. */
+#modal .cvChart .find11{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:48px;min-height:48px;border-radius:10px;border:1px solid #e2c17d;color:#ffe7a6;background:#214143;font:800 13px Nunito}
+#modal .cvChart .atlasExit{min-height:48px;min-width:48px}
+#modal .cvChart .atlasTabs{min-width:0;gap:3px}
+#modal .cvChart .atlasTabs button{min-width:0;padding:1px;gap:1px;min-height:48px;line-height:1.1}
+#modal .cvChart .atlasTabs button small{font:700 11px/1.2 Nunito;color:#ffde99}
+.cvRibbon .sigil11{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#2c2031;box-shadow:0 1px 3px #291e28aa;border:1px solid #e1bc7b;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;pointer-events:none}
+.cvRibbon .sigil11 i{width:17px;height:17px;display:flex}
+.cvPin.known .sigil11{background:#14463c}
+.cvPin.questArea .sigil11{background:#844121}
+#modal .cvChart .cvPin .cvRibbon{position:relative}
+#modal .cvChart .worldSheet{border-radius:18px;box-shadow:0 7px 18px #120e1d80,inset 0 0 0 2px #63493c;background:linear-gradient(130deg,#153338,#211e29 66%);border:2px solid #e9c479}
+.worldSheet .worldHead h2{flex:1;min-width:0;line-height:1.15;overflow-wrap:anywhere}
+.worldSheet .worldHead{gap:5px}
+.aim11{display:flex;align-items:center;gap:10px;margin-block:6px 9px;font:800 16px/1.25 Nunito}
+.aim11>i{width:36px;height:36px;flex:none}
+.aim11 small,.why11{display:block;text-align:left;font:700 13px/1.24 Nunito;color:#9edbd2}
+.worldSheet .atlasFacts.pay11{display:block;border-radius:9px;padding:7px 10px;background:#111a23bb;margin:6px 0}
+.pay11>span{font:700 13px Nunito;color:#bce0d7}
+.worldSheet .pay11 b{justify-content:start;flex-wrap:wrap;gap:3px 12px;font:800 14px Nunito}
+.pay11 b span,.pick11 b span{display:inline-flex;gap:3px;align-items:center}
+.pay11 b span i,.pick11 b span i{height:20px;width:20px}
+.why11{margin:5px 0 9px}
+#modal .cvChart .riskLevels{gap:3px;margin:8px 0}
+#modal .riskLevels button{font:800 13px Nunito;min-width:0;padding-inline:0}
+#modal .cvChart .findSheet11{width:min(96%,530px);top:calc(var(--top) + 4px);bottom:calc(var(--bottom) + 5px);max-height:none;padding:10px;z-index:20;box-shadow:0 0 0 120vmax #10142290}
+.findSheet11 .findBody11{display:flex;flex-direction:column;gap:9px;min-height:0;flex:1}
+.filters11{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#modal .filters11 button{display:flex;gap:3px;border-radius:9px;min-height:48px;background:#14242b;color:#fff0ce;border:1px solid #978061;font:800 13px/1.1 Nunito;padding:2px}
+.filters11 button i{width:19px;height:19px;flex:none}
+#modal .filters11 button.chosen{background:#136657;border-color:#ffdf89}
+.pickList11{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.advice11{color:#a8e1d7;font:800 14px/1.3 Nunito;padding:4px 2px 9px}
+#modal .pick11{background:#16292f;border:1px solid #766853;border-radius:12px;margin:0 0 6px;padding:10px 8px;display:flex;gap:9px;width:100%;min-height:64px;text-align:left;font:800 16px Nunito}
+.pick11>i{flex:none;width:30px;height:30px}
+.pick11>span{display:flex;flex-direction:column;flex:1;min-width:0;overflow-wrap:anywhere}
+.pick11 small,.pick11 em,.pick11 b{font:700 13px/1.3 Nunito;color:#d9ebea;text-align:left}
+.pick11 b{color:#ffdc87;display:flex;flex-wrap:wrap;gap:3px 8px;margin-top:4px}
+.pick11 em{color:#f4cd92;text-align:right}
+@media(max-width:354px){
+ #modal .cvChart header{gap:3px;padding-inline:4px}
+ #modal .cvChart .atlasTabs button small{font-size:10px}
+ #modal .filters11 button{flex-direction:column;font-size:12px}
+ #modal .cvChart .worldSheet{padding-inline:8px}
+}
+#modal .cvChart .atlasTools{align-items:stretch}
+@media(max-height:480px){
+ #modal .cvChart .worldSheet:not(.findSheet11){bottom:52px;max-height:calc(100% - 106px)}
+ .worldSheet .aim11{margin:3px 0;font-size:14px}
+ .worldSheet .aim11:not(.primaryTale11) small{display:none}
+ #modal .worldSheet .aim11 strong{font-size:14px}
+ #modal .worldSheet .pay11{display:flex;gap:6px;padding:3px;margin:3px 0}
+ #modal .worldSheet .pay11 b{font-size:13px;gap:2px 6px}
+}
+.ledgerEntry11{display:flex;align-items:center;gap:6px;padding-block:7px;border-bottom:1px solid #7b573a60;font:700 13px Nunito}
+.ledgerEntry11 b{flex:1}.ledger11 summary i{height:22px;width:22px}
+.ledgerEntry11 time{font-variant-numeric:tabular-nums}
+#modal .cvChart .atlasTools button{padding-block:3px}
+#modal .atlasTools button small{font:700 11px/1 Nunito;color:#ffd38d}
+#modal .pick11.featured11,.special11{background:#103f3c;border:1px solid #e9b65a}
+.special11{font:800 15px Nunito;padding:9px;margin-bottom:6px;border-radius:9px}
+.special11 small{display:block;font:700 14px Nunito}
+#modal .wolfLink11{min-height:48px;background:#16483e;border:1px solid #c4aa62;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;color:#fff3bb;font:800 15px Nunito}
+.wolfLink11 i{width:24px;height:24px}
+#modal .trackChoice .questPay11{display:block;font:800 13px/1.3 Nunito;color:inherit;opacity:.94}
+@media(max-height:560px),(max-width:305px){#modal .atlasTools button small{display:none}}
+@media(min-height:561px){#modal .cvChart:has(.atlasTools) .worldSheet:not(.findSheet11){bottom:calc(var(--bottom) + 116px);max-height:calc(100% - var(--bottom) - var(--top) - 197px)}}
+.lampReceipt11{display:flex;gap:7px;margin:6px 0;align-items:center;border:1px solid #a48354;border-radius:10px;padding:8px;background:#352635;font:800 14px/1.3 Nunito;color:#ffdc88}
+.lampReceipt11>i,.side11 i,.lampBook11 i{width:22px;height:22px;flex:none}
+.lampReceipt11 small,.lampEntry11 small,.lampEntry11 b{display:block;font:700 13px/1.25 Nunito;color:#f6ead3;text-align:left}
+.lampEntry11{padding:8px 4px;border-bottom:1px solid #88582f55;font:700 14px/1.3 Nunito}
+.lampEntry11 small,.lampEntry11 b{color:#5a3225}
+.side11 summary{min-height:48px;display:flex;align-items:center;gap:6px;font:800 14px Nunito;color:#ffda92}
+.side11 summary:after{content:'+';margin-left:auto;font-size:20px}
+.side11[open] summary:after{content:'−'}
+.worldSheet .atlasExtra91 summary{min-height:48px}
+#modal .cvChart .round:before{inset:0}
+#modal .worldHead .round{padding:0}
+#modal .aim11 strong,#modal .pick11 strong{font:800 16px/1.25 Nunito}
+#modal .cvChart .findSheet11{justify-content:initial}
+#modal .findSheet11 .worldHead{margin:0 0 8px}
+#modal .pick11:active{background:#22504a}
+@media(max-height:555px),(max-width:305px){
+ #modal .cvChart .atlasTabs button small,.cvRibbon .sigil11{display:none}
+ #modal .cvChart .atlasTabs button{font-size:11px;white-space:normal}
+}
+@media(max-height:480px){
+ #modal .cvChart .findSheet11{padding:3px 8px}
+ .findBody11 .filters11{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;max-width:40%;flex:1;overflow:auto}
+ #modal .filters11 button{flex-direction:column;font-size:12px}
+ .findSheet11 .findBody11{flex-direction:row}
+ #modal .cvChart .find11,.cvChart .atlasTabs button{flex-direction:row}
+}
+@media(max-width:305px){
+ #modal .cvChart .atlasTabs button{overflow-wrap:anywhere;font-size:10px}
+ #modal .riskLevels button{font-size:11px}
+ #modal .filters11 button{font-size:11px}
+ .pick11>i{display:none}
+}

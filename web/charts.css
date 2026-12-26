@@ -1,0 +1,20 @@
+.adventureChart{margin:10px auto;border-radius:16px;border:2px solid #c59554;box-shadow:0 2px 0 2px #221625,inset 0 0 0 2px #735035;overflow:hidden;background:#111c2a;width:min(100%,410px)}
+.chartView{width:100%;position:relative;aspect-ratio:1;overflow:hidden;touch-action:none;cursor:grab}
+.chartView:active{cursor:grabbing}
+.chartView .chartLayer{display:block;position:absolute;inset:0;margin:0;padding:0;transform-origin:center;touch-action:none}
+.chartView canvas,.chartView #atlas{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;border:0;touch-action:none;cursor:inherit;border-radius:0}
+.chartView .chartLayer button.cell{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:none;padding:0;border:none;touch-action:none;pointer-events:auto}
+.chartView .chartLayer button.cell:disabled{pointer-events:none}
+.chartView .chartLayer button.cell:active{box-shadow:inset 0 0 0 2px #ffd889}
+.chartView .chartNorth{position:absolute;left:6px;top:6px;width:30px;text-align:center;font:700 13px Cinzel;color:#fff1c9;text-shadow:0 1px 3px #1f1820;pointer-events:none}
+.chartView .chartNorth svg{width:22px;margin:auto;filter:drop-shadow(0 1px 2px #413123)}
+.chartTools{display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(#3c2e3c,#241d2a);border-top:1px solid #aa8453}
+.chartTools button{flex:none;width:44px;height:44px;font-size:23px;color:#ffe1a7;border-left:1px solid #7d634b}
+.chartTools .chartKey{margin-right:auto;padding-left:6px;font:700 12px Nunito}
+.chartKey b{color:#ffd46e}.chartKey b+b{color:#ef654e;margin-left:4px}
+.chartKey b+b+b{color:#89e5ce}
+#radar{touch-action:manipulation}
+.radar:after{content:'N';position:absolute;top:2px;left:4px;color:#ffde94;font:bold 10px Nunito;text-shadow:0 1px 3px #101829}
+@media(max-height:500px) and (orientation:landscape){.adventureChart{width:min(100%,250px)}}
+
+.chartView .chartFloor{position:absolute;right:8px;top:7px;font:bold 11px Nunito;color:#ffe5aa;background:#1c1426d9;border:1px solid #d1a96b;border-radius:5px;padding:2px 6px;pointer-events:none}

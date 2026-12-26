@@ -1,0 +1,92 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),serve=require('../tools/serve.cjs');
+(async()=>{
+ const server=serve().listen(0,'127.0.0.1');
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+  const p=await browser.newPage({viewport:{width:360,height:780},isMobile:true,hasTouch:true});
+  const errors=[];p.on('pageerror',e=>errors.push(e.stack));p.setDefaultTimeout(8000);
+  await p.goto('http://127.0.0.1:'+server.address().port+'/');
+  const ev=x=>p.evaluate(x);
+  const prepare='closePanel();cancelControls();state=fresh();state.chapter=10;state.sound=false;depart(state,0);refresh();';
+  const lair=prepare+'const j=state.journey;j.room="lair";j.nodes=current(j).nodes;current(j).seen=true;j.tracked=true;j.rune=true;refresh();';
+  await ev(prepare);
+  const modes=await ev(()=>{
+   const active=hud.querySelector('.autoRun41'),neighbor=hud.querySelector('.autoGather');
+   const runBox=active.getBoundingClientRect(),roomBox=neighbor.getBoundingClientRect();
+   action('autoRun41');const route=autoGather;action('autoGather');
+   const first=!!route&&autoGather===route&&active.innerText.includes('Stop');
+   action('autoRun41');action('autoGather');const room=autoGather;action('autoRun41');
+   const second=!!room&&!room.run&&autoGather===room&&neighbor.innerText.includes('Stop');
+   const stable=runBox.left===active.getBoundingClientRect().left&&roomBox.left===neighbor.getBoundingClientRect().left;
+   stopGather('No safe route');
+   return {first,second,stable,reason:!!hud.querySelector('.routeReason10')};
+  });
+  assert.deepEqual(modes,{first:true,second:true,stable:true,reason:true});
+  await p.locator('.autoRun41').tap();assert(!await ev('!!hud.querySelector(".routeReason10")'));
+  await ev('crownPause()');assert(await ev('!autoGather&&!goal&&!buttonHeld&&!modal.hidden'));
+  await ev('crownResume()');
+  const result=await ev('(()=>{'+lair+'const n=threat(j),h=j.hp;toggleRun41();gatherTick(j,.05);return [h,j.hp,!!modal.querySelector(".rivalReady41"),!!modal.querySelector(".duelDemo10"),!!autoGather,n.hp]})()');
+  assert.equal(result[0],result[1]);assert.deepEqual(result.slice(2,5),[true,true,false]);
+  for(const [width,height] of [[320,568],[640,320],[360,780]]){
+   await p.setViewportSize({width,height});
+   const buttons=await ev(()=>[...modal.querySelectorAll('.split button')].map(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&r.top>=0&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}));
+   assert.deepEqual(buttons,[true,true],width+' fight/retreat');
+   if(process.argv.includes('--shots'))await p.screenshot({path:require('path').join(require('os').tmpdir(),'battle10-'+width+'.png')});
+  }
+  await p.locator('.rivalReady41 .cta.primary').tap();
+  assert(await ev('modal.hidden'));
+  const interrupted=await ev('(()=>{const j=state.journey,n=threat(j);j.x=n.x;j.z=n.z+1.5;windUp(j,n);n.wind=.07;crownPause();return [j.hp,n.wind]})()');
+  await p.reload();
+  assert(await ev('!modal.hidden&&!autoGather&&!buttonHeld'));
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  assert.deepEqual(await ev('[state.journey.hp,threat(state.journey).wind]'),interrupted);
+  await ev('(()=>{'+lair+'firstDuel10(j)})()');
+  const intro=await ev('duelPaused10(state.journey)');assert(intro);
+  await p.locator('.lesson10 button').tap();
+  assert(!await ev('duelPaused10(state.journey)'));
+  const flags=await ev('(()=>{'+lair+'return [true,false].flatMap(caution=>[.34,.35,.36].map(v=>{closePanel();state.path42={first:"near",locks:false,caution,override6:true};j.hp=health(state)*v;return !!dangerPause42(j)}))})()');
+  assert.deepEqual(flags,[true,true,false,false,false,false]);
+  const lowLevel=await ev(()=>{
+   closePanel();state=fresh();state.sound=false;state.chapter=10;startExpanse(state,0,2);refresh();
+   const j=state.journey;j.hp=health(state)*.35;
+   const low=dangerPause42(j);closePanel();
+   state.path42={first:'near',caution:false,locks:false,override6:true};
+   return [low,dangerPause42(j)];
+  });
+  assert.deepEqual(lowLevel,[true,false]);
+  const reactions=await ev('(()=>{'+lair+'const n=threat(j);return [900,1200,1200].map((ms,i)=>{n.enraged=i!==1;state.hero.assist=i===2;bossWind41(j,n);n.wind*=.8;const elapsed=Math.round(n.wind*1000);const out=react41(state,n);n.duel.cd=0;return ms===elapsed&&!!out&&n.rest>2&&!n.wind})})()');
+  assert.deepEqual(reactions,[true,true,true]);
+  await ev('(()=>{'+prepare+'const j=state.journey;j.room="cache";j.nodes=current(j).nodes;current(j).seen=true;const n=j.nodes.find(n=>n.t==="chest");j.x=n.x;j.z=n.z;state.lockpicks=1;refresh();lockPanel(n);startLock()})()');
+  const slider=p.locator('#pickAngle10'),rect=await slider.boundingBox();
+  assert(rect.height>=48);
+  await p.touchscreen.tap(rect.x+rect.width*.75,rect.y+rect.height/2);
+  assert(+await slider.inputValue()>20);
+  const cdp=await p.context().newCDPSession(p);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+30,y:rect.y+20,id:2}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+  assert(await ev('state.lockpicks===1&&state.journey.nodes.find(n=>n.t==="chest").pins.wear===0&&checkSave(state)'));
+  await ev(prepare+'state.sound=true;');
+  await p.locator('.autoRun41').tap();await ev('soundtrack.status.loading');
+  const cues=await ev(()=>{
+   for(let i=0;autoGather&&i<4500;i++)tick(.05);
+   const j=state.journey;
+   if(!modal.querySelector('.rivalReady41')||j.room!=='lair')throw Error('no boss');
+   closePanel();hitEnemy(state,threat(j),9999);fieldHUD();soundtrack.follow(j,1e8);
+   if(!checkSave(state)||j.result10!=='triumph')throw Error('invalid victory');
+   const first=soundtrack.status.resolutions10;soundtrack.result('triumph',j);
+   const second=soundtrack.status.resolutions10;
+   const copy=JSON.parse(JSON.stringify(j));soundtrack.follow(copy,2e8);
+   const third=soundtrack.status.resolutions10;
+   return [first,second,third];
+  });
+  assert.deepEqual(cues,[1,1,1]);
+  await p.reload();
+  assert(await ev('state.journey?.result10==="triumph"&&checkSave(state)&&!modal.hidden'));
+  await p.locator('#modal [data-do=close]').first().tap();
+  await p.locator('.exitRun').tap();await ev('soundtrack.status.loading');
+  assert(await ev('!state.journey&&soundtrack.status.resolutions10===0'));
+  assert.deepEqual(errors,[]);
+  console.log('PASS Auto intent lock, stationary resume, 3 handoff layouts, manual rehearsal, safety boundaries, 2 counter windows, one result across reload');
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

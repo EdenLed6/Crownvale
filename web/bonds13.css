@@ -1,0 +1,51 @@
+.bondPage13{font-size:15px;line-height:1.32;overflow-wrap:anywhere}
+.bondPage13 small,.bondField13 small{display:block;color:#d6dbd2;font-size:13px;line-height:1.35}
+.bondTabs13,.bondPath13{display:flex;gap:6px}
+.bondTabs13 button,.bondChoice13,.bondPuzzle13 button{border:1px solid #627987;background:#132833;border-radius:12px;min-height:44px}
+.bondTabs13 button{flex:1 1 0;min-width:0;flex-direction:column;padding:5px 1px;font-size:15px}
+.bondTabs13 button>svg,.bondChoice13>svg{width:48px;height:48px;border-radius:50%;background:radial-gradient(ellipse at 45% 38%,#4d7a80,#13222f);border:1px solid #739390}
+.bondTabs13 button.chosen,.bondChoice13.chosen{border-color:var(--bond);background:linear-gradient(145deg,#235154,#1c3339);box-shadow:inset 0 0 0 1px var(--bond)}
+.bondTabs13 small,.bondTabs13 span{line-height:1.3}
+.bondTabs13 .chosen small,.bondStory13>small,.bondReceipt13,.bondAbility13 b{color:var(--bond)}
+.bondStory13,.bondAbility13{background:linear-gradient(130deg,#091b27,#142d37);border:1px solid #415764;padding:12px;margin-top:10px;border-radius:14px}
+.bondStory13 h3{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:16px;line-height:1.24;margin:0;color:#ffdf98}
+.bondStory13 h3 small{flex-shrink:0;color:#ffd77a}
+.bondPage13 p{margin:9px 0;font-size:15px;line-height:1.32}
+.bondPath13{margin:0 0 12px}
+.bondPath13 i{height:5px;border-radius:3px;background:#344a55;flex:1}
+.bondPath13 i.done{background:var(--bond)}
+.bondPath13 i.next{background:#ffcf77}
+.bondField13,.bondAbility13>div,.bondChoice13{display:flex;align-items:center;gap:9px;text-align:left;justify-content:flex-start}
+.bondField13{margin:9px 0;padding:9px;background:#213d49;border-radius:10px}
+.bondField13>i,.bondAbility13>div>i{width:25px;flex:none;height:25px}
+.bondField13 strong,.bondChoice13{color:#ffe3aa}
+.bondChoice13{width:100%;margin-top:8px;padding:8px}
+.bondChoice13 svg{width:36px;height:36px;flex-shrink:0}
+.bondChoice13 span{flex:1}
+.bondAbility13 small{margin-top:5px}
+.bondReceipt13{padding:10px;background:#1c3634;border-radius:9px;margin:10px 0}
+.bondPage13 summary{padding:14px 0;cursor:pointer;color:#ffd998}
+.bondChoice13 .strong13{color:var(--bond)}
+.bondTabs13 button>svg{transition:transform .2s}
+.bondTabs13 button.chosen>svg{transform:scale(1.08)}
+.bondPuzzle13 .cursor{animation:pulseBond13 .24s ease-out}
+.still6 .bondTabs13 button>svg{transition:none}
+.still6 .bondPuzzle13 .cursor{animation:none}
+@keyframes pulseBond13{from{transform:scale(.8)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.bondTabs13 button>svg{transition:none}.bondPuzzle13 .cursor{animation:none}}
+@media(max-width:315px){.bondCard13 .headrow>i{display:none}.bondTabs13 button>svg{width:37px;height:37px}.bondCard13 .headrow h2{font-size:16px}}
+.bondPage13 details p{padding-left:8px;border-left:2px solid var(--bond)}
+.bondPuzzle13{text-align:center;line-height:1.4;padding-top:8px}
+.bondPuzzle13 section{display:grid;position:relative;grid-template-columns:repeat(4,1fr);width:min(100%,240px);aspect-ratio:1;margin:8px auto;background:radial-gradient(ellipse,#284751,#09151c);border-radius:14px}
+.bondPuzzle13 section svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--bond);opacity:.54}
+.bondPuzzle13 section button{min-width:0;min-height:0;margin:2px;font-size:21px;background:#253d49;border-color:#a7b5ac}
+.bondPuzzle13 section button:disabled{opacity:1;filter:none;border-color:#395563;color:#a4afb1;background:#102330}
+.bondPuzzle13 section button.on{color:var(--bond)}
+.bondPuzzle13 section button.finish{color:#ff9f79;background:#512d2a}
+.bondPuzzle13 section button.cursor{color:#15312e;background:var(--bond);font-weight:bold}
+.bondPuzzle13 section button:enabled{border-color:#ffd278;box-shadow:inset 0 0 0 1px #ffcb6e}
+.bondReset13{display:flex;gap:4px;align-items:center;justify-content:space-between}
+.bondReset13 button{padding:4px 9px}
+.bondReset13 b{font-size:13px}
+@media(max-width:330px){.bondCard13.card{padding-left:10px;padding-right:10px}.bondCard13.card>header{margin-left:-10px;margin-right:-10px}.bondStory13,.bondAbility13{padding:8px}.bondReset13 button{padding:2px 5px}.bondPuzzle13 section button{margin:1px}}
+@media(max-height:520px){.bondTabs13 button>svg{width:32px;height:32px}.bondStory13{padding:7px}.bondPuzzle13 section{width:min(100%,196px)}}

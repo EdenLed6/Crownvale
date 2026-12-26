@@ -1,0 +1,54 @@
+/* Expand frequent inputs without scaling the illustrations. */
+#hud .headStock .profile{min-width:48px}
+#hud :is(.settings,.tools button){width:48px;height:48px}
+#hud .cityServices button,#hud :is(.hp,.area,.exitRun,.autoRun41,button.autoGather,.plan5,.hrArt){min-height:48px}
+#hud button.hrArt{min-width:48px}
+#modal :is(.headrow .round,.worldHead .round,.studyTools button,.craftResult button){min-height:48px;min-width:48px}
+#modal :is(.schools,.craftTools,.studySelection,.packs9,.atlasTools,.atlasScale,.riskLevels) button,
+#modal #craftDetail button,#modal .cvChart .worldSheet .split .cta{min-height:48px}
+#modal .studyTools button{width:48px}
+#modal .cvChart:has(.worldSheet) .atlasTask{visibility:hidden}
+.cvChart .atlasTools button[data-do=sagaCrew]{line-height:1.05}
+.pinTag10{position:absolute;top:-7px;left:-6px;width:23px;height:23px;border-radius:50%;background:#124641;border:1px solid #ffde8e;pointer-events:none}
+.pinTag10 i,.project10 i{display:inline-flex;width:20px;height:20px}
+.worldSheet .source10{margin:0;text-align:right;color:#ebd3a1}
+.project10,.receipt10,.new10{padding:5px 9px;font:800 14px/1.22 Nunito;color:#ffe4a0;background:#442b26;border-radius:8px}
+.project10{display:flex;gap:8px;align-items:center}
+.receipt10,.new10{display:block;background:#13383b;color:#d3f1df;text-align:center;margin-block:5px}
+.lab10 textarea{width:100%;height:100px}
+#modal button:focus-visible,#hud button:focus-visible{outline:3px solid #fff6b4;outline-offset:1px}
+#hud button:active:not(:disabled){box-shadow:0 0 0 2px #fff6c1,0 0 15px #ffc97980}
+#pins .crossing10{width:48px;height:48px;background:#134343;border:2px solid #ffd78d;border-radius:50%;box-shadow:0 0 0 3px #142929bb,0 3px 8px #0d243f88}
+.crossPanel10>svg{width:100%;max-height:15vh;border-radius:9px;background:#244953}
+.crossChoice10,.trailStudy10{display:flex;align-items:center;gap:9px;text-align:left}
+.crossChoice10{width:100%;margin-top:6px;min-height:58px;background:linear-gradient(#205351,#183d40);padding:7px 12px;color:#ffe9ac;font:800 16px Nunito}
+.crossChoice10>span{flex:1}
+.crossChoice10 small{display:block;font:700 13px Nunito;color:#dbebe8}
+.crossChoice10 i,.trailStudy10 i{display:inline-block;width:27px;height:27px;flex-shrink:0}
+.trailStudy10{font:700 13px Nunito;color:#d4fff2;padding:4px;border-block:1px solid #e7ce8a55}
+.yield10{display:flex;align-items:center;justify-content:center;gap:4px;color:#f5d295;font-weight:800}
+.yield10 i{height:22px;width:22px;margin-left:6px}
+@media(orientation:landscape) and (min-height:311px) and (max-height:340px){
+ #hud .hrBattle{top:calc(var(--top) + var(--chart) + 2px)}
+}
+@media(orientation:portrait){#hud .workshop .benchTabs button{flex:1 1 auto;min-width:max-content}}
+@media(max-width:305px){
+ #hud .workshop .plans .modelTile{width:46px;height:46px}
+ #hud .workshop .plans .blueprint{min-height:46px}
+ #hud .workshop .benchTabs{display:grid;grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:305px){
+ #hud .workshop .benchDrawer{max-height:65%}
+ #hud .benchTop .resetCity{position:absolute;top:calc(var(--top) + 94px);left:var(--left);width:48px}
+ #hud .cityServices button{font-size:13px;gap:3px;padding:0 3px}
+}
+@media(min-width:550px) and (max-height:370px){
+ #modal .researchOnly .researchBoard{display:grid;grid-template-columns:minmax(0,1fr) 49px}
+ #modal .researchOnly .researchMap{height:100%}
+ #modal .researchOnly .studyTools{border-top:0;flex-direction:column;justify-content:space-evenly}
+ #modal .researchOnly .researchCount{pointer-events:none;background:#121823df;bottom:3px;left:4px;padding:1px 4px;border-radius:4px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ html.left43 #hud .hrBattle{left:calc(var(--left) + 168px)}
+}
+

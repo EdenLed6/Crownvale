@@ -1,0 +1,10 @@
+.craftBook:has(.runes6[open]) #craftDetail{display:none}#craftList .runes6{grid-column:1/-1;margin:0}.runes6{margin:7px 0;padding:4px 9px;border:1px solid #bf9058;border-radius:12px;background:linear-gradient(125deg,#18393b,#282031);color:#ffe1a3;text-align:left}
+.runes6 summary,.runes6 button{min-height:46px;display:flex;align-items:center;gap:6px;color:#ffe2a8;cursor:pointer;font:800 15px Nunito,sans-serif}
+.runes6 summary:after{content:'+';margin-left:auto}.runes6[open] summary:after{content:'−'}
+.runes6 i{width:27px;height:27px}.runes6 .dies6{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.runes6 button{width:100%;padding:0;justify-content:center;position:relative;border:1px solid #85694b;border-radius:8px;background:#27202a}
+.runes6 button[aria-pressed=true],.runes6 .dieInfo6 button{background:#175b52;border-color:#f5cc78}
+.runes6 button b{position:absolute;right:0;top:0;color:#9dffe1}.runes6 button:disabled{background:#3b3341;color:#e9dabe}
+.runes6 .dieInfo6{text-align:center;font:800 15px Nunito,sans-serif;padding-top:8px}
+.runes6 .dieInfo6 p,.runes6 .dieInfo6 small{display:block;margin:4px 0;color:#fff3dc;font:700 13px Nunito,sans-serif}
+.runes6 .dieInfo6 span{display:inline-block;font-size:13px;padding:4px}.runes6 .won6{color:#82f1cc}

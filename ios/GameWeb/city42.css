@@ -1,0 +1,65 @@
+/* River charter */
+.wake42{text-align:center;line-height:1.24}
+.river42{width:100%;display:block;margin-top:6px;border-radius:9px;border:1px solid #a07e54}
+.compact42,.cargo42>div,.district42>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.compact42 span,.cargo42 b,.goods42{display:inline-flex;align-items:center;gap:4px}
+.compact42{font-weight:800;font-size:13px;padding:6px;background:#17182791;border-radius:0 0 9px 9px}
+.wake42 p,.wake42 h3{margin:8px 0;line-height:1.23}
+.wake42 h3{font-size:15px}
+.wake42 p{font-size:15px}
+.wake42 small,.cargoHouse42 small,.stall42 small,.district42 small{display:block;font-size:13px;line-height:1.23;margin:4px auto;color:#f7dfb2}
+.compact42 i,.cargo42 i,.goods42 i,.cargoHouse42 summary i{width:22px;height:22px;vertical-align:middle;flex-shrink:0}
+.proof42{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.proof42 button{display:flex;align-items:center;flex-direction:column;justify-content:start;border-radius:10px;padding:7px 3px;color:#fff5cd;background:linear-gradient(#524447,#2d2431);border:1px solid #b99865;min-width:0;overflow-wrap:anywhere}
+.proof42 button:disabled{opacity:1;background:linear-gradient(#286859,#183e40);color:#fff5cd;border-color:#c3ffd9}
+.proof42 i{width:39px;height:39px}
+.proof42 b{font-size:14px;font-family:Nunito}
+.proof42 small,.wake42 .fate42 small{font:700 13px/1.18 Nunito;text-transform:none}
+.note42,.paid42,.rest42{display:block;line-height:1.2;text-align:center;font-size:14px;margin:7px 0;color:#ffe8a9}
+.paid42{color:#beffde;font-weight:bold;background:#184739;padding:9px;border-radius:8px}
+.wake42 .fate42{display:block;background:linear-gradient(#385a5f,#213341);min-height:76px}
+.wake42 .fate42+.fate42{background:linear-gradient(#76472d,#442d31)}
+.wake42 .fate42 b{color:#ffdd87;font-size:12px}
+.stall42,.cargoHouse42{border-radius:10px;padding:10px;background:#182c31;color:#fff2d1;border:1px solid #a18357;margin:10px 0}
+.stall42{display:grid;grid-template-columns:1fr auto;gap:3px 4px;align-items:center}
+.stall42 small{margin:0}
+.stall42 .cta{grid-area:1 / 2 / span 2 / 3;min-height:50px}
+.cargoHouse42{padding:0}
+.cargoHouse42 summary{padding:12px;line-height:1.2;font-weight:bold;color:#ffdf96;min-height:46px}
+.cargoHouse42 summary i{margin-right:6px}
+.cargoHouse42>small,.cargoHouse42>h3{padding:0 12px}
+.cargoGrid42{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));padding:5px;gap:6px}
+.cargo42,.district42{border-radius:8px;padding:7px;background:#0c1b22b0;line-height:1.15;font-size:14px}
+.cargo42{display:flex;flex-direction:column}
+.cargo42>div{margin-bottom:4px}
+.cargo42 small{margin:3px 0}
+.cargo42 small:last-of-type{margin-bottom:6px}
+.cargo42 .cta,.stall42 .cta{margin-top:auto;min-height:46px;font:bold 14px Nunito;padding:4px}
+.cargo42 .cta+.cta{margin-top:4px}
+.missing42{color:#ffa793}
+.district42{margin:7px}
+.district42>div{margin:6px 0}
+.district42 button{background:#40333b;border-radius:8px;border:1px solid #82684a;min-height:46px;flex:1}
+.district42 .selected{background:#196250;border-color:#f6d485}
+.district42 i{height:26px;width:26px}
+@media(max-width:350px){
+ .proof42 small{font-size:12px}
+ .cargoGrid42{grid-template-columns:1fr}
+ .stall42{grid-template-columns:1fr}
+ .stall42 .cta{grid-area:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ripples42{animation:tide42 4s ease-in-out infinite alternate}
+ .smoke42{animation:smoke42 2.8s ease infinite}
+ @keyframes tide42{to{transform:translate(11px,1px)}}
+ @keyframes smoke42{to{transform:translate(6px,-5px);opacity:.1}}
+}
+.lamps42,.pools42{display:flex;gap:5px;align-items:center;margin:12px 0}
+.lamps42 button,.pools42 button{flex:1;min-width:0;min-height:48px;padding:4px 2px;border-radius:8px;border:1px solid #bfa469;background:#241b29;color:#ffeabb;font:bold 14px Nunito}
+.lamps42 button[aria-pressed=true]{background:#913e20;box-shadow:0 0 9px #ffaa564d,inset 0 0 10px #ffce6633;border-color:#ffdc79}
+.lamps42 i{width:32px;height:32px}
+.lamps42 button[aria-pressed=false] i{filter:grayscale(1);opacity:.43}
+.basin42{height:82px;flex:1;background:linear-gradient(to top,#287486 var(--depth),#172031 var(--depth));box-shadow:inset 0 0 12px #0009;display:grid;place-items:center;color:#fff5ce;text-shadow:0 1px 3px #111;border:1px solid #ab8755;border-top:0;border-radius:0 0 18px 18px}
+.basin42:last-child{flex:1.6}
+.cargo42 small .goods42{display:inline-flex;vertical-align:middle;color:#fff2d1}
+.cargo42 small .goods42 i{height:18px;width:18px}

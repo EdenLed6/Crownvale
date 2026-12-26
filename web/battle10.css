@@ -1,0 +1,71 @@
+.retry10{color:#ffe0a6;font:bold 14px Nunito;text-align:center}
+.retry10 i{width:20px;height:20px;vertical-align:middle;margin-right:5px}
+#hud button.autoRun41,#hud button.autoGather{min-height:48px}
+#hud .autoRun41 b svg{display:block;width:26px;height:17px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#hud .autoRun41[aria-disabled=true],#hud .autoGather[aria-disabled=true]{opacity:.6;filter:saturate(.5)}
+#hud button.autoGather i{box-sizing:border-box;border:1px solid #d7b98e;border-radius:4px;padding:1px}
+#hud button.autoGather.active i{background:#fff3cb;border:none;width:13px;height:13px;margin:3px 0 4px;mask:none}
+#hud button.autoGather.active i>*{display:none}
+#hud button.autoGather.active{background:linear-gradient(#a75230,#561f1b)}
+#hud .routeReason10{position:absolute;pointer-events:none;left:var(--left);bottom:calc(var(--bottom) + 247px);font:800 13px/1.15 Nunito;background:#171822eb;color:#ffde91;border:1px solid #cead6d;padding:6px 9px;border-radius:12px;max-width:min(48vw,215px);text-wrap:balance}
+html.left43 #hud .routeReason10{left:auto;right:var(--right)}
+@media(max-width:370px){#hud .routeReason10{bottom:calc(var(--bottom) + 222px)}}
+@media(orientation:landscape) and (max-height:550px){#hud .routeReason10{bottom:calc(var(--bottom) + 175px);max-width:30vw}}
+#modal:has(.lessonCard10){align-items:start;padding-top:calc(var(--top) + 108px);background:linear-gradient(#14132133,#120e19a8)}
+#hud button.bossAct41:after{content:'';height:3px;position:absolute;bottom:2px;left:12%;width:min(76%,var(--wind10,0%) * .76);border-radius:4px;background:#ffa366}
+#hud button.bossAct41.ready:after{background:#adffc5}
+#modal .lessonCard10{padding-bottom:12px}
+#modal .lessonCard10 .cta{min-height:48px}
+#modal .lessonCard10 .prize11{display:flex;align-items:center;justify-content:center;gap:5px;font:800 14px/1.15 Nunito;color:#a7ffdf;margin:0 0 4px}
+#modal .lessonCard10 .prize11 i{width:18px;height:18px}
+#hud .lesson10{position:absolute;top:calc(var(--top) + 112px);left:50%;transform:translateX(-50%);padding:6px 8px;display:flex;align-items:center;gap:8px;border:1px solid #e9bc69;border-radius:14px;background:#161620ee;z-index:2}
+#hud .lesson10 button{min-width:63px;min-height:48px;background:linear-gradient(#286963,#123732);border:1px solid #e7c171;color:#ffedc0;font:bold 15px Nunito;border-radius:10px;pointer-events:auto}
+.duelDemo10{--glow:#efa356;text-align:center;width:min(78vw,258px);margin:0 auto 6px;color:#ffdc90}
+.duelDemo10.pale10{--glow:#81c9ff}
+.lesson10 .duelDemo10{width:min(57vw,220px);margin:0}
+.duelDemo10 svg{display:block;width:100%;max-height:70px;margin:0 auto 4px}
+.duelDemo10 b{font:bold 15px/1.15 Nunito;color:var(--glow)}
+.lesson10 .duelDemo10 b{font-size:13px}
+.duelDemo10 span{color:#fff7df}
+.counter14{margin-top:4px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) .counter14 .move14{animation:step14 2.8s ease-in-out infinite}
+}
+@keyframes step14{0%,15%,100%{transform:none}50%,88%{transform:translate(var(--stepX),var(--stepY))}}
+.duelDemo10 .line10,.duelDemo10 .ghost10{fill:#531f2a;stroke:var(--glow);stroke-width:1.5}
+.duelDemo10 .defense10 circle{stroke:#8fffc4;fill:#104238;stroke-width:2}
+.duelDemo10 .defense10 path{stroke:#ffefc4;stroke-width:1.7;fill:none}
+body:has(.lessonCard10,.lesson10) #hud .bossAct41{background:linear-gradient(#286963,#123732);border-color:#9bffd1;box-shadow:0 0 10px #a7f8cb}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) .duelDemo10 .howl10{animation:prowl10 2.8s ease-in-out infinite;transform-origin:40px 58px}
+ html:not(.still6) .duelDemo10 .line10{animation:lane10 2.8s ease-in-out infinite}
+ html:not(.still6) .duelDemo10 .defense10{animation:snare10 2.8s linear infinite}
+}
+@keyframes prowl10{0%,100%{transform:none}32%{transform:scaleY(.69)}53%,78%{transform:translateX(78px) scaleY(.92)}}
+@keyframes lane10{0%,82%,100%{opacity:.28}28%,53%{opacity:1;fill:#c13f2d}}
+@keyframes snare10{0%,22%,92%,100%{opacity:.4}32%,68%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) .plan11 .step11{animation:step11 2.8s ease-in-out infinite}
+}
+@keyframes step11{0%,15%,100%{transform:none}54%,86%{transform:translateX(var(--delta11))}}
+.plan11 .step11{transform:translateX(var(--delta11))}
+html.still6 .binding #tumblerPick{animation:none}
+#pickAngle10{display:block;width:100%;height:48px;margin:0;accent-color:#f6c575;touch-action:none}
+#pickAngle10::-webkit-slider-thumb{transform:scale(1.45)}
+.pickBench #pinHint{margin:0 0 5px;font-size:14px;min-height:19px}
+.pickBench .pinStrain{margin-bottom:0}
+@media(max-height:620px){.pickBench .lockDial{width:min(100%,49dvh)}}
+@media(orientation:landscape) and (max-height:415px){
+ .pickBench .lockDial{width:100%}
+ #modal .card:has(.pickBench) header{margin-bottom:2px}
+ .pickBench .pinControls .cta:last-child{margin:4px 0 0}
+ .pickBench .pickKeys button{height:48px;min-height:48px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #modal:has(.lessonCard10){align-items:center;padding:4px}
+ #modal .lessonCard10{max-height:98dvh;padding-bottom:6px}
+ .duelDemo10 svg{max-height:42px}
+ #hud .lesson10{top:calc(var(--top) + 52px)}
+ #hud .lesson10 .duelDemo10{width:180px}
+ #hud .lesson10 button{min-width:52px}
+}

@@ -1,0 +1,29 @@
+.wards7,.relics7{margin:6px 0;background:#2b2027;color:#ffedc5;border:1px solid #bb854b;border-radius:12px;overflow:hidden;grid-column:1/-1}
+.wards7 summary,.relics7 summary{min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;color:#ffdb88;font-weight:bold}
+.wards7 summary:after,.relics7 summary:after{content:"+"}.wards7[open] summary:after,.relics7[open] summary:after{content:"−"}
+.wards7 section,.relics7 section{padding:0 7px 8px;display:grid;gap:6px}
+.wards7 i,.relics7 i{display:inline-flex;width:21px;height:21px;flex:none}
+.wardGrid7,.wardTabs7,.wardHelp7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.wards7 button,.relics7 button{font-size:13px;display:flex;gap:4px;justify-content:center;align-items:center;min-height:44px;padding:3px;border-radius:8px;min-width:0}
+.wardGrid7 button,.wardTabs7 button{background:#594039;flex-direction:column;line-height:1.1;gap:2px}
+.wards7 button[aria-pressed=true],.relics7 button[aria-pressed=true]{background:#13594f;border-color:#ffcf77;box-shadow:inset 0 0 0 1px #ffdc9e}
+.wardGrid7 b{font-size:clamp(11px,3.2vw,13px)}
+.wards7 small,.relics7 small{color:#efcf9d;font:600 12px/1.2 Nunito,sans-serif;text-align:center;display:block;margin:0}
+.wardGrid7 .needs small{color:#ffad91}.wardTabs7{grid-template-columns:repeat(5,minmax(0,1fr))}.wardTabs7 small{font-size:clamp(10px,2.9vw,12px)}
+.wardHelp7{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wardLine7{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;color:#fff1c9;font-size:13px}
+.wardLine7 b{color:#ffd982}
+.wardGrid7 button:disabled{opacity:.55}
+.masterRow7{display:flex;align-items:center;justify-content:center;gap:9px;border-top:1px solid #694941;padding:4px 0}
+.masterRow7 svg,.masterRow7 i{width:40px;height:40px}
+.masterRow7 b{font-size:14px;color:#ffda82}
+.masterRow7 small{text-align:left}
+#craftList .relics7{margin:0;min-height:max-content;overflow:visible}
+.craftBook:has(.relics7[open]) #craftDetail{display:none}
+.craftBook:has(.relics7[open]) #craftList{grid-column:1/-1;grid-row:auto / span 2}
+#craftList:has(.relics7){grid-auto-rows:max-content}
+.wards7:not([open]) section,.relics7:not([open]) section{display:none}
+.wards7 button[data-ward7^="start:"],.relics7 button[data-smith7]{border:1px solid #efbd74;background:linear-gradient(#297d69,#16443d);font-weight:800;color:#fff3d5}
+.wards7 button[data-ward7^="route:"],.wards7 .wardHelp7 button{border:1px solid #a38056;background:#403039}
+.wards7 button[data-ward7^="route:"][aria-pressed=true]{border-color:#83cead;background:#15544d}
+.wards7 button:disabled,.relics7 button:disabled{filter:saturate(.5);opacity:.7}

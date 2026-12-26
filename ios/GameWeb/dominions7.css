@@ -1,0 +1,41 @@
+.council5 .tabs5.seaTabs7{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.council5 .tabs5.seaTabs7 button{min-height:48px;padding:3px 0;font-size:13px}
+.sea7 .courts5 button{min-height:44px;padding:3px}
+.seaChart7{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,48px);border:1px solid #988256;border-radius:12px;background:radial-gradient(#235965,#0e2738);overflow:hidden}
+.seaChart7>svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.seaChart7 path.normal7,.seaChart7 path.safe7,.seaChart7 path.raid7,.seaChart7 path.danger7{fill:none;stroke:#cfbc89;stroke-width:1.4}
+.seaChart7 path.safe7{stroke:#68ffdd;stroke-width:3.7}
+.seaChart7 path.raid7{stroke:#ffba48;stroke-width:2.5;stroke-dasharray:3 2}
+.seaChart7 path.danger7{stroke:#ff8258;stroke-width:2.5;stroke-dasharray:2 3}
+.council5 .seaChart7 .tile7{isolation:isolate;position:relative;color:#f4e7c6;min-height:46px;border:none;border-radius:10px;padding:0;display:grid;place-items:center;box-shadow:none;background:none}
+.council5 .tile7>span{width:31px;height:31px;border:2px solid var(--hue);border-radius:50% 50% 48% 48%;display:grid;place-items:center;color:var(--hue);background:#121a23;box-shadow:0 2px 3px #0007}
+.council5 .tile7 span i{width:20px;height:20px;margin:0}
+.council5 .tile7 span strong{position:absolute;right:2px;bottom:2px;background:#132031;border-radius:6px;padding:1px 3px;font:900 12px/1 Nunito}
+.council5 .tile7 b{position:absolute;left:1px;top:0;background:#2c2431;border-radius:50%;font:900 15px/1 Nunito;color:#ffe278;padding:1px 3px}
+.council5 .tile7.closed7 b{color:#ff9775}.council5 .tile7.closed7 span{border-style:dashed}
+.council5 .tile7.hint7 span{box-shadow:0 0 0 3px #ffce58ad}
+.council5 .tile7.focus7{background:#fff5c932;box-shadow:inset 0 0 0 2px #ffeec6}
+.council5 .sea7 article,.council5 .sea7 .tidings6{margin:5px 0;padding:7px;border:1px solid #ffffff26}
+.council5 .sea7 article.storm7{background:linear-gradient(120deg,#4b2b2c,#2d2331);border:1px solid #b17e49}
+.council5 .sea7 .notice7{border-radius:8px;background:#223f45;padding:6px;color:#aceace}
+.council5 .sea7 .pair5 button{padding:5px 2px;font-size:14px;min-height:48px}
+.council5 .sea7 .pair5 small{font-size:12px}
+.council5 .sea7 .goods42{font-size:13px}
+.council5 .sea7 i{width:18px;height:18px}.council5 .sea7 .tidings6{background:#111f2d;border-radius:8px}
+.council5 .sea7 .tidings6 small+small{margin-top:4px}.sea7 .report5{font-size:13px}
+.trade7{color:#dbf3d6;font:700 13px/1.2 Nunito;text-align:center}
+@media(max-width:360px){.council5 .tabs5.seaTabs7 button{font-size:12px}.council5 .sea7 .pair5 button{font-size:13px}}
+
+.council5 .tile7>span{position:relative;transform:translate(var(--dx),var(--dy))}
+.council5 .tile7 span strong{bottom:-5px;right:-6px;font-size:11px}
+.council5 .tile7.closed7 span{background:#492528}
+.council5 .tile7.focus7 span{outline:1px solid #fff4be}
+.council5 .tile7.focus7:active span{transform:translate(var(--dx),var(--dy)) scale(.9)}
+@media(prefers-reduced-motion:no-preference){.seaChart7 path.safe7{stroke-dasharray:5 3;animation:current7 1.7s linear infinite}}
+@keyframes current7{to{stroke-dashoffset:-16}}
+.sea7 .canal8{color:#79edf0}.sea7 .fort8{color:#ffc57e}
+.seaChart7 .cut8,.seaChart7 .plan8{stroke:currentColor;fill:none;stroke-width:3.3}
+.seaChart7 .cut8.fort8{stroke-width:4.5;stroke-dasharray:3 1}
+.seaChart7 .plan8{stroke-dasharray:2 3;stroke-width:2}
+.council5 .sea7 .elect8{background:linear-gradient(130deg,#1c4248,#152f38);border:1px solid #8ab9af}
+.sea7 .elect8 .pair5{margin-top:5px}

@@ -1,0 +1,38 @@
+# Crownvale | Design memory and critique
+
+## How to decide
+
+The player owns a town, reads the land and makes a choice. When a feature is unclear, first try changing what the player can see, touch or compare. Reserve text for a clue, a consequence or a number the picture cannot carry.
+
+- **Building.** Show the structure, cost, amount and trigger together. A player must be able to tell a steady bonus from a harvest, five-minute batch or expedition payout. Distinguish current output, next rank and storage cap. Keep improvements in place.
+- **Ownership.** In normal play show people working, movement, trade and growth. Clear away scenery when placing, painting or styling. Preserve the player's roofs, river crossing and drawn work as spatial references. Never seed fake streets where a player should be free to build.
+- **Exploration.** Maps own travel. Show walking time and risk before commitment. Chart a place on arrival. A repeat traveler can decide whether to walk or ride. Give progress in town a visible effect beyond the gates.
+- **Quest journal.** A goal, clue, progress, reward and optional lore belong in a book. No route button, construction shortcut, gear link or shopping list. A reward and a judgment happen in the book itself. Upgrade tracking stays with management and travel.
+- **Long arc.** A self-directed 45 to 60 minute offline session should end with evidence of change in the town or its people. Preserve unfinished journeys. No attendance streaks, deadline losses or paid accelerators. The 320 hour goal needs playtest diaries, choices and repeat-session evidence.
+
+## References turned into tests
+
+Use original terrain, words, symbols, quests and characters. These references inform questions to ask during review. They grant no rights to reuse assets.
+
+| Lens | Design check |
+| --- | --- |
+| [Age of Empires IV, villagers and obstructions](https://www.ageofempires.com/news/age-of-empires-iv-update-9-1-109/) | Can someone see who works here and whether a wall blocks a path? Compare web/civic.js:95-291 and tests/life22.cjs. |
+| [Age of Mythology: Retold, blessings and progression](https://support.ageofempires.com/hc/en-us/articles/41613335423764-Age-of-Mythology-Retold-Achievements) | Does a new power have an identifiable cause and duration? Check camp rewards separately from permanent bonuses. |
+| [Ikariam community discussion of voyage speed](https://forum.ikariam.gameforge.com/forum/thread/103389-suggestion-increase-freighter-speed-from-3-to-20/?pageNo=1) | Do distance and investment matter without a real-world waiting penalty? Treat this as player feedback. |
+| [Last Day on Earth, map discoveries](https://kefirgames.helpshift.com/hc/en/5-last-day-on-earth/faq/1416-crash-site/) | Can a new player find a low-risk supply run? Can a veteran identify a more demanding outing? Avoid expiring rewards. |
+| [D&D exploration and travel pace](https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game) | Can a party choose to arrive sooner or arrive better supplied? Test the choice with no money, food or spare health. |
+| [Baldur's Gate 3, exploration and player choice](https://baldursgate3.game/about/) | What does a choice change when the player gets back? Test both of Orrek's outcomes and save restoration. |
+| [Skyrim, environments and quests](https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/) | Can a landmark or rumor make a place worth investigating? Keep the solution outside the journal. |
+| [The Binding of Isaac: Rebirth, generated runs](https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/) | Does the next visit change a decision? Check sequence, objectives, fog, hazards and room order independently. |
+
+## Critique rounds
+
+1. **A menu can reveal too much.** A quest shortcut makes a usability test fast but skips player discovery. Removed action links, preserved local reward and judgment, and moved side activities to the atlas. Regression checks enumerate every journal state.
+2. **A pretty map can still be a list.** Use spatial landmarks with time and risk, place city models from saved coordinates and test taps at narrow widths. Keep entry separate from viewing a pin. A compact briefing remains for equipment and stakes.
+3. **Time alone becomes repetition.** First journeys have short active legs. A longer route offers a free detour or a shortcut with a shown cost. Repeat rides skip these interruptions. Short, familiar paths can take one second. The tradeoff is four trail shapes and eight incidents shared across destinations. Add authored regional outcomes before extending the clock.
+4. **An empty editor can hide the player's work.** Suppress residents, vegetation, smoke and scenery. Keep the player's buildings, paint and land constraints. Apply lines atomically, allow undo and restore the opening layout on Cancel. The permanent bridge is reserved.
+5. **The playtest must survive interruption.** Enter a distant land, suspend on a decision, relaunch and verify the exact choice, cost and time. Repeat after a save import. A saved encounter should never expose the destination before arrival.
+
+## Human study still needed
+
+Play on low and mid-range Android devices. Ask a new player to build, describe the payout, draw over a river, find a low-risk route and complete a chapter without coaching. Record wrong taps, unintended detours, visible stalls, optional decisions and return reasons. Repeat with advanced saves and at least one break of a week. Do not treat a script's route count, elapsed time, repeated walks or an idle producing town as evidence of 320 enjoyable hours.

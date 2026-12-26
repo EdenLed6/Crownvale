@@ -1,0 +1,23 @@
+#hud:has(.bossAct41) .autoGather,#hud:has(.bossAct41) .autoRun41{display:none}
+#hud button.bossAct41{
+ position:absolute;left:var(--left);bottom:calc(var(--bottom) + 142px);
+ display:flex;flex-direction:column;gap:0;justify-content:center;align-items:center;
+ width:112px;height:48px;border-radius:20px;padding:0 4px 0 30px;
+ background:linear-gradient(#3e3643,#221922);border:2px solid #b99560;color:#ffeabd;
+ box-shadow:0 2px 6px #110b09aa,inset 0 0 0 2px #271b1a;
+}
+#hud .bossAct41 svg{position:absolute;left:8px;top:10px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hud .bossAct41 b{font:900 15px/1 Nunito}
+#hud .bossAct41 span{font:bold 12px/1.15 Nunito;color:#ddd8ce}
+#hud button.bossAct41.fury{border-color:#ff987e}
+#hud button.bossAct41.ready{
+ background:linear-gradient(#286963,#123732);color:#fff7db;border-color:#97ffcb;
+ box-shadow:0 0 11px #83f0adb8,inset 0 0 0 2px #162522;
+}
+#hud .bossAct41.ready span{color:#bcffcf}
+@media(max-width:370px){
+ #hud button.bossAct41{bottom:calc(var(--bottom) + 113px)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #hud button.bossAct41{bottom:calc(var(--bottom) + 115px)}
+}

@@ -1,0 +1,19 @@
+.council5 .tabs5.liveTabs6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.council5 .liveTabs6 button{padding:5px 0;font:800 14px/1.2 Nunito,sans-serif}
+.council5 .liveTabs6 i{display:block;margin:0 auto 1px}
+.world6 .house6,.world6 .tidings6{border-top:1px solid #8a816358;padding:5px 1px}
+.world6 .house6{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+.world6 .house6>div:last-child{text-align:right}
+.council5 .world6 .tidings6{padding:8px;background:#121621;border-radius:8px}
+.world6 .house6:first-of-type{margin-top:5px}
+.world6 .crisis6{background:radial-gradient(ellipse at 0 0,#663b2b 0%,#342439 72%);border:1px solid #b2824e}
+.world6 .crisis6>b{font:800 15px Nunito;color:#ffe7b0}
+.council5 .world6 .crisis6 button,.council5 .world6 .courts5 button{font:800 14px/1.28 Nunito,sans-serif;padding:6px 3px;white-space:normal}
+.world6 .towns6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.council5 .world6 .towns6 button{font-size:13px;padding:2px;min-height:47px}
+.council5 .world6 .courts5 i{display:block;margin:0 auto}
+.world6 .courts5 button.active5{color:#ffefc6;background:#0f524c}
+@media(max-width:350px){.council5 .world6 .crisis6 .pair5,.council5 .world6 .towns6{grid-template-columns:1fr}}
+.realmChart5 .ripple6{animation:petition6 1.9s ease-in-out infinite}
+@keyframes petition6{0%,100%{stroke-opacity:.65}50%{stroke-opacity:1}}
+@media(prefers-reduced-motion:reduce){.realmChart5 .ripple6{animation:none}}
