@@ -1,0 +1,24 @@
+.c13board .lineEntry14{display:flex;align-items:center;justify-content:center;gap:7px;background:#284558;border:1px solid #a78b54;color:#ffe2a9;min-height:46px;border-radius:10px;width:100%;font:800 15px Nunito}
+.lineEntry14 i,.reserve14 i,.wave14 i,.rule14 i,.force14 b i{display:inline-flex;width:21px;height:21px;vertical-align:middle;margin-right:3px}
+.siege14{text-align:center;font:800 15px/1.25 Nunito}
+.siege14 h3{font:700 20px Cinzel;color:#ffe1ac;margin:6px 0 9px}
+.siege14 small,.siege14 p,.siege14 summary{display:block;font:700 14px/1.28 Nunito}
+.siege14 small{color:#decca6;margin-block:6px}
+.siege14 summary{padding:13px 0;color:#dec1a9}
+.wings14,.moves14,.rule14{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;margin:6px 0}
+.wings14 span,.rule14 span{border-radius:9px;padding:7px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow-wrap:anywhere}
+.wings14 span{font-size:clamp(12px,3.7vw,15px);background:#29424a;border:1px solid #4d6c73}
+.wings14 b{color:#ffe6ad}
+.wave14{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#ffedcd}
+.lineNext14{text-align:left;font-size:12px;color:#cec9b9}
+.later14 span{font-size:12px;background:#261e28;color:#e2c5ae;border-color:#6e5350;padding-block:3px}
+.threat14 span{background:linear-gradient(#603432,#402531);color:#ffe0c1;border-color:#bf755a;min-height:45px}
+.force14 span{background:linear-gradient(#235052,#16343c);border-color:#5e917f}
+.force14 span>i{width:38px;height:38px}
+.moves14 button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-height:58px;padding:4px 0;border-radius:10px;background:#23544f;border:1px solid #72bea5;font:800 14px Nunito;color:#fbeacf}
+.moves14 .hurt14{background:#4a3239;border-color:#a47058}
+.moves14 b{display:block;color:#aef7c6;font-size:12px}
+.moves14 .hurt14 b{color:#ffc998}
+.rule14 span{font-size:12px;color:#dccdb4}
+@media (prefers-reduced-motion:no-preference){body:not(.reduced) .threat14{animation:surge14 .29s ease-out}}
+@keyframes surge14{from{opacity:.3;transform:translateY(-5px)}}

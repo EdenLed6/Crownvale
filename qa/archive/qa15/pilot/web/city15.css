@@ -1,0 +1,51 @@
+.review15{padding:9px 8px;border:1px solid #bfa066;background:#102327;border-radius:9px;text-align:center;color:#ffe9be;margin:7px 0;font-size:15px}
+.review15 small,.review15 b{display:block;margin:4px auto}
+.review15 .split button{font:700 14px Nunito;min-height:46px}
+.review15 .split button:last-child{background:#673034}
+.loss15,.land15{color:#ffd685;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;text-align:center;padding:4px;font-size:14px}
+.loss15 i,.land15 i,.sitePanel h3 i{width:18px;height:18px}
+.hallFilter button{white-space:normal;line-height:1.15}
+#hud button[data-do="all"]{overflow:visible}
+#hud button[data-do="all"]:after{content:attr(data-ready);position:absolute;right:-4px;bottom:-4px;background:#23584e;color:#fff9cd;border:1px solid #f6d89b;border-radius:10px;font-size:13px;padding:0 4px;font-weight:bold}
+#hud button[data-do="all"][data-ready="0"]:after{background:#422f2e;color:#ead4be}
+#hud .resources:after{content:'›';position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--gold)}
+#hud .resources,#hud [data-stock]{position:relative}
+#hud [data-stock] .gain15{position:absolute;display:block;left:50%;transform:translateX(-50%);top:0;z-index:5;font:800 15px Nunito;background:#184c3e;color:white;border-radius:8px;min-width:38px;text-align:center;padding:2px}
+#modal .card .trade15{display:flex;flex-wrap:wrap;font:800 14px Nunito;gap:3px;padding:5px}
+#modal .card .trade15 small{font:700 12px Nunito;flex-basis:100%}
+.trade15 i,.trade15 small i{height:16px;width:16px;vertical-align:middle}
+.recipe15,.freeRole15{width:100%;flex-direction:column}
+.recipe15 .prices{margin:2px}
+.sitePanel .receipt{padding:7px;border:1px solid #a1e5c9;border-radius:7px;background:#164636;color:#c5ffe6}
+html:not(.still6) .sitePanel .receipt{animation:paid15 .42s ease-out}
+@keyframes paid15{from{background:#d4ffe3;color:#132c23}to{background:#164636;color:#c5ffe6}}
+.roleStep:has(.selected) span:not(.selected){opacity:.56}
+#modal .stationTabs .current{box-shadow:inset 0 -3px #f4d37e}
+#modal .sitePanel .tierLine .pinPlan{max-width:46%;white-space:normal;font:800 13px Nunito;min-height:42px}
+#modal .sitePanel .roleStep .selected{outline:1px solid #9fddb4}
+#hud .workshop .benchTop .exitBench{font-size:14px;padding:2px}
+#hud .workshop .benchTop button:last-child{font:800 13px Nunito;max-width:66px;line-height:1.1}
+#hud .workshop .benchRow.swatches button{font-size:12px}
+#hud .workshop .benchRow button[data-do="put"]{font-size:14px;min-width:95px}
+#hud .workshop .benchRow .prices{flex-wrap:wrap}
+#hud .workshop .benchRow .prices span{font-size:12px;display:inline-flex}
+#hud .workshop .benchRow .prices i{width:16px;height:16px}
+#hud .workshop .planHead i{width:17px;height:17px}
+#hud .workshop .blueprint b{font-size:11px}
+#hud .workshop .benchTabs .active{background:#78522b;color:#fffad8}
+#hud .workshop .drawTools{display:flex;align-items:center;gap:5px}
+#hud .workshop .drawTools small{font-size:12px;flex:1}
+#hud .workshop .drawTools .links15{color:#9ae7cc}
+#hud .workshop .drawTools button{min-width:50px}
+#hud .workshop .plans:not(.estates) button{width:clamp(119px,39vw,160px)}
+#hud .workshop .plans .planBenefits{white-space:normal}
+#hud .workshop .offer>div{min-width:0}
+#hud .workshop .offer .prices{flex-wrap:wrap}
+#hud .workshop .land15{font-size:13px}
+#hud .workshop .land15 i{width:14px;height:14px}
+#hud .workshop .benchTitle small{max-height:64px;overflow:auto}
+#hud .workshop .stroke15{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.stroke15 span{position:absolute;transform:translate(-50%,-50%);background:#224347d9;border:2px solid #90f8c2;border-radius:50%;width:14px;height:14px}
+.stroke15 .blocked15{background:#c63243;border-color:#ffe8b8;width:26px;height:26px}
+.stroke15 .river15{border-color:#a4e7ff;background:#458caf}
+.stroke15 small{background:#162d38f2;position:absolute;left:50%;top:25%;transform:translateX(-50%);padding:5px 9px;border-radius:8px;text-align:center;color:#ffecbc;font-size:15px;max-width:85%}

@@ -1,0 +1,65 @@
+/* Expedition controls share one visual distinction between preview and commitment. */
+.mount15{display:inline-flex;vertical-align:middle;width:24px;height:24px}
+#modal .fare15,#modal .trialRun15,#modal .danger15,#modal .lamp15,.warning15,.thisTrip15{font:800 14px/1.35 Nunito;display:block;padding:6px 3px;margin:5px 0;color:#ffe69f;text-align:center}
+#modal .fare15 summary,#modal .journalPage .folio summary{min-height:44px;align-content:center}
+#modal .warning15{color:#ffd5a6;background:#5a3028;border:1px solid #dc9a62;border-radius:8px}
+#modal .rooms15{display:flex;gap:4px;justify-content:center}
+#modal .rooms15 b{padding:5px 9px;border:1px solid #eabb65;border-radius:8px}
+#modal .ledgerEntry11 small,#modal .lamp15 small{display:block;font:700 13px/1.3 Nunito}
+#modal .cvChart .riskLevels button{display:grid;grid-template-columns:auto auto;grid-template-rows:20px 20px;justify-content:center;align-items:center;padding:3px 1px;gap:0 3px}
+#modal .cvChart .riskLevels b{grid-column:1/3}
+#modal .cvChart .riskLevels i,#modal .cvChart .riskLevels svg{width:16px;height:16px}
+#modal .cvChart .riskLevels .minimum15{outline:2px dashed #ffd384;outline-offset:-4px}
+#modal .cvChart .riskLevels .minimum15 b{text-decoration:underline}
+#modal .cvChart .lands15.overview15:has(.questArea,.pledged14,.casePin9) .cvPin:not(.questArea,.pledged14,.casePin9){opacity:.71}
+#modal .cvChart .cvPin.shut{pointer-events:auto}
+#modal .fieldbook5 p{line-height:1.25}
+#modal .journalPage .jobRow41:has(.pin41){grid-template-columns:minmax(0,1fr) 58px}
+#modal .journalPage .jobRow41 .pin41{font:800 13px/1.1 Nunito;white-space:normal;width:58px;min-height:44px}
+#modal .journalPage .slots15{font-weight:bold;align-self:center}
+#modal .journalPage .chapterGifts15{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;justify-content:center;font:800 14px/1.25 Nunito;color:#36211d}
+#modal .journalPage .chapterGifts15 span{font:800 14px/1.25 Nunito}
+#modal .journalPage .chapterGifts15 span:has(i):before{content:"+"}
+#modal .folio .sentence15{padding:9px;border:2px solid #9b633b;background:#482c2b;color:#ffe9be;border-radius:12px}
+#modal .folio .sentence15 :is(h3,small){color:inherit}
+#modal .sentence15 [aria-pressed=true],#modal .dossier [aria-pressed=true]{background:#184e48;color:#fff2bd;box-shadow:inset 0 0 0 2px #ffcf6e}
+#modal .caseIdentity15{font:800 14px/1.4 Nunito;color:#f4ce88}
+#modal .dossier .evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-block:5px}
+#modal .dossier .evidence button{font:800 13px/1.13 Nunito;white-space:normal;padding:3px;min-height:45px;min-width:0;overflow-wrap:anywhere}
+#modal .dossier .evidenceLine15{min-height:56px;padding:8px;background:#392e30;border-radius:8px;font:700 14px/1.25 Nunito}
+#modal .dossier .notes4{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+#modal .dossier .notes4 button:nth-child(n+4){border-top:2px solid #73b5bd}
+#modal .dossier:has(.evidence){padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#modal .dossier:has(.evidence) .cta{min-height:44px;margin-top:4px}
+#modal .river7 .wet15{outline:2px solid #71ebfc;outline-offset:-2px;background:#0e627d}
+#modal .echo43 .cross15{outline:3px solid #6adbec;outline-offset:-4px}
+#modal .book5 .pegs15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#modal .book5 .pegs15 button{display:block;min-width:0;border-radius:9px;padding:5px;background:#382530;color:#ffe0a8}
+#modal .book5 .pegs15 span{height:83px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:linear-gradient(90deg,transparent 46%,#c28147 46% 54%,transparent 54%);border-bottom:7px solid #ba854e}
+#modal .book5 .pegs15 .ring15{height:18px;border-radius:7px;background:#f7bc59;border:2px solid #503711;box-shadow:inset 0 -3px #0003}
+#modal .book5 .pegs15 .size1{width:42%;background:#aae0db}
+#modal .book5 .pegs15 .size2{width:66%}
+#modal .book5 .pegs15 .size3{width:96%;background:#d68069}
+#modal .book5 .pegs15 button.allowed15{background:#215455;outline:2px solid #85e2d4}
+#modal .book5 .pegs15 [aria-pressed=true] .ring15:first-child{transform:translateY(-10px);outline:2px solid white}
+#modal .confirm15{display:grid;gap:7px;padding:8px;background:#622e2c;color:white;border-radius:8px}
+#modal .confirm15 button{min-height:44px}
+@media(max-height:590px){#modal .dossier:has(.evidence) h3{font-size:15px;margin:4px}#modal .dossier .evidenceLine15{font-size:13px;margin:2px}}
+@media(prefers-reduced-motion:no-preference){html:not(.still6) .firstClue15 .clueView{animation:caseBorder15 .9s 1}}
+@keyframes caseBorder15{50%{box-shadow:0 0 0 3px #efbe6e}}
+.sagaSheet .brief15{margin:8px 0 10px;line-height:1.3;color:#ffeab8;font-size:15px}
+.sagaSheet .brief15 small{display:block;color:#b4e9d5;font-size:14px;margin-top:4px}
+.sagaSheet .options15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+.sagaSheet .options15 .sagaTab{padding:4px 2px;font-size:14px;color:#ffe8b4}
+.sagaSheet .options15 .selected{border-color:#ffd476;box-shadow:inset 0 -3px #f6be56}
+.sagaSheet .sagaTile i.portrait15,.sagaSheet .partySeats i.portrait15{display:inline-flex;width:34px;height:38px}
+.sagaSheet .sagaTile:disabled{opacity:.87}
+.sagaSheet .sagaStatus span{white-space:nowrap}
+.sagaSheet [aria-pressed=true]{border-color:#ffd476}
+@media(max-width:360px){.sagaSheet .sagaGrid .sagaTile{flex-direction:column;align-items:start}.sagaSheet .options15 .sagaTab{font-size:13px}}
+#modal .lands15.overview15:not(:has(.questArea,.pledged14,.casePin9)) .cvPin.calm15 .cvRibbon{background:#124740;border-color:#a7dbb7}
+#modal .lands15.overview15:not(:has(.questArea,.pledged14,.casePin9)) .cvPin:not(.calm15) .cvRibbon small{opacity:.82}
+#modal .foe14 strong{font:800 14px Nunito}
+#modal .cvChart .worldHead .routeTag{white-space:normal;text-align:center}
+
+

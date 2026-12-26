@@ -1,0 +1,33 @@
+.plan15{display:block;width:100%;max-height:150px;background:#201f2b;border-radius:14px;border:1px solid #887851}
+.c13board .lineEntry14{margin:7px 0;background:linear-gradient(135deg,#16544f,#163f46)}
+.alert15{min-height:44px;border:1px solid #ce8b5e;color:#ffe6ad;background:#543039;border-radius:9px;padding:4px;font:800 13px Nunito}
+.siege14 .wave14{color:#ffdfa0;padding:5px;font-size:14px}
+.wall15 i{display:inline-block;width:11px;height:14px;border:1px solid #bc965c;background:#efd19a;margin-left:2px;border-radius:1px}
+.wall15 .gone{background:#312929}.wall15 .risk{background:repeating-linear-gradient(-45deg,#a44437 0 3px,#ff926c 3px 5px)}
+.siege14 .now15{color:#ffb494;text-transform:uppercase;letter-spacing:.08em}
+.siege14 .force14 .hit15{border-color:#ff9977;background:#583239}
+.siege14 .force14 .hit15 b{color:#ffb394}
+.floors15{display:grid;grid-template-columns:repeat(3,1fr);font:800 13px Nunito;color:#dacc99}
+.siege14 .moves14 button[aria-pressed=true]{outline:2px solid #fff0ae;outline-offset:-2px;background:#166355}
+.siege14 .force14 b{font-size:12px}.siege14 .force14 i{height:27px;width:27px}
+.siege14 summary{min-height:44px}.siege14 .resolve15{min-height:46px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) .changed15{animation:slideRank15 .24s ease-out}
+ @keyframes slideRank15{from{transform:translateX(15%);filter:brightness(1.8)}}
+}
+@media(max-height:650px){
+ .siege14 h3{margin:2px;font-size:16px}.siege14 .wings14 span{padding:2px;font-size:12px;gap:1px}
+ .siege14 .wings14{margin:3px 0}.siege14 .moves14 button{min-height:44px}
+ .siege14 .threat14 svg,.siege14 .force14 i{width:22px;height:22px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .card:has(.battle15){width:min(96vw,730px);padding:5px 9px}
+ .battle15{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}.siege14 .resolveBox15{align-self:center}
+ .card:has(.battle15)>header{position:static;padding:0}
+ .card:has(.battle15) .headrow{min-height:44px;padding:0}
+ .battle15 .force14 i,.battle15 .threat14 svg{display:none}
+ .siege14 .wave14{padding:0}.card:has(.battle15) .siege14 h3{font-size:14px}
+}
+.compare15{padding:9px;border-radius:10px;background:#1c3a40;color:#f6d699}
+html.large43 .nav button{font-size:clamp(13px,3.85vw,17px)}
+button:focus-visible,summary:focus-visible{outline:3px solid #fbe292;outline-offset:-3px}

@@ -1,0 +1,15 @@
+.taleArchive11,.taleHint11,.talePrompt11{background:#182b31;border:1px solid #786b50;padding:9px 11px;border-radius:11px;margin-block:9px;text-align:left;color:#ffebb7}
+.talePeek11,.taleArchive11 summary,.taleHint11 strong,.talePrompt11 button,.talePrompt11 div{display:flex;align-items:center;gap:8px}
+.talePeek11,.taleHint11,.talePrompt11,.taleArchive11{font:700 14px/1.25 Nunito,sans-serif}
+.talePeek11{padding-block:4px;text-align:left}
+.talePeek11 small,.talePrompt11 small,.taleHint11 small,.taleArchive11 small{display:block;color:#c1e2d9;font-size:13px;margin-top:3px}
+.taleArchive11 summary{min-height:48px;cursor:pointer}
+.taleLine11{border-top:1px solid #687575;margin-top:6px;padding-top:6px}
+.taleHint11>div{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+.taleHint11 b{white-space:nowrap;color:#ffe08b}
+.taleHint11 .signs11{justify-content:start;flex-wrap:wrap}
+.signs11 b{opacity:.65;font-size:12px}
+.signs11 .done{text-decoration:line-through}
+.signs11 .now{opacity:1;border-bottom:2px solid currentColor}
+.talePrompt11 button{border-radius:12px;border:1px solid #d0ba81;margin-top:8px;width:100%;min-height:55px;text-align:left;background:#255851;color:#fff0bf;padding:7px 12px}
+.talePrompt11 p{margin:8px 0;font-size:16px;color:#fff2cf}
