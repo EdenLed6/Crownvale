@@ -13,7 +13,7 @@ function sawmill15(s){return s.chapter>0||s.town.some(b=>b.t==='mill'||b.t==='sa
  new MutationObserver(sync).observe(layer,{attributeFilter:['hidden']});
  document.addEventListener('keydown',e=>{
   if(e.key!=='Tab'||layer.hidden)return;
-  const list=[...layer.querySelectorAll('button:not([disabled]),summary,input:not([disabled]),textarea,select,[tabindex="0"]')].filter(el=>el.checkVisibility?el.checkVisibility():!!el.offsetWidth);
+  const list=[...layer.querySelectorAll('button:not([disabled]),summary,input:not([disabled]),a[href],textarea,select,[tabindex="0"]')].filter(el=>el.checkVisibility?el.checkVisibility():!!el.offsetWidth);
   const i=list.indexOf(document.activeElement);
   if(!list.length||i>=0&&(e.shiftKey?i>0:i<list.length-1))return;
   e.preventDefault();list[e.shiftKey?list.length-1:0].focus();

@@ -149,7 +149,7 @@ function wave15(id,run,a,preview){
  '<div class="lineNext14 now15">Attacking now</div><div class="wings14 threat14">'+rankRow14(w,true)+'</div><div class="floors15">'+lanes+'</div>'+
  '<div class="wings14 force14">'+units+'</div></div><div class="resolveBox15"><small>'+(preview==null?'Preview a move · Formation stays':impact.damage>=hp?'Wall will fall':blocked?'Cover spent this wave':'Formation stays for next wave')+'</small>'+
  '<div class="moves14">'+controls+'</div>'+cta('siege14:commit-'+id+'-'+step,'Resolve wave'+(preview==null?'':' · Wall '+Math.max(0,hp-impact.damage)),'green resolve15',preview==null)+
- '<details><summary>Unit counters</summary><div class="rule14">'+ranks14.map(([,n,k])=>'<span>'+n+' › '+k+'</span>').join('')+'</div></details></div></div>';
+ '<details><summary>Unit counters</summary><div class="lessons151">'+gestureDemo151('swap')+'</div><div class="rule14">'+ranks14.map(([,n,k])=>'<span>'+n+' › '+k+'</span>').join('')+'</div></details></div></div>';
 }
 // Heraldry remains readable without color or sound.
 function standard14(i){

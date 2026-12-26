@@ -19,6 +19,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
      const card=modal.firstElementChild;
      if(!card||card.scrollWidth>card.clientWidth+1)issues.push([page,'width']);
      for(const b of card.querySelectorAll('button[data-do]:enabled')){
+      const closed=b.closest('details:not([open])');
+      if(closed)closed.querySelector('summary').click();
       b.scrollIntoView({block:'center',inline:'nearest'});
       const rect=b.getBoundingClientRect(),top=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
       buttons++;

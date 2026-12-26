@@ -58,7 +58,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),host
    ok(new Set(Array.from({length:10},(_,n)=>illumination8(n))).size===10,'journal scenes');
    return {paid,points:x.points,freight:m.paths8.freight,builder:count};
   });
-  await tap('[data-do=settings]');await tap('.diary8 summary');await tap('[data-note8="2"]');
+  await tap('[data-do=settings]');await p.locator('[data-section151=about]>summary').tap();await tap('.feedback151>summary');await tap('.diary8 summary');await tap('[data-note8="2"]');
   await p.reload();assert(await ev('state.paths8.notes.length===1&&checkSave(state)'));
   await ev('state.paths8.points[1]=50;state.sound=true');await tap('[data-do=settings]');
   await ev('soundtrack.status.loading');assert.equal(await ev('soundtrack.status.score'),'festival');

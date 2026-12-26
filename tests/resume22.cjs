@@ -17,6 +17,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  }
  assert(await ev('!state.journey.road&&state.routes.includes("wild:ash")&&state.journey.wild==="ash"'));
  await ev('state=fresh();refresh();action("settings")');
+ await p.locator('[data-section151=about]>summary').tap();
  const version=require('node:fs').readFileSync('android/AndroidManifest.xml','utf8').match(/android:versionName="([^"]+)"/)[1];
  assert.equal((await ev('modal.innerText')).match(/Crownvale ([\d.]+) /)[1],version);
  await ev('closePanel();state.sound=false;action("cityMap")');

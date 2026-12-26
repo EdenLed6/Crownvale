@@ -1,0 +1,30 @@
+#pins .gate.near151,#pins button.focus151{outline:2px solid #fff4ba;box-shadow:0 0 10px #ffcc65,inset 0 0 8px #ffdc77}
+#pins button.focus151{outline-offset:3px;z-index:5}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) #pins .gate.near151{animation:rim151 1.6s ease-in-out infinite alternate}
+}
+@keyframes rim151{to{outline-color:#fff4ba88;box-shadow:0 0 5px #ffcc6560}}
+.task151{display:grid;text-align:center;gap:5px;color:#ffe7a8}
+.task151>span{color:#ebe3d1;font-size:14px}
+.task151 .aim151:not(:empty){display:grid;place-items:center;background:#183d42;color:#ffecac;font:900 17px/1 sans-serif}
+.task151 .chartLayer canvas[width="434"]{cursor:default}
+.chartTools .chartKey{display:grid;grid-template-columns:auto auto;gap:1px 7px;font-size:12px}
+.chartKey span{display:flex;align-items:center;gap:2px}
+.chartKey span b{font:700 14px/1 sans-serif}
+.chartKey span:nth-child(2) b{color:#ff806b}
+.chartKey span:nth-child(3) b{color:#89e5ce}
+.chartKey span:nth-child(4) b{color:#8cccd7}
+@media(max-width:334px),(orientation:landscape) and (max-height:500px){
+ .chartTools{flex-wrap:wrap;justify-content:center}
+ .chartTools .chartKey{width:100%;grid-template-columns:repeat(4,auto);font-size:11px;gap:0;padding:4px}
+}
+.chartLayer .aim151{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border:2px solid #ffe79d;border-radius:50%;box-shadow:0 0 0 1px #322925,0 0 8px #ffcc76;pointer-events:none}
+#hud button.take9[data-job151]{height:56px;font-size:11px}
+#hud button.take9[data-job151]>i{width:17px;height:17px}
+.jobCall151.warn8{color:#ffbb81}
+.jobStrip151{display:flex;gap:2px;justify-content:center}
+.jobStrip151 b{border-radius:50%;background:#172633;color:#ffe9b2;line-height:14px;width:14px;box-shadow:inset 0 0 0 1px #cdab77}
+.jobStrip151 .done151{background:#92e5c8;color:#0a342f}
+#pins .post151{position:absolute;top:0;left:0;width:36px;height:36px;pointer-events:none;background:#143d3b;border-radius:50%;border:2px solid #ffc978;box-shadow:0 3px 8px #0008;color:#ffe3ac}
+.post151 i{display:block;width:23px;height:23px;margin:4px auto}
+.post151 b{position:absolute;bottom:-4px;right:-6px;width:17px;line-height:17px;text-align:center;border-radius:50%;background:#ffe3ac;color:#1c302f;font-size:12px}

@@ -65,11 +65,15 @@ function battleOrder5(s,key,n){
  }
  return true;
 }
-function intercept5(s,n,impact){
+function willIntercept5(s,n,impact){
  const j=s.journey,b=tactics5(j);
  if(!b?.brace||b.brace<impact)return false;
  const bearing=Math.atan2(n.x-j.x,n.z-j.z);
- if(Math.cos(bearing-b.angle)<(trained5(s,'Knight')?0:.5))return false;
+ return Math.cos(bearing-b.angle)>=(trained5(s,'Knight')?0:.5);
+}
+function intercept5(s,n,impact){
+ if(!willIntercept5(s,n,impact))return false;
+ const b=tactics5(s.journey);
  b.brace=0;
  if(wearing5(s,'shield'))b.fire=6;
  n.open=Math.max(n.open||0,trained5(s,'Knight')?3:1.55);
@@ -132,13 +136,32 @@ function tickBattle5(s,dt,hurt){
 }
 
 
+function incoming151(s){
+ const j=s.journey;
+ if(!battleEnabled5(j))return;
+ let first;
+ for(const n of j.nodes){
+  if(!(n.wind>0)||first&&first.wind<=n.wind||j.immune>=n.wind||j.guard>=n.wind)continue;
+  if(battleFoe5(j,n)&&threatened(j,n)&&!willIntercept5(s,n,n.wind))first=n;
+ }
+ return first;
+}
+function canBrace151(s,n){
+ const j=s.journey,b=tactics5(j);
+ return !!n&&n.wind<=(trained5(s,'Knight')?2.2:1.55)&&!b?.lock&&!b?.brace&&(j.stamina??heroStats(s).stamina)>=15;
+}
 function planButton5(s){
  if(!battleEnabled5(s.journey))return '';
- return btn('hr:plan5','<b>Ⅱ</b><span>Pause</span>','tactics5 smallframe','Pause expedition')+(typeof jobButton9==='function'?jobButton9(s.journey):'');
+ return btn('hr:skills151',icon('sword')+'<span>Skills</span>','skills151 smallframe','Combat skills and styles')+
+  btn('hr:plan5','<b>Ⅱ</b><span>Pause</span>','tactics5 smallframe','Pause expedition')+(typeof jobButton9==='function'?jobButton9(s.journey):'');
 }
-function planVitals5(s){
+function planVitals5(s,alert=incoming151(s)){
  const j=s.journey,b=tactics5(j),label=document.querySelector('.tactics5 span');
  if(!label)return;
+ const guard=document.querySelector('.guard151');
+ if(canBrace151(s,alert)){
+  if(!guard)label.parentElement.insertAdjacentHTML('beforebegin','<button type="button" data-do="hr:guard151" class="guard151 smallframe" aria-label="Brace for 15 stamina">Brace<b>⚡15</b></button>');
+ }else guard?.remove();
  // Badge writes are sparse. Avoid ally lookups for off-screen and ordinary foes.
  const occupied=[];
  if(typeof pinList!=='undefined')for(const {el,n,hit} of pinList){
@@ -171,9 +194,15 @@ function planVitals5(s){
 const safeName5=t=>String(t).replace(/[<>&"']/g,'');
 function planAction5(s,op,value){
  if(op==='jobs9'&&typeof jobOffers9==='function'){jobOffers9(s);return true}
- if(!['plan5','aim5','order5'].includes(op))return false;
+ if(op==='guard151'){
+  const foe=incoming151(s);
+  if(modal.hidden&&canBrace151(s,foe)&&battleOrder5(s,'brace',foe)){fieldHUD();save()}
+  return true;
+ }
+ if(!['plan5','aim5','order5','skills151'].includes(op))return false;
  const j=s.journey,menu=modal.querySelector('.orders5');
- if(!battleEnabled5(j)||op==='plan5'&&!modal.hidden||op!=='plan5'&&!menu)return true;
+ const starting=op==='plan5'||op==='skills151',quick=starting?op==='skills151':menu?.classList.contains('skillBook151');
+ if(!battleEnabled5(j)||(starting?!modal.hidden:!menu))return true;
  if(op==='order5'){
   const n=j.nodes[Number(menu.dataset.foe)];
   if(battleOrder5(s,value,n)){closePanel();fieldHUD();save()}
@@ -184,7 +213,7 @@ function planAction5(s,op,value){
   .sort((a,c)=>(a.wind||20+dist(j,a))-(c.wind||20+dist(j,c))).slice(0,3);
  const focus=op==='aim5'?j.nodes[Number(value)]:targets[0];
  if(op==='aim5'&&!targets.includes(focus))return true;
- let h='<div class="orders5" data-foe="'+j.nodes.indexOf(focus)+'"><div class="pause5"><span>'+j.hp+' / '+health(s)+' HP</span><b>'+mana+' stamina</b></div>';
+ let h='<div class="orders5'+(quick?' skillBook151':'')+'" data-foe="'+j.nodes.indexOf(focus)+'"><div class="pause5"><span>'+j.hp+' / '+health(s)+' HP</span><b>'+mana+' stamina</b></div>';
  if(focus){
   h+='<div class="aim5">'+targets.map(n=>{
    const name=safeName5(n.heroName||n.t),stat=n.wind>0?n.wind.toFixed(1)+'s':dist(j,n).toFixed(1)+' m';
@@ -197,8 +226,14 @@ function planAction5(s,op,value){
   const tactical=lesson?lesson:pair?(focus.beast.phase===3?'Rally +25% · Snare to break':'Linked guard · Snare to break'):b?.oil&&j.nodes[b.oilId]===focus?'Oiled · Strike to ignite':focus.open>0?'Exposed · Strike':focus.beast?.phase===3?'Last stand · Brace or evade':'Face to block';
   h+='<div class="foe5"><b>'+safeName5(focus.heroName||focus.t)+'</b> · '+tell+' · '+tactical+(scholar?' · '+(focus.beast?safeName5(bestiaryPlan(focus.beast).mode)+' · ':'')+(focus.wind>0&&focus.beast?rallyForce5(j,focus):focus.wind>0?focus.force||focus.damage:focus.damage)+' power':'')+'</div>';
  }
+ if(quick&&typeof rank9==='function'){
+  const w=heroWeapon(s),rank=rank9(s,w),marks=s.shell9?.stars[w]||0;
+  const next=ranks9[rank+1],style=styles9[w]?.[s.shell9?.choices[w]]?.[0];
+  h+='<details class="mastery151"><summary>'+icon(heroWeapons[w][1])+heroWeapons[w][0]+' mastery<b>'+(next?marks+'/'+next:'★ '+rank)+'</b></summary>'+
+   '<p>'+(style?style+' · ':'')+'Win a fight, clear the objective and return for +1 mark. Choose weapon traits in Hero.</p></details>';
+ }
  if(typeof paths7==='function')h+=paths7(s,!!menu?.querySelector('.school7[open]'));
- h+='<details class="skills91"'+(menu?.querySelector('.skills91[open]')?' open':'')+'><summary>'+icon('shield')+'Combat actions</summary><div class="options5">';
+ h+='<details class="skills91"'+(quick||menu?.querySelector('.skills91[open]')?' open':'')+'><summary>'+icon('shield')+'Combat actions</summary><div class="options5">';
  for(const [id,pic,name,cost,hint,ok] of commands5(s)){
   const label=id==='hunt'&&ok&&(!focus||dist(j,focus)>7)?'Needs foe in 7 m':hint;
   const tag=b?.[id]>0?Math.ceil(b[id])+'s':'⚡'+cost;
@@ -207,10 +242,10 @@ function planAction5(s,op,value){
    'order5',name+' · '+label+' · '+cost+' stamina',muted);
  }
  const tip=b?.lock>0?'Recovering · '+b.lock.toFixed(1)+'s':b?.fire?'Emberguard · Strike to release':b?.brace?'Guard holds for '+b.brace.toFixed(1)+'s':b?.ride?'Charge '+Math.floor(b.run)+'/3 m · '+Math.ceil(b.ride)+'s':b?.snare?'Trap armed · '+Math.ceil(b.snare)+'s':'';
- panel('Paused','shield',h+'</div></details>'+(tip?'<div class="hint5">'+tip+'</div>':'')+'</div>'+cta('close','Resume'),false);
- if(typeof hookPaths7==='function')hookPaths7(s);
+ panel(quick?'Combat skills':'Paused','shield',h+'</div></details>'+(tip?'<div class="hint5">'+tip+'</div>':'')+'</div>'+cta('close','Resume'),false);
+ if(typeof hookPaths7==='function')hookPaths7(s,!quick);
  // While paused the field autosave clock is stopped.
- if(op==='plan5')save();
+ if(starting)save();
  return true;
 }
 

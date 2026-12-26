@@ -114,7 +114,7 @@ function storeKingdom(store,key,s){
  writePrimary(store,key,data,previous);
 }
 function archivePanel(){
- panel('Kingdom records','quest','<div class="guest12"><b>Offline guest · Level '+level(state)+'</b><small>'+state.town.length+' buildings · '+state.victories+' victories</small><small>'+(storageOK?'On this device only':'Storage blocked · Copy now')+'</small></div><p>Keep the code private. It can restore your kingdom.</p>'+cta('copySave','Copy my save')+'<h3>Import code</h3><textarea placeholder="Paste a save here" id="saveText" maxlength="1800000" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Kingdom save code"></textarea>'+
+ panel('Kingdom records','quest','<div class="guest12"><b>Offline guest · Level '+level(state)+'</b><small>'+state.town.length+' buildings · '+state.victories+' victories</small><small>'+(storageOK?'On this device only':'Storage blocked · Copy now')+'</small></div><p>Uninstalling deletes local saves. Copy your code to a safe place. Anyone with it can restore this kingdom.</p>'+cta('copySave','Copy my save')+'<h3>Import code</h3><textarea placeholder="Paste a save here" id="saveText" maxlength="1800000" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Kingdom save code"></textarea>'+
  '<div class="split">'+cta('emptySave','Clear input','')+cta('readSave','Preview','')+'</div><h3>Recover previous</h3>'+cta('oldSave','Preview previous save','')+cta('settings','Back to settings',''),false);
  $('saveText').value='';
 }

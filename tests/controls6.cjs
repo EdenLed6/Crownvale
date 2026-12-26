@@ -16,7 +16,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  },selector);
  await quick('[data-do="travel"]');assert(await ev('!!modal.querySelector(".cvChart")'),'quick tap lost');
  await quick('[data-do="expeditions"]');assert.equal(await page.locator('.cvPin').count(),20);
- await tap('close');await tap('settings');await tap('motion6');await page.reload();
+ await tap('close');await tap('settings');await page.locator('[data-section151=play]>summary').tap();await tap('motion6');await page.reload();
  assert(await ev('state.motion6===true&&document.documentElement.classList.contains("still6")'));
  await ev('state.chapter=10;startExpanse(state,5,2);refresh();state.journey.hp=19;toggleRun41();tick(.05)');
  assert(await ev('!autoGather&&!modal.hidden&&modal.innerText.includes("Low health")'),'unsafe auto');

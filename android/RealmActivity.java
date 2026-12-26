@@ -2,6 +2,8 @@ package games.crownvale.realm;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.content.pm.PackageInfo;
 import android.graphics.Color;
 import android.net.Uri;
@@ -138,6 +140,16 @@ public final class RealmActivity extends Activity {
         game.setWebChromeClient(new WebChromeClient());
         game.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (request.isForMainFrame() && request.hasGesture()
+                        && "https://github.com/EdenLed6/Crownvale/issues".equals(request.getUrl().toString())) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE));
+                    } catch (ActivityNotFoundException unavailable) {
+                        android.widget.Toast.makeText(RealmActivity.this,
+                            "No browser available. Copy the support link instead.", android.widget.Toast.LENGTH_LONG).show();
+                    }
+                    return true;
+                }
                 return !request.isForMainFrame() || !START.equals(request.getUrl().toString());
             }
 

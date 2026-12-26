@@ -26,13 +26,23 @@ function fallSummary(j,lost){
  const cause=blow?'<div class="lastBlow">'+icon(blow.icon)+'<strong>'+escapeVale(blow.name)+(blow.attack?' · '+escapeVale(blow.attack):'')+'</strong><b>'+icon('heart')+'−'+blow.damage+'</b></div>':'';
  return cause+(lost?'<div class="recoverBag"><strong>'+icon('bag')+routeInfo(trailKey(j)).name+'</strong><small>Found → Kept → Recover here</small>'+goods.filter(k=>lost[k]).map(k=>'<p>'+icon(k)+(j.loot[k]+lost[k])+' → '+j.loot[k]+' → '+lost[k]+'</p>').join('')+'<small>Return here to recover your pack</small></div>':'<p>Nothing lost</p>');
 }
+function returnGroup151(pic,title,content){
+ return content?'<section class="return151"><h3>'+icon(pic)+title+'</h3>'+content+'</section>':'';
+}
+function banked151(j){
+ const extras={ore:(j.ore||0)+Number(j.branch10?.choice===0&&!!j.branch10.paid),ink:j.insight,bars:Number(!!j.vaultBar43)};
+ const totals={...j.loot,steel:j.steelEarned,...extras};
+ const shown=Object.entries(totals).filter(([k,n])=>Object.hasOwn(ledger4,k)&&Number.isSafeInteger(n)&&n>0).map(([k,n])=>'<span aria-label="'+(ledger4[k]?.[0]||k)+' '+n+'">'+ledgerIcon(k)+n+'</span>').join('');
+ return shown?'<div class="secured"><small>Delivered to Crownvale</small><div class="prices">'+shown+'</div></div>':'';
+}
 function endingBenefits(j){
  const current=level(state),start=j.startLevel||level({...state,xp:Math.max(0,state.xp-j.xp)});
  const xp=state.xp-xpNeed(current),target=xpNeed(current+1)-xpNeed(current);
- const special=j.heroReward||j.trophy||j.insight||j.steelEarned;
+
  const discovery=j.expanse!=null&&j.cleared&&!j.run?regions23[j.expanse].gift+' · '+relicEffect(j.expanse):'';
- return '<div class="endStats"><span>'+icon('sword')+j.kills+'</span><b>Level '+current+'</b><span>+'+j.xp+' XP</span></div>'+
+ return '<div class="endStats"><span>'+(j.kills?icon('sword')+j.kills:'')+'</span><b>Level '+(current>start?start+' → ':'')+current+'</b><span>'+(j.xp?'+'+j.xp+' XP':'')+'</span></div>'+
   '<div class="earnBar" aria-label="'+xp+' of '+target+' XP">'+meter(xp,target)+'</div>'+
+  banked151(j)+
   (current>start?'<div class="levelBonus">'+icon('sword')+'+'+(current-start)*2+icon('heart')+'+'+(current-start)*5+'</div>':'')+
   (j.saga?sagaRecap(j):'')+
   (j.commission?.awarded?'<p>'+sagaFactions[j.commission.index%4]+' · Contract secured</p>':'')+
@@ -41,21 +51,32 @@ function endingBenefits(j){
   (j.heroReward?'<div class="relicGain">'+icon('chest')+escapeVale(j.heroReward)+'</div>':'')+
   (j.trophy?'<div class="relicGain">'+icon('wolf')+(state.hunts>1?'Hunts won · '+state.hunts:'Pale Fang · +4 attack')+'</div>':'')+
   (discovery?'<div class="relicGain">'+icon('crown')+discovery+'</div>':'')+
-  (j.insight?'<div class="levelBonus">'+ledgerIcon('ink')+'+'+j.insight+' insight '+(j.ore?ledgerIcon('ore')+'+'+j.ore+' ore':'')+'</div>':'')+
   (j.oath?'<p>'+(j.oathReward?'Oath fulfilled · bonus included':'Oath incomplete')+'</p>':'')+
   (j.convoy?'<p>Convoy secured · bonus included</p>':'')+
   (j.medal?'<p>'+zones[j.id][0]+' · '+medals(state)[j.id]+' of 3 stars</p>':'')+
-  (typeof projectReceipt10==='function'?projectReceipt10(state,j):'')+
-  (special||goods.some(k=>j.loot[k])?'<div class="secured"><small>Delivered to Crownvale</small>'+prices({...j.loot,steel:j.steelEarned})+'</div>':'');
+  (typeof projectReceipt10==='function'?projectReceipt10(state,j):'');
 }
-function chapterCelebration(n,bell=false){
+function chapterCelebration(n,bell=false,restored=false){
  const seal=document.createElement('div'),final=bell?n===12:n===10;
  seal.className='chapterSeal'+(final?' crowned':'');
  seal.setAttribute('role','status');
  const title=bell?sagaBooks[n-1].name:story[n-1][0];
  seal.innerHTML=icon(final?'crown':bell?'keep':'quest')+'<div><strong>'+title+'</strong><small>'+(bell?'Bell '+n+' of 12':final?'The crown restored · +45 XP':'Chapter '+n+' complete · +45 XP')+'</small></div>';
  modal.firstElementChild.querySelector('header').after(seal);
- if(!bell)seal.insertAdjacentHTML('afterend',prices(story[n-1][5]));
+ if(!bell){
+  const paid={...story[n-1][5]},claim=state.lastClaim151;
+  if(n===10&&claim?.chapter===n&&claim.grant&&goods.every(k=>Number.isSafeInteger(claim.grant[k])&&claim.grant[k]>=0))give(paid,claim.grant);
+  const desc=seal.querySelector('div');
+  desc.insertAdjacentHTML('beforeend',prices(paid));
+  const dismiss=document.createElement('button');
+  dismiss.type='button';dismiss.className='dismiss151';dismiss.textContent='×';dismiss.setAttribute('aria-label','Dismiss chapter receipt');
+  dismiss.onclick=e=>{
+   e.stopPropagation();seal.remove();
+   if(claim&&state.lastClaim151===claim){delete state.lastClaim151;save()}
+  };
+  seal.append(dismiss);
+ }
+ if(restored)return;
  soundtrack.result(final||bell?'coronation':'triumph');
 }
 function endScene(title,body,cue,j){

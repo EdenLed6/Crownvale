@@ -183,7 +183,7 @@ function chartGround(c,j,map){
   for(const [k,r] of rooms){
    const [x,y]=points[k],size=Math.min(1.2,unit/5.25);
    c.save();c.translate(x,y);c.scale(size,size);
-   if(!r.seen)chartLine(c,[[-4,0],[0,-6],[4,0],[0,6]],'#372420',1.2,'#8cccd7');
+   if(!r.seen)chartLine(c,[[-5,4],[-5,-4],[0,-7],[5,-4],[5,4],[0,7],[-5,4]],'#8cccd7',1.8,'#233644');
    else if(k!==j.room){
     const camp=r.nodes.some(n=>n.t==='camp'&&!n.done),cache=r.nodes.some(n=>n.t==='chest'&&!n.done);
     if(camp)chartLine(c,[[-7,4],[0,-8],[7,4],[2,4],[0,0],[-2,4]],'#241b29',1.5,'#d35f30');
@@ -293,7 +293,10 @@ function paintChart(el,j,mini=false){
   const r=room&&!mini?Math.min(5,map.gap*.037):mini?3.7*m:4.5;
   if(big&&!enemy(n))chartLine(c,[[x-r*1.3,y],[x,y-r*1.5],[x+r*1.3,y],[x,y+r*1.5]],'#4a2717',1.6*m,'#ffd46e');
   else if(enemy(n))chartLine(c,[[x,y-r*1.3],[x-r*1.3,y+r],[x+r*1.3,y+r]],'#351927',m,'#ff806b');
-  else chartCircle(c,x,y,r,'#89e5ce','#18313c',1.4*m);
+  else{
+   chartLine(c,[[x-r,y+r],[x-r,y-r*.6],[x-r*.5,y-r],[x+r*.5,y-r],[x+r,y-r*.6],[x+r,y+r],[x-r,y+r]],'#18313c',1.4*m,'#89e5ce');
+   chartLine(c,[[x-r,y],[x+r,y]],'#18313c',1.2*m);
+  }
  }
  if(room&&current(j).relief===3){
   const [gx,gy]=pos(reliefTargets(j)[3]);
@@ -328,12 +331,12 @@ function adventureChart(j){
  const id=map.front?'class="survey23"':j.wild?'id="atlas"':'';
  return '<section class="adventureChart"><div class="chartView"><div class="chartLayer '+type+'"><canvas '+id+' width="640" height="640"></canvas>'+stops+'</div>'+
  '<div class="chartNorth" aria-hidden="true">N<svg viewBox="0 0 24 27"><path d="M12 1L22 24L12 18L2 24Z" fill="#ffe19c"/><path d="M12 1L12 18L22 24Z" fill="#cb6644"/></svg></div>'+(floor?'<span class="chartFloor">'+floor+'</span>':'')+'</div>'+
- '<div class="chartTools"><div class="chartKey"><b>◆</b> Find <b>▲</b> Foe <b>●</b> Loot</div>'+
+ '<div class="chartTools"><div class="chartKey"><span><b>◆</b> Find</span><span><b>▲</b> Foe</span><span><b>⊟</b> Loot</span><span><b>⬡</b> Unknown</span></div>'+
  '<button class="chartMinus" aria-label="Zoom out">−</button><button class="chartReset" aria-label="Reset map">⌖</button><button class="chartPlus" aria-label="Zoom in">+</button></div></section>';
 }
 const camera15=new WeakMap();
-function bindAdventureChart(j){
- if(typeof bindTrail42==='function')bindTrail42();
+function bindAdventureChart(j,aim=null,direction=''){
+ if(!aim&&typeof bindTrail42==='function')bindTrail42();
  const view=modal.querySelector('.chartView');
  if(!view)return;
  const layer=view.firstChild,canvas=layer.firstChild;
@@ -341,11 +344,11 @@ function bindAdventureChart(j){
  let x=0,y=0,k=1,start,drag=false;
  const fingers=new Map();
  function draw(){
-  const cap=(k-1)/2+(j.expanse!=null?Math.min(.37,(k-1)*.5):0);
+  const cap=aim&&k>1?k/2:(k-1)/2+(j.expanse!=null?Math.min(.37,(k-1)*.5):0);
   x=clamp(x,-cap,cap);y=clamp(y,-cap,cap);
   layer.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+k+')';
   view.dataset.zoom=k;
-  if(j.wild)camera15.set(j,{x,y,k});
+  if(j.wild&&!aim)camera15.set(j,{x,y,k});
  }
  function scale(next,origin={x:0,y:0},target=origin){
   const q=clamp(next,1,4),ratio=q/k;
@@ -382,7 +385,7 @@ function bindAdventureChart(j){
  };
  view.onwheel=e=>{e.preventDefault();scale(k*Math.exp(-e.deltaY*.0025),local(e))};
  view.addEventListener('click',e=>{
-  if(drag&&e.detail){e.stopPropagation();return}
+  if(aim||drag&&e.detail){e.stopPropagation();return}
   if(!j.wild||e.target!==canvas)return;
   const p=local(e),front=j.expanse!=null,side=front?29:33;
   const col=Math.floor(side*((p.x-x)/k+.5)),row=Math.floor(side*((p.y-y)/k+.5)),id=row*side+col;
@@ -391,7 +394,15 @@ function bindAdventureChart(j){
   if(front&&!j.grid[id])return toast('Impassable ground');
   closePanel();goal=front?fieldPoint(id):{x:col-16,z:row-16};
  },true);
- if(j.wild){
+ if(aim){
+  for(const cell of layer.querySelectorAll('button.cell'))cell.disabled=true;
+  const [u,v]=chartContext(j).pos(aim);
+  k=j.rooms?1.6:1.85;x=(.5-u/320)*k;y=(.5-v/320)*k;
+  const ring=document.createElement('i');
+  ring.className='aim151';ring.style.left=u/3.2+'%';ring.style.top=v/3.2+'%';
+  if(direction)ring.textContent=heading({x:0,z:0},aim).split(' ')[1];
+  layer.append(ring);
+ }else if(j.wild){
   const last=camera15.get(j);
   if(last)({x,y,k}=last);
   else if(j.expanse!=null&&exploration(j)<20){

@@ -19,7 +19,7 @@ const host=require('../tools/serve.cjs')().listen(0,'127.0.0.1');
  assert(await ev("document.querySelectorAll('.thread.trace9').length>=4"));
  await act('close');await act('learn');assert(await ev("!!modal.querySelector('[data-do=\"study:23\"].selected')"));
  await act('close');await act('bag');await shot('hero');await act('close');
- await act('settings');await tap('[data-setting9="pulse"]');await tap('[data-setting9="scale"]');await shot('settings');
+ await act('settings');await p.locator('[data-section151=controls]>summary').tap();await tap('[data-setting9="pulse"]');await tap('[data-setting9="scale"]');await shot('settings');
  const at=()=>ev("document.querySelector('.preview9 .hit9').getBoundingClientRect().left");
  const origin=await at();await act('access43:left');assert(await at()<origin);
  await act('access43:left');

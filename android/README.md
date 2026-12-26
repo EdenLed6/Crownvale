@@ -1,10 +1,10 @@
-# Crownvale 13.0 for Android
+# Crownvale 15.1 for Android
 
 The installable APK uses the project's local debug signer. The Android App Bundle is an **unsigned staging artifact**. Nothing has been uploaded to Google Play.
 
 ## Build and verify
 
-Run these commands from the project root in PowerShell 7 with a Java 17 JDK, SDK Platform 36 and Build Tools 36.0.0. Set `JAVA_HOME`, `ANDROID_HOME` or `ANDROID_SDK_ROOT` if automatic discovery fails. The bundle script accepts `-Bundletool` or `BUNDLETOOL_JAR` pointing to an [official standalone bundletool jar](https://github.com/google/bundletool/releases). This workstation also has the pinned Gradle cache dependencies listed in `bundle-tools.ps1`. No package downloads are needed here.
+Run these commands from the project root in PowerShell 7 with a Java 17 JDK, SDK Platform 36 and Build Tools 36.0.0. Set `JAVA_HOME`, `ANDROID_HOME` or `ANDROID_SDK_ROOT` if automatic discovery fails. The bundle script accepts `-Bundletool` or `BUNDLETOOL_JAR` pointing to an [official standalone bundletool jar](https://github.com/google/bundletool/releases). This workstation also has the pinned Gradle cache dependencies listed in `bundle-tools.ps1`. For an in-place test update, set CROWNVALE_DEBUG_KEYSTORE to the original private debug keystore outside the checkout before building. Never commit a keystore.
 
 | Command | Result |
 | --- | --- |
@@ -20,7 +20,7 @@ The project targets **Android 16, API 36** and supports Android 8, API 26 or lat
 
 ## Verification evidence
 
-See ../qa/Review-13.0.md for application version 13.0, code 31. The project preserves the test signing identity, asset origin and save key. A v1 backup is retained during migration and Settings > Save transfer & recovery can export or restore a kingdom locally. No keystore is shipped in the source ZIP.
+See [15.1 QA](../qa/Review-15.1.md) for application version 15.1, code 34. The project preserves the test signing identity, asset origin and save key. A v1 backup is retained during migration and Settings > Your save can export or restore a kingdom locally. No keystore is shipped in the source ZIP.
 
 Offline error dialogs display an error code, Android API and WebView version. CV01 indicates an unavailable WebView. CV02 and CV03 identify main page load errors. CV04 means the startup hook is missing. CV05 and CV06 identify renderer crashes and process eviction. Retry recreates the activity without clearing storage. See `RealmActivity.java:109-165`.
 

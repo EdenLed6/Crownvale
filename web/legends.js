@@ -137,31 +137,48 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
     <div class="lockDial" role="slider" aria-label="Pick angle" aria-valuemin="-80" aria-valuemax="80" tabindex="0">${lockDial()}</div>
     <div class="pinControls">
      <div class="pickReadout"><span id="pinTool"></span><span>${icon('gold')}${a.gold}</span></div>
-     <div class="pinStrain"><div></div></div>
+     <div class="pinStrain" role="progressbar" aria-label="Pick wear" aria-valuemin="0" aria-valuemax="100"><div></div></div>
      <input type="range" id="pickAngle10" aria-label="Aim without covering the dial" min="-80" max="80" step="1">
      <div id="pinHint" role="status">Slide to aim · Hold to turn</div>
      <div class="pickKeys"><button aria-label="Move pick left">‹</button><button id="turnLock" class="cta primary">Hold to turn</button><button aria-label="Move pick right">›</button></div>
-     ${cta('safeGold','Take +3 gold','')}
+     <div class="pickExtra151"><button type="button" class="cta" id="tryPick151">Try safely</button>${cta('safeGold','Take +3 gold','')}</div>
     </div></section>`,false);
   const bench=a.view=modal.querySelector('.pickBench'),dial=bench.firstElementChild;
   const turn=$('turnLock'),core=$('tumblerCore'),pick=$('tumblerPick'),arc=$('pinTravel'),hint=$('pinHint');
   const gauge=bench.querySelector('.pinStrain div'),rail=$('pickAngle10');
-  let aim=null,held=null,frame=0,last=0,rotation=0;
+  const demo=$('tryPick151'),shaft=pick.querySelectorAll('path[d="M160 135V44"]');
+  let aim=null,held=null,frame=0,last=0,rotation=0,bent=false;
+  demo.onclick=()=>{
+   if(!live(a)||aim!=null)return;
+   if(held==='demo'){release();return}
+   if(held!=null)return;
+   held='demo';rotation=.4;rail.disabled=true;turn.textContent='Release';
+   hint.textContent='Practice · Bent? Release';
+   bench.classList.add('turning','binding');paint();
+  };
   function paint(){
    dial.setAttribute('aria-valuenow',p.angle);
    rail.value=p.angle;
    pick.setAttribute('transform','rotate('+p.angle+' 160 135)');
    core.setAttribute('transform','rotate('+rotation*90+' 160 135)');
    arc.setAttribute('stroke-dasharray',(rotation*100)+' 100');
+   const binding=bench.classList.contains('binding');
+   if(binding!==bent){
+    bent=binding;
+    for(const path of shaft)path.setAttribute('d',bent?'M160 135 Q192 92 160 44':'M160 135V44');
+   }
+   if(gauge.parentElement.getAttribute('aria-valuenow')!==String(p.wear))tool();
    gauge.style.width=p.wear+'%';gauge.classList.toggle('hot',p.wear>=65);
   }
   function tool(){
-   $('pinTool').textContent=(p.reinforced?'Tempered':'Basic')+' · '+(state.lockpicks||0)+' spares';
+   gauge.parentElement.setAttribute('aria-valuenow',p.wear);
+   $('pinTool').textContent=(p.reinforced?'Tempered':'Basic')+' · '+(state.lockpicks||0)+' spares · '+p.wear+'% wear';
   }
   function release(){
    aim=null;
    if(held==null)return;
    rail.disabled=false;
+   if(held==='demo')hint.textContent='No wear · Slide to aim';
    cancelAnimationFrame(frame);held=null;rotation=0;
    turn.textContent='Hold to turn';bench.classList.remove('turning','binding','aligned');
    paint();if(live(a))save();
@@ -197,6 +214,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
   rail.onchange=()=>{if(live(a))save()};
   for(const dir of [-1,1])turn.parentElement.children[dir+1].onclick=()=>{move(p.angle+dir*4);if(live(a))save()};
   function hold(id){
+   if(held==='demo'){release();return}
    if(!live(a)||held!=null||aim!=null)return;
    held=id;last=performance.now();rail.disabled=true;
    const gap=Math.abs(p.angle-p.target),margin=[20,15,11,7,4][a.tier]+skill*2+(p.reinforced?3:0);
@@ -234,7 +252,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
   let strain=0;
   // Suppress the synthetic click on the receipt that replaces this button during a hold.
   turn.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
-  turn.onpointerdown=e=>{if(e.button===0&&held==null){turn.setPointerCapture(e.pointerId);hold(e.pointerId)}};
+  turn.onpointerdown=e=>{if(e.button===0&&(held==null||held==='demo')){turn.setPointerCapture(e.pointerId);hold(e.pointerId)}};
   turn.onpointerup=turn.onpointercancel=turn.onlostpointercapture=e=>{if(held===e.pointerId)release()};
   turn.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)hold('key')}};
   turn.onkeyup=e=>{if((e.key===' '||e.key==='Enter')&&held==='key')release()};

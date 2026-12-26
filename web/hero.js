@@ -788,7 +788,8 @@ function heroHUD(s){
  return '<div class="hrBattle">'+energy15+'<div class="hrMeter"><div id="hrEnergy"></div></div><div>'+skills+'</div></div>';
 }
 function heroVitals(s){
- if(typeof planVitals5==='function')planVitals5(s);
+ const danger=typeof incoming151==='function'?incoming151(s):null;
+ if(typeof planVitals5==='function')planVitals5(s,danger);
  if(typeof strikeCue42==='function')strikeCue42(s);
  const bar=$('hrEnergy');if(!bar)return;
  const j=s.journey,k=heroKit(s),stat=heroStats(s),mana=j.stamina??stat.stamina;
@@ -800,6 +801,14 @@ function heroVitals(s){
   const id=k.bar[Number(b.dataset.do.split(':')[2])];
   const left=Math.ceil(j.heroCD?.[id]||0);
   b.disabled=!!left||mana<heroCost(s,id,stat)||healingArt(id)&&!heroCanHeal(s);
+  const parry=id===0&&danger&&danger.wind<=.6+stat.traits[3]+.04*heroTraining(s,1,2);
+  const charge=id===1&&!danger&&!(j.might>0)&&target&&(weak||j.counter>0)&&dist(j,target)<=heroReach(s)&&(!j.rooms||clearRoom10(j,target));
+  b.classList.toggle('answer151',!b.disabled&&!!(parry||charge));
+  if(left){
+   const span=heroArts[id][3]*(1-stat.traits[5]/100);
+   const arc=Math.min(360,Math.ceil(360*j.heroCD[id]/span))+'deg';
+   if(b.style.getPropertyValue('--cool151')!==arc)b.style.setProperty('--cool151',arc);
+  }
   const text=left?String(left):'';
   if(b.lastElementChild.textContent!==text)b.lastElementChild.textContent=text;
  }

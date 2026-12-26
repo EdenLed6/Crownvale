@@ -25,7 +25,7 @@ function toast(msg){
 const icon=n=>'<i>'+art(n)+'</i>';
 const iconLine=path=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
 const gear=iconLine('<path d="m13 3 6 0 1 4 3 2 4-1 3 6-3 2v2l3 3-4 5-4-1-3 2-1 3h-5l-1-4-3-2-4 1-3-5 3-3v-3l-3-3 4-5 4 2 2-1Z"/><circle cx="16" cy="16" r="5"/>');
-const centerIcon=iconLine('<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 2v6m0 16v6M2 16h6m16 0h6"/>');
+const centerIcon=iconLine('<path class="home151" d="M7 16v10h7v-6h4v6h7V16M4 16 16 6l12 10M3 9V4h5m16 0h5v5M3 23v6h5m16 0h5v-6" stroke-linejoin="round" stroke-linecap="round"/>');
 const meter=(v,max,id='')=>'<div class="meter"><div id="'+id+'" style="width:'+clamp(100*v/max,0,100)+'%"></div></div>';
 const btn=(a,label,cls='',aria='',disabled=false)=>'<button type="button" data-do="'+a+'" class="'+cls+'" '+(aria?'aria-label="'+aria+'"':'')+(disabled?' disabled':'')+'>'+label+'</button>';
 const cta=(a,label,cls='primary',off=false)=>btn(a,label,'cta '+cls,'',off);
@@ -120,6 +120,10 @@ function screen(){
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
   }
  }
+ if(j&&!j.road){
+  const task=hud.querySelector('.area');
+  if(task){task.dataset.do='objective151';task.setAttribute('aria-label','Current objective')}
+ }
  watchControls();makePins();if(!j&&typeof cityCollect15==='function')cityCollect15();if(placement)ghost();if(j){gatherIndicator(!!autoGather);fieldHUD()}
 }
 let pinList=[],hudBounds;
@@ -199,6 +203,7 @@ function positionPins(){
   const hide=!!(obscured||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
+  if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
   let px=x,pz=z;
   if(hit&&state.journey?.wild&&x>=0&&x<=innerWidth){
    const edge=(el._half43??=Math.ceil(el.offsetWidth/2)+4);
@@ -228,6 +233,7 @@ function refresh(){
 function questPanel(){
  panel(activeQuest(state).key==='main'?chapter()?.[0]||'Crown of the Vale':'Quests','quest',questDetail()+verdictPanel(),false);
  modal.firstElementChild.classList.add('journalPage');
+ if(state.lastClaim151?.chapter===state.chapter&&story[state.chapter-1])chapterCelebration(state.chapter,false,true);
  bindQuestTracker();
  if(typeof bindEcho43==='function')bindEcho43();
  if(typeof bindStories5==='function')bindStories5();
@@ -277,21 +283,20 @@ function homecoming(fell=false){
  const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.cleared?'Sanctum cleared':'Home again';
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
- endScene(title,results14(outcome10,watchPay13,city13,echoes13)+(march13?'<p>'+escapeVale(march13)+'</p>':'')+skillMarks+pathMarks+wards+border+tempered+household+recruits+stamps+(evidence?'<p>✓ Evidence · Quests</p>':'')+(fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'')+(!fell&&cue?'<p>✓ '+escapeVale(missionTitle41(j))+'</p>':'')+'<p>'+place+(surveyed?' · '+surveyed:'')+'</p>'+(typeof combatReceipt42==='function'?combatReceipt42(j):'')+endingBenefits(j),cue,j);
+ const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
+ const main=won?'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>':'';
+ const journal=results14(outcome10,watchPay13,city13,echoes13)+(evidence?'<p>✓ Evidence · Journal</p>':'');
+ const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
+ const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
+ const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
+ endScene(title,main+loss+endingBenefits(j)+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
  const local=storageOK?'Saved locally · '+Math.floor((state.activeMs||0)/3600000)+'h '+Math.floor((state.activeMs||0)/60000)%60+'m active':'Storage blocked. Keep this session open.';
- panel('Settings','helm','<div class="settings15">'+
- '<div class="split">'+cta('help','How to play','')+cta('records','Your save','')+'</div>'+
- '<h3>Play</h3><div class="split">'+cta('hr:aid:0','Combat assist · '+(state.hero.assist?'On':'Off')+'<small>28% less damage</small>','')+cta('graphics',state.quality?'Graphics · High<small>More detail</small>':'Graphics · Battery saver<small>Less detail</small>','')+'</div>'+
- '<h3>Sound · 0 to 100</h3>'+soundtrack.options()+
- '<div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>'+
- accessOptions43()+(typeof shellSettings9==='function'?shellSettings9():'')+motionOption6()+
- '<h3>Your save</h3><small>'+local+'</small>'+cta('records','Transfer or recover','')+
- '<h3>Optional feedback</h3>'+diaryTools10()+(typeof diary8==='function'?diary8(state):'')+
- '<h3>About</h3><small>Crownvale 15.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+
- '<hr>'+cta('reset','New game','red')+'</div>',false);
+ const active=old?.querySelector('.config151[open]')?.dataset.section151;
+ panel('Settings','helm',settings151(local),false);
+ if(active)modal.querySelector('[data-section151="'+active+'"]').open=true;
  if(old)modal.firstElementChild.scrollTop=scroll;
 }
 function licenses15(){
@@ -303,7 +308,7 @@ function licenses15(){
  legal.replaceChildren(...cuts.map((start,i)=>{const span=document.createElement('span');span.id='notice15'+i;span.style.scrollMarginTop='80px';span.textContent=text.slice(start,cuts[i+1]);return span}));
 }
 function help(){
- panel('Field guide','quest',compactGuide(),false);
+ panel('Field guide','quest',guide151(),false);
 }
 function plan(t,index=-1){
  if(index<0&&(lockReason(state,t,0)||!canPay(state,price(t,0))))return buildingOffer(t);
@@ -439,6 +444,7 @@ function action(a){
   case 'clearSky':j.code=[];save();return alignPanel();
   case 'solveSky':if(alignSky(s))return wildComplete(j);return toast('The rings grind to a halt. Check the clues.');
   case 'status':return status();
+  case 'objective151':if(j&&!j.road)return objective151(j);return;
   case 'leave':
    if(j?.wild&&!j.cleared)return panel('End the journey?','map',leaveField14(state,j)+prices(j.loot)+cta('close','Keep exploring')+cta('confirmLeave','Return to Crownvale',''),false);
    if(j?.rooms&&(!j.cleared||j.trial&&!j.medal))return panel('Leave the dungeon?','map','<b>Pending · '+escapeVale(missionTitle41(j))+'</b><p>Keep supplies + XP · Reset map, key and blessing</p>'+prices(j.loot)+cta('close','Stay in the dungeon')+cta('confirmLeave','Return to Crownvale',''),false);
@@ -469,7 +475,10 @@ function action(a){
    save();rebuild();screen();management(i,true);soundCue('gear');startConstruction(i,true);return;
   case 'judgment':if(passJudgment(s,arg)){save();screen();questPanel();fanfare()}return;
   case 'claim':
-   if(claim(s)){save();screen();questPanel();chapterCelebration(s.chapter)}return;
+   if(claim(s)){
+    s.lastClaim151={chapter:s.chapter,grant:s.chapter===10?pendingRestoration(s):null};
+    save();screen();questPanel();soundtrack.result(s.chapter===10?'coronation':'triumph');
+   }return;
   case 'all':{
    const before={...s};s.town.forEach((_,i)=>collect(s,i));
    closePanel();screen();save();tone(876,.14);
@@ -735,16 +744,23 @@ canvas.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{pass
 // Collection buttons overlay the terrain. They must participate in multi-touch
 // without collecting from the building when the first finger lifts.
 pins.addEventListener('pointerdown',e=>{
- if(!state.journey&&e.pointerType==='touch')canvas.onpointerdown(e);
+ if(state.journey||e.pointerType==='touch')canvas.onpointerdown(e);
 });
-pins.addEventListener('touchend',e=>{if(!state.journey&&e.cancelable)e.preventDefault()},{passive:false});
+pins.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 canvas.onpointerdown=e=>{
  if(graphicsLost||!modal.hidden||state.journey?.road||pointers.size>=2||e.button!==0)return;
  stopGather();
  canvas.setPointerCapture(e.pointerId);
  const x=e.clientX,z=e.clientY;
  pointers.set(e.pointerId,{x,z,ox:x,oz:z,control:e.target?.closest('button')});if(pointers.size===1)dragged=false;
+ if(state.journey){
+  const start=pointers.get(e.pointerId);
+  start.j=state.journey;start.room=start.j.room;
+  start.mark=nearestMark151(x,z);
+  if(start.mark)start.mark.el.classList.add('focus151');
+ }
  if(pointers.size===2){
+  clearFocus151();
   dragged=true;pinch=span();
   if(!state.journey){pointers.values().next().value.grip=null;cityGesture()}
  }
@@ -757,7 +773,7 @@ canvas.onpointermove=e=>{
   if(!state.journey)return cityGesture();
   const d=span();if(pinch>0)changeZoom(zoom*d/pinch);pinch=d;return;
  }
- if(Math.hypot(p.ox-x,p.oz-z)>6)dragged=true;
+ if(!dragged&&Math.hypot(p.ox-x,p.oz-z)>6){dragged=true;clearFocus151()}
  if(dragged&&prev)moveCityCamera(prev,x,z);
 };
 canvas.onpointercancel=e=>pointers.delete(e.pointerId);
@@ -765,6 +781,14 @@ canvas.onpointerup=e=>{
  const start=pointers.get(e.pointerId);
  if(!pointers.delete(e.pointerId)||dragged||!modal.hidden||state.journey?.road||Math.hypot(start.ox-e.clientX,start.oz-e.clientY)>6)return;
  const x=e.clientX,y=e.clientY,p=ground(x,y),j=state.journey;
+ if(start.j){
+  if(j!==start.j||start.room!==j.room||stickId!=null||attackId!=null)return;
+  if(start.mark){
+   const {el,n,i}=start.mark;
+   if(el.isConnected&&!el.hidden&&!el.disabled&&!n.done&&(i==null||j.nodes[i]===n))openPane(el.dataset.do);
+   return;
+  }
+ }
  if(start.control){
   if(!j&&start.control.isConnected&&start.control.contains(document.elementFromPoint(x,y)))openPane(start.control.dataset.do);
   return;

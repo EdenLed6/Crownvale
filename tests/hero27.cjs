@@ -64,6 +64,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    check(!heroChange(s,'kit',1.1)&&!heroChange(s,'kit',3)&&!heroChange(s,'kit',0),'invalid kits');
    heroAction('hero');heroAction('hr:home');heroAction('hr:kit:2');
    check(h.active===2&&!heroBack(),'kit selected');
+   settings();modal.querySelector('[data-section151=play]>summary').click();
    heroAction('hr:aid:0');check(h.assist&&modal.innerText.includes('28%'),'assist enabled');
    heroAction('hr:make:1');check(!h.bag.length&&!heroChange(s,'equip',0),'forge access');
    smithy();heroAction('hr:catalog');heroAction('hr:item:1');

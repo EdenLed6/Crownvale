@@ -32,7 +32,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  await ev('state.town.push({t:"barracks",x:10,z:5,l:1,at:Date.now()});refresh()');await tap('realm');await tap('inspect:'+await ev('state.town.findIndex(b=>b.t==="barracks")'));await tap('station:service');
  await tap('train:grace');assert.equal(await ev('rankOf(state,"grace")'),1);
  await tap('close');await tap('realm');await tap('inspect:0');assert(await ev('modal.innerText.includes("Level 2")'));
- await tap('close');await tap('settings');await tap('privacy');await tap('licenses');
+ await tap('close');await tap('settings');await p.locator('[data-section151=about]>summary').tap();await tap('privacy');await tap('licenses');
  assert(await ev('document.querySelector(".legal").textContent.length>8000'));
  await tap('close');
  const fixture=fs.readFileSync('tests/legacy-field.js','utf8');

@@ -42,7 +42,7 @@ function recordTrip10(s,j,fell){
   const receipt=caseReceipt11(s,j);
   if(receipt)rows.push(receipt);
  }
- if(!actual&&!j.tale11?.resolved)rows.push('<strong>'+(j.id===0&&j.rooms&&!j.saga&&!j.trial&&!away?(j.legend?'Pale King':'Pack Leader')+' · 0/1':'Unfinished · '+escapeVale(objective))+'</strong>');
+ if(!actual&&!j.tale11?.resolved)rows.push('<strong>'+(j.id===0&&j.rooms&&!j.saga&&!j.trial&&!away?(j.legend?'Pale King':'Pack Leader')+' escaped · 0/1':'Unfinished · '+escapeVale(objective))+'</strong>');
  if(was&&!was.main&&!delta&&was.key!=='main'&&!g.ready&&was.key===g.key)rows.push(escapeVale(was.title.replace(/^Hunt the Pale King$/i,'Pale King'))+' · Different trip');
  if(delta)rows.push(escapeVale(was.title)+' · '+escapeVale(was.progress)+' → '+escapeVale(String(g.progress)));
  if(g.ready)rows.push('Journal · Reward ready');

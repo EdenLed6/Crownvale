@@ -85,7 +85,7 @@ function openResearch9(){
 }
 function shellSettings9(){
  const v=state.shell9;
- return '<section class="switches9"><button data-setting9="pulse" aria-pressed="'+(v?.pulse!==false)+'">Vibration <b>'+(v?.pulse===false?'Off':'On')+'</b></button><button data-setting9="scale">Controls <b>'+['Normal','Large','Compact'][v?.scale||0]+'</b></button><div class="preview9" aria-hidden="true"><span></span><small>Field preview</small><span class="hit9">'+icon('sword')+'</span></div></section>';
+ return '<section class="switches9"><button data-setting9="pulse" aria-pressed="'+(v?.pulse!==false)+'">Vibration <b>'+(v?.pulse===false?'Off':'On')+'</b></button><button data-setting9="scale">Controls <b>'+['Normal','Large','Compact'][v?.scale||0]+'</b></button>'+fieldSample151()+'</section>';
 }
 document.addEventListener('toggle',e=>{
  if(!e.target.matches?.('.style9'))return;

@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5500);
   const ev=s=>p.evaluate(s),tap=k=>p.locator('[data-do="'+k+'"]:visible').last().tap();
   await p.goto('http://127.0.0.1:'+server.address().port+'/');
-  await tap('settings');
+  await tap('settings');await p.locator('[data-section151=controls]>summary').tap();
   assert.equal(await p.locator('.access43').count(),1,'no control options');
   assert.equal(await p.locator('.access43 button:visible').count(),4);
   for(const k of ['left','large','contrast','quiet'])await tap('access43:'+k);

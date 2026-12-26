@@ -15,7 +15,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await ev("state.chapter=2;refresh()");assert.equal(await p.locator('.fresh15').count(),1);
   await tap('realm');await tap('close');await ev('refresh()');assert.equal(await p.locator('.fresh15').count(),0);
   await ev("state.chapter=0;refresh()");
-  await tap('settings');await tap('privacy');await tap('licenses');
+  await tap('settings');await p.locator('[data-section151=about]>summary').tap();await tap('privacy');await tap('licenses');
   assert.equal(await p.locator('.legal > span').count(),3);await tap('license15:2');await tap('close');
   await tap('settings');await tap('records');assert.equal(await p.locator('#saveText').inputValue(),'');await shot('records');
   await p.locator('#saveText').fill('bad');await tap('readSave');assert(await ev('!loadedVale'));await tap('emptySave');

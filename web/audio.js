@@ -223,9 +223,9 @@ const soundtrack=(()=>{
   last[name]=context.currentTime;
   layer(key,'Effects',offset,len,volume*strength,false,.01,pan);
  }
- function options(){
+ function options(slidersOnly=false){
   levels();
-  return cta('audio',state.sound?'Sound on':'Sound off','')+'<div class="volumes">'+Object.entries(mix).map(([k,v])=>'<label><b>'+k+'</b><input type="range" data-mix="'+k+'" min="0" max="100" value="'+v+'" '+(state.sound?'':'disabled')+'><output>'+v+'</output></label>').join('')+'</div>';
+  return (slidersOnly?'':cta('audio',state.sound?'Sound on':'Sound off',''))+'<div class="volumes">'+Object.entries(mix).map(([k,v])=>'<label><b>'+k+'</b><input type="range" data-mix="'+k+'" min="0" max="100" value="'+v+'" '+(state.sound?'':'disabled')+'><output>'+v+'</output></label>').join('')+'</div>';
  }
  document.addEventListener('pointerdown',unlock,{passive:true});
  document.addEventListener('input',e=>{
