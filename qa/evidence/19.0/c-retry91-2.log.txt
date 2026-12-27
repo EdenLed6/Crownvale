@@ -1,0 +1,22 @@
+
+BEGIN atlas179 2026-12-27T20:59:37.526Z
+PASS permanent Realm, direct tracking and retention, stale inputs, minimum risk and reversible preview
+
+PASS atlas179 2026-12-27T20:59:41.794Z
+
+BEGIN vale190 2026-12-27T20:59:41.795Z
+PASS 60 reachable excavations, 20 recoveries, death and double payments, four phone layouts, touch and reload
+
+PASS vale190 2026-12-27T20:59:46.268Z
+
+BEGIN journal161 2026-12-27T20:59:46.269Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-27T20:59:51.282Z
+
+BEGIN realm189 2026-12-27T20:59:51.283Z
+PASS branches and geography { regions: 187, checks: 200, crises: 20, missions: 10, alliances: 35 }
+PASS parley costs, stale response, four touch layouts and cancellation
+Balance {"farm":{"gold":324,"wood":0,"stone":0,"food":0,"ore":0,"xp":576},"rush":{"gold":324,"wood":0,"stone":0,"food":0,"ore":0,"xp":576},"raid":{"gold":612,"wood":0,"stone":0,"food":0,"ore":72,"xp":1200},"roam":{"gold":288,"wood":180,"stone":252,"food":180,"ore":120,"xp":2400},"fresh":{"wins":6,"repairs":48,"spent":23,"hp":142,"volleys":81,"training":1},"linked":{"wins":10,"repairs":48,"spent":13,"hp":273,"volleys":108,"training":1.27},"treaty":{"wins":12,"repairs":60,"spent":6,"hp":319,"volleys":118,"training":1.27},"noOrders":{"wins":2,"repairs":60,"spent":0,"hp":90,"volleys":0,"training":1.27}}
+
+PASS realm189 2026-12-27T20:59:59.221Z

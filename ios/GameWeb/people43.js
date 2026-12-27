@@ -115,12 +115,12 @@ function crewHouse43(s){
    '<small>'+(!ready?'Restore '+structures[!lvl(s,'market')?'market':a.site][0]:n===12?a.end:n>=4?a.scene:structures[a.site][0]+' · +'+a.amount+' '+a.good+' per win')+'</small>'+
    '<div class="bond43">Trust '+n+'/12'+meter(n,12)+'</div>'+
    '<small>'+(n===12?'Both bonuses stay with your town.':n>=4&&!choice?'Pick one now. Keep both at 12.':'Permanent bonuses at 4 and 12.')+'</small>'+special+
-   project(1,'Ship '+cargo.name,cargo.out)+project(2,'Bazaar · '+event[0],event[4])+'</section>';
+   (n<4?'<small>Next · '+icon('chest')+' '+cargo.name+' / '+icon('gold')+' Bazaar</small>':project(1,'Ship '+cargo.name,cargo.out)+project(2,'Bazaar · '+event[0],event[4]))+'</section>';
  }
  const last=['dungeon','wild lands','frontier','story'][c?.last];
  return '<details class="crew43"><summary>'+icon('helm')+'Town pairs · '+title+'</summary><div>'+
-  '<small>One pair works per win or case. Switch freely.</small>'+active+
-  '<small>+1 trust · +2 if you change activity'+(last?' (last '+last+')':'')+'</small>'+
+  '<small>One pair · Switch freely</small>'+active+
+  '<small>'+(last?'Repeat '+last+' +1 · Change +2':'First win or case · +1 trust')+'</small>'+
   '<div class="roster43">'+roster+'</div></div></details>';
 }
 function peopleAction43(op,k,v){

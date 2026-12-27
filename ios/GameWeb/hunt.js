@@ -53,11 +53,17 @@ function attack(s,n){
   j.cool=heroWeapons[w][3]*(1-.02*heroTraining(s,0,3))/(j.haste>0?3:1);
   if(typeof counter42==='function')dmg=counter42(s,n,dmg);
   if(typeof strikeBattle5==='function')dmg=strikeBattle5(s,n,dmg,w);
+  if(typeof strikeArms179==='function')dmg=strikeArms179(s,n,dmg,w);
+  const charge=typeof usePath189==='function'&&typeof swings179!=='undefined'&&swings179.has(j)&&activeArm189(s)?.id;
   if(w===3||w===5){
    j.shot=.22;j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};
+   if(Number.isInteger(charge))j.mark.charge189=charge;
+   if(n.beast?.reply190&&typeof autoArms179==='function'&&!autoArms179())j.mark.reply190=true;
    if(j.rooms)j.mark.from11={x:j.x,z:j.z};
    return dmg;
   }
+  if(Number.isInteger(charge))usePath189(s,n,charge);
+  if(typeof counterPulse190==='function')dmg=counterPulse190(s,n,dmg);
  }
  return hitEnemy(s,n,dmg);
 }
@@ -78,6 +84,7 @@ function hitEnemy(s,n,dmg){
   if(j.trial9&&j.nodes[j.trial9.index]===n)delete j.trial9;
   n.done=true;n.wind=0;n.follow=false;n.chain=false;j.kills++;s.kills++;
   if(n.beast){
+   delete n.beast.pulse190;delete n.beast.reply190;
    if(s.hero&&typeof heroOnKill==='function')heroOnKill(s);
    loot(s,cost(0,0,0,(n.beast.boss>=0?4:1)*n.beast.tier),n.deadXP);
    if(typeof takeRelic42==='function')takeRelic42(s,n);
@@ -115,9 +122,13 @@ function combatCue(j){
   if(!n||threatened(j,foe)&&!threatened(j,n)||threatened(j,foe)===threatened(j,n)&&foe.wind<n.wind)n=foe;
  }
  if(!n)return '';
+ if(n.beast?.pulse190){
+  const answer=!threatened(j,n)?'Clear':j.immune>=n.wind||j.guard>=n.wind?'Safe':!(j.roll>0)&&n.wind<=dodgeWindow?'Dodge!':'Move';
+  return n.moveName+' · '+answer;
+ }
  const move=n.moveName||'Bite',hit=n.follow?' 2/2':n.chain?' 1/2':'';
  const prompt=!threatened(j,n)?'Clear':j.immune>=n.wind?'Safe':j.roll>=n.wind?'Move!':n.wind<=dodgeWindow?'Dodge!':Math.ceil(n.wind*10)/10+'s';
- return move+hit+' · '+prompt;
+ return (n.wind>dodgeWindow&&prompt.endsWith('s')?move:move.split(' · ')[0])+hit+' · '+prompt;
 }
 function evade(j,dir){
  if(!j||j.road||j.hp<=0||j.roll>0)return false;
@@ -129,14 +140,18 @@ function evade(j,dir){
  if(timely){j.cool=0;j.counter=1.15;if(j.expanse!=null&&typeof guildGift13==='function'&&state.journey===j&&guildGift13(state,4))j.haste=Math.max(j.haste||0,2)}
  boundRoom(j);j.roll=(timely ? .68 : 1.8)-(j.agility||0)*.2;j.immune=Math.max(j.immune||0,phase?.69:.48);if(j.watch13)watchDodge13(j,timely);return true;
 }
+function tonicAmount15(s){
+ const j=s.journey;
+ const healing=typeof heroTraining==='function'?4*heroTraining(s,4,0)+3*heroStats(s).sets[4]:0;
+ const restoreHP=45+(s.houses174?.[0]===4?10:0)+5*lvl(s,'abbey')+10*bellRank(s,3)+healing+(typeof bondPower13==='function'?bondPower13(s,1):0);
+ return Math.min(health(s)-j.hp,j.watch13?.rule===2&&!j.deep6?.below?Math.ceil(restoreHP/2):restoreHP);
+}
 function tonic(s){
  const j=s.journey;
  if(!j||j.oath&&j.id===3||j.hp<=0||j.hp>=health(s)||s.potion<=0)return false;
- const healing=typeof heroTraining==='function'?4*heroTraining(s,4,0)+3*heroStats(s).sets[4]:0;
  if(typeof coatTonic5==='function')coatTonic5(s);
  if(j.expanse!=null&&!j.guildDose13&&typeof guildGift13==='function'&&guildGift13(s,1)){j.immune=Math.max(j.immune||0,2);j.guildDose13=true}
- const restoreHP=45+5*lvl(s,'abbey')+10*bellRank(s,3)+healing+(typeof bondPower13==='function'?bondPower13(s,1):0);
- s.potion--;j.hp=Math.min(health(s),j.hp+(j.watch13?.rule===2&&!j.deep6?.below?Math.ceil(restoreHP/2):restoreHP));return true;
+ const gain=tonicAmount15(s);s.potion--;j.hp+=gain;return true;
 }
 function windUp(j,n,follow=false){
  const boss=n.t==='boss',alpha=n.elite||n.legend||boss,boar=n.t==='boar';
@@ -186,7 +201,7 @@ function advance(s,dt){
    if(!n.wind){
     const hits=threatened(j,n),parried=hits&&(guardFor>=impact||typeof intercept5==='function'&&intercept5(s,n,impact));
     if(n.heroType!==undefined&&typeof heroRecover==='function')heroRecover(j,n,d,parried,protectedFor>=impact);
-    if(parried){j.cool=0;j.counter=1.65}
+    if(parried){j.cool=0;j.counter=1.65;if(typeof parryArms179==='function')parryArms179(s,n)}
     else if(hits&&protectedFor<impact){
      const force=n.force??n.damage;
      const guarded=j.boon==='guard'?Math.ceil(force*.7):force;
@@ -195,6 +210,7 @@ function advance(s,dt){
      j.hp-=loss;j.hit=.15;hurt+=loss;fatalBlow(j,n,loss);
      if(n.heroType!==undefined&&typeof heroImpact==='function')heroImpact(s,n);
     }
+    if(typeof impactCue15==='function')impactCue15(j,parried?'◆ Parry':!hits?'↗ Miss':protectedFor>=impact?'◇ Evade':'✹ Hit');
     if(n.duel&&typeof bossImpact41==='function')bossImpact41(j,n,hits&&!parried&&protectedFor<impact);
     if(n.chain&&j.hp>0)windUp(j,n,true);
     else{
@@ -217,6 +233,7 @@ function advance(s,dt){
  if(j.wild&&j.hp>0)updateWild(j,dt);
  boundRoom(j);
  if(j.rooms)for(const n of j.nodes)if(enemy(n))clipChamber(j,n);
+ if(typeof tickArms179==='function')tickArms179(s,dt,hurt);
  return hurt;
 }
 

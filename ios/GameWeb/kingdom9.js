@@ -76,23 +76,25 @@ function cityPortrait9(n,c){
  ];
  return '<svg class="colonyScene9" viewBox="0 0 256 86" aria-hidden="true"><path fill="'+sky+'" d="M0 0h256v86H0Z"/><circle fill="'+glow+'" cx="73" cy="25" r="17"/><path fill="#445260" d="M0 35L14 12 43 36 79 25 139 46 183 13 246 42 256 29V86H0Z"/><path fill="'+land+'" d="M0 42Q63 30 138 48T256 42V86H0Z"/><path fill="#488991" d="M159 86Q74 66 138 55Q81 49 40 52Q168 38 155 56T235 86Z"/>'+homes+cot(113,56,1.43)+symbols[n]+(c.heir<0?'':'<path stroke="#482e32" stroke-width="2" d="M98 53V8"/><path fill="'+(c.heir?'#fff1a0':'#7de7dd')+'" d="M99 9l17 4-17 6Z"/>')+'</svg>';
 }
-function charterView9(s,n){
+function charterView9(s,n,confirm=-1){
  const w=s.wards7,c=w.colonies9?.[n]||emptyColony9(),region=colonies9[n],terms=rewards9[n],needs=orders9(s,n);
  const transit=w.colonies9?.findIndex(v=>v.pending>=0)??-1;
  const showReward=h=>glyph(terms[h*2])+'+'+terms[h*2+1]+' / win';
- const heir=(h)=>'<button data-house9="heir:'+h+'">'+region[3+h]+'<span>'+showReward(h)+'</span><small>Needs '+trades7[legacyTrades9[n][h]][0]+' ★</small></button>';
+ const heir=(h)=>'<button data-house9="heir:'+h+'">'+region[3+h]+'<span>'+showReward(h)+'</span><small>'+(readyCargo9(s,legacyTrades9[n][h])?'✓ Active now':'Dormant · Need '+trades7[legacyTrades9[n][h]][0]+' ★')+'</small></button>';
  const cargo=(k,h)=>{
   const active=readyCargo9(s,k),name=trades7[k][0];
   const price=h?'+1 growth · 24 XP':'+'+Math.min(2,12-c.growth)+' growth · 16 XP';
   const blocked=!active?'Need '+name+' ★':!w.stock[k]?'Supply '+name:'';
-  return '<button data-house9="send:'+k+'" '+(blocked?'disabled':'')+'><span>'+glyph(trades7[k][1])+trades7[k][3]+' ×'+w.stock[k]+'</span>'+
+  return '<button data-house9="send:'+k+'" '+(blocked?'disabled':'')+'><span>'+glyph(trades7[k][1])+trades7[k][3]+' · '+w.stock[k]+' owned</span><b>Send 1</b>'+
    (blocked?'<small class="need10">'+blocked+'</small>':'')+'<small>'+price+'</small><small class="next10">'+nextCargo10(s,n,c,k)+'</small></button>';
  };
  const heirActive=c.heir>=0?'<div class="wardLine7">'+region[c.heir+3]+' · '+showReward(c.heir)+'</div><small>'+(readyCargo9(s,legacyTrades9[n][c.heir])?'✓ ':'Needs ')+trades7[legacyTrades9[n][c.heir]][0]+' ★</small>':'';
  return '<div class="coasts9">'+colonies9.map(([name,pic],i)=>'<button data-house9="show:'+i+'" aria-pressed="'+(n===i)+'">'+glyph(pic)+name+'</button>').join('')+'</div>'+
   cityPortrait9(n,c)+'<div class="wardLine7"><b>'+region[2]+'</b> · House '+(c.era+1)+' · Growth '+c.growth+'/12</div>'+meter(c.growth,12)+heirActive+
-  (c.growth===12?'<small>Choose one heir · Keep their trade active</small><div class="send9">'+heir(0)+heir(1)+'</div>':
-  transit>=0?'<small>✓ Bound for '+colonies9[transit][0]+' · Next victory</small>':
+  (transit>=0?'<div class="wardLine7">'+glyph(trades7[w.colonies9[transit].pending][1])+trades7[w.colonies9[transit].pending][3]+' → '+colonies9[transit][0]+' · Next victory</div>':'')+
+  (confirm>=0?'<div class="review15" role="group" aria-label="Choose heir"><b>'+region[3+confirm]+' · Growth 12 → 0</b><small>Dormant · +0 until '+trades7[legacyTrades9[n][confirm]][0]+' ★</small><div class="split"><button data-house9="cancel:'+confirm+'">Keep house</button><button data-house9="accept:'+confirm+'">Confirm heir</button></div></div>':
+  c.growth===12?'<small>Choose heir · Growth 12 → 0</small><div class="send9">'+heir(0)+heir(1)+'</div>':
+  transit>=0?'':
   '<small>Send one crate · Arrives after a win</small><div class="send9">'+needs.map(cargo).join('')+'</div>');
 }
 function drawCharters9(box,s){
@@ -101,26 +103,28 @@ function drawCharters9(box,s){
  const ready=i=>orders9(s,i).some(k=>s.wards7.stock[k]>0&&readyCargo9(s,k));
  const waiting=s.wards7.colonies9?.findIndex(c=>c.growth===12||c.pending>=0)??-1;
  const first=colonies9.findIndex((_,i)=>ready(i));
- let n=waiting>=0?waiting:Math.max(0,first);
+ let confirm=-1,n=waiting>=0?waiting:Math.max(0,first);
  const draw=()=>{
   const c=s.wards7.colonies9;
   const hint=c?.some(x=>x.growth===12)?'Choose heir':c?.some(x=>x.pending>=0)?'At sea':first>=0?'Send cargo':s.wards7.lots.some(a=>a?.star)?'Trade needs':'Earn one ★';
-  host.innerHTML='<button class="settlements9" aria-expanded="'+!!host.open+'">'+glyph('map')+' Settlements · '+hint+(host.open?' −':' +')+'</button>'+(host.open?'<div class="charterBody9">'+charterView9(s,n)+'</div>':'');
+  host.innerHTML='<button class="settlements9" aria-expanded="'+!!host.open+'">'+glyph('map')+' Settlements · '+hint+(host.open?' −':' +')+'</button>'+(host.open?'<div class="charterBody9">'+charterView9(s,n,confirm)+'</div>':'');
  };
  host.addEventListener('click',e=>{
-  if(e.target.closest('.settlements9')){host.open=!host.open;draw();if(host.open)host.scrollIntoView({block:'nearest'});return}
+  if(e.target.closest('.settlements9')){confirm=-1;host.open=!host.open;draw();if(host.open)host.scrollIntoView({block:'nearest'});return}
   const b=e.target.closest('[data-house9]');
   if(!host.open||!b?.isConnected||b.disabled||state!==s||s.journey)return;
   const [op,id]=b.dataset.house9.split(':'),k=Number(id);
-  if(op==='show')n=k;
+  if(op==='show'){n=k;confirm=-1}
+  else if(op==='cancel')confirm=-1;
+  else if(op==='heir'&&!readyCargo9(s,legacyTrades9[n][k]))confirm=k;
   else{
-   const changed=op==='send'?commission9(s,n,k):op==='heir'&&inherit9(s,n,k);
+   const changed=op==='send'?commission9(s,n,k):(op==='heir'||op==='accept'&&k===confirm)&&inherit9(s,n,k);
    if(!changed)return;
    save();screen();soundCue('seal7');
    box.querySelector('[data-ward7^="go:"][aria-pressed=true]')?.click();
    const next=box.querySelector('.charters9');next.querySelector('.settlements9').click();next.querySelector('[data-house9="show:'+n+'"]').click();return;
   }
-  draw();
+  draw();if(confirm>=0)host.querySelector('.review15')?.scrollIntoView({block:'nearest'});
  });
  draw();
  box.querySelector('section').append(host);
@@ -138,7 +142,7 @@ function plots9(s,id,selected){
  }).join('');
  const radius=selected.site?'<circle cx="'+selected.site.x+'" cy="'+selected.site.z+'" r="7" fill="#eac56a33" stroke="#fff09d" stroke-dasharray=".8 .4" stroke-width=".4"/>':'';
  const road=s.trim.filter(t=>t.t==='road'||t.t==='bridge').map(t=>'M'+t.x+' '+t.z+'h1').join('');
- const map='<svg preserveAspectRatio="none" viewBox="-35 -33 70 67" role="img" aria-label="'+wardName7(id)+' · '+(selected.local?'Home within 7 tiles':'No local trade bonus')+'">'+borders+'<polyline points="'+riverbed+'" stroke="#62b9c2" stroke-width="2.5" fill="none"/><path d="'+road+'" stroke="#d6bb87" stroke-width="1"/>'+radius+homes+'</svg>';
+ const map='<svg preserveAspectRatio="none" viewBox="-35 -33 70 67" role="img" aria-label="'+wardName7(id)+' · '+(selected.local?'Home within 7 tiles':'No local trade bonus')+'">'+borders+'<polyline points="'+riverbed+'" stroke="#62b9c2" stroke-width="2.5" fill="none"/><path d="'+road+'" stroke="#d6bb87" stroke-width="1"/>'+radius+(selected.local?'<path stroke="#ffdd85" stroke-width=".7" d="M'+selected.site.x+' '+selected.site.z+'L'+selected.host.x+' '+selected.host.z+'"/>':'')+homes+'</svg>';
  const open=wardOpen7(s,id),job=trades7[specialty8[id]];
  const pins=[[50,50],[50,28],[73,50],[50,72],[27,50],[50,9],[92,50],[50,91],[8,50]];
  const tile=(i)=>{

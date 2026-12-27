@@ -14,22 +14,27 @@ function train(s,k){
 function trainingPanel(){
  const s=state;hrPage={...hrFresh(),site:'barracks'};
  stationView('barracks','service',trainingTabs('train')+'<div class="trainingOptions">'+
- '<div class="tierLine">'+icon('helm')+' Hero '+level(s)+'<b>'+unspent(s)+' points</b></div>'+
- (level(s)<7?'<small>Next point in '+(45*level(s)**2-s.xp)+' XP</small>':'')+inventory()+
+ '<div class="tierLine">'+icon('helm')+' Hero '+level(s)+'<b>'+unspent(s)+' level points</b></div>'+
+ (level(s)<7?'<small>Next level point in '+(45*level(s)**2-s.xp)+' XP</small>':'')+inventory()+
  Object.entries(paths).map(([k,[name,pic,step,unit]])=>{
   const r=rankOf(s,k),boost=n=>Number(((k==='grace'?1.8:0)+step*n).toFixed(1));
   const note=boost(r)+(r<2?' → '+boost(r+1):'')+(k==='grace'?'':' ')+unit;
-  return row('train:'+k,pic,name+' · '+r+'/2',note+(r===2?'<br>Mastered':prices(tuition(s,k),true)),!unspent(s)||r===2||!canPay(s,tuition(s,k)));
+  return row('train:'+k,pic,name+' · '+r+'/2',note+(r===2?'<br>Mastered':'<br>Rank '+(r+1)+' · '+prices(tuition(s,k),true)),!unspent(s)||r===2||!canPay(s,tuition(s,k)));
  }).join('')+'</div>');
 }
 const medals=s=>s.medals||[0,0,0,0];
 function trialsPanel(){
  const s=state;
- panel('Bell trials','crown','<p>Revisit each sanctum with stronger guardians. A trial asks for every room and the final chamber in one expedition. Earn three stars per region.</p>'+
+ panel('Bell trials','crown','<div class="trialRun15">'+icon('map')+' All 7 rooms · '+icon('sword')+' Clear sanctum · One trip</div>'+
  zones.map(([name,,,req],id)=>{
   const n=medals(s)[id];
-  return row('trial:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':routeInfo('zone:'+id).seconds+'s · Tier '+(n+1)+' · +'+35*(n+1)+'% enemy health',n>=3||s.chapter<10);
+  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':routeInfo('zone:'+id).seconds+'s · Tier '+(n+1)+' · +'+35*(n+1)+'% HP · +'+4*(n+1)+' damage',n>=3||s.chapter<10);
  }).join(''));
+}
+function trialPreview15(id){
+ const n=medals(state)[id]+1;
+ if(state.chapter<10||state.journey||!zones[id]||n>3)return;
+ panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><div class="rooms15">'+Array.from({length:7},(_,i)=>'<b>'+(i+1)+'</b>').join('')+'</div><p>Visit every room and clear the sanctum in one trip.</p>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
 }
 function trialStart(s,id){
  if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
@@ -84,10 +89,10 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- panel('Royal oaths','shield','<div class="rank">18 food per run · '+state.food+' stored</div><small>Elite foes · +40% health · +7 damage</small>'+
- oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+cta('market','Buy provisions',''));
+ panel('Royal oaths','shield','<div class="rank">'+(state.food>=18?'Supplied ':'Available ')+state.food+'/18 food'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
+ oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
 }
 function oathBrief(id){
  const [name,info,prompt,pic]=oaths[id];
- panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite</div><p>'+info+'</p><h3>Bonus</h3>'+prices(oathPay(id))+'<small>Paid on top of the normal dungeon reward.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18)+cta('oaths','Other oaths',''));
+ panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p><h3>Bonus</h3>'+prices(oathPay(id))+'<small>Extra on victory. Full food refund until the first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18)+cta('oaths','Other oaths',''));
 }

@@ -169,7 +169,7 @@ function wellNotes10(s){
  const picture='<svg aria-hidden="true" viewBox="0 0 240 64"><path fill="#35484a" d="M0 44L51 26 80 35 161 10 180 22 216 5 240 12V64H0Z"/><path d="M40 46h63v-9h20m15 0h24V22h38" fill="none" stroke="#d49459" stroke-width="5" stroke-linejoin="round"/><g fill="'+(v.clues&1?'#fcdc8f':'#bba285')+'"><path d="M14 25h37l-6 8q23 28-12 28Q0 61 20 33Z"/><path d="M10 24L32 6 56 24" fill="#b45543"/></g><g transform="translate(205 36)" stroke="'+(v.clues&2?'#74f5e1':'#adccb5')+'" fill="none" stroke-width="4"><circle r="22"/><path d="M-22 0h44M0-22v44M-15-15l30 30M-15 15l30-30"/></g></svg>';
  const legacy=side===1?'A resident guards the west cellar.':side===2?'The east sluice opens at low water.':'The pipe board can be solved without visiting.';
  const hint=side?['A shuttered kitchen and a waterwheel stand near the entrance.',side===1?'The cellar guide can carry one sack. The longer ridge fits both.':'The mill drains at low water. Take the high road to keep both sacks.','Interrupt the raider by dodging as the blow falls.','The crossing is safe for travelers.'][v.leg]:'Follow the water. A blue joint means flow. Check which end of the next elbow meets it.';
- return '<details class="wellNotes10"><summary>'+icon('quest')+'<span>'+site+' · '+wellStory10(s)+'</span></summary>'+picture+
+ return '<details class="wellNotes10"><summary>'+icon('codex')+'<span>Inspect clues · '+site+' · '+wellStory10(s)+'</span></summary>'+picture+
  '<p>'+legacy+'</p><small>'+(v.clues&1?'✓ Wet flour trails uphill.':'The shutters hide a delivery.')+'</small><small>'+(v.clues&2?'✓ The pipe shakes with each turn.':'Watch what moves with the wheel.')+'</small>'+
  '<details><summary>Closer look</summary><small>'+hint+'</small></details></details>';
 }

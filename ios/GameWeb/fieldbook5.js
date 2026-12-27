@@ -44,11 +44,11 @@ function fieldbook5(s){
   const score=i=>a.last.lastIndexOf(i)*10000+(s.outlands?.[i]||0);
   sites.sort((i,j)=>score(i)-score(j));
   const place=sites.length?regions23[sites[0]].name:'Rotates on a win';
-  return '<div><span>'+name+'<small>'+place+'</small></span><b aria-label="'+a.stars[k]+' stars">'+'★'.repeat(a.stars[k])+'☆'.repeat(3-a.stars[k])+'</b></div>';
+  return '<div><span>'+name+'<small>↻ '+place+'</small></span><b aria-label="'+a.stars[k]+' stars">'+'★'.repeat(a.stars[k])+'☆'.repeat(3-a.stars[k])+'</b></div>';
  }).join('');
- return '<details class="fieldbook5"><summary>'+icon('map')+'Activities · '+total+'/21</summary>'+
-  '<p>Witness puzzles '+w+'/6 · Stories '+t+'/7</p><p>World › Frontiers · Surface '+f+'/8</p>'+rows+
-  '<p>★ Win with the task<br>★★ Risk 3+<br>★★★ Risk 5 · finish both tasks</p><small>Each new star · +15 XP</small>'+
+ return '<details class="fieldbook5"><summary>'+icon('map')+'Activities · Surface '+f+'/8</summary>'+
+  '<p>Witness puzzles '+w+'/6 · Stories '+t+'/7</p><p>World › Frontiers · Surface '+f+'/8</p>'+
+  '<p>★ Win with the task<br>★★ Risk 3+<br>★★★ Risk 5 · finish both tasks</p><small>Each new star · +15 XP</small>'+rows+
   (a.last.length?'<p>Last '+a.last.length+' surface wins · '+new Set(a.last).size+' places</p>':'')+'</details>';
 }
 // Favor varied activities but let neglected regions eventually outrank them. A different modifier alone is insufficient.

@@ -1,0 +1,19 @@
+#hud .area[data-trail161]:not([data-trail161=""]) strong{font:800 13px/1.15 Nunito,sans-serif;text-wrap:balance}
+#hud .area[data-trail161=side] strong,.trailList161 .side b{color:#8cdbff}
+#hud .area[data-trail161=won] strong,.trailList161 .won b,.trailList161 .won small{color:#98f6bb}
+#hud .area[data-trail161=main] strong,.trailList161 .main b{color:#ffdb7d}
+.trailList161{display:grid;gap:5px;align-self:stretch;text-align:left;font:700 14px/1.2 Nunito,sans-serif}
+.trailList161 div:has(>b){display:flex;gap:10px;align-items:center;border:1px solid #89796070;border-radius:10px;padding:7px 10px;background:#11212a}
+.trailList161 div b{font-size:19px}
+.trailList161 .away{background:#262330;color:#eddcc6}
+.trailList161 strong,.trailList161 small{display:block;overflow-wrap:anywhere}
+.trailList161 small{color:#eedbb8;margin-top:2px;font:700 13px/1.15 Nunito,sans-serif}
+.trailList161 summary{padding:10px}
+@media(prefers-reduced-motion:no-preference){
+ #hud .area[data-trail161=won]{animation:earned161 .5s ease-out}
+ @keyframes earned161{from{box-shadow:0 0 15px #93ffb6}to{box-shadow:none}}
+}
+@media(max-height:480px),(max-width:350px){
+ #hud .area[data-trail161]:not([data-trail161=""]) strong{font-size:12px}
+ .trailList161 div:has(>b){padding:5px 7px}
+}

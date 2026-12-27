@@ -254,9 +254,10 @@ function mountMirror(canvas,hero){
  if(android)frame=requestAnimationFrame(draw);
  const surface=renderer.domElement;
  surface.addEventListener('webglcontextrestored',draw);
+ canvas.addEventListener('contextrestored',draw);
  const watcher=new MutationObserver(()=>{
   if(canvas.isConnected)return;
-  watcher.disconnect();surface.removeEventListener('webglcontextrestored',draw);cancelAnimationFrame(frame);model.geometry.dispose();
+  watcher.disconnect();canvas.removeEventListener('contextrestored',draw);surface.removeEventListener('webglcontextrestored',draw);cancelAnimationFrame(frame);model.geometry.dispose();
  });
  watcher.observe(modal,{childList:true,subtree:true});
  function pose(next){
@@ -293,7 +294,7 @@ function gearWardrobe(worn,h,kit){
  const tips=pieces.length?'Drag to equip · Tap to compare':'Win an expedition for your first weapon';
  const rack=pieces.map(p=>{
   const on=kit.wear[p.slot]===(p.level?-1:p.id);
-  const mark=p.level?'Lv '+p.level:state.master7&&masterIndex7(state,p.id)!==undefined?'★':hrRoman[p.tier];
+  const mark=p.level?'Lv '+p.level:state.master7&&masterIndex7(state,p.id)!==undefined?'♛':state.shell9?.favorites.includes('g'+p.id)?'♥':hrRoman[p.tier];
   return '<button type="button" data-gear="'+p.id+'" aria-label="'+p.name+' · '+heroSlots[p.slot]+(on?' worn':'')+'" class="gearTile'+(on?' worn':'')+'">'+
    heroToken(p,p.slot)+'<b>'+(on?'✓':mark)+'</b></button>';
  }).join('');

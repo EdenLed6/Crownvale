@@ -42,10 +42,10 @@ function recordTrip10(s,j,fell){
   const receipt=caseReceipt11(s,j);
   if(receipt)rows.push(receipt);
  }
- if(!actual&&!j.tale11?.resolved)rows.push('<strong>'+(j.id===0&&j.rooms&&!j.saga&&!j.trial&&!away?(j.legend?'Pale King':'Pack Leader')+' · 0/1':'Unfinished · '+escapeVale(objective))+'</strong>');
- if(was&&!was.main&&!delta&&was.key!=='main'&&!g.ready&&was.key===g.key)rows.push(escapeVale(was.title.replace(/^Hunt the Pale King$/i,'Pale King'))+' · Different trip');
- if(delta)rows.push(escapeVale(was.title)+' · '+escapeVale(was.progress)+' → '+escapeVale(String(g.progress)));
- if(g.ready)rows.push('Journal · Reward ready');
+ if(!actual&&!j.tale11?.resolved)rows.push('<strong>'+(j.id===0&&j.rooms&&!j.saga&&!j.trial&&!away?(j.legend?'Pale King':'Pack Leader')+' escaped · 0/1':'Unfinished · '+escapeVale(objective))+'</strong>');
+ if(!j.trail161&&was&&!was.main&&!delta&&was.key!=='main'&&!g.ready&&was.key===g.key)rows.push(escapeVale(was.title.replace(/^Hunt the Pale King$/i,'Pale King'))+' · Different trip');
+ if(!j.trail161&&delta)rows.push(escapeVale(was.title)+' · '+escapeVale(was.progress)+' → '+escapeVale(String(g.progress)));
+ if(!j.trail161&&g.ready)rows.push('Journal · Reward ready');
  if(j.branch10)rows.push(branchResult10(j));
  if(away){
   const log=s.routes10??={v:1,recent:[]};
@@ -102,6 +102,7 @@ function markProjects10(s,mode,places){
 function validCrown10(s){
  const v=s.routes10,j=s.journey,i=j?.intent10;
  if(v!==undefined&&(!v||v.v!==1||!Array.isArray(v.recent)||v.recent.length>10||!v.recent.every(a=>Array.isArray(a)&&a.length===5&&a.every((x,k)=>Number.isInteger(x)&&x>=0&&x<=[19,5,4,1,2][k]))))return false;
+ if(j?.trail161!==undefined&&(typeof validTrail161!=='function'||!validTrail161(j.trail161)))return false;
  if(i!==undefined&&(!i||typeof i.main!=='boolean'||!['key','progress','title'].every(k=>typeof i[k]==='string'&&i[k].length<=96)))return false;
  return !j||j.branch10===undefined||validBranch10(s,j);
 }

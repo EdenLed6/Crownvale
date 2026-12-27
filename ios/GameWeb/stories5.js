@@ -185,10 +185,18 @@ function illustration5(c,value){
 function leafButton5(op,i,k,n,label,off=false){
  return '<button type="button" data-leaf="'+[op,i,k,n].join(':')+'" '+(off?'disabled':'')+'>'+label+'</button>';
 }
+const ringMoves15=[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]];
+function ringBoard15(c,value,limit){
+ const target=c.prior?1:2;
+ return '<div class="pegs15" data-i="'+c.i+'" data-k="'+c.k+'">'+[0,1,2].map(n=>{
+  const rings=value.map((p,i)=>p===n?i+1:0).filter(Boolean);
+  return '<button type="button" data-peg15="'+n+'" aria-pressed="false" aria-label="Post '+(n+1)+(target===n?' destination':'')+' · '+(rings.length?'Top ring '+rings[0]:'Empty')+'" '+(limit?'disabled':'')+'><span>'+rings.map(size=>'<i class="ring15 size'+size+'"></i>').join('')+'</span><b>'+['I','II','III'][n]+(target===n?' ⚑':'')+'</b></button>';
+ }).join('')+'</div>';
+}
 function storyBook5(s){
  if(s.chapter<2||s.journey)return '';
  const a=s.stories5||emptyStories5(),c=scene5(s),age=era5(s);
- const prefix=(typeof riverJournal7==='function'?riverJournal7(s):'')+'<details class="book5" '+(c?'open':'')+'><summary>'+icon('quest')+'<span>'+epochs5[age][0]+' · '+(age+1)+'/8<small>Personal stories · '+(a.decisions.length+a.ferry.length+a.wax.length)+'/21</small></span></summary>';
+ const prefix=(typeof riverJournal7==='function'?riverJournal7(s):'')+'<details class="book5" '+(c?'open':'')+'><summary>'+icon('quest')+'<span>Personal stories<small>'+epochs5[age][0]+' · '+(a.decisions.length+a.ferry.length+a.wax.length)+'/21</small></span></summary>';
  if(!c){
   let h=prefix+'<div>'+(typeof houseEntry6==='function'?houseEntry6(s):'');
   for(const [i,[title,who,pic,list]] of threads5.entries()){
@@ -205,11 +213,11 @@ function storyBook5(s){
  const skill=['Engineer','Assassin','Ranger','Merchant','Knight','Scholar','Diplomat'][type];
  const alt=skill5(s,skill)&&s.domain.ink>=2;
  const controls=done?'<p>Choose · +'+(35+k*10)+' XP</p>'+vote('vote',1)+vote('vote',2):
-  '<p>'+rule.hint+'</p><output aria-live="polite">'+rule.display(value)+'</output><div class="moves5 type'+type+'">'+
-   Array.from({length:rule.n},(_,n)=>key('move',n,rule.label(value,n),a.moves.length>=48||type!==5&&rule.step(value,n)===undefined)).join('')+'</div><div class="leafTools5">'+
+  '<p>'+(type===0?'Tap a top ring, then a lit post. Stack at the flag.':rule.hint)+'</p>'+(type===0?ringBoard15(c,value,a.moves.length>=48):'<output aria-live="polite">'+rule.display(value)+'</output><div class="moves5 type'+type+'">'+
+   Array.from({length:rule.n},(_,n)=>key('move',n,rule.label(value,n),a.moves.length>=48||type!==5&&rule.step(value,n)===undefined)).join('')+'</div>')+'<div class="leafTools5">'+
    key('undo',0,'Undo',!a.moves.length)+key('reset',0,'Reset',!a.moves.length)+'</div>'+
    (alt?'<details><summary>'+skill+' · Resolve for 2 insight</summary>'+vote('deal',1)+vote('deal',2)+'</details>':'');
- return prefix+'<div><h3>'+title+'</h3>'+illustration5(c,value)+'<p>'+lead+'</p>'+controls+key('close',0,'Set aside · reset this scene')+'</div></details>';
+ return prefix+'<div><h3>'+title+'</h3>'+illustration5(c,value)+'<p>'+lead+'</p>'+controls+key('close',0,a.moves.length?'Discard this scene':'Back to stories')+'</div></details>';
 }
 function bindStories5(){
  if(typeof bindRiver7==='function')bindRiver7();
@@ -217,9 +225,34 @@ function bindStories5(){
  if(!el)return;
  if(typeof bindHouse6==='function')bindHouse6(el);
  el.addEventListener('click',event=>{
-  const b=event.target.closest('[data-leaf]');
+  const post=event.target.closest('[data-peg15]');
+  let b=event.target.closest('[data-leaf]');
+  if(post&&!post.disabled&&post.isConnected){
+   const board=post.closest('.pegs15'),from=board.querySelector('[aria-pressed=true]');
+   const c=scene5(state),{value,rule}=storyReplay5(c,state.stories5.moves);
+   const dest=+post.dataset.peg15;
+   const move=from?ringMoves15.findIndex(([x,y])=>x===+from.dataset.peg15&&y===dest):-1;
+   if(move>=0){
+    if(rule.step(value,move)===undefined){toast('Small ring on large only');return}
+    b=post;b.dataset.leaf=['move',c.i,c.k,move].join(':');
+   }else{
+    if(!from&&!value.includes(dest))return;
+    for(const q of board.children){
+     const z=+q.dataset.peg15,m=ringMoves15.findIndex(([x,y])=>x===dest&&y===z);
+     q.setAttribute('aria-pressed',!from&&q===post);
+     q.classList.toggle('allowed15',!from&&m>=0&&rule.step(value,m)!==undefined);
+    }
+    return;
+   }
+  }
+  if(event.target.closest('[data-cancel15]')){el.querySelector('.confirm15')?.remove();return}
   if(!b||b.disabled||!b.isConnected)return;
   const [op,i,k,n]=b.dataset.leaf.split(':'),oldY=b.getBoundingClientRect().top;
+  if(state.stories5?.moves.length&&(op==='reset'||op==='close')&&!b.closest('.confirm15')){
+   el.querySelector('.confirm15')?.remove();
+   b.insertAdjacentHTML('afterend','<div class="confirm15"><p>Lose this scene’s moves?</p><button data-cancel15>Keep playing</button>'+leafButton5(op,i,k,0,'Reset scene')+'</div>');
+   return;
+  }
   if(!storyMove5(state,op,+i,+k,+n)){
    if(op==='move')toast('Check the inscription');
    return;
@@ -228,7 +261,7 @@ function bindStories5(){
   save();screen();questPanel();
   const next=modal.querySelector('.book5');
   next.open=true;
-  const same=next.querySelector('[data-leaf="'+b.dataset.leaf+'"]');
+  const same=post?next.querySelector('[data-peg15="'+post.dataset.peg15+'"]'):next.querySelector('[data-leaf="'+b.dataset.leaf+'"]');
   if(same&&op==='move')modal.firstElementChild.scrollTop+=same.getBoundingClientRect().top-oldY;
   else next.scrollIntoView({block:'nearest'});
   soundCue(won?'victory':'gear');

@@ -1,0 +1,32 @@
+# Crownvale 19.0 | Living Kingdom
+
+Android playtest, version code 43. [APK](../Crownvale-19.0.apk) · [ZIP](../Crownvale-19.0-Android.zip) · [Checksums](checksums190.txt) · [Combined results](checks190.csv)
+
+## Try these first
+
+1. **Meet Iva.** Tap the Highkeep nameplate in town, open [Iva's card](evidence/19.0/androidKeep.png) and match the [two symbols](evidence/19.0/androidIva.png). A [new lead](evidence/19.0/finalMap.png) points to Briarwood. Win the ordinary dungeon and visit Iva again. Hunting the Pale King is a separate choice. [Household guide](citizens190.md) · [Source](../web/citizens190.js#L3-L122)
+2. **Pick a side.** After two chapters or a regional clear, open World > Frontiers > Alderfall > The missing names. Compare it with Witchlight before you pledge. Prepare a surface trip, complete the crown objective and return alive. Across 20 crises in five acts, the roads you leave behind can gain enemy patrols. Clear occupied ground to reclaim it. [Campaign guide](chronicle190.md) · [Decisions](../web/chronicle190.js#L228-L304)
+3. **Excavate a relic.** Explore a frontier until the gold star appears. Stand near it and open the field map. [Tap soil](evidence/19.0/dig.png) and follow arrows for up to five attempts. Each first recovery grants 45 XP back home. Each of five complete sets grants five steel and two seals. View your collection in the Journal. [Source](../web/vale190.js#L26-L105) · [Collection](../web/journal161.js#L57)
+4. **Break a warden's follow-up.** In a risk 4 or 5 surface fight, watch the ground below 65% and 30% boss health. Avoid a pulse and strike back during the [counter window](evidence/19.0/combat-interrupt.png). Weapons give different effects. [Combat guide](combat190.md) · [Rules](../web/combat190.js#L69-L125)
+
+## UX and depth review
+
+- [Town](evidence/19.0/finalTown.png) keeps the same navigation positions and adds portraits to buildings. Eight residents have 24 written story stages. Up to six walk delivery routes in a detailed town. Interiors use illustrated interactions. The same two-object mechanism recurs and the stages reuse destinations. [Town behavior](../web/citizens190.js#L211)
+- [Briarwood](evidence/19.0/finalBriarwood.png) separates the personal errand, dungeon objective, payout, potential finds and optional town work. [Alderfall](evidence/19.0/artRoute.png) folds extra supplies under the main result. [Cards and portraits](../web/vale190.js#L107-L173)
+- The campaign uses eight shared rules, twenty existing provinces and four endings. Forty boss sequences combine eight footprints. Commitments and weapon timing add decisions, but counting combinations as original hours would inflate coverage.
+- The highest remaining repetition risk is the familiar surface trip between new story beats. Check whether players change routes, builds or loyalties voluntarily. Prioritize genuinely different encounters if players repeatedly take identical routes for new dialogue.
+
+## Verification
+
+- Three packaged rounds. [Pilot](evidence/19.0/a.csv) 19/19. [Full suite](evidence/19.0/b.csv) 259/260. The artwork inserted before the first button broke a layout selector in trips17. Moving it into the title restored both navigation slots. [Corrected APK](evidence/19.0/c.csv) 16/16 targeted reruns. Combined 260/260. The final binary received the affected checks. [Fix](../web/vale190.js#L129-L136) · [Regression](../tests/trips17.cjs#L43-L49)
+- Run `node tools/audit190.cjs` at repository root to verify the result matrix, evidence and release digests. [Packaging](evidence/19.0/package.txt) checked APK signature, alignment, version, 236 assets and rebuilt HTML. The ZIP contains one identical APK. The signing certificate matched 18.10. The AAB is unsigned.
+- Android API 36 emulator, offline, software graphics. In 18.10 [hire worker six](evidence/19.0/oldHired.png) and [find the quilt](evidence/19.0/oldClue.png). Install B with `adb install -r`. Verify [six workers and four gold](evidence/19.0/androidWork.png), then accept [Iva's lead](evidence/19.0/androidPromise.png). Install C over B. Check the new map lead, Briarwood and [1/6 saved clues](evidence/19.0/finalClue.png). [Installed hashes and crash buffer](evidence/19.0/installed.txt). No physical device in this test.
+- [164 route layouts](evidence/19.0/route-matrix.txt), [80 landmark positions](evidence/19.0/landmarks.txt), [touch return and reload](evidence/19.0/walk.txt), [offline work](evidence/19.0/fieldwork.txt), [timed start](evidence/19.0/timed.txt). The campaign fixture found zero marker collisions in 400 starts after corrections. Other fixtures checked 192 household branches, 60 reachable digs and 120 combat pulses. See the three guides above for fixture limitations.
+- [Two complete tracks](evidence/19.0/listen.txt) and [four environments](evidence/19.0/meter.txt) passed browser audio checks. Ferry and Festival continue with city work sounds. No new speech. An additional instrumental could not be saved for packaging. No emulator listening claim.
+- [Local account tests](evidence/19.0/accounts.txt) and [restore drill](evidence/19.0/roundtrip.txt) passed. The refreshed [iOS staging test](evidence/19.0/ios.txt) covers 217 files and 15 clips. [Swift parsing and project references](evidence/19.0/apple.txt) passed.
+
+## Remaining acceptance work
+
+- **200 distinct hours remain unproven.** The [three histories](evidence/19.0/linked.txt) cover 1,095 save validations. The [240 recommendations](evidence/19.0/diversity.txt) use synthetic wins. Neither measures fun. Record first-time decisions, repeated chores and city changes at 1, 10, 25, 50, 100 and 200 active hours. Exclude idle time, automated clears and equivalent replays. The optional Play diary records recent destination diversity, promises and relics with session ratings. [Diary](../web/paths8.js#L98-L108) · [Checkpoints](../web/vale190.js#L174-L186)
+- **Phone and player acceptance.** Observe new players finding Iva, choosing hunt versus dungeon, excavating, recalling workers and reading defense warnings without coaching. Measure touch misses, frame pacing, thermals, battery and audio interruptions over 15 minutes in dense town, 10 mounted, 15 fighting and 10 defending. Test advanced fortresses, ranged versus melee interrupts and Auto damage with real players.
+- **Distribution.** This is a private test build. Production accounts, hosted recovery, rights and privacy review, production signing and store submission remain open. iOS needs Xcode compilation, signing and device testing. Monetization stays deferred.

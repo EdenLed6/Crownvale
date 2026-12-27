@@ -287,11 +287,11 @@ function paths7(s,expanded=false){
  }else out+='<small class="crest7">Kit '+(kit+1)+' · Charge by fighting. Spend 3 ◆ on a strike.</small>';
  return out+'</details>';
 }
-function hookPaths7(s){
+function hookPaths7(s,withMission=true){
  const el=modal.querySelector('.orders5');
  if(!el)return;
  const j=s.journey;
- if(typeof hookMission8==='function')hookMission8(s,el);
+ if(withMission&&typeof hookMission8==='function')hookMission8(s,el);
  el.addEventListener('click',e=>{
   const b=e.target.closest('button[data-school7]');
   if(!b||b.disabled||!b.isConnected||s!==state||j!==state.journey)return;

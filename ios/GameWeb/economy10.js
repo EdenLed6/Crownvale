@@ -133,7 +133,8 @@ function stockOverview10(){
  for(const entry of modal.querySelectorAll('.stockEntry')){
   const k=entry.dataset.good;
   const rate=state.town.reduce((n,b)=>n+(yields[b.t]===k?b.l:0),0);
-  const hint=rate?'+'+rate+' / 5 min · Cap '+3*rate:({steel:'Realm clear · +1 to +4',ore:'Frontier clear · +1 per risk level',bars:'3 ore + 5 timber + 4 stone',ink:'Realm clear · +1'})[k];
+  const sites=state.town.filter(b=>yields[b.t]===k);
+  const hint=rate?'Ready '+sites.reduce((n,b)=>n+ready(b),0)+'/'+sites.reduce((n,b)=>n+(typeof cap16==='function'?cap16(state,b):3*b.l),0)+' · '+sites.length+' '+(sites.length===1?'site':'sites')+' · +'+rate+' / 5 min':({steel:'Realm clear · +1 to +4',ore:'Frontier clear · +1 per risk level',bars:'3 ore + 5 timber + 4 stone',ink:'Realm clear · +1'})[k];
   if(hint)entry.querySelector('span').insertAdjacentHTML('beforeend','<small class="rate10">'+hint+'</small>');
  }
 }
@@ -147,8 +148,10 @@ function projectToolbar10(s,book,recipes){
 function projectControls10(r){
  const p=state.economy10?.project,on=p?.id===r.id&&p.qty===r.qty;
  const button=(verb,title,chosen,disabled)=>'<button type="button" data-batch10="'+verb+'" aria-pressed="'+chosen+'" '+(disabled?'disabled':'')+'>'+title+'</button>';
- const qty=r.output?button(1,'1',r.qty===1,false)+button(5,'5',r.qty===5,r.max<5)+button('max','Max '+r.max,r.max>1&&r.max!==5&&r.max===r.qty,r.max<2):'';
- return r.done&&!on?'':'<div class="batch10">'+qty+'<button type="button" data-plan10="'+r.id+'" aria-pressed="'+on+'" aria-label="'+(on?'Unpin project':'Pin project')+'">'+glyph('anvil')+(on?'Unpin':'Pin')+'</button></div>';
+ const shortcut=Math.abs(r.qty-5)===1?'':button(5,'5',r.qty===5,r.max<5);
+ const qty=r.output?button(r.qty-1,'−',false,r.qty<=1||!r.max)+'<b>'+r.qty+'</b>'+button(r.qty+1,'+',false,r.qty>=r.max)+shortcut+button('max','Max',r.max===r.qty,r.max<2):'';
+ const bookmark='<i>'+iconLine('<path d="M7 4h18v25l-9-6-9 6Z" '+(on?'fill="currentColor"':'')+'/>')+'</i>';
+ return r.done&&!on?'':'<div class="batch10">'+qty+'<button type="button" data-plan10="'+r.id+'" aria-pressed="'+on+'" aria-label="'+(on?'Unpin project':'Pin project')+'">'+bookmark+(on?'Unpin':'Pin')+'</button></div>';
 }
 function projectCompare10(s,r){
  const p=r.pattern;
@@ -204,6 +207,11 @@ function forecastPlacement10(s,p,peer){
  const town=s.town.slice(),old=town[p.index],next={...(old||{t:p.t,l:1}),x:p.x,z:p.z};
  town[p.index<0?town.length:p.index]=next;
  const changes=[];
+ if(['tower','fortress'].includes(next.t)){
+  const near=town.filter(b=>b!==next&&Math.hypot(next.x-b.x,next.z-b.z)<7);
+  changes.push('Guarded roofs '+cityPulse(s).protectedSites+' → '+cityPulse({...s,town}).protectedSites+' · Radius 7');
+  if(peer&&near.length)peer(near[0]);
+ }
  // The granary has a strict radius. Wards use an inclusive radius.
  if(next.t==='farm'||next.t==='granary'){
   const paired=buildings=>buildings.filter(b=>b.t==='farm'&&buildings.some(a=>a.t==='granary'&&Math.hypot(a.x-b.x,a.z-b.z)<7)).length;
@@ -217,6 +225,7 @@ function forecastPlacement10(s,p,peer){
   const oldGold=2*roadNetwork(s),gold=2*roadNetwork({...s,town,trim});
   if(oldGold!==gold)changes.push('Roads · Gold '+oldGold+' → '+gold+' / saga win');
  }
+ if(typeof placement174==='function'){const link=placement174(s,town,next,peer);if(link)changes.push(link)}
  if(!s.wards7?.lots.some(Boolean))return changes.join(' · ');
  const before=wardForecast10(s),after=wardForecast10({...s,town});
  after.forEach((v,i)=>{
@@ -236,8 +245,7 @@ function placementImpact10(s,p,issue){
  if(!p)return;
  const restore=preview?.userData?.adjacent10;
  if(restore)restore.visible=false;
- if(issue)return;
- const txt=forecastPlacement10(s,p,b=>{
+ const mark=b=>{
   if(!preview||preview.children.length<6)return;
   let edge=preview.userData.adjacent10;
   if(!edge){
@@ -248,10 +256,18 @@ function placementImpact10(s,p,issue){
   }
   const size=b.t==='keep'?1.48:1.08;
   edge.scale.set(size,1,size);edge.position.set(b.x-p.x,.04,b.z-p.z);edge.visible=true;
- }),host=$('valid');
+ };
+ if(issue){
+  if(issue==='Too close to a building'){
+   const other=plotBlocker15(s,p.x,p.z,p.index);
+   if(other)mark(other);
+  }
+  return;
+ }
+ const txt=forecastPlacement10(s,p,mark),host=$('valid');
  if(!host||!txt)return;
  const msg=document.createElement('span');msg.className='impact10';msg.textContent=txt;
- if(host.textContent.includes('Tap a green spot'))host.textContent='';
+ if(host.textContent.includes('✓'))host.textContent='';
  host.append(msg);
 }
 function nextCargo10(s,n,c,job){

@@ -49,6 +49,8 @@ function questRows175(s,data,filter){
    const kind=g.ready?'ready':g.key===data.tracked[0].key?'primary':'secondary';
    add(g,kind,g.ready&&data.reward?[data.reward]:mapAreas175(g));
   }
+  if(typeof chronicleGuide190==='function'){const q=chronicleGuide190(s);if(q)add(q,'secondary')}
+  if(typeof citizenGuides190==='function')for(const g of citizenGuides190(s))add(g,'secondary');
   if(typeof allLeads1810==='function')for(const lead of allLeads1810(s))add(lead,'secondary');
   if(s.trace9?.focus>=0){
    const i=s.trace9.focus;

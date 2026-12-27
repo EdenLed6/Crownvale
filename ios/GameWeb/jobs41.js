@@ -1,6 +1,7 @@
 'use strict';
 // One visible step in each of four independent paths per province.
 // A permanent receipt is the stage unlock, the seal and the replay guard.
+function guardKey161(key){return typeof key==='string'&&/^guard(?:[0-9]|1[0-2])$/.test(key)}
 const jobTypes41=['Hunt','Survey','Search','Supply'];
 function orderId41(key){
  const m=typeof key==='string'&&/^job(1[01]|[0-9])-([0-3])-([0-6])$/.exec(key);
@@ -13,7 +14,9 @@ function nextOrder41(s,r,lane){
 }
 function validJobs41(s){
  const a=s.jobs41;
- if(!a||!Array.isArray(a.done)||a.done.length>336||!Array.isArray(a.pins)||a.pins.length>2)return false;
+ if(!a||!Array.isArray(a.done)||a.done.length>336||!Array.isArray(a.pins)||a.pins.length>3)return false;
+ const accepted=a.accepted===undefined?[]:a.accepted;
+ if(!Array.isArray(accepted)||accepted.length>67||new Set(accepted).size!==accepted.length||accepted.includes('main'))return false;
  const won=new Set(a.done),focus=s.trackedQuest||'main',pins=[focus,...a.pins];
  if(won.size!==a.done.length||new Set(pins).size!==pins.length)return false;
  const validRegion=r=>s.saga?.books?.[r]&&r<=sagaRegion(s)&&s.chapter>=(r?10:2);
@@ -21,14 +24,14 @@ function validJobs41(s){
   const id=orderId41(key);
   if(!id||!validRegion(id[0])||id[2]&&!won.has(key.slice(0,-1)+(id[2]-1)))return false;
  }
- return pins.every(key=>{
+ return [...pins,...accepted].every(key=>{
   const id=orderId41(key);
-  if(!id)return ['main','moon','pale','bells','case0','case1','case2'].includes(key);
+  if(!id)return guardKey161(key)||['main','moon','pale','bells','case0','case1','case2'].includes(key);
   return validRegion(id[0])&&key===nextOrder41(s,id[0],id[1]);
  });
 }
 function orderMatches41(g,j){
- return !!j&&!j.trial&&!j.legend&&!j.saga&&g.areas.includes(trailKey(j));
+ return !!j&&!j.hunt&&!j.trial&&!j.legend&&!j.saga&&g.areas.includes(trailKey(j));
 }
 function orderGuide41(s,key){
  const [r,lane,i]=orderId41(key),j=s.journey;
@@ -88,11 +91,27 @@ function guides41(s){
  }
  return list;
 }
+// A pin controls visibility only. Previously accepted jobs still earn one receipt.
+function acceptedGuides161(s){
+ const list=guides41(s),keys=new Set(list.map(g=>g.key));
+ for(const key of s.jobs41?.accepted||[]){
+  if(keys.has(key))continue;
+  const g=questGuide(s,key);
+  if(!g.done&&!g.lock){list.push(g);keys.add(key)}
+ }
+ return list;
+}
+function remember161(s){
+ const a=s.jobs41;
+ if(!a)return;
+ a.accepted=acceptedGuides161(s).map(g=>g.key).filter(k=>k!=='main');
+}
 function grantOrder41(s,g){
  if(!g?.met||g.done||g.lock||g.key!==nextOrder41(s,g.r,g.lane))return false;
  if(g.price&&!pay(s,g.price))return false;
  const a=s.jobs41;
  a.done.push(g.key);s.xp+=g.xp;
+ if(a.accepted)a.accepted=a.accepted.filter(k=>k!==g.key);
  a.pins=a.pins.filter(k=>k!==g.key);
  if(s.trackedQuest===g.key)s.trackedQuest=a.pins.shift()||'main';
  const reward='+'+g.xp+' XP · +1 seal';
@@ -107,12 +126,14 @@ function updateJobs41(s){
  const tracked=guides41(s);
  s.trackedQuest=tracked[0].key;
  a.pins=tracked.slice(1).map(g=>g.key);
+ const accepted=acceptedGuides161(s);
+ if(a.accepted)a.accepted=accepted.map(g=>g.key).filter(k=>k!=='main');
  if(!s.journey||s.journey.road||s.journey.hp<=0)return;
- for(const g of tracked)if(g.order&&!g.price)grantOrder41(s,g);
+ for(const g of accepted)if(g.order&&!g.price)grantOrder41(s,g);
 }
 function orderConflict41(s,g,pin){
  if(!g.order||g.price)return false;
- return guides41(s).slice(pin?0:1).some(other=>other.key!==g.key&&other.lane===g.lane&&other.areas[0]===g.areas[0]);
+ return acceptedGuides161(s).some(other=>other.key!==g.key&&other.lane===g.lane&&other.areas[0]===g.areas[0]);
 }
 function toggleJob41(s,key,pin=false,deliver=false){
  if(s.journey)return false;
@@ -120,7 +141,7 @@ function toggleJob41(s,key,pin=false,deliver=false){
  if(id){
   const [r,lane]=id;
   if(r>sagaRegion(s)||s.chapter<(r?10:2)||r>=4&&lvl(s,'keep')<r||key!==nextOrder41(s,r,lane))return false;
- }else if(!['main','moon','pale','bells','case0','case1','case2'].includes(key))return false;
+ }else if(!guardKey161(key)&&!['main','moon','pale','bells','case0','case1','case2'].includes(key))return false;
  const g=questGuide(s,key);
  if(g.done||g.lock)return false;
  const first=activeQuest(s).key;
@@ -128,33 +149,45 @@ function toggleJob41(s,key,pin=false,deliver=false){
  if(deliver)return g.price&&grantOrder41(s,g);
  if(first===key||orderConflict41(s,g,pin))return false;
  const pos=a.pins.indexOf(key);
+ if(pin&&pos===-1&&a.pins.length>=3)return false;
+ remember161(s);
  if(pin){
   if(pos!==-1)a.pins.splice(pos,1);
-  else if(a.pins.length<2)a.pins.push(key);
-  else return false;
+  else a.pins.push(key);
  }else{
   if(pos!==-1)a.pins[pos]=first;
   s.trackedQuest=key;
  }
+ remember161(s);
  return true;
 }
+function progress17(g){
+ return g.order&&g.lane===1?g.progress.replace('/','% of ')+'%':g.progress;
+}
 function jobButton41(s,g){
- const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=2;
+ const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=3;
  const conflict=orderConflict41(s,g,false),overlap=orderConflict41(s,g,true);
  const locked=conflict||g.lock||g.done&&g.key!=='main';
- const caption=conflict?'Unpin matching order':locked?g.done?'✓ Complete':g.lock:g.where;
+ const count15=g.key==='main'&&story[s.chapter]&&!g.ready&&g.pic!=='map'?'0/1':progress17(g);
+ const shift15=!first&&!pinned&&!locked&&activeQuest(s).key!=='main'?'Replace '+activeQuest(s).title:'';
+ const caption=conflict?'Finish the matching order first':locked?g.done?'✓ Complete':g.lock:g.where;
  const pay11=typeof questPay11==='function'?questPay11(s,g):'';
  const what=g.order?'data-order41':'data-track';
  const main='<button type="button" class="trackChoice" '+what+'="'+g.key+'" aria-pressed="'+first+'" '+(locked?'disabled':'')+'>'+
-  icon(g.pic)+'<span><strong>'+g.title+'</strong><span>'+caption+' · '+g.progress+'</span>'+(pay11?'<small class="questPay11">'+pay11+'</small>':'')+'</span><b>'+(locked?'':first?'Tracked':pinned?'Focus':'Track')+'</b></button>';
- const pin=first||locked||overlap?'':'<button type="button" class="pin41" data-pin41="'+g.key+'" aria-label="'+(pinned?'Unpin ':full?'Unpin another quest first · ':'Also track ')+g.title+'" aria-pressed="'+!!pinned+'" '+(full&&!pinned?'disabled':'')+'>'+(pinned?'✓':'+')+'</button>';
- const send=g.price&&g.met?'<button type="button" class="send41" data-deliver41="'+g.key+'">'+g.where+' · +'+g.xp+' XP</button>':'';
- return '<div class="jobRow41">'+main+pin+'</div>'+send;
+  (g.key==='case0'?badge15('quilt'):icon(g.pic))+'<span>'+(typeof category161==='function'&&g.key!=='main'?'<small class="category161">'+category161(g)+'</small>':'')+'<strong>'+g.title+'</strong><span>'+caption+' · '+count15+'</span>'+(shift15?'<small class="replace161">'+escapeVale(shift15)+'</small>':'')+(pay11?'<small class="questPay11">'+pay11+'</small>':'')+'</span><b>'+(locked?'':first?'★ Tracked':pinned?'★ Focus':'☆ Track')+'</b></button>';
+ const pin=first||locked||overlap?'':'<button type="button" class="pin41" data-pin41="'+g.key+'" aria-label="'+(pinned?'Unpin ':full?'Unpin another quest first · ':'Also track ')+g.title+'" aria-pressed="'+!!pinned+'" '+(full&&!pinned?'disabled':'')+'>'+(pinned?'✓':full?'Full':'Also track')+'</button>';
+ const stock15=g.price?Object.keys(g.price)[0]:'';
+ const send=g.price&&g.met?'<button type="button" class="send41" data-deliver41="'+g.key+'">'+g.where+' · '+s[stock15]+' → '+(s[stock15]-g.price[stock15])+' held · +'+g.xp+' XP</button>':'';
+ return '<div class="jobRow41" data-entry161="'+g.key+'">'+main+pin+send+'</div>';
 }
 function pinStrip41(s){
  const pins=guides41(s).slice(1);
- if(!pins.length)return '';
- return '<div class="pinStrip41">'+pins.map(g=>'<button type="button" data-pin41="'+g.key+'" aria-label="Unpin '+g.title+'">'+icon(g.pic)+'<span>'+g.title+'</span> ×</button>').join('')+'</div>';
+ const background=acceptedGuides161(s).slice(1+pins.length).filter(g=>g.key!=='main');
+ if(!pins.length&&!background.length)return '';
+ const focus=g=>'<button type="button" data-focus161="'+g.key+'" aria-label="Focus '+escapeVale(g.title)+'">'+icon(g.pic)+'<span>'+escapeVale(g.title)+'</span><b>'+progress17(g)+'</b></button>';
+ return '<div class="pinStrip41">'+(pins.length?'<span class="slots15">Pinned · '+pins.length+'/3</span>':'')+
+  pins.map(g=>'<div>'+focus(g)+'<button type="button" data-pin41="'+g.key+'" aria-label="Unpin '+escapeVale(g.title)+'">×</button></div>').join('')+
+  (background.length?'<details><summary>In progress · '+background.length+'</summary>'+background.map(g=>'<div>'+focus(g)+'</div>').join('')+'</details>':'')+'</div>';
 }
 function jobsBoard41(s,r){
  if(s.chapter<(r?10:2)||r>=4&&lvl(s,'keep')<r)return '';
@@ -165,26 +198,28 @@ function jobsBoard41(s,r){
   const key=nextOrder41(s,r,lane);
   if(!key)return '<div class="step41">'+name+' ✓</div>';
   const g=orderGuide41(s,key);
-  return '<div class="step41">'+name+' · '+(g.i+1)+'/7 <span>+'+g.xp+' XP</span></div>'+jobButton41(s,g);
+  return '<div class="step41">'+(g.price?'Delivery · Spend now':name+' · This trip')+' · '+(g.i+1)+'/7 <span>+'+g.xp+' XP</span></div>'+jobButton41(s,g);
  }).join('');
- const unlocked=b.story===8?'Complete':n<b.story?'1 seal needed':'Saga '+(b.story+1)+' open';
+ const unlocked=b.story===8?'Complete':n<b.story?'1 seal needed':'Episode '+(b.story+1)+' open';
  return '<details class="board41" '+(active.some(g=>g.r===r)||n<b.story&&b.story<8?'open':'')+'><summary>Field orders · '+unlocked+'</summary>'+
   '<div class="rule41">'+sagaBooks[r].name+' · '+n+(n===1?' seal':' seals')+(r===0?' · Cases count too':'')+'</div>'+
   (last?'<div class="receipt41">✓ Last seal · '+last.title+' · +'+last.xp+' XP</div>':'')+
-  '<div class="rule41">Track for one trip. + adds a goal ('+active.length+'/3).</div>'+offers+'</details>';
+  '<div class="rule41">★ Primary · Also track ('+active.length+'/4).</div>'+offers+'</details>';
 }
 function bindJobs41(card,r){
  if(!card)return;
  card.addEventListener('click',e=>{
-  const button=e.target.closest('[data-track],[data-pin41],[data-order41],[data-deliver41]');
+  const button=e.target.closest('[data-track],[data-focus161],[data-pin41],[data-order41],[data-deliver41]');
   if(!button||button.disabled||state.journey)return;
-  const {track,pin41,order41,deliver41}=button.dataset;
-  if(!toggleJob41(state,track||pin41||order41||deliver41,!!pin41,!!deliver41))return;
+  const {track,pin41,focus161,order41,deliver41}=button.dataset;
+  if(!toggleJob41(state,track||focus161||pin41||order41||deliver41,!!pin41,!!deliver41))return;
   const open=[...card.querySelectorAll('details[open]')].map(el=>el.className).filter(Boolean);
   const scroll=card.closest('.card').scrollTop;
+  const tab=card.dataset.view161;
   save();screen();
   if(r==null)questPanel();else sagaPanel(r);
   for(const el of modal.querySelectorAll('details'))if(open.includes(el.className))el.open=true;
+  if((tab==='available'||focus161)&&r==null){selectTab161('active');return}
   modal.querySelector('.card').scrollTop=scroll;
  });
 }

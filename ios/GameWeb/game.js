@@ -25,12 +25,12 @@ function toast(msg){
 const icon=n=>'<i>'+art(n)+'</i>';
 const iconLine=path=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
 const gear=iconLine('<path d="m13 3 6 0 1 4 3 2 4-1 3 6-3 2v2l3 3-4 5-4-1-3 2-1 3h-5l-1-4-3-2-4 1-3-5 3-3v-3l-3-3 4-5 4 2 2-1Z"/><circle cx="16" cy="16" r="5"/>');
-const centerIcon=iconLine('<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 2v6m0 16v6M2 16h6m16 0h6"/>');
+const centerIcon=iconLine('<path class="home151" d="M7 16v10h7v-6h4v6h7V16M4 16 16 6l12 10M3 9V4h5m16 0h5v5M3 23v6h5m16 0h5v-6" stroke-linejoin="round" stroke-linecap="round"/>');
 const meter=(v,max,id='')=>'<div class="meter"><div id="'+id+'" style="width:'+clamp(100*v/max,0,100)+'%"></div></div>';
 const btn=(a,label,cls='',aria='',disabled=false)=>'<button type="button" data-do="'+a+'" class="'+cls+'" '+(aria?'aria-label="'+aria+'"':'')+(disabled?' disabled':'')+'>'+label+'</button>';
 const cta=(a,label,cls='primary',off=false)=>btn(a,label,'cta '+cls,'',off);
 const row=(a,pic,title,info,off=false)=>btn(a,icon(pic)+'<span><strong>'+title+'</strong><small>'+info+'</small></span><b>'+(off?'':'›')+'</b>','row','',off);
-const prices=(c,check=false)=>'<div class="prices">'+[...goods,'steel'].filter(k=>c[k]).map(k=>'<span class="'+(check&&(state[k]||0)<c[k]?'lack':'')+'">'+icon(k)+c[k]+(k==='steel'?' steel':'')+'</span>').join('')+'</div>';
+const prices=(c,check=false)=>'<div class="prices">'+[...goods,'steel'].filter(k=>c[k]).map(k=>'<span class="'+(check&&(state[k]||0)<c[k]?'lack':'')+'">'+icon(k)+c[k]+(k==='steel'?' starsteel':'')+'</span>').join('')+'</div>';
 function short(n){
  if(n<10000)return n;
  if(n<1e6)return Math.floor(n/1000)+'k';
@@ -42,13 +42,13 @@ const chapter=()=>story[state.chapter],complete=()=>chapter()?.[4](state);
 const xpNeed=l=>45*(l-1)**2;
 let worldReturn=null;
 function rememberWorld(){
- const {mode,scale,offset,selection,tier,under43}=atlas23;
+ const {mode,scale,offset,selection,tier,under43,filter175,focus175}=atlas23;
  // Keep earlier menus in the bounded stack. Map layers and pin sheets share one entry.
  const entry={a:'travel',page:'travel',top:0};
  while(['travel','outdoors','expeditions'].includes(paneHistory.at(-1)?.page))paneHistory.pop();
  paneHistory.push(entry);
  if(paneHistory.length>10)paneHistory.shift();
- worldReturn={mode,scale,offset:[...offset],selection,tier,under43,entry};
+ worldReturn={mode,scale,offset:[...offset],selection,tier,under43,filter175,focus175,entry};
 }
 function returnToWorld(){
  if(!worldReturn||state.journey)return false;
@@ -57,13 +57,14 @@ function returnToWorld(){
  const index=paneHistory.indexOf(entry);
  if(index>=0)paneHistory.length=index+1;
  else paneHistory.splice(0,paneHistory.length,entry);
- worldAtlas(view.mode);
+ worldAtlas(view.mode,view.filter175,view.focus175);
  Object.assign(atlas23,view);
  if(view.selection)atlasPreview(view.selection);
  drawAtlas(last*.001);
  return true;
 }
 function dismissPanel(){
+ if(frontActive16())return frontAction16('resume');
  if(!returnToWorld())closePanel();
 }
 function panel(title,pic,body,showTrail=true){
@@ -87,15 +88,16 @@ function closePanel(){
  releaseLock(true);modal.hidden=true;modal.innerHTML='';
 }
 function screen(){
+ if(frontActive16())return drawFront16();
  applyAccess43();
  soundtrack.sceneMix();
  const j=state.journey;
- if(!j&&townEditor){drawWorkshop();makePins();if(placement)ghost();return}
+ if(!j&&townEditor){drawWorkshop();lead17();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
- if(j)departure10(state,j);
+ if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
  if(j){
-  hud.innerHTML=btn('status',icon('heart')+'<span><b id="health"></b>'+meter(j.hp,health(state),'life')+'</span>','hp smallframe')+
+  hud.innerHTML=btn('vitals15',icon('heart')+'<span><b id="health"></b>'+meter(j.hp,health(state),'life')+'</span>','hp smallframe')+
    btn('leave','Return','cta exitRun','Return to kingdom')+
    btn('autoRun41','<b>▶</b><span>Auto Run</span>','autoRun41 smallframe','Auto Run · Fight, gather and travel')+
    btn('autoGather',icon('axe')+'<span>Gather</span>','autoGather smallframe','Auto gather resources')+
@@ -112,15 +114,22 @@ function screen(){
   else if(placement){
    hud.innerHTML=res+'<section class="frame place">'+(placement.index>=0?'Move ':'Place ')+structures[placement.t][0]+(nextStep(state).op==='plan:'+placement.t?' · Quest':'')+'<small id="valid"></small><div class="split">'+cta('cancel','Cancel','')+cta('rotatePlan','Rotate','')+cta('put',placement.index>=0?'Move':'Build')+'</div></section>';
   }else{
-   const nav=(a,pic,label,cls='')=>btn(a,icon(pic)+label+((a==='quest'&&complete()||a==='bag'&&hrReadyItem(state))?'<b class="dot">!</b>':''),cls);
+   const nav=(a,pic,label,cls='')=>btn(a,(a==='build'&&!sawmill15(state)?'<i class="mill15">'+modelTile('mill')+'</i>':icon(pic))+label+(a==='realm'?newBorder15(state):'')+((a==='quest'&&complete()||a==='bag'&&hrReadyItem(state))?'<b class="dot">!</b>':''),cls);
    hud.innerHTML='<div class="headStock">'+btn('bag',(typeof gearPortrait==='function'?gearPortrait(state):'<i class="knight"></i>')+'<span><small>Lv '+l+'</small>'+meter(state.xp-xpNeed(l),xpNeed(l+1)-xpNeed(l))+'</span>','frame profile','Hero and equipment')+res+'</div>'+controls+
     questRibbon(state)+
-    '<div class="tools">'+btn('cityMap',icon('map'),'round','City map')+btn('home',centerIcon,'round','Center on Highkeep')+btn('all',icon('chest'),'round','Collect all')+'</div>'+
-    '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+btn('learn',icon('codex')+'Research','frame')+'</div>'+
+    '<div class="tools">'+btn('cityMap',roof15,'round','City map')+btn('home',centerIcon,'round','Center on Highkeep')+btn('all',icon('chest'),'round','Collect all')+'</div>'+
+    '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+jobsButton16(state).replace('jobsToggle16','jobsToggle16'+(giftStatus16(state).available?' gift16':''))+btn('learn',icon('codex')+'Research','frame')+'</div>'+
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
+   hud.querySelector('.nav').classList.add('dock189');
+   if(typeof townSkin190==='function')townSkin190();
+   lead17();
   }
  }
- watchControls();makePins();if(placement)ghost();if(j){gatherIndicator(!!autoGather);fieldHUD()}
+ if(j&&!j.road){
+  const task=hud.querySelector('.area');
+  if(task){task.dataset.do='objective151';task.setAttribute('aria-label','Current objective')}
+ }
+ watchControls();makePins();if(!j&&typeof cityCollect15==='function')cityCollect15();if(placement)ghost();if(j){gatherIndicator(!!autoGather);fieldHUD()}
 }
 let pinList=[],hudBounds;
 const hudSize=new ResizeObserver(()=>{hudBounds=null});
@@ -169,6 +178,7 @@ function roomPin(blocked,x,y,door,plate){
 }
 function makePins(){
  pins.innerHTML='';pinList=[];
+ if(frontActive16())return;
  const j=state.journey;
  if(townEditor||placement||brush||styling>=0)return;
  if(j?.rooms){doorMarkers(j);branchMarker10(j)}
@@ -199,17 +209,29 @@ function positionPins(){
   const hide=!!(obscured||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
+  if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
   let px=x,pz=z;
   if(hit&&state.journey?.wild&&x>=0&&x<=innerWidth){
    const edge=(el._half43??=Math.ceil(el.offsetWidth/2)+4);
    px=clamp(x,edge,innerWidth-edge);
   }
   if(blocked&&!hit)[px,pz]=roomPin(blocked,px,pz,door,n.plate);
+  // Keep the CSS anchor and touch target together without relaying out the town.
+  if(!state.journey&&'translate' in el.style){
+   if(el._px42!==px||el._py42!==pz){
+    if(el._px42===undefined&&pinList.length<=20)el.style.willChange='translate';
+    el._px42=px;el._py42=pz;
+    el.style.translate=px+'px '+pz+'px';
+   }
+  }else{
    if(el._px42!==px){el._px42=px;el.style.left=px+'px'}
    if(el._py42!==pz){el._py42=pz;el.style.top=pz+'px'}
+  }
 
+  if(state.journey)el.classList.toggle('pursued15',autoGather?.target===n||autoGather?.engaged15===n);
   if(hit){$('life'+i).style.width=100*n.hp/n.max+'%';el.classList.toggle('warning',!!n.wind&&n.wind<=dodgeWindow)}
  }
+ if(!state.journey&&typeof pickupGroups15==='function')pickupGroups15(pinList);
 }
 function pop(n,msg){
  const el=document.createElement('b');el.className='pop';el.textContent=msg;
@@ -224,8 +246,9 @@ function refresh(){
  closePanel();save();rebuild();screen();
 }
 function questPanel(){
- panel(activeQuest(state).key==='main'?chapter()?.[0]||'Crown of the Vale':'Quests','quest',questDetail()+verdictPanel(),false);
+ panel('Journal','quest',questDetail()+verdictPanel(),false);
  modal.firstElementChild.classList.add('journalPage');
+ if(state.lastClaim151?.chapter===state.chapter&&story[state.chapter-1])chapterCelebration(state.chapter,false,true);
  bindQuestTracker();
  if(typeof bindEcho43==='function')bindEcho43();
  if(typeof bindStories5==='function')bindStories5();
@@ -238,8 +261,7 @@ function bagPanel(){
 function realmPanel(){upgrades()}
 function market(){
  stationView('market','service',inventory()+goods.slice(0,3).map(g=>'<div class="marketLine">'+icon(g)+'<b>'+supplyNames[g]+'</b></div>'+
- '<div class="split">'+cta('buy:'+g,'+10 · '+icon('gold')+'5','primary',state.gold<5)+cta('sell:'+g,'-10 · '+icon('gold')+'3','',state[g]<10)+'</div>'+
- '<div class="split">'+cta('bulkBuy:'+g,'+50 · '+icon('gold')+'25','primary',state.gold<25)+cta('bulkSell:'+g,'-50 · '+icon('gold')+'15','',state[g]<50)+'</div>').join('')+stationRecipes('market'));
+ [10,50].map(q=>'<div class="split">'+stockTrade15(state,g,q,true)+stockTrade15(state,g,q,false)+'</div>').join('')).join('')+stationRecipes('market'));
 }
 function status(){
  if(state.journey.road)return roadView();
@@ -253,6 +275,10 @@ function homecoming(fell=false){
  const j=state.journey;if(!j)return;
  if(typeof updateJobs41==='function')updateJobs41(state);
  fell=fell||j.hp<=0;
+ if(typeof remember189==='function')remember189(state,j,fell);
+ const roadPay179=typeof settleRoad179==='function'?settleRoad179(state,j,fell):'';
+ const casePay189=typeof returnTales189==='function'?returnTales189(state,j,fell):'';
+ const legacyPay189=typeof settleArms189==='function'?settleArms189(state,j,fell):'';
  settleSeam10(state,j,fell);
  const household=typeof companionJourney6==='function'?companionJourney6(state,j,fell).map(x=>'<p>'+escapeVale(x)+'</p>').join(''):'';
  const border=typeof dominionReturn7==='function'?dominionReturn7(state,j,fell):'';
@@ -266,23 +292,55 @@ function homecoming(fell=false){
  const lost=fell?lostSupplies(state,j):null,cue=fell?'lament':victoryKind(j);
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
+ const local190=(typeof citizenReturn190==='function'?citizenReturn190(state,j,won):'')+
+  (typeof returnChronicle190==='function'?returnChronicle190(state,j,fell):'')+
+  (typeof returnVale190==='function'?returnVale190(state,j,fell):'');
+ const shifts17=[];
+ const rescue174=houseReturn174(state,j,won);
+ const haul174=won?award174(state,trailKey(j)):'';
+ if(won&&staffTotal17(state))posts17.forEach(([,k],i)=>{
+  const n=postYield17(state,i);
+  if(n){state[k]+=n;shifts17.push(icon(k)+'+'+n)}
+ });
+ const paid17=shifts17.length?'<div class="paid17">Workers '+shifts17.join(' ')+'</div>':'';
  const march13=typeof councilReturn13==='function'?councilReturn13(state,j,won):'';
  const echoes13=typeof bondsReturn13==='function'?bondsReturn13(state,j,won,fell):'';
  const watchPay13=!fell&&typeof settleWatch13==='function'?settleWatch13(state,j):'';
  const city13=!fell&&typeof worksReturn13==='function'?worksReturn13(state,j,won):'';
- state.journey=null;if(state.vault?.region)delete state.vault;
+ const questResult161=trailList161(state,j,true);
+ state.journey=null;const labor16=won?winJobs16(state):'';if(won)delete state.scars16;if(state.vault?.region)delete state.vault;
  const outcome10=recordTrip10(state,j,fell)+(typeof settleLamp11==='function'?settleLamp11(state,j,fell):'');
  goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();
  const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.cleared?'Sanctum cleared':'Home again';
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
- endScene(title,results14(outcome10,watchPay13,city13,echoes13)+(march13?'<p>'+escapeVale(march13)+'</p>':'')+skillMarks+pathMarks+wards+border+tempered+household+recruits+stamps+(evidence?'<p>✓ Evidence · Quests</p>':'')+(fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'')+(!fell&&cue?'<p>✓ '+escapeVale(missionTitle41(j))+'</p>':'')+'<p>'+place+(surveyed?' · '+surveyed:'')+'</p>'+(typeof combatReceipt42==='function'?combatReceipt42(j):'')+endingBenefits(j),cue,j);
+ const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
+ const named161=j.trail161?.some(t=>t.match&&t.title.toLowerCase()===missionTitle41(j).toLowerCase());
+ const main=won?(named161?'':'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>')+(labor16?'<small>'+labor16+'</small>':''):'';
+ const journal=results14(outcome10,watchPay13,city13,echoes13)+(evidence?'<p>✓ Evidence · Journal</p>':'');
+ const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
+ const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
+ const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
+ endScene(title,main+local190+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
- panel('Settings','helm',soundtrack.options()+accessOptions43()+(typeof shellSettings9==='function'?shellSettings9():'')+motionOption6()+diaryTools10()+cta('hr:aid:0',icon('heart')+'Combat assist · '+(state.hero.assist?'28% less damage':'Off'),'')+cta('graphics',state.quality?'Graphics · High':'Graphics · Battery saver','')+cta('help','How to play','')+'<p>'+(storageOK?'Saved locally · '+Math.floor((state.activeMs||0)/3600000)+'h '+Math.floor((state.activeMs||0)/60000)%60+'m active':'Storage blocked. Keep this session open.')+'</p>'+(typeof diary8==='function'?diary8(state):'')+'<small>Crownvale 14.0 · Three.js · Cinzel · Nunito</small>'+cta('privacy','Privacy & credits','')+cta('records','Save transfer & recovery','')+cta('reset','New game','red'));
+ const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
+ const local=storageOK?'Saved locally · '+Math.floor((state.activeMs||0)/3600000)+'h '+Math.floor((state.activeMs||0)/60000)%60+'m active':'Storage blocked. Keep this session open.';
+ const active=old?.querySelector('.config151[open]')?.dataset.section151;
+ panel('Settings','helm',settings151(local),false);
+ if(active)modal.querySelector('[data-section151="'+active+'"]').open=true;
+ if(old)modal.firstElementChild.scrollTop=scroll;
+}
+function licenses15(){
+ panel('Licenses','quest','<nav class="audioDemo15">'+['Three.js','Cinzel','Nunito'].map((name,i)=>btn('license15:'+i,name)).join('')+'</nav><pre class="legal"></pre>',false);
+ showLicenses();
+ const legal=modal.querySelector('.legal'),text=legal.textContent;
+ const cuts=[0,...[...text.matchAll(/^Copyright [^\n]*(?:Cinzel|Nunito)[^\n]*/gm)].map(m=>m.index)];
+ if(cuts.length!==3)return;
+ legal.replaceChildren(...cuts.map((start,i)=>{const span=document.createElement('span');span.id='notice15'+i;span.style.scrollMarginTop='80px';span.textContent=text.slice(start,cuts[i+1]);return span}));
 }
 function help(){
- panel('Field guide','quest',compactGuide(),false);
+ panel('Field guide','quest',guide151(),false);
 }
 function plan(t,index=-1){
  if(index<0&&(lockReason(state,t,0)||!canPay(state,price(t,0))))return buildingOffer(t);
@@ -316,6 +374,10 @@ function ghost(){
  preview.position.set(x,0,z);preview.children[1].material.color.set(issue?0xeb3943:0x29dd67);
  $('valid').textContent=plotHint(x,z,issue);
  if(typeof placementImpact10==='function')placementImpact10(state,placement,issue);
+ if(!issue&&['tower','fortress'].includes(placement.t)&&typeof coverReadout15==='function'){
+  const cover=coverReadout15(state,placement);
+  if(cover)$('valid').textContent='Cover · '+cover;
+ }
  document.querySelector('[data-do=put]').disabled=!!issue;
 }
 function leavePlan(reset=true){
@@ -328,6 +390,18 @@ function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
 function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
+ if(!j&&op==='front16')return frontAction16(arg);
+ if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
+ if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
+ if(!j&&op==='jobs16')return jobsAction16(arg);
+ if(!j&&op==='citizen190')return citizenAction190(arg);
+ if(j&&op==='dig190')return excavation190(j,arg);
+ if(op==='chronicle190')return chronicleAction190(arg);
+ if(!j&&op==='tales189')return talesAction189(arg);
+ if(!j&&op==='supply16'){
+  if(claimGift16(state)){save();screen();workPanel16();soundCue('gear');toast('Daily supplies collected')}
+  return;
+ }
  if(audit10.enabled)note10('control',op);
  if(!j&&op==='siege14')return siegeAction14(arg);
  if(!j&&op==='council13')return councilAction13(a.slice(10));
@@ -355,13 +429,13 @@ function action(a){
   case 'audio':s.sound=!s.sound;if(s.sound)soundtrack.unlock(true);soundtrack.sceneMix();save();return settings();
   case 'graphics':s.quality=!s.quality;resize();rebuild();redrawScene();save();return settings();
   case 'help':return help();
-  case 'reset':return panel('New game','helm','<p>Erase your local kingdom, quest progress and equipment? This cannot be undone.</p>'+cta('settings','Keep my kingdom')+cta('erase','Erase and start over','red'));
+  case 'reset':return panel('New game','helm','<p>Highkeep '+lvl(state,'keep')+' · '+state.town.length+' buildings<br>Erase your local kingdom, quest progress and equipment? This cannot be undone.</p>'+cta('settings','Keep my kingdom')+cta('records','Back up my town','')+cta('erase','Erase and start over','red'),false);
   case 'erase':{
-   const next=fresh();
+   const next=initJobs16(fresh());
    try{
     writePrimary(localStorage,key,JSON.stringify(next),localStorage.getItem(key));
     state=next;loadedVale=null;readFailed=false;
-    for(const suffix of ['-backup','-previous','-legacy'])localStorage.removeItem(key+suffix);
+    for(const suffix of ['-backup','-previous','-legacy','-repair15'])localStorage.removeItem(key+suffix);
    }catch(err){
     console.error(err);
     if(state!==next)return toast('Reset failed. Kingdom unchanged.');
@@ -369,7 +443,7 @@ function action(a){
    }
    recenter();return refresh();
   }
-  case 'stock':if(!j)stockPanel();return;
+  case 'stock':if(!j)showStock15();return;
   case 'inquiry':if(!j)casePanel(i);return;
   case 'quest':return questPanel();
   case 'tales':return sidePanel();
@@ -381,17 +455,18 @@ function action(a){
   case 'autoRun41':return toggleRun41();
   case 'autoGather':return toggleGather();
   case 'forgePick':
-   if(activeService()==='forge'&&stationMake10(s,'pick')){save();screen();smithy();soundCue('gear');toast('Tempered pick forged')}
+   if(activeService()==='forge'&&stationMake10(s,'pick')){save();screen();smithy();soundCue('gear');toast('Tempered pick · '+s.lockpicks+' owned')}
    return;
+  case 'undoNine15':{const old=nineOwner15===s&&undoNine15.pop();if(!s.moon&&old){s.tiles=old.tiles;selected=old.selected;save()}return ninePanel()}
   case 'nine':selected=s.tiles.indexOf(0);return ninePanel();
   case 'nineHint':return ninePanel(true);
-  case 'nineReset':s.tiles=[...fixedTablets];selected=1;save();return ninePanel();
-  case 'tile':selected=i;setTablet(s,i,0);save();return ninePanel();
-  case 'digit':if(setTablet(s,selected,i)){selected=s.tiles.indexOf(0);save()}return ninePanel();
+  case 'nineReset':stashNine15(s);s.tiles=[...fixedTablets];selected=1;save();return ninePanel();
+  case 'tile':if(s.tiles[i]&&!fixedTablets[i])stashNine15(s);selected=i;setTablet(s,i,0);save();return ninePanel();
+  case 'digit':stashNine15(s);if(setTablet(s,selected,i)){selected=s.tiles.indexOf(0);save()}return ninePanel();
   case 'checkNine':if(winNine(s)){fanfare();save();screen();return ninePanel()}return toast('Some lines still do not total 15.');
   case 'build':return;
   case 'lookDone':case 'cancelStreets':resetTool();refresh();return;
-  case 'realm':return realmPanel();
+  case 'realm':seeBorder15();return realmPanel();
   case 'inspect':return inspect(i);
   case 'keep':return lvl(s,'quarry')?inspect(0):buildPanel();
   case 'forge':return smithy();
@@ -402,7 +477,7 @@ function action(a){
   case 'survey':return cityMap(true);
   case 'cityMap':return cityMap();
   case 'locate':closePanel();recenter(s.town[i].x,s.town[i].z);return toast(structures[s.town[i].t][0]+' · Lv '+s.town[i].l);
-  case 'travel':if(!returnToWorld())worldAtlas();return;
+  case 'travel':if(!returnToWorld())worldAtlas(opening175(state));return;
   case 'outdoors':return outdoorAtlas();
   case 'oaths':return oathBoard();
   case 'oathBrief':return oathBrief(i);
@@ -413,13 +488,20 @@ function action(a){
   case 'clearSky':j.code=[];save();return alignPanel();
   case 'solveSky':if(alignSky(s))return wildComplete(j);return toast('The rings grind to a halt. Check the clues.');
   case 'status':return status();
+  case 'objective151':if(j&&!j.road)return objective151(j);return;
   case 'leave':
    if(j?.wild&&!j.cleared)return panel('End the journey?','map',leaveField14(state,j)+prices(j.loot)+cta('close','Keep exploring')+cta('confirmLeave','Return to Crownvale',''),false);
-   if(j?.rooms&&(!j.cleared||j.trial&&!j.medal))return panel('Leave the dungeon?','map','<p>All collected supplies and experience stay with you. The room map, key and blessing reset on return.</p>'+prices(j.loot)+cta('close','Stay in the dungeon')+cta('confirmLeave','Return to Crownvale',''));
+   if(j?.rooms&&(!j.cleared||j.trial&&!j.medal))return panel('Leave the dungeon?','map','<b>Pending · '+escapeVale(missionTitle41(j))+'</b><p>Keep supplies + XP · Reset map, key and blessing</p>'+prices(j.loot)+cta('close','Stay in the dungeon')+cta('confirmLeave','Return to Crownvale',''),false);
    return homecoming();
   case 'confirmLeave':return homecoming();
   case 'target':return approach(j.nodes[i]);
   case 'act':if(typeof useField9==='function'&&useField9(state))return;return interact();
+  case 'vitals15':if(j){
+   const gained=tonicAmount15(state);
+   return panel('Health','heart','<div class="kit">'+j.hp+' / '+health(state)+' HP · '+icon('potion')+' ×'+s.potion+'</div>'+cta('dose15',j.oath&&j.id===3?'Oath · No tonics':!s.potion?'Out of tonics':gained?'Use 1 tonic · +'+gained+' HP':'Full health','green',!s.potion||!gained||j.oath&&j.id===3)+cta('close','Resume',''),false)
+  }return;
+  case 'dose15':if(j&&tonic(s)){save();closePanel();fieldHUD()}return;
+  case 'heal15':if(j&&j.hp<=health(s)*.35&&tonic(s)){save();fieldHUD();closePanel();toast('Healed · '+j.hp+' HP')}return;
   case 'drink':if(j.oath&&j.id===3)return toast('The empty flask · No tonics');if(tonic(s)){tone(792,.27);save();fieldHUD()}else toast(s.potion?'Already at full health':'Brew at the Alchemist');return;
   case 'evade':if(evade(j,stick)){goal=null;tone(244,.23,'triangle')}return;
   case 'plan':return plan(arg);
@@ -428,24 +510,31 @@ function action(a){
   case 'cancel':leavePlan();streetScene();screen();return;
   case 'put':{
    const {x,z,t,index}=placement;
+   if(index<0&&timed16(s))return requestBuild16(placement);
    if(!construct(s,t,x,z,index))return toast('Cannot build here');
    s.town[index<0?s.town.length-1:index].turn=placement.turn;
    leavePlan(false);fanAndRefresh(structures[t][0]+(index<0?' built':' moved'));startConstruction(index<0?s.town.length-1:index);return;
   }
   case 'up':
+   if(timed16(s))return requestUpgrade16(i);
    if(!upgrade(s,i))return toast('Check the upgrade requirements');
    save();rebuild();screen();management(i,true);soundCue('gear');startConstruction(i,true);return;
   case 'judgment':if(passJudgment(s,arg)){save();screen();questPanel();fanfare()}return;
   case 'claim':
-   if(claim(s)){save();screen();questPanel();chapterCelebration(s.chapter)}return;
+   if(claim(s)){
+    s.lastClaim151={chapter:s.chapter,grant:s.chapter===10?pendingRestoration(s):null};
+    save();screen();questPanel();soundtrack.result(s.chapter===10?'coronation':'triumph');
+   }return;
   case 'all':{
    const before={...s};s.town.forEach((_,i)=>collect(s,i));
    closePanel();screen();save();tone(876,.14);
+   if(typeof cityReward15==='function'&&cityReward15(before))return;
    return toast(goods.filter(g=>s[g]>before[g]).map(g=>'+'+(s[g]-before[g])+' '+g).join(' · ')||'Stores are filling');
   }
   case 'get':{
+   if(typeof collectGroup15==='function'&&collectGroup15(i))return;
    const b=s.town[i],n=collect(s,i);if(!n)return inspect(i);
-   screen();save();tone(890,.16);if(!modal.hidden)return management(i);pop(b,'+'+n+' '+yields[b.t]);return;
+   screen();save();tone(890,.16);if(typeof cityReward15==='function')cityReward15(null,b,n);if(!modal.hidden){management(i);modal.querySelector('.station')?.insertAdjacentHTML('afterbegin','<div class="receipt" role="status">'+icon(yields[b.t])+'+'+n+' · '+supplyNames[yields[b.t]]+'</div>');return}pop(b,'+'+n+' '+yields[b.t]);return;
   }
   case 'buy':case 'sell':{
    if(s.journey||!lvl(s,'market')||!goods.slice(0,3).includes(arg))return;
@@ -455,7 +544,7 @@ function action(a){
   }
   case 'craft':{
    if(!stationMake10(s,arg))return toast('Check workshop and supplies');
-   save();screen();if(arg==='potion')brewHouse();else smithy();soundCue('gear');toast(crafts[arg][0]+' crafted');return;
+   save();screen();if(arg==='potion')brewHouse();else smithy();soundCue('gear');toast(arg==='potion'?'Red tonic · '+s.potion+' owned':arg==='blade'?'Shared gear · +6 ATK':'Shared gear · +18 HP');return;
   }
   case 'brief':return briefing(i);
   case 'training':return trainingPanel();
@@ -470,7 +559,9 @@ function action(a){
   case 'seek':closePanel();return approach(threat(j));
   case 'pledge':if(pledge(s,arg)){closePanel();save();makePins();fieldHUD();fanfare();toast('Blessing active until you return')}return;
   case 'privacy':return privacyPanel();
-  case 'licenses':return panel('Licenses','quest','<pre class="legal"></pre>')||showLicenses();
+  case 'licenses':return licenses15();
+  case 'license15':return $('notice15'+i)?.scrollIntoView();
+  case 'sample15':if(s.sound&&['triumph','lament'].includes(arg))soundtrack.result(arg);return;
   case 'zone':
    if(depart(s,i))startRoad();return;
   case 'seal':if(!j.order.includes(seals[i]))j.order.push(seals[i]);break;
@@ -494,7 +585,14 @@ function approach(n){
 }
 function reachable(j){
  const foe=nextTarget(j,true);if(foe&&dist(foe,j)<=heroReach(state)&&clearRoom10(j,foe))return foe;
- const n=nextTarget(j);return n&&!enemy(n)&&dist(n,j)<=2.15&&clearRoom10(j,n)?n:null;
+ const n=nextTarget(j);
+ if(!n||enemy(n)||dist(n,j)>2.15||!clearRoom10(j,n))return null;
+ // A random beacon may land on the sluice. The exact story target wins a tie.
+ if(j.well10&&!autoGather){
+  const task=storyAction10(j);
+  if(task?.key==='gate'&&dist(j,task)<=dist(j,n))return null;
+ }
+ return n;
 }
 function searchGround(j){
  const nearby=j.nodes.filter(n=>!n.done&&(n.t==='track'||goods.includes(n.t))&&
@@ -550,12 +648,13 @@ function fieldHUD(){
  if(!act||!roll){cancelControls();return screen()}
  const n=reachable(j);
  heroVitals(state);
+ if(typeof cueArms179==='function')cueArms179(state,n,act);
  statusVoice6(j);
  updateMini(j);
  if(typeof bossHUD41==='function')bossHUD41(j);
  if(typeof expeditionHUD41==='function')expeditionHUD41(j);
  roll.classList.toggle('counter',combatCue(j).includes('Dodge!'));
- if(j.wild)return wildernessHUD(j,n,act);
+ if(j.wild){wildTrail161(j);return wildernessHUD(j,n,act)}
  const type=n?.t||'search';
  const mode=n?type:j.rooms&&!j.cleared&&threat(j)?'engage':'search';
  if(act.dataset.mode!==mode){
@@ -591,6 +690,7 @@ document.addEventListener('click',e=>{
  else if(e.target===modal)dismissPanel();
 });
 window.gameBack=()=>{
+ if(frontActive16()){frontAction16(modal.hidden?'pause':'resume');return true}
  if(townEditor){workshopBack();return true}
  if(!modal.hidden&&modal.querySelector('.worldSheet')){dismissWorldSheet();return true}
  if(!modal.hidden&&heroBack())return true;
@@ -699,29 +799,43 @@ canvas.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{pass
 // Collection buttons overlay the terrain. They must participate in multi-touch
 // without collecting from the building when the first finger lifts.
 pins.addEventListener('pointerdown',e=>{
- if(!state.journey&&e.pointerType==='touch')canvas.onpointerdown(e);
+ if(state.journey||e.pointerType==='touch')canvas.onpointerdown(e);
 });
-pins.addEventListener('touchend',e=>{if(!state.journey&&e.cancelable)e.preventDefault()},{passive:false});
+pins.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 canvas.onpointerdown=e=>{
  if(graphicsLost||!modal.hidden||state.journey?.road||pointers.size>=2||e.button!==0)return;
  stopGather();
  canvas.setPointerCapture(e.pointerId);
  const x=e.clientX,z=e.clientY;
  pointers.set(e.pointerId,{x,z,ox:x,oz:z,control:e.target?.closest('button')});if(pointers.size===1)dragged=false;
+ if(state.journey){
+  const start=pointers.get(e.pointerId);
+  start.j=state.journey;start.room=start.j.room;
+  start.mark=nearestMark151(x,z);
+  if(start.mark)start.mark.el.classList.add('focus151');
+ }
  if(pointers.size===2){
+  clearFocus151();
   dragged=true;pinch=span();
-  if(!state.journey){pointers.values().next().value.grip=null;cityGesture()}
+  if(!state.journey&&!frontActive16()){pointers.values().next().value.grip=null;cityGesture()}
  }
 };
 canvas.onpointermove=e=>{
  const p=pointers.get(e.pointerId);if(!p)return;
+ if(frontActive16()){
+  const dx=e.clientX-p.x,dy=e.clientY-p.z;p.x=e.clientX;p.z=e.clientY;
+  if(pointers.size===2){const d=span();if(pinch>0&&d>0)zoomFront16(d/pinch);pinch=d;return}
+  if(Math.hypot(p.ox-p.x,p.oz-p.z)>7)dragged=true;
+  if(dragged)panFront16(dx,dy);
+  return;
+ }
  const x=e.clientX,z=e.clientY,prev=pointers.size===1&&!state.journey?ground(p.x,p.z):null;
  p.x=x;p.z=z;
  if(pointers.size===2){
   if(!state.journey)return cityGesture();
   const d=span();if(pinch>0)changeZoom(zoom*d/pinch);pinch=d;return;
  }
- if(Math.hypot(p.ox-x,p.oz-z)>6)dragged=true;
+ if(!dragged&&Math.hypot(p.ox-x,p.oz-z)>6){dragged=true;clearFocus151()}
  if(dragged&&prev)moveCityCamera(prev,x,z);
 };
 canvas.onpointercancel=e=>pointers.delete(e.pointerId);
@@ -729,6 +843,15 @@ canvas.onpointerup=e=>{
  const start=pointers.get(e.pointerId);
  if(!pointers.delete(e.pointerId)||dragged||!modal.hidden||state.journey?.road||Math.hypot(start.ox-e.clientX,start.oz-e.clientY)>6)return;
  const x=e.clientX,y=e.clientY,p=ground(x,y),j=state.journey;
+ if(frontActive16())return targetFront16(p);
+ if(start.j){
+  if(j!==start.j||start.room!==j.room||stickId!=null||attackId!=null)return;
+  if(start.mark){
+   const {el,n,i}=start.mark;
+   if(el.isConnected&&!el.hidden&&!el.disabled&&!n.done&&(i==null||j.nodes[i]===n))openPane(el.dataset.do);
+   return;
+  }
+ }
  if(start.control){
   if(!j&&start.control.isConnected&&start.control.contains(document.elementFromPoint(x,y)))openPane(start.control.dataset.do);
   return;
@@ -803,8 +926,15 @@ let last=0,graphicsLost=false;
 function frame(t){
  requestAnimationFrame(frame);
  // Allow the next refresh without paying the GPU query on discarded frames.
- if(document.hidden||graphicsLost||t-last<(state.quality?15.5:27.5)||renderer.getContext().isContextLost())return;
+ if(document.hidden||graphicsLost||t-last<(state.quality&&!slowDevice?15.5:27.5)||renderer.getContext().isContextLost())return;
  const elapsed=(t-last)/1000,dt=Math.min(.1,elapsed);last=t;
+ if(typeof probe1810!=='undefined'&&probe1810.on){
+  const j=state.journey;
+  const area=probe1810.suspended||!modal.hidden||endingScene?'':frontActive16()?'Siege':!j?'Town':j.road?roadMoving?j.road.riding?'Ride':'Walk':'':j.rooms?'Dungeon':'Field';
+  sample1810(t,area,!!(j&&autoGather));
+ }
+ if(!frontActive16())pollJobs16();
+ if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
  if(!modal.hidden){if(endingScene)return drawEnding(t);if(modal.querySelector('.cvTerrain')&&t*.001-atlas23.rendered>.12)drawAtlas(t*.001);return}
  if(state.journey?.road){
   tickRoad(elapsed);
@@ -838,16 +968,17 @@ function cancelControls(){
  stick=goal=stickId=attackId=null;
  const nub=hud.querySelector('.stick div');if(nub)nub.style.transform='';
 }
-window.crownPause=()=>{playClock(state,performance.now(),true);soundtrack.pause();cancelControls();save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
-window.crownResume=()=>{soundtrack.resume();last=performance.now();resize();positionPins();redrawScene()};
+window.crownPause=()=>{probe1810.suspended=true;probe1810.scene='';playClock(state,performance.now(),true);soundtrack.pause();cancelControls();if(frontActive16())return frontAction16('pause');save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
+window.crownResume=()=>{probe1810.suspended=false;probe1810.scene='';soundtrack.resume();last=performance.now();resize();positionPins();redrawScene()};
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)window.crownPause();else window.crownResume()
 });
 window.addEventListener('blur',cancelControls);
-setInterval(()=>{hallClock();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
+setInterval(()=>{if(frontActive16())return;hud.querySelector('.jobsToggle16')?.classList.toggle('gift16',giftStatus16(state).available);hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
 if(state.journey&&!state.journey.rooms)focus={x:state.journey.x,z:state.journey.z};
-resize();rebuild();screen();redrawScene();$('boot').remove();requestAnimationFrame(frame);
+if(!frontActive16())settleJobs16(state);
+resize();rebuild();screen();redrawScene();if(frontActive16())frontAction16('pause');$('boot').remove();requestAnimationFrame(frame);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();graphicsLost=true;cancelControls();save();if(storageOK)toast('Graphics interrupted. Progress saved.')});
 canvas.addEventListener('webglcontextrestored',()=>{
  graphicsLost=false;last=performance.now();cancelControls();
@@ -861,6 +992,7 @@ canvas.addEventListener('webglcontextrestored',()=>{
  }
  screen();redrawScene();
 });
+if(restored15)toast(restored15);
 if(!storageOK)toast('Storage unavailable. Progress is temporary.');
 if(state.journey&&!state.journey.road)status();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net'){

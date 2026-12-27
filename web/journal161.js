@@ -54,7 +54,7 @@ function history161(s){
  const group=(title,items,open)=>items.length?'<details class="ledger161" '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+items.join('')+'</details>':'';
  const legacies=typeof houses174==='undefined'?[]:houses174.flatMap((h,i)=>s.houses174?.[i]>=3?[mark(chains174[i].pic,h[0],h[s.houses174[i]+2].join(' · '))]:[]);
  const witnesses=(s.cases189?.files||[]).filter(f=>f.verdict).map(f=>mark('quest',cases189[f.id][0],cases189[f.id][4+f.verdict]));
- const html=group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
+ const html=(typeof museum190==='function'?museum190(s):'')+group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
  return html||s.log11?.length?html:'<p class="empty161">Finish a quest to earn your first seal.</p>';
 }
 function selectTab161(tab){
@@ -136,6 +136,9 @@ function bindJournal161(root){
  arrangeFocus17(root,activeQuest(state));
  if(typeof journalArt189==='function')journalArt189(root);
  if(typeof caseJournal189==='function')root.querySelector('.sideQuests')?.insertAdjacentHTML('beforebegin',caseJournal189(state));
+ if(typeof course190==='function')course190(root);
+ if(typeof chronicleNote190==='function')root.insertAdjacentHTML('beforeend',chronicleNote190(state));
+ if(typeof citizenJournal190==='function')root.insertAdjacentHTML('beforeend',citizenJournal190(state));
  if(typeof houseNotes174==='function')root.insertAdjacentHTML('beforeend',houseNotes174(state));
  for(const b of root.querySelectorAll('[data-tab161]'))b.onclick=()=>selectTab161(b.dataset.tab161);
  selectTab161('active');

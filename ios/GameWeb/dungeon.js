@@ -26,8 +26,7 @@ function monster(id,x,z,rank,legend){
  return {t:boss?'boss':id===1?'boar':'wolf',x,z,hp,max:hp,elite:!!rank,legend:!!legend,
   range:boss?3.1:rank?2.72:id===1?2.55:2.08,rest:.25,damage};
 }
-function depart(s,id,legend=false){
- if(s.journey||!Number.isInteger(id)||!zones[id]||s.chapter<zones[id][3]||legend&&(id!==0||s.chapter<2))return false;
+function layout161(s,id,legend=false){
  const rooms={},seed=(s.visits+id*3)%8,side=seed%2?-1:1;
  function add(i,gx,gy,...nodes){
   const key=sceneKinds[i],kind=i===6&&(id===1||id===2)?'shrine':key;
@@ -62,9 +61,14 @@ function depart(s,id,legend=false){
  if(!(seed&2))link('camp','trial');
  if(!(seed&4))link('hunt','vault');
  if(typeof placeSiteStock==='function')placeSiteStock(id,rooms,s.visits);
+ for(const [room,r] of Object.entries(rooms))markSupplies(s,{id},room,r.nodes);
+ return rooms;
+}
+function depart(s,id,legend=false){
+ if(s.journey||!Number.isInteger(id)||!zones[id]||s.chapter<zones[id][3]||legend&&(id!==0||s.chapter<2))return false;
+ const rooms=layout161(s,id,legend);
  s.visits++;
  s.journey={id,legend,agility:rankOf(s,'grace'),rooms,room:'entry',nodes:rooms.entry.nodes,x:0,z:2.55,face:Math.PI,hp:health(s),kills:0,xp:0,loot:cost(),order:[],lights:[false,true,false,false,true],startLevel:level(s),boon:'',rune:false,turns:0};
- for(const [room,r] of Object.entries(rooms))markSupplies(s,s.journey,room,r.nodes);
  return true;
 }
 const current=j=>j.rooms[j.room];

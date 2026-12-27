@@ -1,0 +1,44 @@
+#modal .station .door190,#modal .interior190 button,#modal .residentLog190 summary{min-height:46px;touch-action:manipulation}
+#modal .station .door190{display:flex;width:100%;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#482e3e,#32252d);border:1px solid #bf854b;color:#ffdd98;border-radius:10px;margin:6px 0;padding:6px 10px;gap:8px}
+#modal .door190 span{flex:1;text-align:left;color:#fff3cd;font:800 15px/1.2 Nunito}
+#modal .door190 span small{display:block;font:700 12px/1.35 Nunito;color:#d5dbe5}
+#modal .door190 b{font:800 14px Nunito}
+#modal .interior190{display:grid;gap:9px;max-width:460px;margin:auto;color:#ffe9be;padding:4px 1px;text-align:center}
+#modal .hostName190,#modal .order190,#modal .thanks190,#modal .gifts190{display:flex;align-items:center;gap:7px;justify-content:center;font:800 15px/1.25 Nunito}
+#modal .hostName190{justify-content:space-between;text-align:left}
+#modal .hostName190 span{display:flex;align-items:center;font-size:13px;gap:4px;color:#ffd887}
+#modal .interior190 i,#modal .door190 i{display:inline-flex;width:24px;height:24px;flex:none}
+#modal .room190{width:100%;aspect-ratio:288/212;position:relative;overflow:hidden;isolation:isolate;border:2px solid #cf9654;border-radius:10px 10px 4px 4px}
+#modal .room190 .back190{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#modal .interior190 .object190{position:absolute;display:grid;place-items:center;padding:3px;border:1px solid #ffe39a;background:#48262ece;box-shadow:inset 0 0 0 3px #36222a,0 3px 8px #1c0909aa;border-radius:12px;transform:translate(-50%,-50%);min-width:48px;min-height:48px;width:20%;height:27%}
+#modal .interior190 .object190 i{height:100%;width:100%}
+#modal .interior190 .object190:active{transform:translate(-50%,-50%) scale(.95)}
+#modal .interior190 .at0{left:14%;top:34%}
+#modal .interior190 .at1{left:86%;top:31%}
+#modal .interior190 .at2{left:50%;top:83%}
+#modal .interior190 p{margin:0;font:600 15px/1.25 Nunito;color:#f7e6cd}
+#modal .order190,#modal .thanks190,#modal .gifts190{border:1px solid #c68847;background:#2e2028;border-radius:8px;min-height:48px;padding:5px 7px;color:#ffdc8c}
+#modal .order190 span{display:flex;align-items:center}
+#modal .order190 span.found{filter:sepia(.4)}
+#modal .thanks190{background:#1a594c;color:#ecfff1;border-color:#7bbb97}
+#modal .split190{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#modal .split190 button{display:grid;place-items:center;font-size:14px;padding:7px 3px}
+#modal .split190 small{display:flex;gap:4px;align-items:center;color:inherit;font:700 13px Nunito}
+#modal .exit190{background:#203440;color:#f1d299;font:800 14px Nunito;border-radius:8px}
+#modal .residentLog190 summary{padding:12px 0;color:#613b24;font:800 16px Nunito}
+@media (prefers-reduced-motion:no-preference){
+ #modal .interior190:not(.still190) .host190{animation:host190 4s ease-in-out infinite}
+ #modal .interior190:not(.still190) .flame190{animation:flame190 .75s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+}
+@keyframes host190{50%{transform:translateY(2px)}}
+@keyframes flame190{to{transform:scale(.9,1.14) skewX(-4deg)}}
+@media(max-height:520px) and (min-width:460px){
+ #modal .interior190{grid-template-columns:44% 1fr;max-width:none}
+ #modal .interior190 .room190{grid-column:1;grid-row:1/6;align-self:center}
+ #modal .interior190>*:not(.room190){grid-column:2}
+}
+
+#modal .interior190 .split190 button{border:1px solid #ae8847;background:linear-gradient(#295653,#1b3a40);color:#ffecb1;border-radius:9px;min-height:54px}
+#modal .interior190 .split190 strong{font:800 15px/1.15 Nunito;letter-spacing:0;text-transform:none}
+#modal .interior190 .object190:disabled{opacity:1;background:#296250}
+#modal .interior190 .object190 svg,#modal .interior190 .order190 svg{max-height:100%;max-width:100%}

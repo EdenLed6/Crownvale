@@ -64,12 +64,12 @@ const puzzleUI=(()=>{
   const clues=rules.map(([i,rel,k],l)=>{
    const ok=verdicts[l],msg=ok===null?'Pending':ok?'Matched':'Conflict';
    return '<div class="pzRule '+(ok===null?'':ok?'pzMatched':'pzConflict')+'" role="img" aria-label="'+
-    token(i)+' '+rel+(k===null?'':' '+token(k))+'. '+msg+'">'+part(i)+'<b>'+rel+'</b>'+
+    token(i)+' '+rel+(k===null?'':' '+token(k))+'. '+msg+'">'+part(i)+'<b>'+(rel==='just before'?'▣▣ · ':rel==='before'?'▣ › ▣ · ':'')+rel+'</b>'+
     (k===null?'<span class="pzPos">'+(rel==='is last'?'4':'1')+'</span>':part(k))+marked(ok,msg)+'</div>';
   }).join('');
   const slots=names.map((_,i)=>'<span class="'+(i===items.length?'pzActive':i<items.length?'pzSet':'')+'">'+
    (i<items.length?draw(items[i]):i+1)+'</span>').join('');
-  const choices=names.map((name,i)=>btn((sky?'selectSky:':'seal:')+i,draw(i)+name,'pzChoice',
+  const choices=names.map((name,i)=>btn((sky?'selectSky:':'seal:')+i,draw(i)+(sky?token(i):name),'pzChoice',
    sky?name+', '+token(i):name,items.includes(i))).join('');
   const left='<div class="pzGoal">'+(sky?'Read the sky chart':'Match the clues to open the vault')+'</div>'+clues;
   const board='<div class="pzSlots" role="img" aria-label="Left to right. '+(order.join(', ')||'Empty')+'">'+slots+'</div>'+
@@ -120,7 +120,7 @@ const puzzleUI=(()=>{
    return '<span class="pzSum '+(solved?'pzGood':wrong?'pzBad':'')+'" role="img" aria-label="'+lineNames[i]+' '+sum+
     (solved?' complete':wrong?' conflict':' partial')+'">'+(solved?'✓':wrong?'×':'')+sum+'</span>';
   });
-  const grid=s.tiles.map((n,i)=>btn('tile:'+i,n||'·','pzTile '+(fixedTablets[i]?'pzFixed':selected===i?'pzActive':n?'pzSet':''),
+  const grid=s.tiles.map((n,i)=>btn('tile:'+i,n||'·','pzTile '+(selected>=0&&(selected%3===i%3||Math.floor(selected/3)===Math.floor(i/3))?'line15 ':'')+(fixedTablets[i]?'pzFixed':selected===i?'pzActive':n?'pzSet':''),
    'Tablet '+(i+1)+', '+(n||'empty')+(fixedTablets[i]?', fixed':selected===i?', selected':''),!!fixedTablets[i])+
    (i%3===2?sums[(i-2)/3]:'')).join('');
   const digits=Array.from({length:9},(_,i)=>i+1).filter(n=>!fixedTablets.includes(n));
@@ -129,7 +129,7 @@ const puzzleUI=(()=>{
    '</div><div class="pzDiag">↘ '+sums[6]+' <span>Diagonals</span> ↙ '+sums[7]+'</div>';
   const right='<div class="pzDigits">'+digits.map(n=>btn('digit:'+n,n,'pzNum',(available.includes(n)?'Place ':'Placed ')+n,!available.includes(n))).join('')+
    '</div><div class="pzCaption">Gold stays fixed. Tap a loose number to lift it.</div>'+
-   tools('nineHint','nineReset',null,false,'checkNine','Test the square',!!available.length);
+   tools('nineHint','nineReset','undoNine15',nineOwner15!==s||!undoNine15.length,'checkNine','Test the square',!!available.length);
   open('nine','The ninth stone','heart',left,right,'8 + 3 + 4 = 15. The center is 5. Opposite corners total 10.',hint,
    count===8?'All eight lines match':count+' / 8 lines complete',count===8,available.length?'digit:'+available[0]:'checkNine');
  }

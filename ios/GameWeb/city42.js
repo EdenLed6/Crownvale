@@ -207,11 +207,11 @@ function wakePanel42(note='',last=''){
  if(state.journey)return;
  const s=state,c=s.city42||blankCity42(),i=c.treaties.length,story=wakeStories42[i],previous=wakeStories42[i-1],choice=c.treaties.at(-1)-1;
  const gate=storyNeed42(s),solved=story&&c.trail===story.key;
- const standing='<div class="compact42">'+guilds42.map((g,k)=>'<span>'+icon(k?'shield':'map')+g+' '+fleet42(s,k+1)+'</span>').join('')+'</div>';
+ const standing='<small>Influence</small><div class="compact42">'+guilds42.map((g,k)=>'<span>'+icon(k?'shield':'map')+g+' '+fleet42(s,k+1)+'</span>').join('')+'</div>';
  let html=riverWindow42(story||previous,Math.min(4,i))+standing;
  if(last)html+='<div class="paid42" role="status">'+last+'</div>';
  if(!story||gate){
-  if(gate)html+='<h3>'+gate+'</h3>';
+  if(gate)html+='<h3>'+gate+'</h3><small>Eligible wins and caches · '+voyages42(s)+' / '+(i+1)+'</small>';
   if(!story)html+='<h3>'+guilds42[Number(fleet42(s,2)>fleet42(s,1))]+' holds the river</h3>';
   html+=(last?c.treaties.slice(0,-1):c.treaties).map((v,k)=>'<p>✓ '+wakeStories42[k].choices[v-1][1]+'</p>').join('')+cta('close','Done');
  }else if(solved&&!sealed42(c)){
@@ -220,14 +220,14 @@ function wakePanel42(note='',last=''){
   html+='<p>'+story.truth+'</p>'+story.choices.map(([name,effect],index)=>'<button class="cta fate42" data-side="'+(index+1)+'">'+name+'<small>'+effect+'</small><b>'+guilds42[index]+' +1</b></button>').join('')+
   '<small>Permanent · +60 XP · Cheaper trades<br>3 allies boost their cargo</small>';
  }else{
-  html+='<p>'+(previous?previous.next[choice]+' ':'')+story.scene+'</p><h3>'+story.aim+'</h3>'+
-  '<div class="proof42">'+story.clues.map(([pic,name,tip],k)=>{
+  html+='<b>'+story.name+'</b><p>'+(previous?previous.next[choice]+' ':'')+story.scene+'</p><h3>'+story.aim+'</h3>'+
+  '<div class="order15">'+story.clues.map((_,index)=>'<span>'+(index+1)+' '+(c.trail[index]!==undefined?icon(story.clues[+c.trail[index]][0]):'○')+'</span>').join('')+'</div><div class="proof42">'+story.clues.map(([pic,name,tip],k)=>{
    const pos=c.trail.indexOf(k);
    return '<button data-piece="'+k+'" '+(pos>=0?'disabled':'')+'>'+icon(pic)+'<b>'+(pos<0?'':(pos+1)+'. ')+name+'</b><small>'+tip+'</small></button>';
   }).join('')+'</div><div class="note42" role="status">'+(note||'Tap the evidence in sequence')+'</div>'+
   (c.trail?'<button class="cta" data-clear>Reset order</button>':'');
  }
- panel(story?story.name:'The river charter','brassKey','<div class="wake42">'+html+'</div>',false);
+ panel('River Charter · '+Math.min(5,i+1)+' of 5','brassKey','<div class="wake42">'+html+'</div>',false);
  const box=modal.querySelector('.wake42');
  box.onclick=e=>{
   const b=e.target.closest('button');
@@ -262,13 +262,13 @@ function caravan42(s){
 }
 function loadCard42(s,i){
  const c=s.city42||blankCity42(),{p,n,need,local,tier,pair}=loadPlan42(s,i),pending=c.cargo===i,price=pending?p.end:p.start;
- const caption=(pending?'Ship':'Pack')+' '+Object.entries(price).map(([k,n])=>goods42(k,n)).join('');
+ const caption=(pending?'2. Ship':'1. Pack')+' '+Object.entries(price).map(([k,n])=>goods42(k,n)).join('');
  const route=[p.a,p.b].map(t=>'<span class="'+(!lvl(s,t)?'missing42':'')+'">'+structures[t][0]+'</span>').join(' → ');
  const badges=(local?' · District ✓':'')+(tier>=5?' · Tier '+tier:'')+(fleet42(s,p.side)>=3?' · Ally ✓':'')+(pair?' · Pair +'+pair:'');
  return '<div class="cargo42"><div><b>'+icon(p.icon)+p.name+'</b><b>+'+goods42(p.out,n)+'</b></div><small>'+route+'</small>'+
- '<small>'+guilds42[p.side-1]+badges+'</small>'+(!pending&&!need.length?'<small>Ship cost '+Object.entries(p.end).map(([k,n])=>goods42(k,n)).join('')+'</small>':'')+
+ '<small>'+guilds42[p.side-1]+badges+'</small>'+(!pending&&!need.length?'<small>2. Ship · '+Object.entries(p.end).map(([k,n])=>goods42(k,n)).join('')+'</small>':'')+
  (need.length?'<small>Build '+structures[need[0]][0]+'</small>':cta((pending?'ship42:':'pack42:')+i,caption,'primary',!canPay(s,price)||!pending&&voyages42(s)<=c.loads))+
- (pending?cta('refund42:'+i,'Unpack · Full refund',''):'')+'</div>';
+ (pending?'<small>✓ Packed '+Object.entries(p.start).map(([k,n])=>goods42(k,n)).join('')+'</small>'+cta('refund42:'+i,'Unpack · Full refund',''):'')+'</div>';
 }
 function cargoHouse42(s,open=false){
  if(s.chapter<2)return '';
@@ -294,8 +294,8 @@ function portAction42(a){
  save();screen();
  if(op==='charter42'||op==='ship42'||deal)rebuild();
  if(deal)market();else council(true);
- const mark=op==='charter42'?modal.querySelector('[data-do="'+a+'"]')?.closest('.district42'):modal.querySelector(deal?'.stall42,.rest42':'.cargoHouse42');
- if(mark)mark.scrollIntoView({block:op==='charter42'?'center':'nearest'});
+ const mark=op==='refund42'?modal.querySelector('[data-do="pack42:'+i+'"]')?.closest('.cargo42'):op==='charter42'?modal.querySelector('[data-do="'+a+'"]')?.closest('.district42'):modal.querySelector(deal?'.stall42,.rest42':'.cargoHouse42');
+ if(mark)mark.scrollIntoView({block:op==='charter42'||op==='refund42'?'center':'nearest'});
  if(deal||op==='ship42'){
   const reward=deal?'+'+vessel.n+' '+vessel.out:'+'+loadPlan42(state,i).n+' '+cargo42[i].out;
   const target=modal.querySelector(deal?'.stall42,.rest42':'.cargoHouse42 summary');

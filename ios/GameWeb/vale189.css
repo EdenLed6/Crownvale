@@ -1,0 +1,63 @@
+/* Shared mobile controls for quest type and departure intent. */
+#modal .dim189,#modal .departure189>[hidden]{display:none!important}
+#modal .lanes189{display:flex;flex:none;gap:3px;padding:3px;margin:1px 0 6px;max-width:100%;background:#3f2e2120;border-radius:12px}
+#modal .lanes189 button{flex:1;min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;color:#543323;border:1px solid transparent;box-shadow:none;font:800 11px/1.1 Nunito;padding:3px 0;letter-spacing:0;text-transform:none}
+#modal .lanes189 button i{height:21px;width:21px;margin:0}
+#modal .book175 .lanes189 button{color:#ffefd3}
+#modal .lanes189 button[aria-pressed=true],#modal .book175 .lanes189 button[aria-pressed=true]{background:#164b43;border-color:#c99c58;border-radius:9px;color:#fff4cb}
+#modal .case189note{display:flex;gap:8px;align-items:center;margin-block:8px;padding:8px 10px;border:1px solid #b78747;border-radius:10px;background:#ffedbd;color:#543323;font:700 14px/1.2 Nunito}
+#modal .case189note span{flex:1}
+#modal .case189note small{display:block;color:#654327}
+#modal .departure189{display:flex;align-items:stretch}
+#modal .departure189 button{width:100%;flex:1;min-height:48px;margin:0}
+#modal .booked189 .departure189 button{background:linear-gradient(#92612d,#75421e);border:2px solid #ffcf79;color:#fff4d7}
+#modal .worldSheet .road179 summary{font:800 14px/1.2 Nunito}
+#modal .worldSheet .road179[open] summary{color:#ffda92}
+#modal .worldSheet .road179[open] p{font:700 14px/1.27 Nunito;margin:4px 0}
+@media(max-height:395px){#modal .lanes189 button{min-height:44px}#modal .lanes189{margin:0;padding:0}#modal .cvChart .book175{max-height:96%}}
+
+/* The same enamel and brass finish groups the controls around the play field. */
+#hud .headStock,#hud .nav.dock189,#modal .cvChart>header,#modal .cvChart .atlasTools{
+ background:linear-gradient(105deg,#17353b,#11242e 72%,#203c40);border-color:#e0b265;box-shadow:inset 0 1px 0 #ffe8a729,inset 0 -3px 0 #07161b55,0 2px 6px #120e1780}
+#hud .nav.dock189{border-radius:17px 17px 10px 10px}
+#hud .nav.dock189>button:not(.hero){background-color:transparent;color:#fce6c3;border-radius:11px}
+#hud .nav.dock189>button.hero i{background:radial-gradient(circle at 40% 20%,#407765,#154442 70%);box-shadow:inset 0 0 0 2px #102327,0 3px 5px #10111391}
+#hud .cityServices button{background:linear-gradient(145deg,#2a4d4e,#112930 86%);color:#ffebc5;border:1px solid #dfb365;border-radius:12px;box-shadow:inset 0 -3px 0 #0d2328aa,0 3px 6px #23160942}
+#hud .cityServices .jobsToggle16:not(.guide17){background:linear-gradient(145deg,#754629,#472819 86%)}
+#hud .headStock .resources{background:transparent}
+#hud .tools .round,#hud .settings.round{background:linear-gradient(135deg,#284b4b,#0d202b);border-color:#ecc478;box-shadow:inset 0 0 0 2px #13242a,0 2px 5px #15191560}
+#hud .quest.frame{border-left:4px solid #f8c16a;background:linear-gradient(110deg,#193841f5,#0c222be8);box-shadow:0 3px 5px #1223294d}
+#hud .quest.frame.ready{border-left-color:#96e5b7}
+#hud .quest.frame .tracking{color:#f2ce85}
+#modal .cvChart>footer{background:#102832}
+#modal .cvChart .atlasScale,#modal .cvChart .atlasTask{background:#102832;color:#ffebbe}
+#modal .cvChart .worldSheet{border-radius:17px 17px 10px 10px;background:linear-gradient(155deg,#213942 0,#10232f 56%,#0e1c25);box-shadow:inset 0 0 0 3px #07171b69,0 6px 26px #19142090}
+#modal .cvChart .worldHead{border-bottom:1px solid #ddb56e69}
+#modal .cvChart .worldHead h2{color:#ffe2a8}
+#modal .book175 .questRows175>:is(div,button){background:#0c1922b0;border-color:#c5ab7455;border-left:3px solid var(--accent,#bd955c)}
+#modal .book175 .questRows175 .pick179{border-left-color:#62a997}
+#modal .book175 .take179{background:linear-gradient(#286858,#155048);font:800 13px/1.18 Nunito;text-shadow:none}
+#modal .book175 .questRows175 button:active{background:#285352}
+#modal .lanes189 button,#modal .lanes189 span{text-shadow:none}
+#modal .lanes189 button:not([aria-pressed=true]){border-color:#aa895541}
+#modal .journalPage .folio .scene189{display:block;overflow:hidden!important;clip-path:inset(0 round 6px);pointer-events:none;width:100%;height:clamp(68px,12vh,123px);border-radius:6px;border:1px solid #d2a75e;box-sizing:border-box;margin-bottom:6px}
+#modal .journalPage .folio .pin41{align-self:stretch;flex:0 0 52px;min-width:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border-color:#ac8154;border-radius:10px;padding-inline:1px;font:800 12px/1 Nunito;color:#633d20;background:#e8c99077}
+#modal .journalPage .folio .pin41 span{display:grid;place-items:center;border:1px solid #a8743e;border-radius:50%;width:23px;height:23px;line-height:1;font:900 17px/1 Nunito}
+#modal .journalPage .folio .pin41[aria-pressed=true]{background:#1e5546;color:#fff1c7}
+#modal .journalPage .folio .pin41:disabled{opacity:.68}
+#modal .journalPage .trackChoice:not([aria-pressed=true]){border-color:#ac8154;background:linear-gradient(115deg,#fff5d4a0,#ffefc370);border-radius:10px}
+#modal .journalPage .folio .trackChoice:not([aria-pressed=true])>b{background:#664125;color:#fff3d5;border:0;border-radius:6px;padding:4px 8px}
+#modal .journalPage .folio .questPay11{color:#315d46}
+#modal .journalPage .folio [aria-pressed=true] .questPay11{color:#d3f6ae}
+#modal .journalPage .folio .trackChoice .category161{font-size:11px;letter-spacing:.55px;text-transform:uppercase}
+#modal .work16 .crew17>summary,#modal .work16 .supply174>summary{background:linear-gradient(100deg,#224448,#1a333a)}
+#modal .work16 .crew17>summary{min-height:46px}
+#modal .work16 .crew17 button{min-height:44px}
+@media(max-width:355px){#modal .book175 .lanes189 button{font-size:10px}}
+@media(max-height:480px){#modal .cvChart .book175{gap:3px;padding:6px}#modal .cvChart .book175 .worldHead{margin-block:0}#modal .cvChart .book175 .lanes189 button{flex-direction:row}#modal .cvChart .book175 .lanes189 button i{width:16px;height:16px}}
+@media(prefers-reduced-motion:no-preference){html:not(.still6) #modal .booked189 .departure189 button:not([hidden]){animation:choose189 .19s ease-out}}
+@keyframes choose189{from{transform:translateY(4px);opacity:.65}to{transform:translateY(0);opacity:1}}
+
+#modal .report1810{display:grid;gap:6px;padding:9px;border:1px solid #b59460;border-radius:10px;margin:6px 0;min-width:0}
+#modal .report1810 textarea{background:#172e32;color:#ffefcd;font:14px/1.4 Nunito;padding:6px;border-radius:6px;width:100%;box-sizing:border-box;min-width:0}
+#modal .report1810 button{min-height:46px}

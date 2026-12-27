@@ -1,0 +1,4 @@
+Candidate B Android installed digest 9dfb47832eedc99280295da0b6cdaa6e10d75abbb6f8cbaac1a49feff90eaa64
+Final Android installed digest c272771b76b1b0a9f26cffc3cb20e4385204629d189fa8c32199ff19c1477104
+Device CV190 API 36
+Matching crash buffer lines 0

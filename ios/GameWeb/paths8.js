@@ -59,10 +59,10 @@ function pathsView8(s,i){
  const freight=p.freight%3;
  return '<div class="pathTabs8">'+guilds8.map(tab).join('')+'</div><div class="bar8"><strong>'+g[1]+' · Rank '+rank+'/12</strong><b>'+(next?(next-p.points[i])+' marks left':'Master')+'</b></div>'+
  meter(next?p.points[i]-thresholds8[rank]:1,next?next-thresholds8[rank]:1)+
- '<small>'+g[2]+(i===0?' · Outer ward +2':i>=2?' · New in last 5 +2':'')+'</small>'+
- '<button data-take8 aria-pressed="'+(p.active===i)+'" '+(p.active===i?'disabled':'')+'>'+(p.active===i?'✓ Active':'Use bonus')+' · '+g[3]+' +'+bonus+(i===2?'%':'')+'</button>'+
+ '<small>'+g[2]+(i===0?' · Outer ward +2':i>=2?' · New route +2 <span aria-label="Last five routes">'+Array.from({length:5},(_,n)=>p.recent[n]?'●':'○').join(' ')+'</span>':'')+'</small>'+
+ '<button data-take8 aria-pressed="'+(p.active===i)+'" '+(p.active===i?'disabled':'')+'>'+(p.active===i?'✓ Active':'Activate free')+' · '+g[3]+' +'+bonus+(i===2?'%':'')+'</button>'+
  '<small>Switch freely · Rank up +30 XP '+glyph('ink')+'1</small>'+
- (i===1?'<button data-ship8="'+freight+'" '+(!lvl(s,'market')||!p.ready||s[goods[freight]]<20?'disabled':'')+'>'+(!lvl(s,'market')?'Build a Bazaar':!p.ready?'Restock · Build, upgrade or win':'Ship '+icon(goods[freight])+'20 → '+icon('gold')+(8+pathBoon8(s,1)))+'</button>':'');
+ (i===1?'<button data-ship8="'+freight+'" '+(!lvl(s,'market')||!p.ready||s[goods[freight]]<20?'disabled':'')+'>'+(!lvl(s,'market')?'Build a Bazaar':!p.ready?'✓ Sold · Restock on build, upgrade or win':'Sell now · '+icon(goods[freight])+'20 → '+icon('gold')+(8+pathBoon8(s,1))+' · +'+Math.min(4,750-p.points[1])+' marks')+'</button>':'');
 }
 function mountPaths8(parent){
  const box=document.createElement('details');box.className='paths8';
@@ -97,13 +97,13 @@ const diaryLabels8=['Repetitive','Steady','One more'];
 function diary8(s){
  const h=Math.floor((s.activeMs||0)/3600000),next=[2,10,40,100,200,320].find(n=>n>h);
  const notes=s.paths8?.notes||[],last=notes.at(-1);
- return '<details class="diary8"><summary>'+icon('quest')+' Play diary · '+h+'h'+(next?' / '+next+'h':'')+'</summary><section><small>How did this session feel? · Saved offline</small><div>'+diaryLabels8.map((v,i)=>'<button data-note8="'+i+'">'+v+'</button>').join('')+'</div><output aria-live="polite">'+(last?'Saved · '+diaryLabels8[last[1]]:'')+'</output>'+notes.slice(-6).reverse().map(([m,v,i])=>'<small>'+Math.floor(m/60)+'h '+m%60+'m · '+(guilds8[i]?.[1]||'Free')+' · '+diaryLabels8[v]+'</small>').join('')+'</section></details>';
+ return '<details class="diary8"><summary>'+icon('quest')+' Play diary · '+h+'h played'+'</summary><section><small>How did this session feel? · Saved offline</small><div>'+diaryLabels8.map((v,i)=>'<button data-note8="'+i+'">'+v+'</button>').join('')+'</div><output aria-live="polite">'+(last?'Saved · '+diaryLabels8[last[1]]:'')+'</output>'+(typeof reflection190==='function'?reflection190(s):'')+notes.slice(-6).reverse().map(([m,v,i])=>'<small>'+Math.floor(m/60)+'h '+m%60+'m · '+(guilds8[i]?.[1]||'Free')+' · '+diaryLabels8[v]+'</small>').join('')+'</section></details>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-note8]'),box=b?.closest('.diary8');
  if(!box?.open||!modal.contains(box)||state.journey)return;
  const p=state.paths8??=newPaths8(),m=Math.floor((state.activeMs||0)/60000);
  if(p.notes.at(-1)?.[0]===m)p.notes.pop();
- p.notes.push([m,+b.dataset.note8,p.active]);p.notes=p.notes.slice(-48);save();
+ p.notes.push([m,+b.dataset.note8,p.active]);p.notes=p.notes.slice(-48);if(typeof reflect190==='function')reflect190(state,+b.dataset.note8);save();
  box.outerHTML=diary8(state);modal.querySelector('.diary8').open=true;
 });

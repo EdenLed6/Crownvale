@@ -207,11 +207,11 @@ function riverRule7(id,fork){
    while(n<road.length&&v[n]===pieces[n])n++;
    return n;
   };
-  return {...base,start:initial,hint:'Turn the pipes · join the blue intake to the gold outlet',
+  return {...base,start:initial,hint:'Turn the pipes · join the blue intake to the gold outlet',read:v=>'Water flow · '+wet(v)+'/'+road.length,
    step:(v,k)=>{const n=road.indexOf(k);if(n<0)return;return v.map((x,t)=>t===n?rotatePipe7(x):x)},
    done:v=>wet(v)===road.length,
    tiles:v=>grid(v,k=>{const n=road.indexOf(k);if(n<0)return card('stone');
-    const state=k===goal?'gold':k===start||n<wet(v)?'blue':'dark';
+    const state=k===goal?'gold':n<wet(v)?'blue wet15':k===start?'blue':'dark';
     return card(state,'pipe'+v[n],(k===start?'Intake ':k===goal?'Outlet ':'Pipe ')+directions7.filter((_,d)=>v[n]&(1<<d)).join(' '));
    })};
  }
@@ -509,7 +509,7 @@ function bindRiver7(){
  function draw(receipt=false){
   const a=state.mysteries7||riverBlank7();
   const known=a.answers.filter(Boolean).length;
-  root.innerHTML='<summary>'+icon('map')+'<span>The stolen river<small>Investigations · '+known+'/24'+(known?' · Letters '+(a.bonds8?.choices.filter(Boolean).length||0)+'/18':'')+'</small></span></summary>'+
+  root.innerHTML='<summary>'+icon('codex')+'<span>River investigations<small>Evidence · '+known+'/24'+(known?' · Letters '+(a.bonds8?.choices.filter(Boolean).length||0)+'/18':'')+'</small></span></summary>'+
    (root.open?'<section>'+(a.bonds8?.open>=0?bondCurrent8(a):a.open>=0?riverCurrent7(state,a):riverList7(state,a,selected,receipt))+'</section>':'');
  }
  draw();

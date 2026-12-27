@@ -2,9 +2,9 @@
 // The same orthographic world, marker coordinates and road curves serve inspection and transit.
 const atlas23={mode:'',view:null,scale:1,offset:[0,0],tier:1,selection:null,drag:new Map()};
 const atlasRealms=[
- ['zone:2','Frostmere',2],['zone:3','Cinder Gate',3],['zone:0','Briarwood',0],['zone:1','Amber Pass',4],['outdoors','Wild lands',6],['cityMap','Crownvale',12]
+ ['zone:2','Frostmere Fort',2],['zone:3','Cinder Gate',3],['zone:0','Briarwood',0],['zone:1','Amber Pass',4],['outdoors','Wild lands',6],['cityMap','Crownvale',12]
 ];
-const atlasWild=['peaks','frost','ember','wood','veil','thorn','coast','marsh','hollow','isles','dunes','ash'].map((k,i)=>['wild:'+k,['Peaks','Frostmere','Emberfall','Gloamwood','Veiled Crown','Thornwild','Windward','Marsh','Hollow','Isles','Saffron','Dominion'][i],[2,2,3,0,19,16,6,5,11,15,4,17][i]]);
+const atlasWild=['peaks','frost','ember','wood','veil','thorn','coast','marsh','hollow','isles','dunes','ash'].map((k,i)=>['wild:'+k,['Peaks','Frostmere Wilds','Emberfall','Gloamwood','Veiled Crown','Thornwild','Windward','Marsh','Hollow','Isles','Saffron','Dominion'][i],[2,2,3,0,19,16,6,5,11,15,4,17][i]]);
 function atlasPlaces(mode){
  if(mode==='royal')return atlasRealms;
  if(mode==='wild')return atlasWild;
@@ -27,14 +27,14 @@ function atlasPin(entry,id){
  const hunt=wild&&wildKeys.includes(n)&&state.explorations?.[n];
  const risk=info?'<span class="cvRisk">'+Array.from({length:5},(_,i)=>'<b class="'+(i<info.risk?'hot':'')+'"></b>').join('')+'</span>':'';
  const badge=locked?'Ch. '+gate:info?info.seconds+'s '+risk:key==='outdoors'?'12 lands':'City map';
- const mark=state.lostPacks?.[key]?'<span class="roamOffer lostMarker">'+icon('bag')+'</span>':hunt?'<span class="roamOffer">'+pawIcon()+'</span>':info?.known?'<em>✓</em>':'';
+ const mark=state.lostPacks?.[key]?'<span class="roamOffer lostMarker">'+icon('bag')+'</span>':hunt?'<span class="roamOffer">'+pawIcon()+'</span>':info?.known?'<em aria-label="Charted">⌖</em>':'';
  const aria=(info?.name||label)+(state.lostPacks?.[key]?', dropped supplies':'')+(locked?', finish chapter '+gate:info?', '+info.seconds+' seconds, danger '+info.risk+' of 5':'');
- return '<button type="button" data-do="'+op+'" class="cvPin'+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'disabled':'')+'><span class="cvRibbon"><span>'+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
+ return '<button type="button" data-do="'+op+'" class="cvPin'+(kind==='land'&&info.risk===1?' calm15':'')+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'data-gate15="'+gate+'"':'')+'><span class="cvRibbon"><span>'+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
 }
-function worldAtlas(mode='royal'){
+function worldAtlas(mode='royal',filter='active',focus=''){
  const a=atlas23;a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=1;a.offset=[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
- const nav=[['travel','crown','Realm','Steel'],['outdoors','map','Wild lands','Keepsakes'],['expeditions','sword','Frontiers','Ore + insight']];
+ const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
  const tools=[['tales','quest','Tales','Clues'],['sagas','crown','Sagas','Story'],['oaths','shield','Oaths','Elite'],['steel','steel','Rewards','Guide'],['sagaCrew','helm','Saga party','Allies'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
@@ -43,8 +43,8 @@ function worldAtlas(mode='royal'){
  modal.hidden=false;modal.innerHTML='<section role="dialog" aria-label="World map" class="card cvChart cvChartCard">'+
   '<header><div class="atlasTabs">'+controls(nav)+'</div>'+btn('find11',icon('search')+'Find','find11','Find a trip by reward')+btn('close',icon('citadel')+'City','atlasExit','Return to city')+'</header>'+
   '<div class="cvTerrain">'+places.map(atlasPin).join('')+'</div>'+
-  '<footer><div class="atlasTask'+(traceMode?' case9':'')+'">'+legend+'</div><div class="atlasScale">'+btn('atlasOut','-','','Zoom out')+btn('atlasCenter','⌖','','Center map')+btn('atlasIn','+','','Zoom in')+'</div>'+
-  (royal?'<div class="atlasTools">'+controls(tools)+'</div>':'<small>Walk · Risk &nbsp; '+places.filter(p=>routeInfo(p[0]).known).length+'/'+places.length+' charted</small>')+'</footer></section>';
+  '<footer><button type="button" data-do="quests175" class="atlasTask'+(traceMode?' case9':'')+'">'+legend+'</button><div class="atlasScale">'+btn('atlasOut','-','','Zoom out')+btn('atlasCenter','<span class="north15">⌖</span>','','Center map on home')+btn('atlasIn','+','','Zoom in')+'</div>'+
+  '<div class="atlasTools">'+controls(tools)+'</div></footer></section>';
  const mark=(button,cls)=>{
   if(!button||button.classList.contains(cls))return;
   button.classList.add(cls);
@@ -52,7 +52,7 @@ function worldAtlas(mode='royal'){
  };
  markProjects10(state,mode,places);
  if(typeof echoMap43==='function')echoMap43(state,places,mark);
- for(const g of tracked){
+ if(filter==='active')for(const g of tracked){
   const areas=g.areas||[],section=g.tool?'royal':atlasMode(areas[0]||'');
   const op=mode===section?g.tool:({royal:'travel',wild:'outdoors',lands:'expeditions'})[section];
   if(op)mark(modal.querySelector('[data-do="'+op+'"]'),'questRoute');
@@ -67,8 +67,13 @@ function worldAtlas(mode='royal'){
    if(pin){pin.classList.add('casePin9');pin.setAttribute('aria-label',pin.getAttribute('aria-label')+(i===state.trace9.focus?', case followed':', courier destination'))}
   }
  }
- stampDestinations14(state,places,tracked);
+ if(filter==='active')stampDestinations14(state,places,tracked);
+ const quests=mapGuides161(state);
+ if(filter==='active')stampQuestMap161(state,places,quests);
+ if(typeof stampRoads179==='function')stampRoads179(state,places);
+ paintMap175(state,places,quests,filter,focus);
  const field=modal.querySelector('.cvTerrain');
+ field.classList.toggle('lands15',mode==='lands');
  function magnify(factor,origin,target=origin){
   const scale=clamp(a.scale*factor,1,3.8),r=field.getBoundingClientRect(),center=[r.left+r.width/2,r.top+r.height/2];
   a.offset=a.offset.map((d,k)=>target[k]-center[k]-(origin[k]-center[k]-d)*scale/a.scale);
@@ -102,49 +107,84 @@ function outdoorAtlas(){worldAtlas('wild')}
 function dismissWorldSheet(){if(dismissFinder11())return;modal.querySelector('.worldSheet')?.remove();atlas23.selection=null}
 function atlasPreview(key){
  const a=atlas23,t=routeInfo(key),[kind,n]=key.split(':'),land=kind==='land',wild=kind==='wild',i=Number(n);
- if(a.selection!==key){a.tier=land&&a.find11?.filter==='best'&&typeof suggestedTier13==='function'?suggestedTier13(state,i,t.risk):t.risk;a.under43=false}
+ if(a.selection!==key){a.tier=land&&a.find11?.filter==='best'&&typeof suggestedTier13==='function'?suggestedTier13(state,i,t.risk):t.risk;a.under43=false;
+  const picked=a.rows175?.find(g=>g.key===a.focus175&&g.areas.includes(key));
+  if(land&&picked?.minRisk&&!a.find11)a.tier=picked.minRisk;
+ }
  a.selection=key;
 
+ const locked=modal.querySelector('.cvPin[data-index="'+atlasPlaces(a.mode).findIndex(e=>e[0]===key)+'"]')?.dataset.gate15;
+ if(locked){
+  const parent=modal.querySelector('.cvChart');
+  parent.querySelector('.worldSheet')?.remove();
+  parent.insertAdjacentHTML('beforeend','<section class="worldSheet frame lock15"><div class="worldHead">'+glyph('lock')+'<h2>'+t.name+(wild?' · Wilds':' · Dungeon')+'</h2>'+btn('dismissWorld','×','round','Dismiss')+'</div><div class="atlasScroll91"><h3>Finish royal chapter '+locked+'</h3><p>✓ '+state.chapter+' completed · '+(locked-state.chapter)+' remaining</p></div></section>');
+  return;
+ }
  const extra=wild&&wildKeys.includes(n)&&state.explorations?.[n];
  const g=tripSpec11(state,key,a.tier,a.under43);
 
- const tier=land?'<div class="riskLevels" role="group" aria-label="Choose danger">'+[1,2,3,4,5].map(r=>riskChoice14(r,r===a.tier)).join('')+'</div>':'';
- const hunt=extra?'<button id="roamHunt" data-do="trackHunt:'+n+'" class="cta">'+pawIcon()+' '+quarryNames[n][(state.explorations[n]-1)%3]+' · +3 steel</button>':'';
+ const tier=land?dangerSheet15(state,i,a.tier,!!a.under43):'';
+ const hunt=extra?'<button id="roamHunt" data-do="trackHunt:'+n+'" class="cta">'+pawIcon()+' '+quarryNames[n][(state.explorations[n]-1)%3]+' · +3 Starsteel</button>':'';
  const destination=land?{expanse:i,under43:a.under43,tier:a.tier}:wild?{wild:n}:{id:i};
- const matches=matchingGoals41(state,destination);
  const surface=land&&!a.under43,bookmarked=surface&&(state.trace9?.focus===i||state.trace9?.relay===i);
- const tracked=matches.length?'<div class="atlasMatch">✦ Tracked · '+matches.map(g=>escapeVale(g.title+' '+g.progress)).join(' · ')+orderPay14(matches)+'</div>':bookmarked?'':journeyMark(state,{...destination,under43:land&&a.under43});
- const forecasts=(land?cargo14(state,destination):'')+(land&&typeof relicPromise42==='function'?relicPromise42(i):'')+
+ const trophy=land&&typeof relicPromise42==='function'?relicPromise42(i):'';
+ const offers=
   (surface&&typeof localOffer9==='function'?localOffer9(i):'')+
-  (surface&&typeof seasonPreview5==='function'?seasonPreview5(state,i):'')+
+
   (surface&&typeof dominionPreview7==='function'?dominionPreview7(state,i):'');
+ const season=surface&&typeof seasonPreview5==='function'?seasonPreview5(state,i):'';
  const story=surface&&typeof talePreview11==='function'?talePreview11(state,i):'';
- const extraInfo=forecasts?'<details class="atlasExtra91"><summary>'+icon('gem')+'Loot & conditions</summary>'+forecasts+'</details>':'';
+ const extraInfo=(offers?'<details class="offers15"><summary>'+icon('quest')+'Optional jobs</summary>'+offers+'</details>':'')+
+  (trophy||season?'<details class="atlasExtra91"><summary>'+icon('gem')+(season?'Relic & season':'Relic')+'</summary>'+trophy+season+'</details>':'');
  const lead=surface&&typeof traceBanner9==='function'?traceBanner9(state,i):'';
  const routes=land&&typeof routeChoice43==='function'?routeChoice43(state,i,a):'';
- const stakes=stakes14(state,destination),warning=stakes.some(r=>!r.eligible),alongside=stakes.some(r=>r.eligible);
- const notice=alongside&&!matches.length&&guides41(state).some(q=>q.key==='pale')?'<span class="apart14">Pale King · Separate hunt</span>':'';
- const brief=goalRows14(state,stakes);
- const body='<div class="worldHead">'+(a.find11?.reading?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>'+t.name+'</h2>'+'<span class="routeTag">Risk '+(land?a.tier:t.risk)+'/5</span>'+btn(a.find11?.reading?'exitFind11':'dismissWorld','×','round','Dismiss')+'</div>'+
-  '<div class="atlasScroll91">'+brief+(warning?tier:'')+tripFacts11(state,g,notice+tracked,alongside)+packPreview(key)+
-  (warning?'':tier)+routes+lampCard11(state,destination)+(surface?optional11(state,i,lead,story):'')+extraInfo+'</div>'+
-  '<div class="split">'+hunt+cta(land?'venture':key,icon('map')+(extra?'Explore':!land&&!wild&&i===0&&guides41(state).some(x=>x.key==='pale')?'Pack Leader':'Travel')+' · '+t.seconds+'s')+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
+ const stakes=stakes14(state,destination),alongside=stakes.some(r=>r.eligible);
+ const clues=land&&typeof leads189==='function'?leads189(state,key).map(f=>test189(state,f).risk):[];
+ const blocked=clues.filter(tier=>a.under43||tier>a.tier);
+ const warning=stakes.some(r=>!r.eligible)||blocked.length>0;
+ const data=mapGuides161(state);
+ const paired=key==='zone:0'&&state.chapter>=2&&(data.accepted.some(q=>q.key==='pale')||a.rows175?.some(q=>q.key==='pale'&&q.kind==='offer'));
+ const shown=a.rows175?.find(g=>g.key===a.focus175);
+ const leadWolf=paired&&(shown?.key==='pale'||data.tracked[0].key==='pale'&&!shown?.areas.includes('zone:0'));
+ const wolfCard=paired?wolfChoice17(state,data.tracked[0].key==='pale',!data.tracked.some(q=>q.key==='pale')):'';
+ const questList=tripQuests161(state,key,destination,data,bookmarked||alongside)+(typeof talePreview189==='function'?talePreview189(state,key):'')+(typeof citizenPreview190==='function'?citizenPreview190(state,key):'');
+ const departure=paired?'':cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':'Prepare trip')+' · '+t.seconds+'s');
+ const wolf=paired?cta('wolf11',icon('wolf')+'Pale King',leadWolf?'primary':'alt17'):'';
+ const pack=paired?cta(key,icon('brassKey')+'Pack Leader',leadWolf?'alt17':'primary'):'';
+ const buttons=paired?(leadWolf?wolf+pack:pack+wolf):hunt+departure;
+ const brief=(bookmarked?lead:'')+goalRows14(state,stakes)+correctRisk179(a.under43?stakes:[...stakes,...blocked.map(n=>({reason:'Risk '+n+'+ required'}))]);
+ const bonus=surface&&a.find11?.filter!=='tale'?'<small class="conditional15">'+badge15('pennant')+(state.tales11?.[i]?'Service · '+benefit11(state.tales11[i],i):'Optional · Pennant +30 XP')+'</small>':'';
+ const body='<div class="worldHead">'+(a.find11?.reading?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>'+t.name+'</h2>'+'<span class="routeTag">Walk '+t.seconds+'s · '+(land?'Danger '+a.tier:'Road '+t.risk)+'/5</span>'+btn(a.find11?.reading?'exitFind11':'dismissWorld','×','round','Dismiss')+'</div>'+
+  '<div class="atlasScroll91">'+(leadWolf?wolfCard:'')+questList+(leadWolf?'<details class="other17"'+(warning?' open':'')+'><summary>Pack Leader · Dungeon details</summary>':'')+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+(surface&&typeof roadOffer179==='function'?roadOffer179(state,i,a.tier):'')+source174(state,key)+packPreview(key)+
+  (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+(leadWolf?'</details>':'')+(paired&&!leadWolf?wolfCard:'')+'</div>'+
+  '<div class="split'+(paired?' pair17':'')+'">'+buttons+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
  const parent=modal.querySelector('.cvChart');
  if(!parent)return;
  const prior=parent.querySelector('.worldSheet'),same=prior?.dataset.destination===key;
+ const charterOpen=!!(same&&prior.querySelector('details.road179[open]'));
  const scroll=same?prior.querySelector('.atlasScroll91').scrollTop:0;
  const open=same&&prior.querySelector('.atlasExtra91')?.open;
  prior?.remove();
  parent.insertAdjacentHTML('beforeend','<section class="worldSheet frame" data-destination="'+key+'">'+body+'</section>');
+ if(typeof itinerary190==='function')itinerary190(parent,g,destination);
+ if(surface&&typeof departChoice189==='function')departChoice189(parent,charterOpen);
+ if(!land)parent.querySelector('.atlasFacts.pay11').insertAdjacentHTML('afterend',lootPreview161(state,destination));
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
 }
 function worldAction(op,arg,i,input){
  if(state.journey)return false;
+ if(op==='previewTrial15'){trialPreview15(i);return true}
  const a=atlas23;
+ const chart=modal.querySelector('.cvChart');
+ if(chart&&mapAction175(op,arg))return true;
+ if(chart&&['travel','outdoors','expeditions'].includes(op)){
+  worldAtlas(({travel:'royal',outdoors:'wild',expeditions:'lands'})[op],a.filter175,a.focus175);return true;
+ }
  if(op==='expeditions'){worldAtlas('lands');return true}
- if(!modal.querySelector('.cvChart'))return false;
+ if(!chart)return false;
+ if(op==='backHunts17'&&modal.querySelector('.wolfSheet11')){atlasPreview('zone:0');return true}
  if(op==='wolf11'){wolfPreview11();return true}
  if(op==='find11'||op==='purpose11'){finder11(arg||'best',true);return true}
  if(op==='see11'){openPick11(input.slice(6));return true}
@@ -176,19 +216,21 @@ function worldAction(op,arg,i,input){
 
 
 // Each baked triangle already has a face normal. Reuse it even on subpixel faces.
+const travelFrustum174=new T.Frustum(),travelClip174=new T.Matrix4();
 const chartMaterial=new T.MeshLambertMaterial({vertexColors:true});
 function atlasChunks(land,royal){
- // The six-pin map fits one batch. Splitting it saves few triangles on the short ride.
- const cells=new Map();
+ // Keep the six-stop chart in one draw. Cull local cells on larger routes.
+ const cells=new Map(),stride=8;
  if(royal)cells.set('royal',land);
- else for(const part of [...land.children]){
-  const key=Math.floor(part.position.x/9)+':'+Math.floor(part.position.z/9);
+ else for(const part of land.children){
+  const key=Math.floor(part.position.x/stride)+':'+Math.floor(part.position.z/stride);
   if(!cells.has(key))cells.set(key,new T.Group());
-  cells.get(key).add(part);
+  cells.get(key).children.push(part);
  }
  return Array.from(cells.values(),cell=>{
   const chunk=bake(cell,false);
   chunk.material=chartMaterial;
+  chunk.geometry.computeBoundingBox();
   chunk.geometry.computeBoundingSphere();
   return chunk;
  });
@@ -528,17 +570,30 @@ function drawAtlas(t){
  }else{
   const field=modal.querySelector('.cvTerrain');if(!field)return;
   const rect=field.getBoundingClientRect(),W=rect.width,H=rect.height;
-  const sx=Math.max(W,v.points.length===20?(wide?500:320):W)*a.scale,sy=Math.max(H,v.points.length===20?(wide?220:370):H)*a.scale;
+  const sx=Math.max(W,v.points.length===20?(wide?500:320):W)*a.scale,sy=Math.max(H,v.points.length===20?(wide?220:276):H)*a.scale;
   const vx=(sx-W)/2,vy=(sy-H)/2;
   a.offset[0]=clamp(a.offset[0],-vx,vx);a.offset[1]=clamp(a.offset[1],-vy,vy);
   w=width*innerWidth/sx;h=height*angle*innerHeight/sy;
   x=-width*a.offset[0]/sx;z=-height*(rect.top+H/2-innerHeight/2+a.offset[1])/sy;
-  for(const el of field.querySelectorAll('.cvPin,.atlasCompass')){
-   const p=v.points[+el.dataset.index],left=W/2+p.x*sx/width+a.offset[0],top=H/2+(p.z+Math.min(1.8,Math.max(0,6.25-22*height/sy)))*sy/height+a.offset[1];
+  const paperMode=/Android/.test(navigator.userAgent);
+  const frame=paperMode?[W,H,sx,sy,...a.offset].join('/') : '';
+  if(paperMode&&field.frame179===frame&&v.ground.material.map.image.parentElement===field)return;
+  const bearing=modal.querySelector('.north15');
+  const dx=city.x*sx/width+a.offset[0],dz=city.z*sy/height+a.offset[1];
+  if(bearing){
+   const arrow=a.scale>1?['→','↘','↓','↙','←','↖','↑','↗'][(8+Math.round(Math.atan2(dz,dx)*4/Math.PI))%8]:'⌖';
+   if(bearing.textContent!==arrow)bearing.textContent=arrow;
+  }
+  if(field.classList.contains('overview15')!==(a.scale<1.2))field.classList.toggle('overview15',a.scale<1.2);
+  for(const el of field.querySelectorAll('.cvPin,.hamlet179')){
+   const seat=seats179[wide?1:0][el.dataset.site179];
+   const p=seat?{x:(seat[0]-.5)*width,z:(seat[1]-.5)*height}:v.points[+el.dataset.index],left=W/2+p.x*sx/width+a.offset[0],top=H/2+(p.z+Math.min(1.8,Math.max(0,6.25-22*height/sy)))*sy/height+a.offset[1];
    el.style.left=left+'px';el.style.top=top+'px';
   }
+  if(fitCaption175(field,W,H))return drawAtlas(t);
   // Inspection uses the same ink and scene coordinates without a WebGL upload on mobile.
   if(/Android/.test(navigator.userAgent)){
+   field.frame179=frame;
    const paper=v.ground.material.map.image;
    if(paper.parentElement!==field){
     field.querySelector('.atlasPaper7')?.remove();
@@ -553,10 +608,17 @@ function drawAtlas(t){
   pennant.position.set(city.x,0,city.z);
  }
  man.visible=halo.visible=pennant.visible=!!travel;
- for(const chunk of v.chunks)chunk.visible=!!travel;
+
  pennant.rotation.y=.18+.12*Math.sin(t*3);
  Object.assign(c,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});
  c.position.set(x,100*angle,z+100*Math.sqrt(1-angle*angle));c.lookAt(x,0,z);c.updateProjectionMatrix();
+ // The chart is untransformed and has no shadow casters. A sphere around
+ // a long bridge can intersect the view even when the bridge is offscreen.
+ if(travel){
+  c.updateMatrixWorld();
+  travelFrustum174.setFromProjectionMatrix(travelClip174.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
+ }
+ for(const chunk of v.chunks)chunk.visible=!!travel&&travelFrustum174.intersectsBox(chunk.geometry.boundingBox);
  renderer.render(root,c);
 }
 

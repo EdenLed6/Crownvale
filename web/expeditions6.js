@@ -110,7 +110,7 @@ function dive6(s,j,n){
  if(j.formation7)clearVolley7(j.formation7);
  delete j.battle5;
  Object.assign(j,fieldPoint(d.sites[where]));j.walk=false;
- for(const q of j.nodes)if(q.beast){q.wind=0;delete q.beast.form43}
+ for(const q of j.nodes)if(q.beast){q.wind=0;delete q.beast.form43;delete q.beast.pulse190;delete q.beast.reply190}
  surveyDeep6(j);return true;
 }
 function surface6(s,j,back=false){

@@ -96,7 +96,7 @@ function bestiaryValid(n){
  const b=n.beast;
  let base;
  try{base=bestiaryFoe(b.region,b.variant,b.tier,b.homeX,b.homeZ,b.boss)}catch(e){if(e instanceof RangeError)return false;throw e}
- return ['heroName','t','max','damage','elite','deadXP'].every(k=>base[k]===n[k])&&b.mutation===base.beast.mutation&&
+ return (typeof validPulse190!=='function'||validPulse190(n))&&['heroName','t','max','damage','elite','deadXP'].every(k=>base[k]===n[k])&&b.mutation===base.beast.mutation&&
   [n.x,n.z,b.homeX,b.homeZ].every(k=>Number.isFinite(k)&&Math.abs(k)<36)&&
   [n.swing,n.open,n.hit,n.slow].every(k=>k===undefined||Number.isFinite(k)&&k>=0&&k<=8)&&
   (b.lunge===undefined||Number.isFinite(b.lunge)&&b.lunge>=0&&b.lunge<=.29&&Number.isFinite(b.toX+b.toZ)&&Math.abs(b.toX)<=44&&Math.abs(b.toZ)<=44)&&
@@ -130,6 +130,7 @@ function bestiarySight(j,n){
  return false;
 }
 function bestiaryThreat(j,n){
+ if(n.beast.pulse190&&typeof pulseContact190==='function')return pulseContact190(j,n);
  if(n.beast.form43!==undefined)return duelThreat43(j,n);
  if(n.beast.swipe14)return insideStrike14(j,n);
  const b=n.beast,[,kind,,,,width]=bestiaryMoves[b.code],dx=j.x-n.x,dz=j.z-n.z;
@@ -171,12 +172,17 @@ function bestiaryPlan(b){
 }
 function bestiaryWind(j,n,code){
  const b=n.beast,[name,kind,r,tell,force]=bestiaryMoves[code],d=dist(j,n);
- delete b.form43;delete b.swipe14;
+ delete b.form43;delete b.swipe14;delete b.pulse190;
+ if(typeof steps174!=='undefined')steps174.delete(n);
  n.face=d<.001?n.face:Math.atan2(j.x-n.x,j.z-n.z);
  n.range=r*(b.boss>=0?1.09:1);
  b.code=code;b.aimX=j.x;b.aimZ=j.z;
  n.moveName=name;n.wind=n.windTotal=Math.max(.67,tell+.09-.036*b.tier-(b.phase-1)*.053);
  n.force=Math.round(n.damage*force*(b.phase===3||b.mutation===6&&n.hp<n.max*.5?1.27:1));
+ if(b.boss>=0&&typeof wardStep174==='function'&&wardStep174(j,n)){
+  n.wind=n.windTotal=Math.max(n.wind,1.35);
+  n.moveName=name+' → ✦';
+ }
  b.turn++;n.walk=false;
  if(code==='O')bestiarySignal(j,n);
 }
@@ -184,7 +190,10 @@ function bestiaryImpact(s,n,immune,guard,impact=0){
  const j=s.journey,b=n.beast,contact=bestiaryThreat(j,n),phase=b.phase;
  if(contact&&!guard&&typeof intercept5==='function')guard=intercept5(s,n,impact);
  let hit=0;
- if(contact&&guard){j.cool=0;j.counter=1.65;n.open=Math.max(n.open||0,1.48)}
+ if(contact&&guard){
+  j.cool=0;j.counter=1.65;n.open=Math.max(n.open||0,1.48);
+  if(typeof parryArms179==='function')parryArms179(s,n);
+ }
  else if(contact&&!immune){
   const baseForce=typeof rallyForce5==='function'?rallyForce5(j,n):n.force;
   const force=j.watch13?.rule===4&&!j.deep6?.below&&!j.found?Math.ceil(baseForce*1.25):baseForce;
@@ -212,12 +221,17 @@ function bestiaryImpact(s,n,immune,guard,impact=0){
  n.rest=(rapid?.24:.95)+.13*(5-b.tier)-(phase-1)*.14+(guard?.5:0);
  if(j.formation7)settleVolley7(j,n,hit);
  if(!contact&&['M','G','Q','C'].includes(b.code))n.open=Math.max(n.open||0,n.rest);
+ if(typeof pulseNext190==='function'){
+  if(j.hp<=0)clearPulse190(b);
+  else pulseNext190(s,n,!hit);
+ }
  return hit;
 }
 function bestiaryTick(s,n,dt,protectedFor,guardFor){
  const j=s.journey,b=n.beast;
  if(j.deep6?.below||n.role==='lord'&&j.found<3)return 0;
  n.walk=false;
+ if(b.reply190!==undefined&&(b.reply190-=dt)<=0)delete b.reply190;
  for(const k of ['rest','hit','swing','open','slow'])n[k]=Math.max(0,(n[k]||0)-dt);
  b.beat+=dt;b.sense=Math.max(0,b.sense-dt);b.alarm=Math.max(0,b.alarm-dt);
  const dx=j.x-n.x,dz=j.z-n.z,d=Math.hypot(dx,dz),sn=dx/(d||1),cs=dz/(d||1);
@@ -225,8 +239,12 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
  if(b.boss>=0&&j.formation7?.volley===2&&!n.wind&&(!visible||n.slow>0||n.open>0))clearVolley7(j.formation7);
  if(n.wind){
   // Do not fire a hidden shot from the fog after the hero retreats.
-  if(!visible){n.wind=0;n.rest=.58;delete b.form43;delete b.swipe14;if(j.formation7&&b.boss>=0)clearVolley7(j.formation7);return 0}
+  if(!visible){n.wind=0;n.rest=.58;delete b.pulse190;delete b.reply190;delete b.form43;delete b.swipe14;if(j.formation7&&b.boss>=0)clearVolley7(j.formation7);return 0}
   if(b.form43!==undefined)n.moveName=onStar43(j,n)?'★ Hold':duels43[b.form43][0]+' → ★';
+  if(typeof wardStep174==='function'&&b.boss>=0&&Object.hasOwn(terrainWards42,b.code)){
+   const point=wardStep174(j,n),name=terrainWards42[b.code][0];
+   if(point)n.moveName=typeof autoGather!=='undefined'&&autoGather?name:dist(j,point)<=stepRadius174?'✦ Hold':name+' → ✦';
+  }
   const impact=n.wind;
   n.wind=Math.max(0,n.wind-dt);
   return n.wind?0:bestiaryImpact(s,n,protectedFor>=impact,guardFor>=impact,impact);
@@ -244,7 +262,9 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
    if(phase===3)bestiarySignal(j,n);
   }
  }
- const {mode,code}=bestiaryPlan(b),hidden=mode==='hide'||b.mutation===4;
+ const plan=bestiaryPlan(b);
+ const {mode,code,cue}=typeof response189==='function'?response189(j,n,d,plan):plan;
+ const hidden=mode==='hide'||b.mutation===4;
  const alert=hidden?2.88:mode==='guard'?3.85:mode==='kite'?6.4:4.98;
  const hearing=j.walk?1.46:j.swing>0?2.21:0;
  if(visible&&d<alert+hearing+.18*b.tier){
@@ -265,11 +285,13 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
  const speed=(mode==='rush'?3.1:mode==='guard'?1.81:2.42)+b.tier*.11+(b.phase-1)*.22;
  const ready=d<reach*(b.boss>=0?1.04:.94);
  const other=j.nodes.some(m=>m!==n&&m.beast&&!m.done&&m.wind>.04&&m.windTotal-m.wind<.62);
+ if(visible&&b.tier>=4&&b.boss<0&&typeof screenLord190==='function'&&screenLord190(j,n,d,sn,cs,drift,speed))return 0;
  if(visible&&!n.rest&&!other&&j.formation7&&warbandWind7(j,n,d))return 0;
  if(visible&&ready&&!n.rest&&!other){
   const form=typeof duelChoice43==='function'?duelChoice43(b):-1;
   if(form>=0&&armDuel43(j,n,form))return 0;
   bestiaryWind(j,n,code);
+  if(cue){n.wind=n.windTotal=Math.max(1.15,n.wind);n.moveName+=' · '+cue}
   if(typeof lockStrike14==='function')lockStrike14(n);
   return 0;
  }
@@ -292,8 +314,10 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
 // with the number of generated maps. All coordinates use the combat footprint.
 const bestiaryWarnings=new Map();
 function bestiaryWarning(n,ring){
+ if(ring.userData.ward174)ring.userData.ward174.visible=false;
  if(n.beast.form43!==undefined)return drawDuel43(n,ring);
  if(ring.userData.star43)ring.userData.star43.visible=false;
+ if(n.beast.pulse190&&typeof drawPulse190==='function')return drawPulse190(n,ring);
  if(n.beast.swipe14)return drawStrike14(n,ring);
  const b=n.beast,[,shape,,,,size]=bestiaryMoves[b.code],key=shape+':'+(size||0);
  if(!bestiaryWarnings.has(key)){
@@ -325,6 +349,7 @@ function bestiaryWarning(n,ring){
  }else if(shape==='lane')ring.scale.set(n.range,size,1);
  const progress=n.wind/n.windTotal;
  ring.children[0].scale.setScalar(1+.021*Math.sin(progress*13));
+ if(b.boss>=0&&typeof drawStep174==='function'&&typeof state!=='undefined')drawStep174(state.journey,n,ring);
 }
 function bestiaryModel(n){
  const b=n.beast,[,body]=bestiaryProfile(b),[,skin,shine]=bestiaryRegions[b.region];

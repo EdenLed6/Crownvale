@@ -1,0 +1,26 @@
+
+BEGIN combat190 2026-12-27T20:59:37.532Z
+PASS saved counter and touch interrupt {
+  pulses: 120,
+  patterns: 40,
+  rays: 9720,
+  totalAuto: 45472,
+  totalManual: 0
+}
+
+PASS combat190 2026-12-27T20:59:41.167Z
+
+BEGIN citizens190 2026-12-27T20:59:41.168Z
+PASS { branches: 192, checks: 576, places: 25 }
+
+PASS citizens190 2026-12-27T20:59:45.662Z
+
+BEGIN world15-stories 2026-12-27T20:59:45.664Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-27T20:59:49.838Z
+
+BEGIN tales189 2026-12-27T20:59:49.839Z
+PASS { paths: 96, people: 30, clues: 48, regions: 20 }
+
+PASS tales189 2026-12-27T20:59:56.783Z

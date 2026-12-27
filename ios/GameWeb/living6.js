@@ -253,7 +253,7 @@ function league6(s,c){
   const status=r.life?['Army','Trade','Stability'][r.focus]:'Crown vacant';
   const color=r.life?courts5[i].hue:'#c7c0b2';
   return '<div class="house6"><div><strong style="color:'+color+'">'+name(i)+'</strong> · '+houses6[i][r.heir]+
-   '<small>'+status+flag+'</small></div><div><b>'+icon('heart')+r.life+'/6</b><small>'+(ally>=0?'Ally · '+name(ally):r.loss?'Falls · '+r.loss:'Independent')+'</small></div></div>';
+   '<small>'+status+flag+'</small></div><div><b>'+icon('crown')+r.life+'/6</b><small>'+(ally>=0?'Ally · '+name(ally):r.loss?'Falls · '+r.loss:'Independent')+'</small></div></div>';
  }).join('');
  return rows;
 }
@@ -269,9 +269,9 @@ function councilWorld6(s,c,i){
    courts5[e.realm].name+' · Price +1 until settled · +'+(10+age*3)+' XP for aid or force</small>'+
    '<div class="pair5">'+cmd('relief',e.realm,e.id,civic+'<small>'+(stock?units+' '+trades6[k][4]:goods42(material,amount))+'<br>Trust +2 · unrest −3<br>'+t.benefit+'</small>',!stock&&s[material]<amount,'hot5')+
    cmd('decree',e.realm,e.id,force+'<small>'+goods42('food',forceCost)+'<br>War · fortify all<br>'+t.penalty+'</small>',s.food<forceCost)+'</div>'+
-   cmd('parley',e.realm,e.id,'Mediate · Lift unrest here<small>No cost · no XP · end policy</small>')+
+   cmd('parley',e.realm,e.id,'Mediate · Lift unrest here<small>1 order · no XP · end policy</small>')+
    '<small>Policy · Aid −1 ally price | War +1 attack</small></article>';
- }else h+='<div class="dispatch5">Peace · next crisis in '+(3-(w.turn-w.origin+2)%3)+' turns</div>';
+ }else{const left=3-(w.turn-w.origin+2)%3;h+='<div class="dispatch5">Next crisis · '+left+(left===1?' turn':' turns')+'<small>Win or resolve a case</small></div>'}
  h+='<div class="report5"><b>'+['Free ports','Allied trade −1','Royal army +1'][w.polity]+'</b><span>'+
   icon('heart')+w.peaceful+' '+icon('sword')+w.martial+'</span></div>';
  const land=c.owner.map((v,k)=>v===3?k:-1).filter(k=>k>=0);

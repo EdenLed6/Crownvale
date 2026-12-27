@@ -189,9 +189,9 @@ function missionPanel8(s){
    const row=duties8[k],{xp,ink}=bounty8(s,j,k);
    return button(k,art(k)+'<b>'+row[0]+'</b><small>'+(ink?row[3]:returnOrders8[k])+'</small><em>'+xp+' XP'+(ink?' · +1 insight':' · ★')+'</em>');
   }).join('');
-  return '<details class="duty8"><summary>'+icon('map')+'<span>Field contracts<small>Optional · '+countBadges7(mask)+'/4 local allies</small></span></summary><div class="cards8">'+cards+'</div><small>Pick one · finish 3 posts before victory</small></details>';
+  return '<details class="duty8"><summary>'+icon('map')+'<span>Side job<small>Optional · '+countBadges7(mask)+'/4 local allies</small></span></summary><small>Keep your main goal. Finish 3 posts before victory to earn a bonus.</small><div class="cards8">'+cards+'</div></details>';
  }
- const row=duties8[a.kind],title=art(a.kind)+'<span>'+row[0]+' · '+a.step+'/3<small>'+missionInfo8(j)+'</small></span>';
+ const row=duties8[a.kind],title=art(a.kind)+'<span>Side job · '+row[0]+' · '+a.step+'/3<small>'+missionInfo8(j)+'</small></span>';
  const bonus=a.support?'✓ '+row[5]:'Unlock '+row[4]+' · '+row[5];
  let body='';
  if(a.step<3){
@@ -227,9 +227,9 @@ function hookMission8(s,el){
  });
 }
 function missionBadge8(j,b){
- const a=j.mission8,mark=b.firstElementChild;
- if(!a||!mark)return '';
- let status='Ⅱ',note='';
+ const a=j.mission8,mark=hud.querySelector('.take9 .jobCall151');
+ if(!a)return '';
+ let status='Win now',note='';
  if(a&&missionAvailable8(j)&&a.step<3){
   const {p,target}=missionTrail8(j),near=missionNear8(j),urgent=a.fuse||a.alarm||a.kind===2&&a.fuel===0;
   const bearing=heading(j,bestiarySight(j,target)?target:p).split(' ')[1];
@@ -237,9 +237,9 @@ function missionBadge8(j,b){
   status=urgent?missionInfo8(j):near?missionVerb8(a):bearing+' '+stat;
   note=' · '+duties8[a.kind][0]+' · '+settlements6[j.expanse][missionSite8(j)]+' · '+
    (a.fuse?missionInfo8(j):a.alarm?'Alarm':near?missionVerb8(a):heading(j,target)+' '+Math.round(dist(j,target))+' m');
-  if(mark.className!==(urgent?'warn8':'cue8'))mark.className=urgent?'warn8':'cue8';
- }else if(mark.className)mark.className='';
- if(mark.textContent!==status)mark.textContent=status;
+  if(mark)mark.classList.toggle('warn8',!!urgent);
+ }
+ if(mark&&mark.textContent!==status)mark.textContent=status;
  return note;
 }
 // One cached distance field per active post. The arrow points around solid walls.

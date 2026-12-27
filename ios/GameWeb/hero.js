@@ -118,6 +118,7 @@ function heroValid(s){
  if(!Array.isArray(h.skills)||h.skills.length>54||heroSkillFree(h)<0||new Set(h.skills).size!==h.skills.length||!h.skills.every(i=>heroInRange(i,0,89)&&heroNodes[i].req.every(k=>h.skills.includes(k))))return false;
  if(!Array.isArray(h.bag)||h.bag.length>150||!h.bag.every(v=>v&&heroInRange(v.id,0,149)&&heroInRange(v.gem,-1,2)&&heroInRange(v.enchant,-1,2))||new Set(h.bag.map(v=>v.id)).size!==h.bag.length)return false;
  if(!h.kits.every(k=>k&&array(k.wear,8)&&k.wear.every((id,slt)=>id===-1||heroInRange(id,0,149)&&heroCatalog[id].slot===slt&&h.bag.some(v=>v.id===id))&&array(k.bar,4)&&k.bar.every(v=>v===-1||heroInRange(v,0,13)&&heroKnows(h,v))&&new Set(k.bar.filter(v=>v>=0)).size===k.bar.filter(v=>v>=0).length))return false;
+ if(typeof validArms189==='function'&&!validArms189(s))return false;
  const j=s.journey;
  if(j?.shot>0){
   const m=j.mark;
@@ -232,7 +233,7 @@ function heroChange(s,op,id,k){
  }else if(!item||!pattern)return false;
  else if(op==='equip')kit.wear[pattern.slot]=kit.wear[pattern.slot]===id?-1:id;
  else if(op==='break'){
-  if(h.kits.some(k=>k.wear.includes(id)))return false;
+  if(h.kits.some(k=>k.wear.includes(id))||s.master7&&masterIndex7(s,id)!==undefined)return false;
   h.bag.splice(h.bag.indexOf(item),1);h.dust+=1+pattern.tier;
  }else if(op==='gem'||op==='enchant'){
   const price=op==='gem'?2:3;
@@ -452,7 +453,11 @@ function heroAdvance(s,dt){
    const n=j.nodes[j.mark.index];
    if(j.room===j.mark.room&&n&&enemy(n)&&!n.done&&(!n.beast||inSight(j,n))){
     if(j.mark.slow)n.slow=2.5;
-    const dealt=hitEnemy(s,n,j.mark.damage);
+    if(j.mark.charge189!==undefined&&typeof usePath189==='function'&&(!j.wild||inSight(j,n)))usePath189(s,n,j.mark.charge189);
+    delete j.mark.charge189;
+    const dmg=j.mark.reply190&&typeof counterPulse190==='function'?counterPulse190(s,n,j.mark.damage):j.mark.damage;
+    delete j.mark.reply190;
+    const dealt=hitEnemy(s,n,dmg);
     if(typeof pop==='function'){
      pop(n,'-'+dealt);
      if(n.done){save();if(n.role!=='lord'||!j.cleared)toast(typeof bossName41==='function'&&bossName41(j,n)?bossName41(j,n)+' defeated'+bossReceipt41(j,n):n.heroName||'Enemy defeated')}
@@ -507,7 +512,7 @@ const hrLine=(pic,value,label)=>'<span aria-label="'+label+' '+value+'">'+icon(p
 const hrRoman=['I','II','III','IV','V'];
 function heroStrip(){
  const s=state;
- return '<div class="hrStrip">'+hrLine('sword',power(s),'Power')+hrLine('heart',health(s),'Life')+hrLine('fire',s.hero.dust,'Embers')+'</div>';
+ return '<div class="hrStrip">'+hrLine('sword',power(s),'Power')+hrLine('heart',health(s),'Life')+hrLine('fire',s.hero.dust+' embers','Embers')+'</div>';
 }
 // The return path lives only for the current panel session. It never overwrites a kit.
 function hrFresh(){return {view:'home',slot:-1,tier:-1,owned:-1,query:'',scroll:0,item:-1,tree:0,focus:-1,art:0}}
@@ -543,34 +548,34 @@ function heroBook(title,pic,tab,body,view=tab){
   }
  }
  else{
-  panel('Hero','helm',book,false);
+  panel(view==='home'?'Hero':title,'helm',book,false);
   if(view!=='home')modal.querySelector('.headrow').insertAdjacentHTML('afterbegin',back);
  }
 }
 function heroPanel(){
  const h=heroInit(state),kit=heroKit(state),stats=heroStats(state);
  const showKits=h.active||h.bag.length||h.skills.length||h.wins||state.chapter||state.calling5||state.armory42;
- const kitTabs=!showKits?'':hrTabs(h.kits.map((k,i)=>hrTab('kit:'+i,'Kit '+(i+1),h.active===i)).join(''));
+ const kitTabs=showKits?kitBar15(state):'';
  const worn=kit.wear.map((id,i)=>{
   const p=heroCatalog[id]||gearBase(state,i),count=h.bag.filter(v=>heroCatalog[v.id].slot===i).length;
-  const label=p?p.name:count?'Equip':'Empty';
-  return btn('hr:slot:'+i,heroToken(p,i)+'<span>'+heroSlots[i]+'</span><b>'+(p?.level?p.level:p?hrRoman[p.tier]:count?'+':'')+'</b>',
-    'hrSlot'+(count&&!p?' hrNew':p?' hrFitted':''),heroSlots[i]+' · '+label);
+  const starter=!p&&[0,2].includes(i),label=p?p.name:starter?(i?'Cosmetic helm':'Starter blade'):count?'Equip':'Empty';
+  return btn('hr:slot:'+i,heroToken(p,i)+'<span>'+(starter?(i?'Helm · style':'Starter'):heroSlots[i])+'</span><b>'+(p?.level?p.level:p?hrRoman[p.tier]:count?'+':'')+'</b>',
+    'hrSlot'+(starter?' starter15':'')+(count&&!p?' hrNew':p?' hrFitted':''),heroSlots[i]+' · '+label);
  }).join('');
  const ready=hrReadyItem(state),weapon=heroWeapons[heroWeapon(state)];
  let cue;
  if(ready){
   const p=heroCatalog[ready.id];
-  cue=btn('hr:quick:'+p.id,heroToken(p,p.slot)+'<span>Equip '+p.name+'</span><b>›</b>','hrHint');
+  cue=btn('hr:quick:'+p.id,heroToken(p,p.slot)+'<span>Compare '+p.name+'</span><b>›</b>','hrHint');
  }else if(!h.bag.length){
   cue='<div class="hrHint">'+icon('chest')+'First gear · Win a dungeon</div>';
  }else{
-  cue=btn('hr:slot:0:-1:-1',icon(weapon[1])+'<span>'+(heroCatalog[kit.wear[0]]?.name||weapon[0])+' · '+heroReach(state).toFixed(1)+' m</span><b>›</b>','hrHint');
+  cue=btn('hr:slot:0:-1:-1',icon(weapon[1])+'<span>'+(heroCatalog[kit.wear[0]]?.name||weapon[0])+' · '+heroReach(state).toFixed(1)+' m'+(typeof armHint189==='function'?armHint189(state,heroCatalog[kit.wear[0]]):'')+'</span><b>›</b>','hrHint');
  }
  if(typeof regaliaBadge13==='function')cue+=regaliaBadge13(state,heroCatalog[kit.wear[0]]);
  const active=stats.sets.map((n,i)=>n?'<div class="hrWorn">'+heroSets[i][0]+' ×'+n+' · '+heroSets[i][2]+' / pair</div>':'').join('');
  const supplies='<details class="fold"><summary>Supplies · '+state.potion+' tonics</summary>'+inventory()+keepsakes()+(state.moon?'<p>Moonstone · +15 HP</p>':'')+(state.hunts?'<p>Pale Fang · +4 attack</p>':'')+'</details>';
- heroBook('Bag','bag','home',heroStrip()+kitTabs+gearWardrobe(worn,h,kit)+cue+(typeof stylePanel9==='function'&&(h.bag.length||state.shell9?.stars.some(Boolean))?stylePanel9(state):'')+(typeof relicDoor42==='function'?relicDoor42(state)+showArt42(state):'')+(h.bag.length?cta('hr:catalog',icon('bag')+'All gear · '+h.bag.length,''):'')+active+supplies);
+ heroBook('Bag','bag','home',heroStrip()+kitTabs+gearWardrobe(worn,h,kit)+cue+supplies+(typeof stylePanel9==='function'&&(h.bag.length||state.shell9?.stars.some(Boolean))?stylePanel9(state):'')+(typeof relicDoor42==='function'?relicDoor42(state)+showArt42(state):'')+(h.bag.length?cta('hr:catalog',icon('bag')+'All gear · '+h.bag.length,''):'')+active);
  mountGear();
  if(typeof vocationEntry5==='function')vocationEntry5();
 }
@@ -583,14 +588,14 @@ function heroBrowse(slot=-1,tier=-1,owned=-1,restore=false){
   hrPage.scroll=0;
  }
  Object.assign(hrPage,{slot,tier,owned,origin:'browse'});
- const picker=!forge?'':hrTabs([['All',-1],['Owned',1],['Forge',0]].map(([k,v])=>hrTab('slot:'+slot+':'+tier+':'+v,k,v===owned)).join(''));
- const options=hrTabs(['✦',...hrRoman].map((t,i)=>hrTab('slot:'+slot+':'+(i-1)+':'+owned,t,tier===i-1,false,i?heroRarities[i-1]:'All rarities')).join(''));
- let body='<label class="hrFind">'+icon('map')+'<input id="hrFilter" type="search" placeholder="Name, set, slot" aria-label="Find gear" autocomplete="off"></label>'+picker+
-  '<div class="hrRarity">'+options+'</div>';
+ const picker=!forge?'':hrTabs([['All',-1],['Owned',1],['Unowned',0]].map(([k,v])=>hrTab('slot:'+slot+':'+tier+':'+v,k,v===owned)).join(''));
+ const options=hrTabs(['All',...hrRoman].map((t,i)=>hrTab('slot:'+slot+':'+(i-1)+':'+owned,t,tier===i-1,false,i?heroRarities[i-1]:'All rarities')).join(''));
+ let body='<label class="hrFind"><span class="lens15" aria-hidden="true"></span>'+'<input id="hrFilter" type="search" placeholder="Name, set, slot" aria-label="Find gear" autocomplete="off"></label>'+picker+
+  (forge?equipmentFilter15(slot,tier,owned):'')+'<div class="hrRarity">'+options+'</div>';
  const all=heroCatalog.filter(p=>(slot<0||slot===p.slot)&&(tier<0||tier===p.tier)&&(owned<0||h.bag.some(v=>v.id===p.id)===!!owned));
  if(!forge&&!all.length&&tier===-1){
   const name=heroSlots[slot]||'Gear';
-  heroBook(name,'helm','home','<div class="hrHint">'+icon(heroIcons[slot]||'bag')+name+' · Empty</div><small>Expedition loot or Craft · '+(slot<0?'Gear':slot===0?'Arms':slot<6?'Armor':'Trinkets')+'</small>','browse');
+  heroBook(name,'helm','home','<div class="hrHint">'+icon(heroIcons[slot]||'bag')+name+(gearBase(state,slot)?' · '+gearBase(state,slot).name:slot===0?' · Starter blade':slot===2?' · Cosmetic helm':' · Empty')+'</div><small>Expedition loot or Craft · '+(slot<0?'Gear':slot===0?'Arms':slot<6?'Armor':'Trinkets')+'</small>','browse');
   return;
  }
  const priority=p=>(kit.wear.includes(p.id)?2:h.bag.some(v=>v.id===p.id)?1:0)+(state.shell9?.favorites.includes('g'+p.id)?4:0);
@@ -598,12 +603,12 @@ function heroBrowse(slot=-1,tier=-1,owned=-1,restore=false){
  body+='<div id="hrList">';
  for(const p of list){
   const active=kit.wear.includes(p.id),found=h.bag.some(v=>v.id===p.id);
-  const status=active?'✓ Worn':found?'Owned':heroRequirement(h,p)?(p.tier?'Zone '+heroLocks[p.tier]:'1 win'):icon('fire')+heroEmbers(p);
+  const status=(state.shell9?.favorites.includes('g'+p.id)?'♥ ':'')+(state.master7&&masterIndex7(state,p.id)!==undefined?'♛ ':'')+(active?'✓ Worn':found?'Owned':heroRequirement(h,p)?(p.tier?'Zone '+heroLocks[p.tier]:'1 win'):icon('fire')+heroEmbers(p));
   body+=btn('hr:item:'+p.id,heroToken(p,p.slot)+'<span><b>'+p.name+'</b><small>'+p.family+' · '+hrShortStat(p)+'</small></span><em>'+status+'</em>',
-    'hrPattern'+(active?' hrOn':'')+(hrPage.item===p.id?' hrRecent':''),p.name+' · '+heroSlots[p.slot]+' · '+(p.slot?'':heroWeapons[p.weapon][0]+' · ')+p.family+' · '+heroRarities[p.tier]);
+    'hrPattern'+(active?' hrOn':'')+(hrPage.item===p.id?' hrRecent':''),p.name+' · '+heroSlots[p.slot]+' · '+(p.slot?'':(typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0])+' · ')+p.family+' · '+heroRarities[p.tier]);
  }
  body+='</div><small id="hrNoItems" '+(list.length?'hidden':'')+'>No matching gear.</small>';
- heroBook(slot<0?'Patterns':heroSlots[slot],slot<0?'chest':heroIcons[slot],'home',body,'browse');
+ heroBook(slot<0?'All gear':slot===0?'Weapons':heroSlots[slot],slot<0?'chest':heroIcons[slot],'home',body,'browse');
  const search=$('hrFilter'),rows=[...$('hrList').children];
  const filter=()=>{
   hrPage.query=search.value;
@@ -623,10 +628,10 @@ function heroCompare(p,active,owned){
  const lines=[
   ['sword','Power',power(s),power(next)],
   ['heart','Life',health(s),health(next)],
-  ['fire','Stamina',heroStats(s).stamina,heroStats(next).stamina]
+  ['energy','Stamina',heroStats(s).stamina,heroStats(next).stamina]
  ];
  if(!slot||heroReach(s)!==heroReach(next))lines.push(['bow','Reach',+heroReach(s).toFixed(2),+heroReach(next).toFixed(2)]);
- const metric=([pic,label,a,b])=>'<span aria-label="'+label+' '+a+' to '+b+'">'+icon(pic)+'<small>'+label+'</small><b>'+a+' › <em class="'+(b>a?'hrGain':a>b?'hrLoss':'')+'">'+b+'</em></b></span>';
+ const metric=([pic,label,a,b])=>'<span aria-label="'+label+' '+a+' to '+b+'">'+(pic==='energy'?energy15:icon(pic))+'<small>'+label+'</small><b>'+a+' › <em class="'+(b>a?'hrGain':a>b?'hrLoss':'')+'">'+b+'</em></b></span>';
  const before=current?current.name+' · '+heroTraitText(current):gearBase(s,slot)?.name||(slot?'Empty':'Starter blade');
  return '<div class="hrCompared">'+before+' › '+(active?'Remove':p.name)+'</div><div class="hrCompare">'+lines.map(metric).join('')+'</div>';
 }
@@ -637,38 +642,41 @@ function heroInspect(id){
  hrPage.item=id;
  const v=h.bag.find(v=>v.id===id),active=kit.wear.includes(id),slot=p.slot,forge=hrPage.site==='forge';
  if(!forge&&!v)return;
- let body='<div class="hrFocus" style="--hue:'+heroColors[p.tier]+'"><canvas tabindex="0" id="gearTry" aria-label="Preview '+p.name+', drag to rotate"></canvas><span><strong>'+p.name+'</strong><small>'+
-  heroRarities[p.tier]+' · '+(slot?heroSlots[slot]:heroWeapons[p.weapon][0])+'</small><small>'+hrShortStat(p)+'</small>'+
+ let body=bench12(p,true)+'<div class="hrFocus item189" style="--hue:'+heroColors[p.tier]+'"><span><strong>'+p.name+'</strong><small>'+
+  heroRarities[p.tier]+' · '+(slot?heroSlots[slot]:(typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0]))+'</small><small>'+hrShortStat(p)+'</small>'+
   (v?.gem>=0?'<small>'+heroGems[v.gem]+' · '+heroGemEffects[v.gem]+'</small>':'')+
   (v?.enchant>=0?'<small>'+heroEnchants[v.enchant]+' · '+heroEnchantEffects[v.enchant]+'</small>':'')+'</span></div>'+
-  (s.master7&&typeof masterEffect7==='function'&&masterEffect7(s,p)?'<div class="wardLine7">★ '+masterEffect7(s,p)+'</div>':'')+heroCompare(p,active,!!v)+(typeof favor9==='function'?'<div class="itemStar9">'+favor9({id:'g'+id,name:p.name})+'<b>Favorite</b> · Show first</div>':'');
+  (s.master7&&typeof masterEffect7==='function'&&masterEffect7(s,p)?'<div class="wardLine7">♛ '+masterEffect7(s,p)+'</div>':'')+(active?'<div class="hrCompared">Worn · Kit '+(h.active+1)+' · '+p.name+'</div><div class="hrCompare">'+[['sword','Power',power(s)],['heart','Life',health(s)],['energy','Stamina',heroStats(s).stamina]].map(([i,l,n])=>'<span>'+(i==='energy'?energy15:icon(i))+'<small>'+l+'</small><b>'+n+'</b></span>').join('')+'</div>':(forge&&v?'<div class="hrCompared">In bag · If worn</div>':'')+heroCompare(p,false,!!v))+(typeof favor9==='function'?'<div class="itemStar9">'+favor9({id:'g'+id,name:p.name})+'<b>Favorite</b> · Show first</div>':'');
+ if(typeof explain189==='function')body+=explain189(p,s,!forge&&!!v);
  if(typeof regaliaBadge13==='function')body+=regaliaBadge13(s,p);
  if(v&&!forge){
-  body+=cta('hr:equip:'+id,icon('shield')+(active?'Remove':'Equip')+' · Kit '+(h.active+1),active?'':'primary');
+  body+=active?'<div class="equipped15" role="status">✓ Worn · Kit '+(h.active+1)+'</div>':cta('hr:equip:'+id,icon('shield')+'Equip · Kit '+(h.active+1),'primary');
  }else if(!v){
   const need=heroRequirement(h,p),price=heroRecipe(p);
   body+='<div class="hrRecipe">'+prices(price,true)+'<span class="'+(h.dust<heroEmbers(p)?'lack':'')+'">'+icon('fire')+h.dust+'/'+heroEmbers(p)+'</span></div>'+
     (need?'<div class="blocker">'+need+'</div>':
      h.dust<heroEmbers(p)?'<div class="blocker">Need '+(heroEmbers(p)-h.dust)+' embers</div>':
      !canPay(state,price)?'<div class="blocker">Materials needed</div>':
-     cta('hr:make:'+id,icon('fire')+'Forge'));
+     cta('hr:make:'+id,icon('fire')+'Forge '+p.name));
  }
  const w=heroWeapons[p.weapon];
  body+='<div class="hrTrait">'+(slot?'':w[5]+' · ×'+w[4]+' / '+w[3]+'s<br>')+p.family+' pair · '+p.effect+'</div>';
+ if(v&&active&&!forge)body+=cta('hr:remove:'+id,'Remove from kit '+(h.active+1),'');
  if(v&&forge){
   body+='<div class="hrEmbers">'+icon('fire')+h.dust+' embers</div>';
   for(const [key,title,choices,effects,cost,l] of [['gem','Socket',heroGems,heroGemEffects,2,1],['enchant','Enchant',heroEnchants,heroEnchantEffects,3,2]]){
    const forge=lvl(state,'forge');
    body+='<div class="hrMod"><b>'+title+'</b>'+icon('fire')+cost+'</div>'+
     (forge<l?'<div class="blocker">Smithy '+l+'</div>':
-     hrTabs(choices.map((name,i)=>hrTab(key+':'+id+':'+i,'<span>'+(v[key]===i?'✓ ':'')+name+'<small>'+effects[i]+'</small></span>',i===v[key],i!==v[key]&&h.dust<cost)).join('')));
+     hrTabs(choices.map((name,i)=>hrTab(key+':'+id+':'+i,'<span>'+(v[key]===i?'✓ ':'')+name+'<small>'+effects[i]+'</small></span>',i===v[key],false)).join('')));
   }
+  body+='<div class="modPreview15" aria-live="polite">Select to preview</div>';
   const used=h.kits.findIndex(k=>k.wear.includes(id));
-  body+=used<0?cta('hr:confirm:'+id,'Salvage · +'+(1+p.tier)+(p.tier?' embers':' ember'),'red'):'<small>Protected by kit '+(used+1)+'</small>';
+  body+=s.master7&&masterIndex7(s,id)!==undefined?'<div class="hrDelta">'+icon('shield')+'Masterwork protected</div>':used<0?cta('hr:confirm:'+id,'Salvage · +'+(1+p.tier)+(p.tier?' embers':' ember'),'red'):'<small>Protected by kit '+(used+1)+'</small>';
  }
  heroBook(heroSlots[slot],p.icon,'home',body,'item');
- const outfit=kit.wear.slice();outfit[slot]=p.id;
- mountMirror($('gearTry'),{...state,hero:{active:0,kits:[{wear:outfit}]}});
+ if(v&&forge)bindSmith15(s,p,v);
+ mountBench12(p,modal.querySelector('.hrBook'));
 }
 function heroTalents(tree=0,selected=-1){
  if(!heroTrees[tree])return;
@@ -678,17 +686,18 @@ function heroTalents(tree=0,selected=-1){
  hrPage.tree=tree;hrPage.focus=focus.id;
  const pair=Math.floor(tree/2),[bonus,detail]=heroLinks[pair];
  const head=heroDisciplines.map(([name,pic],i)=>hrTab('tree:'+i,icon(pic),tree===i,false,name)).join('');
+ const path=pathTo15(focus);
  const cards=nodes.map((n,i)=>{
   const unlocked=h.skills.includes(n.id);
-  return btn('hr:tree:'+tree+':'+n.id,'<span>'+n.label+'<small>'+(n.art<0?n.detail:'Active')+'</small></span><b>'+(unlocked?'✓':canLearn(n)?'+':'·')+'</b>',
-   'hrNode'+(unlocked?' hrKnown':'')+(focus===n?' hrOn':'')+(i===0||i===14?' hrRoot':''));
+  return btn('hr:tree:'+tree+':'+n.id,'<span>'+n.label+'<small>'+(n.art<0?n.detail:'⚡ Art')+'</small></span><b>'+(unlocked?'✓':canLearn(n)?'+':glyph('lock'))+'</b>',
+   'hrNode'+(path.has(n.id)?' linked15':'')+(unlocked?' hrKnown':'')+(focus===n?' hrOn':'')+(i===0||i===14?' hrRoot':''));
  }).join('');
  const status=h.skills.includes(focus.id)?'✓ Learned':!canLearn(focus)?'Needs '+focus.req.filter(i=>!h.skills.includes(i)).map(i=>heroNodes[i].label).join(' + '):
   heroSkillFree(h)?'+ Learn · 1 point':heroSkillTotal(h)===54?'Point cap':h.marks===0?'Win to earn a point':(3-h.wins%3)+' saga wins → 1 point';
  const available=canLearn(focus)&&heroSkillFree(h)>0;
- heroBook(t[0],t[1],'tree','<div class="hrTrees">'+head+'</div>'+
-  '<div class="hrLine"><b>'+heroSkillFree(h)+' free</b>'+meter(h.skills.length,54)+'<b>'+h.skills.length+'/54</b></div>'+
-  '<div class="hrWorn"><b>'+focus.label+'</b><small>'+focus.detail+'</small></div>'+
+ heroBook(t[0],t[1],'tree','<div class="hrTrees">'+head+'</div><strong class="school15">'+icon(t[1])+t[0]+'</strong>'+ 
+  '<div class="hrLine"><b>'+victory15+heroSkillFree(h)+' victory points</b>'+meter(h.skills.length,54)+'<b>'+h.skills.length+'/54</b></div>'+
+  '<small>'+(heroSkillTotal(h)===54?'Cap reached':!h.marks?'First mark → 1 point':(3-h.wins%3)+(h.wins%3===2?' more saga win':' more saga wins')+' → 1 point')+'</small><div class="hrWorn"><b>'+focus.label+artStatus15(h,focus)+'</b><small>'+focus.detail+'</small></div>'+
   (available?cta('hr:learn:'+focus.id,status):'<div class="hrDelta">'+status+'</div>')+
   '<div class="hrTree">'+cards+'</div>'+
   '<div class="hrWorn">'+bonus+(heroLinked(state,pair)?' · Active':'')+'<small>'+detail+'</small>'+
@@ -696,25 +705,26 @@ function heroTalents(tree=0,selected=-1){
   cta('hr:tree:'+(tree^1)+':'+((tree^1)*15+4),icon(heroDisciplines[tree^1][1])+'Pair · '+heroDisciplines[tree^1][0],'')+
   (h.skills.length?cta('hr:forget:0','Retrain · 5 coins',''):''));
 }
-function heroArtsPanel(index=0){
+function heroArtsPanel(index=0,changed=[]){
  if(!heroInRange(index,0,3))return;
  hrPage.art=index;
  const h=state.hero,kit=heroKit(state),stats=heroStats(state);
  let learned='',locked='';
  heroArts.forEach(([name,pic,cost,cool,desc],id)=>{
   const tree=Math.floor((id-2)/2);
-  if(heroKnows(h,id))learned+=btn('hr:bind:'+index+':'+id,icon(pic)+'<span><b>'+name+(kit.bar.includes(id)?' · '+(kit.bar.indexOf(id)+1):'')+'</b><small>'+desc+'</small></span><em>'+heroCost(state,id)+' SP<br>'+cool+'s</em>','hrPattern'+(id===kit.bar[index]?' hrOn':''));
+  if(heroKnows(h,id))learned+=btn('hr:bind:'+index+':'+id,icon(pic)+'<span><b>'+name+(kit.bar.includes(id)?kit.bar[index]===id?' · ✓':' · Swap '+(index+1)+' ↔ '+(kit.bar.indexOf(id)+1):'')+'</b><small>'+desc+'</small></span><em>'+energy15+heroCost(state,id)+'<br>'+cooldown15+cool+'s</em>','hrPattern'+(id===kit.bar[index]?' hrOn':''));
   else locked+=btn('hr:tree:'+tree+':'+heroNodes.find(n=>n.art===id).id,icon(pic)+'<span>'+name+'<small>'+heroDisciplines[tree][0]+'</small></span>','hrLibrary');
  });
- heroBook('Combat arts','sword','bar','<div class="hrStrip">Kit '+(h.active+1)+' · '+stats.stamina+' SP · +'+stats.regen+'/s</div>'+
-  '<div class="hrBar">'+kit.bar.map((id,i)=>hrTab('bar:'+i,id<0?'＋ '+(i+1):icon(heroArts[id][1])+'<small>'+heroArts[id][0]+'</small>',i===index)).join('')+'</div>'+
+ heroBook('Combat arts','sword','bar','<div class="hrStrip">Kit '+(h.active+1)+' · '+energy15+stats.stamina+' Stamina · +'+stats.regen+'/s</div>'+
+  '<div class="hrBar">'+kit.bar.map((id,i)=>hrTab('bar:'+i,'<span class="artIndex15'+(id<0?' vacant15':'')+(changed.includes(i)?' changed15':'')+'">'+(i+1)+(id<0?'':icon(heroArts[id][1])+'<small>'+heroArts[id][0]+'</small>')+'</span>',i===index)).join('')+'</div>'+
   '<div class="hrDelta">Choose an art for slot '+(index+1)+'</div>'+learned+
-  (kit.bar[index]>=0?cta('hr:bind:'+index+':-1','Clear '+(index+1),''):'')+
+  (kit.bar[index]>=0?cta('hr:bind:'+index+':-1','Unequip slot '+(index+1)+' · '+heroArts[kit.bar[index]][0],''):'')+
   (locked?'<h3>Unlock</h3><div class="hrTools">'+locked+'</div>':''));
 }
 function heroAction(a){
  if(a!=='hero'&&!a?.startsWith('hr:'))return false;
- const [,op,v,z,q]=a.split(':'),id=Number(v??0),k=Number(z??-1),s=state;
+ let [,op,v,z,q]=a.split(':');
+ const id=Number(v??0),k=Number(z??-1),s=state;
  if(typeof planAction5==='function'&&planAction5(s,op,v))return true;
  if(op==='cast'){
   if(!heroCast(s,id))toast('Art unavailable');
@@ -722,6 +732,26 @@ function heroAction(a){
   return true;
  }
  if(s.journey)return true;
+ if(op==='tune189'){
+  if(!hrPage.site&&hrPage.view==='item'&&hrPage.item===id&&typeof tune189==='function'&&modal.querySelector('.tune189 [data-do="hr:tune189:'+id+':'+k+'"]')&&tune189(s,id,k)){
+   const card=modal.querySelector('.card'),scroll=card.scrollTop;save();heroInspect(id);modal.querySelector('.card').scrollTop=scroll;soundCue('gear');
+  }
+  return true;
+ }
+ const previous=s.hero?.active,priorSlot=op==='bind'&&k>=0?heroKit(s)?.bar.indexOf(k):-1;
+ if(op==='undoKit'){
+  if(hrPage.previousKit!==id)return true;
+  op='kit';
+ }
+ if(op==='remove'){
+  if(!heroKit(s)?.wear.includes(id)||hrPage.item!==id)return true;
+  op='equip';
+ }else if(op==='equip'&&heroKit(s)?.wear.includes(id))return true;
+ if(op==='apply'){
+  const preview=modal.querySelector('.modPreview15');
+  if(!['gem','enchant'].includes(q)||hrPage.item!==id||preview?.dataset.kind!==q||+preview.dataset.option!==k)return true;
+  op=q;
+ }
  const service=['learn','forget','reset','bind','tree','bar'].includes(op)?'barracks':['make','gem','enchant','confirm','break'].includes(op)?'forge':null;
  if(service&&(hrPage.site!==service||activeService()!==service))return true;
  if(!op){hrPage=hrFresh();heroPanel()}
@@ -737,8 +767,8 @@ function heroAction(a){
  else if(op==='bar')heroArtsPanel(v===undefined?hrPage.art:id);
  else if(op==='item')heroInspect(id);
  else if(op==='quick'){hrPage.origin='home';heroInspect(id)}
- else if(op==='forget')heroBook('Retrain','gold','tree','<p>Refund talents and clear all art slots?</p>'+cta('hr:reset:0','Retrain · 5 coins','red',s.gold<5)+cta('hr:tree','Cancel',''),'retrain');
- else if(op==='confirm'&&heroCatalog[id])heroBook('Salvage','fire','home','<p>Destroy '+heroCatalog[id].name+' and its enhancements?</p>'+cta('hr:break:'+id,'Salvage · +'+(1+heroCatalog[id].tier)+' embers','red')+cta('hr:item:'+id,'Cancel',''),'salvage');
+ else if(op==='forget')heroBook('Retrain','gold','tree',barPreview15(s)+cta('hr:reset:0','Retrain · 5 coins','red',s.gold<5)+cta('hr:tree','Cancel',''),'retrain');
+ else if(op==='confirm'&&heroCatalog[id]&&(!s.master7||masterIndex7(s,id)===undefined))heroBook('Salvage','fire','home','<p>Destroy '+heroCatalog[id].name+' and its enhancements?</p>'+(s.hero.bag.find(v=>v.id===id)?.vow189?.length?'<p>Weapon victories will be lost.</p>':'')+cta('hr:break:'+id,'Salvage · +'+(1+heroCatalog[id].tier)+' embers','red')+cta('hr:item:'+id,'Cancel',''),'salvage');
  else if(heroChange(s,op,id,k)){
   if(op==='make'&&typeof finishProject10==='function')finishProject10(s,'g'+id,1);
   const scroll=modal.querySelector('.card')?.scrollTop||0;
@@ -746,7 +776,8 @@ function heroAction(a){
   if(op==='aid')settings();
   else if(op==='learn')heroTalents(heroNodes[id].tree,id);
   else if(op==='reset')heroTalents(hrPage.tree);
-  else if(op==='bind')heroArtsPanel(id);
+  else if(op==='bind')heroArtsPanel(id,[id,priorSlot]);
+  else if(op==='kit'){hrPage.previousKit=a.startsWith('hr:undoKit:')?null:previous;heroPanel()}
   else if(['equip','gem','enchant','make'].includes(op)){
    heroInspect(id);
    if(op==='gem'||op==='enchant')modal.querySelector('.card').scrollTop=scroll;
@@ -765,14 +796,16 @@ function heroHUD(s){
   return btn('hr:cast:'+index,icon(pic)+'<small>'+name+'</small><b></b>','hrArt',name+' · '+heroCost(s,id)+' stamina');
  }).join('');
  if(!skills)return '';
- return '<div class="hrBattle"><div class="hrMeter"><div id="hrEnergy"></div></div><div>'+skills+'</div></div>';
+ return '<div class="hrBattle">'+energy15+'<div class="hrMeter"><div id="hrEnergy"></div></div><div>'+skills+'</div></div>';
 }
 function heroVitals(s){
- if(typeof planVitals5==='function')planVitals5(s);
+ const danger=typeof incoming151==='function'?incoming151(s):null;
+ const target=s.journey&&nextTarget(s.journey,true);
+ if(typeof planVitals5==='function')planVitals5(s,danger,target);
  if(typeof strikeCue42==='function')strikeCue42(s);
  const bar=$('hrEnergy');if(!bar)return;
  const j=s.journey,k=heroKit(s),stat=heroStats(s),mana=j.stamina??stat.stamina;
- const target=nextTarget(j,true),weak=!!(target?.open>0);
+ const weak=!!(target?.open>0);
  document.querySelector('.strike')?.classList.toggle('hrWindow',weak);
  const value=Math.floor(mana*100/stat.stamina)+'%';
  if(bar.style.width!==value)bar.style.width=value;
@@ -780,6 +813,14 @@ function heroVitals(s){
   const id=k.bar[Number(b.dataset.do.split(':')[2])];
   const left=Math.ceil(j.heroCD?.[id]||0);
   b.disabled=!!left||mana<heroCost(s,id,stat)||healingArt(id)&&!heroCanHeal(s);
+  const parry=id===0&&danger&&danger.wind<=.6+stat.traits[3]+.04*heroTraining(s,1,2);
+  const charge=id===1&&!danger&&!(j.might>0)&&target&&(weak||j.counter>0)&&dist(j,target)<=heroReach(s)&&(!j.rooms||clearRoom10(j,target));
+  b.classList.toggle('answer151',!b.disabled&&!!(parry||charge));
+  if(left){
+   const span=heroArts[id][3]*(1-stat.traits[5]/100);
+   const arc=Math.min(360,Math.ceil(360*j.heroCD[id]/span))+'deg';
+   if(b.style.getPropertyValue('--cool151')!==arc)b.style.setProperty('--cool151',arc);
+  }
   const text=left?String(left):'';
   if(b.lastElementChild.textContent!==text)b.lastElementChild.textContent=text;
  }

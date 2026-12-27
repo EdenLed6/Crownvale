@@ -61,27 +61,29 @@ function temper6(s,j,fell){
 function diePanel6(s,i=0){
  const a=s.craft6||emptyCraft6(),kit=sockets6(s),name=dies6[i][0],{rank,gaps,cost}=dieRecipe6(s,i);
  const known=a.made.includes(i),on=kit.includes(i),full=kit.length>=2,master=a.master.includes(i);
- const plate=(n)=>'<span class="'+(s.outlands?.[n]?'won6':'')+'">'+(s.outlands?.[n]?'✓ ':'')+regions23[n].name+'</span>';
+ const plate=(n)=>'<span class="'+(s.outlands?.[n]?'won6':'')+'">'+icon(regions23[n].pic)+(s.outlands?.[n]?'✓ ':'')+regions23[n].name+'</span>';
  const mode=known?on?'clear':'set':'make';
- const label=known?on?'Remove':full?'Free a socket':'Fit to kit':lvl(s,'forge')<rank?'Forge Lv '+rank:gaps.length?'Win both relics':'Forge';
- return '<summary>'+icon('anvil')+'Runes · Kit '+(s.hero.active+1)+' · '+kit.length+'/2</summary><div class="dies6">'+
+ const label=known?on?'Remove':full?'Free a socket':'Fit to kit':lvl(s,'forge')<rank?'Forge Lv '+rank:gaps.length?'Win at both sites':'Forge';
+ return '<summary>'+icon('anvil')+'Runes · Kit '+(s.hero.active+1)+' · '+kit.length+'/2'+kit.map(n=>icon(dies6[n][1])).join('')+'</summary><div class="dies6">'+
  dies6.map(([n,p],k)=>'<button type="button" data-rune="view:'+k+'" aria-label="'+n+'" aria-pressed="'+(k===i)+'">'+icon(p)+'<b>'+(kit.includes(k)?'✓':a.master.includes(k)?'★':a.made.includes(k)?'•':'')+'</b></button>').join('')+
  '</div><div class="dieInfo6" aria-live="polite"><b>'+name+(master?' ★':'')+'</b><p>'+dies6[i][4]+(master?' · ×1.25':'')+'</p><div>'+plate(i)+plate(i+10)+'</div>'+
  (known?master?'':'<small>Fit and win at either site · Risk 3+ for ×1.25</small>':materials(cost))+
- '<button type="button" data-rune="'+mode+':'+i+'" '+((known?!on&&full:!dieRecipe6(s,i).ready)?'disabled':'')+'>'+label+'</button></div>';
+ '<button type="button" data-rune="'+mode+':'+i+'" '+((known?!on&&full:!dieRecipe6(s,i).ready)?'disabled':'')+'>'+label+' · '+name+'</button></div>';
 }
 function mountDies6(parent){
  if(!parent||state.journey||!state.hero)return;
  const box=document.createElement('details');box.className='runes6';
  box.innerHTML=diePanel6(state,sockets6(state)[0]??0);if(parent.id==='craftList')parent.prepend(box);else parent.append(box);
+ if(parent.id==='craftList')isolateCraft15(box);
  box.addEventListener('click',e=>{
   const b=e.target.closest('[data-rune]');
   if(!b||!b.isConnected||b.disabled||!box.open||state.journey)return;
   const [op,k]=b.dataset.rune.split(':'),i=Number(k);
   if(op!=='view'){
+   if(+box.querySelector('[aria-pressed=true]').dataset.rune.split(':')[1]!==i)return;
    if(!inscribe6(state,i,op))return;
    save();screen();soundCue('gear');
-   if(parent.id==='craftList')craftCatalog('query');
+   if(parent.id==='craftList')craftCatalog('special-'+(parent.closest('.craftBook').selected||''));
    else smithy();
    const other=modal.querySelector('.runes6');
    if(!other)return;

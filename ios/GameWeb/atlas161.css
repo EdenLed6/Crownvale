@@ -1,0 +1,77 @@
+/* A single badge identifies the strongest reason to travel. Never changes the pin hit box. */
+#modal .cvChart [data-quest161]{--quest-ink:#ffdb70;--quest-bg:#69351a}
+#modal .cvChart [data-quest161="secondary"]{--quest-ink:#a6e4ff;--quest-bg:#19446b}
+#modal .cvChart [data-quest161="offer"]{--quest-ink:#fff;--quest-bg:#44354b}
+#modal .cvChart [data-quest161="ready"]{--quest-ink:#b4ffca;--quest-bg:#13543d}
+#modal .cvChart .badgeMap161{
+ position:absolute;pointer-events:none;display:grid;place-items:center;box-sizing:border-box;
+ width:20px;height:20px;top:-6px;right:1px;color:var(--quest-ink);background:var(--quest-bg);
+ border:1.5px solid currentColor;border-radius:50%;font:900 15px/1 Nunito,sans-serif;
+ text-shadow:none;box-shadow:0 1px 2px #190e15bd;z-index:3
+}
+#modal .cvChart .questRoute[data-quest161]:after,
+#modal .cvChart .questArea[data-quest161] .cvRibbon:after{content:none}
+#modal .cvChart :is(.atlasTools,.atlasTabs) [data-quest161]{position:relative;overflow:visible}
+#modal .cvChart :is(.atlasTools,.atlasTabs) .badgeMap161{top:-3px;right:-3px;width:17px;height:17px;font-size:13px}
+#modal .cvChart .cvPin[data-quest161] .roamOffer{left:-3px;right:auto}
+#modal .cvChart .cvPin[data-quest161] .cvRibbon>em{display:none}
+#modal .cvChart .cvPin[data-quest161]:is(.questArea,[data-quest161="ready"]) .cvRibbon,
+#modal .cvChart button.questRoute[data-quest161]{
+ background:linear-gradient(#ffffff16,transparent),var(--quest-bg);border-color:var(--quest-ink);
+ box-shadow:0 0 0 1.5px #271c22,0 2px 5px #28190799
+}
+#modal .cvChart .cvPin[data-quest161="secondary"]:before{
+ background:radial-gradient(ellipse,#4eabe7a8,transparent 70%);border-color:#255772
+}
+#modal .cvChart .atlasTask .blue161,#modal .cvChart .blue161{color:#a9dcff}
+#modal .cvChart .green161{color:#9cf1be}
+#modal .cvChart .gold161{color:#ffdf8c}
+#modal .cvChart .questList161{
+ margin:0 0 6px;display:grid;gap:3px;text-align:left;font:800 14px/1.25 Nunito,sans-serif;
+ overflow-wrap:anywhere;color:#faf3de
+}
+#modal .questList161>div{padding:6px 9px;border-radius:7px;background:#241c2d}
+#modal .questList161>div.gold161{background:#4d311d;border-left:3px solid #f8ca68}
+#modal .questList161>div.blue161{background:#18354e;border-left:3px solid #7ec2ff}
+#modal .questList161>div.else161{color:#ffdfb6;background:#47282c}
+#modal .questList161 [data-matches161]>div{display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+#modal .questList161 [data-matches161] b{flex:none;font-variant-numeric:tabular-nums}
+#modal .questList161 small{display:block;margin:0;text-align:left;font:700 12px/1.28 Nunito,sans-serif;color:inherit}
+#modal .questList161 .offer161 small{color:#ded3ff}
+#modal .questList161 [data-matches161] strong{font-size:15px;color:#fff}
+#modal .questList161 .orderPay14{color:#fbd28c}
+#modal .cvChart .atlasScroll91:has(.questList161 [data-matches161]) .thisTrip15{display:none}
+@media(max-width:380px),(max-height:440px){
+ #modal .cvChart .badgeMap161{height:17px;width:17px;right:0;top:-4px;font-size:13px}
+ #modal .questList161>div{padding:4px 7px}
+}
+#modal .worldSheet .goods161{color:#fbe8bf;margin:6px 0;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;border-block:1px solid #755e49;font:800 13px Nunito,sans-serif}
+#modal .goods161 b{margin-right:auto}
+#modal .goods161 span{display:inline-flex;align-items:center;gap:1px}
+#modal .goods161 i,#modal .goods161 svg{width:21px;height:21px}
+#modal .worldSheet .pair17{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;margin:6px 0 0}
+#modal .worldSheet .pair17 .cta{display:flex;justify-content:center;align-items:center;gap:4px;font:900 15px/1.12 Nunito,sans-serif;min-width:0;margin:0;padding:4px;text-align:center;text-transform:none}
+#modal .pair17 .cta>i{width:24px;height:24px;flex:none}
+#modal .worldSheet .pair17 .alt17{background:#1f2830;color:#e1e9eb;border:1px solid #779397;box-shadow:none}
+#modal .worldSheet .pair17 .primary{border:2px solid #ffdc78;background:linear-gradient(#217566,#044840);color:#fff5d1}
+#modal .worldSheet .hunt17{padding:9px 10px;display:flex;align-items:center;gap:12px;margin:1px 0 10px;text-align:left;border-radius:10px;font:800 14px/1.3 Nunito,sans-serif}
+#modal .worldSheet .lead17{border:1px solid #dfb46e;color:#ffe6a4;background:linear-gradient(120deg,#65391c,#362226)}
+#modal .worldSheet .side17{border:1px solid #67badd;color:#b0e5ff;background:#1e324d}
+#modal .hunt17>i{flex:none;width:36px;height:36px}
+#modal .worldSheet .hunt17 strong{display:block;color:#fff8e7;font-size:17px}
+#modal .worldSheet .hunt17 small{display:block;font:800 13px/1.2 Nunito,sans-serif;color:inherit;margin:0;text-align:left}
+#modal .questList161 .regular17{background:none;padding:0 4px;color:#e3dacc}
+#modal .regular17 strong{font-size:17px}
+#modal .questList161 details.offer161{padding-inline:7px;border-radius:7px;background:#241c2d}
+#modal .questList161 details.offer161 summary{display:list-item;cursor:pointer;min-height:44px;align-content:center;color:#ded3ff;font-size:13px}
+#modal .questList161 details.offer161[open]{padding-bottom:6px}
+@media(max-width:414px){
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag){display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:auto auto;gap:2px}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) h2{grid-area:1/2;text-align:center;font-size:16px}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) .routeTag{grid-area:2/2;justify-self:center;padding:1px 5px}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) button:first-child{grid-area:1/1/3/2}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) button:last-child{grid-area:1/3/3/4}
+}
+
+#modal .worldSheet details.other17>summary{padding:12px 6px;min-height:44px;cursor:pointer;color:#ffe2a6;font-weight:800;border-top:1px solid #aa8747}
+#modal .worldSheet .other17[open]{padding-bottom:8px}

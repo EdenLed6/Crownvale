@@ -109,18 +109,20 @@ function relicPanel42(){
  const cells=k.map(i=>i<0?'<div class="socket42">'+icon('gem')+'Empty</div>':btn('hr:relic:'+i,relicBadge42(s,i)+'×','socket42','Remove '+relics42[i][0])).join('');
  const summary=pair>=0&&typeof bondPanel43==='function'?bondPanel43(s,pair):
   pair>=0?relics42[2*pair][1]+' · '+bonds42[pair]:!k.includes(-1)?'Remove a relic to swap':'Match a pair for a bonus';
+ const groups=Array.from({length:10},(_,i)=>i),weight=i=>k.some(n=>n>=0&&(n>>1)===i)?2:(s.armory42?.ranks.slice(i*2,2*i+2).some(Boolean)?1:0);
  const rows=relics42.map(([name,set,trait,value],i)=>{
   const rank=s.armory42?.ranks[i]||0,on=k.includes(i);
   const [label,sign,,,unit='']=heroTraits[trait];
   const valueText=sign+(+(value*(rank||1)).toFixed(2))+unit+' '+label;
   return (i%2?'':'<div class="bond42">'+set+' · '+bonds42[i>>1]+
    (typeof arts43==='undefined'?'':'<small>or '+arts43[i>>1]+' on counter</small>')+'</div>')+
-   btn('hr:relic:'+i,relicBadge42(s,i)+'<b>'+valueText+'</b>'+(on?'✓':rank?'+':glyph('lock')),
+   btn('hr:relic:'+i,relicBadge42(s,i)+'<b>'+valueText+(rank<3?'<small>Risk '+[1,3,5][rank]+'+</small>':'')+'</b>'+(on?'✓':rank?'+':glyph('lock')),
     'relicRow42'+(on?' fitted42':''),name+' · '+regions23[i].name+' · '+valueText,!rank||!on&&!k.includes(-1));
- }).join('');
+ });
+ const group=i=>rows[2*i]+rows[2*i+1],owned=groups.filter(weight).sort((a,b)=>weight(b)-weight(a)),hidden=groups.filter(i=>!weight(i));
  heroBook('Relics','gem','home','<section class="relicList42"><h3>Relics · Kit '+(s.hero.active+1)+'</h3>'+
-  '<div class="rack42">'+cells+'</div><div class="bonus42">'+summary+'</div>'+
-  '<small>Win in Frontiers · Rank I / II / III at risk 1 / 3 / 5</small>'+rows+'</section>','relics');
+  '<div class="rack42">'+cells+'</div><div class="bonus42">'+summary+(pair>=0?'<small>Remove either to lose the pair bonus and reset its mode.</small>':'')+'</div>'+
+  '<small>Win in Frontiers · Rank I / II / III at risk 1 / 3 / 5</small>'+owned.map(group).join('')+(hidden.length?'<details class="fold"><summary>Discoveries · '+2*hidden.length+'</summary>'+hidden.map(group).join('')+'</details>':'')+'</section>','relics');
  modal.querySelector('.card').scrollTop=scroll;
 }
 
@@ -174,7 +176,7 @@ function strikeCue42(s){
 function showArt42(s){
  const [name,effect]=arts42[heroWeapon(s)];
  const extra=s.armory42?.modes43?.[s.hero.active]?'<small>+ '+arts43[relicPair42(relicKit42(s))]+'</small>':'';
- return '<div class="technique42">'+icon(heroWeapons[heroWeapon(s)][1])+'<span><b>'+name+'</b> · Strike after a parry or dodge<small>'+effect+'</small>'+extra+'</span></div>';
+ return '<div class="technique42">'+icon(heroWeapons[heroWeapon(s)][1])+'<span><b>'+name+'</b> · Strike after a parry or dodge<small>'+effect+'</small>'+extra+(typeof artArms179==='function'?artArms179(s):'')+'</span></div>';
 }
 function relicDye42(s,slot){
  const id=relicKit42(s)?.[slot];
@@ -207,10 +209,80 @@ function wardenMove42(b,code){
  const key=b.phase-2;
  return wardPairs42[b.region][b.boss?1-key:key];
 }
+// Derive the opening from the locked aim. Save files need no new state.
+const steps174=new WeakMap(),stepRadius174=.7;
+function wardStep174(j,n){
+ const b=n.beast,t=terrainWards42[b.code];
+ if(!j||!t||b.boss<0||b.form43!==undefined)return null;
+ if(steps174.has(n))return steps174.get(n);
+ const [,shape,,,,width]=t,x=b.aimX,z=b.aimZ,sn=Math.sin(n.face),cs=Math.cos(n.face);
+ const gap=width+.88,d=Math.hypot(x-n.x,z-n.z);
+ // Use each terrain's visibility floor so a changing fog clock cannot
+ // move a telegraph when the player saves and resumes mid-attack.
+ const art=j.expanse!=null?regions23[j.expanse].art:'';
+ const limit=j.watch13?.rule===0?3.88:art==='sand'?4.48:art==='ice'?4.78:art==='tomb'||art==='haunt'?5.58:5.85;
+ const candidates=shape==='ring'?[[0,0]]:
+  shape==='disc'?[[n.range+.9,0]]:
+  shape==='fan'?[[-.8,1.8],[-.8,-1.8]]:
+  shape==='lane'?[[d,gap],[d,-gap]]:
+  [[d,gap],[d,-gap],[d-gap,0],[d+gap,0]];
+ for(const [a,h] of candidates){
+  const spot={x:n.x+sn*a+cs*h,z:n.z+cs*a-sn*h};
+  if(dist(n,spot)>limit||dist({x,z},spot)>4.25||bestiaryThreat(spot,n))continue;
+  let clear=true;
+  if(j.grid)for(let i=1;i<=12&&clear;i++){
+   const px=x+(spot.x-x)*i/12,pz=z+(spot.z-z)*i/12;
+   for(const u of [-.4,.4])for(const v of [-.4,.4])if(!j.grid[fieldCell(px+u,pz+v)])clear=false;
+   if(!bestiarySight({grid:j.grid,x:px,z:pz},n))clear=false;
+  }
+  if(clear){steps174.set(n,spot);return spot}
+ }
+ steps174.set(n,null);return null;
+}
+function stepReward174(s,n){
+ const j=s.journey,b=n.beast;
+ if(j.hp<=0||typeof autoGather!=='undefined'&&autoGather)return;
+ const spot=wardStep174(j,n);
+ if(!spot||dist(j,spot)>stepRadius174)return;
+ j.cool=j.tempo42=0;j.counter=Math.max(1.9,j.counter||0);
+ j.sightBuff=Math.max(j.sightBuff||0,1.9);
+ switch(b.code){
+  case 'roots':case 'rot':{
+   const cap=heroStats(s).stamina;
+   j.stamina=Math.min(cap,(j.stamina??cap)+18);break;
+  }
+  case 'rock':case 'lance':n.open=2.8;break;
+  case 'drag':case 'veil':j.roll=0;break;
+  case 'gale':case 'ash':j.haste=Math.max(1.1,j.haste||0);break;
+  case 'rift':case 'glass':n.slow=Math.max(n.slow||0,3.2);break;
+ }
+ if(typeof state!=='undefined'&&s===state&&typeof pop==='function')pop(j,'✦ '+arts42[heroWeapon(s)][0]);
+}
+let stepGeo174,stepLine174,stepMat174;
+function drawStep174(j,n,ring){
+ const point=wardStep174(j,n);
+ if(!point||typeof autoGather!=='undefined'&&autoGather)return;
+ let mark=ring.userData.ward174;
+ if(!mark){
+  stepGeo174??=new T.RingGeometry(.57,stepRadius174,24);
+  stepLine174??=new T.RingGeometry(.21,.39,4);
+  stepMat174??=new T.MeshBasicMaterial({color:0x62ffce,transparent:true,opacity:.95,depthWrite:false,depthTest:false});
+  mark=ring.userData.ward174=new T.Mesh(stepGeo174,stepMat174);
+  mark.add(new T.Mesh(stepLine174,stepMat174));ring.add(mark);
+  mark.renderOrder=mark.children[0].renderOrder=4;
+ }
+ const dx=point.x-ring.position.x,dz=point.z-ring.position.z,sn=Math.sin(n.face),cs=Math.cos(n.face);
+ const rise=typeof landRise42==='function'&&j.expanse!=null?landRise42(j,point):0;
+ mark.position.set((dx*sn+dz*cs)/ring.scale.x,(dx*cs-dz*sn)/ring.scale.y,(.27+rise-ring.position.y)/ring.scale.z);
+ mark.scale.set(1/ring.scale.x,1/ring.scale.y,1/ring.scale.z);
+ mark.visible=true;
+ mark.children[0].rotation.z=typeof reduce14!=='undefined'&&reduce14?0:Math.PI*n.wind/n.windTotal;
+ mark.children[0].scale.setScalar(dist(j,point)<=stepRadius174?1.37:1);
+}
 function wardImpact42(s,n,hit,contact){
  const j=s.journey,b=n.beast,key=b.code;
  if(!Object.hasOwn(terrainWards42,key))return;
- if(!contact){n.open=1.55;return}
+ if(!contact){n.open=1.55;stepReward174(s,n);return}
  if(!hit)return;
  const shove=(x,z,d)=>moveTo(j,x,z,d),drain=amount=>{j.stamina=Math.max(0,(j.stamina??heroStats(s).stamina)-amount)};
  switch(key){

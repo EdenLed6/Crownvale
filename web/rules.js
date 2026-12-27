@@ -209,6 +209,9 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(s&&typeof validChronicle190==='function'&&!validChronicle190(s))return false;
+ if(s&&typeof validCitizens190==='function'&&!validCitizens190(s))return false;
+ if(s&&typeof validVale190==='function'&&!validVale190(s))return false;
  if(s&&typeof validRecent189==='function'&&!validRecent189(s))return false;
  if(!s||s.jobs16!==undefined&&(typeof validJobs16!=='function'||!validJobs16(s)))return false;
  if(typeof validRealm16==='function'&&!validRealm16(s))return false;

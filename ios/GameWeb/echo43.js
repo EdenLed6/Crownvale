@@ -193,6 +193,18 @@ function echoButton43(a,label,cls,aria,off){
 function bindEcho43(){
  const sheet=modal.querySelector('.echo43');
  if(!sheet)return;
+ const board=sheet.querySelector('.pattern0');
+ if(board){
+  const cells=[...board.querySelectorAll('[data-echo43]')];
+  function light(event){
+   const i=cells.indexOf(event.target.closest('[data-echo43]'));
+   if(i<0)return;
+   cells.forEach((cell,n)=>cell.classList.toggle('cross15',!!(lamps43[i]&(1<<n))));
+  }
+  function release(){cells.forEach(cell=>cell.classList.remove('cross15'))}
+  for(const type of ['pointerdown','focusin'])board.addEventListener(type,light);
+  for(const type of ['pointerup','pointercancel','focusout'])board.addEventListener(type,release);
+ }
  sheet.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-echo43]');
   if(!b||b.disabled||!b.isConnected)return;
@@ -223,7 +235,7 @@ function renderBoard43(c){
  return '<p>'+p.hint+'</p><div class="measure43">'+top+'</div><div class="tiles43 pattern'+kind+'">'+body+'</div><div class="echoTools">'+
   echoButton43('echo43:undo:'+id,'↶ Undo','','Undo',!e.moves.length)+echoButton43('echo43:reset:'+id,'Reset','','Reset',!e.moves.length)+'</div>';
 }
-function echoTitle43(id){return witnesses43[Math.floor(id/3)][2]+' · '+(1+id%3)+'/3'}
+function echoTitle43(id){return witnesses43[Math.floor(id/3)][2]+' · Scene '+(1+id%3)+' of 3'}
 function echoBoard43(s){
  if(s.chapter<2||s.journey)return '';
  const e=s.echo43||blankEcho43(),c=case43(s),book=sagaRegion(s);

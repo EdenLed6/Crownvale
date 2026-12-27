@@ -8,6 +8,13 @@ function stakes14(s,j){
  if(sample.expanse!=null){
   embarkWorks13(s,sample);
   const barrier=tier=>sample.under43?'Surface only':'Risk '+tier+'+ required';
+  if(sample.pact172){
+   const p=pacts172[sample.pact172.i];
+   if(v.pacts172[p.i>>1]<0)entry('pact',regions23[p.region].pic,p.name,p.task+' · Stand by the gold flag','Return alive · +45 XP');
+  }else if(sample.under43&&typeof districtPact172==='function'){
+   const deal=districtPact172(s,sample.expanse);
+   if(deal&&!deal.sealed)entry('pact','lock',deal.p.name,'','','Surface only');
+  }
   if(v?.focus>=0){
    const p=workSpec13(s,v.focus);
    if(p.region===sample.expanse){
@@ -50,6 +57,7 @@ function goalRows14(s,rows){
  }).join('');
 }
 function roadLead14(s,j){
+ if(j.road179)return routes179[j.road179.kind][0]+' · Follow ◆ and tap map';
  const row=stakes14(s,j).find(r=>r.eligible);
  return row?row.title+' · '+row.detail:'';
 }

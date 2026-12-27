@@ -1,0 +1,37 @@
+#pins button.banner{height:46px;min-width:46px;border:0;border-radius:0;box-shadow:none;background:none;padding:0;transform:translate(-50%,calc(-50% - 12px))}
+#pins button.banner[data-do^="inspect:"]:before{content:none}
+#pins .nameplate151{display:flex;align-items:center;gap:5px;padding:3px 7px 3px 4px;border:1px solid #f9cb79;border-radius:7px;background:linear-gradient(#482f33,#281b26);box-shadow:0 2px 3px #241119ab;font-style:normal;pointer-events:none}
+#pins .banner.active .nameplate151{background:#175049}
+#pins .banner:active .nameplate151{filter:brightness(1.2)}
+.journalPage .chapterSeal{padding:6px 4px 6px 8px;justify-content:flex-start;text-align:left;gap:6px}
+.journalPage .chapterSeal>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.journalPage .chapterSeal>i{width:28px;height:28px;flex:none}
+.journalPage .chapterSeal .prices{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;margin:2px 0 0}
+.journalPage .chapterSeal .prices span{color:#ffefc9;font:700 13px Nunito}
+.journalPage .chapterSeal .prices i{width:19px;height:19px}
+.journalPage .chapterSeal strong{font:800 14px/1.2 Nunito}
+.journalPage .chapterSeal small{font:700 13px/1.25 Nunito}
+.journalPage .chapterSeal+.folio[data-view161=active]::before{content:"Next objective";display:block;font:800 13px Nunito;color:#406457;margin:5px 0}
+.journalPage button.dismiss151{flex:none;width:44px;height:44px;color:#fff0cb;border:1px solid #c59a6a;background:#2f2325;border-radius:50%;font-size:21px}
+.mission151{display:block;color:#aaffd7;margin:4px 0 7px;line-height:1.2;overflow-wrap:anywhere}
+#modal .secured{margin:4px 0;padding:4px 6px;border-radius:8px;background:#122f32}
+#modal .secured .prices{gap:3px 9px;margin:3px 0 0}
+#modal .secured .prices span{font:800 14px Nunito;display:flex;align-items:center;color:#fff0ce;gap:2px}
+#modal .secured .prices i{width:21px;height:21px}
+#modal .secured small{font:700 13px Nunito;color:#bdede4}
+#modal .return151 h3{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 4px;padding-top:6px;border-top:1px solid #8d7166;font:700 14px Cinzel;color:#ffdda3}
+.return151 h3 i{display:inline-flex;height:24px;width:24px}
+@media(max-height:620px){
+ #modal.epilogue .card{max-height:67dvh}
+ #modal.epilogue .mission151{font-size:14px}
+}
+@media(min-aspect-ratio:5/4){
+ #modal.epilogue .card{max-height:100%}
+}
+#modal.epilogue .card>.cta{bottom:-1px;z-index:3;box-shadow:0 12px 0 10px #1b1727,0 -2px 4px 2px #1b1727}
+@media(orientation:portrait) and (min-width:306px) and (max-height:600px){
+ #hud .workshop .plans .modelTile{width:52px;height:52px}
+ #hud .workshop .plans .blueprint{min-height:52px}
+ #hud .workshop .plans button{gap:2px;padding-block:3px}
+ #hud .workshop .benchTabs{margin-block:2px}
+}

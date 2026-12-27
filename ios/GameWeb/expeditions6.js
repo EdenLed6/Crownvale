@@ -110,7 +110,7 @@ function dive6(s,j,n){
  if(j.formation7)clearVolley7(j.formation7);
  delete j.battle5;
  Object.assign(j,fieldPoint(d.sites[where]));j.walk=false;
- for(const q of j.nodes)if(q.beast){q.wind=0;delete q.beast.form43}
+ for(const q of j.nodes)if(q.beast){q.wind=0;delete q.beast.form43;delete q.beast.pulse190;delete q.beast.reply190}
  surveyDeep6(j);return true;
 }
 function surface6(s,j,back=false){
@@ -182,7 +182,7 @@ function useDeep6(j){
  }).join('');
  const exits=names.filter((_,i)=>i!==k).join(' or ');
  panel(names[k],'map','<section class="depth6"><p>'+exits+'</p><div class="cut6"><i></i><i></i><i></i></div><p>'+
-  (d.delivered>=0?'Passage open':d.cargo>=0?'Delivery pending':'Deliver to either exit · pick a cargo')+'</p>'+cargo+
+  (d.delivered>=0?'Passage open':d.cargo>=0?'Delivery pending':'Choose cargo → Other exit → Win for XP')+'</p>'+cargo+
   '<small>'+caveModes6[caves6(j).mode]+'</small></section>',false);
  const el=modal.querySelector('.depth6');
  if(typeof witness9==='function')witness9(state,j,k,el);
@@ -215,7 +215,7 @@ function caveRadar6(canvas,j,local=false){
 }
 function deepMap6(j){
  const d=j.deep6,names=settlements6[j.expanse];
- panel('Underways','map','<section class="depth6"><canvas width="434" height="434"></canvas><p>'+caveModes6[caves6(j).mode]+'</p><small>'+names.map((n,k)=>(k+1)+' '+n+(k===d.entry?' ↓':' ↑')).join(' · ')+'</small><button data-escape6="1">'+icon('map')+'Rope to '+names[d.entry]+'</button></section>'+cta('close','Resume'),false);
+ panel('Underways','map','<section class="depth6"><canvas width="434" height="434"></canvas><p>'+caveModes6[caves6(j).mode]+'</p><b>Cargo '+(3-d.damage)+'/3 · Use another exit</b><small>'+names.map((n,k)=>(k+1)+' '+n+(k===d.entry?' ↓':' ↑')).join(' · ')+'</small><button data-escape6="1">'+icon('map')+'Rope to '+names[d.entry]+' · No delivery'+'</button></section>'+cta('close','Resume'),false);
  caveRadar6(modal.querySelector('.depth6 canvas'),j);
  const b=modal.querySelector('[data-escape6]');
  b.onclick=()=>{if(b.isConnected&&surface6(state,j,true))deepSwitch6(j)};

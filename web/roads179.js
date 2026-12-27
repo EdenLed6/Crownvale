@@ -13,11 +13,12 @@ const routes179=[
 ];
 function roadOffer179(s,i,tier){
  const kind=regions179[i],[title,job,place,item,pic]=routes179[kind],wins=s.landmarks179?.[i]||0;
- return '<details class="road179"><summary>'+icon(pic)+'Optional · '+title+(wins?' ✓':'')+'</summary>'+
+ return (typeof chronicleOffer190==='function'?chronicleOffer190(s,i,tier):'')+'<details class="road179"><summary>'+icon(pic)+'Optional · '+title+(wins?' ✓':'')+'</summary>'+
  '<p>'+job+'</p><p>'+icon(item)+'+'+payout179(kind,tier)+' on return · '+(wins?place+' '+wins+'/3 · Terrain damage -'+wins:place+' · Terrain damage -1')+'</p>'+
  btn('charter179:'+i,icon('map')+'Prepare with '+title,'cta')+'</details>'+(typeof regionCard189==='function'?regionCard189(s,i,tier):'');
 }
 function stampRoads179(s,places){
+ if(typeof stampChronicle190==='function')stampChronicle190(s,places);
  if(typeof stampRegion189==='function')stampRegion189(s,places);
  if(!s.landmarks179)return;
  places.forEach(([key],idx)=>{
@@ -32,7 +33,8 @@ function installRoad179(s,j){
  const kind=regions179[j.expanse],support=typeof roadSupport179==='function'?(roadSupport179(s,kind,2)?2:roadSupport179(s,kind)?1:0):0;
  const key=(j.seed+s.visits)%3;
  // Walkable, unoccupied spaces distributed across the distance gradient.
- const reserved=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z))]);
+ const reserved=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z)),...(j.march190?.sites||[]),...(j.relief189?.sites||[])]);
+ if(typeof digSite190==='function')reserved.add(digSite190(j));
  const list=fieldFlood(j.grid,fieldCell(j.x,j.z)).list.filter(k=>!reserved.has(k));
  const sites=[.15,.38,.57,.78,.92].map((p,i)=>list[Math.floor(list.length*(p+((j.seed>>i)&7)/120))]);
  const quarry=j.nodes.findIndex(n=>enemy(n)&&!n.role);

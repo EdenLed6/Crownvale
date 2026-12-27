@@ -104,52 +104,69 @@ function wardTile7(s,i,chosen){
  const name=wardName7(i);
  return '<button type="button" data-ward7="go:'+i+'" aria-label="'+name+' · '+note+'" aria-pressed="'+(chosen===i)+'" '+(owned?'':'disabled')+' class="'+(v&&wardAlert7(s,i)?'needs':'')+'">'+glyph(!owned?'lock':t?t[1]:'build')+'<b>'+name+'</b><small>'+note+'</small></button>';
 }
-function wardCard7(s,i,k){
- const w=s.wards7,a=w?.lots[i],v=wardView7(s,i,k),job=v.trade,on=a?.job===k;
+function changeTrade15(s,i,k){
+ const a=s.wards7.lots[i],lots=s.wards7.lots.slice();
+ lots[i]=null;
+ const next={...s,wards7:{...s.wards7,lots}};
+ const paused=readyCargo9(s,a.job)&&!readyCargo9(next,a.job);
+ const heirs=(s.wards7.colonies9||[]).flatMap((c,n)=>paused&&c.heir>=0&&legacyTrades9[n][c.heir]===a.job?[colonies9[n][0]]:[]);
+ return '<div class="review15"><b>'+glyph(trades7[a.job][1])+trades7[a.job][0]+' → '+glyph(trades7[k][1])+trades7[k][0]+'</b><div>'+glyph('helm')+'Families '+a.folk+' → 1 · ★ '+a.star+' → 0</div>'+
+  (paused?'<small>Pauses '+trades7[a.job][3]+(heirs.length?' · '+heirs.join(' / '):'')+'</small>':'')+
+  '<small>Crates kept · Streak resets</small>'+prices(cost(10,6,4,5))+
+  '<div class="split"><button data-ward7="keep:0">Keep '+trades7[a.job][0]+'</button><button data-ward7="replace:'+k+'">Replace</button></div></div>';
+}
+function wardCard7(s,i,k,review){
+ const w=s.wards7,a=w?.lots[i],on=a?.job===k;
+ const trial=a&&!on?{...s,wards7:{...w,lots:w.lots.map((lot,n)=>n===i?null:lot)}}:s;
+ const v=wardView7(trial,i,k),job=v.trade;
  const tab=(t,n)=>'<button type="button" data-ward7="plan:'+n+'" aria-pressed="'+(k===n)+'">'+glyph(t[1])+'<small>'+t[0]+'</small></button>';
  const list=types=>types.map(t=>structures[t][0]).join(' / ');
  const tip=!v.cap?'Add a Cottage or Manor':!v.site?'Add '+list(job[2]):!v.local?'Within 7 tiles of a home · +1 yield':'Near home · +1 yield';
  const forecast=on?wardForecast10(s)[i]:null;
  const source=grantKinds7[v.need],stock=w?.stock[source]||0;
  const next='<div class="wardLine7">'+glyph(v.service[0])+'<b>'+v.service[1]+'</b>'+(v.supply?'✓':list(v.service[2]))+'</div>';
- const help=v.supply||!v.active?'':forecast?.imported?'<small>Next win · Import 1 '+trades7[source][3]+'</small>':'<div class="wardHelp7"><button data-ward7="grant:0" '+(!stock?'disabled':'')+'>'+glyph(trades7[source][1])+'Use '+trades7[source][3]+' · '+stock+'</button><button data-ward7="relief:0" '+(!canPay(s,cost(0,0,3,4))?'disabled':'')+'>Aid '+icon('food')+'3 '+icon('gold')+'4</button></div>';
+ const help=v.supply||!v.active?'':forecast?.imported?'<small>Next win · Import 1 '+trades7[source][3]+'</small>':'<div class="wardHelp7"><button data-ward7="grant:0" '+(!stock?'disabled':'')+'>'+glyph(trades7[source][1])+'Use 1 '+trades7[source][3]+' · '+stock+'</button><button data-ward7="relief:0" '+(!canPay(s,cost(0,0,3,4))?'disabled':'')+'>Aid once '+icon('food')+'3 '+icon('gold')+'4</button></div>';
  const map=typeof plots9==='function'?plots9(s,i,v):'<div class="wardGrid7">'+[5,1,6,4,0,2,8,3,7].map(n=>wardTile7(s,n,i)).join('')+'</div>';
  if(!wardOpen7(s,i))return map;
  return map+
  '<div class="wardTabs7">'+trades7.map(tab).join('')+'</div>'+
+ (review?changeTrade15(s,i,k):
  (on?'<div class="wardLine7">'+glyph(job[1])+'<b>'+job[0]+'</b> '+'★'.repeat(a.star)+'☆'.repeat(3-a.star)+' · '+a.streak+'/3'+'</div>':'')+
  '<small>'+tip+'</small>'+
- (on?'<div class="wardLine7">'+glyph('helm')+v.folk+'/'+v.cap+' families · '+glyph(job[4])+'+'+forecast.units+' / win · '+job[3]+' '+w.stock[k]+'/12</div>'+next+help+
+ (on?'<div class="wardLine7">'+glyph('helm')+v.folk+'/'+v.cap+' families · Next win '+glyph(job[4])+'+'+forecast.units+' · '+job[3]+' '+w.stock[k]+'/12</div>'+next+help+
  '<button data-ward7="route:0" aria-pressed="'+!!a.route+'">'+icon('map')+'Auto import · '+(a.route?'On':'Off')+'</button>'+
- '<small>3 supplied wins → ★ · 3 misses → lose 1 family</small>':
- '<div class="wardLine7">'+glyph(job[4])+' +'+((v.native?2:1)*(['ink','ore'].includes(job[4])?1:2)+'-'+(v.native?4:3)*(['ink','ore'].includes(job[4])?1:2))+' / win · +1 '+job[3]+'</div>'+
+ (!forecast.working&&v.active?'<small class="loss15">Miss resets streak · '+'●'.repeat(a.short)+'○'.repeat(3-a.short)+' · '+(a.short===2&&a.folk>1?'Next miss loses 1 family':'3 misses cost 1 family')+'</small>':'<small>3 supplied wins → ★</small>'):
+ next+'<div class="wardLine7">Next win '+glyph(job[4])+' +'+v.output*(['ink','ore'].includes(job[4])?1:2)+' · '+(v.output?'+1 ':'+0 ')+job[3]+' crate</div>'+
  (a?'<small>Changing trade restarts families and stars.'+(a.aid?' Deliver aid first.':'')+'</small>':'')+
- '<button data-ward7="start:'+k+'" '+(!v.active||a?.aid||!canPay(s,cost(10,6,4,5))?'disabled':'')+'>'+(a?'Resettle':'Found')+icon('wood')+'10'+icon('stone')+'6'+icon('food')+'4'+icon('gold')+'5</button>');
+ '<button data-ward7="start:'+k+'" '+(!v.active||a?.aid||!canPay(s,cost(10,6,4,5))?'disabled':'')+'>'+(a?'Review change':'Start '+job[0])+icon('wood')+'10'+icon('stone')+'6'+icon('food')+'4'+icon('gold')+'5</button>'));
 }
 function mountWards7(parent){
  if(!parent||state.journey)return;
  const box=document.createElement('details'),draw=()=>{
   const w=state.wards7,alerts=w?.lots.filter((a,i)=>a&&wardAlert7(state,i)).length;
-  box.innerHTML='<summary>'+icon('map')+'Districts'+(alerts?' <b aria-label="'+alerts+' need help">!</b>':'')+'</summary><section>'+wardCard7(state,i,k)+'</section>';
+  box.innerHTML='<summary>'+icon('map')+'Districts'+(alerts?' <b aria-label="'+alerts+' need help">!</b>':'')+'</summary><section>'+wardCard7(state,i,k,review)+'</section>';
   if(typeof drawCharters9==='function')drawCharters9(box,state);
  };
- let i=0,k=state.wards7?.lots[i]?.job??0;
+ let review=false,i=0,k=state.wards7?.lots[i]?.job??0;
  box.className='wards7';parent.querySelector('.hallFilter').before(box);draw();
  box.addEventListener('click',e=>{
   const b=e.target.closest('[data-ward7]');
   if(!b?.isConnected||b.disabled||!box.open||state.journey)return;
   const [op,index]=b.dataset.ward7.split(':'),n=+index;
-  if(op==='go'){i=n;k=state.wards7?.lots[i]?.job??specialty8[i]}
-  else if(op==='plan')k=n;
+  if(op==='go'){review=false;i=n;k=state.wards7?.lots[i]?.job??specialty8[i]}
+  else if(op==='plan'){review=false;k=n}
+  else if(op==='keep'){review=false;k=state.wards7.lots[i].job}
+  else if(op==='start'&&state.wards7?.lots[i]){review=true;k=n}
   else{
-   if(!wardOrder7(state,i,op,n))return;
+   if(op==='replace'&&(!review||n!==k))return;
+   if(!wardOrder7(state,i,op==='replace'?'start':op,n))return;
    save();rebuild();screen();soundCue('seal7');
    const top=box.closest('.card').scrollTop;
    upgrades();const next=modal.querySelector('.wards7');
    next.querySelector('summary').click();next.querySelector('[data-ward7="go:'+i+'"]').click();
    next.closest('.card').scrollTop=top;return;
   }
-  draw();
+  draw();if(review)box.querySelector('.review15')?.scrollIntoView({block:'nearest'});
  });
 }
 
@@ -216,27 +233,31 @@ function masteryStats7(s,k,traits){
 function mountMaster7(parent){
  if(!parent||state.journey||!state.wards7||parent.querySelector('.relics7'))return;
  const box=document.createElement('details');box.className='relics7';
- let i=state.wards7.lots.find(Boolean).job;
+ let i=state.wards7.lots.find(Boolean)?.job??0,selected=0;
  function draw(){
-  const m=masterworks7[i];
-  box.innerHTML='<summary>'+icon('fire')+'Masterworks · '+(state.master7?.length||0)+'/10</summary><section><div class="wardTabs7">'+trades7.map(([name,g],n)=>'<button data-house7="'+n+'" aria-pressed="'+(i===n)+'">'+glyph(g)+'<small>'+name+'</small></button>').join('')+
-   '</div><div class="wardLine7"><b>'+m[0]+'</b> · '+trades7[i][3]+' '+state.wards7.stock[i]+'</div>'+
+  const stars=Math.max(0,...state.wards7.lots.map(a=>a?.job===i?a.star:0));
+  const m=masterworks7[i],paired=[0,1].every(k=>state.master7?.includes(i*2+k)&&heroKit(state).wear.includes(masterId7(i,k)));
+  box.innerHTML='<summary>♛ Masterworks · '+(state.master7?.length||0)+'/10</summary><section><div class="wardTabs7">'+trades7.map(([name,g],n)=>'<button data-house7="'+n+'" aria-pressed="'+(i===n)+'">'+glyph(g)+'<small>'+name+'</small></button>').join('')+
+   '</div><div class="wardLine7"><b>'+m[0]+'</b> '+glyph(trades7[i][1])+(stars?'★':'☆')+' · '+trades7[i][3]+' '+state.wards7.stock[i]+'</div>'+
    [0,1].map(k=>{
     const n=2*i+k,{id,need,gold,steel,reason}=masterPlan7(state,n),p=heroCatalog[id],owned=state.hero.bag.some(v=>v.id===id);
-    return '<div class="masterRow7">'+heroToken(p,p.slot)+'<div><b>'+p.name+'</b><small>'+m[6+k]+'</small></div></div>'+
+    return '<button type="button" data-piece15="'+k+'" aria-pressed="'+(selected===k)+'" class="masterRow7">'+heroToken(p,p.slot)+'<div><b>'+p.name+'</b><small>'+m[6+k]+'</small></div></button>'+ 
     (reason==='Forged'?'<small>✓ '+(heroKit(state).wear.includes(id)?'Equipped':'In bag')+'</small>':
-     '<div class="wardLine7">'+icon('steel')+steel+icon('gold')+gold+glyph(trades7[i][1])+need+'</div><button data-smith7="'+n+'" '+(reason?'disabled':'')+'>'+(reason||(owned?'Reforge':'Forge'))+'</button>');
-   }).join('')+'<small>Wear both · +50% to these effects</small></section>';
+     selected!==k?'':'<div class="wardLine7">'+icon('steel')+steel+icon('gold')+gold+glyph(trades7[i][1])+need+'</div><button data-smith7="'+n+'" '+(reason?'disabled':'')+'>'+(reason||((owned?'Reforge':'Forge')+' · '+p.name))+'</button>');
+   }).join('')+'<small>'+(paired?'✓ Pair active':'Wear both in one kit')+' · +50% to these effects</small></section>';
  }
+ if(parent.id==='craftList')isolateCraft15(box);
  draw();parent.querySelector('.runes6')?.after(box);if(!box.isConnected)parent.append(box);
  box.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b?.isConnected||b.disabled||!box.open||state.journey)return;
-  if(b.hasAttribute('data-house7')){i=+b.dataset.house7;draw();return}
+  if(b.hasAttribute('data-piece15')){selected=+b.dataset.piece15;draw();return}
+  if(b.hasAttribute('data-house7')){i=+b.dataset.house7;selected=0;draw();return}
+  if(+b.dataset.smith7!==i*2+selected)return;
   if(!masterSmith7(state,+b.dataset.smith7))return;
   save();screen();soundCue('forge7');
-  if(parent.id==='craftList')craftCatalog('query');else smithy();
+  if(parent.id==='craftList')craftCatalog('special-'+(parent.closest('.craftBook').selected||''));else smithy();
   const other=modal.querySelector('.relics7');
-  if(other){other.open=true;other.querySelector('[data-house7="'+i+'"]').click();other.scrollIntoView({block:'nearest'})}
+  if(other){other.open=true;other.querySelector('[data-house7="'+i+'"]').click();other.querySelector('[data-piece15="'+selected+'"]').click();other.scrollIntoView({block:'nearest'})}
  });
 }

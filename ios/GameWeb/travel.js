@@ -17,17 +17,25 @@ function routeInfo(key,s=state){
  const seconds=Math.max(2,Math.ceil(base/(1+horse*.05)));
  let fast=known?Math.max(1,Math.round(base*.56*(1-(typeof pathBoon8==='function'?pathBoon8(s,2):0)/100)/(1+roads*.04+horse*.13+Math.min(2,towns*.14)))):0;
  if(fast>1&&typeof lampLit11==='function'&&lampLit11(s,key))fast=Math.max(1,fast-Math.ceil(fast*.25));
+ if(fast>1&&typeof artReady179==='function'&&artReady179(s,'stable'))fast=Math.max(1,Math.round(fast*.8));
  const name=type==='land'?regions23[n].name:type==='saga'?sagaBooks[n].name:type==='wild'?wildRegions[n].name:zones[n][0];
  return {name,risk,seconds,known,fast,roads,horse,towns};
 }
 
 function packPreview(key){
- return state.lostPacks?.[key]?'<div class="lostAt">'+icon('bag')+'Recover on arrival'+prices(state.lostPacks[key])+'</div>':'';
+ const c=state.council13;
+ const council=c?'<small class="seal15">'+(c.recent.includes(key)?'Recent win · No seals':c.seals>=18?'Seals full · Win to refresh trade':'Win for council seals')+'</small>':'';
+ const b=state.bonds13,i=b?.lead,p=b?.folk[i],task=p&&!p.ready&&nextBond13(i,p);
+ const bond=task&&task.key===key?'<div class="bondField13"><i>'+bondBust13(i)+'</i><span>'+bondNames13(i)+' · '+task.hint+' ×'+task.count+'</span></div>':'';
+ return bond+council+(state.lostPacks?.[key]?'<div class="lostAt">'+icon('bag')+'Recover on arrival'+prices(state.lostPacks[key])+'</div>':'');
+}
+function mountIcon15(){
+ return '<i class="mount15" aria-hidden="true"><svg viewBox="0 0 32 32" fill="#e6b061" stroke="#3e2012"><path d="M4 29C6 19 9 17 12 15L5 19 1 15 12 5 11 1 17 4 22 1 21 6Q29 12 30 29H22Q23 22 18 19L15 29Z"/><circle cx="12" cy="10" r="1.5" fill="#231813"/></svg></i>';
 }
 function routeTag(key){
  const t=routeInfo(key);
  if(state.journey?.expanse!=null&&trailKey(state.journey)===key)t.risk=state.journey.tier;
- return packPreview(key)+'<div class="routeTag">'+icon('sword')+'Risk '+t.risk+'/5 <b>'+t.seconds+'s</b>'+(t.fast?icon('wolf')+'Ride '+t.fast+'s':'')+'</div>';
+ return packPreview(key)+'<div class="routeTag">'+icon('map')+'Walk '+t.seconds+'s <b>Road '+t.risk+'/5</b>'+(t.fast?mountIcon15()+'Ride '+t.fast+'s':'')+'</div>';
 }
 const crossings=[
  ['wood','Fallen oak','Climb','-HP'],['gold','Rope ferry','Pay','gold'],['food','A lost mule','Feed','food'],
@@ -54,20 +62,25 @@ function startRoad(){
 }
 function roadEvent(){
  const j=state.journey,r=j.road,t=routeInfo(trailKey(j)),count=Math.ceil(t.seconds/6);
- const [pic,name,verb,cost]=crossings[(r.seed+3*(r.stage-1))%crossings.length]||[];
+ const index=(r.seed+3*(r.stage-1))%crossings.length,[pic,name,verb,cost]=crossings[index]||[];
+ const pass=r.stage>0&&typeof freePass179==='function'?freePass179(state,index):'';
  if(j.tier)t.risk=j.tier;
  const hp=cost==='-HP',qty=hp?Math.ceil(health(state)*(.025+.012*t.risk)):1+Math.floor(t.risk/2);
- return {pic,name,verb,cost,hp,qty,t,count,can:hp?j.hp>qty:state[cost]>=qty};
+ return {pic,name,verb,cost,hp,qty:pass?0:qty,t,count,pass,can:!!pass||(hp?j.hp>qty:state[cost]>=qty)};
 }
 function roadView(){
  const j=state.journey,r=j.road,ev=roadEvent(),{t,count}=ev;
  pins.innerHTML='';pinList=[];roadMoving=false;
  const matching10=matchingGoals41(state,j),single10=matching10.length===1&&matching10[0].title.toLowerCase()===missionTitle41(j).toLowerCase();
  const fork=r.stage>0&&!r.detour&&!r.riding&&r.progress===r.stage/count;
+ const left=(p=r.progress)=>Math.ceil((1-p)*t.seconds)+'s';
+ const balance=ev.hp?j.hp:state[ev.cost],remain=balance-ev.qty;
  const options=fork?'<strong>'+icon(ev.pic)+ev.name+'</strong><div class="split">'+
-  cta('walkRoad',icon('shield')+'Detour','')+cta('cutRoad',icon(ev.hp?'heart':ev.cost)+'<span>'+ev.verb+' -'+ev.qty+'<br>'+Math.round(t.seconds*.6/count)+'s faster</span>','primary',!ev.can)+'</div>':
-  '<div class="split">'+cta('walkRoad',icon(r.riding?'wolf':'map')+(r.riding?'Resume ride':r.progress?'Resume':'Walk · '+t.seconds+'s'),'primary')+
-   (!r.progress&&!r.riding&&t.fast?cta('rideRoad',icon('wolf')+'Ride · '+t.fast+'s',''):'')+'</div>';
+  cta('walkRoad',icon('shield')+'<span>Detour · '+left()+'<br>'+balance+(ev.hp?' HP':' '+ev.cost)+'</span>',ev.pass?'':'primary')+
+  (ev.pass?cta('cutRoad',glyph('check')+'<span>'+ev.pass+'<br>Free · '+left(r.progress+.6/count)+'</span>','primary'):cta('cutRoad',icon(ev.hp?'heart':ev.cost)+'<span>'+ev.verb+' · '+left(r.progress+.6/count)+'<br>'+(ev.can?balance+' → '+remain:(ev.hp?'Need '+(ev.qty+1):'Need '+ev.qty))+(ev.hp?' HP':' '+ev.cost)+'</span>','',!ev.can))+'</div>':
+  (!r.progress&&count>1&&lvl(state,'cartographer')?'<strong>'+icon('map')+'Ahead · '+crossings[r.seed][1]+'</strong>':'')+
+  '<div class="split">'+cta('walkRoad',(r.riding?mountIcon15():icon('map'))+(r.riding?'Resume ride':r.progress?'Resume':'Walk · '+t.seconds+'s'),'primary')+
+   (!r.progress&&!r.riding&&t.fast?cta('rideRoad',mountIcon15()+'Ride · '+t.fast+'s',''):'')+'</div>';
  hud.innerHTML='<div class="roadScene"><div class="roadName">'+btn('roadPause','‹','round','Travel options')+'<div><small>Risk '+(j.tier||t.risk)+'/5 · '+(r.riding?'Riding':t.known?'Charted':'Uncharted')+'</small><h2>'+t.name+'</h2><div class="roadAim41">'+escapeVale(typeof travelAim11==='function'?travelAim11(j):missionTitle41(j))+'</div></div><b id="roadETA"></b></div>'+
   '<section class="roadDesk"><div id="roadOptions">'+(r.progress?'':single10?'<div class="questTrip credited">★ Tracked · '+escapeVale(matching10[0].progress)+'</div>':journeyMark(state,j))+options+'</div>'+cta('roadPause','Pause','')+'</section></div>';
  drawRoad();drawAtlas(last*.001);
@@ -84,6 +97,7 @@ function tickRoad(dt){
  if(r.progress>=1){
   const k=trailKey(j);if(!(state.routes??=[]).includes(k))state.routes.push(k);
   roadMoving=false;delete j.road;
+  if(typeof recover179==='function')j.hp=recover179(state,j.hp);
   const recovered=state.lostPacks?.[k];
   if(recovered){give(state,recovered);delete state.lostPacks[k]}
   save();screen();animateWorld(last*.001);
@@ -101,11 +115,18 @@ function tickRoad(dt){
 function roadAction(op){
  const j=state.journey,r=j.road,{t,can,qty,hp,cost,count}=roadEvent();
  if(op==='turnHome'){
+  if(j.oath&&r.progress===0)state.food+=18;
   roadMoving=false;state.journey=null;recenter();refresh();return;
  }
  if(op==='roadPause'){
   roadMoving=false;save();roadView();
-  panel(t.name,'map',routeTag(trailKey(j))+'<div class="kit">'+icon('build')+t.roads+'/20 '+icon('wolf')+t.horse+' '+icon('crown')+t.towns+'</div><small>Chart a route to ride it. Roads, stables, districts and charters shorten rides.</small>'+cta('close','Back to trail')+cta('turnHome','Return to town',''),false);return;
+  const mode=r.riding?'Ride':r.progress?'Walk':t.known?'Walk or ride':'First walk';
+  const fare=j.oath?'<div class="fare15">'+icon('shield')+oaths[j.id][0]+(r.progress?' · 18 food spent':' · Cancel for +18 food')+'</div>':'';
+  const caption=j.oath?(r.progress?'Return · 18 food spent':'Cancel · Refund 18 food'):'Return to town';
+  const timing=mode+' · '+Math.ceil((r.riding?t.fast:t.seconds)*(1-r.progress))+'s left · '+(j.tier?'Risk '+j.tier:'Road '+t.risk)+'/5';
+  panel(t.name,'map','<h3>'+timing+'</h3><p>'+escapeVale(travelAim11(j))+'</p>'+fare+
+   (t.known?'':'<small>Ride after reaching this destination once.</small>')+
+   '<details class="fare15"><summary>Why this time?</summary><p>'+icon('build')+' Roads '+t.roads+'/20 · '+mountIcon15()+' Stables '+t.horse+' · '+icon('crown')+' Districts & charters '+t.towns+'</p><small>Stables shorten walks. All three speed up rides.</small></details>'+cta('close','Back to trail')+cta('turnHome',caption,''),false);return;
  }
  if(op==='close'){closePanel();return}
  if(roadMoving||!['walkRoad','cutRoad','rideRoad'].includes(op))return;
@@ -153,8 +174,8 @@ function cityMap(full=false){
   return dot;
  }).join('');
  panel('City map','build','<div class="townChart '+(full?'wide':'')+'"><div class="surveyPaper">'+svg+dots+'</div><button class="chartNorth" aria-label="Reset city map"><i>▲</i>N</button></div>'+
- '<div class="tierLine">'+s.town.length+' sites · '+s.districts.length+'/8 districts '+btn(full?'cityMap':'survey',full?'Center +':'All land -','surveyZoom')+'</div>'+
- '<div class="hallTools">'+btn('build',icon('build')+'Build')+btn('streets',icon('map')+'Edit')+btn('travel',icon('crown')+'World')+'</div>',false);
+ '<div class="tierLine">'+s.town.length+' sites · '+s.districts.length+'/8 districts '+btn(full?'cityMap':'survey',full?'My city':'Full map','surveyZoom')+'</div>'+
+ '<small>Pinch to zoom · Twist to turn</small><div class="hallTools">'+btn('build',icon('build')+'Build')+btn('streets',icon('map')+'Streets')+btn('travel',icon('crown')+'World')+'</div>',false);
  surveyGestures(modal.querySelector('.townChart'),initial,edge);
 }
 

@@ -7,7 +7,7 @@ function gatherIndicator(active){
   run.classList.toggle('active',running);run.setAttribute('aria-pressed',String(running));
   run.setAttribute('aria-label',running?'Stop Auto Run':'Auto Run · Fight, gather and travel');
   run.firstChild.innerHTML=running?'■':routePath10;
-  run.lastChild.textContent=running?'Stop':'Auto Run';
+  run.lastChild.textContent=running?(safety6(state,autoGather.j)?'Stop · 35%':'Stop'):'Auto Run';
   run.setAttribute('aria-disabled',String(!!active&&!running));
  }
  active=active&&!running;
@@ -19,6 +19,10 @@ function gatherIndicator(active){
  button.setAttribute('aria-disabled',String(running));
  button.lastChild.textContent=active?'Stop':'Gather';
  if(active||running)clearRouteNote10();
+ if(run){
+  run.title=running?'Explore and fight':'Explore and fight · Bosses are manual';
+  run.classList.toggle('cautious15',!!(running&&safety6(state,autoGather.j)));
+ }
 }
 function stopGather(reason){
  if(!autoGather)return;

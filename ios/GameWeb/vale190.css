@@ -1,0 +1,56 @@
+/* Field notebook, atlas and town share a dark blue lacquer and warm brass trim. */
+#hud .headStock,#hud .nav.dock189,#modal .cvChart>header,#modal .cvChart .atlasTools{background:linear-gradient(165deg,#273950,#121e31 85%);border-color:#ebc476;box-shadow:inset 0 2px #ffffff14,0 3px 9px #14213346}
+#hud .headStock{border-radius:14px}
+#hud .tools .round,#hud .settings.round{border:1.5px solid #edd296;background:#182938ed;box-shadow:0 3px 5px #17253447,inset 0 0 0 2px #d7bc792b}
+#hud .nav.dock189{border-radius:13px 13px 19px 19px}
+#hud .nav.dock189>button{font-weight:850}
+#hud .nav.dock189>button.hero i{background:#166963;box-shadow:0 0 0 2px #142238,0 0 0 4px #ebc784,0 4px 9px #081321b5}
+#hud button.ribbon190{border:1px solid #e8b763;background:linear-gradient(110deg,#16293af7,#193742ee);box-shadow:inset 4px 0 #f7ca7f,0 3px 5px #14213346;border-radius:6px 18px 18px 6px}
+#hud button.ribbon190 .tracking{color:#ffd391;font-size:10px;letter-spacing:.45px}
+#hud button.ribbon190 strong{color:#fff7e0}
+#hud button.ribbon190.ready{background:#176452}
+#hud .cityServices{gap:0}
+#hud .cityServices>button.frame{border-radius:0;background:linear-gradient(#223449f7,#18283cf7);color:#fff3d6;border-color:#eac78b;box-shadow:inset 0 2px #ffffff0d}
+#hud .cityServices>button:first-child{border-radius:16px 0 0 16px}
+#hud .cityServices>button:last-child{border-radius:0 16px 16px 0}
+#hud .cityServices>button.jobsToggle16{background:#214346}
+#modal .journalPage .folio .course190{display:flex;align-items:center;gap:7px;font-weight:900;color:#42281d}
+#modal .course190>i{width:24px;height:24px}
+#modal .folio .journalGoal.next190{border:1px solid #a0744055;border-radius:10px;background:#fff3d04f;padding-inline:8px;margin:5px 0}
+#modal .folio .offerWitness1810 summary,#modal .folio .museum190 summary{min-height:46px;line-height:46px;font-weight:850}
+#modal .folio .museum190 article{padding:10px 5px;border-top:1px solid #79442566}
+#modal .museum190 article i{width:24px;height:24px;float:left;margin-right:8px}
+#modal .museum190 small{display:block}
+#modal .itinerary190{background:linear-gradient(145deg,#1a3340,#111e2b);border-color:#e2b873;border-radius:16px}
+#modal .itinerary190 .worldHead{isolation:isolate;position:relative;overflow:hidden;border-radius:10px;gap:4px;min-height:48px;padding-inline:6px;background:#122334}
+#modal .itinerary190 .worldHead .sky190{position:absolute;inset:0;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,#0002,#000 72%)}
+#modal .itinerary190 .worldHead h2{font-size:clamp(13px,4vw,19px);color:#fff3cc;text-shadow:1px 1px 3px #030a0e}
+#modal .itinerary190 .worldHead .routeTag{color:#fff0c9;background:#0e2338dc;border:1px solid #efc47977}
+#modal .itinerary190 .aim11{background:#0f252e;border-left:3px solid #f4c66b;padding:8px;border-radius:6px 11px 11px 6px;margin-block:6px}
+#modal .itinerary190 .aim11 strong{color:#fff2cd}
+#modal .itinerary190 .pay11{border:1px solid #8fbcad44;background:#153c3e;color:#eefff4}
+#modal .itinerary190 .why11{padding:2px 5px;color:#b3e3d1}
+#modal .itinerary190 .take190 summary{display:flex;align-items:center;gap:8px;min-height:44px;color:#fde3aa;font-weight:800}
+#modal .take190 summary i{width:21px;height:21px}
+#modal .take190 summary:after{content:'+';margin-left:auto}
+#modal .take190[open] summary:after{content:'−'}
+#modal .itinerary190 .townElse190 .else161{background:#29414b;color:#f6dfb2}
+#modal .itinerary190 .split>button.primary{background:linear-gradient(#297666,#13564c);border:1px solid #ffdaa0}
+#modal .itinerary190 .split.booked189>button{background:linear-gradient(#99582f,#643822)}
+@media (min-height:690px){#modal .itinerary190 .worldHead{min-height:67px}}
+@media (max-width:355px){#modal .itinerary190 .worldHead{padding-inline:1px}#modal .itinerary190 .routeTag{font-size:10px;padding:4px}}
+#modal .dig190{padding:10px;border-radius:12px;background:#182d35;color:#ffe2ab;margin:6px 0;border:1px solid #ae7b48}
+#modal .dig190 strong{display:flex;align-items:center;gap:9px}
+#modal .dig190 strong i{width:27px;height:27px}
+#modal .dig190 small{display:block;color:#e3efdf;margin:4px}
+#modal .earth190{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#modal .earth190 button{background:radial-gradient(ellipse at 40% 20%,#97603a,#61361f);color:#ffdb8a;border:1px solid #d8a160;border-radius:8px;min-height:46px;font:bold 21px Georgia}
+#modal .earth190 button:disabled{opacity:1;background:#244b4a;color:#fff7b8}
+#hud .radar.spark190:after{content:'✧';position:absolute;inset:auto auto -6px -6px;display:grid;place-items:center;width:27px;height:27px;background:#613917;border:2px solid #ffd178;color:#ffe991;border-radius:50%;font-size:20px}
+#modal .clue190{display:block;margin:7px;font-weight:bold}
+
+#pins button.banner .portrait190{width:29px;height:29px;margin:-4px -8px -4px 1px;filter:drop-shadow(0 2px 1px #170c16aa)}
+#modal .door190 .portrait190{width:39px;height:39px;flex:none}
+#modal .station .door190{border-left:4px solid #ffd990;background:linear-gradient(110deg,#703c38,#372238)}
+#hud button.ribbon190:not(.ready) .tracking{background:linear-gradient(90deg,#fbcb7955 var(--steps190,0%),transparent 0) no-repeat bottom / 100% 2px}
+#hud .cityServices button.jobsToggle16.frame{border-radius:0;background:linear-gradient(#295550,#18383d)}

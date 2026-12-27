@@ -29,6 +29,7 @@ function floorArms179(j){
 function phaseArms179(n){return n.beast?.boss>=0?n.beast.phase:0}
 function badgeArms179(n){
  if(n.armored)return 'Parry to pierce';
+ if(n.beast?.reply190&&!autoArms179())return n.beast.pulse190?'Strike · Stop':'Strike +25%';
  const phase=phaseArms179(n),weak=weakArms179(n);
  if(phase===3&&n.open>0)return 'III · Exposed +20%';
  if(phase===2)return 'II · Parry 2s';
@@ -119,8 +120,9 @@ function cueArms179(s,n,button){
  }
  const weak=foe?weakArms179(n):null,phase=foe?phaseArms179(n):0;
  const name=weak!=null?heroWeapons[weak][0]:'';
- const text=!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
- const hint=armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
+ const combo=foe&&n.beast?.reply190&&!autoArms179();
+ const text=combo?(n.beast.pulse190?'Interrupt!':'+25%'):!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
+ const hint=combo?(n.beast.pulse190?'Strike now for +25% damage and interrupt the blast.':'Strike now for +25% damage.'):armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
  if(button.dataset.edge179!==text)button.dataset.edge179=text;
  if(button.getAttribute('aria-description')!==hint)button.setAttribute('aria-description',hint);
 }

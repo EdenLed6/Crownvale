@@ -2,7 +2,7 @@
 // One description feeds the map, route comparison, travel and the expedition ledger.
 const purposes11={
  best:['map','For you','Tracked goals and fresh routes'],
- steel:['steel','Steel','Starsteel · Forge weapons and armor'],
+ steel:['steel','Starsteel','Forge weapons and armor'],
  ore:['ore','Iron ore','3 ore → 1 ingot at the Smithy'],
  ink:['ink','Insight','Spend at the Academy to discover skills'],
  keepsake:['gem','Keepsakes','Three unique finds for your Highkeep'],
@@ -47,17 +47,19 @@ function startItinerary11(s,j){
  const required=missionCredit(s,j)&&activeQuest(s).areas?.length===1&&activeQuest(s).areas[0]===key;
  const offer=suggest10(s),target=offer>=0?'land:'+offer:'';
  const kind=!same?'change':required?'tracked':j.expanse!=null&&offer<0?'no lead':'repeat';
- j.itinerary11={start:s.activeMs||0,xpBefore:s.xp,kind,target};
+ const orders=typeof matchingGoals41==='function'?matchingGoals41(s,j).filter(g=>g.order&&!g.done).map(g=>g.key):[];
+ j.itinerary11={start:s.activeMs||0,xpBefore:s.xp,kind,target,...(orders.length?{orders}:{})};
  if(audit10.enabled)note10('departure',key+' '+kind,j);
 }
 function validItinerary11(s){
- const ticket=v=>v&&['change','tracked','no lead','repeat'].includes(v.kind)&&
+ const validOrders=a=>a===undefined||Array.isArray(a)&&a.length<=4&&new Set(a).size===a.length&&a.every(k=>typeof orderId41==='function'&&orderId41(k));
+ const ticket=v=>v&&validOrders(v.orders)&&['change','tracked','no lead','repeat'].includes(v.kind)&&
   (v.target===''||typeof v.target==='string'&&v.target.startsWith('land:')&&Object.hasOwn(trailTable,v.target));
  const m=s.journey?.itinerary11;
  if(m?.xpBefore!==undefined&&(!Number.isSafeInteger(m.xpBefore)||m.xpBefore<0||m.xpBefore>s.xp))return false;
  if(m!==undefined&&(!ticket(m)||!Number.isSafeInteger(m.start)||m.start<0||m.start>(s.activeMs||0)))return false;
  return s.log11===undefined||Array.isArray(s.log11)&&s.log11.length<=32&&s.log11.every(r=>ticket(r)&&typeof r.key==='string'&&Object.hasOwn(trailTable,r.key)&&
-  typeof r.style==='string'&&/^[a-z0-9/]{1,36}$/i.test(r.style)&&Number.isSafeInteger(r.seconds)&&r.seconds>=0&&[0,1,2,3].includes(r.result));
+  (r.awards===undefined||typeof r.awards==='string'&&/^[01]{1,4}$/.test(r.awards)&&r.awards.length===r.orders?.length)&&(r.mission===undefined||typeof r.mission==='string'&&r.mission.length<=64)&&(r.xp===undefined||Number.isSafeInteger(r.xp)&&r.xp>=0)&&typeof r.style==='string'&&/^[a-z0-9/]{1,36}$/i.test(r.style)&&Number.isSafeInteger(r.seconds)&&r.seconds>=0&&[0,1,2,3].includes(r.result));
 }
 function endItinerary11(s,j,fell){
  const ticket=j.itinerary11;
@@ -66,7 +68,8 @@ function endItinerary11(s,j,fell){
  // Include direct grants from investigations and mastery in the trip total.
  if(ticket.xpBefore!==undefined)j.xp=s.xp-ticket.xpBefore;
  const list=s.log11??=[];
- list.unshift({key:trailKey(j),style:style11(j),seconds,kind,target,result:fell?0:j.tale11?.resolved?3:victoryKind(j)?2:1});
+ const awards=ticket.orders?.map(k=>s.jobs41?.done.includes(k)?1:0).join('');
+ list.unshift({...(ticket.orders?{orders:ticket.orders,awards}:{}),key:trailKey(j),style:style11(j),seconds,kind,target,mission:typeof goalReceipt15==='function'?goalReceipt15(s,j):undefined,xp:j.xp,result:fell?0:j.tale11?.resolved?3:victoryKind(j)?2:1});
  if(list.length>32)list.length=32;
  delete j.itinerary11;
 }
@@ -76,44 +79,51 @@ function travelLedger11(s){
  return '<details class="ledger11"><summary>'+icon('map')+'Recent journeys · '+list.length+'</summary>'+list.map(r=>{
   const name=routeInfo(r.key,s).name;
   const result=['Fell','Returned','Victory','Case solved'][r.result];
-  return '<div class="ledgerEntry11"><b>'+escapeVale(name)+'</b><span>'+result+'</span><time>'+Math.floor(r.seconds/60)+'m '+r.seconds%60+'s</time></div>';
+  const paid=r.awards?r.orders.map((k,i)=>'<small>'+(r.awards[i]==='1'?'✓ ':'× ')+escapeVale(orderGuide41(s,k).title)+'</small>').join(''):'';
+  const receipt=r.mission?'<small>'+escapeVale(r.mission)+' · '+(r.result>=2?'✓':'Missed clear')+(Number.isSafeInteger(r.xp)?' · +'+r.xp+' XP':'')+'</small>':'';
+  return '<div class="ledgerEntry11"><b>'+escapeVale(name)+receipt+paid+'</b><span>'+result+'</span><time>'+Math.floor(r.seconds/60)+'m '+r.seconds%60+'s</time></div>';
  }).join('')+'</details>';
 }
 function specialTrip11(s,filter){
  const g=activeQuest(s);
- if(filter==='tale')return '<div class="special11">Local cases · Realm → Tales<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
+ if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · Realm → Tales<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
  if(filter!=='best')return '';
  if(guides41(s).some(q=>q.key==='pale')){
   const t=routeInfo('zone:0',s);
-  return '<button type="button" class="pick11 featured11" data-do="wolf11">'+icon('wolf')+'<span><strong>★ Hunt the Pale King</strong><small>Read tracks → defeat the white wolf</small><b>Pale Fang · +4 attack · 65 XP</b></span><em>'+t.seconds+'s<br>Boss</em></button>';
+  return '<button type="button" class="pick11 '+(g.key==='pale'?'featured11':'pinned17')+'" data-do="wolf11">'+icon('wolf')+'<span><strong>'+(g.key==='pale'?'★':'◇')+' Hunt the Pale King</strong><small>Read tracks → defeat the white wolf</small><b>Pale Fang · +4 attack · 65 XP</b></span><em>'+t.seconds+'s<br>Boss</em></button>';
  }
  if(g.tool)return '<div class="special11">'+escapeVale(g.title)+'<small>'+escapeVale(g.where)+' · '+escapeVale(g.progress)+'</small></div>';
  return '';
+}
+function wolfChoice17(s,primary,optional=false){
+ const mark=optional?'Optional':primary?'◆ Tracked':'◇ Also tracked';
+ return '<div class="hunt17 '+(primary?'lead17':'side17')+'">'+icon('wolf')+'<div><small>'+mark+' · Special hunt</small><strong>Hunt the Pale King</strong><small>Read tracks → slay the white wolf</small><b>+65 XP · '+(s.hunts?'Pale Fang owned':'Pale Fang +4 attack')+'</b></div></div>';
 }
 function wolfPreview11(){
  const a=atlas23,f=a.find11,chart=modal.querySelector('.cvChart');
  if(!chart||state.chapter<2||state.journey)return;
  if(f&&!f.reading){f.scroll=chart.querySelector('.pickList11').scrollTop;f.reading=true}
- const t=routeInfo('zone:0'),key='zone:0';
+ const t=routeInfo('zone:0'),key='zone:0',fromBriar=a.selection===key&&!!chart.querySelector('.worldSheet[data-destination="zone:0"]');
  chart.querySelector('.worldSheet')?.remove();
  a.selection=null;
  const wolf=monster(0,0,0,true,state.hunts+1);
- const head='<div class="worldHead">'+(f?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>The Pale King</h2><span class="routeTag">Road '+t.risk+'/5</span>'+btn('exitFind11','×','round','Dismiss')+'</div>';
+ const head='<div class="worldHead">'+(fromBriar?btn('backHunts17','‹','round','Back to Briarwood'):f?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>The Pale King</h2><span class="routeTag">Road '+t.risk+'/5</span>'+btn('exitFind11','×','round','Dismiss')+'</div>';
  const combat='<div class="foe14">'+icon('wolf')+'<span>Boss</span>'+icon('heart')+wolf.hp+' HP '+icon('sword')+wolf.damage+' attack</div>';
  const aim='<div class="aim11"><div><small>Briarwood · Special hunt</small><strong>Read tracks → find the key → slay the white wolf</strong></div></div>';
- const payment='<div class="atlasFacts pay11"><span>On victory</span><b>'+ledgerIcon('steel')+'+4 steel · +65 XP</b></div><div class="why11">'+(state.hunts?'Pale Fang already owned':'Pale Fang · permanent +4 attack')+'</div>';
- chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame wolfSheet11">'+head+'<div class="atlasScroll91">'+journeyMark(state,{legend:true,id:0})+aim+combat+payment+packPreview(key)+'</div><div class="split">'+cta('startHunt',icon('wolf')+'Hunt · '+t.seconds+'s')+'</div></section>');
+ const payment='<div class="atlasFacts pay11"><span>On victory</span><b>'+ledgerIcon('steel')+'+4 Starsteel · +65 XP</b></div><div class="why11">'+(state.hunts?'Pale Fang already owned':'Pale Fang · permanent +4 attack')+'</div>';
+ chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame wolfSheet11">'+head+'<div class="atlasScroll91">'+journeyMark(state,{legend:true,id:0})+orderNotice15(state,{legend:true,id:0})+aim+combat+payment+packPreview(key)+'</div><div class="split">'+cta('startHunt',icon('map')+'Prepare hunt · '+t.seconds+'s')+'</div></section>');
 }
 function mapRoad11(s,g){
  const i=lampIndex11(g.key);
  if(i<0)return '';
  const [key,n,name]=lanterns11[i];
- if(lampLit11(s,g.key))return '<div class="why11">✓ Lantern road · Faster rides</div>';
- if(!g.j.wild)return '';
- return '<div class="why11">'+(s.explorations?.[key]?'Next':'Unlock')+' · '+name+' in '+regions23[n].name+'</div>';
+ if(lampLit11(s,g.key))return netLamp15(s,i);
+ if(!g.j.wild)return s.explorations?.[key]&&!g.j.under43?netLamp15(s,i):'';
+ return netLamp15(s,i)+'<small>'+(s.explorations?.[key]?'Next':'Explore here first, then')+' · '+regions23[n].name+' · '+lanterns11[i][4]+' · Return alive</small>';
 }
 function questPay11(s,g){
  if(g.done||g.lock)return '';
+ if(g.guard)return g.xp+' XP';
  if(g.order)return g.xp+' XP · 1 seal';
  const id=g.key;
  return ({pale:'65 XP · +4 attack',moon:'85 XP · +15 health',bells:'Stars · 6 steel on clear'})[id]||(/^case[0-2]$/.test(id)?(75+25*Number(id.slice(4)))+' XP':'');
@@ -132,12 +142,12 @@ function optional11(s,i,lead,story){
  const river=typeof riverMark7==='function'?riverMark7(s,i):'';
  const focus=s.trace9?.focus===i||s.trace9?.relay===i;
  const prioritise=atlas23.find11?.filter==='tale';
- const offers=(focus?'':lead)+(prioritise?'':story);
- return (focus?lead:'')+river+(offers?'<details class="side11"><summary>'+icon('quest')+'Optional stories</summary>'+offers+'</details>':'');
+ const offers=(focus||prioritise?'':lead)+(prioritise?'':story);
+ return (focus||prioritise?lead:'')+river+(offers?'<details class="side11"><summary>'+badge15('pennant')+(s.tales11?.[i]?'Optional · '+benefit11(s.tales11[i],i):'Optional · Silver pennant +30 XP')+'</summary>'+offers+'</details>':'');
 }
 function prize11(g,filter){
  const k=filter&&g.earn[filter]?filter:'';
- return Object.entries(g.earn).filter(([id])=>!k||id===k).map(([id,n])=>'<span data-earn11="'+id+'" data-amount="'+n+'">'+(id==='xp'?'':ledgerIcon(id))+'+'+n+' '+({xp:'XP',steel:'steel',ore:'iron ore',ink:'insight'})[id]+'</span>').join('');
+ return Object.entries(g.earn).filter(([id])=>!k||id===k).map(([id,n])=>'<span data-earn11="'+id+'" data-amount="'+n+'">'+(id==='xp'?'':ledgerIcon(id))+'+'+n+' '+({xp:'XP',steel:'Starsteel',ore:'iron ore',ink:'insight'})[id]+'</span>').join('');
 }
 function tripLabel11(g){
  return g.style+(g.keepsake?(g.first?' · New keepsake':' · Keepsake owned'):g.j.expanse!=null?(g.first?' · First clear':' · Return'):'');
@@ -146,18 +156,21 @@ function tripFacts11(s,g,tracked,alongside=false){
  const j=g.j,i=j.expanse,land=i!=null,wild=!!j.wild;
  const matches=matchingGoals41(s,j);
  const target=matches.some(x=>x.title.toLowerCase()===g.goal.toLowerCase());
- const effect=land?(g.first?'Unlock ':'Owned · ')+g.gift+' · '+relicEffect(i):g.keepsake?(g.first?g.gift+' · Highkeep upgrade':g.gift+' already owned'):wild?(g.first?'New · ':'Owned · ')+g.gift:'Steel for equipment';
+ const effect=land?(g.first?'Unlock ':'Owned · ')+g.gift+' · '+relicEffect(i):g.keepsake?(g.first?g.gift+' · Highkeep upgrade':g.gift+' already owned'):wild?(g.first?'New · ':'Owned · ')+g.gift:'Starsteel for equipment';
  const hint=typeof projectHint10==='function'&&projectHint10(s,j);
  const lead=!wild&&!land&&typeof branchLead11==='function'&&branchLead11(s,j.id);
+ const paired=j.id===0&&s.chapter>=2&&guides41(s).some(q=>q.key==='pale');
  const label=target&&!wild&&!land?'Find the brass key':g.step;
- const alternate=j.id===0&&guides41(s).some(x=>x.key==='pale');
+ const foe=!wild&&!land&&(j.id===0||j.id===3)?monster(j.id,0,0,true,0):null;
+ const power=foe?'<div class="foe14">'+icon('sword')+'<strong>'+foe.hp+' HP · '+foe.damage+' attack</strong></div>':'';
+
  const selected=land&&!j.under43&&atlas23.find11?.filter==='tale';
- const tale=selected?'<div class="aim11 primaryTale11">'+icon(art11[tales11[i][1]])+'<div><strong>'+tales11[i][0]+'</strong><small>Silver pennant · '+(s.tales11?.[i]?benefit11(s.tales11[i],i):rule11[tales11[i][1]]+' · +30 XP')+'</small></div></div>':'';
- return tale+tracked+(alternate?btn('wolf11',icon('wolf')+'Pale King · Separate hunt','wolfLink11'):'')+'<div class="aim11">'+icon(g.pic)+'<div><small>'+(selected||alongside?'Separate clear · ':'')+tripLabel11(g)+'</small><strong>'+escapeVale(label)+'</strong></div></div>'+
+ const tale=selected?'<div class="aim11 primaryTale11">'+badge15('pennant')+'<div><strong>'+tales11[i][0]+'</strong><small>Silver pennant · '+(s.tales11?.[i]?benefit11(s.tales11[i],i):rule11[tales11[i][1]]+' · +30 XP')+'</small></div></div>':'';
+ return tale+(selected&&typeof innPreview14==='function'?innPreview14(s,i):'')+tracked+orderNotice15(s,j)+'<div class="aim11">'+(g.keepsake?badge15(g.j.wild,!g.first):icon(paired?'brassKey':g.pic))+'<div><small>'+(selected||alongside?'Separate clear · ':'')+tripLabel11(g)+'</small><strong>'+escapeVale(label)+'</strong></div></div>'+power+
   '<div class="atlasFacts pay11"><span>On clear</span><b>'+prize11(g)+'</b></div>'+
   '<div class="why11">'+escapeVale(effect)+'</div>'+
   (hint?'<div class="project10">'+icon('anvil')+escapeVale(hint)+'</div>':'')+
-  (lead?'<div class="why11">'+escapeVale(lead)+'</div>':'')+mapRoad11(s,g);
+  (lead?'<div class="why11">'+escapeVale(lead)+'</div>':'')+(land?'':mapRoad11(s,g));
 
 }
 function mapChoices11(s){
@@ -176,10 +189,19 @@ function pickTrips11(s,filter){
  if(plan)add(plan);
  const nextLamp=choices.find(g=>g.j.expanse!=null&&lampQuest11(s,g.j.expanse));
  if(nextLamp)add(nextLamp);
+ const pool=typeof variedTrips189==='function'&&s.recent189?.length?variedTrips189(s,choices):choices;
+ if(pool!==choices){
+  const fresh=pool.find(g=>g.risk<=Math.min(5,2+Math.floor(s.chapter/3)));
+  if(fresh){
+   fresh.rotation1810=true;
+   if(selected.includes(fresh))selected.splice(selected.indexOf(fresh),1);
+   selected.splice(1,0,fresh);
+  }
+ }
  const varied=suggest10(s);
  if(varied>=0)add(choices.find(g=>g.j.expanse===varied));
  for(const section of ['zone:','wild:','land:']){
-  const options=choices.filter(g=>g.key.startsWith(section));
+  const options=pool.filter(g=>g.key.startsWith(section));
   add(options.find(g=>!g.known)||options[0]);
  }
  return selected;
@@ -189,7 +211,8 @@ function shortGoal11(s,g,type){
  return g.j.expanse!=null?g.step:g.goal;
 }
 function toolTip11(s,filter){
- if(filter==='tale')return 'Field stories · Find the silver pennant near the trailhead.';
+ if(filter==='tale')return 'In the field · Look for a silver pennant or an inn.';
+ if(['ink','ore','steel'].includes(filter))return (filter==='steel'?s.steel:s.domain[filter])+' held · '+purposes11[filter][2];
  if(filter!=='best')return purposes11[filter][2];
  const q=activeQuest(s);
  if(q.price)return 'Deliver materials in Journal';
@@ -205,20 +228,27 @@ function finder11(filter='best',reset=false){
  const f=a.find11??={view:{mode:a.mode,scale:a.scale,offset:[...a.offset]},scroll:0};
  if(reset||filter!==f.filter)f.scroll=0;
  f.filter=filter;f.reading=false;
- const tiles=pickTrips11(state,filter).filter(g=>filter!=='best'||activeQuest(state).key!=='pale'||g.key!=='zone:0'||missionCredit(state,g.j)).map(g=>{
+ const primary=activeQuest(state),special=specialTrip11(state,filter);
+ const trips=pickTrips11(state,filter).filter(g=>filter!=='best'||primary.key!=='pale'||g.key!=='zone:0'||missionCredit(state,g.j));
+ const best=filter==='best'?trips.findIndex(g=>questMatches161(state,primary,g.j)):-1;
+ if(best>0)trips.unshift(trips.splice(best,1)[0]);
+ const tiles=trips.map(g=>{
   const matches=matchingGoals41(state,g.j),on=matches.length>0,i=g.j.expanse;
   const lamp=filter==='best'&&i!=null&&lampQuest11(state,i);
   const offeredRisk=filter==='best'&&i!=null?suggestedTier13(state,i,g.risk):g.risk;
   const shown=offeredRisk===g.risk?g:tripSpec11(state,g.key,offeredRisk);
   const links=filter==='best'?stakes14(state,shown.j).filter(r=>r.eligible):[];
   const first=links[0],focus=matches.map(q=>q.title).join(' · ');
+  const reason=filter==='best'?(g.rotation1810&&!on&&!first&&!lamp?'Change of pace':planReason15(state,g,on,first,lamp))+' · ':'';
+  const also=['ink','ore'].includes(filter)&&g.earn.ore&&g.earn.ink?' · Also +'+(filter==='ore'?g.earn.ink+' insight':g.earn.ore+' ore'):'';
   const goal=filter==='best'&&focus?focus:first?links.map(r=>r.title+' · '+r.detail).join(' / '):lamp?lamp[4]:shortGoal11(state,g,filter);
-  const why=filter==='best'&&on&&matches.some(q=>q.order)?orderPay14(matches):first?first.returnRule:lamp?lamp[2]+' · +40 XP':filter==='tale'?(state.tales11?.[i]?'✓ Settled':'Pennant · +30 XP'):filter==='keepsake'?g.gift+(g.first?'':' ✓'):'Clear · '+prize11(shown,filter==='best'&&i!=null?'ore':filter);
-  return '<button class="pick11'+(first||on?' linked14':'')+'" data-do="see11:'+g.key+'">'+(first?glyph(first.pic):icon(g.pic))+'<span><strong>'+(on?'★ ':'')+escapeVale(g.name)+'</strong><small>'+escapeVale(goal)+'</small><b>'+why+'</b></span><em>'+g.seconds+'s<br>Risk '+offeredRisk+'<br><span class="prior14">'+routeStatus14(state,g)+'</span></em></button>';
- }).join('');
+  const why=filter==='best'&&on&&matches.some(q=>q.order)?orderPay14(matches):first?first.returnRule:lamp?lamp[2]+' · +40 XP':filter==='tale'?(state.tales11?.[i]?'✓ Settled':'Pennant · +30 XP'):filter==='keepsake'?(g.first?'Find ':'✓ ')+g.gift+' · Highkeep'+(g.first?' · +95 XP':' · Hunt +3 Starsteel'):'Clear · '+prize11(shown,filter==='best'&&i!=null?'ore':filter);
+  return '<button class="pick11'+(first||on?' linked14':'')+'" data-do="see11:'+g.key+'">'+(filter==='keepsake'?badge15(g.j.wild,!g.first):first?glyph(first.pic):icon(g.key==='zone:0'?'brassKey':g.pic))+'<span><strong>'+(on?questMatches161(state,primary,g.j)?'★ ':'◇ ':'')+escapeVale(g.name)+'</strong><small>'+escapeVale(reason+goal)+'</small><b>'+why+also+'</b></span><em>'+g.seconds+'s<br>Risk '+offeredRisk+'<br><span class="prior14">'+routeStatus14(state,g)+'</span></em></button>';
+ });
+ if(special)tiles.splice(best<0?0:1,0,special);
  chart.querySelector('.worldSheet')?.remove();
  a.selection=null;
- chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame findSheet11"><div class="worldHead"><h2>Find a trip</h2>'+btn('dismissWorld','×','round','Close finder')+'</div><div class="findBody11"><div class="filters11">'+Object.entries(purposes11).map(([k,[pic,name]])=>btn('purpose11:'+k,(['ore','ink','steel'].includes(k)?ledgerIcon(pic):icon(pic))+name,k===filter?'chosen':'')).join('')+'</div><div class="pickList11"><div class="advice11">'+escapeVale(toolTip11(state,filter))+'</div>'+specialTrip11(state,filter)+tiles+'</div></div></section>');
+ chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame findSheet11"><div class="worldHead"><h2>Find a trip</h2>'+btn('dismissWorld','×','round','Close finder')+'</div><div class="findBody11"><div class="filters11">'+Object.entries(purposes11).map(([k,[pic,name]])=>btn('purpose11:'+k,(['ore','ink','steel'].includes(k)?ledgerIcon(pic):icon(pic))+name,k===filter?'chosen':'')).join('')+'</div><div class="pickList11"><div class="advice11">'+escapeVale(toolTip11(state,filter))+'</div>'+tiles.join('')+'</div></div></section>');
  chart.querySelector('.pickList11').scrollTop=f.scroll;
 }
 function openPick11(key){
@@ -226,7 +256,7 @@ function openPick11(key){
  if(!f||f.reading||!modal.querySelector('.pickList11')||!pickTrips11(state,f.filter).some(g=>g.key===key))return;
  f.scroll=modal.querySelector('.pickList11').scrollTop;f.reading=true;
  const mode=atlasMode(key);
- if(mode!==a.mode)worldAtlas(mode);
+ if(mode!==a.mode)worldAtlas(mode,a.filter175,a.focus175);
  a.find11=f;
  atlasPreview(key);
 }
@@ -234,7 +264,7 @@ function dismissFinder11(){
  const a=atlas23,f=a.find11;
  if(!f)return false;
  a.find11=null;
- if(a.mode!==f.view.mode)worldAtlas(f.view.mode);
+ if(a.mode!==f.view.mode)worldAtlas(f.view.mode,a.filter175,a.focus175);
  Object.assign(a,f.view);a.selection=null;
  modal.querySelector('.worldSheet')?.remove();
  drawAtlas(last*.001);

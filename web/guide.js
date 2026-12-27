@@ -242,6 +242,7 @@ function townFocus(){
  tag.dataset.do='inspect:'+state.town.indexOf(b);
  tag.setAttribute('aria-label','Manage '+structures[b.t][0]+' level '+b.l);
  tag.innerHTML='<em class="nameplate151"><span>'+b.l+'</span>'+structures[b.t][0]+(ready?'<b>↑</b>':'')+'</em>';
+ if(typeof portrait190==='function')tag.querySelector('.nameplate151').insertAdjacentHTML('beforeend',portrait190(state,b.t));
  pins.append(tag);pinList.push({el:tag,n:b,y:b.t==='keep'?5.92:3.17,banner:true});
 }
 function captureVitals(j){

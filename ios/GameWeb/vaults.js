@@ -1,9 +1,9 @@
 'use strict';
 // The trial is a compact, reproducible state machine. Hints and the solver use the same legal moves as touch input.
 const vaultTypes=[
- ['Sun lock','☼','Turn each wheel upright'],['Silver mirrors','╱','Align the tilted mirrors'],['Twin runes','ᛟ','Find matching runes'],['Stone plates','✥','Tap a cross to dim every plate'],
- ['Star trail','✦','Join the stars in order'],['Spring sluice','≈','Connect the watercourse'],['Bell echoes','♫','Repeat the lit sequence'],['Drift tiles','▧','Slide 1 to 8 into order'],
- ['Watch fires','♜','One per row and column. No diagonals.'],['Wayward winds','✧','Turn each vane east. Neighbors turn too.'],['Shadow dial','☾','Match each pair of shadows'],['The final seal','✵','Clear the linked seals']
+ ['Sun lock','☼','Turn each wheel upright'],['Silver mirrors','╱','Align the tilted mirrors'],['Twin runes','ᛟ','Find matching runes'],['Stone plates','✥','Flip center + neighbors · All dark'],
+ ['Star trail','✦','Join the stars in order'],['Spring sluice','≈','Rotate each channel to its stencil'],['Bell echoes','♫','Repeat the lit sequence'],['Drift tiles','▧','Slide 1 to 8 into order'],
+ ['Watch fires','♜','One per row and column. No diagonals.'],['Wayward winds','✧','Aim east · Also turns right and below'],['Shadow dial','☾','Match each pair of shadows'],['The final seal','✵','· → I → II → ·  |  Same row right + column below']
 ];
 function makeVault(kind,seed,legacy=false){
  let z=seed>>>0;
@@ -112,7 +112,7 @@ function drawVault(hint=false,demo=false){
  const v=state.vault,k=v.kind,[title,symbol,help]=vaultTypes[k],win=vaultWin(v),pick=hint&&!win?vaultHint(v):-1;
  const width=[2,8,10].includes(k)?4:3,face='♞✦☾✚✿☀';
  const display=(n,i)=>{
-  if(k===2||k===10)return i===v.focus||v.trail.includes(i)||k===10?(k===10&&v.cells.indexOf(n)!==i?'<span style="opacity:.44;transform:scaleX(-1)">'+face[n]+'</span>':face[n]):'?';
+  if(k===2||k===10)return i===v.focus||v.trail.includes(i)||k===10?(k===10&&v.cells.indexOf(n)!==i?'<span style="opacity:.82;transform:scaleX(-1)">'+face[n]+'</span>':face[n]):'?';
   if(k===7)return n===8?'':n+1;
   if(k===8)return v.clue===i?'♛':n?'♜':'·';
   if(k===4)return n+1;
@@ -123,12 +123,14 @@ function drawVault(hint=false,demo=false){
   return icons[n]+([1,5].includes(k)?'<small>'+icons[v.target[i]]+'</small>':'');
  };
  const done=(i,n)=>[2,4,6,10].includes(k)?v.trail.includes(i):k===7?n===i:k===8?n:v.target[i]===n;
- const buttons=v.cells.map((n,i)=>'<button aria-label="Tile '+(i+1)+'" class="'+(done(i,n)?'owned ':'')+(pick===i?'focus ':'')+(v.focus===i?'held':'')+'" data-do="vaultStep:'+i+'">'+display(n,i)+'</button>').join('');
+ const buttons=v.cells.map((n,i)=>'<button aria-label="'+tileLabel15(v,i)+'" class="'+(done(i,n)?'owned ':'')+(pick===i?'focus ':'')+(v.focus===i?'held':'')+'" data-do="vaultStep:'+i+'">'+display(n,i)+'</button>').join('');
  const award=state.domain.secrets.includes(k)?'':'+3 research insight';
  const purpose=v.region?(win?'Gate unsealed':'Unlock the gate')+(award?' · '+award:''):award||'Practice';
  vaultPanel(title,v.region?'brassKey':'quest','<div class="lockGoal'+(win?' opened':'')+'">'+icon(v.region?'brassKey':'quest')+purpose+'</div><div class="rank">'+symbol+' · '+help+'</div>'+
  (k===6?'<div class="dvSequence">'+v.target.map((n,i)=>'<b style="animation-delay:'+i*.42+'s">'+display(n,n)+'</b>').join('')+'</div>':'')+
- '<div class="dvBoard" style="--cols:'+width+'">'+buttons+'</div>'+
+ (k===6?btn('vaultReplay15','↻ Replay','cta'):'')+
+ ([2,10].includes(k)?'<div class="rank">'+v.trail.length/2+' / 6 pairs</div>':[4,6].includes(k)?'<div class="rank">'+v.trail.length+' / '+v.target.length+' steps'+(k===4&&!win?' · Next '+(1+v.target[v.trail.length]):'')+'</div>':'')+
+ '<div class="dvBoard kind15-'+k+'" style="--cols:'+width+'">'+buttons+'</div>'+
  (win?cta('vaultClaim',v.region?'Unseal the gate':state.domain.secrets.includes(k)?'Finish practice':'Claim 3 insight'):
  '<div class="split">'+cta('vaultHint','Hint','')+cta('vaultUndo','Undo','',!v.actions.length)+cta('vaultReset','Reset','')+'</div>')+(!v.region?cta('vaults','All vaults',''):''),false);
  if(scroll)modal.firstElementChild.scrollTop=scroll;
@@ -141,8 +143,19 @@ function vaultAction(a){
  }
  if(op==='vaultOpen'&&vaultTypes[i]&&!s.journey){if(v?.kind===i&&!v.region)drawVault();else openVault(i);return true}
  if(!v||v.region&&!s.journey?.saga)return false;
+ if(op==='vaultReplay15'&&v.kind===6){drawVault();return true}
  if(op==='vaultHint'){drawVault(true);return true}
- if(op==='vaultStep'&&v.actions.length<4000&&vaultStep(v,i))v.actions.push(i);
+ if(op==='vaultStep'&&v.actions.length<4000){
+  const first=v.focus,was=v.trail.length;
+  if(!vaultStep(v,i)){if(v.kind===7)toast('Slide beside the empty square');return true}
+  v.actions.push(i);
+  if([2,10].includes(v.kind)&&first>=0&&v.trail.length===was){
+   const faces='♞✦☾✚✿☀';
+   const pair=[first,i].map(x=>faces[v.cells[x]]);
+   save();drawVault();toast(pair.join('  ≠  '));return true;
+  }
+  if([4,6].includes(v.kind)&&v.trail.length===0){save();drawVault();toast('↶ Sequence reset');return true}
+ }
  if(op==='vaultUndo'||op==='vaultReset'){
   const actions=op==='vaultUndo'?v.actions.slice(0,-1):[];
   Object.assign(v,makeVault(v.kind,v.seed),{actions});for(const q of actions)vaultStep(v,q);

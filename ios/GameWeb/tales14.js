@@ -213,13 +213,13 @@ function innReceipt14(s,j){
  if(!j.post14)return '';
  const c=pages14[j.expanse],v=status14(s,c.i);
  if(!v||v>=5&&!j.post14.settled)return '';
- return '<div class="receipt10">'+(v>=5?'✓ '+c.name+' · +40 XP':'Saved · '+c.name)+'<br>'+
+ return '<div class="receipt10">'+badge15('inn')+c.venue+' · '+(v>=5?'✓ '+c.name+' · +40 XP':'Saved · '+c.name)+'<br>'+
   (v>=5&&c.next!=null?'Next · '+regions23[c.next].name+' · '+pages14[c.next].venue:scribe14(c,v))+'</div>';
 }
 function innPreview14(s,i){
  if(!live14(s,i))return '';
  const c=pages14[i],v=status14(s,i);
- return '<div class="talePeek11">'+icon(c.book.pic)+'<span>'+c.name+'<small>'+scribe14(c,v)+(v<5?' · +40 XP':'')+'</small></span></div>';
+ return '<div class="talePeek11">'+badge15('inn')+'<span>'+c.venue+' · '+c.name+'<small>'+c.book.name+' · '+scribe14(c,v)+(v<5?' · +40 XP':'')+'</small></span></div>';
 }
 function evidence14(c,v){
  return c.leads.map(([title,line],k)=>v>=4||v===2+k?'<p class="piece14"><b>'+title+'</b> '+line+'</p>':'').join('');
@@ -229,14 +229,14 @@ function innJournal14(s){
  const books=books14.map(b=>{
   const done=b.ids.filter(i=>status14(s,i)>=5);
   const next=b.ids.find(i=>status14(s,i)<5),c=pages14[next];
-  const line=c?'<strong>'+regions23[next].name+' · '+c.name+'</strong><small>'+scribe14(c,status14(s,next))+' · +40 XP</small>'+evidence14(c,status14(s,next)):'';
+  const line=c?'<strong>'+regions23[next].name+' · '+c.venue+' · '+c.name+'</strong><small>'+scribe14(c,status14(s,next))+' · +40 XP</small>'+evidence14(c,status14(s,next)):'';
   const past=done.map(i=>{
    const page=pages14[i];
    return '<small>✓ '+regions23[i].name+' · '+scribe14(page,status14(s,i))+'</small><p>'+page.ending+'</p>';
   }).join('');
   return '<details><summary>'+icon(b.pic)+b.name+' <b>'+done.length+'/5</b></summary>'+line+past+'</details>';
  }).join('');
- return '<details class="journal14"><summary>'+icon('codex')+'Roadside mysteries · '+(s.folks14?.filter(v=>v>=5).length||0)+'/20</summary>'+books+'</details>';
+ return '<details class="journal14"><summary>'+badge15('inn')+'Inn mysteries · '+(s.folks14?.filter(v=>v>=5).length||0)+'/20</summary><small>Inspect clues · Choices grant lasting aid.</small>'+books+'</details>';
 }
 function innMap14(s,j){
  if(!j.post14||!j.land42||j.deep6?.below)return '';
@@ -247,7 +247,7 @@ function innMap14(s,j){
  }).join('');
  const outcome=v>=5?(j.post14.settled?'✓ '+c.choices[v-5]+' · +40 XP':c.choices[v-5]+' · '+help14(c)[v-5]):'';
  const aid=j.post14.aid&&v<5?'<small>Allies · '+help14(c)[j.post14.aid-1]+'</small>':'';
- return '<div class="roadHint14"><strong>'+icon(c.book.pic)+c.name+(v<5?' · +40 XP':'')+'</strong>'+aid+sites+outcome+(v<4?evidence14(c,v):'')+'</div>';
+ return '<div class="roadHint14"><strong>'+badge15('inn')+c.venue+' · '+c.name+(v<5?' · +40 XP':'')+'</strong>'+aid+sites+outcome+(v<4?evidence14(c,v):'')+'</div>';
 }
 function keyValid14([kind,set,target],key){
  if(typeof key!=='string'||key.length>100)return false;

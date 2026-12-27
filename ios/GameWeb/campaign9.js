@@ -156,7 +156,7 @@ function witness9(s,j,k,el){
  const box=document.createElement('div');box.className='witness9';el.prepend(box);
  function draw(){
   const heard=s.trace9?.mask[i]&1,[name,role,question]=witnesses9[i];
-  box.innerHTML=roomView9(i)+'<strong>'+name+' · '+role+'</strong><small>'+c[1]+'</small>'+(heard?'<b>✓ '+c[6][0]+'</b>':'<button type="button">'+icon('quest')+question+'</button>');
+  box.innerHTML=roomView9(i)+'<strong>'+(i===0?badge15('mill'):'')+name+' · '+role+'</strong><small>'+c[1]+'</small>'+(heard?'<b>✓ '+c[6][0]+'</b>':'<button type="button">'+icon('quest')+question+'</button>');
  }
  draw();
  box.onclick=e=>{
@@ -176,7 +176,7 @@ function traceBanner9(s,i){
  const c=chronicles9[i],t=s.trace9,law=t?.ruling[c[3]],focused=t?.focus===i,ready=bitCount9(t?.mask[i]||0)>=2;
  const note=t?.ruling[i]?c[7][t.ruling[i]-1]:ready?'Verdict ready · Journal':focused||t?.mask[i]?nextLead9(t,i):'Interview · '+settlements6[i][c[2]];
  const gift=law?linkedGifts9[law-1]:null;
- return '<div class="traceBanner9">'+icon('quest')+'<span><b>'+c[0]+'</b><small>'+note+'</small></span>'+
+ return '<div class="traceBanner9">'+(i===0?badge15('mill'):icon('codex'))+'<span><b>'+c[0]+(i===0?' · Cedar mill':'')+'</b>'+(focused&&!ready?'<small>Map pin · '+bitCount9(t.mask[i])+'/2 · Any 2 · return alive</small>':'')+'<small>'+note+'</small></span>'+
   (gift?'<span>+'+gift[1]+icon(gift[0])+'<small>per win</small></span>':'')+'</div>'+
   (t?.relay===i?'<div class="traceCourier9">'+icon('bag')+' Courier · '+traces9[traceTask9(t,i)][1]+' + win</div>':'');
 }
@@ -218,11 +218,11 @@ function traceLedger9(s,i){
  const list=chronicles9.map((a,n)=>'<option '+(n===i?'selected':'')+' value="'+n+'">'+(t.ruling[n]?'✓ ':bitCount9(t.mask[n])>=2?'★ ':t.focus===n?'✦ ':'')+regions23[n].name+'</option>').join('');
  const recent=t.last===i&&!won&&(t.focus===i||m)?'<small class="latest9">'+(t.gain?'Last trip · +'+bitCount9(t.gain)+(bitCount9(t.gain)===1?' clue':' clues'):bitCount9(m)<2?'Last trip · No new clue':'Your verdict is ready')+'</small>':'';
  const focus=t.focus===i;
- const choose=won?'':control('follow',i,focus?'✓ Pinned':'Pin','aria-pressed="'+focus+'"');
+ const choose=won?'':control('follow',i,focus?'✓ Map pin':'Map pin','aria-pressed="'+focus+'"');
  const benefit=won?linkedGifts9[won-1]:null;
- const resolution=won?'<p class="judged9">'+c[7][won-1]+' · +'+benefit[1]+icon(benefit[0])+' / '+regions23[paired].name+' win · '+settlements6[paired][won-1]+' charted</p>':'';
+ const resolution=won?'<p class="judged9">'+(i===0?badge15('mill'):'')+c[7][won-1]+' · +'+benefit[1]+icon(benefit[0])+' / '+regions23[paired].name+' win · '+settlements6[paired][won-1]+' charted</p>':'';
  return '<div class="traceStrip9">'+control('prev',i,'‹','aria-label="Previous region"')+'<select aria-label="Frontier case region">'+list+'</select>'+control('next',i,'›','aria-label="Next region"')+'</div>'+
-  '<div class="traceHero9">'+traceHero9(i)+'<b>'+c[0]+'</b></div><p>'+c[1]+'</p>'+
+  '<div class="traceHero9">'+traceHero9(i)+'<b>'+(i===0?badge15('mill'):'')+c[0]+(i===0?' · Cedar mill':'')+'</b></div><p>'+c[1]+'</p>'+
   (side?'<small class="partner9">From '+regions23[paired].name+' · '+chronicles9[paired][7][side-1]+'</small>':'')+
   '<div class="traceProgress9"><span>'+[0,1,2].map(k=>'<i class="'+(m&1<<k?'lit':'')+'"></i>').join('')+'</span><b>'+(won?'Resolved':bitCount9(m)>=2?'Choose once':'Any 2 clues')+'</b>'+choose+'</div>'+
   recent+resolution+

@@ -31,6 +31,7 @@ function validArms189(s){
  for(const id of [j.sigil189,j.mark?.charge189]){
   if(id!==undefined&&(id<0||id!==activeArm189(s)?.id))return false;
  }
+ if(j.mark?.reply190!==undefined&&(j.mark.reply190!==true||!(j.shot>0)||![3,5].includes(activeArm189(s)?.weapon)))return false;
  return j.mark?.charge189===undefined||j.shot>0&&[3,5].includes(activeArm189(s)?.weapon);
 }
 function settleArms189(s,j,fell){

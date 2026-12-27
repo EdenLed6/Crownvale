@@ -2,19 +2,20 @@
 // Accept an assignment without visiting the command list. Plan remains a second entry.
 function localOffer9(i){
  const k=localDuty8[i],row=duties8[k];
- return row?'<div class="offer9">'+icon(row[1])+'<b>'+row[0]+'</b><span>Jobs on arrival</span></div>':'';
+ return row?'<div class="offer9">'+icon(row[1])+'<b>'+row[0]+'</b><span>Side job on arrival</span></div>':'';
 }
 function jobButton9(j){
- if(!missionAvailable8(j)||j.mission8)return '';
- return btn('hr:jobs9',icon('quest')+'Jobs','take9 smallframe','Optional field contracts');
+ if(!missionAvailable8(j))return '';
+ return btn('hr:jobs9',icon('quest')+'Side job','take9 smallframe','Side job · Optional');
 }
 function jobOffers9(s){
  const j=s.journey;
- if(!modal.hidden||!missionAvailable8(j)||j.mission8)return;
- panel('Field contracts','quest','<section class="offerSheet9"></section>'+cta('close','Keep exploring',''),false);
+ if(!modal.hidden||!missionAvailable8(j))return;
+ panel('Side job · Optional','quest','<section class="offerSheet9"></section>'+cta('close','Keep exploring',''),false);
  const el=modal.querySelector('.offerSheet9');
  hookMission8(s,el);
- el.querySelector('details').open=true;
+ const menu=el.querySelector('details');
+ if(menu)menu.open=true;
  save();
 }
 function outside9(j,p=j){
@@ -79,7 +80,9 @@ function fieldHUD9(j,n,act){
  const a=j.mission8,active=missionAvailable8(j);
  let notice=hud.querySelector('.prompt9');
  const jobs=hud.querySelector('.take9');
- if(jobs&&(a||!active))jobs.remove();
+ if(jobs&&!active)jobs.remove();
+ if(active&&a&&jobs)syncJob151(j,jobs);
+ else pins.querySelector('.post151')?.remove();
  const verb=primary9(j,n);
  let title='',detail='',tone='',ratio=0,answer='';
  if(active&&a?.fuse){

@@ -1,0 +1,12 @@
+#modal .cvTerrain .hamlet179{position:absolute;transform:translate(-50%,-50%);min-width:44px;width:44px;height:44px;background:none;border:0;padding:1px;box-shadow:none;touch-action:none;z-index:1}
+#modal .cvTerrain .etch179{width:38px;height:38px;filter:drop-shadow(0 1px 1px #4324);pointer-events:none}
+#modal .cvTerrain .site175 .etch179{position:absolute;bottom:68%;left:50%;transform:translateX(-50%);z-index:-1}
+#modal .questRows175 .pick179{padding:2px 5px;gap:4px}
+#modal .pick179 [data-id175]{display:flex;align-items:center;gap:5px;flex:1;min-width:0;background:none;box-shadow:none;border:none;text-align:left;padding:4px;min-height:48px;touch-action:pan-y}
+#modal .cvChart .take179{display:block;font:800 13px/1.15 Nunito;letter-spacing:0;text-transform:none;padding:4px 7px;min-height:44px;max-width:86px;border-radius:9px;border:1px solid #eeb864;background:linear-gradient(#624328,#3d261b);color:#ffe5ad;box-shadow:inset 0 1px 0 #fff2;touch-action:pan-y}
+#modal .cvChart .take179:active{background:#91552a}
+#modal .offer179{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 0}
+#modal .cvChart .atlasScroll91>.take179{margin:3px auto;max-width:none;padding-inline:22px}
+@media(max-width:360px){#modal .pick179 i{display:none}}
+@media(max-height:525px){#modal .cvTerrain .hamlet179{z-index:0}#modal .cvTerrain .etch179{width:29px;height:29px}}
+#modal .cvChart .atlasTools .questRoute{border-block:0;box-shadow:inset 0 0 0 1px #fdd781}

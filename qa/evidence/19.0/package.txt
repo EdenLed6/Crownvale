@@ -1,0 +1,7 @@
+Matching APKs 5419624B5935A3B8C0B6D20C7ACA47D7C0C70D51D9BBCCC91C691B4605C5B5FC
+Matching bundles 4FA3E99CE143121C783978999EA31374736132022E878CB8C6EF414DA7F14425
+Verified signature, launcher and zip alignment.
+Verified version 19.0 (43), target 36, no permissions, DEX, 236 matching assets.
+Verified signature, launcher and zip alignment.
+Verified version 19.0 (43), target 36, no permissions, DEX, 236 matching assets.
+PASS 236 APK assets, standalone HTML rebuilt and identical. APK C272771B76B1B0A9F26CFFC3CB20E4385204629D189FA8C32199FF19C1477104

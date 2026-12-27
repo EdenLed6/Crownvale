@@ -157,6 +157,7 @@ function pledgeReady189(s,j){
  if(!r||r.plan<0||j.under43)return;
  const {job,k,deadline}=delivery189(s,j.expanse,r,r.plan);
  const busy=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z)),j.land42?.cache,...j.front43?.sites||[],...j.season5?.sites||[]]);
+ if(typeof digSite190==='function')busy.add(digSite190(j));
  const flood=fieldFlood(j.grid,fieldCell(j.x,j.z));
  const free=flood.list.filter(c=>j.grid[c]===1&&flood.dist[c]>4&&!busy.has(c));
  if(free.length<3)return;

@@ -225,9 +225,9 @@ function visitBoard5(j,rule,p){
  const cells=(n,render)=>Array.from({length:n},(_,i)=>render(i)).join('');
  if(p.won){
   const tip=f.legacy===1?' · Haven +18 HP':f.legacy===2?' · School +10 XP':'';
-  return '<h3>Next visit · choose one</h3>'+[1,2,3].map(i=>{
+  return '<h3>Choose next visit bonus</h3>'+[1,2,3].map(i=>{
    const [name,desc,,pic]=works5[i];
-   return puzzleButton5('keep'+i,icon(pic)+'<div>'+name+'<small>'+desc+'</small></div>'+(f.project===i?'✓':'›'),name+' · '+desc,false,'decision5');
+   return puzzleButton5('keep'+i,icon(pic)+'<div>'+name+'<small>'+desc+'</small></div>'+(f.project===i?'✓':'Choose'),name+' · '+desc,false,'decision5');
   }).join('')+'<p>'+(j.cleared?'Victory · +20 XP':'Win to build · +20 XP')+tip+'</p>';
  }
  let body='';
@@ -241,15 +241,20 @@ function visitBoard5(j,rule,p){
   body='<div class="currents5">'+cells(5*(rule.tide.length+1),i=>{
    const x=i%5,y=rule.tide.length-Math.floor(i/5);
    return '<b class="'+(y===p.step?'wake5':'')+'">'+(y===p.step&&p.lane===x?'⛵':y>0&&rule.left[y-1].includes(x)?'▲':y>0?rule.tide[y-1]===1?'→':'←':'≈')+'</b>';
-  })+'</div><small>Steer up. Arrows push once. Avoid ▲.</small><div class="rudder5">'+
-   cells(3,i=>puzzleButton5(i,['↖','↑','↗'][i],['Left','Straight','Right'][i],p.lost||!rule.move(p,i)))+'</div>';
+  })+'</div><small>1 Steer ↑ · 2 Drift with current · Avoid ▲</small><div class="rudder5">'+
+   cells(3,i=>{
+    const m=rule.move(p,i),button=puzzleButton5(i,['↖','↑','↗'][i],['Left','Straight','Right'][i],p.lost||!m);
+    if(!m)return button;
+    const start=(rule.tide.length-m.step)*5;
+    return button.replace('<button ','<button data-trace15="'+(start+p.lane+i-1)+','+(m.lane<0||m.lane>4?-1:start+m.lane)+'" ');
+   })+'</div>';
  }else{
   const guard=rule.patrol(p.time),next=rule.patrol(p.time+1);
   body='<div class="patrol5">'+cells(25,i=>{
    const wall=rule.walls.includes(i),hot=guard.includes(i),you=p.k===i;
-   return puzzleButton5(i,you?icon('helm'):wall?'▧':hot?icon('sword'):i===2?icon('crown'):next.includes(i)?'!':'·',
+   return puzzleButton5(i,you?'Ⅱ':wall?'▧':hot?icon('sword'):i===2?icon('crown'):next.includes(i)?'!':'·',
     you?'Wait':wall?'Wall':next.includes(i)?'Danger':'Move '+(i+1),p.lost||!rule.move(p,i),next.includes(i)?'danger5':you?'safe5':'');
-  })+'</div><small>Reach the crown. Avoid red. Tap yourself to wait.</small>';
+  })+'</div><small>Reach the crown · ! Next patrol · Ⅱ Wait</small>'+puzzleButton5(p.k,'Ⅱ Wait','Wait one step',p.lost||!rule.move(p,p.k),'reset5');
  }
  return body+(p.lost?'<p>Try a different route</p>':'')+puzzleButton5('reset','↶ Restart','Restart',!f.actions.length,'reset5');
 }
@@ -261,6 +266,13 @@ function showVisit5(j){
   const b=event.target.closest('[data-visit5]');
   if(!b||!board.isConnected||b.disabled||state.journey!==j||!seasonHint5(j))return;
   const key=b.dataset.visit5;
+  if(key.startsWith('keep')&&f.project&&Number(key.slice(4))!==f.project&&board.dataset.replace!==key){
+   board.dataset.replace=key;
+   for(const q of board.querySelectorAll('[data-visit5]'))q.classList.toggle('linked15',q===b);
+   let info=board.querySelector('.replace15');
+   if(!info){info=document.createElement('p');info.className='replace15';board.prepend(info)}
+   info.textContent='Replace '+works5[f.project][0]+' with '+works5[+key.slice(4)][0]+'? Tap again to confirm';return;
+  }
   if(key.startsWith('keep')&&chooseWorks5(state,j,Number(key.slice(4)))){
    save();closePanel();soundCue('gear');fieldHUD();
    toast(works5[f.grant][0]+(f.paid?' · Built':' · Win to build'));return;

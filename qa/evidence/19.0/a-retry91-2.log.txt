@@ -1,0 +1,27 @@
+
+BEGIN combat190 2026-12-27T20:49:49.067Z
+PASS saved counter and touch interrupt {
+  pulses: 120,
+  patterns: 40,
+  rays: 9720,
+  totalAuto: 45472,
+  totalManual: 0
+}
+
+PASS combat190 2026-12-27T20:49:52.072Z
+
+BEGIN atlas175 2026-12-27T20:49:52.072Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T20:49:58.066Z
+
+BEGIN industry174 2026-12-27T20:49:58.066Z
+PASS 48 sources, 3 supply chains, research, adjacency, caps, save validation, duplicate payment and 3 phone sizes
+
+PASS industry174 2026-12-27T20:50:03.978Z
+
+BEGIN perf174 2026-12-27T20:50:03.979Z
+{"pan":{"tris":56252,"calls":60},"town":56520,"pairs":8,"idle":5747,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T20:50:06.804Z

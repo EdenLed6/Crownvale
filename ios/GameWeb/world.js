@@ -26,7 +26,19 @@ function batchMesh(pos,col,cast=true){
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.BufferAttribute(pos instanceof Float32Array?pos:new Float32Array(pos),3));
  geo.setAttribute('color',new T.BufferAttribute(col instanceof Float32Array?col:new Float32Array(col),3));
- geo.computeVertexNormals();
+ // Every baked triangle owns its corners. Normalize once per face, retaining
+ // the float32 cross product and zero-area handling used by Three.js.
+ const p=geo.attributes.position.array,normals=new Float32Array(p.length);
+ for(let i=0;i<p.length;i+=9){
+  const ax=p[i+6]-p[i+3],ay=p[i+7]-p[i+4],az=p[i+8]-p[i+5];
+  const bx=p[i]-p[i+3],by=p[i+1]-p[i+4],bz=p[i+2]-p[i+5];
+  const x=Math.fround(ay*bz-az*by),y=Math.fround(az*bx-ax*bz),z=Math.fround(ax*by-ay*bx);
+  const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+  normals[i]=normals[i+3]=normals[i+6]=x*inv;
+  normals[i+1]=normals[i+4]=normals[i+7]=y*inv;
+  normals[i+2]=normals[i+5]=normals[i+8]=z*inv;
+ }
+ geo.setAttribute('normal',new T.BufferAttribute(normals,3));
  const mesh=new T.Mesh(geo,vertexMat);mesh.castShadow=cast;mesh.receiveShadow=true;
  mesh.userData.batched=true;return mesh;
 }
@@ -134,7 +146,7 @@ function addBuilding(b,i){
 // Culling whole chunks avoids sending all the valley's foliage to the GPU.
 // Foliage vertices already use world coordinates. The meshes never move.
 const valleyCells=[],viewFrustum=new T.Frustum(),clipMatrix=new T.Matrix4();
-function groveChunks(canopy,name='townTrees',stride=12){
+function groveChunks(canopy,name='townTrees',stride=12,cast=false){
  const cells=new Map(),forest=new T.Group();
  forest.name=name;
  for(const obj of canopy.children){
@@ -143,16 +155,63 @@ function groveChunks(canopy,name='townTrees',stride=12){
   cells.get(id).children.push(obj);
  }
  for(const cell of cells.values()){
-  const part=bake(cell,false);
+  const part=bake(cell,cast);
   part.geometry.computeBoundingBox();
-  forest.add(part);valleyCells.push(part);
+  forest.add(part);
+  // Shadow casters outside the main camera can still cast into view.
+  if(!cast)valleyCells.push(part);
  }
  return forest;
 }
+// Keep each pair of floor triangles intact. Group them by location so a
+// strip wrapping between rows cannot make distant ground visible.
+let floorTiles174=null;
+function indexFloor174(geo){
+ const p=geo.attributes.position,cells=new Map(),a=new V();
+ const indices=p.count<=65535?new Uint16Array(p.count):new Uint32Array(p.count);
+ for(let start=0;start<p.count;start+=6){
+  const outer=Math.abs(p.getZ(start+1)-p.getZ(start))>2;
+  const stride=outer?24:8;
+  const key=(outer?2048:0)+Math.floor(p.getX(start)/stride)+64*Math.floor(p.getZ(start)/stride);
+  if(!cells.has(key))cells.set(key,{bounds:new T.Box3(),vertices:[],active:true});
+  const block=cells.get(key);
+  for(let i=start;i<start+6;i++){
+   block.bounds.expandByPoint(a.fromBufferAttribute(p,i));
+   block.vertices.push(i);indices[i]=i;
+  }
+ }
+ const blocks=Array.from(cells.values());
+ for(const b of blocks)b.vertices=new indices.constructor(b.vertices);
+ geo.setDrawRange(0,p.count);
+ geo.setIndex(new T.BufferAttribute(indices,1).setUsage(T.DynamicDrawUsage));
+ floorTiles174={geo,blocks,indices,view:new T.Matrix4()};
+}
 function cullValley(){
  if(!valleyCells.length)return;
- viewFrustum.setFromProjectionMatrix(clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+ clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+ // The floor and vegetation bounds stay fixed until terrain is rebuilt.
+ if(floorTiles174){
+  if(floorTiles174.view.equals(clipMatrix))return;
+  floorTiles174.view.copy(clipMatrix);
+ }
+ viewFrustum.setFromProjectionMatrix(clipMatrix);
  for(const part of valleyCells)part.visible=viewFrustum.intersectsBox(part.geometry.boundingBox);
+ if(floorTiles174){
+  const {geo,blocks,indices}=floorTiles174;
+  let changed=false;
+  for(const b of blocks){
+   const visible=viewFrustum.intersectsBox(b.bounds);
+   if(b.active!==visible){b.active=visible;changed=true}
+  }
+  if(changed){
+   let n=0;
+   for(const b of blocks)if(b.active){indices.set(b.vertices,n);n+=b.vertices.length}
+   geo.setDrawRange(0,n);
+   // A second input event before drawing supersedes any earlier upload.
+   geo.index.clearUpdateRanges();
+   if(n){geo.index.addUpdateRange(0,n);geo.index.needsUpdate=true}
+  }
+ }
 }
 
 // The editor shows land, water, the reserved crossing and the player's own work.
@@ -202,21 +261,27 @@ function adjustResolution(t){
  if(dt<=0||dt>.35)return;
  frameWindow++;frameTotal+=dt;
  if(frameWindow<(slowDevice?48:16))return;
- const average=frameTotal/frameWindow,old=detailScale;
- // On a 60 Hz screen saver mode takes every second frame. Recover after steady windows.
- stableWindows=average<(state.quality ? .019:.0355)?stableWindows+1:0;
- if(average>.042){
+ const average=frameTotal/frameWindow,old=detailScale,capped=slowDevice;
+ // The frame loop intentionally skips every second frame while throttled.
+ // Restore detail first, then retry full rate after another stable interval.
+ stableWindows=average<(state.quality&&!capped ? .019:.0355)?stableWindows+1:0;
+ if(average>.042||state.quality&&average>.036&&frameWindow>=16){
   slowDevice=true;
-  detailScale=Math.max(.67,detailScale-(average>.058?.255:.13));
+  detailScale=Math.max(.67,detailScale-(average>.058?.255:average>.042?.13:.07));
  }else if(stableWindows>=(state.quality?4:6)){
-  stableWindows=0;detailScale=Math.min(1,detailScale+.059);
+  stableWindows=0;
+  if(old===1&&state.quality)slowDevice=false;
+  else detailScale=Math.min(1,detailScale+.059);
  }
  frameWindow=frameTotal=0;
- if(old!==detailScale)resize();
+ if(old!==detailScale||capped!==slowDevice)resize();
 }
 function resize(){
  const w=innerWidth,h=innerHeight;
- const ratio=detailScale*Math.min(devicePixelRatio,state.quality?1.75:1.1,Math.sqrt((state.quality?1850000:760000)/(w*h)));
+ // A high-DPI phone can still supersample after throttling. Ease the
+ // remaining surplus down to one pixel per CSS pixel at sustained load.
+ const requested=detailScale*Math.min(devicePixelRatio,state.quality?1.75:1.1,Math.sqrt((state.quality?1850000:760000)/(w*h)));
+ const ratio=slowDevice&&state.quality?Math.min(requested,1+(detailScale-.67)*2.3):requested;
  retireSurface();
  renderer.setDrawingBufferSize(w,h,ratio);
  const size=slowDevice?1024:2048;
@@ -245,6 +310,7 @@ function updateModelDetail(){
  modelDetail=mode;renderer.shadowMap.needsUpdate=true;
 }
 function updateCam(projectOnly=false){
+ if(typeof frontView16!=='undefined'&&frontView16)return frontCam16(projectOnly);
  if(!projectOnly){
   aimShadows(!state.journey);if(!state.journey){updateModelDetail();syncCityEditor()}
  }
@@ -306,8 +372,10 @@ function tree(p,x,z,f,broad=false){
  }
 }
 function terrain(){
+ const siege=zone<0&&typeof frontView16!=='undefined'?frontView16:null;
+ const frontClear=(x,z)=>siege&&Math.abs((x-siege.keep.x)*siege.dz-(z-siege.keep.z)*siege.dx)<8.2&&Math.abs((x-siege.keep.x)*siege.dx+(z-siege.keep.z)*siege.dz-6)<11;
  const pos=[],col=[],deco=new T.Group(),small=new T.Group(),foam=new T.Group();
- const land=zone===2?0xb7d6df:zone===1?0xc5a34f:zone===3?0x6b4951:0x95c64e;
+ const land=zone===2?0xb7d6df:zone===1?0xc5a34f:zone===3?0x6b4951:siege?0x82a752:0x95c64e;
  const dirt=zone===2?0x98b1bc:zone===3?0x996450:0xe1b569;
  const triangle=(a,b,c,color,k=1)=>{
   const rgb=new T.Color(color).multiplyScalar(k);
@@ -361,9 +429,11 @@ function terrain(){
   trail([[-12,1],[-6,2],[0,1],[5,-1],[12,-1]],.49,.032);
  }
  const canopy=new T.Group();
- const nearTown=(x,z,r=2)=>state.town.some(b=>Math.hypot(x-b.x,z-b.z)<r+(b.t==='keep'?1.57:0));
+ const sites=zone<0?state.jobs16?.queue.filter(b=>b.kind==='build'):null;
+ const nearTown=(x,z,r=2)=>state.town.some(b=>Math.hypot(x-b.x,z-b.z)<r+(b.t==='keep'?1.57:0))||sites?.some(b=>Math.hypot(x-b.x,z-b.z)<r);
  for(let i=0;i<1700;i++){
   const x=rnd()*76-38,z=rnd()*78-39;
+  if(frontClear(x,z))continue;
   const cover=zone<0&&districtAt(x,z)!=='outside'?canopy:deco;
   const edge=zone<0?Math.max(Math.abs(x)/16,Math.abs(z)/15):Math.max(Math.abs(x)/11,Math.abs(z)/13);
   if(zone<0&&(Math.abs(x-river(z))<1.87||nearTown(x,z,2.45)||nearRoad(x,z,1.15)))continue;
@@ -381,7 +451,7 @@ function terrain(){
  }
  if(zone<0){
   for(const [x,z,f] of [[-5.1,1.5,.83],[-4.6,-4.3,1.25],[6.4,.8,1],[5.6,6.6,1],[-2.8,8.55,.98],[1.6,-5.35,.79],[-1.4,9.8,.88],[7,-2.8,1.23]]){
-   if(!nearTown(x,z,1.92)&&!nearRoad(x,z,1))tree(canopy,x,z,f,true);
+   if(!frontClear(x,z)&&!nearTown(x,z,1.92)&&!nearRoad(x,z,1))tree(canopy,x,z,f,true);
   }
  }
  if(zone>=0)wilderness(deco,small);
@@ -397,7 +467,8 @@ function terrain(){
  const groundMesh=batchMesh(pos,col,false);
  groundMesh.name='valleyFloor';root3.add(groundMesh);
  if(zone<0){
-  const trees=groveChunks(canopy,'townTrees',15),meadow=groveChunks(small,'meadows',13),scenery=bake(deco);
+  indexFloor174(groundMesh.geometry);
+  const trees=groveChunks(canopy,'townTrees',15),meadow=groveChunks(small,'meadows',13),scenery=groveChunks(deco,'banks',15,true);
   root3.add(scenery,meadow,trees);
   root3.traverse(o=>{if(o.isMesh)o.userData.fixed=true});
   waves=bake(foam,false);root3.add(waves);
@@ -633,12 +704,20 @@ function disposeTerrain42(group){
  for(const resource of dispose)resource.dispose();
  group.clear();
 }
+// Three traverses invisible children during scene matrix updates. Fogged
+// actors do not contribute shadows, picking or effects until revealed.
+function updateActorWorld1810(force){
+ if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);
+}
 function rebuild(){
  if(typeof finishCross42==='function')finishCross42();
  clearConstruction();discardVacantModels();
+ if(typeof frontView16!=='undefined'){frontView16=null;sites16=null}
  disposeTerrain42(root3);
- cityTrees.clear();cityScenery.length=0;cityEditing=null;walkCity=null;valleyCells.length=0;actors=[];spinners=[];folk=[];waves=null;preview=null;roomTick=null;
+ cityTrees.clear();cityScenery.length=0;cityEditing=null;walkCity=null;valleyCells.length=0;floorTiles174=null;actors=[];spinners=[];folk=[];waves=null;preview=null;roomTick=null;
  zone=state.journey?.id??-1;seed=4123+zone*72;
+ const battle=typeof frontRun16==='function'?frontRun16():null;
+ if(battle)frontView16=frontSetup16(battle);
  const region=state.journey?.saga?.region;
  sky.color.set(region==null?0xfff6ed:[0xc2e9ff,0xf6fff2,0xffdb8a,0xb7e8ff,0xff9b63,0xc5ebae,0xe1d9ff,0xd59bff,0xffca98,0xe7e6ff,0xff9684,0xf7c7fc][region]);
  sun.color.set(region!=null?[0xc3efe2,0xffeabe,0xffd492,0xc2eaff,0xffaf79,0xe5deaf,0xf2deff,0xffd3ff,0xffe597,0xabcbff,0xffb893,0xffdfa0][region]:zone===3?0xffbd9d:zone===2?0xe2efff:0xffefcc);
@@ -647,6 +726,14 @@ function rebuild(){
  else terrain();
  if(zone<0){
   state.town.forEach(addBuilding);
+  if(battle){
+   // The static host and gates give way to a destructible copy. Troops do not
+   // cast live shadow maps. Their ground insignia follow the simulation.
+   streetLayer=gateLayer=gridLayer=null;cityGates=[];
+   updateModelDetail();aimShadows(true);
+   stageFront16(frontView16);prepareSurface();renderer.shadowMap.needsUpdate=true;
+   return;
+  }
   walkCity=cityWorkers();
   if(state.quality)roomTick=chimneySmoke();
   streetScene();
@@ -681,6 +768,11 @@ function rebuild(){
     burst=bake(stars,false);burst.visible=false;root3.add(burst);
    }
    obj.visible=shadow.visible=actorVisible(j,n);
+   if(j.wild&&n!==j){
+    for(const model of [obj,shadow,ring,burst]){
+     if(model?.updateMatrixWorld===T.Object3D.prototype.updateMatrixWorld)model.updateMatrixWorld=updateActorWorld1810;
+    }
+   }
    root3.add(obj);actors.push({obj,n,ring,shadow,burst});
   }
  }
@@ -738,10 +830,10 @@ function prepareSurface(){
  const c=surfaceCache;
  c.ready=false;c.stable=0;c.objects.length=0;
  if(state.journey?.wild){retireSurface();return}
- const dense=state.town.length>16;
+ // A building's last child is its static hull. Its flags, sails and smoke stay live.
  for(const root of root3.children){
   if(root.userData.build!=null){
-   if(dense)c.objects.push(root.children.at(-1));
+   c.objects.push(root.children.at(-1));
   }else root.traverse(part=>{if(part.userData.fixed)c.objects.push(part)});
  }
 }
@@ -788,7 +880,11 @@ function drawWorld(){
 
 function animateWorld(t){
  adjustResolution(t);
+ if(typeof frontView16!=='undefined'&&frontView16){
+  paintFront16(t);drawWorld();return;
+ }
  const editing=syncCityEditor();
+ if(zone<0&&typeof animateSites16==='function')animateSites16(t,editing);
  if(typeof moveLight13==='function')moveLight13(state,t);
  if(typeof animateStory10==='function')animateStory10(t,editing);
  if(typeof moveInn14==='function')moveInn14(t);
@@ -814,24 +910,32 @@ function animateWorld(t){
   if(walkCity)walkCity(t);
  }
  for(const {obj,n,ring,shadow,burst} of actors){
+  obj.visible=shadow.visible=actorVisible(state.journey,n);
+  // Hide warning overlays too. Boss aim marks live outside the actor group.
+  if(!obj.visible){
+   if(ring){
+    ring.visible=false;
+    if(ring.userData.aim41)ring.userData.aim41.visible=false;
+   }
+   if(burst)burst.visible=false;
+   continue;
+  }
   const rise=state.journey.rooms?hallRise(state.journey,n):typeof landRise42==='function'?landRise42(state.journey,n):0;
-  shadow.visible=actorVisible(state.journey,n);shadow.position.set(n.x,.064+rise,n.z);
-  obj.visible=shadow.visible;
+  shadow.position.set(n.x,.064+rise,n.z);
   if(ring){
-   ring.visible=!!n.wind&&obj.visible;
+   ring.visible=!!n.wind;
    ring.position.set(n.x,.147+rise,n.z);ring.scale.setScalar(n.t==='trap'?1.3:n.range);
    warnMat.opacity=.456+.184*Math.sin(t*15);
    if((n.duel||ring.userData.aim41)&&typeof bossPose41==='function')bossPose41(n,ring);
   }
   if(burst){
-   burst.visible=obj.visible&&n.hit>0;
+   burst.visible=n.hit>0;
    if(burst.visible){
     burst.position.set(n.x,n.elite?1.654:.995,n.z+.242);
     burst.rotation.set(-.789,0,n.hit*3.284);
     burst.scale.setScalar(1.491-5*n.hit);
    }
   }
-  if(!obj.visible)continue;
   obj.position.set(n.x,rise+(n.walk?.05+Math.abs(Math.sin(t*12))*.126:0),n.z);
   if(n.t==='trap')obj.scale.y=n.cool>2?3.674:n.wind?1.344:n.cool?.47:1;
   if(n.t==='camp')obj.scale.y=1+.077*Math.sin(17*t)+.06*Math.sin(8*t);

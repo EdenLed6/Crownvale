@@ -68,6 +68,15 @@ function handoff41(j,n){
   '<div class="split">'+cta('leave','Retreat','')+cta('close','Fight','primary')+'</div>',false);
  modal.firstElementChild.classList.add('rivalReady41');
  modal.firstElementChild.owner10=j;
+ const star=modal.querySelector('.counter14');
+ if(star){
+  star.tabIndex=0;star.setAttribute('role','button');star.setAttribute('aria-label','Practice the star counter');
+  star.onclick=()=>{
+   star.classList.add('rehearse15');star.querySelector('b').textContent='✓ Hold here · Strike on the flash';
+   if(!state.motion6)star.querySelector('.move14')?.getAnimations().forEach(a=>{a.currentTime=0;a.play()});
+  };
+  star.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();star.click()}};
+ }
  if(demo||preview)modal.firstElementChild.classList.add('lessonCard10');
  offerDodge11(j);
 }
@@ -86,6 +95,7 @@ function runTick41(a,dt){
   if(manualFoe41(j,n))return handoff41(j,n);
   if(!foe||dist(j,n)<dist(j,foe))foe=n;
  }
+ a.engaged15=foe;
  if(foe){
   // A timed dodge is a player action. Auto Run attacks without granting immunity or counters.
   if(dist(j,foe)<=heroReach(state)&&clearRoom10(j,foe)){
@@ -197,17 +207,19 @@ function expeditionHUD41(j){
   status.won=true;
   const slain=j.nodes.find(n=>n.done&&enemy(n)&&n.duel?.first);
   const prize=slain?bossReceipt41(j,slain):'';
-  jobVictory41(j.trial?'Trial complete':'Quest complete',missionTitle41(j)+' ✓'+prize);
+  jobVictory41(j.trial?'Trial complete':j.trail161?.some(t=>t.match&&trailOutcome161(state,j,t).finished)?'Quest complete':'Expedition complete',missionTitle41(j)+' ✓'+prize);
   document.getElementById('banner41').dataset.mission='true';
  }
  const exit=hud.querySelector('.exitRun');
  if(!exit||exit===status.exit&&status.stamp===lastSave&&performance.now()<status.next&&status.complete===won)return;
  status.next=performance.now()+220;status.stamp=lastSave;status.exit=exit;status.complete=won;
  const q=status.sweep=won?sweep41(j):null,ready=!!q?.ready;
- if(exit.classList.contains('ready41')!==ready){
+ exit.classList.toggle('won15',won);
+ if(exit.classList.contains('ready41')!==ready||exit.dataset.bank15!==String(won)){
+  exit.dataset.bank15=String(won);
   exit.classList.toggle('ready41',ready);
-  exit.innerHTML=ready?'Return<br>Home':'Return';
-  exit.setAttribute('aria-label',ready?'Return Home · Fully explored, all loot collected':'Return to kingdom');
+  exit.innerHTML=ready?'Return<br>Home':won?'Victory<br>Return':'Return';
+  exit.setAttribute('aria-label',ready?'Return Home · Fully explored, all loot collected':won?'Return with victory':'Return to kingdom');
   hudBounds=null;
  }
 }

@@ -2,8 +2,8 @@
 const ledger4={
  wood:['Timber','Sawmill or fallen logs','Construction'],
  stone:['Stone','Quarry or rubble','Construction'],
- food:['Food','Farm or provisions','Potions and training'],
- gold:['Gold','Market or chests','Trade and upgrades'],
+ food:['Food','Windmill or provisions','Potions and training'],
+ gold:['Gold','Bazaar or chests','Trade and upgrades'],
  steel:['Starsteel','Dungeon victories','Advanced equipment'],
  ore:['Iron ore','Frontiers, oaths, trials and sagas','Smelt at the Smithy'],
  bars:['Iron ingots','Smithy · 3 ore per ingot','Higher building tiers'],
@@ -23,7 +23,7 @@ function stockBar(){
 }
 function stockPanel(){
  panel('Stores','chest','<div class="stockGrid">'+Object.entries(ledger4).map(([k,[label,from,use]])=>
-  '<div class="stockEntry" data-good="'+k+'">'+ledgerIcon(k)+'<span><strong>'+label+'</strong><small>'+from+'</small><small>'+use+'</small></span><b>'+stockCount(k).toLocaleString('en-US')+'</b></div>').join('')+'</div>',false);
+  '<div class="stockEntry" data-good="'+k+'">'+ledgerIcon(k)+'<span><strong>'+label+'</strong><small>'+from+'</small><small>'+use+'</small></span>'+stockModel15(k)+'<b>'+stockCount(k).toLocaleString('en-US')+'</b></div>').join('')+'</div>',false);
  if(typeof stockOverview10==='function')stockOverview10();
 }
 
@@ -31,16 +31,17 @@ function stockPanel(){
 function questNote(s){
  const g=activeQuest(s);
  if(g.order)return '<section class="questNote"><b>★ '+g.title+'</b><span>'+g.where+'</span><small>'+sagaBooks[g.r].name+' · +1 seal · +'+g.xp+' XP</small></section>';
- if(g.key==='main')return '<div class="questNote" hidden></div>';
+ if(g.key==='main')return '';
+ if(g.guard)return '<section class="questNote"><b>★ '+g.title+' · '+g.progress+'</b><span>'+g.where+'</span><small>+'+g.xp+' XP</small></section>';
  const tip={pale:'World › Tales › Wolf. Regular Briarwood gives no credit.',moon:'Tales › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
  const quest=g.key==='main'?story[s.chapter]?.[0]||g.title:g.title;
  const goal=g.key.startsWith('case')?caseHint(s,+g.key.slice(4)):tip||g.where+' · '+g.title;
  const reward={pale:'65 XP · Pale Fang · +4 attack',moon:'85 XP · Moonstone · +15 HP',bells:'6 starsteel per trial victory'}[g.key]||'';
- return '<section class="questNote"><b>★ '+quest+'</b><span>'+goal+'</span>'+(reward?'<small>'+reward+'</small>':'')+'</section>';
+ return '<section class="questNote"><b>★ '+quest+' · '+g.progress+'</b><span>'+goal+'</span>'+(reward?'<small>'+reward+'</small>':'')+'</section>';
 }
 function matchingGoals41(s,j){
  const tracked=typeof guides41==='function'?guides41(s):[activeQuest(s)];
- return tracked.filter(g=>goalCounts41(s,j,g));
+ return tracked.filter(g=>typeof questMatches161==='function'?questMatches161(s,g,j):goalCounts41(s,j,g));
 }
 function missionCredit(s,j){return matchingGoals41(s,j).length>0}
 function goalCounts41(s,j,g){
@@ -96,9 +97,10 @@ function caseGuide(s,i){
  return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
 }
 function caseList(s){
- return '<h3>Investigations</h3>'+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
+ return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
   const g=caseGuide(s,i);
-  return row('inquiry:'+i,g.pic,title,casePlaces[i]+' · '+g.progress+(g.done?'':' · '+(75+25*i)+' XP'));
+  const choice=row('inquiry:'+i,g.pic,title,casePlaces[i]+' · '+g.progress+(g.done?'':' · '+(75+25*i)+' XP'));
+  return i===0?choice.replace(icon(g.pic),badge15('quilt')):choice;
  }).join('');
 }
 function caseHint(s,i){
@@ -176,6 +178,7 @@ function resolveCase(s,i,choice){
  const wallet=Object.hasOwn(s.domain,k)?s.domain:s;
  wallet[k]+=n;s.xp+=75+i*25;
  if(s.trackedQuest==='case'+i)s.trackedQuest='main';
+ if(typeof updateJobs41==='function')updateJobs41(s);
  recordDeed(s,caseNames[i]+' · '+name);
  return true;
 }
@@ -230,32 +233,48 @@ function casePanel(i){
  const s=state,story=investigations[i],c=caseFiles(s)[i];
  const prize=([,,k,n])=>ledgerIcon(k)+'+'+n+' '+ledger4[k][0];
  const card=(body)=>{
-  panel(caseNames[i],caseGuide(s,i).pic,'<section class="dossier">'+body+'</section>',false);
+  panel(caseNames[i],caseGuide(s,i).pic,'<section class="dossier"><div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(caseGuide(s,i).pic))+casePlaces[i]+'</div>'+body+'</section>',false);
   return modal.querySelector('.dossier');
  };
  if(c.choice){
   const ending=story.endings[c.choice-1];
-  card('<h3>✓ Case solved</h3><p>'+ending[1]+'</p><div class="resolution">'+prize(ending)+' · '+(75+25*i)+' XP</div>'+(typeof threads5!=='undefined'?'<p>Quests › Personal stories · '+threads5[i][1]+'</p>':'')+cta('close','Done'));return;
+  card('<h3>✓ Case solved</h3><p>'+ending[1]+'</p><div class="resolution">'+prize(ending)+' · '+(75+25*i)+' XP</div>'+(typeof threads5!=='undefined'?'<p>'+icon(threads5[i][2])+'Journal › Personal stories · '+threads5[i][1]+'</p>':'')+cta('close','Done'));return;
  }
  const root=card('<div class="caseLocations">'+story.sites.map((site,n)=>'<button data-room="'+n+'" aria-pressed="'+(n===c.room)+'">'+site+' <b>'+clueCount({mask:(c.mask>>(n*3))&7})+'/3</b></button>').join('')+'</div>'+
   dossierArt(i,c.room,c)+'<div class="finding" role="status">'+story.opener+'</div><div class="notes4"></div><button class="cta primary" data-solve>Compare clues</button>');
  const notes=root.querySelector('.notes4'),lead=root.querySelector('.finding'),solve=root.querySelector('[data-solve]');
  function record(){
+  root.classList.toggle('firstClue15',c.mask===0);
+  for(const tab of root.querySelectorAll('[data-room]'))tab.querySelector('b').textContent=((c.mask>>(3*tab.dataset.room))&7)===7?'✓ 3/3':clueCount({mask:(c.mask>>(tab.dataset.room*3))&7})+'/3';
   notes.innerHTML=story.clues.map(([,title],k)=>c.mask>>k&1?'<button data-note="'+k+'">'+title+'</button>':'<button disabled aria-label="Undiscovered clue">◇</button>').join('');
   solve.disabled=c.mask!==63;
   solve.textContent=solve.disabled?'Clues · '+clueCount(c)+'/6':'Compare clues';
  }
  function choose(){
-  const d=card('<h3>'+story.ask+'</h3><div class="evidence">'+story.clues.map(([,title,detail])=>'<p><b>'+title+'</b> · '+detail+'</p>').join('')+'</div><p role="status"></p>'+
+  const d=card('<h3>'+story.ask+'</h3><div class="evidence">'+story.clues.map(([,title],n)=>'<button type="button" data-evidence15="'+n+'" aria-pressed="'+(n===0)+'">'+title+'</button>').join('')+'</div><p class="evidenceLine15">'+story.clues[0][2]+'</p><p role="status"></p>'+
    story.leads.map((t,n)=>'<button class="cta" data-answer="'+n+'">'+t+'</button>').join(''));
   d.onclick=e=>{
+   const tab=e.target.closest('[data-evidence15]');
+   if(tab){
+    for(const button of d.querySelectorAll('[data-evidence15]'))button.setAttribute('aria-pressed',button===tab);
+    d.querySelector('.evidenceLine15').textContent=story.clues[+tab.dataset.evidence15][2];return;
+   }
    const b=e.target.closest('[data-answer]');if(!b||!d.isConnected)return;
    const n=+b.dataset.answer;
    if(n!==story.answer){d.querySelector('[role=status]').textContent=story.doubts[n];b.disabled=true;return}
-   const final=card('<p>'+story.reveal+'</p>'+story.endings.map(([name],k)=>'<button data-fate="'+(k+1)+'" class="cta">'+name+'<small>'+prize(story.endings[k])+'</small></button>').join('')+'<small>Choose once · +'+(75+25*i)+' XP</small>');
+   let chosen=0;
+   const final=card('<p>'+story.reveal+'</p><strong>Choose once · +'+(75+25*i)+' XP</strong>'+story.endings.map(([name],k)=>'<button data-fate="'+(k+1)+'" class="cta">'+name+'<small>'+prize(story.endings[k])+'</small></button>').join('')+'<p class="fate15" role="status"></p><button disabled data-seal15 class="cta primary">Seal decision</button>');
    final.onclick=event=>{
     const fate=event.target.closest('[data-fate]');
-    if(!fate||!final.isConnected||state!==s||!resolveCase(s,i,+fate.dataset.fate))return;
+    if(!final.isConnected||state!==s)return;
+    if(fate){
+     chosen=+fate.dataset.fate;
+     for(const choice of final.querySelectorAll('[data-fate]'))choice.setAttribute('aria-pressed',choice===fate);
+     final.querySelector('.fate15').textContent=story.endings[chosen-1][1];
+     final.querySelector('[data-seal15]').disabled=false;
+     return;
+    }
+    if(!event.target.closest('[data-seal15]')||!chosen||!resolveCase(s,i,chosen))return;
     save();screen();fanfare();casePanel(i);
    };
   };

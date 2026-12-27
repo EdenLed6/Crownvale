@@ -10,11 +10,18 @@ function researchHall(branch=0,paid='',choice=-1){
  const graph='<div class="scholar" style="--school:'+['#b2d884','#cbb4f5','#f5c96b','#ffad8a','#7dd5bc','#94bffe'][branch]+'">'+
   '<nav class="schools">'+tabs+'</nav><div class="researchBoard">'+
   '<div class="researchMap" data-school="'+branch+'">'+researchNetwork(line,focus)+'</div>'+
-  '<div class="studyTools">'+(standalone?'':btn('vaults',icon('gem')+'Vaults','studyVault'))+btn('studyZoom:1','+','','Zoom in')+btn('studyZoom:-1','−','','Zoom out')+btn('studyZoom:0',glyph('move'),'','Center selection')+'</div>'+
+  '<div class="studyTools"><button type="button" class="fit15" aria-label="Fit fork">Fit</button>'+btn('studyZoom:1','+','','Zoom in')+btn('studyZoom:-1','−','','Zoom out')+btn('studyZoom:0',glyph('move'),'','Center selection')+'</div>'+
   '<div class="researchCount">'+line.filter(known).length+' / 20</div></div>'+studyCard(focus)+'</div>';
  if(standalone)panel('Research','quest','<section class="sitePanel researchOnly" data-mode="service" data-site="'+academy+'">'+graph+'</section>',false);
  else stationView('academy','service',graph,false);
- moveResearchMap(modal.querySelector('.researchMap'),camera,choice===-1||!camera);
+ if(!standalone)modal.querySelector('.headrow h2').insertAdjacentHTML('afterend',btn('vaults',icon('gem')+'Vaults','studyVault'));
+ const canvas=modal.querySelector('.researchMap');
+ if(typeof bindArts179==='function')bindArts179(canvas,focus);
+ if([1,2].includes(focus.n%5))researchHeader15(canvas,branch);
+ moveResearchMap(canvas,camera,choice===-1||!camera);
+ modal.querySelector('.fit15').onclick=()=>canvas.fitFork15();
+ if([1,2,3].includes(focus.n%5)&&(!camera||previous?.fitting15))canvas.fitFork15();
+ if(paid)canvas.querySelector('.selected')?.classList.add('acquired15');
  if(standalone&&typeof researchMemory9!=='undefined'){
   const map=modal.querySelector('.researchMap');
   researchMemory9.set(state,{branch,id:focus.id,paint:map.camera});
@@ -36,10 +43,11 @@ function researchNetwork(line,focus){
    threads+='<path class="thread'+(trace.has(q.id)&&trace.has(id)?' trace9':'')+(done(id)?' lit':'')+'" d="M'+p.x+' '+p.y+' C'+p.x+' '+mid+' '+x+' '+mid+' '+x+' '+y+'"/>';
   }
   if(studyParents(q).length===2)threads+='<g class="either10" transform="translate('+x+' '+(y-38)+')"><rect x="-14" y="-7" width="28" height="14" rx="6" fill="#172d30"/><text y="4" text-anchor="middle" fill="#ffe7a9">OR</text></g>';
-  const stateClass=owned?'studied':block?'sealed':'open',status=owned?'check':block?'lock':'rise';
+  const active=state.jobs16?.queue.some(j=>j.kind==='study'&&j.study===q.id);
+  const stateClass=owned?'studied':block&&!active?'sealed':'open',status=owned?'check':active?'helm':block?'lock':'rise';
   const unlock=recipe?recipeBooks[q.branch]+' '+(q.n+1)/5:'';
-  const label='<span>'+glyph(recipe?'quest':q.kind)+'<b>'+q.name+'</b>'+glyph(status)+(recipe?'<small>'+unlock+'</small>':'')+'</span>';
-  nodes+='<div style="left:'+x+'px;top:'+y+'px">'+btn('study:'+q.id,label,stateClass+(focus===q?' selected':'')+(recipe?' recipeNode':''),q.name+(recipe?' · '+unlock:'')+' · '+(block||'Ready'))+'</div>';
+  const label='<span>'+glyph(recipe&&[3,5].includes(q.branch)?'potion':recipe?'quest':q.kind)+'<b>'+q.name+'</b>'+glyph(status)+(recipe?'<small>'+unlock+'</small>':'')+'</span>';
+  nodes+='<div style="left:'+x+'px;top:'+y+'px">'+btn('study:'+q.id,label,stateClass+(state.targetPlan==='r:'+q.id?' pinned15':'')+(focus===q?' selected':'')+(recipe?' recipeNode':''),q.name+(recipe?' · '+unlock:'')+' · '+(block||'Ready'))+'</div>';
  }
  return '<div class="researchPlane"><svg viewBox="0 0 304 1216" aria-hidden="true">'+threads+'</svg>'+nodes+'</div>';
 }
@@ -67,11 +75,20 @@ function moveResearchMap(map,prev,center){
  function home(){
   c.x=(152-anchor.x)*c.k;c.y=h()*.42-anchor.y*c.k;paint();
  }
+ map.fitFork15=()=>{
+  map.collapse15?.();
+  const i=nodes.indexOf(anchor);
+  const a=nodes[i-i%5+1];
+  c.k=Math.max(.84,Math.min(1.15,(w()-8)/274,(h()-8)/138));
+  c.x=0;c.y=h()/2-(a.y+37.5)*c.k;
+  map.fitting15=true;paint();
+ };
  function zoom(k,x=w()/2,y=h()/2,tx=x,ty=y){
+  map.fitting15=false;
   const next=Math.min(1.85,Math.max(.84,k)),ratio=next/c.k;
   c.x=tx-w()/2+(c.x-x+w()/2)*ratio;c.y=ty+(c.y-y)*ratio;c.k=next;paint();
  }
- map.scaleBy=sign=>sign?zoom(c.k*1.2**sign):home();
+ map.scaleBy=sign=>{map.fitting15=false;return sign?zoom(c.k*1.2**sign):home()};
  if(center)home();
  else{
   c.x=prev.x;c.y=prev.y;paint();
@@ -123,14 +140,15 @@ function studyCard(q){
  const unlock=recipe&&artisanRecipes(true).find(r=>r.i===q.id);
  const result=unlock&&Object.entries(unlock.out)[0];
  const perk=pickStudies.includes(q.id)?'Lockpicking · +2° tolerance · Less wear':unlock?
-  '<span class="studyRecipe14">'+glyph('fire')+unlock.name+' · '+structures[unlock.site][0]+' → '+result[1]+' '+materialName10(result[0])+(result[0]==='potion'&&result[1]>1?'s':'')+'</span>':
-  [1,2].includes(q.n%5)?(q.n%5===1?'Less insight':'Fewer coins')+' · Either path works':'';
+  '<span class="studyRecipe14">'+glyph(result[0])+(result[0]==='potion'?'Red tonic · ':'')+unlock.name+' · '+structures[unlock.site][0]+' → '+result[1]+' '+materialName10(result[0])+(result[0]==='potion'&&result[1]>1?'s':'')+'</span>':
+  posts17.some(a=>a[3]===q.id)?'Work · Staff '+structures[q.site][0]+' for +1 '+q.kind+' per win':q.name==='Runes'?'Permanent health · No socket':'';
  const cost=(k,n,label)=>'<span class="'+(stockCount(k)<n?'deficit':'')+'">'+glyph(k)+label+' '+short(stockCount(k))+' / '+n+'</span>';
- return '<section class="dvCard studySelection"><div class="studyTitle"><strong>'+q.name+'</strong>'+(!known?pinButton('r',q.id):'<b class="gold">'+glyph('check')+'Discovered</b>')+'</div>'+
-  '<div class="studyEffect">'+glyph(q.kind)+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id))?'<small>'+perk+'</small>':'')+
-  (typeof branchCard10==='function'?branchCard10(q):'')+
-  (known?'':'<div class="studyCost">'+cost('ink',q.ink,'Insight')+cost('gold',q.gold,'Coins')+'</div>'+
-  (block?'<div class="studyNeed">'+glyph('lock')+block+(block==='Academy required'?' · Build › Lore':'')+'</div>':cta('studyPay:'+q.id,'Discover')))+'</section>';
+ const running=state.jobs16?.queue.find(j=>j.kind==='study'&&j.study===q.id);
+ return '<section class="dvCard studySelection" data-study16="'+q.id+'"><div class="studyTitle"><strong>'+q.name+'</strong>'+(!known?pinButton('r',q.id):'<b class="gold">'+glyph('check')+'Discovered</b>')+'</div>'+
+  '<div class="studyEffect">'+glyph(q.kind==='health'?'heart':q.kind==='power'?'sword':'crown')+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id)||posts17.some(a=>a[3]===q.id))?'<small>'+perk+'</small>':'')+
+  ([1,2].includes(q.n%5)?forkCompare15(q):typeof branchCard10==='function'?branchCard10(q):'')+
+  (known?'':running?'<div class="studyNeed">'+glyph('helm')+'Research · <time data-clock16="'+running.id+'">'+etaJob16(running)+'</time></div>':'<div class="studyCost">'+cost('ink',q.ink,'Insight')+cost('gold',q.gold,'Coins')+'</div>'+
+  (block?'<div class="studyNeed">'+glyph('lock')+block+(block==='Academy required'?' · Build › Lore':'')+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';
 }
 const recipeSites=['farm','quarry','market','alchemist','carpenter','alchemist'];
 const recipeBooks=['Trail bread','Kiln packs','Trade wagons','Field medicine','Pioneer tools','Moon vials'];
@@ -143,11 +161,12 @@ const artisanRecipes=(all=false)=>(all?studies.map(q=>q.id):state.domain.known).
 });
 function works(){
  const s=state,d=s.domain;
- const crew=[['Foresters','wood','+1 wood & stone'],['Scribes','gem','+1 insight'],['Guards','shield','+3 health']];
- stationView('council','service',workerTabs(false)+'<div class="tierLine">Available<b>'+freeHands(s)+' / '+workforce(s)+'</b></div>'+
- crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>'+gain+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
- '<small>Supplies arrive after saga wins.</small>'+
- '<div class="policies">'+policies.map(([name,pic,info,ok],k)=>btn('policy:'+k,icon(pic)+'<b>'+name+'</b><small>'+(!ok(s)?[1,3,6,10][k]+' seals':info)+'</small>',s.policy===k?'chosen':'',name,!ok(s))).join('')+'</div>'+
+ const crew=[['Foresters','wood','timber + stone / saga'],['Scribes','gem','insight / saga'],['Guards','shield','hero HP · always']];
+ stationView('council','service',workerTabs(false)+'<div class="tierLine">Workers<b>'+freeHands(s)+' idle of '+workforce(s)+' · '+capacity161(s)+' max</b></div>'+
+ crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+service161(s,i)*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(service161(s,i)<d.workers[i]?' · '+(d.workers[i]-service161(s,i))+' reserve':d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
+ '<small>Supplies on saga wins · Guards immediately</small>'+ 
+ '<div class="policies">'+policies.map(([name,pic,info,ok],k)=>btn('policy:'+k,icon(pic)+'<b>'+name+'</b><small>'+(!ok(s)?(s.charters?.length||0)+'/'+[1,3,6,10][k]+' seals':info)+'</small>',s.policy===k?'chosen':'',name,!ok(s))).join('')+'</div>'+
+ (typeof quarterBook189==='function'?quarterBook189(s):'')+
  '<details class="fold"><summary>Town · '+cityPulse(s).morale+'% morale</summary>'+pulsePanel()+'<small>'+roadNetwork(s)+' roads linked · +2 coins each per saga win</small></details>'+
  '<details class="fold"><summary>History</summary>'+d.log.slice(0,12).map(m=>'<p class="dvEntry">'+escapeVale(m)+'</p>').join('')+'</details>',false);
 }
@@ -167,7 +186,7 @@ function rankBook(i){
   Object.entries(buildingRoles).map(([key,[pic]])=>'<span class="'+(school===key?'selected':'')+'">'+icon(pic)+'+'+roleValue(key,n)+'</span>').join('')+'</div>').join('');
  stationView(i,'ranks','<div class="roles"><div class="tierLine"><b>Level '+l+'</b>'+
   (locked?'Unlock at level 4':school?icon('gold')+' '+short(state.gold):'Choose one · Free')+'</div>'+
-  '<div class="roleChoices">'+choices+'</div>'+
+  '<small>'+structures[b.t][0]+' role · First free · Switch '+icon('gold')+rolePrice+'</small><div class="roleChoices">'+choices+'</div>'+
   (school?'<small class="roleSwap">'+(state.gold<rolePrice?'Need '+(rolePrice-state.gold)+' more gold. ':'')+'Switching replaces the active bonus.</small>':'')+
   '<h3>Bonus by building level</h3><div class="roleTrack">'+track+'</div></div>'+
   (i&&sumCount(state,b.t)>1?cta('raze:'+i,'Remove extra building','red'):''));
@@ -198,12 +217,17 @@ function domainAction(a){
   else researchHall(studies[i].branch,'',i);
   break;
  }
+ case 'foundry15':modal.querySelector('#foundry15')?.scrollIntoView({block:'center'});break;
  case 'station':stationSelect(index);break;
  case 'viewSites':upgrades(index);break;
  case 'studyZoom':if([-1,0,1].includes(i))modal.querySelector('.researchMap')?.scaleBy(i);break;
  case 'learn':if(a==='learn'&&typeof openResearch9==='function')openResearch9();else researchHall(i||0);break;
  case 'study':if(studies[i])researchHall(studies[i].branch,'',i);break;
- case 'studyPay':if(research(s,i)){save();screen();researchHall(studies[i].branch,studies[i].name,i)}break;
+ case 'studyPay':if(s.jobs16&&!s.jobs16.classic){
+  const job=queueJob16(s,{kind:'study',study:i});
+  if(!job){toast(studyBlock(s,studies[i])||jobBlocked16(s));break}
+  save();screen();researchHall(studies[i].branch,'',i);toast(studies[i].name+' · '+etaJob16(job));break;
+ }if(research(s,i)){save();screen();researchHall(studies[i].branch,studies[i].name,i)}break;
  case 'work':works();break;
  case 'plusCrew':case 'minusCrew':if(assignHands(s,i,op==='plusCrew'?1:-1)){save();screen();works()}break;
  case 'smelt':if(Number.isSafeInteger(s.domain.bars+i)&&refine(s,i)){finishProject10(s,'ingot',i);recordDeed(s,'Refined '+i+' ingots');save();screen();smithy();toast('+'+i+' ingots')}break;
@@ -217,11 +241,12 @@ function domainAction(a){
   if(b.school&&!pay(s,{gold:rolePrice})){toast('Need '+rolePrice+' coins to switch');break}
   b.school=choice;save();rebuild();screen();rankBook(i);break;
  case 'raze':
-  if(i&&b&&sumCount(s,b.t)>1)stationView(i,'remove','<h3>Remove '+structures[b.t][0]+'?</h3><p>Level '+b.l+' · No materials returned</p>'+cta('station:ranks','Keep building')+cta('removeSite:'+i,'Confirm removal','red'));
+  if(i&&b&&sumCount(s,b.t)>1)stationView(i,'remove','<h3>Remove '+structures[b.t][0]+'?</h3>'+loss15(i)+'<p>Level '+b.l+' · No materials returned</p>'+cta('station:ranks','Keep building')+cta('removeSite:'+i,'Confirm removal','red'));
   break;
  case 'removeSite':
   if(i>0&&b&&sumCount(s,b.t)>1){
-   if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
+   if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
+   if(removalBlocked161(s,b)){toast('Reassign workers first');break}
    if(s.targetPlan?.startsWith('b:')){
     const pin=Number(s.targetPlan.slice(2));
     if(pin===i)delete s.targetPlan;else if(pin>i)s.targetPlan='b:'+(pin-1);
@@ -282,8 +307,8 @@ function openPane(a,back=false){
 function pulsePanel(){
  const {homes,meals,protectedSites,care,morale}=cityPulse(state);
  return '<div class="dvPulse"><strong>Morale · '+morale+'%</strong>'+meter(morale,100)+
- '<small>Food '+meals+'/'+homes+' · Care '+care+'/'+homes+' · Guarded '+protectedSites+'/'+state.town.length+'</small>'+
- '<small>+ '+Math.floor(morale/10)+' provisions on saga wins. Windmills feed, infirmaries heal. Towers protect sites within 7 steps.</small></div>';
+ [['farm','Meals',meals,homes],['infirmary','Care',care,homes],['tower','Guarded',protectedSites,state.town.length]].map(([t,label,n,max])=>'<div class="morale15">'+modelTile(t)+'<b>'+label+' '+n+'/'+max+'</b><small>'+structures[t][0]+(t==='tower'?' · 7 tiles':'')+'</small></div>').join('')+
+ '<small>+'+Math.floor(morale/10)+' provisions on saga wins.</small></div>';
 }
 function newEraStep(s){
  if(s.chapter<10)return '';
@@ -300,6 +325,6 @@ function collegeTabs(vault){
  return '<div class="stationTabs minor">'+btn('learn',icon('quest')+'Study',!vault?'current':'')+btn('vaults',icon('gem')+'Vaults',vault?'current':'')+'</div>';
 }
 function workerTabs(march){
- return '<div class="stationTabs minor">'+btn('work',icon('helm')+'Workers',!march?'current':'')+btn('marchList',icon('map')+'Roads',march?'current':'')+'</div>';
+ return '<div class="stationTabs minor">'+btn('work',icon('helm')+'Assign',!march?'current':'')+btn('marchList',icon('map')+'Saga routes',march?'current':'')+'</div>';
 }
 

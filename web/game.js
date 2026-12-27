@@ -121,6 +121,7 @@ function screen(){
     '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+jobsButton16(state).replace('jobsToggle16','jobsToggle16'+(giftStatus16(state).available?' gift16':''))+btn('learn',icon('codex')+'Research','frame')+'</div>'+
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
    hud.querySelector('.nav').classList.add('dock189');
+   if(typeof townSkin190==='function')townSkin190();
    lead17();
   }
  }
@@ -291,6 +292,9 @@ function homecoming(fell=false){
  const lost=fell?lostSupplies(state,j):null,cue=fell?'lament':victoryKind(j);
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
+ const local190=(typeof citizenReturn190==='function'?citizenReturn190(state,j,won):'')+
+  (typeof returnChronicle190==='function'?returnChronicle190(state,j,fell):'')+
+  (typeof returnVale190==='function'?returnVale190(state,j,fell):'');
  const shifts17=[];
  const rescue174=houseReturn174(state,j,won);
  const haul174=won?award174(state,trailKey(j)):'';
@@ -317,7 +321,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+local190+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -390,6 +394,9 @@ function action(a){
  if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
  if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
  if(!j&&op==='jobs16')return jobsAction16(arg);
+ if(!j&&op==='citizen190')return citizenAction190(arg);
+ if(j&&op==='dig190')return excavation190(j,arg);
+ if(op==='chronicle190')return chronicleAction190(arg);
  if(!j&&op==='tales189')return talesAction189(arg);
  if(!j&&op==='supply16'){
   if(claimGift16(state)){save();screen();workPanel16();soundCue('gear');toast('Daily supplies collected')}

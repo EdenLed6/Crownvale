@@ -18,10 +18,11 @@ function materials(c){
 }
 function buildingStats(t,l){
  const e=expansions[t],line=(pic,name,n)=>[pic,name,n];
+ if(t==='manor')return [line('helm','Beds',beds161(t,l))];
  if(e)return [line(e[4],bonusName[e[4]]+(['health','power','hands'].includes(e[4])?'':' / saga'),l*e[5]),...(t==='mine'?[line('ore','Ore / saga',l)]:[])];
- if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Workers',2*l)]:[])];
+ if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
  return ({
-  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Workers',l)],
+  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Worker cap',keepCaps161[l])],
   tower:[line('sword','Attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
   abbey:[line('potion','Tonic healing',5*l)],stable:[line('wolf','Field speed',4*l+'%')],
   granary:[line('food','Food / harvest',l)],guild:[line('wood','Wood / win',2*l),line('stone','Stone / win',2*l)],
@@ -31,6 +32,7 @@ function buildingStats(t,l){
 function outputClock(i){
  const b=state.town[i],qty=ready(b);
  const wait=Math.ceil((300000-Math.max(0,Date.now()-b.at)%300000)/1000);
+ if(state.jobs16&&!state.jobs16.classic&&qty)return icon(yields[b.t])+'Collect '+qty+(qty===cap16(state,b)?' · Full':' · Next '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
  return icon(yields[b.t])+(qty?'Collect '+qty:'Next · '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
 }
 function hallClock(){
@@ -43,7 +45,7 @@ function hallClock(){
 function roleGain(b){
  const {school,l}=b;
  if(!school&&l<3)return '';
- if(!school)return '<div class="roleGain">'+icon('helm')+(l===3?'Unlock roles at level 4':'Free role available')+'</div>';
+ if(!school)return l===3?'<div class="roleGain">'+icon('helm')+'Unlock roles at level 4</div>':btn('station:ranks',icon('helm')+'Free role · Choose in Roles','roleGain freeRole15');
  const [pic,name,unit,when]=buildingRoles[school],now=roleValue(school,l),next=roleValue(school,Math.min(12,l+1));
  return '<div class="roleGain">'+icon(pic)+'<span>'+name+'<small>'+when+'</small></span><b>+'+now+(now<next?' → '+next:'')+' '+unit+'</b></div>';
 }
@@ -53,6 +55,7 @@ function shortage91(k,delta){
 }
 function management(i,paid=false){
  const b=state.town[i],{t,l}=b,[name,pic]=structures[t],max=l===12;
+ const upgrading=state.jobs16&&jobsHere16(state,b);
  const c={...price(t,l),bars:refineNeeded(b)},lock=lockReason(state,t,l);
  const missing=Object.keys(c).filter(k=>stockCount(k)<c[k]);
  const rail='<div class="lvRail">'+Array.from({length:12},(_,n)=>'<i class="'+(n<l?'lit':'')+'"></i>').join('')+'</div>';
@@ -61,38 +64,47 @@ function management(i,paid=false){
  const now=buildingStats(t,best),after=max?now:buildingStats(t,Math.max(best,l+1));
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
- const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Quests':'';
+ const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+3*l:now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+(state.jobs16?cap16(state,b):3*l):now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
-  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+roleGain(b)+
- (!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade','primary',!!req):'')+
+  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+roleGain(b)+site174(state,t)+
+  (typeof townPower179==='function'?townPower179(state,t):'')+
+ (upgrading?cta('jobs16',glyph('helm')+'Upgrading · <time data-clock16="'+upgrading.id+'">'+etaJob16(upgrading)+'</time>'):!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade to '+(l+1)+(state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,t,l+1):''),'primary',!!req):'')+
  (yields[t]?cta('get:'+i,outputClock(i),'batch',!ready(b)):'')+
  '</div>');
+ if(paid){
+  const again=modal.querySelector('.station [data-do^="up:"]');
+  if(again&&!again.disabled){
+   again.disabled=true;
+   setTimeout(()=>{if(again.isConnected)again.disabled=false},420);
+  }
+ }
 }
 function upgrades(filter='all'){
  const a=nextStep(state),counts={},sites=state.town.map((b,i)=>{
   const {t,l}=b,[name,pic]=structures[t],lock=lockReason(state,t,l);
-  const rank=l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
-  const marker={ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
+  const active=state.jobs16&&jobsHere16(state,b);
+  const rank=active?'working':l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
+  const marker={working:'helm',ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
   const id=sumCount(state,t)>1?' '+(counts[t]=(counts[t]||0)+1):'';
-  const title=name+id,desc={ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
+  const title=name+id,desc={working:'Upgrading',ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
   const role=b.school?icon(buildingRoles[b.school][0]):l>=4?icon('helm'):'';
   const flow=siteYield14(b);
   const gap=rank==='cost'&&Object.entries({...price(t,l),bars:refineNeeded(b)}).find(([k,n])=>stockCount(k)<n);
-  const reason=rank==='locked'?lock.replace('Finish chapter ','Ch. '):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
+  const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
   const roleName=b.school?buildingRoles[b.school][1]:role?'Free role':'';
   return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every five minutes':'')+', '+desc+(role?', '+roleName:''))};
  });
- const legend=[['all','crown','All'],['ready','rise','Ready'],['cost','bag','Cost'],['locked','lock','Locked']];
+ const legend=[['all','crown','All'],['ready','rise','Ready'],['cost','bag','Missing goods'],['locked','lock','Locked']];
  const cards=sites.filter(v=>filter==='all'||v.rank===filter);
  const readyCount=sites.filter(v=>v.rank==='ready').length;
  const summary=readyCount?readyCount+' upgrades available':sites[0].rank==='locked'?lockReason(state,'keep',state.town[0].l):'No upgrades ready';
  panel('Upgrades','crown','<div class="buildingList9">'+pinnedGoal()+
  '<div class="hallFilter">'+legend.map(([id,k,n])=>btn('viewSites:'+id,n+(id==='ready'?' '+readyCount:''),id===filter?'active':'',id==='ready'?summary:n)).join('')+'</div>'+
- (cards.length?'<div class="sites">'+cards.map(v=>v.html).join('')+'</div>':'<p>No matches</p>')+'</div>',false);
+ (cards.length?'<div class="sites">'+cards.map(v=>v.html).join('')+'</div>':'<div class="review15"><b>'+(!readyCount?summary:'No matches')+'</b>'+(filter==='ready'?'<div class="sites">'+(sites.find(v=>v.rank==='cost')||sites[0]).html+'</div>':'')+btn('viewSites:all','All buildings','cta')+'</div>')+'</div>',false);
  if(typeof mountWards7==='function')mountWards7(modal);
  if(typeof mountPaths8==='function')mountPaths8(modal);
  if(typeof arrangeHall9==='function')arrangeHall9(modal);
@@ -120,16 +132,19 @@ function taskRibbon(){
  return '<div class="currentTask">'+icon(a.pic)+'<b>'+(a.ready?'Reward ready':a.title)+'</b></div>';
 }
 function compactGuide(){
- return [['map','City view','Drag to pan. Pinch to zoom. Twist two fingers to rotate.'],['build','Build','Choose a plan. Tap clear land, then Build.'],['crown','Upgrade','Tap a roof. Green arrows mean ready.'],
+ return [['map','City view','Drag to pan. Pinch to zoom. Twist two fingers to rotate.'],['build','Build','Choose a plan. Tap clear land, then Place.'],['crown','Upgrade','Tap a roof. Green arrows mean ready.'],
   ['anvil','Craft','Search by item or building. Locks show what you need.'],
   ['codex','Research','Build an Academy. Follow a path to unlock recipes.'],
-  ['quest','Quests','Follow the star. For investigations, open World › Tales.'],
-  ['bag','Bag','Drag gear onto your hero. Tap to compare.'],
-  ['map','Explore','Drag to walk. Search beyond the mist.'],['axe','Auto Run','Fights guards, takes basic chest loot and explores rooms. Bosses are yours.'],['chest','Gather','Supplies only. Open locks yourself for extra gold.'],['sword','Strike','Hold to attack. Dodge when red flashes.'],['chest','Claim','Claim chapters in Quests. Side rewards arrive automatically.']].map(([pic,name,msg])=>'<div class="benefit">'+icon(pic)+'<div><b>'+name+'</b><small>'+msg+'</small></div></div>').join('');
+  ['quest','Journal','Follow the star. For investigations, open World › Tales.'],
+  ['bag','Hero','Drag gear onto your hero. Tap to compare.'],
+  ['shield','Defend','Kingdom › Border towns. Match defenders to attackers before resolving the wave.'],['map','Explore','Drag to walk. Search beyond the mist.'],['axe','Auto Run','Fights guards, takes basic chest loot and explores rooms. Bosses are yours.'],['chest','Gather','Supplies only. Open locks yourself for extra gold.'],['sword','Strike','Hold to attack. Dodge when red flashes.'],['chest','Claim','Claim chapters in Journal. Side rewards arrive automatically.']].map(([pic,name,msg])=>'<div class="benefit">'+icon(pic)+'<div><b>'+name+'</b><small>'+msg+'</small></div></div>').join('');
 }
 function pinButton(kind,i){
  const marked=state.targetPlan===kind+':'+i;
- return btn((kind==='b'?'pinSite:':'pinStudy:')+i,'<i>'+iconLine('<path d="M7 4h18v25l-9-6-9 6Z" '+(marked?'fill="currentColor"':'')+'/>')+'</i>'+(marked?'Unpin':'Pin'),'pinPlan',(marked?'Unpin':'Pin')+' this goal');
+ const [type,id]=(state.targetPlan||'').split(':');
+ const previous=type==='b'?structures[state.town[id]?.t]?.[0]:studies[id]?.name;
+ const label=marked?'Unpin':previous?'Replace '+previous:'Pin in Kingdom';
+ return btn((kind==='b'?'pinSite:':'pinStudy:')+i,'<i>'+iconLine('<path d="M7 4h18v25l-9-6-9 6Z" '+(marked?'fill="currentColor"':'')+'/>')+'</i>'+label,'pinPlan',label);
 }
 function pinnedGoal(){
  if(!state.targetPlan||!validTarget(state))return '';
@@ -140,7 +155,7 @@ function pinnedGoal(){
  const block=site?lockReason(state,b.t,b.l):studyBlock(state,q);
  const needs=Object.keys(c).filter(k=>stockCount(k)<c[k]);
  return '<div class="pinned">'+icon(pic)+'<span><b>'+label+(site?' · '+(b.l+1):'')+'</b><small>'+
- (needs.length?'Need '+needs.map(k=>'<span>'+glyph(k)+(c[k]-stockCount(k))+'</span>').join(' '):block||'Ready ↑')+'</small></span></div>';
+ (block&&needs.length?block+' · ':'')+(needs.length?'Need '+needs.map(k=>'<span>'+glyph(k)+(c[k]-stockCount(k))+'</span>').join(' '):block||'Ready ↑')+'</small></span></div>';
 }
 
 const stationInfo={
@@ -162,6 +177,7 @@ function stationView(id,tab,content,returnTo=''){
  if(b.t==='market'&&tab==='service'&&typeof caravan42==='function')content=caravan42(state)+content;
  const frame=modal.querySelector('.sitePanel');
  if(frame&&+frame.dataset.site===i){
+  for(const tool of modal.querySelectorAll('.headrow .schoolMenu15,.headrow .studyVault,.headrow .artsButton179'))tool.remove();
   const local=modal.querySelector('.headrow .hrBack,.headrow .siteBack');
   if(local) local.outerHTML=paneHistory.length>1?btn('goBack','‹','dvBack','Go back'):'';
   frame.dataset.mode=tab;
@@ -183,15 +199,15 @@ function stationSelect(tab){
  const services={keep:council,forge:smithy,market,alchemist:brewHouse,barracks:trainingPanel,academy:researchHall,council:works};
  if(services[b.t])services[b.t]();else stationView(i,tab,stationRecipes(b.t));
 }
-const tonicHealing=s=>45+5*lvl(s,'abbey')+10*bellRank(s,3)+4*heroTraining(s,4,0)+3*heroStats(s).sets[4];
+const tonicHealing=s=>45+5*lvl(s,'abbey')+10*bellRank(s,3)+4*heroTraining(s,4,0)+3*heroStats(s).sets[4]+(typeof bondPower13==='function'?bondPower13(s,1):0);
 function craftLine(t){
  const s=state,[name,pic]=crafts[t],c=craftCost(s,t),tonic=t==='potion';
  const full=!tonic&&s[t]>=12,locked=!tonic&&s[t]>=lvl(s,'forge');
  const step=t==='blade'?6:18;
  const boost=tonic?'+'+tonicHealing(s)+' HP':
   '+'+s[t]*step+(full?'':' → '+(s[t]+1)*step)+(t==='blade'?' ATK':' HP');
- const label=full?'Mastered':locked?'Smithy level '+(s[t]+1):tonic?'Brew':'Forge';
- return '<section class="craftRow"><div>'+icon(pic)+'<b>'+name+(tonic?' · '+s[t]:s[t]?' · Lv '+s[t]:'')+'</b><small>'+boost+'</small></div>'+
+ const label=full?'Mastered':locked?'Smithy level '+(s[t]+1):tonic?'Brew 1':t==='blade'?'Improve weapon':'Improve armor';
+ return '<section class="craftRow"><div>'+icon(pic)+'<b>'+name+(tonic?' · '+glyph('bag')+s[t]+' owned':s[t]?' · Lv '+s[t]:'')+'</b><small>'+boost+'</small></div>'+
  (full||locked?'':materials(c))+cta('craft:'+t,locked&&!full?glyph('lock')+label:label,'primary',locked||!canPay(s,c))+'</section>';
 }
 function brewHouse(){
@@ -205,25 +221,29 @@ function forgePick(s){
 }
 function smithy(){
  const s=state,d=s.domain,cap=Math.min(Math.floor(d.ore/3),Math.floor(s.wood/5),Math.floor(s.stone/4));
+ const shortage=d.ore<3?(3-d.ore)+' ore':s.wood<5?(5-s.wood)+' timber':(4-s.stone)+' stone';
  hrPage={...hrFresh(),site:'forge'};
- stationView('forge','service',forgeTabs(false)+craftLine('blade')+craftLine('coat')+
- '<section class="craftRow"><div>'+icon('brassKey')+'<b>Tempered pick · '+(s.lockpicks||0)+'</b><small>One retry per lock</small></div>'+materials(pickCost)+cta('forgePick','Forge','primary',s.lockpicks>=999||!canPay(s,pickCost))+'</section>'+ 
- '<h3>Foundry · '+d.bars+' ingots</h3>'+materials({ore:3,wood:5,stone:4})+
- '<div class="split">'+cta('smelt:1','Smelt 1','primary',!cap)+cta('smelt:'+cap,'All · '+cap,'',cap<2)+'</div>');
+ stationView('forge','service',forgeTabs(false)+btn('foundry15',glyph('bars')+'Foundry · '+d.bars+' ingots ↓','cta')+'<h3>Shared upgrades · All kits</h3>'+craftLine('blade')+craftLine('coat')+
+ '<section class="craftRow"><div>'+icon('brassKey')+'<b>Tempered pick · '+(s.lockpicks||0)+'</b><small>One retry per lock</small></div>'+materials(pickCost)+cta('forgePick','Make 1 pick','primary',s.lockpicks>=999||!canPay(s,pickCost))+'</section>'+ 
+ '<h3 id="foundry15">Foundry · '+d.bars+' ingots</h3>'+materials({ore:3,wood:5,stone:4})+
+ '<div class="split">'+cta('smelt:1',cap?'Smelt 1':'Need '+shortage,'primary',!cap)+(cap>1?cta('smelt:'+cap,'Smelt '+cap,''):'' )+'</div>'+(cap>1?'<div class="review15"><b>'+cap+' ingots</b> '+glyph('ore')+(3*cap)+' '+glyph('wood')+(5*cap)+' '+glyph('stone')+(4*cap)+' · '+(d.ore-3*cap)+' ore left</div>':''));
  if(typeof mountDies6==='function')mountDies6(modal.querySelector('.sitePanel'));
  if(typeof mountMaster7==='function')mountMaster7(modal.querySelector('.sitePanel'));
 }
 function forgeTabs(patterns){
- return '<div class="stationTabs minor">'+btn('smith',icon('sword')+'Basics',!patterns?'current':'')+btn('hr:catalog',icon('fire')+'Patterns',patterns?'current':'')+'</div>';
+ return '<div class="stationTabs minor">'+btn('smith',icon('sword')+'Shared gear',!patterns?'current':'')+btn('hr:catalog',icon('helm')+'Equipment',patterns?'current':'')+'</div>';
 }
 function trainingTabs(active){
  return '<div class="stationTabs minor">'+[['train','Training'],['tree','Talents'],['bar','Arts']].map(([id,label])=>btn(id==='train'?'training':'hr:'+id,label,id===active?'current':'')).join('')+'</div>';
 }
 function stationRecipes(t){
  const available=artisanRecipes().filter(r=>r.site===t);
- const locked=recipeSites.map((site,i)=>site===t&&!state.domain.known.includes(i*20+4)?
-  '<div class="blocker">'+glyph('lock')+'<div><b>'+recipeBooks[i]+'</b><small>Academy · '+colleges[i][0]+' 5</small></div></div>':'').join('');
- return '<h3>Recipes</h3>'+locked+available.map(r=>row('convert:'+r.i,'build',r.name,'<span class="recipeFlow">'+prices(r.c)+' → '+(r.out.potion?icon('potion')+r.out.potion+(r.out.potion===1?' tonic':' tonics'):prices(r.out))+'</span>',!canPay(state,r.c))).join('');
+ const flow=r=>'<span class="recipeFlow">'+prices(r.c)+' → '+(r.out.potion?icon('potion')+r.out.potion+(r.out.potion===1?' tonic':' tonics'):prices(r.out))+'</span>';
+ const locked=artisanRecipes(true).filter(r=>r.site===t&&!state.domain.known.includes(r.i)&&r.i%20===4).map(r=>{
+  const q=studies[r.i];
+  return '<div class="blocker">'+glyph('lock')+'<div><b>'+r.name+'</b>'+flow(r)+'<small>Academy · '+colleges[q.branch][0]+' 5 · '+glyph(q.pic)+q.name+'</small></div></div>';
+ }).join('');
+ return '<h3>Recipes</h3>'+locked+available.map(r=>btn('convert:'+r.i,'<b>'+({farm:'Bake',alchemist:'Brew',quarry:'Fire',carpenter:'Make'}[t]||'Trade')+' · '+r.name+'</b><small>'+flow(r)+'</small>','row cta recipe15','',!canPay(state,r.c))).join('');
 }
 
 
@@ -258,7 +278,7 @@ function workshopRecipes(s=state,only=''){
  }
  for(const p of heroCatalog){
   if(only&&only!=='g'+p.id)continue;
-  const need=heroRequirement(h,p),slot=p.slot?heroSlots[p.slot]:heroWeapons[p.weapon][0];
+  const need=heroRequirement(h,p),slot=p.slot?heroSlots[p.slot]:typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0];
   list.push({id:'g'+p.id,name:p.name,group:p.slot===0?2:p.slot<6?3:4,site:'forge',pattern:p,
    c:{...heroRecipe(p),embers:heroEmbers(p)},effect:slot+' · '+hrShortStat(p)+' · '+heroRarities[p.tier],
    bonus:p.family+' pair · '+p.effect,done:owned.has(p.id)?'Owned':'',need,
@@ -272,7 +292,8 @@ function workshopRecipes(s=state,only=''){
   const requires=siteLock||r.need||'';
   const block=r.done||requires||(r.output&&outputRoom10(s,r)<1?'Full':shortfall?shortage91(shortfall[0],shortfall[1]-shortfall[2]):'');
   const study=r.study?colleges[r.study.branch][0]+' '+r.study.name:'';
-  const terms=[r.name,station,r.site,r.effect,r.bonus,r.need,study,r.pic==='potion'?'potion':''].join(' ').toLowerCase().replace(/[’']/g,'');
+  const role=r.pattern&&typeof style189==='function'?paths189[style189(r.pattern)]?.title:'';
+  const terms=[r.name,role,station,r.site,r.effect,r.bonus,r.need,study,r.pic==='potion'?'potion':''].join(' ').toLowerCase().replace(/[’']/g,'');
   const secondNeed=siteLock&&r.study&&r.need?'<small class="craftBonus">'+r.need+'</small>':'';
   return {...r,station,amounts,terms,block,requires,secondNeed};
  });
@@ -287,12 +308,14 @@ function craftPreview(r){
  const missing=r.amounts.find(([,need,have])=>need>have)?.[0];
  const hint=materialSource11(missing);
  const output=r.output&&r.qty>1?' · +'+Object.values(r.output)[0]*r.qty+' '+materialName10(Object.keys(r.output)[0]):'';
- const piece=fitted12(r);
- return '<div class="craftBody10">'+(piece?bench12(piece):'')+'<div class="craftResult">'+(typeof favor9==='function'?favor9(r):'')+(piece?'':craftPortrait(r))+'<div><b>'+r.name+'</b><small>'+r.effect+'</small></div>'+
+ const piece=fitted12(r),summary=craftOutcome15(r);
+ const legacy=piece&&typeof regalia13!=='undefined'&&regalia13[piece.id];
+ const role=piece&&typeof explain189==='function'?explain189(piece,state):'';
+ return '<div class="craftBody10">'+(piece?bench12(piece)+(legacy?'':role):'')+'<div class="craftResult">'+(typeof favor9==='function'?favor9(r):'')+(piece?'':craftPortrait(r))+'<div><b>'+r.name+'</b><small>'+summary+'</small></div>'+
  '<span>'+icon(structures[r.site][1])+r.station+'</span></div>'+(r.bonus?'<small class="craftBonus">'+r.bonus+'</small>':'')+
- r.secondNeed+cost+(hint&&!r.done?'<small class="from10">'+materialName10(missing)+' · '+hint+'</small>':'')+
+ r.secondNeed+cost+(legacy?role:'')+(hint&&!r.done?'<small class="from10">'+materialName10(missing)+' · '+hint+'</small>':'')+
  '<div class="craftExtras10">'+projectCompare10(state,r)+projectControls10(r)+'</div></div>'+
- cta('catalog:make-'+r.id,r.block?(r.done?glyph('check'):glyph('lock'))+r.block:r.verb+(output||' · '+r.name),'primary',!!r.block);
+ craftBlockers15(r)+cta('catalog:make-'+r.id,r.block?(r.done?glyph('check'):glyph('lock'))+r.block:r.verb+(r.output?.potion?' · +'+(r.output.potion*r.qty)+' '+(r.output.potion*r.qty===1?'tonic':'tonics'):(output||' · '+r.name)),'primary',!!r.block);
 }
 const craftGroups=[['All','chest'],['Supplies','food'],['Arms','sword'],['Armor','shield'],['Trinkets','gem']];
 function craftCatalog(arg){
@@ -300,7 +323,7 @@ function craftCatalog(arg){
  if(!arg){
   panel('Craft','fire','<section class="craftBook"><div class="craftTools">'+
    '<div class="craftFinder"><input id="craftSearch" maxlength="64" type="search" autocomplete="off" aria-label="Find item or building" placeholder="Item, set or building">'+
-   btn('catalog:stars','☆','craftStars11','Show favorites')+btn('catalog:ready',glyph('check')+'Ready','craftReady')+'</div>'+
+   btn('catalog:stars','♡','craftStars11','Show favorites')+btn('catalog:ready',glyph('check')+'Ready','craftReady')+'</div>'+
    '<div class="craftFilters">'+craftGroups.map(([label,pic],i)=>btn('catalog:filter-'+i,icon(pic)+label)).join('')+'</div></div>'+
    '<div id="craftList"></div><div id="craftDetail" aria-live="polite"></div></section>',false);
   const book=modal.querySelector('.craftBook');
@@ -321,11 +344,12 @@ function craftCatalog(arg){
  input.placeholder=state.shell9?.favorites?.length?'Find recipe':'Item, set or building';
  const star=book.querySelector('.craftStars11');
  star.hidden=!state.shell9?.favorites?.length;
- star.setAttribute('aria-pressed',String(book.stars));star.textContent=book.stars?'★':'☆';
+ star.setAttribute('aria-pressed',String(book.stars));star.textContent=book.stars?'♥':'♡';
  star.setAttribute('aria-label',book.stars?'Show all recipes':'Show favorites');
  if(op==='filter')book.group=Number(value);
  if(op==='ready')book.ready=!book.ready;
- let recipes;
+ if(op==='showlocked')book.ready=false;
+ let recipes,matched;
  const match=()=>{
   const words=input.value.trim().toLowerCase().replace(/[’']/g,'').split(/\s+/);
   recipes=workshopRecipes();
@@ -337,12 +361,13 @@ function craftCatalog(arg){
     (a.id[0]==='r'&&b.id[0]==='r'&&studies[+a.id.slice(1)].branch===studies[+b.id.slice(1)].branch?
      Number(favorites.includes(b.id))-Number(favorites.includes(a.id)):0));
   }
-  return recipes.filter(r=>(!book.stars||favorites.includes(r.id))&&(!book.group||r.group===book.group)&&(!book.ready||!r.block)&&words.every(word=>r.terms.includes(word)));
+  matched=recipes.filter(r=>(!book.stars||favorites.includes(r.id))&&(!book.group||r.group===book.group)&&words.every(word=>r.terms.includes(word)));
+  return book.ready?matched.filter(r=>!r.block):matched;
  };
  let items=match(),made;
  if(op==='make'){
   const r=items.find(item=>item.id===value);
-  if(!r||book.selected!==value||book.receipt===value)return;
+  if(!r||book.selected!==value||book.receipt===value||list.querySelector('details[open]'))return;
   if(!buyQuote10(state,r,book.qty,book.stamp))return craftCatalog('pick-'+value);
   finishProject10(state,r.id,book.qty);
   book.receipt=r.id;
@@ -352,13 +377,14 @@ function craftCatalog(arg){
  // A purchase can remove the item from Ready. Never arm a different button under the finger.
  const prior=book.selected||book.resume?.id;
  const hidden=book.ready&&prior&&!items.some(r=>r.id===prior)&&['ready','make',undefined].includes(op);
- const current=['pick','make','fav','qty','project'].includes(op)?items.find(r=>r.id===value)||(op==='fav'?items[0]:null):
+ const current=['pick','make','fav','qty','project','special'].includes(op)?items.find(r=>r.id===value)||(op==='fav'?items[0]:null):
   hidden?null:(!arg&&items.find(r=>r.id===book.resume?.id))||items[0];
  if(op!=='make')book.receipt=null;
- const n=op==='project'?state.economy10?.project?.qty:op==='qty'||op==='fav'&&current?.id===value?book.qty:!arg?book.resume?.qty:1;
+ const n=op==='project'?state.economy10?.project?.qty:op==='qty'||(op==='fav'||op==='special')&&current?.id===value?book.qty:!arg?book.resume?.qty:1;
  book.qty=current&&quantityValid10(current.id,n)?n:1;
  book.selected=current?.id;
  projectToolbar10(state,book,recipes);
+ book.querySelector('.craftReady').innerHTML=glyph('check')+' Ready '+matched.filter(r=>!r.block).length;
  book.querySelector('.craftReady').setAttribute('aria-pressed',book.ready);
  book.querySelectorAll('.craftFilters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===book.group));
  if(op!=='pick'&&op!=='qty'){
@@ -367,15 +393,15 @@ function craftCatalog(arg){
    '<span>'+(r.done?glyph('check'):r.block?glyph('lock'):glyph('rise'))+'</span>',
    'craftTile'+(r.block?'':' canMake'),r.name+' · '+r.station+' · '+(r.block||'Ready'));
   list.innerHTML=items.length?(typeof batches9==='function'?batches9(items,render):items.map(render).join('')):
-   '<div class="craftEmpty">No matching recipes'+cta('catalog:clear','Show all')+'</div>';
+   '<div class="craftEmpty">'+(book.ready&&matched.length?cta('catalog:showlocked','Show locked '+(input.value.trim().toLowerCase()==='bow'?'bows':'recipes')+' · '+matched.length):'No matching recipes'+cta('catalog:clear','Show all'))+'</div>';
   list.scrollTop=top;
  }
- list.querySelector('[aria-pressed="true"]')?.removeAttribute('aria-pressed');
+ list.querySelector('.craftTile[aria-pressed="true"]')?.removeAttribute('aria-pressed');
  if(current)list.querySelector('[data-do="catalog:pick-'+current.id+'"]').setAttribute('aria-pressed','true');
  const quote=current&&quote10(state,current,book.qty);
  book.max=quote?.max;book.stamp=quote?.stamp;
- detail.innerHTML=(made?'<div class="craftReceipt">'+glyph('check')+made.name+' ×'+made.qty+' crafted</div>':'')+
-  (quote?craftPreview(quote):hidden?'<button type="button" data-clear10>Hidden by Ready · Clear filters</button>':'');
+ detail.innerHTML=(made?'<div class="craftReceipt">'+glyph('check')+made.name+' ×'+made.qty+(made.pattern?' · In bag':' crafted')+'</div>':'')+
+  (quote?craftPreview(quote):hidden&&items.length?'<small>Pick a ready recipe</small>':'');
  if(quote&&fitted12(quote))mountBench12(fitted12(quote),detail);
  if(made&&quote&&!quote.block){
   const pay=detail.querySelector('.cta');

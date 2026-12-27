@@ -120,7 +120,7 @@ function bondsField13(s,j){
  if(!p||p.ready||p.step>=6)return '';
  const task=nextBond13(i,p),n=bondProgress13(task,j);
  if(trailKey(j)!==task.key||j.hunt||j.deep6?.below)return '';
- return '<div class="bondField13">'+icon(fellowship13[i].icon)+'<span><strong>'+bondNames13(i)+' · '+task.place+'</strong><small>'+
+ return '<div class="bondField13"><i>'+bondBust13(i)+'</i>'+'<span><strong>'+bondNames13(i)+' · '+task.place+'</strong><small>'+
   (n>=task.count?'✓ Return alive to resolve':task.hint+' · '+n+'/'+task.count)+'</small></span></div>';
 }
 function bondsReturn13(s,j,win,fell=false){
@@ -175,22 +175,22 @@ function bondGrid13(i,p){
   return btn('bonds13:move-'+i+'-'+p.step+'-'+k,val,cls,label,!can(k));
  }).join('');
  const points=path.map(k=>[12.5+25*(k%4),12.5+25*(k>>2)].join(',')).join(' ');
- return '<div class="bondPuzzle13"><b>'+title+'</b><small>'+hint+' Finish on ⚑.</small>'+
-  '<section>'+dots+'<svg viewBox="0 0 100 100"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></section>'+
+ return '<div class="bondPuzzle13"><b>'+title+'</b><small>'+hint+' Finish on ⚑ · '+(cells.length-path.length)+' left.</small>'+
+  '<section>'+dots+'<svg viewBox="0 0 100 100">'+(i===0&&!p.path.length?cells.filter(can).map(k=>'<line class="bondSample15" x1="'+(12.5+start%4*25)+'" y1="'+(12.5+(start>>2)*25)+'" x2="'+(12.5+k%4*25)+'" y2="'+(12.5+(k>>2)*25)+'" stroke="#ffe4a1" stroke-width="2"/>').join(''):'')+'<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></section>'+
   '<div class="bondReset13">'+btn('bonds13:undo-'+i+'-'+p.step,'↶ Undo','','',!p.path.length)+'<b>'+(cells.some(can)?path.length+'/'+cells.length:'Blocked')+'</b>'+
   btn('bonds13:reset-'+i+'-'+p.step,'Reset','','',!p.path.length)+'</div></div>';
 }
 function bondPage13(b,i,receipt='',offer=-1){
  const p=b.folk[i],meta=fellowship13[i],step=p.step,ally=bondAlly13(b,i),rank=bondRank13(step),leading=b.lead===i;
- const names=fellowship13.map((h,k)=>btn('bonds13:view-'+k,bondBust13(k)+'<span>'+h.name+(b.folk[k].ready?' ✓':'')+'</span><small>'+(b.lead===k?'Leading':b.folk[k].step+'/6')+'</small>',(k===i?'chosen ':''),h.name+' '+h.role)).join('');
+ const names=fellowship13.map((h,k)=>btn('bonds13:view-'+k,bondBust13(k)+'<span>'+h.name+(b.folk[k].ready?' ✓':'')+'</span><small>'+(b.lead===k?'⚑ Leading':b.folk[k].step+'/6')+'</small>',(k===i?'chosen ':''),h.name+' '+h.role)).join('');
  let body='';
  const task=nextBond13(i,p);
  if(!task){
   body='<h3>'+meta.title+' ✓</h3><p>'+meta.close[p.votes.at(-1)]+'</p>';
  }else{
   const {scene,branch,place,hint,key}=task;
-  const title=branch?branch[0]:scene[0],stage=[1,2,3,4,5,6].map(k=>'<i class="'+(k<=step?'done':k===step+1?'next':'')+'"></i>').join('');
-  body='<div class="bondPath13">'+stage+'</div><h3>'+title+' <small>+'+bondXp13(step)+' XP</small></h3>';
+  const title=branch?branch[0]:scene[0],stage=[1,2,3,4,5,6].map(k=>'<i title="'+(k%2?'Outing':'Promise')+' '+Math.ceil(k/2)+'" class="'+(k<=step?'done':k===step+1?'next':'')+'"></i>').join('');
+  body='<small>'+ (step%2?'Promise':'Outing')+' · '+(1+(step>>1))+'/3</small><div class="bondPath13">'+stage+'</div><h3>'+title+' <small>+'+bondXp13(step)+' XP</small></h3>';
   if(!p.ready){
    const lock=key.startsWith('wild:')&&frontierKeys.includes(key.slice(5))&&state.chapter<2;
    body+='<p>'+(branch?scene[0]+' · '+meta.title:scene[1])+'</p><div class="bondField13">'+icon('map')+'<span><strong>'+place+'</strong><small>'+hint+'</small></span></div>'+
@@ -204,7 +204,7 @@ function bondPage13(b,i,receipt='',offer=-1){
     const reward=backing===1?'<small class="strong13">+ '+fellowship13[partner].power(1)+'</small>':'';
     body+=btn('bonds13:pick-'+i+'-'+step+'-'+k,bondBust13(partner)+'<span>'+v[0]+'<small>'+bondNames13(partner)+' · '+nextBond13(i,{step:step+1,votes:[k]}).place+'</small>'+reward+'</span>'+(offer===k?'✓':'›'),'bondChoice13 '+(offer===k?'chosen':''));
    }
-   if(offer>=0)body+=cta('bonds13:move-'+i+'-'+step+'-'+offer,'Commit with '+bondNames13(bondPartner13(i,offer)));
+   if(offer>=0)body+=cta('bonds13:move-'+i+'-'+step+'-'+offer,meta.name+' travels · '+bondNames13(bondPartner13(i,offer))+' assists · Commit');
   }
  }
  const skill='<div class="bondAbility13"><div>'+icon(meta.icon)+'<b>'+meta.skill+' · '+rank+'/3</b></div><small>'+(rank?'':'First promise · ')+meta.power(rank||1)+'</small>'+
@@ -213,7 +213,7 @@ function bondPage13(b,i,receipt='',offer=-1){
  return '<section class="bondPage13" style="--bond:'+meta.hue+'"><div class="bondTabs13">'+names+'</div>'+
   (receipt?'<div class="bondReceipt13" role="status">'+receipt+'</div>':'')+
   '<div class="bondStory13">'+body+'</div>'+
-  (!p.ready&&!leading?cta('bonds13:lead-'+i,'Travel with '+meta.name):'')+skill+
+  (!p.ready&&!leading?cta('bonds13:lead-'+i,'Set next companion · '+meta.name):'')+skill+
   (log?'<details><summary>Shared memories · '+p.votes.length+'</summary>'+log+'</details>':'')+
   (leading&&!p.ready?cta('bonds13:rest-'+i,'Rest in town',''):'')+'</section>';
 }

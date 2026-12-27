@@ -4565,6 +4565,159 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
  #hud .area[data-trail161]:not([data-trail161=""]) strong{font-size:12px}
  .trailList161 div:has(>b){padding:5px 7px}
 }
+
+#hud .strike:is([data-edge179="Interrupt!"],[data-edge179="+25%"]){
+ outline:3px solid #86ffe0;outline-offset:3px
+}
+#hud .strike:is([data-edge179="Interrupt!"],[data-edge179="+25%"])::after{
+ content:attr(data-edge179)!important;display:block;position:absolute;left:50%;top:-8px;right:auto;
+ transform:translateX(-50%);white-space:nowrap;font:bold 12px/1.15 Nunito;border-radius:10px;
+ padding:2px 6px;color:#fff8cf!important;background:#085346!important;border:1px solid #86ffe0!important;
+ text-shadow:none;pointer-events:none
+}
+
+#modal .station .door190,#modal .interior190 button,#modal .residentLog190 summary{min-height:46px;touch-action:manipulation}
+#modal .station .door190{display:flex;width:100%;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#482e3e,#32252d);border:1px solid #bf854b;color:#ffdd98;border-radius:10px;margin:6px 0;padding:6px 10px;gap:8px}
+#modal .door190 span{flex:1;text-align:left;color:#fff3cd;font:800 15px/1.2 Nunito}
+#modal .door190 span small{display:block;font:700 12px/1.35 Nunito;color:#d5dbe5}
+#modal .door190 b{font:800 14px Nunito}
+#modal .interior190{display:grid;gap:9px;max-width:460px;margin:auto;color:#ffe9be;padding:4px 1px;text-align:center}
+#modal .hostName190,#modal .order190,#modal .thanks190,#modal .gifts190{display:flex;align-items:center;gap:7px;justify-content:center;font:800 15px/1.25 Nunito}
+#modal .hostName190{justify-content:space-between;text-align:left}
+#modal .hostName190 span{display:flex;align-items:center;font-size:13px;gap:4px;color:#ffd887}
+#modal .interior190 i,#modal .door190 i{display:inline-flex;width:24px;height:24px;flex:none}
+#modal .room190{width:100%;aspect-ratio:288/212;position:relative;overflow:hidden;isolation:isolate;border:2px solid #cf9654;border-radius:10px 10px 4px 4px}
+#modal .room190 .back190{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#modal .interior190 .object190{position:absolute;display:grid;place-items:center;padding:3px;border:1px solid #ffe39a;background:#48262ece;box-shadow:inset 0 0 0 3px #36222a,0 3px 8px #1c0909aa;border-radius:12px;transform:translate(-50%,-50%);min-width:48px;min-height:48px;width:20%;height:27%}
+#modal .interior190 .object190 i{height:100%;width:100%}
+#modal .interior190 .object190:active{transform:translate(-50%,-50%) scale(.95)}
+#modal .interior190 .at0{left:14%;top:34%}
+#modal .interior190 .at1{left:86%;top:31%}
+#modal .interior190 .at2{left:50%;top:83%}
+#modal .interior190 p{margin:0;font:600 15px/1.25 Nunito;color:#f7e6cd}
+#modal .order190,#modal .thanks190,#modal .gifts190{border:1px solid #c68847;background:#2e2028;border-radius:8px;min-height:48px;padding:5px 7px;color:#ffdc8c}
+#modal .order190 span{display:flex;align-items:center}
+#modal .order190 span.found{filter:sepia(.4)}
+#modal .thanks190{background:#1a594c;color:#ecfff1;border-color:#7bbb97}
+#modal .split190{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#modal .split190 button{display:grid;place-items:center;font-size:14px;padding:7px 3px}
+#modal .split190 small{display:flex;gap:4px;align-items:center;color:inherit;font:700 13px Nunito}
+#modal .exit190{background:#203440;color:#f1d299;font:800 14px Nunito;border-radius:8px}
+#modal .residentLog190 summary{padding:12px 0;color:#613b24;font:800 16px Nunito}
+@media (prefers-reduced-motion:no-preference){
+ #modal .interior190:not(.still190) .host190{animation:host190 4s ease-in-out infinite}
+ #modal .interior190:not(.still190) .flame190{animation:flame190 .75s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+}
+@keyframes host190{50%{transform:translateY(2px)}}
+@keyframes flame190{to{transform:scale(.9,1.14) skewX(-4deg)}}
+@media(max-height:520px) and (min-width:460px){
+ #modal .interior190{grid-template-columns:44% 1fr;max-width:none}
+ #modal .interior190 .room190{grid-column:1;grid-row:1/6;align-self:center}
+ #modal .interior190>*:not(.room190){grid-column:2}
+}
+
+#modal .interior190 .split190 button{border:1px solid #ae8847;background:linear-gradient(#295653,#1b3a40);color:#ffecb1;border-radius:9px;min-height:54px}
+#modal .interior190 .split190 strong{font:800 15px/1.15 Nunito;letter-spacing:0;text-transform:none}
+#modal .interior190 .object190:disabled{opacity:1;background:#296250}
+#modal .interior190 .object190 svg,#modal .interior190 .order190 svg{max-height:100%;max-width:100%}
+
+#modal .offer190,#modal .note190,#modal .march190,#modal .report190{
+ display:block;margin:7px 0;font:700 14px/1.28 Nunito,system-ui;color:#ffe9bd;
+ background:linear-gradient(145deg,#292c45,#192f36);border:1px solid #d3a552;border-radius:11px;overflow:hidden
+}
+#modal .note190[hidden]{display:none}
+#modal .offer190 summary,#modal .note190 summary{
+ min-height:46px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 10px;
+ color:#fff0d1;font-weight:850;list-style:none;box-sizing:border-box
+}
+#modal .offer190 summary::after,#modal .note190 summary::after{content:'+';margin-left:auto;color:#f0cf84}
+#modal .offer190[open] summary::after,#modal .note190[open] summary::after{content:'−'}
+#modal .offer190 section,#modal .march190,#modal .report190{display:grid;gap:6px;padding:9px}
+#modal .offer190 section{border-top:1px solid #ffffff39}
+#modal .note190 p,#modal .offer190 p{font:650 14px/1.3 Nunito,system-ui;margin:0;color:#ffefcd;padding:0}
+#modal .note190 p{padding:4px 10px 9px}
+#modal .offer190 small,#modal .report190 small,#modal .march190 small{display:block;font:670 13px/1.3 Nunito,system-ui;color:#c6ddde}
+#modal .offer190 b,#modal .march190 b,#modal .report190 b{font-size:14px;color:#ffe39c}
+#modal .offer190 .risk190{color:#ffb095}
+#modal .offer190 .pledge190{display:block;width:100%;min-height:46px;padding:6px 0;border:1px solid #ecc477;background:#15524e;color:#fff4d5;font-weight:850}
+#modal .seals190{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#modal .seals190>span{display:grid;align-content:start;justify-items:center;text-align:center;border:1px solid #ffffff40;border-radius:9px;padding:6px 4px;color:#e8ceae;font-size:12px}
+#modal .seals190>span.here190{background:#17413d;color:#eafff7;border-color:var(--ink)}
+#modal .seals190 strong{font-size:14px}
+#modal .offer190 i,#modal .march190 i,#modal .flag190 i,#modal .report190 i{display:inline-block;height:21px;width:21px;vertical-align:middle;margin-right:5px}
+#modal .flag190{padding:5px 8px;background:#12252e;color:var(--ink);border-left:3px solid currentColor;margin:5px 0;font-size:13px}
+#modal .dials190{display:grid;gap:5px;grid-template-columns:repeat(3,1fr);text-align:center}
+#modal .dials190 b{grid-column:1/-1;font-size:21px;word-spacing:6px}
+#modal .dials190 button{font-size:23px;min-height:46px}
+#modal .cvChart .cvPin[data-owner190] .cvRibbon{border-bottom:3px solid var(--ink)}
+#modal .cvChart .cvPin.pledged190 .cvRibbon{outline:2px solid #fff9a9;outline-offset:1px}
+
+#modal .cvChart .cvPin .cvRibbon .owner190{
+ pointer-events:none;position:absolute;top:-10px;left:3px;display:grid;place-content:center;
+ width:13px;height:17px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+ color:#111f27;background:var(--ink);text-shadow:none;font:900 13px/1 Nunito;padding-bottom:3px
+}
+#modal .dials190 button{background:#183b43;border:1px solid #dbbb7b;border-radius:9px;color:#ffe6a4}
+#modal .dials190 button:active{background:#215c66}
+#modal .offer190 section{gap:5px}
+#modal .offer190 section small:empty,#modal .march190 small:empty{display:none}
+
+/* Field notebook, atlas and town share a dark blue lacquer and warm brass trim. */
+#hud .headStock,#hud .nav.dock189,#modal .cvChart>header,#modal .cvChart .atlasTools{background:linear-gradient(165deg,#273950,#121e31 85%);border-color:#ebc476;box-shadow:inset 0 2px #ffffff14,0 3px 9px #14213346}
+#hud .headStock{border-radius:14px}
+#hud .tools .round,#hud .settings.round{border:1.5px solid #edd296;background:#182938ed;box-shadow:0 3px 5px #17253447,inset 0 0 0 2px #d7bc792b}
+#hud .nav.dock189{border-radius:13px 13px 19px 19px}
+#hud .nav.dock189>button{font-weight:850}
+#hud .nav.dock189>button.hero i{background:#166963;box-shadow:0 0 0 2px #142238,0 0 0 4px #ebc784,0 4px 9px #081321b5}
+#hud button.ribbon190{border:1px solid #e8b763;background:linear-gradient(110deg,#16293af7,#193742ee);box-shadow:inset 4px 0 #f7ca7f,0 3px 5px #14213346;border-radius:6px 18px 18px 6px}
+#hud button.ribbon190 .tracking{color:#ffd391;font-size:10px;letter-spacing:.45px}
+#hud button.ribbon190 strong{color:#fff7e0}
+#hud button.ribbon190.ready{background:#176452}
+#hud .cityServices{gap:0}
+#hud .cityServices>button.frame{border-radius:0;background:linear-gradient(#223449f7,#18283cf7);color:#fff3d6;border-color:#eac78b;box-shadow:inset 0 2px #ffffff0d}
+#hud .cityServices>button:first-child{border-radius:16px 0 0 16px}
+#hud .cityServices>button:last-child{border-radius:0 16px 16px 0}
+#hud .cityServices>button.jobsToggle16{background:#214346}
+#modal .journalPage .folio .course190{display:flex;align-items:center;gap:7px;font-weight:900;color:#42281d}
+#modal .course190>i{width:24px;height:24px}
+#modal .folio .journalGoal.next190{border:1px solid #a0744055;border-radius:10px;background:#fff3d04f;padding-inline:8px;margin:5px 0}
+#modal .folio .offerWitness1810 summary,#modal .folio .museum190 summary{min-height:46px;line-height:46px;font-weight:850}
+#modal .folio .museum190 article{padding:10px 5px;border-top:1px solid #79442566}
+#modal .museum190 article i{width:24px;height:24px;float:left;margin-right:8px}
+#modal .museum190 small{display:block}
+#modal .itinerary190{background:linear-gradient(145deg,#1a3340,#111e2b);border-color:#e2b873;border-radius:16px}
+#modal .itinerary190 .worldHead{isolation:isolate;position:relative;overflow:hidden;border-radius:10px;gap:4px;min-height:48px;padding-inline:6px;background:#122334}
+#modal .itinerary190 .worldHead .sky190{position:absolute;inset:0;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,#0002,#000 72%)}
+#modal .itinerary190 .worldHead h2{font-size:clamp(13px,4vw,19px);color:#fff3cc;text-shadow:1px 1px 3px #030a0e}
+#modal .itinerary190 .worldHead .routeTag{color:#fff0c9;background:#0e2338dc;border:1px solid #efc47977}
+#modal .itinerary190 .aim11{background:#0f252e;border-left:3px solid #f4c66b;padding:8px;border-radius:6px 11px 11px 6px;margin-block:6px}
+#modal .itinerary190 .aim11 strong{color:#fff2cd}
+#modal .itinerary190 .pay11{border:1px solid #8fbcad44;background:#153c3e;color:#eefff4}
+#modal .itinerary190 .why11{padding:2px 5px;color:#b3e3d1}
+#modal .itinerary190 .take190 summary{display:flex;align-items:center;gap:8px;min-height:44px;color:#fde3aa;font-weight:800}
+#modal .take190 summary i{width:21px;height:21px}
+#modal .take190 summary:after{content:'+';margin-left:auto}
+#modal .take190[open] summary:after{content:'−'}
+#modal .itinerary190 .townElse190 .else161{background:#29414b;color:#f6dfb2}
+#modal .itinerary190 .split>button.primary{background:linear-gradient(#297666,#13564c);border:1px solid #ffdaa0}
+#modal .itinerary190 .split.booked189>button{background:linear-gradient(#99582f,#643822)}
+@media (min-height:690px){#modal .itinerary190 .worldHead{min-height:67px}}
+@media (max-width:355px){#modal .itinerary190 .worldHead{padding-inline:1px}#modal .itinerary190 .routeTag{font-size:10px;padding:4px}}
+#modal .dig190{padding:10px;border-radius:12px;background:#182d35;color:#ffe2ab;margin:6px 0;border:1px solid #ae7b48}
+#modal .dig190 strong{display:flex;align-items:center;gap:9px}
+#modal .dig190 strong i{width:27px;height:27px}
+#modal .dig190 small{display:block;color:#e3efdf;margin:4px}
+#modal .earth190{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#modal .earth190 button{background:radial-gradient(ellipse at 40% 20%,#97603a,#61361f);color:#ffdb8a;border:1px solid #d8a160;border-radius:8px;min-height:46px;font:bold 21px Georgia}
+#modal .earth190 button:disabled{opacity:1;background:#244b4a;color:#fff7b8}
+#hud .radar.spark190:after{content:'✧';position:absolute;inset:auto auto -6px -6px;display:grid;place-items:center;width:27px;height:27px;background:#613917;border:2px solid #ffd178;color:#ffe991;border-radius:50%;font-size:20px}
+#modal .clue190{display:block;margin:7px;font-weight:bold}
+
+#pins button.banner .portrait190{width:29px;height:29px;margin:-4px -8px -4px 1px;filter:drop-shadow(0 2px 1px #170c16aa)}
+#modal .door190 .portrait190{width:39px;height:39px;flex:none}
+#modal .station .door190{border-left:4px solid #ffd990;background:linear-gradient(110deg,#703c38,#372238)}
+#hud button.ribbon190:not(.ready) .tracking{background:linear-gradient(90deg,#fbcb7955 var(--steps190,0%),transparent 0) no-repeat bottom / 100% 2px}
+#hud .cityServices button.jobsToggle16.frame{border-radius:0;background:linear-gradient(#295550,#18383d)}
 </style></head>
 <body style="margin:0">
 <canvas aria-label="Crownvale 3D world" style="width:100vw;height:100dvh;display:block"></canvas>
@@ -6715,6 +6868,9 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(s&&typeof validChronicle190==='function'&&!validChronicle190(s))return false;
+ if(s&&typeof validCitizens190==='function'&&!validCitizens190(s))return false;
+ if(s&&typeof validVale190==='function'&&!validVale190(s))return false;
  if(s&&typeof validRecent189==='function'&&!validRecent189(s))return false;
  if(!s||s.jobs16!==undefined&&(typeof validJobs16!=='function'||!validJobs16(s)))return false;
  if(typeof validRealm16==='function'&&!validRealm16(s))return false;
@@ -8024,10 +8180,12 @@ function attack(s,n){
   if(w===3||w===5){
    j.shot=.22;j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};
    if(Number.isInteger(charge))j.mark.charge189=charge;
+   if(n.beast?.reply190&&typeof autoArms179==='function'&&!autoArms179())j.mark.reply190=true;
    if(j.rooms)j.mark.from11={x:j.x,z:j.z};
    return dmg;
   }
   if(Number.isInteger(charge))usePath189(s,n,charge);
+  if(typeof counterPulse190==='function')dmg=counterPulse190(s,n,dmg);
  }
  return hitEnemy(s,n,dmg);
 }
@@ -8048,6 +8206,7 @@ function hitEnemy(s,n,dmg){
   if(j.trial9&&j.nodes[j.trial9.index]===n)delete j.trial9;
   n.done=true;n.wind=0;n.follow=false;n.chain=false;j.kills++;s.kills++;
   if(n.beast){
+   delete n.beast.pulse190;delete n.beast.reply190;
    if(s.hero&&typeof heroOnKill==='function')heroOnKill(s);
    loot(s,cost(0,0,0,(n.beast.boss>=0?4:1)*n.beast.tier),n.deadXP);
    if(typeof takeRelic42==='function')takeRelic42(s,n);
@@ -8085,6 +8244,10 @@ function combatCue(j){
   if(!n||threatened(j,foe)&&!threatened(j,n)||threatened(j,foe)===threatened(j,n)&&foe.wind<n.wind)n=foe;
  }
  if(!n)return '';
+ if(n.beast?.pulse190){
+  const answer=!threatened(j,n)?'Clear':j.immune>=n.wind||j.guard>=n.wind?'Safe':!(j.roll>0)&&n.wind<=dodgeWindow?'Dodge!':'Move';
+  return n.moveName+' · '+answer;
+ }
  const move=n.moveName||'Bite',hit=n.follow?' 2/2':n.chain?' 1/2':'';
  const prompt=!threatened(j,n)?'Clear':j.immune>=n.wind?'Safe':j.roll>=n.wind?'Move!':n.wind<=dodgeWindow?'Dodge!':Math.ceil(n.wind*10)/10+'s';
  return (n.wind>dodgeWindow&&prompt.endsWith('s')?move:move.split(' · ')[0])+hit+' · '+prompt;
@@ -11180,6 +11343,7 @@ function townFocus(){
  tag.dataset.do='inspect:'+state.town.indexOf(b);
  tag.setAttribute('aria-label','Manage '+structures[b.t][0]+' level '+b.l);
  tag.innerHTML='<em class="nameplate151"><span>'+b.l+'</span>'+structures[b.t][0]+(ready?'<b>↑</b>':'')+'</em>';
+ if(typeof portrait190==='function')tag.querySelector('.nameplate151').insertAdjacentHTML('beforeend',portrait190(state,b.t));
  pins.append(tag);pinList.push({el:tag,n:b,y:b.t==='keep'?5.92:3.17,banner:true});
 }
 function captureVitals(j){
@@ -14604,7 +14768,9 @@ function heroAdvance(s,dt){
     if(j.mark.slow)n.slow=2.5;
     if(j.mark.charge189!==undefined&&typeof usePath189==='function'&&(!j.wild||inSight(j,n)))usePath189(s,n,j.mark.charge189);
     delete j.mark.charge189;
-    const dealt=hitEnemy(s,n,j.mark.damage);
+    const dmg=j.mark.reply190&&typeof counterPulse190==='function'?counterPulse190(s,n,j.mark.damage):j.mark.damage;
+    delete j.mark.reply190;
+    const dealt=hitEnemy(s,n,dmg);
     if(typeof pop==='function'){
      pop(n,'-'+dealt);
      if(n.done){save();if(n.role!=='lord'||!j.cleared)toast(typeof bossName41==='function'&&bossName41(j,n)?bossName41(j,n)+' defeated'+bossReceipt41(j,n):n.heroName||'Enemy defeated')}
@@ -16725,7 +16891,7 @@ function bestiaryValid(n){
  const b=n.beast;
  let base;
  try{base=bestiaryFoe(b.region,b.variant,b.tier,b.homeX,b.homeZ,b.boss)}catch(e){if(e instanceof RangeError)return false;throw e}
- return ['heroName','t','max','damage','elite','deadXP'].every(k=>base[k]===n[k])&&b.mutation===base.beast.mutation&&
+ return (typeof validPulse190!=='function'||validPulse190(n))&&['heroName','t','max','damage','elite','deadXP'].every(k=>base[k]===n[k])&&b.mutation===base.beast.mutation&&
   [n.x,n.z,b.homeX,b.homeZ].every(k=>Number.isFinite(k)&&Math.abs(k)<36)&&
   [n.swing,n.open,n.hit,n.slow].every(k=>k===undefined||Number.isFinite(k)&&k>=0&&k<=8)&&
   (b.lunge===undefined||Number.isFinite(b.lunge)&&b.lunge>=0&&b.lunge<=.29&&Number.isFinite(b.toX+b.toZ)&&Math.abs(b.toX)<=44&&Math.abs(b.toZ)<=44)&&
@@ -16759,6 +16925,7 @@ function bestiarySight(j,n){
  return false;
 }
 function bestiaryThreat(j,n){
+ if(n.beast.pulse190&&typeof pulseContact190==='function')return pulseContact190(j,n);
  if(n.beast.form43!==undefined)return duelThreat43(j,n);
  if(n.beast.swipe14)return insideStrike14(j,n);
  const b=n.beast,[,kind,,,,width]=bestiaryMoves[b.code],dx=j.x-n.x,dz=j.z-n.z;
@@ -16800,7 +16967,7 @@ function bestiaryPlan(b){
 }
 function bestiaryWind(j,n,code){
  const b=n.beast,[name,kind,r,tell,force]=bestiaryMoves[code],d=dist(j,n);
- delete b.form43;delete b.swipe14;
+ delete b.form43;delete b.swipe14;delete b.pulse190;
  if(typeof steps174!=='undefined')steps174.delete(n);
  n.face=d<.001?n.face:Math.atan2(j.x-n.x,j.z-n.z);
  n.range=r*(b.boss>=0?1.09:1);
@@ -16849,12 +17016,17 @@ function bestiaryImpact(s,n,immune,guard,impact=0){
  n.rest=(rapid?.24:.95)+.13*(5-b.tier)-(phase-1)*.14+(guard?.5:0);
  if(j.formation7)settleVolley7(j,n,hit);
  if(!contact&&['M','G','Q','C'].includes(b.code))n.open=Math.max(n.open||0,n.rest);
+ if(typeof pulseNext190==='function'){
+  if(j.hp<=0)clearPulse190(b);
+  else pulseNext190(s,n,!hit);
+ }
  return hit;
 }
 function bestiaryTick(s,n,dt,protectedFor,guardFor){
  const j=s.journey,b=n.beast;
  if(j.deep6?.below||n.role==='lord'&&j.found<3)return 0;
  n.walk=false;
+ if(b.reply190!==undefined&&(b.reply190-=dt)<=0)delete b.reply190;
  for(const k of ['rest','hit','swing','open','slow'])n[k]=Math.max(0,(n[k]||0)-dt);
  b.beat+=dt;b.sense=Math.max(0,b.sense-dt);b.alarm=Math.max(0,b.alarm-dt);
  const dx=j.x-n.x,dz=j.z-n.z,d=Math.hypot(dx,dz),sn=dx/(d||1),cs=dz/(d||1);
@@ -16862,7 +17034,7 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
  if(b.boss>=0&&j.formation7?.volley===2&&!n.wind&&(!visible||n.slow>0||n.open>0))clearVolley7(j.formation7);
  if(n.wind){
   // Do not fire a hidden shot from the fog after the hero retreats.
-  if(!visible){n.wind=0;n.rest=.58;delete b.form43;delete b.swipe14;if(j.formation7&&b.boss>=0)clearVolley7(j.formation7);return 0}
+  if(!visible){n.wind=0;n.rest=.58;delete b.pulse190;delete b.reply190;delete b.form43;delete b.swipe14;if(j.formation7&&b.boss>=0)clearVolley7(j.formation7);return 0}
   if(b.form43!==undefined)n.moveName=onStar43(j,n)?'★ Hold':duels43[b.form43][0]+' → ★';
   if(typeof wardStep174==='function'&&b.boss>=0&&Object.hasOwn(terrainWards42,b.code)){
    const point=wardStep174(j,n),name=terrainWards42[b.code][0];
@@ -16908,6 +17080,7 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
  const speed=(mode==='rush'?3.1:mode==='guard'?1.81:2.42)+b.tier*.11+(b.phase-1)*.22;
  const ready=d<reach*(b.boss>=0?1.04:.94);
  const other=j.nodes.some(m=>m!==n&&m.beast&&!m.done&&m.wind>.04&&m.windTotal-m.wind<.62);
+ if(visible&&b.tier>=4&&b.boss<0&&typeof screenLord190==='function'&&screenLord190(j,n,d,sn,cs,drift,speed))return 0;
  if(visible&&!n.rest&&!other&&j.formation7&&warbandWind7(j,n,d))return 0;
  if(visible&&ready&&!n.rest&&!other){
   const form=typeof duelChoice43==='function'?duelChoice43(b):-1;
@@ -16939,6 +17112,7 @@ function bestiaryWarning(n,ring){
  if(ring.userData.ward174)ring.userData.ward174.visible=false;
  if(n.beast.form43!==undefined)return drawDuel43(n,ring);
  if(ring.userData.star43)ring.userData.star43.visible=false;
+ if(n.beast.pulse190&&typeof drawPulse190==='function')return drawPulse190(n,ring);
  if(n.beast.swipe14)return drawStrike14(n,ring);
  const b=n.beast,[,shape,,,,size]=bestiaryMoves[b.code],key=shape+':'+(size||0);
  if(!bestiaryWarnings.has(key)){
@@ -17317,6 +17491,12 @@ function startExpanse(s,i,tier,under=false){
  if(typeof installStory10==='function')installStory10(s,j);
  if(typeof embarkWorks13==='function'&&!under)embarkWorks13(s,j);
  if(!under&&typeof pledgeReady189==='function')pledgeReady189(s,j);
+ if(!under&&s.chronicle190){
+  const owner=s.chronicle190.lands[i];
+  if(owner===3)spawn(spot(.42,.82,2));
+  if(owner===1)j.common190=true;
+  if(typeof installMarch190==='function')installMarch190(s,j);
+ }
  j.ordered=route||meta.job==='rescue';s.journey=j;s.visits++;surveyField(j);return true;
 }
 // A cache keeps its regional stock slot even when a retreat rolls new terrain.
@@ -17420,7 +17600,7 @@ function fieldVision(j){
  if(j.deep6?.below)return 8.5;
  const p=regions23[j.expanse].art;
  if(j.watch13?.rule===0)return 7+3*Math.sin(j.clock*.6);
- return (j.sight189||0)+(j.found>0&&typeof guildGift13==='function'&&guildGift13(state,3)?2:0)+(typeof bondPower13==='function'&&state?.journey===j?bondPower13(state,2):0)+(j.deep6?.delivered>=0&&j.deep6.cargo===2?2:0)+(j.season5?seasonSight5(j.season5):0)+(j.front43?.spent&&j.front43.mode===3?3:0)+(j.land42?.boon===1?2:0)+.75*bellRank(state,0)+.5*relicBonus(state,'vision')+(({haunt:5.7+j.found*1.3,ice:6.5+Math.sin(j.clock*.32)*1.6,sand:7+2.4*Math.sin(j.clock*.38),mine:6,tomb:5.8,grass:11,giant:10,curse:6+j.found,cloud:10})[p]||8.4);
+ return (j.common190?1.5:0)+(j.sight189||0)+(j.found>0&&typeof guildGift13==='function'&&guildGift13(state,3)?2:0)+(typeof bondPower13==='function'&&state?.journey===j?bondPower13(state,2):0)+(j.deep6?.delivered>=0&&j.deep6.cargo===2?2:0)+(j.season5?seasonSight5(j.season5):0)+(j.front43?.spent&&j.front43.mode===3?3:0)+(j.land42?.boon===1?2:0)+.75*bellRank(state,0)+.5*relicBonus(state,'vision')+(({haunt:5.7+j.found*1.3,ice:6.5+Math.sin(j.clock*.32)*1.6,sand:7+2.4*Math.sin(j.clock*.38),mine:6,tomb:5.8,grass:11,giant:10,curse:6+j.found,cloud:10})[p]||8.4);
 }
 function fieldGoal(j){
  if(j.cleared)return j.commission?'Contract secured':j.run?'Region secured':'Relic secured';
@@ -17439,7 +17619,7 @@ function fieldControls(j,n,act){
  const side=j.front43&&!n?frontPrompt43(j):null;
  const seasonal=j.season5&&!n&&seasonHint5(j);
  const local=!n&&!j.mission8?.fuse&&typeof storyAction10==='function'?storyAction10(j):null;
- const message=(j.deep6?.storm?.time?storms6[j.deep6.storm.kind]:null)||combatCue(j)||(j.road179&&roadHint179(j))||(typeof witnessHint189==='function'&&witnessHint189(state,j))||(j.relief189&&reliefHint189(j))||(j.pact172&&pactHint172(j,state))||(j.watch13&&watchHint13(j))||(j.survey13&&workHint13(state,j))||local?.hint||(typeof caseAim11==='function'&&caseAim11(j))||(door>=0?settlements6[j.expanse][door]:null)||(side?.label&&side.hint)||seasonal?.hint||side?.hint||(j.cleared?secured41(j):crossing?'Cross · '+landBoons42[crossing.boon][1]:fieldGoal(j));
+ const message=(j.deep6?.storm?.time?storms6[j.deep6.storm.kind]:null)||combatCue(j)||(j.march190&&marchHint190(j))||(j.road179&&roadHint179(j))||(typeof witnessHint189==='function'&&witnessHint189(state,j))||(j.relief189&&reliefHint189(j))||(j.pact172&&pactHint172(j,state))||(j.watch13&&watchHint13(j))||(j.survey13&&workHint13(state,j))||local?.hint||(typeof caseAim11==='function'&&caseAim11(j))||(door>=0?settlements6[j.expanse][door]:null)||(side?.label&&side.hint)||seasonal?.hint||side?.hint||(j.cleared?secured41(j):crossing?'Cross · '+landBoons42[crossing.boon][1]:fieldGoal(j));
  if($('taskLine').textContent!==message)$('taskLine').textContent=message;
  const job=regions23[j.expanse].job;
  const verb=n?.site!=null?({tracks:'Trace',fires:'Light',shelter:'Warm',vents:'Seal',stars:'Read',cleanse:'Cleanse',rescue:['Light','Rescue','Dock'][n.site],ore:'Mine',mirror:'Turn',seals:'Unseal',siege:'Take',sluice:'Drain'})[job]:n?'Gather':'Search';
@@ -17458,14 +17638,16 @@ function fieldControls(j,n,act){
  if($('radar').dataset.stamp!==String(t)){$('radar').dataset.stamp=t;fieldRadar($('radar'),j,true)}
  captureVitals(j);
 }
-function fieldRadar(el,j,local=false){paintChart(el,j,local);if(j.road179)chartRoad179(el,j,local);if(j.relief189)reliefChart189(el,j,local)}
+function fieldRadar(el,j,local=false){paintChart(el,j,local);if(j.road179)chartRoad179(el,j,local);if(j.march190)marchChart190(el,j,local);if(j.relief189)reliefChart189(el,j,local);if(typeof digChart190==='function')digChart190(el,j,local)}
 function fieldMap(j){
  if(j.deep6?.below)return deepMap6(j);
  const a=regions23[j.expanse];
- panel(j.under43?halls43[j.expanse][0]:a.name,'map','<div class="tierLine">'+(typeof following11==='function'&&following11(j)?tales11[j.expanse][0]:fieldGoal(j))+'<b>'+exploration(j)+'%</b></div>'+(typeof taleField189==='function'?taleField189(state,j):'')+(j.road179?roadCard179(j):'')+(j.relief189?reliefCard189(state,j):'')+adventureChart(j)+(j.pact172?pactCard172(state,j):'')+(typeof surveyCard13==='function'?surveyCard13(state,j):'')+(typeof lampCard11==='function'?lampCard11(state,j):'')+(typeof storyMap10==='function'?storyMap10(j):'')+(j.land42?'<details class="fieldOptions15"><summary>Local trails · Crossings & rewards</summary>'+atlasCrossings42(j)+'</details>':'')+'<div class="kit">'+icon(a.pic)+a.gift+' · '+relicEffect(j.expanse)+icon('sword')+j.kills+'</div>'+lootMark41(j)+prices(j.loot)+cta('close','Resume'),false);
+ panel(j.under43?halls43[j.expanse][0]:a.name,'map','<div class="tierLine">'+(typeof following11==='function'&&following11(j)?tales11[j.expanse][0]:fieldGoal(j))+'<b>'+exploration(j)+'%</b></div>'+(typeof taleField189==='function'?taleField189(state,j):'')+(j.march190?marchCard190(j):'')+(j.road179?roadCard179(j):'')+(j.relief189?reliefCard189(state,j):'')+adventureChart(j)+(typeof digCard190==='function'?digCard190(state,j):'')+(j.pact172?pactCard172(state,j):'')+(typeof surveyCard13==='function'?surveyCard13(state,j):'')+(typeof lampCard11==='function'?lampCard11(state,j):'')+(typeof storyMap10==='function'?storyMap10(j):'')+(j.land42?'<details class="fieldOptions15"><summary>Local trails · Crossings & rewards</summary>'+atlasCrossings42(j)+'</details>':'')+'<div class="kit">'+icon(a.pic)+a.gift+' · '+relicEffect(j.expanse)+icon('sword')+j.kills+'</div>'+lootMark41(j)+prices(j.loot)+cta('close','Resume'),false);
  bindAdventureChart(j);
  if(j.road179)chartRoad179(modal.querySelector('.chartView canvas'),j,false);
+ if(j.march190)marchChart190(modal.querySelector('.chartView canvas'),j,false);
  if(j.relief189)reliefChart189(modal.querySelector('.chartView canvas'),j);
+ if(typeof digChart190==='function')digChart190(modal.querySelector('.chartView canvas'),j,false);
 }
 function useField(j,n){
  if(!n){
@@ -17511,6 +17693,7 @@ function useField(j,n){
 function updateField(j,dt){
  j.clock+=dt;
  if(j.deep6?.below)return stepDeep6(j,dt);
+ if(j.march190)tickMarch190(j,dt);
  if(j.road179)tickRoad179(j,dt);
  if(j.relief189)tickRelief189(j,dt);
  if(j.aid189&&j.hit>0&&j.hp>0){j.hp=Math.min(health(state),j.hp+j.aid189);delete j.aid189}
@@ -17539,7 +17722,7 @@ function updateField(j,dt){
  if(!j.cleared)resolveField(state);
  const hazard=!j.cleared&&j.hazards.includes(fieldCell(j.x,j.z));
  if(hazard&&!(j.immune>0)&&!(j.recoverAt>j.clock)){
-  const shield=!j.under43&&state.landmarks179?.[j.expanse]||0;
+  const shield=(!j.under43&&state.landmarks179?.[j.expanse]||0)+(!j.under43&&state.chronicle190?.lands[j.expanse]===2?2:0);
   const loss=Math.min(j.hp,Math.max(1,(1+j.tier)*(j.land42?.boon===2?1:2)-shield));j.hp-=loss;if(!j.hp)j.lastBlow={name:'Hazardous terrain',icon:'map',damage:loss};j.recoverAt=j.clock+1.25;pop(j,'-'+loss);soundCue('hurt');
  }
  surveyField(j);
@@ -17549,7 +17732,7 @@ function resolveField(s){
  if(j.cleared)return;
  if(meta.job==='hunt')j.found=j.nodes.filter(n=>n.role==='guard'&&n.done).length;
  if(j.found===3&&j.nodes.find(n=>n.role==='lord')?.done&&j.hp>0){
-  j.cleared=true;restock(s,fieldStore(j));
+  j.cleared=true;if(j.march190?.job===7)j.march190.done=true;restock(s,fieldStore(j));
   const wins=s.outlands??=Array(20).fill(0);wins[j.expanse]++;
   const bonus=2+j.tier+(j.expanse%3);
   const award=cost(0,0,0,bonus+2*relicBonus(s,'gold')+Math.floor(j.seed%7));
@@ -17689,6 +17872,8 @@ function expanseTerrain(j){
   }
   signs.push({n,obj,fire});
  }
+ const marchVisual=!j.under43&&typeof marchScene190==='function'&&marchScene190(state,j);
+ const digVisual=typeof digVisual190==='function'&&digVisual190(state,j);
  const reliefVisual=!j.under43&&typeof reliefScene189==='function'&&reliefScene189(state,j);
  const roadVisual=!j.under43&&typeof terrain179==='function'&&terrain179(state,j);
  const trail=new T.Group();for(let d=-1;d<=1;d++)cone(trail,0xffdd73,d*.24,.27,0,.115,.49).rotation.z=d*.54;
@@ -17696,7 +17881,9 @@ function expanseTerrain(j){
  return t=>{
   if(landscape)landscape(t);
   if(roadVisual)roadVisual(t);
+  if(marchVisual)marchVisual(t);
   if(reliefVisual)reliefVisual(t);
+  if(digVisual)digVisual(t);
   for(const c of chunks){const b=c.geometry.boundingSphere;c.visible=Math.hypot(b.center.x-j.x,b.center.z-j.z)<b.radius+12}
   for(const {obj,k,y} of markers){obj.visible=!j.cleared&&j.hazards.includes(k);obj.position.y=y+.08*Math.sin(t*5)}
   for(const {obj,n,fire} of signs){
@@ -18093,7 +18280,7 @@ function atlasPreview(key){
  const shown=a.rows175?.find(g=>g.key===a.focus175);
  const leadWolf=paired&&(shown?.key==='pale'||data.tracked[0].key==='pale'&&!shown?.areas.includes('zone:0'));
  const wolfCard=paired?wolfChoice17(state,data.tracked[0].key==='pale',!data.tracked.some(q=>q.key==='pale')):'';
- const questList=tripQuests161(state,key,destination,data,bookmarked||alongside)+(typeof talePreview189==='function'?talePreview189(state,key):'');
+ const questList=tripQuests161(state,key,destination,data,bookmarked||alongside)+(typeof talePreview189==='function'?talePreview189(state,key):'')+(typeof citizenPreview190==='function'?citizenPreview190(state,key):'');
  const departure=paired?'':cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':'Prepare trip')+' · '+t.seconds+'s');
  const wolf=paired?cta('wolf11',icon('wolf')+'Pale King',leadWolf?'primary':'alt17'):'';
  const pack=paired?cta(key,icon('brassKey')+'Pack Leader',leadWolf?'alt17':'primary'):'';
@@ -18112,6 +18299,7 @@ function atlasPreview(key){
  const open=same&&prior.querySelector('.atlasExtra91')?.open;
  prior?.remove();
  parent.insertAdjacentHTML('beforeend','<section class="worldSheet frame" data-destination="'+key+'">'+body+'</section>');
+ if(typeof itinerary190==='function')itinerary190(parent,g,destination);
  if(surface&&typeof departChoice189==='function')departChoice189(parent,charterOpen);
  if(!land)parent.querySelector('.atlasFacts.pay11').insertAdjacentHTML('afterend',lootPreview161(state,destination));
  const extras=parent.querySelector('.atlasExtra91');
@@ -25544,7 +25732,7 @@ function dive6(s,j,n){
  if(j.formation7)clearVolley7(j.formation7);
  delete j.battle5;
  Object.assign(j,fieldPoint(d.sites[where]));j.walk=false;
- for(const q of j.nodes)if(q.beast){q.wind=0;delete q.beast.form43}
+ for(const q of j.nodes)if(q.beast){q.wind=0;delete q.beast.form43;delete q.beast.pulse190;delete q.beast.reply190}
  surveyDeep6(j);return true;
 }
 function surface6(s,j,back=false){
@@ -28696,14 +28884,14 @@ const diaryLabels8=['Repetitive','Steady','One more'];
 function diary8(s){
  const h=Math.floor((s.activeMs||0)/3600000),next=[2,10,40,100,200,320].find(n=>n>h);
  const notes=s.paths8?.notes||[],last=notes.at(-1);
- return '<details class="diary8"><summary>'+icon('quest')+' Play diary · '+h+'h played'+'</summary><section><small>How did this session feel? · Saved offline</small><div>'+diaryLabels8.map((v,i)=>'<button data-note8="'+i+'">'+v+'</button>').join('')+'</div><output aria-live="polite">'+(last?'Saved · '+diaryLabels8[last[1]]:'')+'</output>'+notes.slice(-6).reverse().map(([m,v,i])=>'<small>'+Math.floor(m/60)+'h '+m%60+'m · '+(guilds8[i]?.[1]||'Free')+' · '+diaryLabels8[v]+'</small>').join('')+'</section></details>';
+ return '<details class="diary8"><summary>'+icon('quest')+' Play diary · '+h+'h played'+'</summary><section><small>How did this session feel? · Saved offline</small><div>'+diaryLabels8.map((v,i)=>'<button data-note8="'+i+'">'+v+'</button>').join('')+'</div><output aria-live="polite">'+(last?'Saved · '+diaryLabels8[last[1]]:'')+'</output>'+(typeof reflection190==='function'?reflection190(s):'')+notes.slice(-6).reverse().map(([m,v,i])=>'<small>'+Math.floor(m/60)+'h '+m%60+'m · '+(guilds8[i]?.[1]||'Free')+' · '+diaryLabels8[v]+'</small>').join('')+'</section></details>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-note8]'),box=b?.closest('.diary8');
  if(!box?.open||!modal.contains(box)||state.journey)return;
  const p=state.paths8??=newPaths8(),m=Math.floor((state.activeMs||0)/60000);
  if(p.notes.at(-1)?.[0]===m)p.notes.pop();
- p.notes.push([m,+b.dataset.note8,p.active]);p.notes=p.notes.slice(-48);save();
+ p.notes.push([m,+b.dataset.note8,p.active]);p.notes=p.notes.slice(-48);if(typeof reflect190==='function')reflect190(state,+b.dataset.note8);save();
  box.outerHTML=diary8(state);modal.querySelector('.diary8').open=true;
 });
 </script>
@@ -34264,7 +34452,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 18.10 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 19.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -34328,7 +34516,7 @@ function probeText1810(){
   const ms=percentile1810(r,.95);
   return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
  });
- return ['Crownvale 18.10 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+ return ['Crownvale 19.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
 }
 function report1810(){
  const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
@@ -35942,7 +36130,7 @@ function history161(s){
  const group=(title,items,open)=>items.length?'<details class="ledger161" '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+items.join('')+'</details>':'';
  const legacies=typeof houses174==='undefined'?[]:houses174.flatMap((h,i)=>s.houses174?.[i]>=3?[mark(chains174[i].pic,h[0],h[s.houses174[i]+2].join(' · '))]:[]);
  const witnesses=(s.cases189?.files||[]).filter(f=>f.verdict).map(f=>mark('quest',cases189[f.id][0],cases189[f.id][4+f.verdict]));
- const html=group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
+ const html=(typeof museum190==='function'?museum190(s):'')+group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
  return html||s.log11?.length?html:'<p class="empty161">Finish a quest to earn your first seal.</p>';
 }
 function selectTab161(tab){
@@ -36024,6 +36212,9 @@ function bindJournal161(root){
  arrangeFocus17(root,activeQuest(state));
  if(typeof journalArt189==='function')journalArt189(root);
  if(typeof caseJournal189==='function')root.querySelector('.sideQuests')?.insertAdjacentHTML('beforebegin',caseJournal189(state));
+ if(typeof course190==='function')course190(root);
+ if(typeof chronicleNote190==='function')root.insertAdjacentHTML('beforeend',chronicleNote190(state));
+ if(typeof citizenJournal190==='function')root.insertAdjacentHTML('beforeend',citizenJournal190(state));
  if(typeof houseNotes174==='function')root.insertAdjacentHTML('beforeend',houseNotes174(state));
  for(const b of root.querySelectorAll('[data-tab161]'))b.onclick=()=>selectTab161(b.dataset.tab161);
  selectTab161('active');
@@ -36188,6 +36379,8 @@ function questRows175(s,data,filter){
    const kind=g.ready?'ready':g.key===data.tracked[0].key?'primary':'secondary';
    add(g,kind,g.ready&&data.reward?[data.reward]:mapAreas175(g));
   }
+  if(typeof chronicleGuide190==='function'){const q=chronicleGuide190(s);if(q)add(q,'secondary')}
+  if(typeof citizenGuides190==='function')for(const g of citizenGuides190(s))add(g,'secondary');
   if(typeof allLeads1810==='function')for(const lead of allLeads1810(s))add(lead,'secondary');
   if(s.trace9?.focus>=0){
    const i=s.trace9.focus;
@@ -36489,11 +36682,12 @@ const routes179=[
 ];
 function roadOffer179(s,i,tier){
  const kind=regions179[i],[title,job,place,item,pic]=routes179[kind],wins=s.landmarks179?.[i]||0;
- return '<details class="road179"><summary>'+icon(pic)+'Optional · '+title+(wins?' ✓':'')+'</summary>'+
+ return (typeof chronicleOffer190==='function'?chronicleOffer190(s,i,tier):'')+'<details class="road179"><summary>'+icon(pic)+'Optional · '+title+(wins?' ✓':'')+'</summary>'+
  '<p>'+job+'</p><p>'+icon(item)+'+'+payout179(kind,tier)+' on return · '+(wins?place+' '+wins+'/3 · Terrain damage -'+wins:place+' · Terrain damage -1')+'</p>'+
  btn('charter179:'+i,icon('map')+'Prepare with '+title,'cta')+'</details>'+(typeof regionCard189==='function'?regionCard189(s,i,tier):'');
 }
 function stampRoads179(s,places){
+ if(typeof stampChronicle190==='function')stampChronicle190(s,places);
  if(typeof stampRegion189==='function')stampRegion189(s,places);
  if(!s.landmarks179)return;
  places.forEach(([key],idx)=>{
@@ -36508,7 +36702,8 @@ function installRoad179(s,j){
  const kind=regions179[j.expanse],support=typeof roadSupport179==='function'?(roadSupport179(s,kind,2)?2:roadSupport179(s,kind)?1:0):0;
  const key=(j.seed+s.visits)%3;
  // Walkable, unoccupied spaces distributed across the distance gradient.
- const reserved=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z))]);
+ const reserved=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z)),...(j.march190?.sites||[]),...(j.relief189?.sites||[])]);
+ if(typeof digSite190==='function')reserved.add(digSite190(j));
  const list=fieldFlood(j.grid,fieldCell(j.x,j.z)).list.filter(k=>!reserved.has(k));
  const sites=[.15,.38,.57,.78,.92].map((p,i)=>list[Math.floor(list.length*(p+((j.seed>>i)&7)/120))]);
  const quarry=j.nodes.findIndex(n=>enemy(n)&&!n.role);
@@ -36812,11 +37007,12 @@ function temper179(s,n,weapon){
 }
 function townPower179(s,t){
  const a=arts179[t],pair=typeof buildingPair189==='function'?buildingPair189(s,t):'';
- if(!a)return pair;
+ const door=typeof citizenDoor190==='function'?citizenDoor190(s,t):'';
+ if(!a)return door+pair;
  const active=artReady179(s,t),known=s.domain.known.includes(a.id),has=lvl(s,t)>=a.level;
  const needs=[has?'':'Level '+a.level,known?'':'Research '+studies[a.id].name].filter(Boolean).join(' + ');
  const aid=aidNames179[roadSites179.indexOf(t)];
- return '<div class="townPower179"><span>'+glyph('check')+a.base+'</span><span class="'+(active?'lit':'')+'">'+glyph(active?'check':'lock')+'<b>'+(active?'Active':needs)+'</b></span>'+a.perk+(aid?'<small>'+aid+' · Once per expedition</small>':'')+'</div>'+pair;
+ return door+'<div class="townPower179"><span>'+glyph('check')+a.base+'</span><span class="'+(active?'lit':'')+'">'+glyph(active?'check':'lock')+'<b>'+(active?'Active':needs)+'</b></span>'+a.perk+(aid?'<small>'+aid+' · Once per expedition</small>':'')+'</div>'+pair;
 }
 function artsTree179(s,focus){
  const node=t=>{
@@ -36887,6 +37083,7 @@ function floorArms179(j){
 function phaseArms179(n){return n.beast?.boss>=0?n.beast.phase:0}
 function badgeArms179(n){
  if(n.armored)return 'Parry to pierce';
+ if(n.beast?.reply190&&!autoArms179())return n.beast.pulse190?'Strike · Stop':'Strike +25%';
  const phase=phaseArms179(n),weak=weakArms179(n);
  if(phase===3&&n.open>0)return 'III · Exposed +20%';
  if(phase===2)return 'II · Parry 2s';
@@ -36977,8 +37174,9 @@ function cueArms179(s,n,button){
  }
  const weak=foe?weakArms179(n):null,phase=foe?phaseArms179(n):0;
  const name=weak!=null?heroWeapons[weak][0]:'';
- const text=!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
- const hint=armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
+ const combo=foe&&n.beast?.reply190&&!autoArms179();
+ const text=combo?(n.beast.pulse190?'Interrupt!':'+25%'):!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
+ const hint=combo?(n.beast.pulse190?'Strike now for +25% damage and interrupt the blast.':'Strike now for +25% damage.'):armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
  if(button.dataset.edge179!==text)button.dataset.edge179=text;
  if(button.getAttribute('aria-description')!==hint)button.setAttribute('aria-description',hint);
 }
@@ -37047,8 +37245,10 @@ function yardScenes179(tile,alleys){
    shows.push({actor,moving,post,role,animal,level:b.l,base});break;
   }
  }
+ const updatePeople=typeof life190==='function'?life190(alleys):null;
  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
  return t=>{
+  updatePeople?.(t);
   for(const {actor,moving,post,role,animal,level,base} of shows){
    const n=post<0?1:state.posts17?.[post]||0;
    actor.userData.role=n?role:'idle';
@@ -37225,6 +37425,7 @@ function pledgeReady189(s,j){
  if(!r||r.plan<0||j.under43)return;
  const {job,k,deadline}=delivery189(s,j.expanse,r,r.plan);
  const busy=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z)),j.land42?.cache,...j.front43?.sites||[],...j.season5?.sites||[]]);
+ if(typeof digSite190==='function')busy.add(digSite190(j));
  const flood=fieldFlood(j.grid,fieldCell(j.x,j.z));
  const free=flood.list.filter(c=>j.grid[c]===1&&flood.dist[c]>4&&!busy.has(c));
  if(free.length<3)return;
@@ -38000,6 +38201,7 @@ function validArms189(s){
  for(const id of [j.sigil189,j.mark?.charge189]){
   if(id!==undefined&&(id<0||id!==activeArm189(s)?.id))return false;
  }
+ if(j.mark?.reply190!==undefined&&(j.mark.reply190!==true||!(j.shot>0)||![3,5].includes(activeArm189(s)?.weapon)))return false;
  return j.mark?.charge189===undefined||j.shot>0&&[3,5].includes(activeArm189(s)?.weapon);
 }
 function settleArms189(s,j,fell){
@@ -38289,6 +38491,923 @@ function journalArt189(root){
 }
 </script>
 <script>'use strict';
+// The same polygons drive WebGL and collision. Coordinates are relative to the locked aim.
+// Each warden chooses a pair of shapes, with a final response at critical health.
+const pulseTiles190=[
+ ['Thorns',[[0,0,1.22],[2.6,0,.99],[-2.6,0,.99]]],
+ ['Frost',[[0,0,1.08],[0,2.5,1.15],[0,-2.5,1.15]]],
+ ['Kiln',[[0,0,1.43],[2.05,-1.55,.98],[-2.05,-1.55,.98]]],
+ ['Reef',[[0,0,1.16],[-1.92,1.92,1.27],[1.92,-1.92,1.27]]],
+ ['Graves',[[0,0,.94],[1.9,0,.85],[-1.9,0,.85],[0,1.9,.85],[0,-1.9,.85]]],
+ ['Comets',[[0,0,1.18],[1.8,1.8,1.08],[-1.8,-1.8,1.08]]],
+ ['Geyser',[[0,0,1.65],[0,-3.16,1.14]]],
+ ['Spires',[[0,0,1.03],[-2.18,1.2,1.2],[2.18,1.2,1.2],[0,-2.38,1.16]]]
+];
+const pulsePolys190=pulseTiles190.map(([,tiles])=>tiles.map(([x,z,r])=>{
+ const p=[];
+ for(let i=0;i<8;i++)p.push([x+r*Math.cos(i*Math.PI/4),z+r*Math.sin(i*Math.PI/4)]);
+ return p;
+}));
+function pattern190(b){
+ const k=b.region+20*b.boss,first=k%8,second=(first+1+Math.floor(k/8))%8;
+ return b.phase===2?first:b.pulse190===1?second:(second+3+b.boss)%8;
+}
+function pulseContact190(j,n){
+ const [x,z]=duelNear43(j,n);
+ for(const poly of pulsePolys190[pattern190(n.beast)]){
+  let inside=true;
+  for(let i=0;i<8;i++){
+   const [a,b]=poly[i],[c,d]=poly[(i+1)%8];
+   if((x-a)*(d-b)>(z-b)*(c-a)+1e-8){inside=false;break}
+  }
+  if(inside)return true;
+ }
+ return false;
+}
+const pulseMeshes190=new Map();
+function drawPulse190(n,ring){
+ const b=n.beast,key=pattern190(b);
+ if(!pulseMeshes190.has(key)){
+  const fill=[],edge=[];
+  for(const poly of pulsePolys190[key]){
+   const x=(poly[0][0]+poly[4][0])*.5,z=(poly[0][1]+poly[4][1])*.5;
+   const inner=([u,v])=>[u+.105*(x-u),v+.105*(z-v)];
+   for(let i=0;i<8;i++){
+    const a=poly[i],c=poly[(i+1)%8],d=inner(c),e=inner(a);
+    const triangle=(out,p,q,r)=>out.push(p[0],-p[1],0,r[0],-r[1],0,q[0],-q[1],0);
+    triangle(fill,[x,z],a,c);triangle(edge,a,c,d);triangle(edge,a,d,e);
+   }
+  }
+  const mesh=data=>new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(data,3));
+  pulseMeshes190.set(key,[mesh(fill),mesh(edge)]);
+ }
+ const [body,border]=pulseMeshes190.get(key);
+ ring.geometry=body;ring.children[0].geometry=border;
+ ring.scale.setScalar(1);ring.children[0].scale.setScalar(1);
+ ring.rotation.set(-Math.PI/2,0,n.face);
+ const j=state.journey,rise=j?.land42?landRise42(j,{x:b.aimX,z:b.aimZ}):0;
+ ring.position.set(b.aimX,.246+rise,b.aimZ);
+}
+function validPulse190(n){
+ const b=n.beast;
+ if(b.reply190===undefined&&b.pulse190===undefined)return true;
+ if(b.boss<0||b.tier<4||b.phase<2||n.done)return false;
+ if(b.reply190!==undefined&&!(Number.isFinite(b.reply190)&&b.reply190>0&&b.reply190<=2.1))return false;
+ return b.pulse190===undefined||Number.isInteger(b.pulse190)&&b.pulse190>0&&b.pulse190<b.phase&&
+  b.turn===1&&b.code==='Z'&&b.form43===undefined&&b.swipe14===undefined&&
+  n.wind>0&&n.windTotal===pulseTime190(b)&&n.force===pulseForce190(n);
+}
+function clearPulse190(b){delete b.pulse190;delete b.reply190}
+function pulseTime190(b){return b.pulse190===2?1.28:b.tier===5?1.46:1.62}
+function pulseForce190(n){return Math.round(n.damage*(n.beast.pulse190===2?.33:.44))}
+function pulseNext190(s,n,avoided){
+ const b=n.beast,j=s.journey;
+ if(b.boss<0||b.tier<4||j.tier<4||j.under43||j.deep6?.below||j.formation7?.volley||
+    b.phase<2||b.turn!==1||j.hp<=0||n.done||!inSight(j,n))return;
+ const step=(b.pulse190||0)+1;
+ if(step===1&&!(typeof terrainWards42!=='undefined'&&Object.hasOwn(terrainWards42,b.code)))return;
+ const reply=avoided&&!autoArms179();
+ if(reply){
+  b.reply190=2.1;
+  j.cool=0;
+  j.sightBuff=Math.max(j.sightBuff||0,2.1);
+ }else delete b.reply190;
+ if(step===b.phase){
+  delete b.pulse190;
+  if(reply)n.rest=Math.max(n.rest,1.38);
+  return;
+ }
+ b.pulse190=step;
+ b.code='Z';b.aimX=j.x;b.aimZ=j.z;
+ n.face=Math.atan2(j.x-n.x,j.z-n.z);
+ n.range=5.9;n.force=pulseForce190(n);
+ n.wind=n.windTotal=pulseTime190(b);
+ n.moveName=pulseTiles190[pattern190(b)][0]+' '+step+'/'+(b.phase-1);
+ n.walk=false;
+ // Guards close ranks around the locked aim. No attacks or movement through fog.
+ for(const q of j.nodes)if(q!==n&&q.beast?.boss===-1&&!q.done&&dist(q,n)<5.8&&inSight(j,q))q.beast.alarm=Math.max(q.beast.alarm||0,3);
+}
+function screenLord190(j,n,d,sn,cs,drift,speed){
+ if(j.found<3||n.beast.boss>=0||n.slow>0||n.open>0||d>6)return false;
+ const lord=j.nodes.find(m=>m.beast?.pulse190&&!m.done&&m.wind>0);
+ if(!lord||!inSight(j,lord)||!bestiarySight({...j,x:lord.x,z:lord.z},n))return false;
+ const side=n.beast.variant%2?1:-1;
+ const x=(lord.x+j.x)*.5+cs*side*1.1,z=(lord.z+j.z)*.5-sn*side*1.1;
+ drift(x-n.x,z-n.z,speed*.84);
+ return true;
+}
+const finishers190=['Reversal','Break','Sweep','Pierce','Flurry','Surge'];
+function counterPulse190(s,n,damage){
+ const j=s.journey,b=n.beast;
+ if(!b?.reply190||!s.hero||damage<=1||autoArms179()||n.done||!inSight(j,n))return damage;
+ const w=heroWeapon(s);
+ if(b.pulse190){
+  n.wind=0;n.rest=Math.max(n.rest,1.46);
+  if(typeof state!=='undefined'&&s===state)soundtrack.foil179('block');
+ }
+ clearPulse190(b);
+ if(w===0)j.ward=Math.max(j.ward||0,1.7);
+ if(w===1)n.open=Math.max(n.open||0,3.1);
+ if(w===2)for(const q of j.nodes)if(q!==n&&q.beast&&!q.done&&q.beast.boss<0&&dist(q,n)<=4&&inSight(j,q))q.slow=Math.max(q.slow||0,3);
+ if(w===3)j.roll=0;
+ if(w===4)j.haste=Math.max(j.haste||0,1.54);
+ if(w===5){const cap=heroStats(s).stamina;j.stamina=Math.min(cap,(j.stamina??cap)+16)}
+ if(typeof state!=='undefined'&&s===state)pop(n,finishers190[w]+' +25%');
+ return Math.round(damage*1.25);
+}
+</script>
+<script>'use strict';
+// A resident belongs to a trade, not a plot index. Duplicate shops share the same family story.
+const people190=[
+ ['keep','Iva','Steward','#2f7d86','crown','quest','gem',[
+  ['The empty throne','Someone pressed my seal into wolf wax.','zone:0','Open court','Silent guard'],
+  ['An ear at the gate','The witness saw a red banner in the smoke.',12,10,'Grant asylum','Call a trial'],
+  ['Crown of names','The missing names were carved under a shield.',17,19,'Free council','Crown watch']]],
+ ['farm','Perrin','Baker','#b66033','food','fire','wood',[
+  ['The last loaf','My yeast has turned blue. Follow the flour sacks.','wild:wood','Feed the mill','Send bread'],
+  ['The black harvest','A sister grows grain in the flooded fields.',5,0,'Plant rice','Store grain'],
+  ['Wedding bells','She wants one final cake for the empty seats.',16,13,'Hold a feast','Save the seed']]],
+ ['market','Nessa','Dyer','#9a4775','gold','gem','chest',[
+  ['Drowned silk','My blue cloth washed up with a mark from home.','wild:coast','Sell the dye','Find the crew'],
+  ['Salt and silver','A trader claims my pattern as his ransom.',4,6,'Trade cloth','Read the sail'],
+  ['The cloud loom','Only a loom above the fog can match this thread.',15,8,'Teach guilds','Weave sails']]],
+ ['tavern','Cato','Innkeeper','#9c503f','quest','food','gold',[
+  ['No room at dawn','A girl left a bag beneath a cold hearth.',1,'Take her in','Find family'],
+  ['The crooked key','The key opens a door no guest remembers.','zone:1',9,'Open a cellar','Seal the inn'],
+  ['The guest book','Her real name is written under the water.',14,11,'Hide her name','Restore her name']]],
+ ['forge','Oren','Founder','#536894','fire','sword','shield',[
+  ['Iron promise','A mercenary returned a blade without its hilt.',3,'Recast steel','Forge a guard'],
+  ['The broken mold','The mold holds a letter from the last smith.',7,2,'Arm a scout','Bar the pass'],
+  ['Hammerfall','The old smith left a hammer as tall as a tower.',18,'zone:3','Build a press','Ring the bell']]],
+ ['alchemist','Lys','Apothecary','#367868','potion','gem','heart',[
+  ['Blue fever','The antidote grows where winter never ends.',2,'Heal riders','Keep samples'],
+  ['The rash','The cure leaves a trail of bright petals.',16,5,'Grow a ward','Bottle it'],
+  ['What the well remembers','The well reflects a face I thought I buried.',14,15,'Free the spring','Preserve tears']]],
+ ['quarry','Rusk','Mason','#886342','stone','axe','chest',[
+  ['A singing stone','The rock sings whenever a lantern goes out.',7,'Cut stairs','Carve a face'],
+  ['Names in the dust','A name beneath the rock belongs to my father.',8,11,'Dig a tunnel','Make a shrine'],
+  ['Last arch','An arch drawn in soot leads to a buried city.',9,18,'Raise an arch','Raise a tomb']]],
+ ['archive','Edda','Archivist','#635388','quest','map','crown',[
+  ['A map of smoke','One coast vanishes from the map every night.',6,'Publish it','Hide a route'],
+  ['Crow prints','The tracks stop at a watch post with no doors.',10,12,'Warn the court','Watch the gate'],
+  ['The last leaf','The final page bears the seal of a fallen house.',19,17,'Keep the law','Write a charter']]]
+].map(([site,name,trade,hue,a,b,c,stories])=>({site,name,trade,hue,icons:[a,b,c],stories}));
+const bondTitles190=['Stranger','Neighbor','Friend','Kin'];
+const emptyBond190=()=>({found:0,ready:false,vows:''});
+function validCitizens190(s){
+ const rows=s.citizens190;
+ if(rows===undefined)return true;
+ return Array.isArray(rows)&&rows.length===people190.length&&rows.every(d=>d&&typeof d.vows==='string'&&/^[12]{0,3}$/.test(d.vows)&&
+  Number.isInteger(d.found)&&d.found>=0&&d.found<=2&&typeof d.ready==='boolean'&&(!d.ready||d.found===2)&&(d.vows.length!==3||!d.found));
+}
+function task190(s,i){
+ const p=people190[i],d=s.citizens190?.[i]||emptyBond190(),n=d.vows.length;
+ if(!p||n===3)return null;
+ const a=p.stories[n],branch=d.vows.endsWith('2')?1:0,dest=a[2+branch],key=typeof dest==='number'?'land:'+dest:dest;
+ const first=(i+n+branch)%3,sequence=[first,(first+2-branch)%3];
+ return {key,sequence,n,title:a[0],hint:a[1],choices:a.slice(-2),d};
+}
+function favors190(i,n){
+ return [[['wood','stone'],['food','gold'],['gold','wood'],['food','stone'],['stone','gold'],['food','wood'],['stone','food'],['wood','gold']][i],
+  ['ink','alloy'],['steel','potion']][n];
+}
+function favorAmount190(k){return goods.includes(k)?k==='gold'?3:6:1}
+function favorText190(k){
+ return icon(({alloy:'stone',ink:'gem'})[k]||k)+'+'+favorAmount190(k)+' '+({alloy:'ore',ink:'insight',steel:'steel',potion:'tonic'}[k]||k);
+}
+function advance190(s,i,op,value){
+ const q=task190(s,i);
+ if(!q||s.journey||!lvl(s,people190[i].site))return false;
+ const d=q.d;
+ if(op==='item'){
+  if(d.ready||d.found>=2||value!==q.sequence[d.found])return false;
+  s.citizens190??=people190.map(emptyBond190);
+  s.citizens190[i].found++;
+  return true;
+ }
+ if(op!=='gift'||!d.ready||![1,2].includes(value))return false;
+ const k=favors190(i,q.n)[value-1];
+ if(k==='ink')s.domain.ink++;else if(k==='alloy')s.domain.ore++;else s[k]=(s[k]||0)+favorAmount190(k);
+ s.xp+=40+q.n*30;
+ d.found=0;d.ready=false;d.vows+=String(value);
+ return true;
+}
+function citizenGuides190(s){
+ const list=[];
+ (s.citizens190||[]).forEach((d,i)=>{
+  if(d.found!==2||d.ready)return;
+  const q=task190(s,i);
+  list.push({key:'resident190_'+i,title:q.title,where:routeInfo(q.key,s).name,progress:'1/2',pic:'quest',areas:[q.key]});
+ });
+ return list;
+}
+function place190(key){
+ return key.startsWith('land:')?'Surface':key.startsWith('wild:')?'Wild lands':'Dungeon';
+}
+function citizenPreview190(s,key){
+ const blocked=key.startsWith('land:')&&typeof atlas23!=='undefined'&&atlas23.under43;
+ const hint=blocked?'No credit · Surface only':place190(key)+' · Win and return';
+
+ return citizenGuides190(s).filter(g=>g.areas[0]===key).map(g=>'<div class="hint189'+(blocked?' warn':'')+'">'+icon('heart')+'<div>'+g.title+'<small>'+hint+'</small></div></div>').join('');
+}
+function citizenJournal190(s){
+ const rows=(s.citizens190||[]).map((d,i)=>{
+  if(!d.found)return '';
+  const p=people190[i],q=task190(s,i);
+  return '<div class="case189note">'+icon(p.icons[0])+'<span><b>'+q.title+'</b><small>'+p.name+' · '+(d.found===2&&!d.ready?place190(q.key)+' · Win · '+routeInfo(q.key,s).name:(lvl(s,p.site)?'':'Rebuild ')+structures[p.site][0])+'</small></span><strong>'+(d.ready?'✓':d.found===1?'0/2':'1/2')+'</strong></div>';
+ }).filter(Boolean);
+ return rows.length?'<details class="residentLog190"><summary>Neighbors · '+rows.length+'</summary>'+rows.join('')+'</details>':'';
+}
+function citizenReturn190(s,j,won){
+ if(!s.citizens190||!j||!won||j.familyPaid190||j.hp<=0||j.road||j.under43||j.deep6?.below||j.saga||j.trial||j.legend)return '';
+ const key=trailKey(j),rows=[];
+ s.citizens190.forEach((d,i)=>{
+  const p=people190[i];
+  if(!lvl(s,p.site))return;
+  if(d.found===2&&!d.ready&&task190(s,i).key===key){
+   d.ready=true;rows.push(p.name+' · '+structures[p.site][0]+' ✓');
+  }
+  // A completed household sends its chosen gift only from its own last destination.
+  if(d.vows.length===3){
+   const dest=p.stories[2][d.vows[1]==='1'?2:3];
+   if(key!==(typeof dest==='number'?'land:'+dest:dest))return;
+   const k=favors190(i,2)[Number(d.vows[2])-1];
+   s[k]=(s[k]||0)+1;rows.push(p.name+' · '+favorText190(k));
+  }
+ });
+ if(rows.length)j.familyPaid190=true;
+ return rows.map(r=>'<p>'+r+'</p>').join('');
+}
+
+function citizenDoor190(s,t){
+ const i=people190.findIndex(p=>p.site===t);
+ if(i<0)return '';
+ const p=people190[i],d=s.citizens190?.[i]||emptyBond190();
+ return btn('citizen190:door-'+i,(typeof portrait190==='function'?portrait190(s,t):icon(p.icons[0]))+'<span>'+p.name+' · '+p.trade+'<small>'+bondTitles190[d.vows.length]+(d.ready?' · Reward ready':d.found?' · '+task190(s,i).title:'')+'</small></span><b>Enter ›</b>','door190','Enter '+p.name+'’s '+structures[t][0]);
+}
+function inside190(s,i,q){
+ const p=people190[i],skin=['#bc7851','#ffbd7c','#9c6349','#d89862','#7e4735','#e4a778','#c59169','#ce855b'][i];
+ const ink=['#572636','#59301c','#402635','#976c44','#252539','#a2472d','#8f7563','#2d2030'][i];
+ const mantle=['#b59476','#9a6742','#8a4856','#7d4536','#776560','#4e5360','#666573','#60322c'][i];
+ const evening=Math.floor((s.activeMs||0)/120000)%2;
+ const goods=[
+  '<path d="M12 0h52v88l-26 21L12 88zm212 0h52v88l-26 21-26-21" fill="'+p.hue+'"/><path fill="#ffc662" d="M22 26l9 8 7-15 8 15 8-8-5 21H27zm212 0l9 8 7-15 8 15 8-8-5 21h-22z"/>',
+  '<path d="M0 162V86a49 49 0 0 1 98 0v76" fill="#452732" stroke="#a96944" stroke-width="9"/><path class="flame190" d="M21 148Q4 130 34 95l3 29q13-8 13-44 46 47 21 68" fill="#ff9e32"/><path d="M28 149l15-23 8 12 7-24 8 35" fill="#ffe288"/>',
+  '<path d="M0 1h288v35Q265 65 240 36q-24 30-48 0-24 30-48 0-24 30-48 0-24 30-48 0Q23 66 0 36" fill="'+p.hue+'"/><path d="M48 1v35q24 30 48 0V1m48 0v35q24 30 48 0V1m48 0v35q24 30 48 0V1" fill="#f8cd7c"/>',
+  '<g stroke="#492e29" stroke-width="6" fill="#af6335"><rect x="-3" y="45" width="88" height="97" rx="21"/><rect x="211" y="34" width="80" height="99" rx="16"/><path d="M0 65H84M0 122h84m127-69h80m-80 59h80"/></g>',
+  '<path d="M12 0v61l9 10 6 41 9-41 9-10V0m190 0v47l20 44 19-44V0" fill="#bdb7ad" stroke="#362935" stroke-width="5"/><path d="M4 39h52m173-7h53" stroke="#d79e39" stroke-width="10"/>',
+  '<g fill="#89be67"><path d="M0 0h68Q3 88 51 117Q4 132 0 0m216 0q24 73 66 80l6-80"/><circle cx="46" cy="86" r="13"/><circle cx="262" cy="76" r="19"/></g><path d="M17 0q53 67 20 86m204-86q-11 55 47 65" fill="none" stroke="#345840" stroke-width="6"/>',
+  '<path d="M6 0h63v197H6zm208 0h63v197h-63" fill="#514350" stroke="#a79889" stroke-width="5"/><path d="M0 30h76M0 68h76M0 104h76M210 36h78m-78 41h78m-78 42h78" stroke="#30242d" stroke-width="6"/>',
+  '<path d="M0 0h84v145H0zm207 0h81v145h-81" fill="#31222d"/>'+Array.from({length:36},(_,k)=>'<rect x="'+((k%6)*13+(k>17?210:4))+'" y="'+(Math.floor(k%18/6)*44+10+k%5*2)+'" width="11" height="'+(38-k%5*2)+'" fill="'+['#964733','#445865','#b47a39','#5a8857'][k%4]+'"/>').join('')
+ ][i];
+ const art='<svg class="back190" viewBox="0 0 288 212" preserveAspectRatio="none" aria-hidden="true">'+
+ '<rect width="288" height="212" fill="'+mantle+'"/><path stroke="#291924" stroke-width="8" opacity=".38" d="M0 28h288M0 74h288M0 120h288M0 166h288"/>'+
+ '<path d="M94 124V63Q94 32 144 8Q194 32 194 63V124Z" stroke="#432737" stroke-width="9" fill="'+(evening?'#615284':'#7fc9cb')+'"/><circle cx="119" cy="55" r="12" fill="#fff3bd"/><path d="M98 106l33-29 20 19 21-31 18 18v31H98" fill="'+(evening?'#33385c':'#478477')+'"/><path d="M144 15v109M96 68h96" stroke="#563432" stroke-width="7"/>'+goods+
+ '<path d="M0 106h78v8H0m204-14h84v8h-84" fill="#43251f"/><path d="M0 98h78v6H0m204-12h84v6h-84" fill="#e2ab61"/>'+
+ '<g class="host190"><path d="M100 163q4-50 44-50t44 50" fill="'+p.hue+'" stroke="#432638" stroke-width="5"/><path d="M128 118l16 24 16-24" fill="#ffddad"/>'+
+ '<rect x="115" y="65" width="58" height="60" rx="23" fill="'+skin+'" stroke="#442633" stroke-width="3"/><path d="M113 111Q95 50 142 53Q184 52 175 94L156 73Q142 92 119 85v26Z" fill="'+ink+'"/>'+
+ (i%3===1?'<path d="M114 99q27 27 60-1-1 39-30 40-31-7-30-39" fill="'+ink+'"/>':'<path d="M137 113q7 6 14 0" fill="none" stroke="#693535" stroke-width="3"/>')+
+ '<path d="M129 94v6m29-6v6" stroke="#311c24" stroke-width="5" stroke-linecap="round"/>'+
+ (i===0?'<path d="M116 71l-6-20 15 6 9-16 8 17 17-8-5 19" fill="#ffd46a"/>':i%2?'<path d="M113 67q26-51 56 0" fill="'+p.hue+'" stroke="#e5be76" stroke-width="6"/>':'<path d="M116 68q27-13 54 1" stroke="'+p.hue+'" stroke-width="9" fill="none"/>')+
+ '<circle cx="144" cy="144" r="5" fill="#ffcb59"/></g>'+
+ '<path d="M0 153h288v59H0" fill="#51292a"/><path d="M0 155h288v27H0" fill="#a6613b"/><path d="M0 184h288" stroke="#edbb71" stroke-width="4"/>'+
+ '<path d="M25 150h11v24H25" fill="#f4d999"/><path class="flame190" d="M29 151q-10-2 3-21 9 18-3 21" fill="#ffd251"/></svg>';
+ const items=p.icons.map((pic,k)=>{
+  const label=['Left shelf','Right shelf','Counter'][k];
+  const taken=q&&q.sequence.slice(0,q.d.found).includes(k);
+  const symbol=taken?glyph('check'):icon(pic);
+  return q&&q.d.found<2?btn('citizen190:item-'+i+'-'+k,symbol,'object190 at'+k,label+' · '+pic,taken):'<span class="object190 at'+k+'">'+symbol+'</span>';
+ }).join('');
+ return '<div class="room190">'+art+items+'</div>';
+}
+
+function visit190(i,siteIndex,choice=0,gift=false,mistake=false){
+ const p=people190[i],d=state.citizens190?.[i]||emptyBond190(),q=task190(state,i);
+ const header='<div class="hostName190"><b>'+p.name+' · '+p.trade+'</b><span>'+icon('heart')+bondTitles190[d.vows.length]+'</span></div>';
+ const history=d.vows.split('').map((v,n)=>p.stories[n].slice(-2)[+v-1]).join(' / ');
+ const reward=gift?'<div class="thanks190" role="status">'+glyph('check')+history.split(' / ').at(-1)+' · +'+(10+d.vows.length*30)+' XP</div>':'';
+ let body='';
+ if(!q){
+  const home=p.stories[2][d.vows[1]==='1'?2:3],place=routeInfo(typeof home==='number'?'land:'+home:home).name;
+  body='<b>Family crest earned</b><p>'+history+'</p><div class="gifts190">'+favorText190(favors190(i,2)[Number(d.vows[2])-1])+' · Each '+place+' win</div>';
+ }else{
+  const k=q.n;
+  body='<div class="hostName190"><b>'+q.title+'</b><span>'+(k+1)+'/3</span></div>';
+  if(d.found<2){
+   body+='<p>'+q.hint+'</p><div class="order190"><b>'+(mistake?'Try again':'Find in order')+'</b>'+
+    q.sequence.map((v,j)=>'<span class="'+(j<d.found?'found':'')+'">'+(j<d.found?glyph('check'):icon(p.icons[v]))+'</span>').join(' › ')+'</div>';
+  }else if(!d.ready){
+   const place=routeInfo(q.key),gate=tripSpec11(state,q.key).gate;
+   body+='<div class="order190">'+icon('map')+'<b>'+place190(q.key)+' · Win · '+place.name+'</b></div><p>'+(gate>state.chapter?'Finish chapter '+gate+' · ':'')+'Return to '+p.name+' · '+structures[p.site][0]+'</p>';
+  }else if(choice){
+   const side=choice-1,next=p.stories[k+1]?.[2+side],key=typeof next==='number'?'land:'+next:next;
+   body+='<p>'+q.choices[side]+' · '+(key?'Next · '+routeInfo(key).name:'Every '+routeInfo(q.key).name+' win')+'</p>'+
+    '<div class="gifts190">'+favorText190(favors190(i,k)[side])+' · +'+(40+k*30)+' XP</div>'+
+    '<div class="split190">'+btn('citizen190:cancel-'+i,'Back')+btn('citizen190:confirm-'+i+'-'+choice,'Promise','primary')+'</div>';
+  }else{
+   body+='<p>Choose a promise</p><div class="split190">'+q.choices.map((text,n)=>btn('citizen190:gift-'+i+'-'+(n+1),'<strong>'+text+'</strong><small>'+favorText190(favors190(i,k)[n])+'</small>')).join('')+'</div>';
+  }
+ }
+ panel(structures[p.site][0],p.icons[0],'<section data-site190="'+siteIndex+'" class="interior190'+(state.motion6?' still190':'')+'">'+header+inside190(state,i,q)+reward+body+
+ btn('citizen190:back-'+i,'‹ '+structures[p.site][0],'exit190')+'</section>',false);
+}
+function citizenAction190(arg){
+ if(state.journey||modal.hidden||!/^([a-z]+)-[0-7](-[0-2])?$/.test(arg))return;
+ const b=modal.querySelector('[data-do="citizen190:'+arg+'"]');
+ if(!b||b.disabled)return;
+ const [op,id,v]=arg.split('-'),i=+id,n=+v,p=people190[i];
+ const siteIndex=Number(op==='door'?b.closest('.sitePanel')?.dataset.site:b.closest('.interior190')?.dataset.site190);
+ if(!p||state.town[siteIndex]?.t!==p.site)return;
+ if(op==='back')return management(siteIndex);
+ if(op==='gift')return visit190(i,siteIndex,n);
+ if(op==='item'||op==='confirm'){
+  const gift=op==='confirm';
+  if(!advance190(state,i,gift?'gift':'item',n))return visit190(i,siteIndex,0,false,true);
+  save();
+  if(gift)rebuild();
+  screen();soundCue('gear');
+  return visit190(i,siteIndex,0,gift);
+ }
+ visit190(i,siteIndex);
+}
+
+// Doorstep arches and family pennants fit inside each reserved footprint.
+// All architectural accents share one baked draw regardless of the number of shops.
+function life190(alleys){
+ const s=state,rank=lvl(s,'keep'),era=rank<4?1:rank<7?2:rank<10?3:4;
+ const stone=[0,0x9e6142,0xaca999,0xc6bb9e,0xf6dbab][era],gold=0xffc663;
+ const frame=new T.Group(),walkers=[],lanes=new Set();
+ for(const [i,p] of people190.entries()){
+  const b=s.town.find(o=>o.t===p.site);
+  if(!b)continue;
+  const color=parseInt(p.hue.slice(1),16),keep=!i,d=s.citizens190?.[i];
+  const door=new T.Group(),z=keep?2.25:1.4;
+  door.position.set(b.x,0,b.z);door.rotation.y=(b.turn||0)*Math.PI/2;frame.add(door);
+  if(keep||era>=2||d?.vows){
+   const h=1.1+era*.1;
+   for(const side of [-1,1]){
+    box3(door,stone,side*.57,h/2,z,.15,h,.16);
+    if(era>=2)box3(door,0x62534d,side*.57,.117,z,.255,.23,.24);
+    if(era>=3)box3(door,gold,side*.57,h-.15,z,.21,.13,.195);
+    if(era>=4)box3(door,stone,side*.57,h+.23,z,.147,.3,.17);
+   }
+   box3(door,stone,0,h,z,1.42,.17,.18);
+   if(era>=3)box3(door,color,0,h+.125,z,1.27,.12,.19);
+   if(era===4)box3(door,gold,0,h+.25,z,.18,.32,.2).rotation.z=Math.PI/4;
+   if(d?.vows){
+    for(let k=0;k<d.vows.length;k++)box3(door,d.vows[k]==='1'?color:gold,(k-1)*.25,h-.083,z+.12,.206,.408,.038);
+   }
+  }
+  if(walkers.length>=(s.quality?6:3))continue;
+  const route=alleys.filter(a=>!lanes.has(a)&&a.every(o=>o.t==='land'||o.t==='road')).sort((a,c)=>dist(b,a.at(-1))-dist(b,c.at(-1)))[0];
+  if(!route)continue;
+  lanes.add(route);
+  const actor=new T.Group(),body=new T.Group(),skin=[0xc27f51,0xffbd7c,0x9c6349,0xd89862,0x7e4735,0xe4a778,0xc59169,0xce855b][i];
+  const hair=[0x572636,0x59301c,0x402635,0x976c44,0x252539,0xa2472d,0x8f7563,0x2d2030][i];
+  box3(body,color,0,.56,0,.39,.46,.35);
+  box3(body,skin,0,.92,0,.35,.33,.36);
+  box3(body,hair,0,1.08,-.043,.421,.125,.39);
+  box3(body,d?.vows?gold:0x663b28,0,.47,0,.42,.05,.377);
+  box3(body,hair,0,.96,-.169,.38,.32,.15);
+  for(const side of [-1,1])box3(body,skin,.208*side,.64,.183,.112,.137,.36);
+  box3(body,[gold,0xf9ba46,0xbb357b,0x8d4e31,0xbab8aa,0xbadc79,0x7d797b,0xffedc5][i],0,.68,.314,.33,.18,.219);
+  if(!i)box3(body,gold,0,1.17,0,.377,.099,.39);
+  actor.add(bake(body,false));
+  for(const side of [-1,1]){
+   const leg=new T.Group();
+   box3(leg,0x412d34,0,-.157,0,.147,.35,.16);
+   box3(leg,0x291d20,0,-.31,.038,.162,.098,.247);
+   const boot=bake(leg,false);boot.position.set(side*.106,.374,0);actor.add(boot);
+  }
+  actor.name='Resident190';actor.userData.name=p.name;actor.userData.trade=p.trade;
+  actor.scale.setScalar(.89);
+  root3.add(actor);cityScenery.push(actor);
+  walkers.push({actor,route,i});
+ }
+ if(frame.children.length){
+  const gate=bake(frame,false);gate.name='Age190';gate.userData.era=era;
+  root3.add(gate);cityScenery.push(gate);
+ }
+ const media=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+ return t=>{
+  const time=s.motion6||media?.matches?0:t;
+  for(const {actor,route,i} of walkers){
+   const length=route.length-1,wait=1.66,period=length+wait,phase=(time*(.9+.044*i)+i*.59)%(period*2);
+   const back=phase>=period,travel=phase%period,rest=travel>=length;
+   const u=back?Math.max(0,length-travel):Math.min(length,travel),k=Math.min(length-1,Math.floor(u));
+   const a=route[k],b=route[k+1],v=u-k;
+   actor.userData.routine=rest?'Trade':back?'Return':'Deliver';
+   actor.position.set(a.x+(b.x-a.x)*v,a.y+(b.y-a.y)*v,a.z+(b.z-a.z)*v);
+   actor.rotation.y=Math.atan2(b.x-a.x,b.z-a.z)+(back?Math.PI:0);
+   const step=rest?0:Math.sin(9.6*phase)*.57;
+   actor.translateX(-.18);
+   actor.children[0].rotation.x=rest?.1+.1*Math.sin(4*time):0;
+   actor.children[1].rotation.x=step;
+   actor.children[2].rotation.x=-step;
+  }
+ };
+}
+</script>
+<script>'use strict';
+// The Ash Registry. Decisions change subsequent contracts, control and the final charter.
+const acts190=['A stolen census','The salt blockade','The registry below','The vacant throne','The last writ'];
+const writs190=[
+ // title, incident, cooperative response, military response, corresponding field rules
+ ['The missing names','A burned ledger lists living families as dead.','Hide the census keeper','Find the stolen stamps',0,2],
+ ['The winter boats','Children cross the ice under false names.','Guide the last boat','Hold the ice steps',3,1],
+ ['The molten seal','A casting house is copying the royal mark.','Trace each mould','Break the false seal',2,6],
+ ['The bell of exile','The bell tolls before the deportation order arrives.','Carry a stay of exile','Seize the bailiff',5,7],
+ ['Tithe of salt','Pale wagons trade grain for prison papers.','Open the free stalls','Trap the collectors',1,4],
+ ['The dry spring','A chain of wells now belongs to one judge.','Read the watermark','Break the sluice lock',2,6],
+ ['The mutiny','A pilot cuts a grain ship loose at midnight.','Keep her lantern lit','Intercept the launch',3,5],
+ ['The sinking road','Troops block the tunnels used by the bakers.','Lift the blockade','Send relief wagons',7,0],
+ ['The glass witness','A prism holds the true register in its facets.','Arrange the prisms','Guard the glass',6,1],
+ ['The lost mason','The registry maker was walled in with his plans.','Pass his testimony','Recover his maps',5,2],
+ ['The spared scout','A deserter can identify the masked judge.','Escort the scout','Scatter the ambush',3,4],
+ ['The court of bones','The judge has hidden the original writ in a grave.','Bring out the folios','Unseat the keeper',0,7],
+ ['The silent standard','An empty suit of armor sits on the throne.','Hold a public hearing','Take the sentries',1,4],
+ ['A cavalry of reeds','False riders lure villagers off the safe road.','Mark the escape route','Catch the riders',0,5],
+ ['The drowned charter','Flood water reveals a second royal signature.','Keep the ink dry','Match both seals',3,6],
+ ['No king above','The judge claims a mandate from the mountain court.','Prove the court empty','End the regency',2,7],
+ ['A thorn in the book','Every name that returns grows a root in the archive.','Cut the binding spell','Stop the torch bearers',6,4],
+ ['Stand or scatter','An unpaid regiment has surrounded the scribes.','Pay the runners','Protect the press',5,1],
+ ['The giants remember','The old oath survives in a song carved in oak.','Save the last singers','Follow the oak tablets',0,2],
+ ['No name for a crown','The judge strikes out the name of the kingdom.','Carry the true ledger','Break his court',3,7]
+];
+const tasks190=[
+ ['Relay','Light three waystones','fire'],['Vigil','Hold a stone for 4s unhurt','shield'],
+ ['Survey','Chart 30% and reach the stone','map'],['Dry pages','Two stones · A hit resets the crossing','quest'],
+ ['Break ranks','Defeat two foes and reach the stone','sword'],['Runners','Two stones · Beat the courier clock','food'],
+ ['Cipher','Reach the stone · Tap map to mend seal','gem'],['Judgment','Defeat the local warden','crown']
+];
+const claims190=[
+ ['Unclaimed','map',''],['Commons','wood','+1.5 sight'],['Wardens','shield','-2 terrain damage'],
+ ['Ash Court','fire','One extra patrol · Clear to free']
+];
+const ink190=['#ad9178','#60ddae','#95bcff','#fa9379'];
+function chronicleOpen190(s){return !!(s.chronicle190||s.chapter>=2||s.outlands?.some(v=>v>0))}
+function dispatch190(s){
+ if(!chronicleOpen190(s))return;
+ const v=s.chronicle190,n=v?.record.length||0;
+ if(n===20)return;
+ const [title,story,left,right,peace,war]=writs190[n];
+ const prior=v?.record.at(-1);
+ const act=Math.floor(n/4),offset=act*4;
+ // Whoever received the previous seal can change the next line of march.
+ const choices=[0,1].map(side=>{
+  const i=offset+(n%4+(side?(prior===1?3:1):0))%4;
+  const job=side?war:peace;
+  return {i,side,job,label:side?right:left,risk:act+1};
+ });
+ return {title,story,n,act,choices};
+}
+function arm190(s,n,i){
+ if(s.journey||s.front16)return false;
+ const d=dispatch190(s);
+ if(!d||d.n!==n||!d.choices.some(c=>c.i===i))return false;
+ const v=s.chronicle190??={record:[],plan:-1,lands:Array(20).fill(0)};
+ v.plan=v.plan===i?-1:i;
+ return true;
+}
+function ending190(s){
+ const record=s.chronicle190?.record;
+ if(record?.length!==20)return '';
+ const count=record.filter(Boolean).length;
+ if(count<8)return 'The Free Roll · Families choose their own names';
+ if(count>12)return 'The Iron Archive · The guard keeps the seal';
+ return record.at(-1)?'The Shared Seal · A captain answers to each council':'The Open Court · Every family holds a key';
+}
+function chronicleGuide190(s){
+ const d=dispatch190(s);if(!d)return null;
+ const plan=s.chronicle190?.plan??-1;
+ const chosen=d.choices.find(c=>c.i===plan);
+ return {key:'chronicle190',pic:'crown',title:d.title,progress:(d.n+1)+'/20',where:chosen?chosen.label:acts190[d.act],minRisk:d.act+1,
+  areas:(chosen?[chosen]:d.choices).map(c=>'land:'+c.i)};
+}
+function chronicleNote190(s){
+ const d=dispatch190(s);
+ if(!d)return ending190(s)?'<div class="note190">'+icon('crown')+ending190(s)+'</div>':'';
+ const plan=s.chronicle190?.plan??-1;
+ return '<details class="note190"><summary>'+icon('crown')+d.title+' · '+(d.n+1)+'/20</summary><p>'+d.story+'</p>'+
+ d.choices.map(c=>'<p>'+icon(claims190[c.side+1][1])+regions23[c.i].name+' · '+c.label+(c.i===plan?' ✓':'')+'</p>').join('')+'</details>';
+}
+function chronicleOffer190(s,i,tier,open=false){
+ const v=s.chronicle190,d=dispatch190(s),c=d?.choices.find(o=>o.i===i),owner=v?.lands[i]||0;
+ const [realm,mark,effect]=claims190[owner];
+ const flag=owner?'<div class="flag190" style="--ink:'+ink190[owner]+'">'+glyph(mark)+realm+' · '+effect+'</div>':'';
+ if(!c)return flag;
+ const on=v?.plan===i,other=d.choices[1-c.side],low=tier<c.risk;
+ const chosen=claims190[c.side+1],skipped=regions23[other.i].name;
+ const previous=v?.record.at(-1),reason=d.n===0?'':previous?'Wardens moved the line west':'Commons opened an eastern trail';
+ return '<details class="offer190"'+(open?' open':'')+' style="--ink:'+ink190[c.side+1]+'"><summary>'+glyph('crown')+(d.n+1)+'/20 · '+d.title+(on?low?' · Risk '+c.risk+'+':' ✓':'')+'</summary>'+
+ '<section><small>'+acts190[d.act]+(reason?' · '+reason:'')+'</small><p>'+d.story+'</p>'+
+ '<div class="seals190">'+d.choices.map(o=>'<span class="'+(i===o.i?'here190':'')+'">'+glyph(claims190[o.side+1][1])+'<strong>'+regions23[o.i].name+'</strong>'+o.label+'</span>').join('')+'</div>'+
+ '<b>'+glyph(tasks190[c.job][2])+tasks190[c.job][1]+'</b><small>Return alive · +'+(45+c.risk*15)+' XP · '+glyph(c.side?'steel':'gem')+'+'+c.risk+'</small>'+
+ '<small>Win · '+chosen[0]+' gain '+regions23[i].name+' · Court takes '+skipped+'</small>'+
+ btn('chronicle190:arm-'+d.n+'-'+i,(on?'✓ Armed · Remove':v?.plan>=0?'Switch to ':'Back ')+(on?'':chosen[0]),'pledge190')+
+ (low?'<b class="risk190">Needs risk '+c.risk+'+ on surface</b>':'')+'</section></details>'+flag;
+}
+function stampChronicle190(s,places){
+ const v=s.chronicle190;if(!v)return;
+ for(const [n,[key]] of places.entries()){
+  if(!key.startsWith('land:'))continue;
+  const i=+key.slice(5),k=v.lands[i],pin=modal.querySelector('.cvPin[data-index="'+n+'"]');
+  if(!pin)continue;
+  pin.classList.toggle('pledged190',v.plan===i);
+  if(!k)continue;
+  pin.dataset.owner190=k;pin.style.setProperty('--ink',ink190[k]);
+  pin.querySelector('.cvRibbon')?.insertAdjacentHTML('beforeend','<span class="owner190" aria-hidden="true">'+['','✿','✦','×'][k]+'</span>');
+  pin.setAttribute('aria-label',pin.getAttribute('aria-label')+', '+claims190[k][0]);
+ }
+}
+
+function validChronicle190(s){
+ const v=s.chronicle190,j=s.journey,q=j?.march190;
+ const bounded=(x,hi)=>Number.isInteger(x)&&x>=0&&x<=hi;
+ if(j?.common190!==undefined&&(j.common190!==true||j.under43||v?.lands?.[j.expanse]!==1))return false;
+ if(v===undefined)return q===undefined;
+ if(!v||!Array.isArray(v.record)||v.record.length>20||v.record.some(k=>!bounded(k,1))||
+    !Array.isArray(v.lands)||v.lands.length!==20||v.lands.some(k=>!bounded(k,3)))return false;
+ const d=dispatch190(s),choice=d?.choices.find(c=>c.i===v.plan);
+ if(!choice&&v.plan!==-1)return false;
+ if(q===undefined)return true;
+ return !!q&&!!choice&&j.expanse===v.plan&&j.wild==='expanse'&&!j.under43&&j.tier>=choice.risk&&
+  q.n===d.n&&q.job===choice.job&&bounded(q.step,2)&&q.step<wayCount190(q.job)&&typeof q.done==='boolean'&&
+  Array.isArray(q.sites)&&q.sites.length===3&&new Set(q.sites).size===3&&q.sites.every(k=>bounded(k,840)&&!!j.grid?.[k])&&
+  Number.isFinite(q.hp)&&q.hp>=0&&Number.isFinite(q.hold)&&q.hold>=0&&q.hold<=4&&
+  Number.isFinite(q.left)&&q.left>=0&&q.left<=60&&bounded(q.slip,3);
+}
+function wayCount190(job){return job===0?3:job===3||job===5?2:1}
+function installMarch190(s,j){
+ if(!(s.chronicle190?.plan>=0)||s.chronicle190.plan!==j.expanse||j.under43)return;
+ const d=dispatch190(s),chosen=d?.choices.find(c=>c.i===j.expanse);
+ if(!chosen||j.tier<chosen.risk)return;
+ const busy=new Set([...j.hazards,...j.nodes.map(n=>fieldCell(n.x,n.z)),...(j.relief189?.sites||[]),...(j.season5?.sites||[]),...(j.front43?.sites||[])]);
+ if(typeof digSite190==='function')busy.add(digSite190(j));
+ const f=fieldFlood(j.grid,fieldCell(j.x,j.z));
+ const free=f.list.filter(k=>j.grid[k]===1&&!busy.has(k)&&f.dist[k]>=4);
+ if(free.length<3)return;
+ const sites=[.18,.48,.77].map(x=>free[Math.floor(free.length*x)]);
+ j.march190={n:d.n,job:chosen.job,sites,step:0,done:false,hp:j.hp,hold:0,left:60,slip:0};
+}
+function nearMarch190(j){
+ const q=j.march190;
+ if(!q||q.done||j.deep6?.below||j.road)return false;
+ const point=fieldPoint(q.sites[q.step]);
+ return dist(j,point)<2.15&&bestiarySight(j,point);
+}
+function lock190(j){
+ const q=j.march190;
+ return ((j.seed%3)+q.n+q.slip)%3;
+}
+function setDial190(j,i){
+ if(j.march190?.job!==6||!nearMarch190(j)||![0,1,2].includes(i))return false;
+ const q=j.march190;
+ if(i===lock190(j))q.done=true;
+ else q.slip=(q.slip+1)%3;
+ return q.done;
+}
+function tickMarch190(j,dt){
+ const q=j.march190;
+ if(!q||q.done||j.hp<=0||j.road||j.deep6?.below)return;
+ const hit=j.hp<q.hp;
+ q.hp=j.hp;
+ if(q.job===7){q.done=!!j.cleared;return}
+ if(q.job===3&&q.step&&hit||q.job===5&&q.step&&(q.left=Math.max(0,q.left-dt))<=0){
+  q.step=0;q.left=60;
+  if(typeof state!=='undefined'&&j===state.journey)toast(q.job===5?'Courier late · Back to the start':'Lost the pages · Return for a copy');
+  return;
+ }
+ if(!nearMarch190(j)||hit&&q.job===1){q.hold=0;return}
+ if(q.job===1&&(q.hold=Math.min(4,q.hold+dt))<4)return;
+ if(q.job===2&&exploration(j)<30||q.job===4&&j.kills<2||q.job===6)return;
+ if(q.step+1>=wayCount190(q.job))q.done=true;
+ else q.step++;
+ if(typeof state!=='undefined'&&j===state.journey){soundCue('gear');toast(q.done?'Seal earned · Return alive':'Waystone '+q.step+' · Next stone')}
+}
+const compass190=new WeakMap();
+function marchHint190(j){
+ const q=j.march190;
+ if(q.done)return '✓ Seal · Return alive';
+ if(q.job===7)return j.found<3?'Sites · '+j.found+'/3':'Defeat warden';
+ if(q.job===2&&exploration(j)<30)return 'Survey · '+exploration(j)+'/30%';
+ if(q.job===4&&j.kills<2)return 'Defeat · '+j.kills+'/2';
+ if(nearMarch190(j)){
+  if(q.job===6)return 'Cipher · Tap map';
+  if(q.job===1)return 'Hold · '+Math.ceil(4-q.hold)+'s';
+ }
+ const end=q.sites[q.step],cell=fieldCell(j.x,j.z);
+ if(compass190.get(q)?.key!==end*841+cell){
+  const f=fieldFlood(j.grid,end);
+  const next=adj23(cell).find(k=>f.dist[k]===f.dist[cell]-1);
+  compass190.set(q,{key:end*841+cell,label:heading(fieldPoint(cell),fieldPoint(next??end))+' '+f.dist[cell]});
+ }
+ const prefix=q.job===5&&q.step?Math.ceil(q.left)+'s':q.job===3&&q.step?'No hits':'Seal';
+ return prefix+' · '+compass190.get(q).label;
+}
+function marchCard190(j){
+ const q=j.march190,[name,pic]=[writs190[q.n][0],tasks190[q.job][2]];
+ let dial='';
+ if(q.job===6&&nearMarch190(j)){
+  const key=lock190(j),patterns=['🌙','✦','☀'];
+  const order=[(key+1)%3,(key+2)%3,key,(key+1)%3,(key+2)%3];
+  dial='<div class="dials190"><b>'+order.map(k=>patterns[k]).join('  ')+'  ?</b>'+
+   patterns.map((x,i)=>btn('chronicle190:key-'+q.n+'-'+q.slip+'-'+i,x,'','Rune '+(i+1))).join('')+'</div>';
+ }
+ const goal=q.done||dial?'':tasks190[q.job][1]+(wayCount190(q.job)>1?' · '+q.step+'/'+wayCount190(q.job):'');
+ return '<section class="march190"><strong>'+icon(pic)+name+'</strong><small>'+goal+'</small>'+dial+'<b>'+(dial?'Choose the missing rune':marchHint190(j))+'</b></section>';
+}
+function chronicleAction190(arg){
+ if(modal.hidden||typeof arg!=='string'||!/^(?:arm-\d{1,2}-\d{1,2}|key-\d{1,2}-[0-2]-[0-2])$/.test(arg))return;
+ const button=modal.querySelector('[data-do="chronicle190:'+arg+'"]');
+ if(!button)return;
+ const [op,n,k,i]=arg.split('-'),j=state.journey;
+ if(op==='key'){
+  const q=j?.march190;
+  if(!button.closest('.dials190')||!q||q.n!==+n||q.slip!==+k||!nearMarch190(j))return;
+  const matched=setDial190(j,+i);save();soundCue(matched?'gear':'tap');
+  button.closest('.march190').outerHTML=marchCard190(j);
+  return;
+ }
+ const el=button.closest('.offer190[open]');
+ if(!el||j||atlas23.selection!=='land:'+k||atlas23.under43||!arm190(state,+n,+k))return;
+ save();soundCue('gear');
+ el.outerHTML=chronicleOffer190(state,+k,atlas23.tier,true).replace(/<div class="flag190".*?<\/div>$/,'');
+ for(const pin of modal.querySelectorAll('.cvPin'))pin.classList.toggle('pledged190',state.chronicle190.plan===+pin.dataset.index);
+}
+function returnChronicle190(s,j,fell){
+ const v=s.chronicle190,q=j?.march190;
+ if(!v||!j||j.expanse==null||j.under43||j.road||j.deep6?.below||fell||j.hp<=0)return '';
+ const i=j.expanse;
+ if(!q){
+  if(v.lands[i]!==3||!j.cleared)return '';
+  v.lands[i]=0;
+  return '<p>✓ '+regions23[i].name+' free · Court patrol withdrawn</p>';
+ }
+ const d=dispatch190(s),c=d?.choices.find(o=>o.i===i);
+ if(j.wild!=='expanse'||!q.done||!c||v.plan!==i||d.n!==q.n||j.tier<c.risk||q.job!==c.job)return '';
+ v.record.push(c.side);v.plan=-1;
+ const lost=d.choices[1-c.side].i;
+ v.lands[i]=1+c.side;v.lands[lost]=3;
+ // The Court follows the abandoned road. It never removes another allied settlement.
+ const adjacent=[lost-4,lost+4,...(lost%4?[lost-1]:[]),...(lost%4<3?[lost+1]:[])];
+ const next=adjacent.find(k=>v.lands[k]===0);
+ if(next!=null)v.lands[next]=3;
+ const xp=45+c.risk*15;
+ s.xp+=xp;if(c.side)s.steel+=c.risk;else s.domain.ink+=c.risk;
+ const ending=ending190(s);
+ const result=ending||d.title+' · '+claims190[c.side+1][0];
+ recordDeed(s,result);
+ return '<div class="report190"><strong>✓ '+result+'</strong><small>'+regions23[i].name+' · '+claims190[c.side+1][2]+'</small>'+
+ '<small>Court took '+regions23[lost].name+(next!=null?' + '+regions23[next].name:'')+'</small>'+
+ '<b>'+icon(c.side?'steel':'gem')+'+'+c.risk+' · +'+xp+' XP</b></div>';
+}
+
+function marchChart190(el,j,mini){
+ const q=j.march190;
+ if(!el||!q||q.done||q.job===7||j.deep6?.below||!trailCharts.get(j)?.map)return;
+ const k=q.sites[q.step];
+ if(!j.fog[k])return;
+ const c=el.getContext('2d'),{pos}=trailCharts.get(j).map,[px,py]=pos(j),[x,y]=pos(fieldPoint(k));
+ c.save();
+ if(mini){c.translate(160,160);c.scale(2.55,2.55);c.translate(-px,-py)}
+ chartLine(c,[[x-6,y-4],[x-4,y+4],[x+4,y+4],[x+6,y-4],[x+2,y-1],[x,y-6],[x-2,y-1],[x-6,y-4]],'#3b230f',2,'#ffe386');
+ c.restore();
+}
+function marchScene190(s,j){
+ const owner=s.chronicle190?.lands[j.expanse],q=j.march190;
+ if(!q&&!owner)return;
+ const floor=p=>j.land42?landRise42(j,p):0;
+ const model=g=>{const o=bake(g,false);root3.add(o);return o};
+ let camp,stone;
+ if(owner){
+  const o=new T.Group(),hue=[0,0x2ea67c,0x526bce,0xb74239][owner];
+  post(o,0x75452e,0,1.22,0,.07,2.44);
+  for(let k=0;k<3;k++)box3(o,hue,.36+.22*k,2.08-.13*k,0,.48,.55,.08);
+  for(const x of [-.64,.64]){
+   if(owner===1){box3(o,0xc98942,x,.22,0,.45,.44,.54);cone(o,0xcfe68f,x,.6,.03,.3,.36)}
+   else if(owner===2){box3(o,0x727585,x,.44,0,.52,.88,.75);box3(o,0xc7cdd7,x,.86,0,.71,.15,.85)}
+   else{post(o,0x714130,x,.39,0,.14,.78);cone(o,0x2a2231,x,.95,0,.19,.44)}
+  }
+  camp=model(o);const p={x:1.6,z:29.3};camp.position.set(p.x,floor(p),p.z);
+ }
+ if(q&&q.job!==7){
+  const g=new T.Group();
+  for(let k=0;k<8;k++){
+   const a=k*Math.PI/4;
+   box3(g,0xd7a549,.72*Math.sin(a),.06,.72*Math.cos(a),.39,.13,.19).rotation.y=a;
+  }
+  box3(g,0x647180,0,.56,0,.52,1.12,.52);
+  box3(g,0xfce79a,0,1.18,0,.72,.18,.72);
+  for(const x of [-.24,0,.24])cone(g,0xffbe42,x,1.42,0,.14,x===0?.65:.43);
+  stone=model(g);
+ }
+ return t=>{
+  if(camp)camp.visible=dist(j,camp.position)<sight(j)&&bestiarySight(j,camp.position);
+  if(!stone)return;
+  const p=fieldPoint(q.sites[q.step]);
+  stone.visible=!q.done&&dist(j,p)<sight(j)&&bestiarySight(j,p);
+  if(stone.visible){stone.position.set(p.x,floor(p),p.z);if(!s.motion6)stone.rotation.y=t*.65}
+ };
+}
+
+// Scroll only the map sheet. Keep the footer and the location of the chosen pin stable.
+if(typeof document!=='undefined')document.addEventListener('toggle',e=>{
+ const el=e.target;
+ if(!el.open||!el.matches?.('.offer190'))return;
+ const sheet=el.closest('.atlasScroll91');
+ if(!sheet)return;
+ const area=sheet.getBoundingClientRect(),rect=el.getBoundingClientRect();
+ if(rect.top<area.top||rect.bottom>area.bottom)sheet.scrollTop+=rect.top-area.top;
+},true);
+</script>
+<script>'use strict';
+// A single survey site per seeded surface. Never store a discovered map coordinate.
+const pieces190=[
+ ['Stag whistle','Its last note summons the miller’s missing hounds.'],
+ ['Firefly flask','Under moonlight a second trail glows in the glass.'],
+ ['Bone crampon','Scratched inside is the name of a child guide.'],
+ ['Glass rose','The potter hid his kiln mark under the last petal.'],
+ ['Amber dial','It tells the tide on a plain of sand.'],
+ ['Reed crown','The marsh elected its ferrymen by lot.'],
+ ['Salt compass','Its needle turns toward the lost quay.'],
+ ['Silver tally','Every cut records a miner who reached daylight.'],
+ ['Sun lens','Hold it over water and a buried tower appears.'],
+ ['Painted brick','A thumbprint outlived the palace.'],
+ ['Raven glove','The enemy sent letters home on our birds.'],
+ ['Marble key','It fits the lock on an empty grave.'],
+ ['Gate seal','Two rival houses struck it with a single die.'],
+ ['Shepherd’s bell','A knot of red wool still muffles the clapper.'],
+ ['Flood gauge','The oldest waterline lies above today’s roofs.'],
+ ['Silk vane','The first sky pilots mapped winds in thread.'],
+ ['Seed locket','A thorn has split its silver hinge.'],
+ ['Truce pennant','Both captains signed in charcoal.'],
+ ['Oak spindle','The giant’s loom once wove sails for river boats.'],
+ ['Empty circlet','Its stones were sold to feed the city.']
+];
+const sites190=new WeakMap();
+function digSite190(j){
+ if(!j||j.wild!=='expanse'||j.expanse==null||j.under43||j.deep6?.below||!j.grid)return -1;
+ if(!sites190.has(j)){
+  const {list,dist}=fieldFlood(j.grid,fieldId(0,12));
+  const choices=list.filter(k=>dist[k]>=7&&adj23(k).filter(a=>j.grid[a]).length>=2);
+  const pool=choices.length?choices:list.slice(1);
+  sites190.set(j,pool[(Math.imul(j.seed,31)+j.expanse*97>>>0)%pool.length]??-1);
+ }
+ return sites190.get(j);
+}
+function digTarget190(j){return ((Math.imul(j.seed,16807)+j.expanse*19)>>>0)%12}
+function validVale190(s){
+ const a=s.relics190,d=s.journey?.dig190;
+ const notes=s.diary190;
+ if(notes!==undefined&&(!Array.isArray(notes)||notes.length>6||!notes.every(n=>Array.isArray(n)&&n.length===6&&n[2]<=n[3]&&n.every((v,k)=>Number.isSafeInteger(v)&&v>=0&&v<=[Number.MAX_SAFE_INTEGER,2,24,24,24,20][k]))))return false;
+ if(a!==undefined&&(!Number.isInteger(a)||a<0||a>=1048576))return false;
+ if(d===undefined)return true;
+ const j=s.journey;
+ return j.wild==='expanse'&&!j.under43&&Number.isInteger(j.expanse)&&!!pieces190[j.expanse]&&Array.isArray(d)&&d.length>0&&d.length<=5&&new Set(d).size===d.length&&d.every(n=>Number.isInteger(n)&&n>=0&&n<12)&&!d.slice(0,-1).includes(digTarget190(j));
+}
+function hasPiece190(s,j){return !!(s.relics190&(1<<j.expanse))}
+function atSite190(s,j){
+ const k=digSite190(j);
+ return k>=0&&!hasPiece190(s,j)&&!j.road&&j.hp>0&&j.fog?.[k]&&dist(j,fieldPoint(k))<3.6&&bestiarySight(j,fieldPoint(k));
+}
+function digHit190(s,j,n){
+ if(!atSite190(s,j)||!Number.isInteger(n)||n<0||n>11)return false;
+ const d=j.dig190||[];
+ if(d.length>=5||d.includes(digTarget190(j))||d.includes(n))return false;
+ j.dig190=d.concat(n);return true;
+}
+function digBody190(j){
+ const d=j.dig190||[],t=digTarget190(j);
+ if(d.includes(t))return '<strong>'+icon('gem')+pieces190[j.expanse][0]+'</strong><small>Return alive · +45 XP</small>';
+ if(d.length===5)return '<strong>Soil collapsed</strong><small>Try again next visit</small>';
+ const cells=Array.from({length:12},(_,i)=>{
+  const used=d.includes(i),x=Math.sign(t%4-i%4),y=Math.sign(Math.floor(t/4)-Math.floor(i/4));
+  const arrow=['↖','↑','↗','←','','→','↙','↓','↘'][4+y*3+x];
+  return '<button type="button" '+(used?'disabled':'data-do="dig190:'+i+'"')+' aria-label="Plot '+(i+1)+(used?' '+arrow:'')+'">'+(used?arrow:'✧')+'</button>';
+ });
+ return '<strong>'+icon('gem')+'Buried relic · '+(5-d.length)+' digs</strong><small>Tap soil · Follow the arrows</small><div class="earth190">'+cells.join('')+'</div>';
+}
+function digCard190(s,j){
+ if(j.dig190?.includes(digTarget190(j))||atSite190(s,j))return '<section class="dig190">'+digBody190(j)+'</section>';
+ const k=digSite190(j);
+ return k>=0&&!hasPiece190(s,j)&&j.fog[k]?'<small class="clue190">✧ Buried relic · Approach the gold star</small>':'';
+}
+function excavation190(j,arg){
+ const box=modal.querySelector('.dig190');
+ if(!j||modal.hidden||!box||!/^([0-9]|1[01])$/.test(arg)||!digHit190(state,j,+arg))return;
+ save();box.innerHTML=digBody190(j);soundCue(+arg===digTarget190(j)?'gear':'tap');
+}
+function returnVale190(s,j,fell){
+ if(fell||j.hp<=0||j.road||j.under43||j.wild!=='expanse'||!pieces190[j.expanse]||!j.dig190?.includes(digTarget190(j))||hasPiece190(s,j))return '';
+ s.relics190=(s.relics190||0)|(1<<j.expanse);
+ const [name,lore]=pieces190[j.expanse],set=15<<(4*Math.floor(j.expanse/4)),full=(s.relics190&set)===set;
+ s.xp+=45;if(full){s.steel+=5;s.seals+=2}
+ return '<div class="haul174">'+icon('gem')+name+' · +45 XP'+(full?' · Set complete · +5 steel · +2 seals':'')+'<small>'+lore+'</small></div>';
+}
+function museum190(s){
+ if(!s.relics190)return '';
+ const cards=pieces190.flatMap(([name,lore],i)=>hasPiece190(s,{expanse:i})?['<article>'+icon(regions23[i].pic)+'<strong>'+name+'</strong><small>'+regions23[i].name+' · '+lore+'</small></article>']:[]);
+ return '<details class="museum190"><summary>Recovered relics · '+cards.length+'/20</summary>'+cards.join('')+'</details>';
+}
+function digVisual190(s,j){
+ const k=digSite190(j);if(k<0||hasPiece190(s,j))return;
+ const p=fieldPoint(k),g=new T.Group(),y=j.land42?landRise42(j,p):0;
+ for(let i=0;i<5;i++){const a=i*1.257;box3(g,i%2?0x725037:0xae8054,.44*Math.cos(a),.13,.44*Math.sin(a),.33,.22,.28)}
+ cone(g,0xffcf4a,0,.44,0,.24,.72);const obj=bake(g,false);obj.position.set(p.x,y,p.z);root3.add(obj);
+ return t=>{obj.visible=!!j.fog[k]&&dist(j,p)<sight(j)&&!j.dig190?.includes(digTarget190(j));if(obj.visible)obj.rotation.y=t*.8};
+}
+function digChart190(el,j,mini){
+ const k=digSite190(j);
+ if(mini)el.closest('button')?.classList.toggle('spark190',!!atSite190(state,j)&&!j.dig190?.includes(digTarget190(j)));
+ if(k<0||!j.fog[k]||hasPiece190(state,j)||j.dig190?.includes(digTarget190(j))||!trailCharts.get(j)?.map)return;
+ const {pos}=trailCharts.get(j).map,[x,y]=pos(fieldPoint(k)),[px,py]=pos(j),c=el.getContext('2d');
+ c.save();if(mini){c.translate(160,160);c.scale(2.55,2.55);c.translate(-px,-py)}
+ c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?2.6:7;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}
+ c.closePath();c.strokeStyle='#633210';c.lineWidth=2;c.stroke();c.fillStyle='#ffe066';c.fill();c.restore();
+}
+
+function skyline190(i){
+ const [sky,far,near,sun]=[
+ ['#69afb0','#426b75','#193d40','#ffdf9e'],['#b28bc2','#765579','#332841','#ffe5c6'],
+ ['#8bb2d8','#597b96','#27485c','#fff3c2'],['#f09765','#a44e47','#492637','#ffe291'],
+ ['#e7b863','#bb7043','#5f423a','#ffefae'],['#75b7a1','#477c74','#233a40','#ffe2a4'],
+ ['#69abc6','#4b708f','#234560','#fff1c0']
+ ][i%7];
+ const shape=i%7,rock=[2,3,6].includes(shape),woods=[0,1,5].includes(shape);
+ const mountain=rock?'M0 62L69 17 94 37 143 7 193 48 245 21 310 56 360 33V90H0Z':'M0 53Q66 5 151 46T293 37L360 23V90H0Z';
+ const tower=(x,y,w)=>'<path transform="translate('+x+' '+y+') scale('+w+')" fill="'+near+'" d="M0 39V0H18V39ZM-3 0L9 -20 21 0Z"/><path fill="'+sun+'" d="M'+(x+6*w)+' '+(y+5*w)+'h3v7h-3z"/>';
+ const line=Array.from({length:13},(_,n)=>{
+  const x=n*29,h=8+(i*17+n*13)%24,y=69-h;
+  if(woods||shape===2)return '<path fill="'+near+'" d="M'+x+' '+y+'l-8 15h4l-10 16h28l-10 -16h4Z"/>';
+  if(shape===6)return '<path fill="'+near+'" d="M'+x+' '+(y+13)+'l-14 14 28 0Z"/>';
+  return '<rect fill="'+near+'" x="'+x+'" y="'+(y+12)+'" width="23" height="36"/>';
+ }).join('');
+ return '<svg class="sky190" aria-hidden="true" viewBox="0 0 360 80" preserveAspectRatio="xMidYMid slice">'+
+  '<path fill="'+sky+'" d="M0 0h360v80H0z"/><circle fill="'+sun+'" r="17" cx="'+(216+(i*13)%50)+'" cy="29"/><path fill="'+far+'" d="'+mountain+'"/>'+
+  (shape===2?'<path fill="#e4eee8" d="M105 30L143 7 175 34 146 23 139 31 135 20Z"/>':'')+
+  '<path stroke="'+near+'" stroke-width="1.5" fill="none" d="M169 19q4 -3 8 2q3 -5 8 -4M192 12q3 -3 6 1q2 -3 6 -3"/>'+
+  line+tower(274,36,.93)+tower(292,26,1.2)+tower(314,39,.83)+'<path d="M0 65Q94 44 163 67T360 53V80H0Z" fill="'+near+'"/></svg>';
+}
+function itinerary190(parent,g,j){
+ const sheet=parent.querySelector('[data-destination]'),body=sheet?.querySelector('.atlasScroll91');
+ if(!body)return;
+ sheet.classList.add('itinerary190');
+ const region=j.expanse??(j.wild?5:1),head=sheet.querySelector('.worldHead');
+ // Keep the first and last navigation buttons in their grid slots.
+ head.querySelector('h2').insertAdjacentHTML('afterbegin',skyline190(region));
+ const unrelated=body.querySelector(':scope>.questList161 .else161');
+ if(unrelated&&unrelated.textContent.includes('Travel optional')){
+  const row=unrelated.closest('.questList161');
+  if(row.children.length===1){row.classList.add('townElse190');body.append(row)}
+ }
+ const extra=body.querySelector(':scope>.cargo14');
+ if(extra){
+  const fold=document.createElement('details');fold.className='take190';
+  fold.innerHTML='<summary>'+icon('bag')+'Supplies on clear</summary>';extra.before(fold);fold.append(extra);
+ }
+ const chosen=body.querySelector('.riskLevels');
+ if(chosen&&body.querySelector('.danger15'))chosen.setAttribute('aria-label','Danger level and additional ore');
+}
+function course190(root){
+ const stamp=root.querySelector('.chapter161');
+ (stamp||root.firstElementChild)?.classList.add('course190');
+ if(stamp)stamp.insertAdjacentHTML('afterbegin',icon('crown'));
+ for(const e of root.querySelectorAll('.journalGoal'))e.classList.add('next190');
+}
+function townSkin190(){
+ const b=hud.querySelector('.quest');
+ if(!b)return;
+ b.classList.add('ribbon190');
+ const t=b.querySelector('.tracking'),g=activeQuest(state);
+ if(t&&g.key==='main'&&story[state.chapter]){
+  const ratio=String(g.progress).match(/(\d+)\/(\d+)/);
+  if(ratio)t.style.setProperty('--steps190',(100*ratio[1]/Math.max(+ratio[2],1))+'%');
+ }
+}
+
+function portrait190(s,t){
+ if(typeof people190==='undefined')return '';
+ const i=people190.findIndex(p=>p.site===t);if(i<0)return '';
+ const p=people190[i],bond=s.citizens190?.[i];
+ const skin=['#bc7851','#f4c18d','#9c6349','#efad77','#8b5440','#f4ba86','#d0986a','#754230'][i];
+ const hair=['#612b2a','#513137','#342539','#aa6836','#322d40','#7b4230','#745765','#342835'][i];
+ return '<svg aria-hidden="true" class="portrait190" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="'+p.hue+'" stroke="#ffd481" stroke-width="2"/><path fill="#241d31" d="M7 35q13-19 30 0q-14 13-30 0"/><path fill="#e8c981" d="M13 29l9 10 9-10-9 4z"/><path fill="'+skin+'" d="M12 14h20v8q-1 9-10 10-9-2-10-10z"/><path fill="'+hair+'" d="'+(i%2?'M10 23Q5 4 23 5q14 1 11 19l-6-10q-9 5-15 3z':'M10 25Q6 3 23 6q13-1 11 19L27 13l-2 6-7-5-5 9z')+'"/><path stroke="#271928" stroke-width="2.5" d="M18 21v3m8-3v3"/><path d="M20 27q2 2 5 0" stroke="#66312c" stroke-width="1.4" fill="none"/>'+(bond?.ready?'<circle cx="35" cy="8" r="7" fill="#a02a22" stroke="#ffe39e"/><path stroke="white" stroke-width="2" d="M35 4v5m0 1v2"/>':'')+'</svg>';
+}
+function reflect190(s,rating){
+ const m=Math.floor((s.activeMs||0)/60000),a=s.diary190??=[];
+ if(a.at(-1)?.[0]===m)a.pop();
+ const visits=s.recent189||[],unique=new Set(visits.map(v=>v.split('/')[0])).size;
+ a.push([m,rating,unique,visits.length,(s.citizens190||[]).reduce((n,f)=>n+f.vows.length,0),pieces190.filter((_,expanse)=>hasPiece190(s,{expanse})).length]);
+ if(a.length>6)a.shift();
+}
+function reflection190(s){
+ const a=s.diary190?.at(-1);
+ const next=[1,10,25,50,100,200].find(n=>n*3600000>(s.activeMs||0));
+ return '<small>'+(a?a[2]+' places in '+a[3]+' trips · '+a[4]+' promises · '+a[5]+' relics':'Rate a visit to record recent variety')+(next?' · Next review '+next+'h':'')+'</small>';
+}
+</script>
+<script>'use strict';
 const $=id=>document.getElementById(id),hud=$('hud'),pins=$('pins'),modal=$('modal'),canvas=renderer.domElement;
 const key='crownvale-v1';
 let storageOK=true,readFailed=false;
@@ -38411,6 +39530,7 @@ function screen(){
     '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+jobsButton16(state).replace('jobsToggle16','jobsToggle16'+(giftStatus16(state).available?' gift16':''))+btn('learn',icon('codex')+'Research','frame')+'</div>'+
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
    hud.querySelector('.nav').classList.add('dock189');
+   if(typeof townSkin190==='function')townSkin190();
    lead17();
   }
  }
@@ -38581,6 +39701,9 @@ function homecoming(fell=false){
  const lost=fell?lostSupplies(state,j):null,cue=fell?'lament':victoryKind(j);
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
+ const local190=(typeof citizenReturn190==='function'?citizenReturn190(state,j,won):'')+
+  (typeof returnChronicle190==='function'?returnChronicle190(state,j,fell):'')+
+  (typeof returnVale190==='function'?returnVale190(state,j,fell):'');
  const shifts17=[];
  const rescue174=houseReturn174(state,j,won);
  const haul174=won?award174(state,trailKey(j)):'';
@@ -38607,7 +39730,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+local190+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -38680,6 +39803,9 @@ function action(a){
  if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
  if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
  if(!j&&op==='jobs16')return jobsAction16(arg);
+ if(!j&&op==='citizen190')return citizenAction190(arg);
+ if(j&&op==='dig190')return excavation190(j,arg);
+ if(op==='chronicle190')return chronicleAction190(arg);
  if(!j&&op==='tales189')return talesAction189(arg);
  if(!j&&op==='supply16'){
   if(claimGift16(state)){save();screen();workPanel16();soundCue('gear');toast('Daily supplies collected')}

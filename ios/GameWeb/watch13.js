@@ -40,19 +40,22 @@ function watchList13(s){
  const w=s.watch13||{turn:0,side:-1};
  const offers=[0,1].map(side=>{
   const o=watchOffer13(w.turn,side),[title,,desc,pic]=duties13[o.duty],[rule,how]=trials13[o.rule],selected=side===w.side;
-  return '<button data-do="watch13:'+w.turn+'-'+side+'" aria-pressed="'+selected+'">'+glyph(pic)+'<span><b>'+regions23[o.region].name+' · Risk '+o.tier+'+</b><small>'+desc+'</small><small>'+rule+' · '+how+'</small></span><b>'+(selected?'✓':'+')+'</b></button>';
+  return '<button data-do="watch13:'+w.turn+'-'+side+'" aria-pressed="'+selected+'">'+glyph(pic)+'<span><b>'+regions23[o.region].name+' · ◆ Risk '+o.tier+'+</b><small>'+desc+'</small><small>'+rule+' · '+how+'</small></span><b>'+(selected?'✓':'Take watch')+'</b></button>';
  }).join('');
  return '<details class="watch13" '+(w.side>=0?'open':'')+'><summary>Night watch · '+w.turn+' won</summary><small>Pick one instead of a work plan. Return alive for 2 ingots and 60 XP. Your other plans are safe.</small>'+offers+'</details>';
 }
 function watchAction13(cmd){
+ const approved=cmd.startsWith('accept-');if(approved)cmd=cmd.slice(7);
  const s=state;
  if(s.journey||!watchUnlocked13(s)||!/^\d{1,8}-[01]$/.test(cmd))return;
  const [turn,side]=cmd.split('-').map(Number);
  const w=s.watch13||{turn:0,side:-1};
  if(turn!==w.turn||turn>=10000000)return;
+ const active=s.works13.focus,idx=Number(modal.querySelector('.guild13')?.dataset.work)||0;
+ if(!approved&&(active>=0||w.side>=0&&w.side!==side))return replaceTrip15('.watch13','watch13:accept-'+cmd,active>=0?charters13[active][4]:'current watch',regions23[watchOffer13(turn,side).region].name);
  w.side=w.side===side?-1:side;
  s.works13.focus=-1;s.watch13=w;
- save();worksBoard13(0);
+ save();worksBoard13(idx);
  const d=modal.querySelector('.watch13');d.open=true;d.scrollIntoView({block:'nearest'});
 }
 function beginWatch13(s,j){

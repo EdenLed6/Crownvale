@@ -13,9 +13,9 @@ function safety6(s,j){
 function trailMenu42(){
  const p=state.path42||pathDefaults42;
  const option=(k,title,active)=>'<button type="button" data-do="policy42:'+k+'" aria-pressed="'+active+'">'+title+'</button>';
- return '<summary>'+icon('map')+'Auto Run settings</summary>'+
- '<div>'+Object.keys(routeIcons42).map(k=>option(k,icon(routeIcons42[k])+(k==='near'?'Near':k[0].toUpperCase()+k.slice(1)),p.first===k)).join('')+'</div>'+
- '<div>'+option('locks',icon('brassKey')+(p.locks?'Leave locks':'Take basic loot'),p.locks)+option('caution',icon('heart')+(safety6(state,state.journey)?'Pause at 35%':'Fight on'),safety6(state,state.journey))+'</div>'+
+ return '<summary>'+icon('map')+'Auto Run settings · '+(p.locks?'Skip locks':'Basic loot')+' · '+(safety6(state,state.journey)?'Stop 35%':'Fight on')+'</summary>'+
+ '<small>First target</small><div>'+Object.keys(routeIcons42).map(k=>option(k,icon(routeIcons42[k])+(k==='near'?'Near':k[0].toUpperCase()+k.slice(1)),p.first===k)).join('')+'</div>'+
+ '<div>'+option('locks',icon('brassKey')+(p.locks?'Skip chests':p.first==='chest'?'Basic · Skip resets to Near':'Basic loot'),p.locks)+option('caution',icon('heart')+(safety6(state,state.journey)?'Pause at 35%':'Fight on'),safety6(state,state.journey))+'</div>'+
  (state.journey?.wild?'<div>'+option('scout',icon('map')+'Scout the mist · '+(p.scout?'On':'Off'),!!p.scout)+'</div>':'');
 }
 function bindTrail42(){
@@ -41,7 +41,7 @@ function routeSupplies42(a,items,range){
 function dangerPause42(j){
  if(!safety6(state,j)||j.hp>health(state)*.35)return false;
  panel('Low health','heart','<div class="kit">'+icon('heart')+j.hp+' / '+health(state)+icon('potion')+state.potion+'</div>'+
- '<div class="split">'+cta('leave','Retreat','')+cta('close','Take control')+'</div>',false);
+ '<div class="split">'+cta('leave','Retreat','')+cta('close','Take control')+'</div>'+(state.potion&&!(j.oath&&j.id===3)?cta('heal15','Use 1 tonic · Heal '+tonicAmount15(state)+' HP','green'):''),false);
  return true;
 }
 // Find a nearby safe point to leave a trap radius. Recovery cannot bypass a wall.

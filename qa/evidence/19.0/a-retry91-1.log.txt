@@ -1,0 +1,24 @@
+
+BEGIN citizens190 2026-12-27T20:49:49.063Z
+PASS { branches: 192, checks: 576, places: 25 }
+
+PASS citizens190 2026-12-27T20:49:53.041Z
+
+BEGIN world91 2026-12-27T20:49:53.047Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-27T20:50:00.175Z
+
+BEGIN sound189 2026-12-27T20:50:00.175Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-27T20:50:02.984Z
+
+BEGIN jobs16 2026-12-27T20:50:02.985Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T20:50:07.294Z

@@ -47,8 +47,10 @@ function yardScenes179(tile,alleys){
    shows.push({actor,moving,post,role,animal,level:b.l,base});break;
   }
  }
+ const updatePeople=typeof life190==='function'?life190(alleys):null;
  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
  return t=>{
+  updatePeople?.(t);
   for(const {actor,moving,post,role,animal,level,base} of shows){
    const n=post<0?1:state.posts17?.[post]||0;
    actor.userData.role=n?role:'idle';

@@ -53,7 +53,7 @@ function legacyReceipt11(s,j){
  const a=j.tale11;
  if(!a||j.expanse==null)return '';
  const i=j.expanse,q=tales11[i],side=s.tales11?.[i];
- if(a.resolved&&side)return '<div class="receipt10">✓ '+q[0]+' · +30 XP<br>'+q[5+side]+' · '+benefit11(side,i)+'</div>';
+ if(a.resolved&&side)return '<div class="receipt10">'+badge15('pennant')+'✓ '+q[0]+' · +30 XP<br>'+q[5+side]+' · '+benefit11(side,i)+'</div>';
  if(!side&&(a.step||a.follow))return '<div class="receipt10">'+q[0]+' · Unsolved<br>Retry at the silver pennant</div>';
  return '';
 }
@@ -63,7 +63,7 @@ function talePreview11(s,i){
 function localTale11(s,i){
  const a=tales11[i],n=s.tales11?.[i];
  if(!a)return '';
- return '<div class="talePeek11">'+icon(n?n===1?'heart':'map':art11[a[1]])+'<span>'+(n?a[5+n]:a[0])+'<small>Silver pennant · '+(n?benefit11(n,i):rule11[a[1]]+' · +30 XP')+'</small></span></div>';
+ return '<div class="talePeek11">'+badge15('pennant')+'<span>'+(n?a[5+n]:a[0])+'<small>Silver pennant · '+(n?benefit11(n,i):rule11[a[1]]+' · +30 XP')+'</small></span></div>';
 }
 function taleTask11(s,j,k){
  const i=j.expanse,row=tales11[i],m=row[1],a=j.tale11,side=s.tales11?.[i];
@@ -96,7 +96,7 @@ function taleMap11(s,j){
  const a=j.tale11,m=tales11[j.expanse][1],row=tales11[j.expanse],side=s.tales11?.[j.expanse];
  const signs=m===4&&a.step>0&&a.step<5?'<div class="signs11">'+taleOrder11(j).map((k,i)=>'<b class="'+(i<a.step-1?'done':i===a.step-1?'now':'')+'">'+(k===1?'◆':'●')+' '+row[k+2]+'</b>').join('')+'</div>':'';
  const evidence=m===0&&a.step>1?'<small>'+[1,2].filter(k=>a.step===4||a.step===1+k).map(k=>row[2+k]).join(' ')+'</small>':'';
- return '<div class="taleHint11"><strong>'+icon(side?'crown':art11[m])+(side?row[5+side]:row[0])+'</strong>'+
+ return '<div class="taleHint11"><strong>'+badge15('pennant')+(side?row[5+side]:row[0])+'</strong>'+
   taleNext11(j).map(k=>{
    const p=fieldPoint(a.cells[k]),distance=dist(j,p),task=taleTask11(s,j,k);
    const mark=k===1?'◆':k===2?'●':'⚑';
@@ -252,7 +252,7 @@ function legacyTales11(s){
   if(!n&&!s.outlands?.[i])return '';
   return '<div class="taleLine11"><b>'+regions23[i].name+'</b>'+localTale11(s,i)+'</div>';
  }).join('');
- return items?'<details class="taleArchive11"><summary>'+icon('quest')+'Frontier tales · '+(s.tales11?.filter(Boolean).length||0)+'/20</summary><small>Seek a silver pennant on arrival. Choose one lasting service per place.</small>'+items+'</details>':'';
+ return items?'<details class="taleArchive11"><summary>'+badge15('pennant')+'Pennant tales · '+(s.tales11?.filter(Boolean).length||0)+'/20</summary><small>Seek a silver pennant on arrival. Choose one lasting service per place.</small>'+items+'</details>':'';
 }
 // Reserve empty, connected ground. No forced route or terrain edit.
 function installTale11(s,j){

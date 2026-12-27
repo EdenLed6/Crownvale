@@ -75,7 +75,7 @@ function councilReturn13(s,j,win){
  const add=Math.min(18-c.seals,bonus);
  c.recent.unshift(key);if(c.recent.length>3)c.recent.pop();
  c.turn++;c.seq++;c.seals+=add;c.sold=false;
- let event=add?'March seals +'+add:'March market open';
+ let event=add?'Trade restored · March seals +'+add:'March market open';
  if(next){
   const {house,i}=next,own=c.owner[i]===3;
   if(own&&(s.siege14?.flags&(65<<i))){
@@ -123,7 +123,7 @@ function marchDo13(s,op,i,value,seq){
   const {ask,out,askCount,giveCount}=marketOffer13(s,c,i);
   if(c.sold||!pay(s,{[ask]:askCount}))return '';
   give(s,{[out]:giveCount});c.sold=true;
-  result=border13[i][0]+' · +'+giveCount+' '+out;
+  result=border13[i][0]+' · -'+askCount+' '+ask+' · +'+giveCount+' '+out;
  }else if(op==='envoy'){
   const h=i>>1;
   if(s.realms5?.peers[h].pact)return '';
@@ -189,8 +189,8 @@ function marchBoard13(s,i,tab,confirm){
  const send=(op,k=0)=>op+'-'+i+'-'+k+'-'+c.seq;
  const a=attackMarch13(s,c);
  const forecast=a?marchNames13[a.house]+' → '+border13[a.i][0]+' next win':c.compact?'Free towns · Peace':hold13(c)+'/6 towns';
- const header='<div class="c13summary">'+icon(a?'sword':'crown')+'<b>'+forecast+'</b>'+seal13(c.seals+' / 18')+'</div>'+marchMap13(s,c,i);
- const place='<div class="c13place"><strong>'+t[0]+'</strong><span style="color:'+marchColor13[c.owner[i]]+'">'+marchNames13[c.owner[i]]+'</span>'+(mine?icon('shield')+c.guard[i]:'')+'</div>';
+ const header='<div class="c13summary">'+icon(a?'sword':'crown')+(a?marchButton13('pick-'+a.i,forecast,'alert15'):'<b>'+forecast+'</b>')+seal13(c.seals+' / 18 seals')+'</div>'+marchMap13(s,c,i);
+ const place='<div class="c13place"><strong>'+t[0]+'</strong><span style="color:'+marchColor13[c.owner[i]]+'">'+marchNames13[c.owner[i]]+'</span>'+(mine?icon('shield')+'Guard '+c.guard[i]:'')+'</div>';
  const tabs='<div class="c13tabs">'+['market','works','court'].map((v,k)=>marchButton13(v,icon(['gold','build','quest'][k])+['Trade','Town','Pact'][k],v===tab?'active':'')).join('')+'</div>';
  const status='<details class="c13info"><summary>Earn seals · Win on new roads</summary>Win away from your last three roads. Risk 3+ earns two seals. Each new win resets trade. Every third win a rival marches.'+
   (c.recent.length?'<small>Resting · '+c.recent.map(k=>routeInfo(k,s).name).join(' · ')+'</small>':'')+'</details>';
@@ -205,26 +205,26 @@ function marchBoard13(s,i,tab,confirm){
  };
  let controls='';
  if(!s.council13){
-  controls='<p>Win new roads to claim towns. Rivals march every third win. Choose allies to keep them safe.</p>'+
-   marchButton13('join',s.chapter<2?'Finish chapter 2':'Raise our banner','c13go c13join',s.chapter<2);
+  controls='<p>Practice here. Join to defend six towns and earn raid shields.</p>'+
+   marchButton13('join',s.chapter<2?'Join towns · Finish chapter 2':'Join the border towns','c13go c13join',s.chapter<2);
  }else if(tab==='market'){
   const {ask,out,askCount,giveCount}=marketOffer13(s,c,i);
-  controls='<div class="c13deal"><div><small>Shortage</small><b>'+icon(ask)+askCount+'</b><small>'+short(s[ask])+' held</small></div><strong>→</strong><div><small>Export</small><b>'+icon(out)+giveCount+'</b><small>'+short(s[out])+' held</small></div></div>'+
+  controls='<div class="c13deal"><div><small>Give</small><b>'+icon(ask)+askCount+'</b><small>'+short(s[ask])+' → '+Math.max(0,s[ask]-askCount)+'</small></div><strong>→</strong><div><small>Get</small><b>'+icon(out)+giveCount+'</b><small>'+short(s[out])+' → '+(s[out]+giveCount)+'</small></div></div>'+
    marchButton13(send('trade'),c.sold?'Traded · Win on a new road':s[ask]<askCount?'Need '+(askCount-s[ask])+' '+ask:'Exchange once','c13go c13trade',c.sold||s[ask]<askCount,'Exchange '+askCount+' '+ask+' for '+giveCount+' '+out)+
    '<small>One trade across all towns per new win.</small>';
  }else if(tab==='works'){
   const claim=marchOrder13(s,c,i,'claim'),raise=marchOrder13(s,c,i,'raise'),repair=marchOrder13(s,c,i,'repair');
-  if(claim)controls='<p>'+(marchAlly13(s,c.owner[i])?'Your ally grants a peaceful charter.':'Take this post for Highkeep.')+(rank?' Its workshops stay intact.':'')+'</p>'+prices(claim)+run('claim',claim);
+  if(claim)controls='<p>'+(marchAlly13(s,c.owner[i])?'Your ally grants a peaceful charter.':'Take this post for Highkeep.')+(rank?' Its workshops stay intact.':'')+'</p>'+prices(claim)+run('claim',claim,0,claim.seals>c.seals?'Need '+(claim.seals-c.seals)+' seal(s)':claim.need>lvl(s,'keep')?'Need Highkeep '+claim.need:!claim.ready?'Need '+Object.entries(claim.cost).filter(([k,n])=>s[k]<n).map(([k,n])=>(n-s[k])+' '+k).join(', '):(claim.caption==='Capture'?'Claim':claim.caption)+' · '+claim.seals+' seal'+(claim.seals===1?'':'s')+' · '+(2+Number(c.ruling[0]===1)+(path===1?rank:0))+' guard');
   else if(!rank)controls=decree('raise',raise,t,2,['+2 guard','+3 export']);
-  else controls='<strong>'+t[2+path]+' · '+rank+'/3</strong><small>'+t[4+path]+'</small>'+
-   (!c.proofs[i]?'<b>Rank 3 · Win in '+routeInfo(marchProof13[i][path-1],s).name+'</b>':'')+
+  else controls='<strong>'+t[2+path]+' · Town '+rank+(rank<3?' → '+(rank+1):'/3')+'</strong><small>'+t[4+path]+'</small>'+
+   (rank===2&&!c.proofs[i]?'<b>Rank 3 · Win in '+routeInfo(marchProof13[i][path-1],s).name+'</b>':'')+
    (raise?prices(raise)+run('raise',raise,0,path===1?'Upgrade · +2 guard':'Upgrade · +3 export'):rank===3?'<small>Fully built</small>':'');
   if(repair&&!confirm)controls+=marchButton13(send('repair'),icon('shield')+'+'+Math.min(8-c.guard[i],c.ruling[2]===2?4:2)+' guard '+seal13(1)+icon('stone')+'9','c13repair',!repair.ready);
  }else{
   const court=congress13[h],peer=s.realms5?.peers[h],ally=peer?.pact,orders=s.realms5?.orders??3;
   const congress=marchOrder13(s,c,i,'congress'),compact=marchOrder13(s,c,i,'compact'),reserve=marchOrder13(s,c,i,'reserve');
   controls='<strong>'+marchNames13[h]+' · '+(ally?'Ally':(peer?.trust||0)<0?'At war':'Trust '+(peer?.trust||0))+'</strong>'+
-   (ally?'<small>Will not raid your towns. Better rates.</small>':marchButton13(send('envoy'),!orders?'Win to restore orders':((peer?.trust||0)>=2?'Sign alliance':'Send envoy · +2 trust')+' ('+orders+')','c13go c13envoy',!orders));
+   (ally?'<small>Will not raid your towns. Better rates.</small>':marchButton13(send('envoy'),!orders?'Win to restore orders':((peer?.trust||0)>=2?'Sign alliance':'Send envoy · +2 trust')+' · '+orders+' orders left','c13go c13envoy',!orders));
   if(c.ruling[h]){
    controls+='<p>'+court[3+c.ruling[h]]+'</p><small>'+court[5+c.ruling[h]]+'</small>';
   }else{
@@ -234,12 +234,12 @@ function marchBoard13(s,i,tab,confirm){
   else if(reserve)controls+=prices(reserve)+run('reserve',reserve);
   else if(!confirm)controls+='<small>Peace · Rule all three disputes and hold six rank 3 towns.</small>';
  }
- return '<section class="c13board">'+header+(s.council13?tabs+place:'')+'<div class="c13controls">'+controls+'</div>'+(s.council13?status+siegeEntry14(s,i):'')+'</section>';
+ return '<section class="c13board">'+header+(s.council13?place+frontDoor16(s,i)+siegeEntry14(s,i)+tabs:frontDoor16(s,i))+'<div class="c13controls">'+controls+'</div>'+(s.council13?status:'')+'</section>';
 }
 function council13(i=0,tab='market',confirm=null){
  if(state.journey)return;
  const card=modal.querySelector('.c13board')?.closest('.card'),scroll=card?.scrollTop||0;
- panel('March towns','crown',marchBoard13(state,i,tab,confirm),false);
+ panel('Border towns','crown',marchBoard13(state,i,tab,confirm),false);
  modal.firstElementChild.classList.add('c13card');
  modal.firstElementChild.scrollTop=scroll;
  marchView13={i,tab,confirm,s:state};

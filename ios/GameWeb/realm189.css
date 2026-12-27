@@ -1,0 +1,28 @@
+#modal .region189,#modal .relief189,#modal .quarters189,#modal .linkedSite189{display:block;box-sizing:border-box;max-width:100%;text-align:left;margin:7px 0;padding:8px 11px;background:linear-gradient(115deg,#352846,#211c2a);border:1px solid #8f719e;border-radius:11px;color:#fff0d1;font:800 14px/1.3 Nunito}
+#modal :is(.region189,.relief189,.quarters189,.linkedSite189) i{width:19px;height:19px;vertical-align:middle;flex:none}
+#modal :is(.region189,.quarters189) summary{font:800 15px/1.25 Nunito;color:#e1c2ff;cursor:pointer;min-height:44px;box-sizing:border-box;align-content:center}
+#modal :is(.region189,.quarters189):not([open]){padding-block:0}
+#modal :is(.region189,.quarters189) p{font:800 14px/1.25 Nunito;margin:5px 0;color:#fff2d8;text-align:left}
+#modal .region189>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px 0}
+#modal .region189 button{min-height:48px;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:4px;white-space:normal;font:800 13px/1.2 Nunito;box-sizing:border-box;padding:8px 5px;text-transform:none;letter-spacing:0;background:#382947;color:#ffedcc;border:1px solid #a986b5;border-radius:10px}
+#modal .region189 button b{color:#ffdc8c;font:900 14px/1.2 Nunito}
+#modal .region189 button[aria-pressed=true]{background:#17463a;border-color:#84e6c4;box-shadow:inset 0 0 0 1px #84e6c4}
+#modal :is(.region189,.relief189,.quarters189,.linkedSite189) small{display:block;white-space:normal;color:#dfd3e4;font:700 12px/1.28 Nunito;margin-top:3px}
+#modal .region189 button small{border-top:1px solid #ffe3cd38;padding-top:4px}
+#modal .quarters189>div,#modal .linkedSite189{display:flex;align-items:center;gap:7px;padding-block:7px}
+#modal .quarters189>div+div{border-top:1px solid #feedd333}
+#modal .linkedSite189.lit,#modal .quarters189 .linked189{color:#94ffcc}
+#modal .allies189{display:block;color:#abdcca;font:800 13px/1.3 Nunito}
+#modal .cvPin[data-faction189="0"] .cvRibbon{border-bottom-color:#ffb656}
+#modal .cvPin[data-faction189="1"] .cvRibbon{border-bottom-color:#81afff}
+#modal .cvPin[data-faction189="2"] .cvRibbon{border-bottom-color:#64e0d9}
+#modal .cvPin[data-faction189="3"] .cvRibbon{border-bottom-color:#8bde6e}
+#modal .cvPin[data-vow189] .cvRibbon{outline:2px solid #dda1ff;outline-offset:2px}
+@media(max-width:350px){#modal .region189{padding-inline:6px}#modal .region189 button{font-size:12px}}
+#modal .signals1810{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:310px;margin:auto}
+#modal .signals1810>div{display:flex;align-items:center;justify-content:center;gap:6px;grid-column:1/-1;margin:6px 0 2px}
+#modal .signals1810 span{display:grid;place-items:center;width:31px;height:30px;border-radius:6px;background:#241c36}
+#modal .signals1810 .next{box-shadow:0 0 0 2px #f1ca70}
+#modal .signals1810 .lit{color:#77efca}
+#modal .signals1810 button{display:grid;min-width:0;min-height:48px;place-items:center;border:1px solid #ba96ca;border-radius:8px;background:#463052}
+#modal .signals1810 button i{width:26px;height:26px}

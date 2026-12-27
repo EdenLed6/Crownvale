@@ -97,15 +97,15 @@ function vocationEntry5(){
  let tab=0;
  function draw(){
   const k=callingKit5(state)||emptyCalling5().kits[0],age=era5(state),limit=age>=2?2:1,wear=legends5[k.item];
-  const summary=k.paths.map(i=>callings5[i][0]).join(' + ')||'Optional skills';
+  const summary=k.paths.map(i=>icon(callings5[i][1])+callings5[i][0]).join(' + ');
   const action=(type,i,html,on,off=false)=>'<button type="button" data-do="hr:call:'+type+':'+i+'" data-call="'+type+':'+i+'" aria-pressed="'+on+'" '+(off?'disabled':'')+'>'+html+'</button>';
   const row=(type,i,pic,title,desc,on,off)=>action(type,i,icon(pic)+'<span>'+title+'<small>'+desc+'</small></span><b>'+(on?'✓':off?'·':'+')+'</b>',on,off);
-  el.innerHTML='<summary>'+icon(wear?.[2]||'helm')+'<span>'+summary+'<small>'+[wear?.[1],k.paths.length?'Kit '+(state.hero.active+1):''].filter(Boolean).join(' · ')+'</small></span></summary>';
+  el.innerHTML='<summary><span>'+icon('helm')+' Paths '+k.paths.length+'/'+limit+(summary?' · '+summary:'')+'<small>'+icon(wear?.[2]||'gem')+' Heirlooms '+Number(!!wear)+'/1'+(wear?' · '+wear[1]:'')+'</small></span></summary>';
   if(!el.open)return;
   el.insertAdjacentHTML('beforeend','<div class="callingTabs">'+action('tab',0,'Paths · '+k.paths.length+'/'+limit,tab===0)+action('tab',1,'Heirlooms · '+Number(!!wear)+'/1',tab===1)+'</div>'+
-   (tab?legends5.map(([key,name,pic,effect,req,ready],i)=>row('item',i,pic,name,ready(state)?effect+(key==='crown'?' · '+(state.calling5?.guard.length||0)+'/20':''):req,k.item===i,!ready(state))).join(''):
+   (tab?legends5.map(([key,name,pic,effect,req,ready],i)=>row('item',i,pic,name,ready(state)?effect+(key==='crown'?' · '+(state.calling5?.guard.length||0)+'/20':''):effect+' · 🔒 '+req,k.item===i,!ready(state))).join(''):
     '<small>'+(limit===1?'Second path · Finish chapter 5':'Tap a selected path to free a slot')+'</small>'+
-    callings5.map(([name,pic,effect,tier],i)=>row('path',i,pic,name,tier<=age?effect:epochs5[tier][1],k.paths.includes(i),tier>age||!k.paths.includes(i)&&k.paths.length===limit)).join('')));
+    callings5.map(([name,pic,effect,tier],i)=>row('path',i,pic,name,tier<=age?effect:effect+' · 🔒 '+epochs5[tier][1],k.paths.includes(i),tier>age||!k.paths.includes(i)&&k.paths.length===limit)).join('')));
  }
  el.addEventListener('toggle',draw);
  el.pickCalling=key=>{

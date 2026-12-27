@@ -259,12 +259,12 @@ function councilMap5(c,i,w){
 }
 function realmBody5(s,c,i,mode,pick){
  const p=c.peers[i],lord=courts5[i],ready=!!c.orders;
- const command=(op,k,label,off=false,cls='')=>realmButton5(c,op,i,k,label,cls,'',off||!ready);
+ const command=(op,k,label,off=false,cls='')=>realmButton5(c,op,i,k,label,cls+' orderCmd15','',off||!ready);
  const route=(op,caption,sel)=>realmButton5(c,op,i,0,caption,sel?'hot5':'');
  const life=typeof councilWorld6==='function'&&!!s.living6;
  const sea=life&&typeof seaCouncil7==='function';
- const header='<div class="tabs5'+(sea?' liveTabs6 seaTabs7':life?' liveTabs6':'')+'">'+route('select',icon('map')+'Border',mode===0)+route('homes',icon('helm')+'People',mode===1)+(life?route('world',icon('crown')+'World'+(s.living6.event?' !':''),mode===3):'')+(sea?route('coast7',icon('map')+'Sea',mode>=4):'')+'</div>';
- if(mode>=4&&sea)return header+seaCouncil7(s,c,i,mode,pick);
+ const header='<div class="tabs5'+(sea?' liveTabs6 seaTabs7':life?' liveTabs6':'')+'">'+route('select',icon('map')+'Border',mode===0)+route('homes',icon('helm')+'People',mode===1)+(life?route('world',icon('crown')+'Crises'+(s.living6.event?' !':''),mode===3):'')+(sea?route('coast7',icon('map')+'Sea',mode>=4):'')+'</div>';
+ if(mode>=4&&sea)return (s.dominions7?'<div class="seaBack15">'+route('select','‹ Border council · Sea',false)+'</div>':header)+seaCouncil7(s,c,i,mode,pick);
  if(mode===3&&life)return header+councilWorld6(s,c,i);
  if(mode===1){
   const {households,wards,helped}=borough5(s,c);
@@ -274,11 +274,11 @@ function realmBody5(s,c,i,mode,pick){
   const served=!!(c.served&(1<<k)),xp=(need?6:10)+serviceCost5(s,c,1);
   return header+'<div class="report5">'+icon('helm')+households+(households===1?' family · ':' families · ')+helped+'/8 needs met</div>'+
    '<div class="loyal5">Goodwill '+meter(c.support,8)+' '+c.support+'/8</div>'+
-   '<div class="needs5">'+wards.map((w,j)=>realmButton5(c,'request',i,j,icon(issueBook5[j][3])+'<small>'+issueBook5[j][7]+' '+(w.need?'−'+w.need:'✓')+'</small>',j===k?'active5':c.served&(1<<j)?'served5':'')).join('')+'</div>'+
+   '<div class="needs5">'+wards.map((w,j)=>realmButton5(c,'request',i,j,icon(issueBook5[j][3])+'<small>'+issueBook5[j][7]+' '+(w.need?'○'.repeat(w.need):'✓')+'</small>',j===k?'active5':c.served&(1<<j)?'served5':'')).join('')+'</div>'+
    '<article><b>'+icon(pic)+title+'</b><p>'+story+'</p>'+
    '<small>'+structures[a][0]+' + '+structures[b][0]+' ≤ 6 tiles '+(close?'✓':'· need −2')+(aid?' · Legacy ✓':'')+(school?' · Scholar ✓':'')+'</small><small>'+(need?'Unlock · ':'✓ ')+service5[k]+'</small></article>'+
    (served?'<div class="dispatch5">Answered · Choose another request</div>':'<div class="pair5">'+command('rally',k,'Volunteer<small>+'+xp+' XP'+(need||c.support===8?'':' · +1 goodwill')+'</small>')+
-   command('fund',k,(full?name+' ✓':'Fund '+name+' '+goods42(good,n))+'<small>'+(full?'Max level':'+'+(xp+5)+' XP · '+c.wards[k]+'/3')+'</small>',full||s[good]<n,'hot5')+'</div>')+
+   command('fund',k,(full?name+' ✓':'Fund '+name+' '+goods42(good,n))+'<small>'+(full?'Max level':'+'+(xp+5)+' XP · '+c.wards[k]+'/3 · +'+Math.min(2,8-c.support)+' goodwill · Need '+Math.max(0,need-1))+'</small>',full||s[good]<n,'hot5')+'</div>')+
    '<small>Fund · need −1, goodwill +2. At 3 families, trade +1.</small>';
  }
  const tabs=courts5.map((q,n)=>realmButton5(c,'select',n,0,'<b style="color:'+q.hue+'">'+q.name+'</b><small>'+(c.peers[n].pact?'Ally':c.peers[n].trust<0?'War':'Trust '+c.peers[n].trust)+'</small>',n===i?'active5':'')).join('');
@@ -287,13 +287,13 @@ function realmBody5(s,c,i,mode,pick){
  const forecast=p.intel?'Scouts · '+walls5[p.stance]+' · '+p.intel+' turns':'Scout their formation';
  if(mode===2){
   const {next,strength,defend,tactics}=conflict5(s,c,i),cost=serviceCost5(s,c,0);
-  const site=next==null?'No outpost':lotName5(next);
-  return header+strip+stats+'<article><b>'+site+' · '+strength+' vs '+defend+'</b><p>'+forecast+'</p>'+
+  const site=next==null?'No outpost':lotName5(next),formation=Number.isInteger(pick)&&pick>=0&&pick<3?pick:0;
+  return header+strip+stats+'<article><b>'+site+' · '+strength+' vs '+(p.intel?defend:'?')+'</b><p>'+forecast+'</p>'+
    '<small>Bows beat pikes. Riders beat bows. Pikes beat riders.</small></article>'+
-   '<div class="courts5">'+walls5.map((v,k)=>command('deploy',k,v+'<small>'+(p.intel?(tactics[k]>=defend?'Win ':'Lose ')+tactics[k]:'?')+'</small>',next==null||p.pact||s.food<cost,p.intel&&tactics[k]>=defend?'hot5':'')).join('')+'</div>'+
-   '<small>Battle costs '+goods42('food',cost)+' · starts war · win the site and 6 supplies.</small>'+
+   '<div class="courts5">'+walls5.map((v,k)=>realmButton5(c,'preview',i,k,(formation===k?'✓ ':'')+v+'<small>'+(p.intel?(tactics[k]>=defend?'Win ':'Lose ')+tactics[k]:'?')+'</small>',formation===k?'active5':'')).join('')+'</div>'+
+   command('deploy',formation,'Start war · '+walls5[formation]+'<small>'+goods42('food',cost)+' + 1 order · Win site + 6 supplies</small>',next==null||p.pact||s.food<cost,'war15')+
    '<div class="pair5">'+route('select','Back',false)+(p.pact?command('break',0,'End alliance'):p.intel?
-    command('raid',0,'Raid · War<small>Spend intel · −'+Math.min(2,p.power-1)+' force</small>',p.power<=1):command('scout',0,icon('map')+'Spy'))+'</div>';
+    command('raid',0,'Raid · War<small>Spend intel · −'+Math.min(2,p.power-1)+' force</small>',p.power<=1):command('scout',0,icon('map')+'Spy · 1 order<small>Reveal formation</small>',false,'hot5'))+'</div>';
  }
  const q=exchange5(s,c,i),current=c.owner.filter(v=>v===3).length;
  const trade=q.blocked?'Truce first':!p.stock?'Stock empty':goods42(q.ask,q.need)+' → '+goods42(q.out,q.n);
@@ -301,11 +301,11 @@ function realmBody5(s,c,i,mode,pick){
  const offer=cession5(c,i),price=serviceCost5(s,c,7),masonry=serviceCost5(s,c,3);
  const fort=c.garrison.findIndex((v,k)=>v<3&&c.owner[k]===3);
  const braces=s.living6?.stores[0];
- return header+(life&&s.living6.event?'<div class="dispatch5">World · '+crisisBook6[s.living6.event.id][1]+'</div>':'')+councilMap5(c,i,s.living6)+strip+stats+
-  '<div class="pair5">'+command('trade',0,'Exchange<small>'+trade+'</small>',q.blocked||!p.stock||s[q.ask]<q.need,'hot5')+
-  (offer>=0?command('accord',offer,'Buy '+lotName5(offer)+'<small>'+goods42('gold',price)+'</small>',s.gold<price):command('envoy',0,p.pact?'Alliance ✓':p.trust>=2?'Ally':p.trust<0?'Truce':'Envoy',p.pact))+
-  command('scout',0,p.intel?walls5[p.stance]+' · '+p.intel:icon('map')+'Spy',!!p.intel)+
-  route('campaign',icon('sword')+'War table',false)+'</div>'+
+ return header+(life&&s.living6.event?'<div class="dispatch5">Crises · '+crisisBook6[s.living6.event.id][1]+'</div>':'')+councilMap5(c,i,s.living6)+strip+stats+
+  '<div class="pair5">'+command('trade',0,'Exchange · 1 order<small>'+trade+'</small>',q.blocked||!p.stock||s[q.ask]<q.need,'hot5')+
+  (offer>=0?command('accord',offer,'Buy '+lotName5(offer)+'<small>'+goods42('gold',price)+'</small>',s.gold<price):command('envoy',0,p.pact?'Alliance ✓':(p.trust>=2?'Ally':(p.trust<0?'Truce':'Envoy')+' · Trust '+p.trust+' → '+(p.trust+2))+'<small>1 order</small>',p.pact))+
+  command('scout',0,p.intel?walls5[p.stance]+' · '+p.intel:icon('map')+'Spy · 1 order',!!p.intel)+
+  route('campaign',icon('sword')+'War table ›',false)+'</div>'+
   '<small>'+(p.pact?'Allies · +1 force (max 2) and +1 goods':p.trust<0?'War · truce raises trust':'Trust 2 opens an alliance')+(q.signet?' · Signet ✓':'')+(q.merchant?' · Merchant ✓':'')+'</small>'+
   (urgent?'<small>'+urgent+'</small>':'')+
   (current?'<small>'+current+'/6 held · +'+current+' supplies per turn</small>':'')+
@@ -326,17 +326,18 @@ function courtInput5(a){
  if(!el)return true;
  const [,op,num,choice,nonce]=a.split(':'),i=+num,k=+choice;
  if(!Number.isInteger(i)||i<0||i>2||!/^[0-9]+$/.test(nonce))return true;
+ if(op==='deploy'&&!Array.from(el.querySelectorAll('.war15')).some(button=>button.dataset.do===a&&!button.disabled))return true;
  const marine=op.endsWith('7');
- const mode=marine?(['policy7','peace7','incite7'].includes(op)?5:['scroll7'].includes(op)?6:4):['rally','fund','homes','request'].includes(op)?1:op==='campaign'?2:['world','relief','decree','parley','dispatch','calm'].includes(op)?3:0;
+ const mode=marine?(['policy7','peace7','incite7'].includes(op)?5:['scroll7'].includes(op)?6:4):['rally','fund','homes','request'].includes(op)?1:(op==='campaign'||op==='preview')?2:['world','relief','decree','parley','dispatch','calm'].includes(op)?3:0;
  let msg='';
- if(!['select','campaign','homes','request','world','coast7','find7','policy7','scroll7'].includes(op)){
+ if(!['select','campaign','preview','homes','request','world','coast7','find7','policy7','scroll7'].includes(op)){
   msg=realmAction5(state,op,i,k,+nonce);
   if(!msg)return true;
   save();rebuild();screen();soundCue(marine?'charter7':'gear');
  }
- el.innerHTML=councilView5(state,i,mode,msg,op==='request'||marine&&!['coast7','chart7','mercy7','iron7'].includes(op)?k:null);
+ el.innerHTML=councilView5(state,i,mode,msg,op==='request'||op==='preview'||marine&&!['coast7','chart7','mercy7','iron7'].includes(op)?k:null);
  const scroller=modal.firstElementChild;
- const offset=el.getBoundingClientRect().top-scroller.querySelector('header').getBoundingClientRect().bottom;
+ const offset=(op==='preview'?el.querySelector('article')||el:el).getBoundingClientRect().top-scroller.querySelector('header').getBoundingClientRect().bottom;
  scroller.scrollTop+=offset-5;
  return true;
 }

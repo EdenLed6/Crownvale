@@ -17,6 +17,14 @@ const sorties14=[
 ];
 const ranks14=[['shield','Pikes','Riders'],['bow','Bows','Sappers'],['wolf','Horse','Archers']];
 const orders14=['012','102','021','120','201','210'];
+function coverReadout15(s,p){
+ const trim=p.t==='gate'?s.trim.filter(t=>t.t==='wall'||t.t==='gate').map(t=>t.x===p.x&&t.z===p.z?p:{...t,t:'wall'}):[];
+ const sample={town:[s.town[0],p],trim};
+ return ['North','East','South','West'].map(b=>{
+  const lane=guard14(sample,sorties14.findIndex(a=>a[1]===b)).line.indexOf(1);
+  return lane<0?'':b+' '+['left','center','right'][lane];
+ }).filter(Boolean).join(' · ');
+}
 function guard14(s,id){
  const k=s.town[0],turn=['North','East','South','West'].indexOf(sorties14[id][1]);
  const line=[0,0,0],forts=[[],[],[]],walls=new Set((s.trim||[]).filter(t=>['wall','gate'].includes(t.t)).map(t=>t.x+','+t.z));
@@ -95,12 +103,53 @@ function dispatch14(s,id,move,step){
  }
  return true;
 }
+function reserves15(s,i){
+ const flags=s.siege14?.flags||0;
+ return ((flags>>i)&1)+((flags>>(i+6))&1);
+}
 function siegeEntry14(s,i){
  if(!s.council13)return '';
  const v=s.siege14,r=v?.run,active=r&&!siegeState14(r).over;
- const n=active?r.id:i+((v?.wins&(1<<i))?6:0);
- return btn('siege14:open-'+n,glyph('shield')+(active?'Resume · ':'Defend · ')+sorties14[n][0],'lineEntry14')+
-  ((v?.flags&(65<<i))?'<small class="reserve14">'+glyph('shield')+'Raid cover · '+border13[i][0]+'</small>':'');
+ const n=active?r.id:i+((v?.wins&(1<<i))?6:0),k=n%6,blocks=reserves15(s,k);
+ return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Formation training · ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
+ (blocks?'<small class="reserve14">'+blocks+' raid block'+(blocks===1?'':'s')+(s.council13.owner[k]===3?' active':' stored until claimed')+'</small>':'');
+}
+function diagram15(s,id){
+ const {line,forts}=guard14(s,id),bearing=sorties14[id][1],keep=s.town[0],turn=['North','East','South','West'].indexOf(bearing);
+ const buildings=s.town.filter(t=>['tower','fortress'].includes(t.t)).concat((s.trim||[]).filter(t=>t.t==='gate'));
+ const pins=buildings.map(p=>{
+  const x=p.x-keep.x,z=p.z-keep.z,[u,v]=[[x,z],[z,-x],[-x,-z],[-z,x]][turn];
+  const sample={town:[keep,...(p.t==='gate'?[]:[p])],trim:(s.trim||[]).map(t=>t.t==='gate'&&t!==p?{...t,t:'wall'}:t)};
+  const active=guard14(sample,id).line.some(Boolean);
+  return '<g transform="translate('+(150+u*5)+' '+(87+v*5)+')" fill="'+(active?'#fff3ac':'#c68776')+'" stroke="#201831" stroke-width="1.5"><title>'+p.t+(active?' · Covered':v>=0?' · Behind the keep':' · Needs two walls')+'</title><path d="'+(p.t==='gate'?'M-7 6V-5H7V6H3V-1H-3V6Z':'M-5 6V-6H5V6ZM-7-6V-9H7V-6Z')+'"/></g>';
+ }).join('');
+ return '<svg class="plan15" viewBox="0 0 300 124" role="img" aria-label="'+bearing+' toward Highkeep"><path fill="#183731" d="M0 0H300V87H0Z"/><path fill="#32645d" stroke="#c49b5b" stroke-dasharray="3 3" d="M111 0L140 65V87H160V65L189 0Z"/><path fill="#ffc484" d="M45 10v10h-5l7 8 7-8h-5V10ZM148 10v10h-5l7 8 7-8h-5V10ZM251 10v10h-5l7 8 7-8h-5V10Z"/><path fill="#f4cf86" d="M142 93V77h4v5h3v-5h3v5h3v-5h4v16Z"/>'+pins+'<text x="150" y="114" text-anchor="middle" fill="#ffefc2" font-size="14">Highkeep</text></svg>'+
+ '<div class="wings14">'+line.map((n,k)=>'<span>'+['Left','Center','Right'][k]+'<b>'+(n?forts[k][0]+' +1':'No cover')+'</b></span>').join('')+'</div>';
+}
+function unit15(u){
+ return u==='2'?'<i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe2a1" stroke="#211929" d="M4 28l8-10-7 1-2-5 8-8V2l5 4 6 1 6 11v10z"/><circle cx="11" cy="11" r="1.6"/><path stroke="#db9e4e" stroke-width="2" d="M22 27L30 2"/></svg></i>':glyph(ranks14[u][0]);
+}
+function wave15(id,run,a,preview){
+ const {step,waves,hp,order,guard}=a,w=waves[step],next=waves[step+1],choice=preview??0;
+ const formation=formation14(order,choice),impact=clash14(w,formation,guard);
+ const blocked=impact.losses.some((n,i)=>n>impact.hit[i]);
+ const wall=Array.from({length:run.hp},(_,i)=>'<i class="'+(i>=hp?'gone':i>=hp-impact.damage?'risk':'')+'"></i>').join('');
+ const units=[...orders14[formation]].map((u,i)=>{
+  const hit=impact.hit[i],changed=orders14[order][i]!==u;
+  const mark=hit?'Wall -'+hit:impact.losses[i]?'Shield -1':w[i]==='.'?'Empty':'✓ Block';
+  return '<span class="'+(changed?'changed15 ':'')+(hit?'hit15':'')+'">'+unit15(u)+ranks14[u][1]+'<b>'+mark+'</b></span>';
+ }).join('');
+ const lanes=guard.map((n,i)=>'<span>'+(i+1)+' '+['Left','Center','Right'][i]+(n?' ◈ +1':'')+'</span>').join('');
+ const controls=[1,0,2].map(m=>{
+  const f=formation14(order,m),c=clash14(w,f,guard);
+  return '<button type="button" data-do="siege14:'+m+'-'+id+'-'+step+'" aria-pressed="'+(preview===m)+'" class="'+(c.damage?'hurt14':'safe14')+'">'+['Hold','1 ↔ 2','2 ↔ 3'][m]+'<b>'+(c.damage?'Wall -'+c.damage:c.losses.some(Boolean)?'Use cover':'No hit')+'</b></button>';
+ }).join('');
+ return '<div class="battle15" data-preview="'+(preview??'')+'"><div class="lane15"><div class="wave14">Wave '+(step+1)+' / '+waves.length+'<span class="wall15">Wall '+hp+'/'+run.hp+' '+wall+'</span></div>'+
+ (next?'<div class="lineNext14">Next wave</div><div class="wings14 later14">'+rankRow14(next)+'</div>':'')+
+ '<div class="lineNext14 now15">Attacking now</div><div class="wings14 threat14">'+rankRow14(w,true)+'</div><div class="floors15">'+lanes+'</div>'+
+ '<div class="wings14 force14">'+units+'</div></div><div class="resolveBox15"><small>'+(preview==null?'Preview a move · Formation stays':impact.damage>=hp?'Wall will fall':blocked?'Cover spent this wave':'Formation stays for next wave')+'</small>'+
+ '<div class="moves14">'+controls+'</div>'+cta('siege14:commit-'+id+'-'+step,'Resolve wave'+(preview==null?'':' · Wall '+Math.max(0,hp-impact.damage)),'green resolve15',preview==null)+
+ '<details><summary>Unit counters</summary><div class="lessons151">'+gestureDemo151('swap')+'</div><div class="rule14">'+ranks14.map(([,n,k])=>'<span>'+n+' › '+k+'</span>').join('')+'</div></details></div></div>';
 }
 // Heraldry remains readable without color or sound.
 function standard14(i){
@@ -113,56 +162,55 @@ function rankRow14(wave,live=false){
   return u<0?'<span>·</span>':'<span>'+(live?standard14(u):'')+ranks14[u][2]+(ch===ch.toUpperCase()?' ×2':'')+'</span>';
  }).join('');
 }
-function battlePage14(id){
+function battlePage14(id,preview=null){
  const v=state.siege14,run=v?.run,live=run&&!siegeState14(run).over;
  if(live)id=run.id;
  const current=run?.id===id?run:null;
  const [name,bearing,plan]=sorties14[id],place=border13[id%6][0];
- const prize=(id<6?35:70)+' XP · Block one raid on '+place;
+ const prize=(id<6?35:70)+' XP · +1 raid block for '+place+(state.council13.owner[id%6]===3?'':' when claimed');
  const act=(key,label,cls='')=>btn('siege14:'+key+'-'+id+'-'+(current?.moves.length||0),label,cls);
  let body='';
  if(!current){
   const {line,forts}=guard14(state,id);
   body='<p>'+place+' · '+bearing+' attack · '+plan.split(' ').length+' waves</p>'+
-   '<div class="wings14">'+line.map((n,k)=>'<span>'+['Left','Center','Right'][k]+'<b>'+(n?glyph('shield')+forts[k][0]:'Open')+'</b></span>').join('')+'</div>'+
-   '<p>Towers and linked gates facing '+bearing+' absorb one hit per lane.</p>'+
+   diagram15(state,id)+'<small>In front of Highkeep · Towers or gates between two walls · Max 1 shield per lane</small>'+
    '<small>'+(v?.wins&(1<<id)?'Replay · Practice only':'First win · '+prize)+'</small>'+act('start','Deploy','cta green');
  }else{
   const a=siegeState14(current),{step,waves,guard,order}=a;
   if(a.over){
    body='<h3>'+(a.won?'Line held':'Keep breached')+'</h3><p>'+place+' · '+step+' / '+waves.length+'</p>'+
-    '<small>'+(a.won?(v.flags&(65<<(id%6))?'Raid cover · '+place:'Victory recorded'):'Preview the next wave before swapping. No supplies lost.')+'</small>'+
-    (a.won&&id<6?btn('siege14:open-'+(id+6),'Second attack','cta green'):'')+
-    act('start',a.won?'Practice again':'Try again','cta');
+    '<small>'+(a.won?(v.flags&(65<<(id%6))?reserves15(state,id%6)+' raid block(s) · '+(state.council13.owner[id%6]===3?'Active':'Stored until claimed'):'Victory recorded'):lastHit15(current)+' · No supplies lost')+'</small>'+
+    (a.won&&id<6?btn('siege14:open-'+(id+6),'Hard defense · '+sorties14[id+6][2].split(' ').length+' waves','cta green'):'')+
+    act('start',a.won?'Practice · no rewards':'Try again','cta');
   }else{
-   const next=waves[step+1],wave=waves[step];
-   body='<div class="wave14"><b>'+bearing+' · '+(step+1)+' / '+waves.length+'</b><b>'+glyph('heart')+a.hp+' / '+current.hp+'</b></div>'+
-    (next?'<div class="lineNext14">Next</div><div class="wings14 later14">'+rankRow14(next)+'</div>':'<strong>Final wave</strong>')+
-    '<div class="wings14 threat14">'+rankRow14(wave,true)+'</div>'+
-    '<div class="wings14 force14">'+[...orders14[order]].map((u,i)=>'<span>'+glyph(ranks14[u][0])+ranks14[u][1]+'<b>'+(guard[i]?glyph('shield')+'+1':'')+'</b></span>').join('')+'</div>'+
-    '<small>Counter the wave · One swap per turn</small>'+
-    '<div class="moves14">'+[1,0,2].map(m=>{
-     const f=formation14(order,m),impact=clash14(wave,f,guard);
-     const hits=impact.losses.reduce((n,k)=>n+k,0);
-     return act(m,['Hold','Swap left','Swap right'][m]+'<b>'+(impact.damage?'−'+impact.damage+' HP':hits?'Use cover':'Safe')+'</b>',impact.damage?'hurt14':'safe14');
-    }).join('')+'</div>'+
-    '<div class="rule14">'+ranks14.map(([pic,n,k])=>'<span>'+glyph(pic)+n+' › '+k+'</span>').join('')+'</div>'+
-    '<details><summary>Leave battle</summary>'+act('withdraw','Withdraw · Lose this attempt','cta')+'</details>';
+   body=wave15(id,current,a,preview)+btn('goBack','Save and close','lineEntry14')+
+    '<details><summary>Leave battle</summary>'+act('withdraw','Abandon attempt','cta')+'</details>';
   }
  }
  if(id>=6&&(!current||siegeState14(current).over))body+=btn('siege14:open-'+(id-6),'Practice · '+sorties14[id-6][0],'lineEntry14');
- panel('City defense','shield','<div class="siege14"><h3>'+name+'</h3>'+body+'</div>',false);
+ panel('City defense','shield','<div class="siege14"><h3>'+place+' · '+name+'</h3>'+body+'</div>',false);
+}
+function lastHit15(run){
+ const prior=siegeState14({...run,moves:run.moves.slice(0,-1)});
+ const effect=clash14(prior.waves[prior.step],formation14(prior.order,+run.moves.at(-1)),prior.guard);
+ return effect.hit.map((n,i)=>n?['Left','Center','Right'][i]+' -'+n:'').filter(Boolean).join(' · ');
 }
 function siegeAction14(cmd){
  if(state.journey||!state.council13)return;
- const m=/^(open|start|withdraw|[012])-(\d{1,2})(?:-(\d))?$/.exec(cmd);
+ const m=/^(open|start|withdraw|commit|[012])-(\d{1,2})(?:-(\d))?$/.exec(cmd);
  if(!m)return;
  const id=+m[2],op=m[1];
  if(!sorties14[id]||id>=6&&!(state.siege14?.wins&(1<<(id-6))))return;
  if(op==='open')return battlePage14(id);
  if(!modal.querySelector('.siege14'))return;
+ const r=state.siege14?.run,preview=modal.querySelector('.battle15')?.dataset.preview;
+ if(op==='commit'||/^[012]$/.test(op)){
+  if(!r||r.id!==id||r.moves.length!==+m[3]||preview===undefined)return;
+  if(op!=='commit')return battlePage14(id,+op);
+  if(!/^[012]$/.test(preview))return;
+ }
  const before=state.xp;
- if(!dispatch14(state,id,/^\d$/.test(op)?+op:op,+m[3]))return;
+ if(!dispatch14(state,id,op==='commit'?+preview:op,+m[3]))return;
  save();
  if(state.xp>before){rebuild();screen();soundtrack.result('triumph')}
  else if(state.siege14.run&&siegeState14(state.siege14.run).over&&!siegeState14(state.siege14.run).won)soundtrack.result('lament');

@@ -4,7 +4,7 @@ function siteYield14(b){
  const [key,name,val]=buildingStats(t,best)[0],after=buildingStats(t,Math.max(best,Math.min(12,l+1)))[0][2];
  const unit=yields[t]?'/5m':name.includes(' / ')?'/ '+name.split(' / ')[1]:name;
  const amount=val+(val!==after?'→'+after:'');
- const info=yields[t]?'Max '+(3*l):name.includes(' / ')?name:'Permanent · '+name;
+ const info=yields[t]?'Max '+(typeof cap16==='function'?cap16(state,b):3*l):name.includes(' / ')?name:'Permanent · '+name;
  return '<small class="yield14" title="'+info+'">'+glyph(key)+amount+(yields[t]?'':' ')+unit+'</small>';
 }
 function layoutHall14(root){
@@ -32,6 +32,10 @@ function restoreHall14(root,memo){
 // Mirror the actual conditions at return. Looking at the exit must never award progress.
 function leaveField14(s,j){
  const keep=[],reset=[],v=s.works13,q=j.survey13;
+ const pact=j.pact172;
+ if(pact&&v?.pacts172?.[pact.i>>1]<0&&!j.road&&!j.deep6?.below&&j.hp>0){
+  (pact.done?keep:reset).push(pacts172[pact.i].name+(pact.done?' · Seal pact':' · Gold flag'));
+ }
  if(q&&v&&v.focus===q.id&&!j.road&&!j.deep6?.below&&!j.under43&&j.expanse!=null&&j.hp>0){
   const p=workSpec13(s,q.id);
   if(surveyed13(j,p))keep.push(p.title+' · Plan');

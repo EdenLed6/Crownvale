@@ -58,10 +58,12 @@ function attack(s,n){
   if(w===3||w===5){
    j.shot=.22;j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};
    if(Number.isInteger(charge))j.mark.charge189=charge;
+   if(n.beast?.reply190&&typeof autoArms179==='function'&&!autoArms179())j.mark.reply190=true;
    if(j.rooms)j.mark.from11={x:j.x,z:j.z};
    return dmg;
   }
   if(Number.isInteger(charge))usePath189(s,n,charge);
+  if(typeof counterPulse190==='function')dmg=counterPulse190(s,n,dmg);
  }
  return hitEnemy(s,n,dmg);
 }
@@ -82,6 +84,7 @@ function hitEnemy(s,n,dmg){
   if(j.trial9&&j.nodes[j.trial9.index]===n)delete j.trial9;
   n.done=true;n.wind=0;n.follow=false;n.chain=false;j.kills++;s.kills++;
   if(n.beast){
+   delete n.beast.pulse190;delete n.beast.reply190;
    if(s.hero&&typeof heroOnKill==='function')heroOnKill(s);
    loot(s,cost(0,0,0,(n.beast.boss>=0?4:1)*n.beast.tier),n.deadXP);
    if(typeof takeRelic42==='function')takeRelic42(s,n);
@@ -119,6 +122,10 @@ function combatCue(j){
   if(!n||threatened(j,foe)&&!threatened(j,n)||threatened(j,foe)===threatened(j,n)&&foe.wind<n.wind)n=foe;
  }
  if(!n)return '';
+ if(n.beast?.pulse190){
+  const answer=!threatened(j,n)?'Clear':j.immune>=n.wind||j.guard>=n.wind?'Safe':!(j.roll>0)&&n.wind<=dodgeWindow?'Dodge!':'Move';
+  return n.moveName+' · '+answer;
+ }
  const move=n.moveName||'Bite',hit=n.follow?' 2/2':n.chain?' 1/2':'';
  const prompt=!threatened(j,n)?'Clear':j.immune>=n.wind?'Safe':j.roll>=n.wind?'Move!':n.wind<=dodgeWindow?'Dodge!':Math.ceil(n.wind*10)/10+'s';
  return (n.wind>dodgeWindow&&prompt.endsWith('s')?move:move.split(' · ')[0])+hit+' · '+prompt;

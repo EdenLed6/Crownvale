@@ -36,14 +36,15 @@ function finishStyle9(s,j,fell){
  if(old===84)return '';
  const count=1+Number(v.last[w]!==key&&!!v.last[w])+Number(j.tier>=4);
  v.stars[w]=Math.min(84,old+count);v.last[w]=key;
- return '<p>'+icon(heroWeapons[w][1])+' '+heroWeapons[w][0]+' +'+(v.stars[w]-old)+(rank9(s,w)>n?' ★ Hero · Rank '+(n+1):'')+'</p>';
+ return '<p>'+icon(heroWeapons[w][1])+' '+heroWeapons[w][0]+' mastery +'+(v.stars[w]-old)+' marks'+(rank9(s,w)>n?' ★ Hero · Rank '+(n+1):'')+'</p>';
 }
 function stylePanel9(s){
  const w=heroWeapon(s),n=rank9(s,w),amount=s.shell9?.stars[w]||0,chosen=s.shell9?.choices[w];
- const kit=heroWeapons[w],title=styles9[w][chosen]?.[0]||'Training';
- return '<details class="style9"><summary>'+icon(kit[1])+kit[0]+' · '+title+'<b>'+(n===5?'★ 5':amount+'/'+ranks9[n+1])+'</b></summary>'+
- '<small>Win a fight and finish · +1 mark<br>Change region +1 · Risk 4+ +1</small><section>'+styles9[w].map(([name,,value,unit],i)=>
- '<button type="button" hidden data-style9="'+i+'" aria-pressed="'+(i===chosen)+'" '+(n?'':'disabled')+'><strong>'+(i===chosen?'✓ ':'')+name+'</strong><small>+'+Number((value*Math.max(1,n)).toFixed(2))+unit+'</small></button>').join('')+
+ const kit=heroWeapons[w],title=styles9[w][chosen]?.[0]||'Mastery';
+ const future=s.hero.bag.map(v=>heroCatalog[v.id]).filter(p=>p.weapon===w&&typeof regalia13!=='undefined'&&regalia13[p.id]);
+ return '<details class="style9"><summary>'+icon(kit[1])+kit[0]+' mastery'+(chosen>=0?' · '+title:'')+'<b>'+(n===5?'★ 5':amount+'/'+ranks9[n+1])+'</b></summary>'+
+ '<small>Win a fight, finish the trip · +1 mark<br>Change region +1 · Risk 4+ +1</small>'+future.map(p=>'<small>'+p.name+' · '+(amount>=goal13(p.id)?'✓ Awakened':amount+'/'+goal13(p.id)+' awaken')+'</small>').join('')+'<section>'+(n?styles9[w].map(([name,,value,unit],i)=>
+ '<button type="button" hidden data-style9="'+i+'" aria-pressed="'+(i===chosen)+'" '+(n?'':'disabled')+'><strong>'+(i===chosen?'✓ ':'')+name+'</strong><small>+'+Number((value*Math.max(1,n)).toFixed(2))+unit+'</small></button>').join(''):'<span class="mark15">'+[1,2,3].map(i=>amount>=i?'◆':'◇').join(' ')+'</span>')+
  '</section><small>'+(n?'Rank '+n+'/5 · Switch freely':'Choose at 3 marks')+'</small></details>';
 }
 const researchMemory9=new WeakMap();
@@ -56,7 +57,7 @@ function batches9(items,render){
   if(prev!==b||items[index-1]?.id[0]!=='r'){
    prev=b;blocks.push('<section class="packs9"><div>'+glyph(r.pic)+'<b>'+recipeBooks[b]+'</b><small>'+r.station+'</small></div>');
   }
-  const number=r.effect.split(' ')[0];
+  const number='×'+Object.values(r.output)[0];
   blocks.push(btn('catalog:pick-'+r.id,'<b>'+number+'</b><span>'+glyph(r.block?'lock':'rise')+'</span>','craftTile'+(r.block?'':' canMake'),r.name+' · '+r.effect+' · '+(r.block||'Ready')));
   if(items[index+1]?.id[0]!=='r'||studies[+items[index+1].id.slice(1)]?.branch!==b)blocks.push('</section>');
  }
@@ -64,7 +65,7 @@ function batches9(items,render){
 }
 function favor9(r){
  const on=!!state.shell9?.favorites.includes(r.id);
- return '<button type="button" data-fav9="'+r.id+'" aria-label="Favorite '+r.name+'" aria-pressed="'+on+'">'+(on?'★':'☆')+'</button>';
+ return '<button type="button" data-fav9="'+r.id+'" aria-label="Favorite '+r.name+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+'</button>';
 }
 function traceParents9(q){
  const ids=new Set();
@@ -84,7 +85,7 @@ function openResearch9(){
 }
 function shellSettings9(){
  const v=state.shell9;
- return '<section class="switches9"><button data-setting9="pulse" aria-pressed="'+(v?.pulse!==false)+'">Vibration <b>'+(v?.pulse===false?'Off':'On')+'</b></button><button data-setting9="scale">Controls <b>'+['Normal','Large','Compact'][v?.scale||0]+'</b></button><div class="preview9" aria-hidden="true"><span></span><small>Field preview</small><span class="hit9">'+icon('sword')+'</span></div></section>';
+ return '<section class="switches9"><button data-setting9="pulse" aria-pressed="'+(v?.pulse!==false)+'">Vibration <b>'+(v?.pulse===false?'Off':'On')+'</b></button><button data-setting9="scale">Controls <b>'+['Normal','Large','Compact'][v?.scale||0]+'</b></button>'+fieldSample151()+'</section>';
 }
 document.addEventListener('toggle',e=>{
  if(!e.target.matches?.('.style9'))return;

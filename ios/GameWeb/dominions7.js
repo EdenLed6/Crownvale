@@ -662,7 +662,7 @@ function seaConflict7(s,c,w,k){
  const btn=(op,land,caption,lock=false)=>realmButton5(c,op,0,land,caption,'hot5','',lock||!c.orders);
  const waiting=w.move===w.turn;
  const suffix=ready?'Vote':count+'/'+t.count;
- let h='<article class="storm7"><b>'+t.name+' · '+suffix+'</b>';
+ let h='<article class="storm7"><b>'+t.name+' · '+suffix+'</b><small>'+seaName7(dest??7)+' → '+seaName7(k)+' · Danger '+w.siege+'</small>';
  if(id===6&&!w.tide8)h+='<small>Finish this storm to unlock surveys and succession</small>';
  if(ready)h+='<small>'+(id<6?'Choose a lasting decree':w.tide8?basin8[cell8(w)]+' · '+(w.tide8.lanes[cell8(w)]?'Replace or keep the crossing':'Build a crossing'):'Resolve this storm')+'</small>';
  else{
@@ -680,8 +680,8 @@ function seaConflict7(s,c,w,k){
  }
  if(!candidates7(w).includes(k))return h+'<small>Choose a ◆ port on the map</small></article>';
  const cost=w.sigils?'1 seal':goods42(cargoGoods7[shore7[k][1]],reliefPrice7(s,w,k));
- return h+'<div class="pair5">'+btn('sail7',k,'Aid · '+cost+'<small>Escort · danger −1</small>',!w.sigils&&s[cargoGoods7[shore7[k][1]]]<reliefPrice7(s,w,k))+
-  btn('march7',k,'Force march<small>'+(w.tide8&&!seats7.includes(k)?'Burn port':'Road risk')+' · danger +1</small>')+'</div><small>Danger '+w.siege+'/4 · delays risk roads</small></article>';
+ return h+'<div class="pair5">'+btn('sail7',k,'Aid · 1 order + '+cost+'<small>Escort · danger −1</small>',!w.sigils&&s[cargoGoods7[shore7[k][1]]]<reliefPrice7(s,w,k))+
+  btn('march7',k,'Force march · 1 order<small>'+(w.tide8&&!seats7.includes(k)?'Burn port':'Road risk')+' · danger +1</small>')+'</div><small>Danger '+w.siege+'/4 · delays risk roads</small></article>';
 }
 function treatyPanel8(s,c,w,k){
  if(!w.tide8)return '';
@@ -717,11 +717,11 @@ function portPanel7(s,c,w,k){
 }
 function embassies7(s,c,w){
  const section=allies7.map(([a,b])=>{
-  const pair=treatyPair7(a,b),status=w.armistice[pair]?'Pact '+w.armistice[pair]:w.diplomacy[pair]>=2?'League':w.diplomacy[pair]<0?'War':'Truce';
+  const pair=treatyPair7(a,b),status=w.armistice[pair]?'Protected · '+w.armistice[pair]+' turns':w.diplomacy[pair]>=2?'League':w.diplomacy[pair]<0?'War':'Truce';
   const i=c.peers[a].intel?a:b,k=i===a?b:a;
   return '<article><div class="report5"><b>'+sails7[a]+' · '+sails7[b]+'</b><span>'+status+'</span></div><div class="pair5">'+
    realmButton5(c,'peace7',a,b,'Mediate · '+goods42('gold',5)+'<small>Shield '+(4+Number(w.legacy[3]===1))+' turns</small>','hot5','',!c.orders||!!w.armistice[pair]||s.gold<5)+
-   realmButton5(c,'incite7',i,k,'False flag<small>'+(c.peers[i].intel?'Spend intel · War':'Spy first')+'</small>','','',!c.orders||!!w.armistice[pair]||!c.peers[i].intel||w.diplomacy[pair]<0)+'</div></article>';
+   realmButton5(c,'incite7',i,k,'False flag<small>'+(c.peers[i].intel?'Spend intel · War':'Spy on '+sails7[i]+' or '+sails7[k])+'</small>','','',!c.orders||!!w.armistice[pair]||!c.peers[i].intel||w.diplomacy[pair]<0)+'</div></article>';
  }).join('');
  const goods=sails7.map((name,i)=>'<div class="report5"><b style="color:'+flag7(i)+'">'+name+'</b><span>'+
   cargoGoods7.map((k,n)=>goods42(k,w.bins[3*i+n])).join(' ')+'</span></div>').join('');
@@ -746,7 +746,7 @@ function seaCouncil7(s,c,i,mode,pick){
    w.tide8.lanes.map((kind,i)=>kind?'<div class="report5"><b class="'+(kind===1?'canal8':'fort8')+'">'+(w.tide8.survey&(1<<i)?'✓ ':'')+basin8[i]+'</b><small>'+cut8(i,kind).map(seaName7).join(' ↔ ')+'</small></div>':'').join('');
   body+=seaTales7.map((t,n)=>{
    const decision=w.legacy[n];
-   if(!decision)return '<div class="report5"><span>'+t.name+'</span><small>'+epochs5[n+2][0]+'</small></div>';
+   if(!decision)return '<div class="report5"><span>'+icon('map')+t.name+'</span><small>'+(n>w.legacy.length?'Finish '+seaTales7[n-1].name:!readyTale7(s,w)?epochs5[n+2][1]:w.path.length+'/'+t.count+' ports · then vote')+'</small></div>';
    const [title,benefit]=decision===1?t.peace:t.war;
    return '<article><b>'+title+'</b><p>'+t.lines[decision-1]+'</p><small>'+benefit+'</small></article>';
   }).join('');

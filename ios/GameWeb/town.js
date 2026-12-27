@@ -4,7 +4,7 @@ let townEditor=null;
 function editorView(){return {focus:{...focus},zoom,cityYaw,page:townEditor?.page,selected:townEditor?.selected??-1}}
 function townSnapshot(view=editorView()){
  const {town,trim,districts,targetPlan,wood,stone,food,gold,steel,xp}=state;
- return {view,data:{domain:{...state.domain},paths8:state.paths8&&JSON.parse(JSON.stringify(state.paths8)),town:town.map(b=>({...b})),trim:trim.map(p=>({...p})),districts:districts.slice(),targetPlan,wood,stone,food,gold,steel,xp}};
+ return {view,data:{jobs16:state.jobs16&&JSON.parse(JSON.stringify(state.jobs16)),domain:{...state.domain},paths8:state.paths8&&JSON.parse(JSON.stringify(state.paths8)),town:town.map(b=>({...b})),trim:trim.map(p=>({...p})),districts:districts.slice(),targetPlan,wood,stone,food,gold,steel,xp}};
 }
 function rememberBuild(before){
  townEditor.undo.push(before);
@@ -98,6 +98,7 @@ function workshopAction(op,arg,i){
    resetTool();
    const t=op==='move'?s.town[i]?.t:arg;
    if(!Object.hasOwn(structures,t)||t==='keep')break;
+   if(op==='move'&&s.jobs16&&jobsHere16(s,s.town[i])){toast('Upgrade in progress');break}
    if(op==='plan'&&(lockReason(s,t,0)||sumCount(s,t)>=planCap(t)||!canPay(s,price(t,0)))){
     e.offer=t;screen();break;
    }
@@ -110,19 +111,25 @@ function workshopAction(op,arg,i){
    if(!placement)break;
    const {x,z,t,index,turn}=placement;
    const before=townSnapshot(e.beforePlan);
+   if(index<0&&s.jobs16&&!s.jobs16.classic){
+    const job=queueJob16(s,{kind:'build',x,z,t,turn});
+    if(!job){toast(plot(s,x,z)||jobBlocked16(s));break}
+    rememberBuild(before);resetTool();e.page='build';focus={x,z};refresh();soundCue('gear');toast(titleJob16(job)+' · '+etaJob16(job)+' · Undo ↶');break;
+   }
    if(!construct(s,t,x,z,index)){toast('Cannot build here');break}
    const id=index<0?s.town.length-1:index;
    s.town[id].turn=turn;
    rememberBuild(before);resetTool();
    e.selected=styling=id;e.page='style';focus={x,z};
-   refresh();startConstruction(id);soundCue('gear');break;
+   refresh();startConstruction(id);soundCue('gear');toast(structures[t][0]+(index<0?' placed':' moved')+' · Undo ↶');break;
   }
   case 'annex':
+   e.parcel=arg;
    if(!apply(()=>annex(s,arg)))break;
-   focus={x:districts[arg][2],z:districts[arg][3]};zoom=.74;workshopPage('build');soundCue('gear');break;
+   focus={x:districts[arg][2],z:districts[arg][3]};zoom=.74;workshopPage('build');soundCue('gear');toast(districts[arg][0]+' · Land owned');break;
   case 'visit':
    if(districts[arg]){
-    focus={x:districts[arg][2],z:districts[arg][3]};zoom=.74;
+    e.parcel=arg;streetScene();screen();focus={x:districts[arg][2],z:districts[arg][3]};zoom=.74;
     updateCam();
    }break;
   case 'swatch':{
@@ -139,7 +146,8 @@ function workshopAction(op,arg,i){
   case 'removeYes':{
    const b=s.town[i];
    if(!b||i<=0||i!==e.selected||!e.remove||sumCount(s,b.t)<=1)break;
-   if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
+   if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
+   if(removalBlocked161(s,b)){toast('Reassign workers first');break}
    apply(()=>{
     if(s.targetPlan?.startsWith('b:')){
      const pin=Number(s.targetPlan.slice(2));
@@ -151,7 +159,7 @@ function workshopAction(op,arg,i){
   case 'draw':case 'brush':
    if(!brush)break;
    if(op==='draw')e.lineMode=lineMode=arg==='line';
-   else if(brushes.includes(arg)||arg==='erase')e.brush=brush=arg;
+   else if(brushes.includes(arg)||arg==='erase'){e.brush=brush=arg;if(arg==='gate'||arg==='flag')e.lineMode=lineMode=false}
    lineStart=null;streetScene();screen();break;
   default:return false;
  }
@@ -173,17 +181,21 @@ function snapPlot(p,index=-1){
  return {x,z};
 }
 function plotHint(x,z,issue){
+ if(issue==='Too close to a building'){
+  const stop=plotBlocker15(state,x,z,placement?.index);
+  if(stop)return 'Blocked by '+structures[stop.t][0]+' · Try a green dot';
+ }
  if(issue)return issue;
  const covered=state.trim.filter(p=>Math.abs(x-p.x)<1.5&&Math.abs(z-p.z)<1.5).length;
  const d=districtAt(x,z),area=d?districts[d]?.[0]:'Old Town';
- return covered?'Replaces '+covered+' street tile'+(covered===1?'':'s'):area+' · Tap a green spot';
+ return covered?'Replaces '+covered+' street tile'+(covered===1?'':'s'):'✓ '+area+' · Move or place';
 }
 function streetGrid(){
  if(gridLayer?.parent){gridLayer.removeFromParent();gridLayer.geometry.dispose()}
  gridLayer=null;
- if(!brush&&!placement&&townEditor?.page!=='districts')return;
+ if(!brush&&!placement&&townEditor?.page!=='districts'&&!townEditor?.parcel)return;
  const pos=[],colors=[],test={...state,trim:[]};
- const occupied=new Set((state.trim||[]).map(p=>p.x*100+p.z));
+ const occupied=new Map((state.trim||[]).map(p=>[p.x*100+p.z,p.t]));
  const mint=new T.Color(0x98ffcf),coral=new T.Color(0xff6354),amber=new T.Color(0xffbc54),water=new T.Color(0xb6eaff);
  const dot=(x,z,r,c,y=.137)=>{
   pos.push(x-r,y,z-r,x-r,y,z+r,x+r,y,z+r,x+r,y,z+r,x+r,y,z-r,x-r,y,z-r);
@@ -191,10 +203,13 @@ function streetGrid(){
  };
  const claimed=(x,z)=>{const d=districtAt(x,z);return !d||state.districts?.includes(d)};
  for(let x=-34;x<=34;x++)for(let z=-32;z<=33;z++){
+  if(townEditor?.parcel&&districtAt(x,z)===townEditor.parcel&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>districtAt(x+a,z+b)!==townEditor.parcel))
+   dot(x,z,.31,claimed(x,z)?mint:amber,.18);
   if(!claimed(x,z)){
    if(claimed(x-1,z)||claimed(x+1,z)||claimed(x,z-1)||claimed(x,z+1))dot(x,z,.19,amber);
    continue;
   }
+  if(occupied.has(x*100+z)&&['gate','flag'].includes(brush)&&(occupied.get(x*100+z)==='wall'||brush==='flag'&&occupied.get(x*100+z)==='gate'))dot(x,z,.32,mint,1.73);
   if(!placement&&!brush||brush==='erase'||brush&&occupied.has(x*100+z))continue;
   if(placement){
    const issue=plot(state,x,z,placement.index);
@@ -276,11 +291,15 @@ function streetScene(){
    arch.rotation.y=vertical?PI/2:0;arch.position.set(x,0,z);g.add(arch);
    cityGates.push({x,z,vertical,mesh:new T.Object3D()});
   }else streetPiece(g,x,z,t,join);
-  if(banner&&(t==='gate'||t==='wall'))wallBanner(g,x,z,t==='gate'?1.66:1.24);
+  if(banner&&(t==='gate'||t==='wall'))wallBanner(g,x,z,t==='gate'?2.35:1.92);
  }
  installGates();
  if(styling>=0&&townEditor?.page==='style'){
   const b=state.town[styling],r=b.t==='keep'?2.46:1.67;
+  for(const a of [-1,1]){
+   box3(g,0x8cf5c9,b.x+a*r,.18,b.z,.055,.12,2*r);
+   box3(g,0x8cf5c9,b.x,.18,b.z+a*r,2*r,.12,.055);
+  }
   for(const a of [-1,1])for(const c of [-1,1]){
    box3(g,0xffdc68,b.x+a*r,.2,b.z+c*(r-.31),.109,.18,.738);
    box3(g,0xffdc68,b.x+a*(r-.31),.2,b.z+c*r,.738,.18,.109);
@@ -345,7 +364,7 @@ function streetPiece(g,x,z,t,join){
 function streetHUD(){
  const actions=[...brushes,'erase'];
  const hint=lineMode?(lineStart?'Tap end':'Tap start'):brush==='erase'?'Tap to erase':brush==='bridge'?'Tap river':brush==='flag'?'Ground or wall':brush==='gate'?'Tap a wall':'Tap to place';
- return '<section class="brushes"><section class="drawTools">'+btn('draw:tile','Tile',lineMode?'':'using')+btn('draw:line','Line',lineMode?'using':'')+'<small>'+hint+'</small></section><div>'+
+ return '<section class="brushes"><section class="drawTools">'+btn('draw:tile','Tile',lineMode?'':'using')+btn('draw:line','Line',lineMode?'using':'')+'<small>'+hint+'</small><small class="links15">'+roadNetwork(state)+' linked · +'+(roadNetwork(state)*2)+' gold / saga win</small></section><div>'+
   actions.map(a=>btn('brush:'+a,(a==='erase'?icon('axe'):modelTile(a))+a,a===brush?'using':'' )).join('')+'</div></section>';
 }
 function streetKind(x,z){
@@ -359,13 +378,14 @@ function streetPath(a,b,first){
  }
  return path;
 }
-function tryStroke(path){
+function tryStroke(path,problem={}){
+ const fail=(x,z)=>{problem.x=x;problem.z=z;return null};
  const draft={...state,trim:state.trim.map(p=>({...p}))};
  let changed=false;
  for(const {x,z} of path){
   const t=streetKind(x,z);
   // A bridge runs bank to bank. A turn here would put the route through the rail.
-  if(t==='bridge'&&path.some(n=>n.x===x&&Math.abs(n.z-z)===1))return null;
+  if(t==='bridge'&&path.some(n=>n.x===x&&Math.abs(n.z-z)===1))return fail(x,z);
   const mark=draft.trim.find(p=>p.x===x&&p.z===z);
   if(t==='flag'&&mark&&['wall','gate'].includes(mark.t)){
    if(!mark.banner){mark.banner=true;changed=true}
@@ -377,7 +397,7 @@ function tryStroke(path){
    if(mark?.banner&&!['wall','gate'].includes(t))delete mark.banner;
    changed=true;continue;
   }
-  if(t!=='erase'&&!draft.trim.some(p=>p.x===x&&p.z===z&&p.t===t))return null;
+  if(t!=='erase'&&!draft.trim.some(p=>p.x===x&&p.z===z&&p.t===t))return fail(x,z);
  }
  if(brush==='road'&&lineMode&&path.length>1&&draft.trim.some(p=>p.t==='gate')){
   const lookup=new Map(draft.trim.map(p=>[p.x*100+p.z,p.t]));
@@ -385,7 +405,7 @@ function tryStroke(path){
    const {x,z}=path[i];
    if(lookup.get(x*100+z)!=='gate')continue;
    const vertical=verticalGate(x,z,lookup);
-   for(const n of [path[i-1],path[i+1]])if(n&&(vertical?n.z!==z:n.x!==x))return null;
+   for(const n of [path[i-1],path[i+1]])if(n&&(vertical?n.z!==z:n.x!==x))return fail(x,z);
   }
  }
  return changed?draft.trim:false;
@@ -400,13 +420,17 @@ function setStreet(p){
  }
  const route=first=>tryStroke(lineStart?streetPath(lineStart,end,first):[end]);
  const result=route('x')??(lineStart?route('z'):null);
- if(result===null)return toast(state.trim.length>=1200?'Tile limit reached':lineStart?'Blocked · Choose another end':brush==='bridge'?'Choose open water':'Choose a green spot');
+ if(result===null){previewStroke15(end);return toast(state.trim.length>=1200?'Tile limit reached':lineStart?'Blocked · Choose another end':brush==='bridge'?'Choose open water':'Choose a green spot')}
  lineStart=null;
  if(!result){streetScene();screen();return toast(brush==='erase'?'No tiles to erase':'Already placed')}
  const before=roadNetwork(state);
  rememberBuild(townSnapshot());
  state.trim=result;
  save();streetScene();screen();
+ if(brush==='gate'&&typeof coverReadout15==='function'){
+  const cover=coverReadout15(state,{...end,t:'gate'});
+  toast(cover?'Cover · '+cover:'Link walls on opposite sides');
+ }else if(lineMode)toast('Stroke placed · Undo ↶');
  const after=roadNetwork(state);
  if(after!==before)toast('Roads · '+before+' → '+after+' linked · +'+after*2+' gold / saga win');
 }
@@ -418,7 +442,7 @@ function townAction(op,arg,i){
  switch(op){
   case 'charters':council();break;
   case 'bell':if(raiseBell(s,i)){save();rebuild();screen();council();chapterCelebration(s.bells,true)}break;
-  case 'sealCity':if(sealCharter(s,i)){save();screen();council();toast('Charter sealed · +60 XP')}break;
+  case 'sealCity':if(sealCharter(s,i)){save();screen();council(false,i)}break;
   case 'policy':if(enact(s,i)){save();screen();works();toast(policies[i][0]+' · '+policies[i][2])}break;
   case 'steel':steelBoard();break;
   default:return false;
@@ -493,9 +517,9 @@ function planBenefits(t){
  let stats=buildingStats(t,1);
  if(t==='garden')stats=[['food',lvl(state,t)?'food / tonic · best only':'food / tonic','-1']];
  if(t==='forge')stats=[['fire',lvl(state,t)?'Gear level 1 · best only':'Unlock gear level 1','']];
- return '<span class="planBenefits">'+stats.map(([pic,label,n])=>{
+ return '<span class="planBenefits">'+(['tower','fortress'].includes(t)?'<span>'+glyph('shield')+'Guard · 7 tiles</span>':'')+stats.map(([pic,label,n])=>{
   const amount=n===''?'':String(n).startsWith('-')?n:'+'+n;
-  return '<span>'+glyph(pic)+amount+' '+label.replace(/^(health)$/i,'max HP').replace(' / saga',' / saga win').replace(' / win',' / dungeon')+'</span>';
+  return '<span>'+yieldMark15(label)+glyph(pic)+amount+' '+label.replace(/^(health)$/i,'max HP').replace(' / saga',' / saga win').replace(' / win',' / dungeon')+'</span>';
  }).join('')+'</span>';
 }
 function plansTray(){
@@ -503,11 +527,11 @@ function plansTray(){
  const groups={all:null,homes:'house manor tavern baths infirmary garden abbey',trade:'market harbor caravan treasury guild embassy court council',craft:'quarry mill farm forge mine carpenter tannery alchemist granary',defense:'tower barracks stable armory range siege fortress',lore:'academy archive cartographer lodge'};
  const tabs=Object.keys(groups).map(k=>btn('category:'+k,k==='craft'?'industry':k,e.filter===k?'active':'')).join('');
  const cards=buildingOrder.slice(1).filter(t=>!groups[e.filter]||groups[e.filter].split(' ').includes(t)).map(t=>{
-  const [name]=structures[t],cap=planCap(t),n=sumCount(s,t),lock=lockReason(s,t,0),done=n>=cap;
-  const tile='<span class="blueprint">'+modelTile(t)+'<b>'+n+'/'+cap+'</b></span>';
+  const [name]=structures[t],cap=planCap(t),n=sumCount(s,t),planned=s.jobs16?booked16(s,t):0,lock=lockReason(s,t,0),done=n+planned>=cap;
+  const tile='<span class="blueprint">'+modelTile(t)+'<b>Owned '+n+(planned?' +'+planned:'')+'/'+cap+'</b></span>';
   const service=typeof stationInfo==='object'?stationInfo[t]?.[1]:'';
-  const status=done?glyph('check')+'Built':lock?glyph('lock')+lock:prices(price(t,0),true);
-  return btn('plan:'+t,tile+'<span class="planHead"><strong>'+name+'</strong></span>'+(service?'<span class="benchService">'+service+'</span>':'')+planBenefits(t)+'<span class="planCost">'+status+'</span>','',name,done);
+  const status=done?glyph('check')+(planned?'Queued':'Built'):lock?glyph('lock')+lock:prices(price(t,0),true);
+  return btn('plan:'+t,tile+'<span class="planHead"><strong>'+(nextStep(s).op==='plan:'+t?glyph(structures[t][1]):'')+name+'</strong></span>'+(service?'<span class="benchService">'+service+'</span>':'')+planBenefits(t)+'<span class="planCost">'+status+'</span>','',name,done);
  });
  return '<div class="benchTabs">'+tabs+'</div><div class="plans">'+cards.join('')+'</div>';
 }
@@ -517,25 +541,25 @@ function districtTray(){
   const direction=['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(Math.atan2(z,x)*4/PI)+8)%8];
   const cost=owned?'Owned':locked?'Highkeep '+l:prices(c,true);
   return '<div class="parcel">'+btn('visit:'+d,'<b>'+direction+'</b>'+name,'surveyPlot')+'<span>'+cost+'</span>'+
-   btn((owned?'visit:':'annex:')+d,owned?'Focus':'Annex','plotPay','',!owned&&(locked||!canPay(state,c)))+'</div>';
+   btn((owned?'visit:':'annex:')+d,owned?'Focus':'Buy land','plotPay','',!owned&&(locked||!canPay(state,c)))+'</div>';
  }).join('')+'</div>';
 }
 function designTray(){
- const e=townEditor,i=e.selected,b=state.town[i],name=structures[b.t][0],paint=['Oak','Juniper','Crimson','Iris'][b.paint||0];
- if(e.remove)return '<div class="benchTitle">Remove '+name+'? No refund</div><div class="benchRow">'+btn('removeNo','Keep')+btn('removeYes:'+i,'Remove','danger')+'</div>';
- const shades='<div class="benchRow swatches">'+['Original','Juniper','Crimson','Iris'].map((word,k)=>btn('swatch:'+k,'<span class="paintShade p'+k+'"></span>',k===(b.paint||0)?'active':'',word)).join('')+'</div>';
+ const e=townEditor,i=e.selected,b=state.town[i],name=structures[b.t][0],paint=['Oak','Juniper','Crimson','Iris'][b.paint||0],copy=sumCount(state,b.t)>1?' '+state.town.slice(0,i+1).filter(q=>q.t===b.t).length:'';
+ if(e.remove)return '<div class="benchTitle">Remove '+name+copy+'? No refund</div>'+loss15(i)+'<div class="benchRow">'+btn('removeNo','Keep')+btn('removeYes:'+i,'Remove','danger')+'</div>';
+ const shades='<div class="benchRow swatches">'+['Oak','Juniper','Crimson','Iris'].map((word,k)=>btn('swatch:'+k,'<span class="paintShade p'+k+'"></span>'+word,k===(b.paint||0)?'active':'',word)).join('')+'</div>';
  return '<div class="benchRow chooser">' +btn('design:'+((i+state.town.length-1)%state.town.length),'‹','','Previous site')+
- '<strong>'+name+' · '+b.l+'<small>Tap a roof</small></strong>'+btn('design:'+((i+1)%state.town.length),'›','','Next site')+
- '</div>'+shades+'<div class="benchRow adjust">'+btn('dye:'+i,'<span class="paintShade p'+(b.paint||0)+'"></span>'+paint,'','Color')+
+ '<strong>'+name+copy+' · Lv '+b.l+'<small>Tap a roof</small></strong>'+btn('design:'+((i+1)%state.town.length),'›','','Next site')+
+ '</div>'+shades+'<div class="benchRow adjust">'+btn('dye:'+i,'<span class="paintShade p'+(b.paint||0)+'"></span>Cycle','','Color')+
  btn('turn:'+i,'<b>↻</b>Rotate')+btn('move:'+i,glyph('move')+'Move','','',i===0)+
- btn('removeAsk:'+i,icon('axe')+'Remove','','',!i||sumCount(state,b.t)<=1)+'</div>';
+ btn('removeAsk:'+i,icon('axe')+(sumCount(state,b.t)<=1?'Last '+name:'Remove'),'','',!i||sumCount(state,b.t)<=1)+'</div>';
 }
 function workshopTray(){
  const e=townEditor;
- if(placement)return '<div class="benchTitle">'+structures[placement.t][0]+'<small id="valid"></small></div><div class="benchRow">'+btn('cancel','Cancel')+btn('rotatePlan','↻ Rotate')+btn('put',placement.index>=0?'Move':'Build','active')+'</div>';
+ if(placement)return '<div class="benchTitle">'+structures[placement.t][0]+(placement.index<0&&state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,placement.t,1):'')+'<small id="valid"></small></div><div class="benchRow">'+btn('cancel',placement.index>=0?'Cancel move':'Cancel')+btn('rotatePlan','↻ Rotate')+btn('put',placement.index>=0?'Move':'Place'+prices(price(placement.t,0),true),'active')+'</div>';
  if(e.offer){
   const t=e.offer,missing=shortages(price(t,0));
-  return '<div class="offer">'+modelTile(t)+'<div><strong>'+structures[t][0]+'</strong>'+planBenefits(t)+'<small>'+ (lockReason(state,t,0)||'Need '+missing)+'</small></div>'+btn('cancel','Back')+'</div>';
+  return '<div class="offer">'+modelTile(t)+'<div><strong>'+structures[t][0]+'</strong>'+planBenefits(t)+prices(price(t,0),true)+'<small>'+ (lockReason(state,t,0)||'Need '+missing)+'</small></div>'+btn('cancel','Back')+'</div>';
  }
  return e.page==='build'?plansTray():e.page==='districts'?districtTray():e.page==='streets'?streetHUD():designTray();
 }
@@ -543,12 +567,12 @@ function drawWorkshop(){
  const e=townEditor,streets=e.page==='streets';
  const tabs=[['build','build','Plans'],['design','style','Edit'],['streets','stone','Streets'],['districts','map','Expand']];
  const nav=tabs.map(([op,g,label])=>btn(op,glyph(g)+label,(op==='design'?'style':op)===e.page?'active':'')).join('');
- const head='<div class="benchTop frame">' +btn('cancelStreets','×','exitBench','Discard changes')+btn('undoMark','↶','','Undo',!placement&&!lineStart&&!e.undo.length)+
-  btn('redoMark','↷','','Redo',!!placement||!!lineStart||!e.redo.length)+btn('cameraHome',centerIcon,'resetCity','Reset city view')+'<small>'+(streets?state.trim.length+'/1200':state.town.length+' sites')+'</small>'+
-  btn(streets?'finishStreets':'doneBuild','Done','active','',!!placement||!!lineStart)+'</div>';
+ const head='<div class="benchTop frame">' +btn('cancelStreets',e.undo.length?'× '+e.undo.length:'×','exitBench','Discard '+e.undo.length+' edits')+btn('undoMark','↶','','Undo',!placement&&!lineStart&&!e.undo.length)+
+  btn('redoMark','↷','','Redo',!!placement||!!lineStart||!e.redo.length)+btn('cameraHome',centerIcon,'resetCity','Reset city view')+'<small>'+(streets?state.trim.length+' tiles':state.town.length+' sites')+'</small>'+
+  btn(streets?'finishStreets':'doneBuild',placement?'Place first':lineStart?'End line':'Save city','active','',!!placement||!!lineStart)+'</div>';
  const totals=[...goods,'steel'].map(k=>'<span aria-label="'+state[k]+' '+k+'">'+icon(k)+short(state[k])+'</span>').join('');
  hud.innerHTML='<section class="workshop">'+head+'<div class="benchStock">'+totals+'</div>'+
-  '<section class="frame benchDrawer"><div class="benchMenu">'+nav+'</div>'+workshopTray()+'</section></section>';
+  '<section class="frame benchDrawer"><div class="benchMenu">'+nav+'</div>'+(e.parcel&&districts[e.parcel]&&['build','districts'].includes(e.page)&&!placement?'<div class="land15">'+(state.districts.includes(e.parcel)?'✓ ':glyph('lock'))+districts[e.parcel][0]+'</div>':'')+workshopTray()+'</section></section>';
  const rail=hud.querySelector('.plans');
  if(rail){
   const id=e.page+e.filter;
@@ -576,21 +600,21 @@ function belfry(s){
  if(!s.saga?.books[0].city.length&&!s.saga?.books[0].story)return '';
  const r=s.bells||0,p=bellPlan(s,r);
  const bonuses=['+0.75 field sight','+1 stamina / s','+5% crossing heal','+10 tonic HP'];
- const heading='<h3>Highkeep bells · '+r+'/12</h3>'+meter(r,12);
+ const heading='<h3>'+icon('crown')+'Highkeep bells · '+r+'/12</h3>'+meter(r,12);
  const raised=r?'<details class="fold"><summary>Permanent bonuses</summary>'+bonuses.map((v,i)=>bellRank(s,i)?'<div class="tierLine">'+v+'<b>×'+bellRank(s,i)+'</b></div>':'').join('')+'</details>':'';
  if(!p)return heading+'<div class="benefit">'+icon('crown')+'All twelve provinces answer Highkeep.</div>'+raised;
  return heading+row('bell:'+r,['map','fire','heart','potion'][r%4],sagaBooks[r].name+' · '+bonuses[r%4],p.lock||'Raise bell · '+p.gold+' gold',!!p.lock||s.gold<p.gold)+raised;
 }
-function council(expandTrade=false){
+function council(expandTrade=false,receipt=-1){
  const s=state,count=s.charters?.length||0;
  const entries=charterRows.map(([name,task,op,pic,target,read],i)=>{
   const claimed=s.charters?.includes(i),done=charterDone(s,i);
   const active=(op==='trials'&&s.chapter<10)||(op==='legend'&&s.chapter<2);
   const tag=claimed?'Sealed':done?'Claim · 60 XP':Math.min(target,read(s))+'/'+target;
   const link='sealCity:'+i;
-  return {order:claimed?3:done?0:active?2:1,html:row(link,pic,name+' · '+tag,task,claimed||!done)};
+  return {order:claimed?3:done?0:active?2:1,html:row(link,op==='quest'?'quest':pic,name+' · '+tag,task,claimed||!done)};
  }).sort((a,b)=>a.order-b.order);
  stationView('keep','service','<div class="rank">'+era(s)+' · '+count+' / 20 sealed</div>'+meter(count,20)+
  (count===20?'<h3>The free crown</h3><p>The first four districts have sworn to keep the ferry and the gates open. Every bell in the valley answers.</p>':'')+
- (typeof cargoHouse42==='function'?cargoHouse42(s,expandTrade):'')+belfry(s)+'<h3>City projects</h3>'+entries.map(e=>e.html).join(''));
+ (receipt>=0?'<div class="receipt" role="status">'+glyph('check')+charterRows[receipt][0]+' · +60 XP</div>':'')+(typeof cargoHouse42==='function'?cargoHouse42(s,expandTrade):'')+belfry(s)+'<h3>City projects · '+entries.filter(e=>e.order===0).length+' ready</h3>'+entries.map(e=>e.html).join(''));
 }

@@ -1,0 +1,40 @@
+#modal .offer190,#modal .note190,#modal .march190,#modal .report190{
+ display:block;margin:7px 0;font:700 14px/1.28 Nunito,system-ui;color:#ffe9bd;
+ background:linear-gradient(145deg,#292c45,#192f36);border:1px solid #d3a552;border-radius:11px;overflow:hidden
+}
+#modal .note190[hidden]{display:none}
+#modal .offer190 summary,#modal .note190 summary{
+ min-height:46px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 10px;
+ color:#fff0d1;font-weight:850;list-style:none;box-sizing:border-box
+}
+#modal .offer190 summary::after,#modal .note190 summary::after{content:'+';margin-left:auto;color:#f0cf84}
+#modal .offer190[open] summary::after,#modal .note190[open] summary::after{content:'−'}
+#modal .offer190 section,#modal .march190,#modal .report190{display:grid;gap:6px;padding:9px}
+#modal .offer190 section{border-top:1px solid #ffffff39}
+#modal .note190 p,#modal .offer190 p{font:650 14px/1.3 Nunito,system-ui;margin:0;color:#ffefcd;padding:0}
+#modal .note190 p{padding:4px 10px 9px}
+#modal .offer190 small,#modal .report190 small,#modal .march190 small{display:block;font:670 13px/1.3 Nunito,system-ui;color:#c6ddde}
+#modal .offer190 b,#modal .march190 b,#modal .report190 b{font-size:14px;color:#ffe39c}
+#modal .offer190 .risk190{color:#ffb095}
+#modal .offer190 .pledge190{display:block;width:100%;min-height:46px;padding:6px 0;border:1px solid #ecc477;background:#15524e;color:#fff4d5;font-weight:850}
+#modal .seals190{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#modal .seals190>span{display:grid;align-content:start;justify-items:center;text-align:center;border:1px solid #ffffff40;border-radius:9px;padding:6px 4px;color:#e8ceae;font-size:12px}
+#modal .seals190>span.here190{background:#17413d;color:#eafff7;border-color:var(--ink)}
+#modal .seals190 strong{font-size:14px}
+#modal .offer190 i,#modal .march190 i,#modal .flag190 i,#modal .report190 i{display:inline-block;height:21px;width:21px;vertical-align:middle;margin-right:5px}
+#modal .flag190{padding:5px 8px;background:#12252e;color:var(--ink);border-left:3px solid currentColor;margin:5px 0;font-size:13px}
+#modal .dials190{display:grid;gap:5px;grid-template-columns:repeat(3,1fr);text-align:center}
+#modal .dials190 b{grid-column:1/-1;font-size:21px;word-spacing:6px}
+#modal .dials190 button{font-size:23px;min-height:46px}
+#modal .cvChart .cvPin[data-owner190] .cvRibbon{border-bottom:3px solid var(--ink)}
+#modal .cvChart .cvPin.pledged190 .cvRibbon{outline:2px solid #fff9a9;outline-offset:1px}
+
+#modal .cvChart .cvPin .cvRibbon .owner190{
+ pointer-events:none;position:absolute;top:-10px;left:3px;display:grid;place-content:center;
+ width:13px;height:17px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+ color:#111f27;background:var(--ink);text-shadow:none;font:900 13px/1 Nunito;padding-bottom:3px
+}
+#modal .dials190 button{background:#183b43;border:1px solid #dbbb7b;border-radius:9px;color:#ffe6a4}
+#modal .dials190 button:active{background:#215c66}
+#modal .offer190 section{gap:5px}
+#modal .offer190 section small:empty,#modal .march190 small:empty{display:none}

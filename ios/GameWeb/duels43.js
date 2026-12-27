@@ -69,7 +69,16 @@ function onStar43(j,n){
 function tapStar43(j,x,y){
  if(j.hp<=0||j.road)return false;
  for(const {n,ring} of actors){
-  if(n.beast?.form43===undefined||!n.wind||n.done||!ring?.visible||!ring.userData.star43?.visible||!j.nodes.includes(n))continue;
+  if(!n.wind||n.done||!ring?.visible||!j.nodes.includes(n))continue;
+  if(ring.userData.ward174?.visible){
+   const spot=wardStep174(j,n);
+   if(!spot)continue;
+   const pt=ring.userData.ward174.getWorldPosition(new T.Vector3()).project(cam),rect=canvas.getBoundingClientRect();
+   if(Math.hypot(rect.left+(1+pt.x)*rect.width/2-x,rect.top+(1-pt.y)*rect.height/2-y)<=26){
+    goal={...spot};return true;
+   }
+  }
+  if(n.beast?.form43===undefined||!ring.userData.star43?.visible)continue;
   const [,,a,d]=duels43[n.beast.form43],point=ring.localToWorld(new T.Vector3(a,-d,.022));
   const screen=point.clone().project(cam),bounds=canvas.getBoundingClientRect();
   const dx=bounds.left+(1+screen.x)*bounds.width/2-x,dy=bounds.top+(1-screen.y)*bounds.height/2-y;

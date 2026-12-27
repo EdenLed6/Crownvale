@@ -1,0 +1,2 @@
+Installed 3 packages in 22ms
+PASS Swift grammar, Xcode project graph, scheme, file references, plists

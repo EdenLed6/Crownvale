@@ -455,7 +455,9 @@ function heroAdvance(s,dt){
     if(j.mark.slow)n.slow=2.5;
     if(j.mark.charge189!==undefined&&typeof usePath189==='function'&&(!j.wild||inSight(j,n)))usePath189(s,n,j.mark.charge189);
     delete j.mark.charge189;
-    const dealt=hitEnemy(s,n,j.mark.damage);
+    const dmg=j.mark.reply190&&typeof counterPulse190==='function'?counterPulse190(s,n,j.mark.damage):j.mark.damage;
+    delete j.mark.reply190;
+    const dealt=hitEnemy(s,n,dmg);
     if(typeof pop==='function'){
      pop(n,'-'+dealt);
      if(n.done){save();if(n.role!=='lord'||!j.cleared)toast(typeof bossName41==='function'&&bossName41(j,n)?bossName41(j,n)+' defeated'+bossReceipt41(j,n):n.heroName||'Enemy defeated')}

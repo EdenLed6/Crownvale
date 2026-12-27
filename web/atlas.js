@@ -147,7 +147,7 @@ function atlasPreview(key){
  const shown=a.rows175?.find(g=>g.key===a.focus175);
  const leadWolf=paired&&(shown?.key==='pale'||data.tracked[0].key==='pale'&&!shown?.areas.includes('zone:0'));
  const wolfCard=paired?wolfChoice17(state,data.tracked[0].key==='pale',!data.tracked.some(q=>q.key==='pale')):'';
- const questList=tripQuests161(state,key,destination,data,bookmarked||alongside)+(typeof talePreview189==='function'?talePreview189(state,key):'');
+ const questList=tripQuests161(state,key,destination,data,bookmarked||alongside)+(typeof talePreview189==='function'?talePreview189(state,key):'')+(typeof citizenPreview190==='function'?citizenPreview190(state,key):'');
  const departure=paired?'':cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':'Prepare trip')+' · '+t.seconds+'s');
  const wolf=paired?cta('wolf11',icon('wolf')+'Pale King',leadWolf?'primary':'alt17'):'';
  const pack=paired?cta(key,icon('brassKey')+'Pack Leader',leadWolf?'alt17':'primary'):'';
@@ -166,6 +166,7 @@ function atlasPreview(key){
  const open=same&&prior.querySelector('.atlasExtra91')?.open;
  prior?.remove();
  parent.insertAdjacentHTML('beforeend','<section class="worldSheet frame" data-destination="'+key+'">'+body+'</section>');
+ if(typeof itinerary190==='function')itinerary190(parent,g,destination);
  if(surface&&typeof departChoice189==='function')departChoice189(parent,charterOpen);
  if(!land)parent.querySelector('.atlasFacts.pay11').insertAdjacentHTML('afterend',lootPreview161(state,destination));
  const extras=parent.querySelector('.atlasExtra91');
