@@ -1,0 +1,105 @@
+
+BEGIN mobile 2026-12-27T10:21:08.815Z
+PASS offline service worker and 3D
+chapter 1 4.2s elapsed 4.2s chapter {"chapter":1,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":0,"loot":0,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":37,"stone":30,"food":28,"gold":19,"steel":0,"keepsakes":0,"hunts":0,"clears":0}
+PASS hunt restored
+chapter 2 22.8s elapsed 18.7s chapter {"chapter":2,"keep":1,"buildings":6,"upgrades":0,"sword":0,"mail":0,"discoveries":0,"insight":1,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":54,"stone":48,"food":37,"gold":31,"steel":1,"keepsakes":0,"hunts":0,"clears":1}
+PASS seven-room Briarwood convoy 1 55.5s {"chapter":2,"keep":1,"buildings":7,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":4,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":54,"stone":45,"food":61,"gold":28,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 3 56.0s elapsed 33.2s chapter {"chapter":3,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":4,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":27,"stone":30,"food":54,"gold":24,"steel":2,"keepsakes":0,"hunts":0,"clears":2}
+chapter 4 64.9s elapsed 8.8s chapter {"chapter":4,"keep":1,"buildings":8,"upgrades":0,"sword":1,"mail":0,"discoveries":0,"insight":5,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":49,"stone":53,"food":60,"gold":40,"steel":4,"keepsakes":0,"hunts":0,"clears":3}
+PASS wood 79.1s
+PASS coast 97.3s
+PASS pale hunt 1 109.7s
+chapter 5 110.4s elapsed 45.5s chapter {"chapter":5,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":8,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":14,"stone":12,"food":57,"gold":40,"steel":0,"keepsakes":2,"hunts":1,"clears":4}
+chapter 6 119.9s elapsed 9.5s chapter {"chapter":6,"keep":2,"buildings":9,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":10,"loot":1,"rankFive":0,"mastered":0,"charters":0,"stars":0,"wood":39,"stone":38,"food":65,"gold":58,"steel":3,"keepsakes":2,"hunts":1,"clears":5}
+PASS seven-room Briarwood convoy 2 151.5s {"chapter":6,"keep":2,"buildings":10,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":11,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":68,"stone":52,"food":87,"gold":57,"steel":3,"keepsakes":2,"hunts":1,"clears":6}
+chapter 7 151.9s elapsed 32.0s chapter {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":11,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":39,"stone":31,"food":58,"gold":49,"steel":2,"keepsakes":2,"hunts":1,"clears":6}
+PASS seven-room Briarwood convoy 3 182.9s {"chapter":7,"keep":2,"buildings":11,"upgrades":1,"sword":1,"mail":0,"discoveries":0,"insight":12,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":96,"stone":77,"food":90,"gold":68,"steel":3,"keepsakes":2,"hunts":1,"clears":7}
+chapter 8 183.8s elapsed 32.0s chapter {"chapter":8,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":12,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":6,"stone":12,"food":90,"gold":5,"steel":1,"keepsakes":2,"hunts":1,"clears":7}
+chapter 9 199.1s elapsed 15.3s chapter {"chapter":9,"keep":2,"buildings":11,"upgrades":2,"sword":2,"mail":0,"discoveries":0,"insight":13,"loot":1,"rankFive":0,"mastered":0,"charters":1,"stars":0,"wood":37,"stone":43,"food":101,"gold":28,"steel":5,"keepsakes":2,"hunts":1,"clears":8}
+PASS dunes 222.6s
+PASS pale hunt 2 235.4s
+PASS pale hunt 3 246.7s
+chapter 10 247.8s elapsed 48.7s chapter {"chapter":10,"keep":3,"buildings":11,"upgrades":3,"sword":2,"mail":0,"discoveries":0,"insight":17,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":16,"stone":12,"food":79,"gold":21,"steel":0,"keepsakes":3,"hunts":3,"clears":10}
+PASS seven-room Briarwood convoy 4 277.5s {"chapter":10,"keep":3,"buildings":12,"upgrades":3,"sword":2,"mail":0,"discoveries":0,"insight":19,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":64,"stone":55,"food":105,"gold":20,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+First session 278.1s {"chapter":10,"keep":3,"buildings":12,"upgrades":3,"sword":2,"mail":0,"discoveries":1,"insight":18,"loot":1,"rankFive":0,"mastered":0,"charters":3,"stars":0,"wood":64,"stone":55,"food":105,"gold":17,"steel":1,"keepsakes":3,"hunts":3,"clears":11}
+PASS full campaign through mobile controls offline, victory persisted 278.4s 28 dodge taps
+
+PASS mobile 2026-12-27T10:25:48.310Z
+
+BEGIN story11 2026-12-27T10:25:48.312Z
+PASS 300 investigation routes, five mechanics, two lasting verdicts, save safety, malformed data and duplicate protection
+
+PASS story11 2026-12-27T10:25:58.021Z
+
+BEGIN watch13 2026-12-27T10:25:58.022Z
+Watches [unique region/duty/rule, regions, goals, rules, pairs, adjacent same land, longest duty run] {
+  rows: [
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      349, 20, 6, 5,
+       30,  0, 2
+    ]
+  ],
+  checks: 365
+}
+PASS 365 simulated returns, save gates, field rules, touch selection
+
+PASS watch13 2026-12-27T10:26:05.680Z
+
+BEGIN foes14 2026-12-27T10:26:05.681Z
+Regional foes {
+  models: 1000,
+  casts: 4500,
+  openings: 3600,
+  rays: 13500,
+  restores: 20,
+  revisits: 340
+}
+
+PASS foes14 2026-12-27T10:26:10.507Z
+
+BEGIN bench14 2026-12-27T10:26:10.508Z
+PASS missing workshop and study, multi-term search, research to craft touch purchase, 24 matched recipes, 96 mobile recipe layouts
+
+PASS bench14 2026-12-27T10:26:15.852Z
+
+BEGIN city15 2026-12-27T10:26:15.853Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2026-12-27T10:26:19.825Z
+
+BEGIN city151 2026-12-27T10:26:19.826Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-27T10:26:24.896Z
+
+BEGIN atlas175 2026-12-27T10:26:24.897Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T10:26:30.905Z
+
+BEGIN render17 2026-12-27T10:26:30.905Z
+{"vertices":391152,"layers":128,"entry":{"calls":1,"hidden":0,"actors":16},"nearby":{"calls":2,"hidden":0,"actors":16}}
+Pickup, dodge, elite and common warning gains [ 0.19, 6.9, 0.3648, 3.312 ]
+PASS baked geometry parity and hidden, revealed, defeated actor transitions
+
+PASS render17 2026-12-27T10:26:34.995Z
+
+BEGIN perf174 2026-12-27T10:26:34.996Z
+{"pan":{"tris":56419,"calls":46},"town":56016,"pairs":8,"idle":5027,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T10:26:39.348Z
+
+BEGIN field151 2026-12-27T10:26:39.349Z
+PASS objective focus, map independence, touch overlap, drag reversal, pinch, three live rescue posts and unpaid bonus
+
+PASS field151 2026-12-27T10:26:44.326Z

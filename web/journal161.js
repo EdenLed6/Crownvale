@@ -118,7 +118,7 @@ function arrangeFocus17(root,g){
  label.innerHTML=icon(g.pic)+'<span>Primary · '+category161(g)+'</span>';
  note.prepend(label);
  const route=note.querySelector(':scope > span');
- if(g.key==='pale')route.textContent='World › Tales › Pale King';
+ if(g.key==='pale')route.textContent='Briarwood · Tales › Pale King';
  note.querySelector('b').textContent=g.title+' · '+progress17(g);
  if(g.order){
   if(!g.price)route.textContent=g.where+' · One trip';

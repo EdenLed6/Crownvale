@@ -95,8 +95,8 @@ function specialTrip11(s,filter){
  if(g.tool)return '<div class="special11">'+escapeVale(g.title)+'<small>'+escapeVale(g.where)+' · '+escapeVale(g.progress)+'</small></div>';
  return '';
 }
-function wolfChoice17(s,primary){
- const mark=primary?'◆ Tracked':'◇ Also tracked';
+function wolfChoice17(s,primary,optional=false){
+ const mark=optional?'Optional':primary?'◆ Tracked':'◇ Also tracked';
  return '<div class="hunt17 '+(primary?'lead17':'side17')+'">'+icon('wolf')+'<div><small>'+mark+' · Special hunt</small><strong>Hunt the Pale King</strong><small>Read tracks → slay the white wolf</small><b>+65 XP · '+(s.hunts?'Pale Fang owned':'Pale Fang +4 attack')+'</b></div></div>';
 }
 function wolfPreview11(){
@@ -247,7 +247,7 @@ function openPick11(key){
  if(!f||f.reading||!modal.querySelector('.pickList11')||!pickTrips11(state,f.filter).some(g=>g.key===key))return;
  f.scroll=modal.querySelector('.pickList11').scrollTop;f.reading=true;
  const mode=atlasMode(key);
- if(mode!==a.mode)worldAtlas(mode);
+ if(mode!==a.mode)worldAtlas(mode,a.filter175,a.focus175);
  a.find11=f;
  atlasPreview(key);
 }
@@ -255,7 +255,7 @@ function dismissFinder11(){
  const a=atlas23,f=a.find11;
  if(!f)return false;
  a.find11=null;
- if(a.mode!==f.view.mode)worldAtlas(f.view.mode);
+ if(a.mode!==f.view.mode)worldAtlas(f.view.mode,a.filter175,a.focus175);
  Object.assign(a,f.view);a.selection=null;
  modal.querySelector('.worldSheet')?.remove();
  drawAtlas(last*.001);

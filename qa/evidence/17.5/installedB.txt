@@ -1,0 +1,3 @@
+Final Android installed digest d453ad79f117a0bab19db676f6f783bee0d9370540a9fcf97db630d0c4d75f9e
+versionCode=39 minSdk=26 targetSdk=36
+versionName=17.5

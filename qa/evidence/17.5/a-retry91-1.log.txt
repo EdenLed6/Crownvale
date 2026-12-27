@@ -1,0 +1,20 @@
+
+BEGIN atlas161 2026-12-27T10:16:35.376Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T10:16:40.399Z
+
+BEGIN trips17 2026-12-27T10:16:40.400Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-27T10:16:45.753Z
+
+BEGIN way14 2026-12-27T10:16:45.754Z
+PASS 14.0 map camera, tracked hunt, return terms, insufficient risk, route exclusion, companion, 600 work and 1200 Watch admission comparisons
+
+PASS way14 2026-12-27T10:16:50.032Z
+
+BEGIN living174 2026-12-27T10:16:50.032Z
+PASS five districts, ten paths, first-use controls, commitments, eligibility, death, reload, regional effects and three layouts
+
+PASS living174 2026-12-27T10:16:54.082Z

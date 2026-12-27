@@ -42,13 +42,13 @@ const chapter=()=>story[state.chapter],complete=()=>chapter()?.[4](state);
 const xpNeed=l=>45*(l-1)**2;
 let worldReturn=null;
 function rememberWorld(){
- const {mode,scale,offset,selection,tier,under43}=atlas23;
+ const {mode,scale,offset,selection,tier,under43,filter175,focus175}=atlas23;
  // Keep earlier menus in the bounded stack. Map layers and pin sheets share one entry.
  const entry={a:'travel',page:'travel',top:0};
  while(['travel','outdoors','expeditions'].includes(paneHistory.at(-1)?.page))paneHistory.pop();
  paneHistory.push(entry);
  if(paneHistory.length>10)paneHistory.shift();
- worldReturn={mode,scale,offset:[...offset],selection,tier,under43,entry};
+ worldReturn={mode,scale,offset:[...offset],selection,tier,under43,filter175,focus175,entry};
 }
 function returnToWorld(){
  if(!worldReturn||state.journey)return false;
@@ -57,7 +57,7 @@ function returnToWorld(){
  const index=paneHistory.indexOf(entry);
  if(index>=0)paneHistory.length=index+1;
  else paneHistory.splice(0,paneHistory.length,entry);
- worldAtlas(view.mode);
+ worldAtlas(view.mode,view.filter175,view.focus175);
  Object.assign(atlas23,view);
  if(view.selection)atlasPreview(view.selection);
  drawAtlas(last*.001);
@@ -463,7 +463,7 @@ function action(a){
   case 'survey':return cityMap(true);
   case 'cityMap':return cityMap();
   case 'locate':closePanel();recenter(s.town[i].x,s.town[i].z);return toast(structures[s.town[i].t][0]+' · Lv '+s.town[i].l);
-  case 'travel':if(!returnToWorld())worldAtlas();return;
+  case 'travel':if(!returnToWorld())worldAtlas(opening175(state));return;
   case 'outdoors':return outdoorAtlas();
   case 'oaths':return oathBoard();
   case 'oathBrief':return oathBrief(i);

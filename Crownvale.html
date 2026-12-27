@@ -4188,6 +4188,80 @@ html.still6 #hud :is(.answer151,.guard151){animation:none}
 #modal .worldSheet details.other17>summary{padding:12px 6px;min-height:44px;cursor:pointer;color:#ffe2a6;font-weight:800;border-top:1px solid #aa8747}
 #modal .worldSheet .other17[open]{padding-bottom:8px}
 
+/* Keep the destination button in world coordinates. Only the caption moves. */
+#modal .cvChart [data-rank175]{--accent:#ffdb79;--seal:#5b341a}
+#modal .cvChart [data-rank175=secondary]{--accent:#a5e6ff;--seal:#163f64}
+#modal .cvChart [data-rank175=offer]{--accent:#ffedc3;--seal:#943d21}
+#modal .cvChart :is([data-rank175=done],[data-rank175=ready]){--accent:#9aefc6;--seal:#134737}
+#modal .cvChart [data-rank175=locked]{--accent:#efe2cd;--seal:#433c37}
+#modal .cvChart .mark175{display:grid;place-items:center;position:absolute;right:0;top:-8px;width:23px;height:23px;box-sizing:border-box;background:var(--seal);border:2px solid var(--accent);border-radius:50%;box-shadow:0 1px 3px #180f17;color:var(--accent);font:900 17px/1 Nunito;pointer-events:none;z-index:4}
+#modal .cvChart :is(.atlasTabs,.atlasTools) [data-rank175]{position:relative;overflow:visible}
+#modal .cvChart :is(.atlasTabs,.atlasTools) .mark175{top:-2px;right:-1px;width:19px;height:19px;font-size:14px;border-width:1px}
+#modal .cvChart .cvTerrain .cvPin[data-rank175] .cvRibbon{background:linear-gradient(#fff1,transparent),var(--seal);border:1.5px solid var(--accent);color:#fff6df;box-shadow:0 0 0 1px #25141d,0 2px 4px #351a1f99}
+#modal .cvChart .cvPin[data-rank175] .sigil11{border-color:var(--accent);background:var(--seal)}
+#modal .cvChart .cvTerrain .cvPin[data-rank175]{opacity:1}
+#modal .cvChart .cvPin.focus175{z-index:4}
+#modal .cvChart .focus175 .mark175{width:27px;height:27px;top:-12px;right:-2px;background:var(--accent);color:var(--seal);border-color:var(--seal)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) #modal .cvChart .focus175 .mark175{animation:beacon175 2s ease-in-out infinite}
+}
+@keyframes beacon175{50%{box-shadow:0 0 0 4px #fff0ab82,0 2px 5px #331722;transform:translateY(-2px)}}
+#modal .cvChart .lead175{position:absolute;bottom:calc(100% + 19px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:168px;border:1px solid var(--accent);outline:1px solid #271720;background:linear-gradient(#352631,#1b1620);color:var(--accent);font:900 13px/16px Nunito;text-shadow:none;box-shadow:0 3px 6px #27142366;border-radius:7px;padding:5px 8px;pointer-events:none;box-sizing:border-box}
+#modal .cvChart .lead175 b{white-space:normal}
+#modal .cvChart .lead175 em{font:bold 12px Nunito;color:white;white-space:nowrap}
+#modal .cvChart .lead175:after{content:"";position:absolute;top:100%;left:var(--tail,50%);transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--accent)}
+#modal .cvChart .lead175.below175{bottom:auto;top:calc(100% + 7px)}
+#modal .cvChart .below175:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--accent)}
+#modal .cvChart .atlasTask{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:7px;text-align:left;pointer-events:auto;height:44px;min-height:44px;border:1px solid #ae8750;box-shadow:0 2px 4px #21162066;background:#281e26f7;padding:3px 7px;letter-spacing:0;text-transform:none}
+#modal .cvChart .atlasTask strong{font-size:12px;color:#fff2cd}
+#modal .cvChart .atlasTask small{font-size:11px;color:#e6cead}
+#modal .cvChart .tab175{grid-row:1/3;color:#ffdd88;font:900 13px Nunito}
+#modal .cvChart .book175{display:flex;flex-direction:column;gap:8px;max-height:72%;padding:10px;overflow:hidden}
+#modal .book175 .worldHead h2{margin:0;flex:1}
+#modal .book175 nav{display:flex;gap:3px;background:#100e16aa;padding:3px;border-radius:10px}
+#modal .book175 nav button{flex:1;min-width:0;font:900 13px Nunito;color:#e6d2b0;min-height:44px;padding:2px}
+#modal .book175 nav [aria-pressed=true]{color:#ffedc2;background:#195349;border:1px solid #edcb86;border-radius:7px}
+#modal .questRows175{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0}
+#modal .questRows175>:is(div,button){display:flex;align-items:center;gap:9px;width:100%;background:#1a151bb0;border:1px solid #8c674b66;box-shadow:none;border-radius:8px;min-height:53px;padding:7px 9px;margin:0 0 5px;text-align:left;box-sizing:border-box;touch-action:pan-y}
+#modal .questRows175 button:active{background:#4f392a}
+#modal .questRows175 span{flex:1;min-width:0}
+#modal .questRows175 span small{margin:3px 0 0;text-align:left}
+#modal .questRows175 :is(strong,small){display:block;white-space:normal;font:800 14px/1.25 Nunito;color:#fff1d3}
+#modal .questRows175 small{color:#d7c1a4;font:700 12px/1.35 Nunito}
+#modal .questRows175 em{font:800 13px Nunito;color:var(--accent)}
+#modal .questRows175 :is(b,i){font:900 19px Nunito;color:var(--accent)}
+@media(max-height:480px){
+ #modal .cvChart .atlasTask{position:static;width:auto;min-width:50px;padding:0 4px;display:block;margin:0}
+ #modal .cvChart .atlasTask :is(strong,small){display:none}
+ #modal .cvChart .tab175{font-size:11px}
+ #modal .cvChart .book175{max-height:96%;gap:4px}
+}
+@media(max-width:365px){
+ #modal .cvChart .atlasTask{left:5px;width:calc(100% - 148px);column-gap:4px;padding:2px 4px}
+ #modal .cvChart .tab175{font-size:12px}
+}
+#modal .cvChart .questRoute:after,#modal .cvChart .questArea .cvRibbon:after{content:none}
+#modal .cvChart .cvPin.shut>i{display:grid;position:absolute;top:-9px;right:0;border:1px solid #dec79a;border-radius:50%;background:#493c35;width:20px;height:20px;padding:2px}
+#modal .cvChart .cvPin.shut>i svg{width:14px;height:14px}
+#modal .cvChart :is(.atlasTabs,.atlasTools) .chosen.questRoute{background:linear-gradient(#236452,#144638);border-color:#e1bf7a}
+#modal .cvChart .cvTerrain .cvPin[data-rank175=primary] .cvRibbon{background:linear-gradient(#834b1f,#44231a);border-color:#ffd779;color:#fff6cf}
+#modal .cvChart .cvPin[data-rank175=primary]::before{background:radial-gradient(#ffc052a8,transparent 70%);border-color:#9f6525}
+#modal .cvChart .atlasTabs button small{margin:0}
+@media(max-height:480px){
+ #modal .cvChart .atlasTask{width:52px;min-width:44px;flex:none;left:auto;padding:1px}
+ #modal .cvChart .atlasTask .tab175{font-size:10px;letter-spacing:-.3px}
+ #modal .cvChart .tab175 b{display:none}
+}
+@media(max-width:480px) and (max-height:480px){
+ #modal .cvChart .atlasTools button,#modal .cvChart .atlasTabs button{font-size:10px;letter-spacing:-.3px;padding:0}
+ #modal .cvChart .atlasTools small,#modal .cvChart .atlasTabs small{display:none}
+ #modal .cvChart footer{position:relative;display:flex;flex-wrap:wrap;gap:0}
+ #modal .cvChart .atlasTools{flex-basis:100%;order:-1}
+ #modal .cvChart .atlasTask{width:auto;flex:1;display:grid;column-gap:4px;padding:2px 4px}
+ #modal .cvChart .atlasTask :is(strong,small){display:block}
+}
+#modal .cvChart:has(.worldSheet) .lead175{visibility:hidden!important}
+
 #hud .area[data-trail161]:not([data-trail161=""]) strong{font:800 13px/1.15 Nunito,sans-serif;text-wrap:balance}
 #hud .area[data-trail161=side] strong,.trailList161 .side b{color:#8cdbff}
 #hud .area[data-trail161=won] strong,.trailList161 .won b,.trailList161 .won small{color:#98f6bb}
@@ -17427,7 +17501,7 @@ function atlasPin(entry,id){
  const aria=(info?.name||label)+(state.lostPacks?.[key]?', dropped supplies':'')+(locked?', finish chapter '+gate:info?', '+info.seconds+' seconds, danger '+info.risk+' of 5':'');
  return '<button type="button" data-do="'+op+'" class="cvPin'+(kind==='land'&&info.risk===1?' calm15':'')+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'data-gate15="'+gate+'"':'')+'><span class="cvRibbon"><span>'+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
 }
-function worldAtlas(mode='royal'){
+function worldAtlas(mode='royal',filter='active',focus=''){
  const a=atlas23;a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=1;a.offset=[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
@@ -17439,7 +17513,7 @@ function worldAtlas(mode='royal'){
  modal.hidden=false;modal.innerHTML='<section role="dialog" aria-label="World map" class="card cvChart cvChartCard">'+
   '<header><div class="atlasTabs">'+controls(nav)+'</div>'+btn('find11',icon('search')+'Find','find11','Find a trip by reward')+btn('close',icon('citadel')+'City','atlasExit','Return to city')+'</header>'+
   '<div class="cvTerrain">'+places.map(atlasPin).join('')+'</div>'+
-  '<footer><div class="atlasTask'+(traceMode?' case9':'')+'">'+legend+'</div><div class="atlasScale">'+btn('atlasOut','-','','Zoom out')+btn('atlasCenter','<span class="north15">⌖</span>','','Center map on home')+btn('atlasIn','+','','Zoom in')+'</div>'+
+  '<footer><button type="button" data-do="quests175" class="atlasTask'+(traceMode?' case9':'')+'">'+legend+'</button><div class="atlasScale">'+btn('atlasOut','-','','Zoom out')+btn('atlasCenter','<span class="north15">⌖</span>','','Center map on home')+btn('atlasIn','+','','Zoom in')+'</div>'+
   '<div class="atlasTools">'+controls(tools)+'</div></footer></section>';
  const mark=(button,cls)=>{
   if(!button||button.classList.contains(cls))return;
@@ -17448,7 +17522,7 @@ function worldAtlas(mode='royal'){
  };
  markProjects10(state,mode,places);
  if(typeof echoMap43==='function')echoMap43(state,places,mark);
- for(const g of tracked){
+ if(filter==='active')for(const g of tracked){
   const areas=g.areas||[],section=g.tool?'royal':atlasMode(areas[0]||'');
   const op=mode===section?g.tool:({royal:'travel',wild:'outdoors',lands:'expeditions'})[section];
   if(op)mark(modal.querySelector('[data-do="'+op+'"]'),'questRoute');
@@ -17463,8 +17537,10 @@ function worldAtlas(mode='royal'){
    if(pin){pin.classList.add('casePin9');pin.setAttribute('aria-label',pin.getAttribute('aria-label')+(i===state.trace9.focus?', case followed':', courier destination'))}
   }
  }
- stampDestinations14(state,places,tracked);
- stampQuestMap161(state,places,mapGuides161(state));
+ if(filter==='active')stampDestinations14(state,places,tracked);
+ const quests=mapGuides161(state);
+ if(filter==='active')stampQuestMap161(state,places,quests);
+ paintMap175(state,places,quests,filter,focus);
  const field=modal.querySelector('.cvTerrain');
  field.classList.toggle('lands15',mode==='lands');
  function magnify(factor,origin,target=origin){
@@ -17530,8 +17606,10 @@ function atlasPreview(key){
  const routes=land&&typeof routeChoice43==='function'?routeChoice43(state,i,a):'';
  const stakes=stakes14(state,destination),warning=stakes.some(r=>!r.eligible),alongside=stakes.some(r=>r.eligible);
  const data=mapGuides161(state);
- const paired=key==='zone:0'&&state.chapter>=2&&data.tracked.some(q=>q.key==='pale');
- const leadWolf=paired&&data.tracked[0].key==='pale';
+ const paired=key==='zone:0'&&state.chapter>=2&&(data.accepted.some(q=>q.key==='pale')||a.rows175?.some(q=>q.key==='pale'&&q.kind==='offer'));
+ const shown=a.rows175?.find(g=>g.key===a.focus175);
+ const leadWolf=paired&&(shown?.key==='pale'||data.tracked[0].key==='pale'&&!shown?.areas.includes('zone:0'));
+ const wolfCard=paired?wolfChoice17(state,data.tracked[0].key==='pale',!data.tracked.some(q=>q.key==='pale')):'';
  const questList=tripQuests161(state,key,destination,data,bookmarked||alongside);
  const departure=paired?'':cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':'Prepare trip')+' · '+t.seconds+'s');
  const wolf=paired?cta('wolf11',icon('wolf')+'Pale King',leadWolf?'primary':'alt17'):'';
@@ -17540,8 +17618,8 @@ function atlasPreview(key){
  const brief=(bookmarked?lead:'')+goalRows14(state,stakes);
  const bonus=surface&&a.find11?.filter!=='tale'?'<small class="conditional15">'+badge15('pennant')+(state.tales11?.[i]?'Service · '+benefit11(state.tales11[i],i):'Optional · Pennant +30 XP')+'</small>':'';
  const body='<div class="worldHead">'+(a.find11?.reading?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>'+t.name+'</h2>'+'<span class="routeTag">Walk '+t.seconds+'s · '+(land?'Danger '+a.tier:'Road '+t.risk)+'/5</span>'+btn(a.find11?.reading?'exitFind11':'dismissWorld','×','round','Dismiss')+'</div>'+
-  '<div class="atlasScroll91">'+(leadWolf?wolfChoice17(state,true):'')+questList+(leadWolf?'<details class="other17"'+(warning?' open':'')+'><summary>Pack Leader · Dungeon details</summary>':'')+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+source174(state,key)+packPreview(key)+
-  (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+(leadWolf?'</details>':'')+(paired&&!leadWolf?wolfChoice17(state,false):'')+'</div>'+
+  '<div class="atlasScroll91">'+(leadWolf?wolfCard:'')+questList+(leadWolf?'<details class="other17"'+(warning?' open':'')+'><summary>Pack Leader · Dungeon details</summary>':'')+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+source174(state,key)+packPreview(key)+
+  (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+(leadWolf?'</details>':'')+(paired&&!leadWolf?wolfCard:'')+'</div>'+
   '<div class="split'+(paired?' pair17':'')+'">'+buttons+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
  const parent=modal.querySelector('.cvChart');
  if(!parent)return;
@@ -17559,8 +17637,13 @@ function worldAction(op,arg,i,input){
  if(state.journey)return false;
  if(op==='previewTrial15'){trialPreview15(i);return true}
  const a=atlas23;
+ const chart=modal.querySelector('.cvChart');
+ if(chart&&mapAction175(op,arg))return true;
+ if(chart&&['travel','outdoors','expeditions'].includes(op)){
+  worldAtlas(({travel:'royal',outdoors:'wild',expeditions:'lands'})[op],a.filter175,a.focus175);return true;
+ }
  if(op==='expeditions'){worldAtlas('lands');return true}
- if(!modal.querySelector('.cvChart'))return false;
+ if(!chart)return false;
  if(op==='backHunts17'&&modal.querySelector('.wolfSheet11')){atlasPreview('zone:0');return true}
  if(op==='wolf11'){wolfPreview11();return true}
  if(op==='find11'||op==='purpose11'){finder11(arg||'best',true);return true}
@@ -17963,6 +18046,7 @@ function drawAtlas(t){
    const p=v.points[+el.dataset.index],left=W/2+p.x*sx/width+a.offset[0],top=H/2+(p.z+Math.min(1.8,Math.max(0,6.25-22*height/sy)))*sy/height+a.offset[1];
    el.style.left=left+'px';el.style.top=top+'px';
   }
+  if(fitCaption175(field,W,H))return drawAtlas(t);
   // Inspection uses the same ink and scene coordinates without a WebGL upload on mobile.
   if(/Android/.test(navigator.userAgent)){
    const paper=v.ground.material.map.image;
@@ -30606,8 +30690,8 @@ function specialTrip11(s,filter){
  if(g.tool)return '<div class="special11">'+escapeVale(g.title)+'<small>'+escapeVale(g.where)+' · '+escapeVale(g.progress)+'</small></div>';
  return '';
 }
-function wolfChoice17(s,primary){
- const mark=primary?'◆ Tracked':'◇ Also tracked';
+function wolfChoice17(s,primary,optional=false){
+ const mark=optional?'Optional':primary?'◆ Tracked':'◇ Also tracked';
  return '<div class="hunt17 '+(primary?'lead17':'side17')+'">'+icon('wolf')+'<div><small>'+mark+' · Special hunt</small><strong>Hunt the Pale King</strong><small>Read tracks → slay the white wolf</small><b>+65 XP · '+(s.hunts?'Pale Fang owned':'Pale Fang +4 attack')+'</b></div></div>';
 }
 function wolfPreview11(){
@@ -30758,7 +30842,7 @@ function openPick11(key){
  if(!f||f.reading||!modal.querySelector('.pickList11')||!pickTrips11(state,f.filter).some(g=>g.key===key))return;
  f.scroll=modal.querySelector('.pickList11').scrollTop;f.reading=true;
  const mode=atlasMode(key);
- if(mode!==a.mode)worldAtlas(mode);
+ if(mode!==a.mode)worldAtlas(mode,a.filter175,a.focus175);
  a.find11=f;
  atlasPreview(key);
 }
@@ -30766,7 +30850,7 @@ function dismissFinder11(){
  const a=atlas23,f=a.find11;
  if(!f)return false;
  a.find11=null;
- if(a.mode!==f.view.mode)worldAtlas(f.view.mode);
+ if(a.mode!==f.view.mode)worldAtlas(f.view.mode,a.filter175,a.focus175);
  Object.assign(a,f.view);a.selection=null;
  modal.querySelector('.worldSheet')?.remove();
  drawAtlas(last*.001);
@@ -33678,7 +33762,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 17.4 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 17.5 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -35320,7 +35404,7 @@ function arrangeFocus17(root,g){
  label.innerHTML=icon(g.pic)+'<span>Primary · '+category161(g)+'</span>';
  note.prepend(label);
  const route=note.querySelector(':scope > span');
- if(g.key==='pale')route.textContent='World › Tales › Pale King';
+ if(g.key==='pale')route.textContent='Briarwood · Tales › Pale King';
  note.querySelector('b').textContent=g.title+' · '+progress17(g);
  if(g.order){
   if(!g.price)route.textContent=g.where+' · One trip';
@@ -35365,12 +35449,8 @@ function targetName161(g){
 function mapBadge161(el,kind,text){
  if(!el||el.dataset.quest161||el.classList.contains('shut'))return;
  el.dataset.quest161=kind;
- const name=el.getAttribute('aria-label')||el.textContent;
- el.setAttribute('aria-label',name+', '+text);
- const badge=document.createElement('span');
- badge.className='badgeMap161';badge.setAttribute('aria-hidden','true');
- badge.textContent=({primary:'◆',secondary:'◇',ready:'✓',offer:'!'})[kind];
- el.append(badge);
+ // Trip eligibility stays separate from the geographical marker.
+ el.dataset.tripHint161=text;
 }
 function stampQuestMap161(s,places,data){
  const {tracked,available,accepted,reward}=data;
@@ -35449,6 +35529,206 @@ function lootPreview161(s,j){
  const rooms=Object.values(layout161(s,j.id)),available=new Set();
  for(const room of rooms)for(const n of room.nodes)if(!n.done)available.add(n.t);
  return wrap('Possible finds',['wood','stone','food','chest'].filter(k=>available.has(k)).map(k=>row(k)).join(''));
+}
+</script>
+<script>'use strict';
+// Locations group journeys. Only the selected trip decides quest credit.
+const mapTabs175={active:'Active',available:'Available',completed:'Completed'};
+const mapMarks175={primary:'◆',secondary:'◇',offer:'!',done:'✓',ready:'✓',locked:'▣'};
+const mapNames175={royal:'Realm',wild:'Wild lands',lands:'Frontiers'};
+function landmark175(g){
+ if(/^case[0-2]$/.test(g.key))return casePlaces[+g.key.slice(4)];
+ return g.key==='moon'?'Ninth stone':'';
+}
+function mapAreas175(g){
+ if(g.key==='pale')return ['zone:0'];
+ if(g.ready)return [];
+ return g.areas||[];
+}
+function opening175(s){
+ const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g)[0];
+ return atlasMode(key||'')||'royal';
+}
+function questRows175(s,data,filter){
+ const rows=[],add=(g,kind,keys=mapAreas175(g))=>{
+  if(rows.some(r=>r.key===g.key))return;
+  const areas=keys.filter(k=>['royal','wild','lands'].includes(atlasMode(k)));
+  const where=areas.length?areas.map(k=>routeInfo(k,s).name).join(' / '):targetName161(g);
+  rows.push({...g,kind,areas,where});
+ };
+ if(filter==='completed'){
+  for(let i=s.chapter-1;i>=0;i--){
+   const z=({1:0,3:1,5:2,8:3})[i];
+   add({key:'chapter'+i,title:story[i][0],where:'Chapter '+(i+1)},'done',z==null?[]:['zone:'+z]);
+  }
+  for(const g of sideKeys161.map(k=>questGuide(s,k)))if(g.done)add(g,'done');
+  for(const k of [...s.jobs41?.done||[]].reverse())add(orderGuide41(s,k),'done');
+  for(let i=0;i<13;i++){
+   const g=guardGuide161(s,'guard'+i);
+   if(g.done)add(g,'done');
+  }
+  for(const [i,b] of s.saga.books.entries())if(b.story)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Sagas',tool:'sagas'},'done');
+ }else if(filter==='available'){
+  for(const g of data.available)add(g,'offer');
+  for(let i=0;i<13;i++){
+   const g=guardGuide161(s,'guard'+i);
+   if(!g.done&&!g.lock&&!data.accepted.some(a=>a.key===g.key))add(g,'offer');
+  }
+ }else{
+  const main=questGuide(s,'main');
+  for(const g of [...data.accepted,main]){
+   if(g.done||g.lock)continue;
+   const kind=g.ready?'ready':g.key===data.tracked[0].key?'primary':'secondary';
+   add(g,kind,g.ready&&data.reward?[data.reward]:mapAreas175(g));
+  }
+  if(s.trace9?.focus>=0){
+   const i=s.trace9.focus;
+   add({key:'trace'+i,title:chronicles9[i][0],progress:bitCount9(s.trace9.mask[i])+'/2'},'secondary',['land:'+i]);
+  }
+  for(const mode of ['lands','wild'])for(const [key] of atlasPlaces(mode)){
+   const spec=tripSpec11(s,key,5);
+   if(spec.gate>s.chapter)continue;
+   for(const r of stakes14(s,spec.j))if(r.eligible){
+    add({key:r.kind+'-'+key.replace(':','-'),title:r.title,progress:r.kind==='pact'?'Pact':''},'secondary',[key]);
+   }
+  }
+ }
+ if(filter!=='available'){
+  houses174.forEach(([title,key],i)=>{
+   const level=s.houses174?.[i]||0;
+   if(filter==='completed'?level>=3:level===1||level===2)
+    add({key:'house'+i,title,where:'Work › Supplies',progress:level===2?'Choose legacy':''},level===2?'ready':level===1?'secondary':'done',level===2?[]:[key]);
+  });
+  if(filter==='completed')for(const p of pacts172){
+   if(s.works13?.pacts172?.[p.i>>1]===1+p.i%2)add({key:'pact'+p.i,title:p.name},'done',['land:'+p.region]);
+  }
+ }
+ return rows;
+}
+function paintMap175(s,places,data,filter,focus){
+ const a=atlas23,chart=modal.querySelector('.cvChart');
+ a.filter175=filter;a.focus175=focus;
+ const rows=a.rows175=questRows175(s,data,filter);
+ const viewed=rows.find(g=>g.key===focus);
+ const order=viewed?[viewed,...rows.filter(g=>g!==viewed)]:rows;
+ const dock=chart.querySelector('.atlasTask');
+ chart.dataset.filter175=filter;
+ const pinAt=i=>chart.querySelector('.cvPin[data-index="'+i+'"]');
+ // The realm compass reserves one map slot for a local investigation.
+ const landmark=order.find(g=>landmark175(g));
+ const rose=chart.querySelector('.atlasCompass');
+ if(rose&&landmark){
+  const op=landmark.key==='moon'?'nine':'inquiry:'+landmark.key.slice(4);
+  const name=landmark175(landmark);
+  rose.outerHTML='<button class="cvPin site175" data-index="'+rose.dataset.index+'" data-do="'+op+'" aria-label="'+name+'"><span class="cvRibbon"><span>'+name+'</span><small>Tales</small><span class="sigil11">'+icon(landmark.pic)+'</span></span></button>';
+ }
+ const targets=new Map();
+ const link=(el,g)=>{
+  if(!el)return;
+  if(!targets.has(el))targets.set(el,[]);
+  const group=targets.get(el);if(!group.includes(g))group.push(g);
+ };
+ for(const g of order){
+  if(g===landmark)link(chart.querySelector(rose?'.site175':'.atlasTabs [data-do=travel]'),g);
+  if(g.tool&&!g.areas.length)link(chart.querySelector('[data-do="'+g.tool+'"]'),g);
+  for(const key of g.areas){
+   const mode=atlasMode(key);
+   if(mode!==a.mode){
+    const op={royal:'travel',lands:'expeditions',wild:'outdoors'}[mode];
+    link(chart.querySelector('.atlasTabs [data-do="'+op+'"]'),g);
+   }else link(pinAt(places.findIndex(p=>p[0]===key)),g);
+  }
+ }
+ const prominent=viewed||order.find(g=>g.kind==='primary'||g.kind==='ready')||order[0];
+ const named=prominent?.areas.length||prominent?.tool?prominent:order.find(g=>g.areas.length||landmark175(g));
+ let label=false;
+ for(const [el,group] of targets){
+  const g=group[0],pin=el.classList.contains('cvPin'),kind=el.dataset.gate15?'locked':g.kind;
+  const selected=g===named&&!label&&pin&&kind!=='locked';
+  el.dataset.rank175=kind;
+  const name=el.getAttribute('aria-label')||el.textContent.trim();
+  el.setAttribute('aria-label',name+', '+group.slice(0,3).map(x=>x.title).join(', ')+(group.length>3?', +'+(group.length-3):''));
+  const mark=kind==='locked'?glyph('lock'):mapMarks175[kind];
+  el.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="mark175">'+mark+'</span>');
+  if(selected){
+   label=true;el.classList.add('focus175');
+   const info=g.ready?'':g.progress;
+   el.insertAdjacentHTML('beforeend','<span class="lead175" aria-hidden="true"><b>'+escapeVale(g.title)+'</b>'+(info?'<em>'+escapeVale(info)+'</em>':'')+'</span>');
+  }
+ }
+ const g=label?named:prominent,world=g&&(g.areas.length||g.tool||g.kind==='ready');
+ const title=filter==='active'?'Quests':mapTabs175[filter];
+ const line=world?(g.ready?'Claim in Journal':g.key==='pale'?'Briarwood':g.where):'Town · Check Journal';
+ const hint=world?(label?line:g.title):filter==='active'&&g?'Town objective':rows.length+' quests';
+ const text=world&&!label?line:g?.ready?'Reward ready':g&&landmark175(g)?g.progress+' · '+category161(g):filter==='active'?'Active · '+rows.length:rows.length+' quests';
+ const tag='<span class="tab175">'+title+' <b>⌃</b></span>';
+ const detail=world&&g.key==='pale'?'Pale King · Briarwood':hint;
+ if(filter==='active'&&dock.classList.contains('case9')&&!world&&!viewed){
+  dock.insertAdjacentHTML('afterbegin',tag);
+ }else{
+  dock.innerHTML=tag+'<strong>'+escapeVale(detail)+'</strong><small>'+escapeVale(text)+'</small>';
+ }
+ dock.setAttribute('aria-label','Quest filters. '+title+'. '+(g?g.title+'. '+line:'No quests'));
+ if(filter==='active'&&a.mode!=='royal'&&g?.areas.some(k=>atlasMode(k)===a.mode))
+  chart.querySelector('.atlasTabs .chosen')?.classList.add('questRoute');
+}
+function mapBook175(){
+ const a=atlas23,chart=modal.querySelector('.cvChart');
+ const tabs=Object.entries(mapTabs175).map(([k,name])=>'<button data-do="filter175:'+k+'" aria-pressed="'+(a.filter175===k)+'">'+name+'</button>').join('');
+ const rows=a.rows175.map(g=>{
+  const mode=landmark175(g)?'royal':atlasMode(g.areas[0]||''),kind=g.kind;
+  const info=g.ready?'Claim in Journal':g.key==='pale'?'Briarwood · Special hunt':(mode&&!landmark175(g)?mapNames175[mode]+' › ':'')+g.where;
+  const tag=mode?'button':'div';
+  return '<'+tag+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+mapMarks175[kind]+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(info)+'</small></span><em>'+escapeVale(g.progress||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
+ }).join('');
+ chart.querySelector('.worldSheet')?.remove();
+ chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame book175"><div class="worldHead">'+glyph('quest')+'<h2>Map quests</h2>'+btn('dismissWorld','×','round','Show map')+'</div><nav>'+tabs+'</nav><div class="questRows175">'+(rows||'<p>No '+a.filter175+' quests yet</p>')+'</div></section>');
+}
+function mapAction175(op,arg){
+ const a=atlas23;
+ if(op==='quests175'){mapBook175();return true}
+ if(op==='filter175'&&Object.hasOwn(mapTabs175,arg)){
+  const view={offset:[...a.offset],scale:a.scale};
+  worldAtlas(a.mode,arg);Object.assign(a,view);drawAtlas(last*.001);mapBook175();return true;
+ }
+ if(op==='show175'){
+  const g=a.rows175.find(g=>g.key===arg);
+  if(g&&landmark175(g))worldAtlas('royal',a.filter175,g.key);
+  else if(g?.areas.length)worldAtlas(atlasMode(g.areas[0]),a.filter175,g.key);
+  return true;
+ }
+ return false;
+}
+
+// Lay out at most one callout. Reuse the fit while the camera is stationary.
+function fitCaption175(field,w,h){
+ const a=atlas23,caption=field.querySelector('.lead175');
+ if(!caption)return;
+ const key=[w,h,a.scale,...a.offset].join('/');
+ if(field.fit175===key)return;
+ const first=!field.fit175;
+ field.fit175=key;
+ const host=caption.parentElement,cx=parseFloat(host.style.left),cy=parseFloat(host.style.top);
+ const width=caption.offsetWidth,height=caption.offsetHeight,half=host.offsetHeight/2;
+ const x=clamp(cx,6+width/2,w-6-width/2);
+ const boxes=Array.from(field.querySelectorAll('.cvPin'),pin=>({
+  x:parseFloat(pin.style.left),y:parseFloat(pin.style.top),w:pin.offsetWidth/2,h:pin.offsetHeight/2
+ }));
+ const free=y=>y>=5&&y+height<=h-5&&!boxes.some(b=>
+  Math.abs(x-b.x)<width/2+b.w&&y<b.y+b.h+3&&y+height>b.y-b.h-15);
+ const above=free(cy-half-height-19),below=!above&&free(cy+half+7);
+ const fits=(above||below)&&Math.abs(cx-x)<width/2-4;
+ if(first&&!fits&&a.scale===1){
+  // At phone widths a full frontier can leave no line between adjacent rows.
+  a.scale=a.mode==='lands'?2:a.mode==='wild'?1.7:1.35;
+  a.offset=[(w/2-cx)*a.scale,(h/2-cy)*a.scale];
+  return true;
+ }
+ caption.style.visibility=fits?'visible':'hidden';
+ caption.classList.toggle('below175',below);
+ const dx=x-cx;
+ caption.style.left='calc(50% + '+dx+'px)';
+ caption.style.setProperty('--tail','calc(50% - '+dx+'px)');
 }
 </script>
 <script>'use strict';
@@ -35569,13 +35849,13 @@ const chapter=()=>story[state.chapter],complete=()=>chapter()?.[4](state);
 const xpNeed=l=>45*(l-1)**2;
 let worldReturn=null;
 function rememberWorld(){
- const {mode,scale,offset,selection,tier,under43}=atlas23;
+ const {mode,scale,offset,selection,tier,under43,filter175,focus175}=atlas23;
  // Keep earlier menus in the bounded stack. Map layers and pin sheets share one entry.
  const entry={a:'travel',page:'travel',top:0};
  while(['travel','outdoors','expeditions'].includes(paneHistory.at(-1)?.page))paneHistory.pop();
  paneHistory.push(entry);
  if(paneHistory.length>10)paneHistory.shift();
- worldReturn={mode,scale,offset:[...offset],selection,tier,under43,entry};
+ worldReturn={mode,scale,offset:[...offset],selection,tier,under43,filter175,focus175,entry};
 }
 function returnToWorld(){
  if(!worldReturn||state.journey)return false;
@@ -35584,7 +35864,7 @@ function returnToWorld(){
  const index=paneHistory.indexOf(entry);
  if(index>=0)paneHistory.length=index+1;
  else paneHistory.splice(0,paneHistory.length,entry);
- worldAtlas(view.mode);
+ worldAtlas(view.mode,view.filter175,view.focus175);
  Object.assign(atlas23,view);
  if(view.selection)atlasPreview(view.selection);
  drawAtlas(last*.001);
@@ -35990,7 +36270,7 @@ function action(a){
   case 'survey':return cityMap(true);
   case 'cityMap':return cityMap();
   case 'locate':closePanel();recenter(s.town[i].x,s.town[i].z);return toast(structures[s.town[i].t][0]+' · Lv '+s.town[i].l);
-  case 'travel':if(!returnToWorld())worldAtlas();return;
+  case 'travel':if(!returnToWorld())worldAtlas(opening175(state));return;
   case 'outdoors':return outdoorAtlas();
   case 'oaths':return oathBoard();
   case 'oathBrief':return oathBrief(i);

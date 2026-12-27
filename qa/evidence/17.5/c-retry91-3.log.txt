@@ -1,0 +1,30 @@
+
+BEGIN atlas4 2026-12-27T10:27:08.452Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 270 controls
+
+PASS atlas4 2026-12-27T10:27:13.822Z
+
+BEGIN controls6 2026-12-27T10:27:13.823Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2026-12-27T10:27:18.136Z
+
+BEGIN jobs41 2026-12-27T10:27:18.138Z
+PASS 4 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+
+PASS jobs41 2026-12-27T10:27:23.917Z
+
+BEGIN roundtrip10 2026-12-27T10:27:23.918Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-27T10:27:28.617Z
+
+BEGIN world15-oath 2026-12-27T10:27:28.618Z
+PASS WU20 food refund before walking, save and reload, paid cancellation after walking, regular trip
+
+PASS world15-oath 2026-12-27T10:27:33.240Z
+
+BEGIN world27 2026-12-27T10:27:33.241Z
+World checks 537 []
+
+PASS world27 2026-12-27T10:27:37.805Z

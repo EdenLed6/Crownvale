@@ -1,0 +1,22 @@
+
+BEGIN atlas175 2026-12-27T10:16:35.302Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T10:16:41.790Z
+
+BEGIN atlas7 2026-12-27T10:16:41.791Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-27T10:16:46.421Z
+
+BEGIN opening17 2026-12-27T10:16:46.422Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-27T10:16:50.494Z
+
+BEGIN world91 2026-12-27T10:16:50.495Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-27T10:16:56.201Z

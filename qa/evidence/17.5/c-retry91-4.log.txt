@@ -1,0 +1,30 @@
+
+BEGIN atlas6 2026-12-27T10:27:08.456Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",40],["wild",37],["lands",133],["royal",14],["wild",44],["lands",44],["royal",21],["wild",33],["lands",45]]
+
+PASS atlas6 2026-12-27T10:27:12.388Z
+
+BEGIN atlas7 2026-12-27T10:27:12.389Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-27T10:27:16.738Z
+
+BEGIN focus17 2026-12-27T10:27:16.739Z
+PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery
+
+PASS focus17 2026-12-27T10:27:20.833Z
+
+BEGIN maps25 2026-12-27T10:27:20.833Z
+[]
+
+PASS maps25 2026-12-27T10:27:28.937Z
+
+BEGIN world15-sagas 2026-12-27T10:27:28.938Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2026-12-27T10:27:32.991Z
+
+BEGIN world23 2026-12-27T10:27:32.992Z
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+
+PASS world23 2026-12-27T10:27:46.429Z

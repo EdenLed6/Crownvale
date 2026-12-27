@@ -24,12 +24,8 @@ function targetName161(g){
 function mapBadge161(el,kind,text){
  if(!el||el.dataset.quest161||el.classList.contains('shut'))return;
  el.dataset.quest161=kind;
- const name=el.getAttribute('aria-label')||el.textContent;
- el.setAttribute('aria-label',name+', '+text);
- const badge=document.createElement('span');
- badge.className='badgeMap161';badge.setAttribute('aria-hidden','true');
- badge.textContent=({primary:'◆',secondary:'◇',ready:'✓',offer:'!'})[kind];
- el.append(badge);
+ // Trip eligibility stays separate from the geographical marker.
+ el.dataset.tripHint161=text;
 }
 function stampQuestMap161(s,places,data){
  const {tracked,available,accepted,reward}=data;

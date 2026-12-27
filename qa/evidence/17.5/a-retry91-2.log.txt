@@ -1,0 +1,15 @@
+
+BEGIN guide31 2026-12-27T10:16:35.380Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-27T10:16:41.386Z
+
+BEGIN atlas6 2026-12-27T10:16:41.387Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",76],["wild",72],["lands",128],["royal",10],["wild",38],["lands",39],["royal",16],["wild",25],["lands",28]]
+
+PASS atlas6 2026-12-27T10:16:46.066Z
+
+BEGIN way14-extra 2026-12-27T10:16:46.067Z
+PASS secondary hunt, two order projections, courier surface vs underground, five front-loaded tale mechanics and 250 actual clear goods checks
+
+PASS way14-extra 2026-12-27T10:16:51.487Z

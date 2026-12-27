@@ -1,0 +1,25 @@
+
+BEGIN atlas22 2026-12-27T10:27:08.449Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-27T10:27:17.229Z
+
+BEGIN guide31 2026-12-27T10:27:17.230Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-27T10:27:22.699Z
+
+BEGIN opening17 2026-12-27T10:27:22.700Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-27T10:27:27.041Z
+
+BEGIN trips17 2026-12-27T10:27:27.042Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-27T10:27:31.873Z
+
+BEGIN world15-stories 2026-12-27T10:27:31.874Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-27T10:27:35.573Z
