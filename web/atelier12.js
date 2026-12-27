@@ -72,6 +72,8 @@ function armament12(p,colors,awake=0){
    box3(g,gold,0,.22,.041*d,.014,.153,.011);
    jewel12(g,metal,0,.126,.05*d,.047);
   }
+ }else if(type===3&&typeof style189==='function'&&style189(p)===6){
+  arbalest189(g,wood,metal,gold,cut);
  }else if(type===3){
   const limb=limbs12[cut],tip=limb.at(-1);
   for(const d of [-1,1]){
@@ -117,6 +119,10 @@ function armament12(p,colors,awake=0){
     if(cut%2&&i<n/2-1)continue;
     const a=i*2*PI/n,b=(i+1)*2*PI/n;
     rail12(g,i%2?gold:metal,r*Math.cos(a),.836+r*Math.sin(a),r*Math.cos(b),.836+r*Math.sin(b),.035);
+   }
+   if(typeof style189==='function'&&style189(p)===7)for(const side of [-1,1]){
+    rail12(g,wood,0,.83,.184*side,1.07,.044);
+    rail12(g,gold,.09*side,.957,.075*side,1.11,.031);
    }
    jewel12(g,metal,0,.836,0,.089);jewel12(g,bright,-.022,.859,.058,.021);
   }
@@ -190,12 +196,13 @@ function weaponParts12(s,p,arm,held,offHand){
  const colors=[0,1,2].map(k=>gearPaint(s,0,[s.blade?0x9acced:0x829cb3,0x58312e,0xffbf56][k],k));
  for(const d of p.weapon===4?[-1,1]:[1]){
   const item=armament12(p,colors,typeof awakened13==='function'?awakened13(s,p.id):0);
+  if(typeof growArm189==='function')growArm189(s,p,item,held);
   item.position.set(held?-.39*d:-.118*d,held?.55:0,held?.178:0);
   if(held){
    item.rotation.x=p.weapon===3?.06:.246;
    item.rotation.z=(p.weapon===3?.228:p.weapon===1?.072:.145)*d;
   }else if(p.weapon===4)item.rotation.z=d*.24;
-  if(p.weapon===3&&held){item.rotation.y=-.61;item.scale.setScalar(.88)}
+  if(p.weapon===3&&held){item.rotation.y=-.61;item.scale.setScalar(.88);if(typeof style189==='function'&&style189(p)===6){item.rotation.x=1.12;item.rotation.z=-.04;item.rotation.y=.33}}
   if(p.weapon===1&&held)item.scale.setScalar(.88);
   (offHand&&d<0?offHand:group).add(item);
  }
@@ -241,7 +248,7 @@ function token12(p){
 const prints12=new Map();
 function print12(c){
  const id=Number(c.dataset.item12),p=heroCatalog[id]||{...baseItem12(id,state),level:Number(c.dataset.grade)};
- const key=[id,p.level,p.set==null?'':gearPaint(dress12(state,p),p.slot,0),typeof awakened13==='function'?awakened13(state,id):0].join(':');
+ const key=[id,p.level,typeof vow189==='function'&&vow189(state,p)?.vow189?.length,p.set==null?'':gearPaint(dress12(state,p),p.slot,0),typeof awakened13==='function'?awakened13(state,id):0].join(':');
  let source=prints12.get(key);
  if(!source){
   const model=sample12(p,state);
@@ -285,11 +292,11 @@ function observeRack12(){
  }).observe(document.getElementById('modal'),{subtree:true,childList:true});
 }
 observeRack12();
-function bench12(p){
- const label=p.slot?heroSlots[p.slot]:heroWeapons[p.weapon][0];
+function bench12(p,inspect=false){
+ const label=p.slot?heroSlots[p.slot]:typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0];
  return '<div class="atelier12"><div class="stand12"><canvas width="328" height="258" tabindex="0" class="piece12" aria-label="Rotate '+p.name+'"></canvas><small>'+label+'</small></div>'+
- '<div class="stand12"><canvas tabindex="0" class="fit12" aria-label="Rotate fitted hero"></canvas><small>Try-on</small></div><span aria-hidden="true">↔</span></div>'+
- (typeof regaliaBadge13==='function'?regaliaBadge13(state,p):'');
+ '<div class="stand12"><canvas tabindex="0" '+(inspect?'id="gearTry" ':'')+'class="fit12" aria-label="Rotate fitted hero"></canvas><small>Try-on</small></div><span aria-hidden="true">↔</span></div>'+
+ (!inspect&&typeof regaliaBadge13==='function'?regaliaBadge13(state,p):'');
 }
 function mountBench12(p,root){
  const canvas=root.querySelector('.piece12');

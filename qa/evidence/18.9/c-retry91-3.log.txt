@@ -1,0 +1,34 @@
+
+BEGIN realm189 2026-12-27T16:20:08.720Z
+PASS branches and geography { regions: 187, checks: 200, crises: 20, missions: 10, alliances: 35 }
+PASS parley costs, stale response, four touch layouts and cancellation
+Balance {"farm":{"gold":324,"wood":0,"stone":0,"food":0,"ore":0,"xp":576},"rush":{"gold":324,"wood":0,"stone":0,"food":0,"ore":0,"xp":576},"raid":{"gold":612,"wood":0,"stone":0,"food":0,"ore":72,"xp":1200},"roam":{"gold":288,"wood":180,"stone":252,"food":180,"ore":120,"xp":2400},"fresh":{"wins":6,"repairs":48,"spent":23,"hp":142,"volleys":81,"training":1},"linked":{"wins":10,"repairs":48,"spent":13,"hp":273,"volleys":108,"training":1.27},"treaty":{"wins":12,"repairs":60,"spent":6,"hp":319,"volleys":118,"training":1.27},"noOrders":{"wins":2,"repairs":60,"spent":0,"hp":90,"volleys":0,"training":1.27}}
+
+PASS realm189 2026-12-27T16:20:16.489Z
+
+BEGIN atlas175 2026-12-27T16:20:16.490Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T16:20:23.404Z
+
+BEGIN world15-stories 2026-12-27T16:20:23.405Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-27T16:20:27.253Z
+
+BEGIN focus17 2026-12-27T16:20:27.254Z
+PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery
+
+PASS focus17 2026-12-27T16:20:32.150Z
+
+BEGIN perf174 2026-12-27T16:20:32.150Z
+{"pan":{"tris":56648,"calls":50},"town":56256,"pairs":8,"idle":5267,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T16:20:36.637Z
+
+BEGIN jobs16 2026-12-27T16:20:36.638Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T16:20:42.504Z

@@ -1,0 +1,54 @@
+/* Travelling armory. The crafting bench and the equipped preview share the same lighting. */
+#modal .hrBook .gearStage .hrSlot{background:linear-gradient(160deg,#243442,#101e2a);border:1px solid #66797b}
+#modal .hrBook .gearStage .hrFitted{background:radial-gradient(ellipse at 50% 30%,#34615b,#132b33 70%);border-color:#c99e63;box-shadow:inset 0 0 0 2px #18202b}
+#modal .gearStage .hrSlot b{font:800 10px/1 Nunito;color:#ffdf97;top:4px;right:4px}
+#modal .gearStage .hrSlot .model12{height:34px;width:35px}
+#modal .gearDesk .gearOver{border-color:#94ffde;background:#226052}
+#modal .gearStage .gearGlass{background:radial-gradient(ellipse 57% 11% at 50% 91%,#61a8a06b,transparent),radial-gradient(ellipse at 50% 38%,#608883,#244750 51%,#142832 70%,#111a27);border-color:#d2ab67}
+#modal .gearStage .gearGlass:before{width:86%;height:86%;border:1px solid #dbc78784;box-shadow:0 0 0 2px #172a36,0 0 0 3px #ded1a843,0 0 0 8px #2d5d62;opacity:.9;background:repeating-conic-gradient(from -11deg,#b8ede422 0deg 1deg,transparent 1deg 22.5deg);clip-path:ellipse(50% 50%)}
+#modal .gearRack .gearTile{background:radial-gradient(ellipse at 48% 40%,#40515e,#192934 83%);border-color:#79817a}
+#modal .gearRack .gearTile.worn{border-color:#58ddae;background:radial-gradient(ellipse at 50% 40%,#337970,#12403f 88%)}
+#modal .gearRack .gearTile .model12{width:40px;height:42px}
+#modal .gearDesk+.hrHint small{display:block;color:#a8e2d7;font:800 12px/1.3 Nunito;margin:2px 0}
+#modal .hrBook .hrHint:has(small){padding:5px 7px}
+#modal .hrBook .item189{background:none;box-shadow:none;display:block;color:var(--hue);border:none;padding:2px 0 4px;margin:0;text-align:center}
+#modal .hrBook .item189 strong{font-size:16px}
+#modal .hrBook .item189 small{display:inline-block;font:800 13px/1.4 Nunito;color:#f1dcb2;margin:0 4px}
+#modal .hrBook .item189 strong:after{content:" ";display:block}
+#modal .atelier12{border:1px solid #b9915f;border-radius:16px 16px 8px 8px;background:#927f5b}
+#modal .atelier12 .stand12{position:relative;background:radial-gradient(ellipse at 46% 36%,#40626d,#162d3a 67%,#11212e)}
+#modal .atelier12 .stand12:last-of-type{background:radial-gradient(ellipse at 50% 47%,#33635f,#142530 72%)}
+#modal .atelier12 .stand12 small{width:100%;text-align:center;line-height:19px;background:#0d182386}
+#modal .atelier12 #gearTry{background:none;border:none;border-radius:0;object-fit:contain;width:100%;height:100%;touch-action:pan-y}
+#modal .hrBook .stand12{height:clamp(110px,18dvh,172px)}
+#modal .vow189,#modal .legacy189{border:1px solid #8e7953;background:linear-gradient(140deg,#2a383b,#142737 68%);border-radius:11px;margin:6px 0;padding:7px}
+#modal .vow189>div:first-child,#modal .arms189{display:flex;align-items:center;font:800 13px/1.2 Nunito;gap:5px;color:#fedf94}
+#modal .arms189{padding:3px 2px 4px}
+#modal :is(.arms189,.vow189,.legacy189)>i,#modal .vow189>div>i{width:18px;height:18px;flex:none}
+#modal .arms189 small,#modal .vow189>div>span{margin:0 0 0 auto;font:800 12px/1.2 Nunito;color:#99e2ce}
+#modal .vow189>div>strong{font-size:14px}
+#modal .vow189 .proof189{display:flex;gap:5px;padding:0 2px;margin-left:2px}
+#modal .proof189 i{display:block;transform:rotate(45deg);width:7px;height:7px;border:1px solid #c2ad82;background:#142833}
+#modal .proof189 i.lit{background:#ffd778;box-shadow:0 0 5px #ffd77885}
+#modal .vow189 .learn189{display:block;font:800 14px/1.2 Nunito;color:#fff3cf;margin-top:4px}
+#modal .vow189 small{display:block;margin:4px 0 0;color:#c7dad8;font:700 12px/1.2 Nunito}
+#modal .vow189 .trail189{color:#a2dec2}
+#modal .tune189{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+#modal .tune189 button{display:block;min-height:50px;line-height:1.2;font-size:14px;text-align:center;border:1px solid #536569;border-radius:9px;color:#fbe9c9;background:#11212c;min-width:0;white-space:normal;padding:5px}
+#modal .tune189 button[aria-pressed=true]{border-color:#ffd783;background:linear-gradient(#215650,#173b3d);box-shadow:inset 0 0 0 1px #092e34}
+#modal .tune189 button small{font:800 12px/1.15 Nunito;color:#e6f3e3;margin-top:3px;white-space:normal}
+#modal .legacy189{font:800 14px Nunito;color:#ffda84}
+@media(max-width:340px){
+ #modal .arms189{display:grid;grid-template-columns:auto 1fr}
+ #modal .arms189 small{grid-column:1/-1;margin:0}
+ #modal .vow189>div>strong{font-size:13px}
+ #modal .vow189>div>span{font-size:11px}
+}
+@media(max-height:550px){
+ #modal .hrBook .stand12{height:103px}
+ #modal .arms189{font-size:12px}
+}
+#modal .craftReady i{display:inline-flex;width:15px;height:15px;vertical-align:middle;flex:none}
+#modal .craftReady[aria-pressed="true"] i{color:#baffd9}
+#modal .hrBook .hrCompared:has(+.hrCompare) + .hrCompare{margin-bottom:4px}
+#modal .hrBook:has(.equipped15) .hrCompared{display:none}

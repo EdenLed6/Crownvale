@@ -120,6 +120,7 @@ function screen(){
     '<div class="tools">'+btn('cityMap',roof15,'round','City map')+btn('home',centerIcon,'round','Center on Highkeep')+btn('all',icon('chest'),'round','Collect all')+'</div>'+
     '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+jobsButton16(state).replace('jobsToggle16','jobsToggle16'+(giftStatus16(state).available?' gift16':''))+btn('learn',icon('codex')+'Research','frame')+'</div>'+
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
+   hud.querySelector('.nav').classList.add('dock189');
    lead17();
   }
  }
@@ -273,7 +274,10 @@ function homecoming(fell=false){
  const j=state.journey;if(!j)return;
  if(typeof updateJobs41==='function')updateJobs41(state);
  fell=fell||j.hp<=0;
+ if(typeof remember189==='function')remember189(state,j,fell);
  const roadPay179=typeof settleRoad179==='function'?settleRoad179(state,j,fell):'';
+ const casePay189=typeof returnTales189==='function'?returnTales189(state,j,fell):'';
+ const legacyPay189=typeof settleArms189==='function'?settleArms189(state,j,fell):'';
  settleSeam10(state,j,fell);
  const household=typeof companionJourney6==='function'?companionJourney6(state,j,fell).map(x=>'<p>'+escapeVale(x)+'</p>').join(''):'';
  const border=typeof dominionReturn7==='function'?dominionReturn7(state,j,fell):'';
@@ -313,7 +317,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+roadPay179+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -386,6 +390,7 @@ function action(a){
  if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
  if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
  if(!j&&op==='jobs16')return jobsAction16(arg);
+ if(!j&&op==='tales189')return talesAction189(arg);
  if(!j&&op==='supply16'){
   if(claimGift16(state)){save();screen();workPanel16();soundCue('gear');toast('Daily supplies collected')}
   return;

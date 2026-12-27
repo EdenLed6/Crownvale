@@ -189,10 +189,12 @@ function pickTrips11(s,filter){
  if(plan)add(plan);
  const nextLamp=choices.find(g=>g.j.expanse!=null&&lampQuest11(s,g.j.expanse));
  if(nextLamp)add(nextLamp);
+ const pool=typeof variedTrips189==='function'&&s.recent189?.length?variedTrips189(s,choices):choices;
+ if(pool!==choices)add(pool.find(g=>!selected.includes(g)&&g.risk<=Math.min(5,2+Math.floor(s.chapter/3))));
  const varied=suggest10(s);
  if(varied>=0)add(choices.find(g=>g.j.expanse===varied));
  for(const section of ['zone:','wild:','land:']){
-  const options=choices.filter(g=>g.key.startsWith(section));
+  const options=pool.filter(g=>g.key.startsWith(section));
   add(options.find(g=>!g.known)||options[0]);
  }
  return selected;

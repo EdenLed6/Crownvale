@@ -166,6 +166,7 @@ function works(){
  crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+service161(s,i)*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(service161(s,i)<d.workers[i]?' · '+(d.workers[i]-service161(s,i))+' reserve':d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
  '<small>Supplies on saga wins · Guards immediately</small>'+ 
  '<div class="policies">'+policies.map(([name,pic,info,ok],k)=>btn('policy:'+k,icon(pic)+'<b>'+name+'</b><small>'+(!ok(s)?(s.charters?.length||0)+'/'+[1,3,6,10][k]+' seals':info)+'</small>',s.policy===k?'chosen':'',name,!ok(s))).join('')+'</div>'+
+ (typeof quarterBook189==='function'?quarterBook189(s):'')+
  '<details class="fold"><summary>Town · '+cityPulse(s).morale+'% morale</summary>'+pulsePanel()+'<small>'+roadNetwork(s)+' roads linked · +2 coins each per saga win</small></details>'+
  '<details class="fold"><summary>History</summary>'+d.log.slice(0,12).map(m=>'<p class="dvEntry">'+escapeVale(m)+'</p>').join('')+'</details>',false);
 }

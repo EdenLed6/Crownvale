@@ -1,0 +1,26 @@
+
+BEGIN tales189 2026-12-27T16:20:08.716Z
+PASS { paths: 96, people: 30, clues: 48, regions: 20 }
+
+PASS tales189 2026-12-27T16:20:15.098Z
+
+BEGIN sound189 2026-12-27T16:20:15.099Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-27T16:20:18.011Z
+
+BEGIN atlas179 2026-12-27T16:20:18.012Z
+PASS permanent Realm, direct tracking and retention, stale inputs, minimum risk and reversible preview
+
+PASS atlas179 2026-12-27T16:20:21.627Z
+
+BEGIN expanse23 2026-12-27T16:20:21.628Z
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+
+PASS expanse23 2026-12-27T16:20:36.511Z
+
+BEGIN map31 2026-12-27T16:20:36.512Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-27T16:20:44.087Z

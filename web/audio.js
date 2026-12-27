@@ -1,7 +1,7 @@
 'use strict';
 const soundtrack=(()=>{
  const localClips=null;
- const mix={Music:42,Ambience:48,Effects:55};
+ const mix={Music:58,Ambience:48,Effects:55};
  // Existing Foley only. Preserve the shared strike limiter and the warning channel.
  const hits12=[['metal',2.38,.55,.56],['metal',7.02,.6,.56],['metal',4.46,.39,.47],
   ['metal',.24,.18,.38],['metal',2.43,.22,.45],['metal',6.47,.75,.45]];
@@ -16,7 +16,7 @@ const soundtrack=(()=>{
  // Separate warning cooldowns from gear pickups and dodges. An enemy
  // winding up may quiet a pickup, never its own warning.
  sheet.eliteTell=sheet.gear;sheet.foeTell=sheet.roll;
- let context,master,limiter,loading,suspending,scene='',bed,theme,nextTheme=0,paused=false;
+ let context,master,limiter,loading,suspending,scene='',bed,theme,townTune='',paused=false;
  const buffers={},buses={},last={},loops={};
  const scores=['glade','crypt','tide','peril','skirmish','warden','harbor'];
  const finales=['coronation','triumph','lament'];
@@ -36,7 +36,7 @@ const soundtrack=(()=>{
  }
  const silent=()=>paused||document.hidden||!state.sound;
  function levels(){
-  for(const k in mix)mix[k]=Number.isFinite(state.mix?.[k])?clamp(state.mix[k],0,100):({Music:42,Ambience:48,Effects:55})[k];
+  for(const k in mix)mix[k]=Number.isFinite(state.mix?.[k])?clamp(state.mix[k],0,100):({Music:58,Ambience:48,Effects:55})[k];
   if(!context)return;
   master.gain.value=state.sound?1:0;
   limiter.threshold.value=state.access43?.quiet?-24:-2;limiter.ratio.value=state.access43?.quiet?5:12;
@@ -45,7 +45,30 @@ const soundtrack=(()=>{
  async function read(k){
   const data=localClips?Uint8Array.from(atob(localClips[k]),x=>x.charCodeAt(0)).buffer:await fetch(k+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+k);return r.arrayBuffer()});
   const decoded=await context.decodeAudioData(data);
-  buffers[k]=scores.includes(k)||k==='timber'?musicLoop(decoded):decoded;
+  buffers[k]=scores.includes(k)?musicLoop(decoded):decoded;
+ }
+ // Arrange only the approved Foley recordings. No market voices on the town bus.
+ function courtyard189(){
+  const hz=context.sampleRate,out=context.createBuffer(2,Math.round(37*hz),hz);
+  function cut(clip,at,len,when,pan,rate,level){
+   const source=buffers[clip].getChannelData(0),n=Math.round(len*hz),head=Math.round(at*hz);
+   const left=out.getChannelData(0),right=out.getChannelData(1),base=Math.round(when*hz);
+   let peak=.001;
+   for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(source[head+Math.floor(i*rate)]));
+   for(let i=0;i<n;i++){
+    const sample=source[head+Math.floor(i*rate)]*level/peak*Math.min(1,i/(hz*.013),(n-1-i)/(hz*.063));
+    left[base+i]+=sample*(1-pan)*.5;right[base+i]+=sample*(1+pan)*.5;
+   }
+  }
+  for(const [t,pan] of [[1.4,-.5],[15.3,.44],[27.1,-.25]]){
+   for(let i=0;i<7;i++)cut('valley',23.1+(i%2)*.07,.35,t+i*.42,pan*(1-i/3),.84+(i%3)*.065,.107+.034*Math.sin(i*.6));
+  }
+  for(const [t,pan] of [[6.2,.53],[22.2,-.46],[34.6,.37]]){
+   cut('metal',4.42,.68,t,pan,.81,.086);cut('metal',2.32,.78,t+.83,pan,.73,.074);
+  }
+  cut('valley',23.98,2.1,10.15,-.3,.92,.146);cut('valley',26,2.2,11.86,.26,.77,.113);
+  cut('valley',24.1,1.1,30.84,.33,.95,.115);
+  return out;
  }
  function ambience(zone,start,length,key='valley'){
   if(loops[zone])return loops[zone];
@@ -105,14 +128,18 @@ const soundtrack=(()=>{
    bed=layer('valley','Ambience',start,len,vol,true,.65);
   }
   weatherMix(j,zone);
-  const market=!j&&state.town?.length>=7&&buffers.timber;
-  if(market&&!marketTrack)marketTrack=layer('timber','Ambience',0,18,.42,true,.8);
+  const market=!j&&buffers.timber&&(state.town?.length>=7||state.posts17?.some(Boolean));
+  if(market&&!marketTrack)marketTrack=layer('timber','Ambience',0,buffers.timber.duration,state.town?.length>=7?.64:.43,true,.8);
   if(!market&&marketTrack){fadeOut(marketTrack);marketTrack=null}
+  if(j)townTune='';
   if(j?.road)resultCue='';
   chooseScore(resultCue||musicFor(j,zone));
  }
  function musicFor(j,zone){
-  if(!j)return state.paths8?.active>=0&&state.paths8.points[state.paths8.active]>=6&&buffers.festival?'festival':'ferry';
+  if(!j){
+   const preferred=state.paths8?.active>=0&&state.paths8.points[state.paths8.active]>=6?'festival':'ferry';
+   return townTune&&buffers[townTune]?townTune:buffers[preferred]?preferred:buffers.ferry?'ferry':'festival';
+  }
   if(j.cleared||j.trophy)return '';
   if(j.road)return 'glade';
   let nearby=false,fighting=false;
@@ -130,17 +157,20 @@ const soundtrack=(()=>{
  }
  function chooseScore(key){
   if(score===key&&theme)return;
-  if(!buffers[key]||!mix.Music||(key==='ferry'||key==='festival')&&context.currentTime<nextTheme)key='';
+  if(!buffers[key]||!mix.Music)key='';
   if(theme){fadeOut(theme);theme=null}
   score=key;if(!key)return;
   const loop=scores.includes(key),result=finales.includes(key);
   const track=layer(key,'Music',0,buffers[key].duration,result?.79:loop?.43:.56,loop,result?.06:.45);
   theme=track;
-  if(key==='ferry'||key==='festival')nextTheme=context.currentTime+185;
+
   track.source.onended=()=>{
    if(theme!==track)return;
    theme=null;score='';
    if(result){resultCue='';sceneMix()}
+   else if((key==='ferry'||key==='festival')&&!state.journey){
+    townTune=key==='ferry'?'festival':'ferry';sceneMix();
+   }
   };
  }
  function result(key,j){
@@ -179,10 +209,11 @@ const soundtrack=(()=>{
   }
   if(!loading||retry===true){
    const missing=[];
-   for(const k of ['metal','valley','ferry','festival','timber','seasonair',...finales,...scores])if(!buffers[k])missing.push(k);
+   for(const k of ['metal','valley','ferry','festival','seasonair',...finales,...scores])if(!buffers[k])missing.push(k);
    if(missing.length)loading=Promise.allSettled(missing.map(read)).then(results=>{
     let failed=false;
     for(const r of results)if(r.status==='rejected'){failed=true;console.error(r.reason)}
+    if(!buffers.timber&&buffers.valley&&buffers.metal)buffers.timber=courtyard189();
     if(failed)toast('Audio unavailable. Toggle sound to retry.');
     sceneMix();
    });

@@ -1,0 +1,25 @@
+
+BEGIN vale189 2026-12-27T16:10:27.562Z
+PASS saga status, charter toggle, map and journal filters in four layouts, preference history [ 'land:0', 'wild:wood', 24 ]
+
+PASS vale189 2026-12-27T16:10:32.493Z
+
+BEGIN atlas161 2026-12-27T16:10:32.493Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T16:10:36.481Z
+
+BEGIN journal161 2026-12-27T16:10:36.481Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-27T16:10:40.771Z
+
+BEGIN fieldguide4 2026-12-27T16:10:40.772Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-27T16:10:44.759Z
+
+BEGIN city-ui 2026-12-27T16:10:44.759Z
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+
+PASS city-ui 2026-12-27T16:10:51.520Z

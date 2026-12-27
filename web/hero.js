@@ -118,6 +118,7 @@ function heroValid(s){
  if(!Array.isArray(h.skills)||h.skills.length>54||heroSkillFree(h)<0||new Set(h.skills).size!==h.skills.length||!h.skills.every(i=>heroInRange(i,0,89)&&heroNodes[i].req.every(k=>h.skills.includes(k))))return false;
  if(!Array.isArray(h.bag)||h.bag.length>150||!h.bag.every(v=>v&&heroInRange(v.id,0,149)&&heroInRange(v.gem,-1,2)&&heroInRange(v.enchant,-1,2))||new Set(h.bag.map(v=>v.id)).size!==h.bag.length)return false;
  if(!h.kits.every(k=>k&&array(k.wear,8)&&k.wear.every((id,slt)=>id===-1||heroInRange(id,0,149)&&heroCatalog[id].slot===slt&&h.bag.some(v=>v.id===id))&&array(k.bar,4)&&k.bar.every(v=>v===-1||heroInRange(v,0,13)&&heroKnows(h,v))&&new Set(k.bar.filter(v=>v>=0)).size===k.bar.filter(v=>v>=0).length))return false;
+ if(typeof validArms189==='function'&&!validArms189(s))return false;
  const j=s.journey;
  if(j?.shot>0){
   const m=j.mark;
@@ -452,6 +453,8 @@ function heroAdvance(s,dt){
    const n=j.nodes[j.mark.index];
    if(j.room===j.mark.room&&n&&enemy(n)&&!n.done&&(!n.beast||inSight(j,n))){
     if(j.mark.slow)n.slow=2.5;
+    if(j.mark.charge189!==undefined&&typeof usePath189==='function'&&(!j.wild||inSight(j,n)))usePath189(s,n,j.mark.charge189);
+    delete j.mark.charge189;
     const dealt=hitEnemy(s,n,j.mark.damage);
     if(typeof pop==='function'){
      pop(n,'-'+dealt);
@@ -565,7 +568,7 @@ function heroPanel(){
  }else if(!h.bag.length){
   cue='<div class="hrHint">'+icon('chest')+'First gear · Win a dungeon</div>';
  }else{
-  cue=btn('hr:slot:0:-1:-1',icon(weapon[1])+'<span>'+(heroCatalog[kit.wear[0]]?.name||weapon[0])+' · '+heroReach(state).toFixed(1)+' m</span><b>›</b>','hrHint');
+  cue=btn('hr:slot:0:-1:-1',icon(weapon[1])+'<span>'+(heroCatalog[kit.wear[0]]?.name||weapon[0])+' · '+heroReach(state).toFixed(1)+' m'+(typeof armHint189==='function'?armHint189(state,heroCatalog[kit.wear[0]]):'')+'</span><b>›</b>','hrHint');
  }
  if(typeof regaliaBadge13==='function')cue+=regaliaBadge13(state,heroCatalog[kit.wear[0]]);
  const active=stats.sets.map((n,i)=>n?'<div class="hrWorn">'+heroSets[i][0]+' ×'+n+' · '+heroSets[i][2]+' / pair</div>':'').join('');
@@ -600,7 +603,7 @@ function heroBrowse(slot=-1,tier=-1,owned=-1,restore=false){
   const active=kit.wear.includes(p.id),found=h.bag.some(v=>v.id===p.id);
   const status=(state.shell9?.favorites.includes('g'+p.id)?'♥ ':'')+(state.master7&&masterIndex7(state,p.id)!==undefined?'♛ ':'')+(active?'✓ Worn':found?'Owned':heroRequirement(h,p)?(p.tier?'Zone '+heroLocks[p.tier]:'1 win'):icon('fire')+heroEmbers(p));
   body+=btn('hr:item:'+p.id,heroToken(p,p.slot)+'<span><b>'+p.name+'</b><small>'+p.family+' · '+hrShortStat(p)+'</small></span><em>'+status+'</em>',
-    'hrPattern'+(active?' hrOn':'')+(hrPage.item===p.id?' hrRecent':''),p.name+' · '+heroSlots[p.slot]+' · '+(p.slot?'':heroWeapons[p.weapon][0]+' · ')+p.family+' · '+heroRarities[p.tier]);
+    'hrPattern'+(active?' hrOn':'')+(hrPage.item===p.id?' hrRecent':''),p.name+' · '+heroSlots[p.slot]+' · '+(p.slot?'':(typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0])+' · ')+p.family+' · '+heroRarities[p.tier]);
  }
  body+='</div><small id="hrNoItems" '+(list.length?'hidden':'')+'>No matching gear.</small>';
  heroBook(slot<0?'All gear':slot===0?'Weapons':heroSlots[slot],slot<0?'chest':heroIcons[slot],'home',body,'browse');
@@ -637,11 +640,12 @@ function heroInspect(id){
  hrPage.item=id;
  const v=h.bag.find(v=>v.id===id),active=kit.wear.includes(id),slot=p.slot,forge=hrPage.site==='forge';
  if(!forge&&!v)return;
- let body='<div class="hrFocus" style="--hue:'+heroColors[p.tier]+'"><canvas tabindex="0" id="gearTry" aria-label="Preview '+p.name+', drag to rotate"></canvas><span><strong>'+p.name+'</strong><small>'+
-  heroRarities[p.tier]+' · '+(slot?heroSlots[slot]:heroWeapons[p.weapon][0])+'</small><small>'+hrShortStat(p)+'</small>'+
+ let body=bench12(p,true)+'<div class="hrFocus item189" style="--hue:'+heroColors[p.tier]+'"><span><strong>'+p.name+'</strong><small>'+
+  heroRarities[p.tier]+' · '+(slot?heroSlots[slot]:(typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0]))+'</small><small>'+hrShortStat(p)+'</small>'+
   (v?.gem>=0?'<small>'+heroGems[v.gem]+' · '+heroGemEffects[v.gem]+'</small>':'')+
   (v?.enchant>=0?'<small>'+heroEnchants[v.enchant]+' · '+heroEnchantEffects[v.enchant]+'</small>':'')+'</span></div>'+
   (s.master7&&typeof masterEffect7==='function'&&masterEffect7(s,p)?'<div class="wardLine7">♛ '+masterEffect7(s,p)+'</div>':'')+(active?'<div class="hrCompared">Worn · Kit '+(h.active+1)+' · '+p.name+'</div><div class="hrCompare">'+[['sword','Power',power(s)],['heart','Life',health(s)],['energy','Stamina',heroStats(s).stamina]].map(([i,l,n])=>'<span>'+(i==='energy'?energy15:icon(i))+'<small>'+l+'</small><b>'+n+'</b></span>').join('')+'</div>':(forge&&v?'<div class="hrCompared">In bag · If worn</div>':'')+heroCompare(p,false,!!v))+(typeof favor9==='function'?'<div class="itemStar9">'+favor9({id:'g'+id,name:p.name})+'<b>Favorite</b> · Show first</div>':'');
+ if(typeof explain189==='function')body+=explain189(p,s,!forge&&!!v);
  if(typeof regaliaBadge13==='function')body+=regaliaBadge13(s,p);
  if(v&&!forge){
   body+=active?'<div class="equipped15" role="status">✓ Worn · Kit '+(h.active+1)+'</div>':cta('hr:equip:'+id,icon('shield')+'Equip · Kit '+(h.active+1),'primary');
@@ -670,8 +674,7 @@ function heroInspect(id){
  }
  heroBook(heroSlots[slot],p.icon,'home',body,'item');
  if(v&&forge)bindSmith15(s,p,v);
- const outfit=kit.wear.slice();outfit[slot]=p.id;
- mountMirror($('gearTry'),{...state,hero:{active:0,kits:[{wear:outfit}]}});
+ mountBench12(p,modal.querySelector('.hrBook'));
 }
 function heroTalents(tree=0,selected=-1){
  if(!heroTrees[tree])return;
@@ -727,6 +730,12 @@ function heroAction(a){
   return true;
  }
  if(s.journey)return true;
+ if(op==='tune189'){
+  if(!hrPage.site&&hrPage.view==='item'&&hrPage.item===id&&typeof tune189==='function'&&modal.querySelector('.tune189 [data-do="hr:tune189:'+id+':'+k+'"]')&&tune189(s,id,k)){
+   const card=modal.querySelector('.card'),scroll=card.scrollTop;save();heroInspect(id);modal.querySelector('.card').scrollTop=scroll;soundCue('gear');
+  }
+  return true;
+ }
  const previous=s.hero?.active,priorSlot=op==='bind'&&k>=0?heroKit(s)?.bar.indexOf(k):-1;
  if(op==='undoKit'){
   if(hrPage.previousKit!==id)return true;
@@ -757,7 +766,7 @@ function heroAction(a){
  else if(op==='item')heroInspect(id);
  else if(op==='quick'){hrPage.origin='home';heroInspect(id)}
  else if(op==='forget')heroBook('Retrain','gold','tree',barPreview15(s)+cta('hr:reset:0','Retrain · 5 coins','red',s.gold<5)+cta('hr:tree','Cancel',''),'retrain');
- else if(op==='confirm'&&heroCatalog[id]&&(!s.master7||masterIndex7(s,id)===undefined))heroBook('Salvage','fire','home','<p>Destroy '+heroCatalog[id].name+' and its enhancements?</p>'+cta('hr:break:'+id,'Salvage · +'+(1+heroCatalog[id].tier)+' embers','red')+cta('hr:item:'+id,'Cancel',''),'salvage');
+ else if(op==='confirm'&&heroCatalog[id]&&(!s.master7||masterIndex7(s,id)===undefined))heroBook('Salvage','fire','home','<p>Destroy '+heroCatalog[id].name+' and its enhancements?</p>'+(s.hero.bag.find(v=>v.id===id)?.vow189?.length?'<p>Weapon victories will be lost.</p>':'')+cta('hr:break:'+id,'Salvage · +'+(1+heroCatalog[id].tier)+' embers','red')+cta('hr:item:'+id,'Cancel',''),'salvage');
  else if(heroChange(s,op,id,k)){
   if(op==='make'&&typeof finishProject10==='function')finishProject10(s,'g'+id,1);
   const scroll=modal.querySelector('.card')?.scrollTop||0;

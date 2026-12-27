@@ -97,7 +97,7 @@ function caseGuide(s,i){
  return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
 }
 function caseList(s){
- return '<h3>Investigations</h3>'+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
+ return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
   const g=caseGuide(s,i);
   const choice=row('inquiry:'+i,g.pic,title,casePlaces[i]+' · '+g.progress+(g.done?'':' · '+(75+25*i)+' XP'));
   return i===0?choice.replace(icon(g.pic),badge15('quilt')):choice;

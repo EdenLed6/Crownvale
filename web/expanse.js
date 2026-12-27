@@ -35,7 +35,7 @@ function fieldFlood(grid,start){
  for(let i=0;i<list.length;i++)for(const n of adj23(list[i]))if(grid[n]&&dist[n]===-1){dist[n]=dist[list[i]]+1;list.push(n)}
  return {list,dist};
 }
-function shapeField(i,seed,under=false,patrol=seed){
+function shapeField(i,seed,under=false,patrol=seed,province=null){
  let rng=roll23(seed);
  const grid=new Array(841).fill(0),phase=6.28*rng(),mirror=rng()<.5?-1:1;
  for(let z=-14;z<=14;z++)for(let u=-14;u<=14;u++){
@@ -76,6 +76,7 @@ function shapeField(i,seed,under=false,patrol=seed){
   }
  }
  if(under)underground43(i,grid,rng);
+ else if(province&&typeof terrainShift189==='function')terrainShift189(province,grid);
  if(typeof carveLand42==='function')carveLand42(i,seed,grid);
  const {list,dist}=fieldFlood(grid,start);
  for(let k=0;k<841;k++)if(dist[k]<0)grid[k]=0;
@@ -97,7 +98,7 @@ function startExpanse(s,i,tier,under=false){
  if(!regions23[i]||!Number.isInteger(i)||!Number.isInteger(tier)||tier<1||tier>5||s.journey)return false;
  const meta=regions23[i],run=s.outlands?.[i]||0,patrol=Math.floor(Math.random()*4294967295);
  const seed=under?patrol:s.seasons5?.[i]?.seed??patrol;
- const {grid,start,list,spot,rng}=shapeField(i,seed,under,patrol);
+ const {grid,start,list,spot,rng}=shapeField(i,seed,under,patrol,s.reaches189?.[i]);
  const j={id:i%4,expanse:i,wild:'expanse',tier,seed,run,grid,...fieldPoint(start),face:Math.PI,hp:health(s),clock:0,agility:rankOf(s,'grace'),loot:cost(),xp:0,kills:0,startLevel:level(s),nodes:[],fog:Array(841).fill(0),order:[],lights:[false,false,false,false,false],found:0,need:3,escort:false,hazards:[]};
  if(under)j.under43=true;
  const mark=(t,k,extra)=>j.nodes.push({t,...fieldPoint(k),...extra});
@@ -148,6 +149,7 @@ function startExpanse(s,i,tier,under=false){
  if(typeof muster7==='function')muster7(j);
  if(typeof installStory10==='function')installStory10(s,j);
  if(typeof embarkWorks13==='function'&&!under)embarkWorks13(s,j);
+ if(!under&&typeof pledgeReady189==='function')pledgeReady189(s,j);
  j.ordered=route||meta.job==='rescue';s.journey=j;s.visits++;surveyField(j);return true;
 }
 // A cache keeps its regional stock slot even when a retreat rolls new terrain.
@@ -159,6 +161,7 @@ function relicBonus(s,kind){
 }
 const relicEffect=i=>({life:'+4 HP',strike:'+1 attack',gold:'+2 gold / boss',wood:'+1 wood / cache',stone:'+1 stone / cache',food:'+1 food / cache',vision:'+0.5 sight'})[relicKinds[i]];
 function validExpanseSave(s){
+ if(typeof validRealm189==='function'&&!validRealm189(s))return false;
  if(typeof validRoad179==='function'&&!validRoad179(s))return false;
  if(s.outlands!=null&&(!Array.isArray(s.outlands)||s.outlands.length!==20||!s.outlands.every(n=>Number.isSafeInteger(n)&&n>=0)))return false;
  if(s.explorations!=null&&(typeof s.explorations!=='object'||Array.isArray(s.explorations)||!Object.entries(s.explorations).every(([k,n])=>allWildKeys.includes(k)&&Number.isSafeInteger(n)&&n>=0)))return false;
@@ -250,7 +253,7 @@ function fieldVision(j){
  if(j.deep6?.below)return 8.5;
  const p=regions23[j.expanse].art;
  if(j.watch13?.rule===0)return 7+3*Math.sin(j.clock*.6);
- return (j.found>0&&typeof guildGift13==='function'&&guildGift13(state,3)?2:0)+(typeof bondPower13==='function'&&state?.journey===j?bondPower13(state,2):0)+(j.deep6?.delivered>=0&&j.deep6.cargo===2?2:0)+(j.season5?seasonSight5(j.season5):0)+(j.front43?.spent&&j.front43.mode===3?3:0)+(j.land42?.boon===1?2:0)+.75*bellRank(state,0)+.5*relicBonus(state,'vision')+(({haunt:5.7+j.found*1.3,ice:6.5+Math.sin(j.clock*.32)*1.6,sand:7+2.4*Math.sin(j.clock*.38),mine:6,tomb:5.8,grass:11,giant:10,curse:6+j.found,cloud:10})[p]||8.4);
+ return (j.sight189||0)+(j.found>0&&typeof guildGift13==='function'&&guildGift13(state,3)?2:0)+(typeof bondPower13==='function'&&state?.journey===j?bondPower13(state,2):0)+(j.deep6?.delivered>=0&&j.deep6.cargo===2?2:0)+(j.season5?seasonSight5(j.season5):0)+(j.front43?.spent&&j.front43.mode===3?3:0)+(j.land42?.boon===1?2:0)+.75*bellRank(state,0)+.5*relicBonus(state,'vision')+(({haunt:5.7+j.found*1.3,ice:6.5+Math.sin(j.clock*.32)*1.6,sand:7+2.4*Math.sin(j.clock*.38),mine:6,tomb:5.8,grass:11,giant:10,curse:6+j.found,cloud:10})[p]||8.4);
 }
 function fieldGoal(j){
  if(j.cleared)return j.commission?'Contract secured':j.run?'Region secured':'Relic secured';
@@ -269,7 +272,7 @@ function fieldControls(j,n,act){
  const side=j.front43&&!n?frontPrompt43(j):null;
  const seasonal=j.season5&&!n&&seasonHint5(j);
  const local=!n&&!j.mission8?.fuse&&typeof storyAction10==='function'?storyAction10(j):null;
- const message=(j.deep6?.storm?.time?storms6[j.deep6.storm.kind]:null)||combatCue(j)||(j.road179&&roadHint179(j))||(j.pact172&&pactHint172(j,state))||(j.watch13&&watchHint13(j))||(j.survey13&&workHint13(state,j))||local?.hint||(typeof caseAim11==='function'&&caseAim11(j))||(door>=0?settlements6[j.expanse][door]:null)||(side?.label&&side.hint)||seasonal?.hint||side?.hint||(j.cleared?secured41(j):crossing?'Cross · '+landBoons42[crossing.boon][1]:fieldGoal(j));
+ const message=(j.deep6?.storm?.time?storms6[j.deep6.storm.kind]:null)||combatCue(j)||(j.road179&&roadHint179(j))||(typeof witnessHint189==='function'&&witnessHint189(state,j))||(j.relief189&&reliefHint189(j))||(j.pact172&&pactHint172(j,state))||(j.watch13&&watchHint13(j))||(j.survey13&&workHint13(state,j))||local?.hint||(typeof caseAim11==='function'&&caseAim11(j))||(door>=0?settlements6[j.expanse][door]:null)||(side?.label&&side.hint)||seasonal?.hint||side?.hint||(j.cleared?secured41(j):crossing?'Cross · '+landBoons42[crossing.boon][1]:fieldGoal(j));
  if($('taskLine').textContent!==message)$('taskLine').textContent=message;
  const job=regions23[j.expanse].job;
  const verb=n?.site!=null?({tracks:'Trace',fires:'Light',shelter:'Warm',vents:'Seal',stars:'Read',cleanse:'Cleanse',rescue:['Light','Rescue','Dock'][n.site],ore:'Mine',mirror:'Turn',seals:'Unseal',siege:'Take',sluice:'Drain'})[job]:n?'Gather':'Search';
@@ -288,13 +291,14 @@ function fieldControls(j,n,act){
  if($('radar').dataset.stamp!==String(t)){$('radar').dataset.stamp=t;fieldRadar($('radar'),j,true)}
  captureVitals(j);
 }
-function fieldRadar(el,j,local=false){paintChart(el,j,local);if(j.road179)chartRoad179(el,j,local)}
+function fieldRadar(el,j,local=false){paintChart(el,j,local);if(j.road179)chartRoad179(el,j,local);if(j.relief189)reliefChart189(el,j,local)}
 function fieldMap(j){
  if(j.deep6?.below)return deepMap6(j);
  const a=regions23[j.expanse];
- panel(j.under43?halls43[j.expanse][0]:a.name,'map','<div class="tierLine">'+(typeof following11==='function'&&following11(j)?tales11[j.expanse][0]:fieldGoal(j))+'<b>'+exploration(j)+'%</b></div>'+(j.road179?roadCard179(j):'')+adventureChart(j)+(j.pact172?pactCard172(state,j):'')+(typeof surveyCard13==='function'?surveyCard13(state,j):'')+(typeof lampCard11==='function'?lampCard11(state,j):'')+(typeof storyMap10==='function'?storyMap10(j):'')+(j.land42?'<details class="fieldOptions15"><summary>Local trails · Crossings & rewards</summary>'+atlasCrossings42(j)+'</details>':'')+'<div class="kit">'+icon(a.pic)+a.gift+' · '+relicEffect(j.expanse)+icon('sword')+j.kills+'</div>'+lootMark41(j)+prices(j.loot)+cta('close','Resume'),false);
+ panel(j.under43?halls43[j.expanse][0]:a.name,'map','<div class="tierLine">'+(typeof following11==='function'&&following11(j)?tales11[j.expanse][0]:fieldGoal(j))+'<b>'+exploration(j)+'%</b></div>'+(typeof taleField189==='function'?taleField189(state,j):'')+(j.road179?roadCard179(j):'')+(j.relief189?reliefCard189(state,j):'')+adventureChart(j)+(j.pact172?pactCard172(state,j):'')+(typeof surveyCard13==='function'?surveyCard13(state,j):'')+(typeof lampCard11==='function'?lampCard11(state,j):'')+(typeof storyMap10==='function'?storyMap10(j):'')+(j.land42?'<details class="fieldOptions15"><summary>Local trails · Crossings & rewards</summary>'+atlasCrossings42(j)+'</details>':'')+'<div class="kit">'+icon(a.pic)+a.gift+' · '+relicEffect(j.expanse)+icon('sword')+j.kills+'</div>'+lootMark41(j)+prices(j.loot)+cta('close','Resume'),false);
  bindAdventureChart(j);
  if(j.road179)chartRoad179(modal.querySelector('.chartView canvas'),j,false);
+ if(j.relief189)reliefChart189(modal.querySelector('.chartView canvas'),j);
 }
 function useField(j,n){
  if(!n){
@@ -341,6 +345,8 @@ function updateField(j,dt){
  j.clock+=dt;
  if(j.deep6?.below)return stepDeep6(j,dt);
  if(j.road179)tickRoad179(j,dt);
+ if(j.relief189)tickRelief189(j,dt);
+ if(j.aid189&&j.hit>0&&j.hp>0){j.hp=Math.min(health(state),j.hp+j.aid189);delete j.aid189}
  if(j.watch13)tickWatch13(j);
  if(j.pact172)tickPact172(state,j,dt);
  if(j.survey13)tickWorks13(state,j,dt);
@@ -381,6 +387,7 @@ function resolveField(s){
   const bonus=2+j.tier+(j.expanse%3);
   const award=cost(0,0,0,bonus+2*relicBonus(s,'gold')+Math.floor(j.seed%7));
   award[goods[j.expanse%4]]+=bonus*2;
+  if(!j.under43&&s.reaches189?.[j.expanse]?.links[2]===3)award.gold+=2;
   loot(s,award,25*j.tier);
   j.steelEarned=j.tier+(j.run===0?1:0);s.steel+=j.steelEarned;
   j.ore=j.tier;j.insight=j.run?1:3;s.domain.ore+=j.ore;s.domain.ink+=j.insight;
@@ -515,12 +522,14 @@ function expanseTerrain(j){
   }
   signs.push({n,obj,fire});
  }
+ const reliefVisual=!j.under43&&typeof reliefScene189==='function'&&reliefScene189(state,j);
  const roadVisual=!j.under43&&typeof terrain179==='function'&&terrain179(state,j);
  const trail=new T.Group();for(let d=-1;d<=1;d++)cone(trail,0xffdd73,d*.24,.27,0,.115,.49).rotation.z=d*.54;
  const guide=bake(trail,false);root3.add(guide);
  return t=>{
   if(landscape)landscape(t);
   if(roadVisual)roadVisual(t);
+  if(reliefVisual)reliefVisual(t);
   for(const c of chunks){const b=c.geometry.boundingSphere;c.visible=Math.hypot(b.center.x-j.x,b.center.z-j.z)<b.radius+12}
   for(const {obj,k,y} of markers){obj.visible=!j.cleared&&j.hazards.includes(k);obj.position.y=y+.08*Math.sin(t*5)}
   for(const {obj,n,fire} of signs){

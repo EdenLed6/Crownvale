@@ -1,0 +1,57 @@
+tales
+tales189:board
+tales189:read-0
+tales189:pick-0-1
+tales189:solve-0-1-1
+quests175
+show175:mystery189
+country:0
+venture
+walkRoad
+origin {
+  x: 0,
+  z: 29.400000000000002,
+  seen: 6,
+  title: 'Chart 25%',
+  seed: 3788498959
+}
+status
+768 6 108
+739 7 108
+710 8 108
+681 9 108
+652 10 108
+623 11 108
+594 13 108
+565 14 108
+564 15 108
+563 16 108
+534 17 108
+505 17 108
+476 18 108
+447 18 108
+418 18 108
+389 20 108
+360 22 108
+331 23 108
+302 24 108
+273 24 108
+arrival {
+  x: -4.899997093237325,
+  z: -11.624993954134759,
+  hp: 108,
+  k: 273,
+  seen: 25,
+  dx: -0.000002906762675003449,
+  dz: -3.0750060458652424,
+  ok: true
+} { distance: 46.09079999999992 }
+status
+leave
+confirmLeave
+tales
+tales189:board
+tales189:read-0
+tales189:judge-0-1
+tales189:verdict-0-1
+PASS Touch walk, safe return, verdict, two reloads

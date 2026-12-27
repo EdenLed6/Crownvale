@@ -34,7 +34,7 @@ function questRows175(s,data,filter){
    const g=guardGuide161(s,'guard'+i);
    if(g.done)add(g,'done');
   }
-  for(const [i,b] of s.saga.books.entries())if(b.story)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Sagas',tool:'sagas'},'done');
+  for(const [i,b] of s.saga.books.entries())if(b.story===8)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Sagas',tool:'sagas'},'done');
  }else if(filter==='available'){
   for(const g of data.available)add(g,'offer');
   for(let i=0;i<13;i++){
@@ -48,6 +48,8 @@ function questRows175(s,data,filter){
    const kind=g.ready?'ready':g.key===data.tracked[0].key?'primary':'secondary';
    add(g,kind,g.ready&&data.reward?[data.reward]:mapAreas175(g));
   }
+  const lead=typeof taleGuide189==='function'&&taleGuide189(s);
+  if(lead)add(lead,'secondary');
   if(s.trace9?.focus>=0){
    const i=s.trace9.focus;
    add({key:'trace'+i,title:chronicles9[i][0],progress:bitCount9(s.trace9.mask[i])+'/2'},'secondary',['land:'+i]);
@@ -149,6 +151,7 @@ function mapBook175(){
  }).join('');
  chart.querySelector('.worldSheet')?.remove();
  chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame book175"><div class="worldHead">'+glyph('quest')+'<h2>Map quests</h2>'+btn('dismissWorld','×','round','Show map')+'</div><nav>'+tabs+'</nav><div class="questRows175">'+(rows||'<p>No '+a.filter175+' quests yet</p>')+'</div></section>');
+ if(typeof bookFilters189==='function')bookFilters189(chart,a.rows175);
 }
 function mapAction175(op,arg){
  const a=atlas23;

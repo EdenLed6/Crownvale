@@ -1,0 +1,33 @@
+
+BEGIN hero189 2026-12-27T16:10:27.573Z
+page.evaluate: Error: second victory cheaper charge
+    at expect (eval at evaluate (:311:30), <anonymous>:2:41)
+    at eval (eval at evaluate (:311:30), <anonymous>:20:5)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (tests\hero189.cjs:8:17)
+    at tests\hero189.cjs:13:22 {
+  log: []
+}
+
+FAIL hero189 2026-12-27T16:10:29.523Z
+
+BEGIN atlas179 2026-12-27T16:10:29.524Z
+PASS permanent Realm, direct tracking and retention, stale inputs, minimum risk and reversible preview
+
+PASS atlas179 2026-12-27T16:10:32.744Z
+
+BEGIN roads179 2026-12-27T16:10:32.745Z
+100 region/risk combinations, 8 touch expeditions, save/reload, legacy travel, failure and payout checks
+
+PASS roads179 2026-12-27T16:10:40.841Z
+
+BEGIN city151 2026-12-27T16:10:40.842Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-27T16:10:45.803Z
+
+BEGIN research31-ui 2026-12-27T16:10:45.803Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-27T16:10:50.849Z

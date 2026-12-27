@@ -85,6 +85,7 @@ function selectTab161(tab){
  const locked=root.querySelector('.locked161');if(locked)locked.hidden=!available;
  const projects=root.querySelector('.projects15');
  if(projects)projects.hidden=done||!Array.from(projects.children).some(el=>el.tagName!=='SUMMARY'&&!el.hidden);
+ if(typeof journalFilters189==='function')journalFilters189(root,available);
  root.dataset.view161=tab;
  const card=root.closest('.card');card.scrollTop=0;
 }
@@ -132,6 +133,8 @@ function arrangeFocus17(root,g){
 }
 function bindJournal161(root){
  arrangeFocus17(root,activeQuest(state));
+ if(typeof journalArt189==='function')journalArt189(root);
+ if(typeof caseJournal189==='function')root.querySelector('.sideQuests')?.insertAdjacentHTML('beforebegin',caseJournal189(state));
  if(typeof houseNotes174==='function')root.insertAdjacentHTML('beforeend',houseNotes174(state));
  for(const b of root.querySelectorAll('[data-tab161]'))b.onclick=()=>selectTab161(b.dataset.tab161);
  selectTab161('active');

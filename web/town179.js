@@ -44,12 +44,12 @@ function temper179(s,n,weapon){
  return weapon!==3&&weapon!==5&&lvl(s,'forge')>0?.05:0;
 }
 function townPower179(s,t){
- const a=arts179[t];
- if(!a)return '';
+ const a=arts179[t],pair=typeof buildingPair189==='function'?buildingPair189(s,t):'';
+ if(!a)return pair;
  const active=artReady179(s,t),known=s.domain.known.includes(a.id),has=lvl(s,t)>=a.level;
  const needs=[has?'':'Level '+a.level,known?'':'Research '+studies[a.id].name].filter(Boolean).join(' + ');
  const aid=aidNames179[roadSites179.indexOf(t)];
- return '<div class="townPower179"><span>'+glyph('check')+a.base+'</span><span class="'+(active?'lit':'')+'">'+glyph(active?'check':'lock')+'<b>'+(active?'Active':needs)+'</b></span>'+a.perk+(aid?'<small>'+aid+' · Once per expedition</small>':'')+'</div>';
+ return '<div class="townPower179"><span>'+glyph('check')+a.base+'</span><span class="'+(active?'lit':'')+'">'+glyph(active?'check':'lock')+'<b>'+(active?'Active':needs)+'</b></span>'+a.perk+(aid?'<small>'+aid+' · Once per expedition</small>':'')+'</div>'+pair;
 }
 function artsTree179(s,focus){
  const node=t=>{
@@ -57,7 +57,7 @@ function artsTree179(s,focus){
   return '<button type="button" data-art179="'+t+'" class="'+(active?'lit':'')+(focus.id===a.id?' current179':'')+'"><b>'+glyph(structures[t][1])+structures[t][0]+' Lv '+a.level+(has?' ✓':'')+'</b><span>'+a.perk+'</span><strong>'+glyph(known?'check':'quest')+q.name+' ›</strong></button>';
  };
  return '<div class="artsTree179"><p>Building level + study unlocks each perk. Tap to inspect the study.</p>'+
-  disciplines179.map(([name,pic,a,b])=>'<section><h3>'+glyph(pic)+name+'</h3><div>'+node(a)+node(b)+'</div></section>').join('')+'</div>';
+  disciplines179.map(([name,pic,a,b])=>'<section><h3>'+glyph(pic)+name+'</h3><div>'+node(a)+node(b)+'</div></section>').join('')+(typeof quarterBook189==='function'?quarterBook189(s):'')+'</div>';
 }
 function bindArts179(map,focus){
  const book=map.closest('.scholar'),title=modal.querySelector('.headrow h2');

@@ -278,7 +278,7 @@ function workshopRecipes(s=state,only=''){
  }
  for(const p of heroCatalog){
   if(only&&only!=='g'+p.id)continue;
-  const need=heroRequirement(h,p),slot=p.slot?heroSlots[p.slot]:heroWeapons[p.weapon][0];
+  const need=heroRequirement(h,p),slot=p.slot?heroSlots[p.slot]:typeof style189==='function'&&style189(p)===6?'Crossbow':heroWeapons[p.weapon][0];
   list.push({id:'g'+p.id,name:p.name,group:p.slot===0?2:p.slot<6?3:4,site:'forge',pattern:p,
    c:{...heroRecipe(p),embers:heroEmbers(p)},effect:slot+' · '+hrShortStat(p)+' · '+heroRarities[p.tier],
    bonus:p.family+' pair · '+p.effect,done:owned.has(p.id)?'Owned':'',need,
@@ -292,7 +292,8 @@ function workshopRecipes(s=state,only=''){
   const requires=siteLock||r.need||'';
   const block=r.done||requires||(r.output&&outputRoom10(s,r)<1?'Full':shortfall?shortage91(shortfall[0],shortfall[1]-shortfall[2]):'');
   const study=r.study?colleges[r.study.branch][0]+' '+r.study.name:'';
-  const terms=[r.name,station,r.site,r.effect,r.bonus,r.need,study,r.pic==='potion'?'potion':''].join(' ').toLowerCase().replace(/[’']/g,'');
+  const role=r.pattern&&typeof style189==='function'?paths189[style189(r.pattern)]?.title:'';
+  const terms=[r.name,role,station,r.site,r.effect,r.bonus,r.need,study,r.pic==='potion'?'potion':''].join(' ').toLowerCase().replace(/[’']/g,'');
   const secondNeed=siteLock&&r.study&&r.need?'<small class="craftBonus">'+r.need+'</small>':'';
   return {...r,station,amounts,terms,block,requires,secondNeed};
  });
@@ -308,9 +309,11 @@ function craftPreview(r){
  const hint=materialSource11(missing);
  const output=r.output&&r.qty>1?' · +'+Object.values(r.output)[0]*r.qty+' '+materialName10(Object.keys(r.output)[0]):'';
  const piece=fitted12(r),summary=craftOutcome15(r);
- return '<div class="craftBody10">'+(piece?bench12(piece):'')+'<div class="craftResult">'+(typeof favor9==='function'?favor9(r):'')+(piece?'':craftPortrait(r))+'<div><b>'+r.name+'</b><small>'+summary+'</small></div>'+
+ const legacy=piece&&typeof regalia13!=='undefined'&&regalia13[piece.id];
+ const role=piece&&typeof explain189==='function'?explain189(piece,state):'';
+ return '<div class="craftBody10">'+(piece?bench12(piece)+(legacy?'':role):'')+'<div class="craftResult">'+(typeof favor9==='function'?favor9(r):'')+(piece?'':craftPortrait(r))+'<div><b>'+r.name+'</b><small>'+summary+'</small></div>'+
  '<span>'+icon(structures[r.site][1])+r.station+'</span></div>'+(r.bonus?'<small class="craftBonus">'+r.bonus+'</small>':'')+
- r.secondNeed+cost+(hint&&!r.done?'<small class="from10">'+materialName10(missing)+' · '+hint+'</small>':'')+
+ r.secondNeed+cost+(legacy?role:'')+(hint&&!r.done?'<small class="from10">'+materialName10(missing)+' · '+hint+'</small>':'')+
  '<div class="craftExtras10">'+projectCompare10(state,r)+projectControls10(r)+'</div></div>'+
  craftBlockers15(r)+cta('catalog:make-'+r.id,r.block?(r.done?glyph('check'):glyph('lock'))+r.block:r.verb+(r.output?.potion?' · +'+(r.output.potion*r.qty)+' '+(r.output.potion*r.qty===1?'tonic':'tonics'):(output||' · '+r.name)),'primary',!!r.block);
 }
@@ -381,7 +384,7 @@ function craftCatalog(arg){
  book.qty=current&&quantityValid10(current.id,n)?n:1;
  book.selected=current?.id;
  projectToolbar10(state,book,recipes);
- book.querySelector('.craftReady').textContent=(book.ready?'✓':'□')+' Ready '+matched.filter(r=>!r.block).length;
+ book.querySelector('.craftReady').innerHTML=glyph('check')+' Ready '+matched.filter(r=>!r.block).length;
  book.querySelector('.craftReady').setAttribute('aria-pressed',book.ready);
  book.querySelectorAll('.craftFilters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===book.group));
  if(op!=='pick'&&op!=='qty'){

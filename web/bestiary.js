@@ -256,7 +256,9 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
    if(phase===3)bestiarySignal(j,n);
   }
  }
- const {mode,code}=bestiaryPlan(b),hidden=mode==='hide'||b.mutation===4;
+ const plan=bestiaryPlan(b);
+ const {mode,code,cue}=typeof response189==='function'?response189(j,n,d,plan):plan;
+ const hidden=mode==='hide'||b.mutation===4;
  const alert=hidden?2.88:mode==='guard'?3.85:mode==='kite'?6.4:4.98;
  const hearing=j.walk?1.46:j.swing>0?2.21:0;
  if(visible&&d<alert+hearing+.18*b.tier){
@@ -282,6 +284,7 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
   const form=typeof duelChoice43==='function'?duelChoice43(b):-1;
   if(form>=0&&armDuel43(j,n,form))return 0;
   bestiaryWind(j,n,code);
+  if(cue){n.wind=n.windTotal=Math.max(1.15,n.wind);n.moveName+=' · '+cue}
   if(typeof lockStrike14==='function')lockStrike14(n);
   return 0;
  }

@@ -221,7 +221,7 @@ function crewPanel17(s,open){
   const bonus=s.domain.known.includes(id);
   return '<div>'+glyph(k)+'<strong>'+name+'<small>'+structures[t][0]+' · +'+(n?postYield17(s,i):1+Number(bonus)+(i===1&&s.houses174?.[1]===4?2:0))+' '+k+(n?'':' if staffed')+'</small></strong>'+control(false)+'<b>'+n+'/'+cap+'</b>'+control(true)+'</div>';
  }).join('');
- return rows?'<details class="crew17"'+(open?' open':'')+'><summary>'+glyph('sword')+' Production · '+staffTotal17(s)+' assigned</summary><small>Paid on wins · Extra slots at Lv 3 and 5</small>'+rows+'</details>':'';
+ return rows?'<details class="crew17"'+(open?' open':'')+'><summary>'+glyph('food')+' Production · '+staffTotal17(s)+' assigned</summary><small>Paid on wins · Extra slots at Lv 3 and 5</small>'+rows+'</details>':'';
 }
 function workPanel16(confirm=''){
  const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s);

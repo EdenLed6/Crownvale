@@ -117,13 +117,17 @@ const assault16=(()=>{
   const keep=obj(s.town[0],0),local=p=>Math.abs(p.x-keep.x)<=H&&Math.abs(p.z-keep.z)<=H;
   const level=t=>Math.max(0,...s.town.filter(b=>b.t===t).map(b=>b.l));
   const hands=s.domain&&typeof freeHands==='function'?freeHands(s):0;
-  const repairs=2+Math.floor(Math.min(4,Math.max(0,hands))/2)+Number(s.town.reduce((n,b)=>n+(b.t==='house'?b.l:0),0)>=4);
+  const treaty=typeof guards189==='function'?guards189(s):{ward:false,drill:false};
+  const repairs=Math.min(5,2+Number(treaty.ward)+Math.floor(Math.min(4,Math.max(0,hands))/2)+Number(s.town.reduce((n,b)=>n+(b.t==='house'?b.l:0),0)>=4));
   const roster=['pike','pike','bow'];
   if(level('barracks'))roster.push('pike');
   if(level('stable'))roster.push('horse');
+  const signal189=treaty.ward&&roster.length===5;
+  if(treaty.ward&&!signal189)roster.push(roster.includes('horse')?'bow':'horse');
   const forts=s.town.slice(1).filter(local).concat((s.trim||[]).filter(p=>local(p)&&stone(p.t))).map((b,i)=>obj(b,i+1));
   const roads=(s.trim||[]).filter(p=>local(p)&&(p.t==='road'||p.t==='bridge')).map(({x,z,t})=>({x,z,t}));
-  const r={id,phase:'prepare',wave:1,waves:plans[id].length,eta:3,bearing:sorties14[id][1],time:0,seq:0,kills:0,volley:0,repairs,maxRepairs:repairs,keep,forts,roads,allies:[],enemies:[],shots:[],next:[],roster,training:1+Math.min(.65,.05*level('barracks')+.02*level('forge')),lag:0};
+  const r={id,phase:'prepare',wave:1,waves:plans[id].length,eta:3,bearing:sorties14[id][1],time:0,seq:0,kills:0,volley:0,repairs,maxRepairs:repairs,keep,forts,roads,allies:[],enemies:[],shots:[],next:[],roster,training:1+Math.min(.65,(treaty.drill?.08:0)+.05*level('barracks')+.02*level('forge')),lag:0};
+  if(signal189)r.signal189=true;
   r.rally=groundSpot(r,approach(r,4,0));
   guards(r);plan(r);
   return r;
@@ -181,7 +185,7 @@ const assault16=(()=>{
     shot(r,{x:b.x-1.5,z:b.z+.75},b,'ally','volley');
     hurt(r,b,31+Math.min(r.keep.l,8)*2);
    }
-   r.volley=10;reap(r);return true;
+   r.volley=r.signal189?9:10;reap(r);return true;
   }
   return false;
  }
@@ -334,6 +338,7 @@ const assault16=(()=>{
   const site=(b,i)=>inside(b)&&b.id===i&&typeof b.t==='string'&&b.t.length<=40&&int(b.l,1,12)&&b.max===hpFor(b.t,b.l)&&num(b.hp,0,b.max)&&b.dead===(b.hp===0)&&num(b.cd,0,2)&&num(b.repair,0,4)&&num(b.hit,0,.25)&&typeof b.open==='boolean';
   if(!site(r.keep,0)||!list(r.forts,1350)||!r.forts.every((b,i)=>site(b,i+1)&&b.t!=='keep')||!list(r.roads,1200)||!r.roads.every(a=>pointGrid(a)&&['road','bridge'].includes(a.t)))return false;
   if(r.waves!==plans[r.id].length||!int(r.wave,1,r.waves)||r.bearing!==sorties14[r.id][1]||!pointGrid(r.rally)||!num(r.time,0,3600)||!num(r.lag,0,dt)||!num(r.eta,0,8)||!num(r.volley,0,10)||!int(r.maxRepairs,2,5)||!int(r.repairs,0,r.maxRepairs)||!int(r.seq,1,128)||!int(r.kills,0,36)||!num(r.training,1,1.65))return false;
+  if(r.signal189!==undefined&&(r.signal189!==true||r.roster?.length!==5))return false;
   if(!list(r.roster,5)||r.roster.length<3||!r.roster.every(t=>['pike','horse','bow'].includes(t)))return false;
   const ids=new Set(),hostile=t=>['raider','archer','rider','sapper'].includes(t);
   function unit(a,ally){

@@ -52,7 +52,7 @@ function frontDoor16(s,i){
  const title=intro?'Defend Highkeep':(hard?'Veteran · ':'Defend ')+border13[i][0];
  const sub=intro?(s.drill16?'Practice · No losses':'First drill · +15 XP'):clear&&req?'Veteran needs '+req:expert?'Mastered · Practice':sorties14[id][1]+' attack · +'+(hard?18:10)+' '+supplyNames[gift];
  return '<div class="frontDoor16">'+btn('front16:enter-'+id,icon('shield')+'<span>'+title+'<small>'+sub+'</small></span><b>›</b>','march16')+
- (hard?btn('front16:enter-'+i,'Normal','plain16'):'')+'</div>';
+ (hard?btn('front16:enter-'+i,'Normal','plain16'):'')+'</div>'+(typeof armyTreaty189==='function'?armyTreaty189(s):'');
 }
 function frontReward16(s,r){
  const id=r.id,i=id%6,b=1<<id;

@@ -1,0 +1,26 @@
+
+BEGIN sound189 2026-12-27T16:10:27.576Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-27T16:10:30.409Z
+
+BEGIN atlas175 2026-12-27T16:10:30.410Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T16:10:36.267Z
+
+BEGIN wayfinder11 2026-12-27T16:10:36.268Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-27T16:10:40.763Z
+
+BEGIN jobs41 2026-12-27T16:10:40.764Z
+PASS 4 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+
+PASS jobs41 2026-12-27T16:10:46.081Z
+
+BEGIN hero15-ui 2026-12-27T16:10:46.081Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-27T16:10:53.384Z

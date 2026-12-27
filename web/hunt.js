@@ -54,11 +54,14 @@ function attack(s,n){
   if(typeof counter42==='function')dmg=counter42(s,n,dmg);
   if(typeof strikeBattle5==='function')dmg=strikeBattle5(s,n,dmg,w);
   if(typeof strikeArms179==='function')dmg=strikeArms179(s,n,dmg,w);
+  const charge=typeof usePath189==='function'&&typeof swings179!=='undefined'&&swings179.has(j)&&activeArm189(s)?.id;
   if(w===3||w===5){
    j.shot=.22;j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};
+   if(Number.isInteger(charge))j.mark.charge189=charge;
    if(j.rooms)j.mark.from11={x:j.x,z:j.z};
    return dmg;
   }
+  if(Number.isInteger(charge))usePath189(s,n,charge);
  }
  return hitEnemy(s,n,dmg);
 }
@@ -118,7 +121,7 @@ function combatCue(j){
  if(!n)return '';
  const move=n.moveName||'Bite',hit=n.follow?' 2/2':n.chain?' 1/2':'';
  const prompt=!threatened(j,n)?'Clear':j.immune>=n.wind?'Safe':j.roll>=n.wind?'Move!':n.wind<=dodgeWindow?'Dodge!':Math.ceil(n.wind*10)/10+'s';
- return move+hit+' · '+prompt;
+ return (n.wind>dodgeWindow&&prompt.endsWith('s')?move:move.split(' · ')[0])+hit+' · '+prompt;
 }
 function evade(j,dir){
  if(!j||j.road||j.hp<=0||j.roll>0)return false;

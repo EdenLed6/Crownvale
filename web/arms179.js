@@ -63,10 +63,14 @@ function matchArms179(s){
  for(const id of kit.wear)if(heroCatalog[id]?.set===item.set)count++;
  return count;
 }
+function costArms179(s,count=matchArms179(s)){
+ const practiced=typeof vow189==='function'&&vow189(s,activeArm189(s))?.vow189?.length>=2;
+ return (count>=3?4:8)-(practiced?1:0);
+}
 function artArms179(s){
  const count=matchArms179(s),weapon=heroCatalog[heroKit(s)?.wear[0]];
- const set=weapon?'<small class="set179" data-on="'+(count>=3)+'">'+weapon.family+' '+Math.min(count,3)+'/3 · Half charge cost</small>':'';
- return '<small>Hold Strike · +45% for '+(count>=3?4:8)+' stamina · Manual only</small>'+set;
+ const set=weapon?'<small class="set179" data-on="'+(count>=3)+'">'+weapon.family+' '+Math.min(count,3)+'/3 · -4 charge cost</small>':'';
+ return '<small>Hold Strike · +45% for '+costArms179(s,count)+' stamina · Manual only</small>'+set;
 }
 function holdArms179(j){
  if(typeof pressed10==='undefined'||!buttonHeld||autoArms179()||pressed10?.j!==j||
@@ -79,7 +83,7 @@ function tickArms179(s,dt,hurt){
  if(!press||hurt||press.n!==reachable(j)){holds179.delete(j);return}
  let charge=holds179.get(j);
  if(charge?.press!==press){
-  charge={press,elapsed:0,cost:matchArms179(s)>=3?4:8};
+  charge={press,elapsed:0,cost:costArms179(s)};
   holds179.set(j,charge);
  }
  charge.elapsed=Math.min(.74,charge.elapsed+dt);
@@ -98,7 +102,7 @@ function strikeArms179(s,n,damage,w){
    swings179.add(j);
    if(typeof state!=='undefined'&&s===state){
     soundtrack.foil179('charged');
-    pop(j,'Power +45%');
+    pop(j,(typeof pathLabel189==='function'?pathLabel189(s):'Power')+' +45%');
    }
   }
  }
@@ -115,7 +119,7 @@ function cueArms179(s,n,button){
  }
  const weak=foe?weakArms179(n):null,phase=foe?phaseArms179(n):0;
  const name=weak!=null?heroWeapons[weak][0]:'';
- const text=!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?'Power':'Hold +45%';
+ const text=!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
  const hint=armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
  if(button.dataset.edge179!==text)button.dataset.edge179=text;
  if(button.getAttribute('aria-description')!==hint)button.setAttribute('aria-description',hint);

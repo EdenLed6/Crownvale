@@ -15,9 +15,10 @@ function roadOffer179(s,i,tier){
  const kind=regions179[i],[title,job,place,item,pic]=routes179[kind],wins=s.landmarks179?.[i]||0;
  return '<details class="road179"><summary>'+icon(pic)+'Optional · '+title+(wins?' ✓':'')+'</summary>'+
  '<p>'+job+'</p><p>'+icon(item)+'+'+payout179(kind,tier)+' on return · '+(wins?place+' '+wins+'/3 · Terrain damage -'+wins:place+' · Terrain damage -1')+'</p>'+
- btn('charter179:'+i,icon('map')+'Prepare with '+title,'cta')+'</details>';
+ btn('charter179:'+i,icon('map')+'Prepare with '+title,'cta')+'</details>'+(typeof regionCard189==='function'?regionCard189(s,i,tier):'');
 }
 function stampRoads179(s,places){
+ if(typeof stampRegion189==='function')stampRegion189(s,places);
  if(!s.landmarks179)return;
  places.forEach(([key],idx)=>{
   if(!key.startsWith('land:'))return;
@@ -161,6 +162,8 @@ function roadCard179(j){
  '<div>'+options+(aid?btn('task179:'+r.step+'-3',help,'cta aid179'):'')+'</div></div>';
 }
 function roadAction179(op,arg){
+ if(op==='vow189'){vowPick189(arg);return true}
+ if(op==='parley189'){parley189(arg);return true}
  if(op==='charter179'){
   const i=+arg;
   if(state.journey||atlas23.selection!=='land:'+i||atlas23.under43||!modal.querySelector('[data-do="charter179:'+i+'"]'))return true;
@@ -197,14 +200,15 @@ function roadAction179(op,arg){
  return true;
 }
 function settleRoad179(s,j,fell){
+ const accord=typeof realmReturn189==='function'?realmReturn189(s,j,fell):'';
  const r=j.road179;
- if(!r||r.step!==3||r.failed||fell||j.hp<=0)return '';
+ if(!r||r.step!==3||r.failed||fell||j.hp<=0)return accord;
  delete j.road179;
  const wins=s.landmarks179??=Array(20).fill(0),i=j.expanse;
  wins[i]=Math.min(3,wins[i]+1);
  const [name,,place,item]=routes179[r.kind],qty=payout179(r.kind,j.tier);
  s[item]+=qty;
- return '<p>✓ '+name+' · '+icon(item)+'+'+qty+' · '+place+' '+wins[i]+'/3</p>';
+ return '<p>✓ '+name+' · '+icon(item)+'+'+qty+' · '+place+' '+wins[i]+'/3</p>'+accord;
 }
 
 // Only the local charter and the permanent regional structure add render objects.

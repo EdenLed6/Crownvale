@@ -1,0 +1,26 @@
+
+BEGIN tales189 2026-12-27T16:10:27.567Z
+PASS { paths: 96, people: 30, clues: 48, regions: 20 }
+
+PASS tales189 2026-12-27T16:10:33.831Z
+
+BEGIN town179 2026-12-27T16:10:33.832Z
+PASS 5 branches · 10 unlocks · 8 crossing costs · 8 saved support actions · 4 touch layouts · weapon, tonic, triage and cipher gates
+
+PASS town179 2026-12-27T16:10:37.887Z
+
+BEGIN focus17 2026-12-27T16:10:37.887Z
+PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery
+
+PASS focus17 2026-12-27T16:10:41.511Z
+
+BEGIN roundtrip10 2026-12-27T16:10:41.512Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-27T16:10:45.251Z
+
+BEGIN perf174 2026-12-27T16:10:45.252Z
+{"pan":{"tris":56648,"calls":50},"town":56256,"pairs":8,"idle":5267,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T16:10:48.676Z

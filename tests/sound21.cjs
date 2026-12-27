@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
    if(offline){await p.waitForFunction('navigator.serviceWorker.controller!==null');await p.context().setOffline(true);await p.reload()}
    await tap('settings');await ev('soundtrack.status.loading');
    const clips=await ev('Object.fromEntries(Object.entries(soundtrack.status.buffers).map(([k,v])=>[k,Math.round(v.duration)]))');
-   assert.deepEqual(clips,{metal:12,valley:36,seasonair:36,ferry:48,festival:50,timber:18,harbor:48,triumph:8,coronation:14,lament:9,glade:38,crypt:34,tide:32,peril:21,skirmish:32,warden:36},JSON.stringify(errors));
+   assert.deepEqual(clips,{metal:12,valley:36,seasonair:36,ferry:48,festival:50,timber:37,harbor:48,triumph:8,coronation:14,lament:9,glade:38,crypt:34,tide:32,peril:21,skirmish:32,warden:36},JSON.stringify(errors));
    const layers=await p.evaluate(()=>{
     const snapshot=state.journey,out=[];
     try{
