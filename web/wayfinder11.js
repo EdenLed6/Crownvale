@@ -52,14 +52,14 @@ function startItinerary11(s,j){
  if(audit10.enabled)note10('departure',key+' '+kind,j);
 }
 function validItinerary11(s){
- const validOrders=a=>a===undefined||Array.isArray(a)&&a.length<=3&&a.every(k=>typeof orderId41==='function'&&orderId41(k));
+ const validOrders=a=>a===undefined||Array.isArray(a)&&a.length<=4&&new Set(a).size===a.length&&a.every(k=>typeof orderId41==='function'&&orderId41(k));
  const ticket=v=>v&&validOrders(v.orders)&&['change','tracked','no lead','repeat'].includes(v.kind)&&
   (v.target===''||typeof v.target==='string'&&v.target.startsWith('land:')&&Object.hasOwn(trailTable,v.target));
  const m=s.journey?.itinerary11;
  if(m?.xpBefore!==undefined&&(!Number.isSafeInteger(m.xpBefore)||m.xpBefore<0||m.xpBefore>s.xp))return false;
  if(m!==undefined&&(!ticket(m)||!Number.isSafeInteger(m.start)||m.start<0||m.start>(s.activeMs||0)))return false;
  return s.log11===undefined||Array.isArray(s.log11)&&s.log11.length<=32&&s.log11.every(r=>ticket(r)&&typeof r.key==='string'&&Object.hasOwn(trailTable,r.key)&&
-  (r.awards===undefined||typeof r.awards==='string'&&/^[01]{1,3}$/.test(r.awards)&&r.awards.length===r.orders?.length)&&(r.mission===undefined||typeof r.mission==='string'&&r.mission.length<=64)&&(r.xp===undefined||Number.isSafeInteger(r.xp)&&r.xp>=0)&&typeof r.style==='string'&&/^[a-z0-9/]{1,36}$/i.test(r.style)&&Number.isSafeInteger(r.seconds)&&r.seconds>=0&&[0,1,2,3].includes(r.result));
+  (r.awards===undefined||typeof r.awards==='string'&&/^[01]{1,4}$/.test(r.awards)&&r.awards.length===r.orders?.length)&&(r.mission===undefined||typeof r.mission==='string'&&r.mission.length<=64)&&(r.xp===undefined||Number.isSafeInteger(r.xp)&&r.xp>=0)&&typeof r.style==='string'&&/^[a-z0-9/]{1,36}$/i.test(r.style)&&Number.isSafeInteger(r.seconds)&&r.seconds>=0&&[0,1,2,3].includes(r.result));
 }
 function endItinerary11(s,j,fell){
  const ticket=j.itinerary11;
@@ -119,6 +119,7 @@ function mapRoad11(s,g){
 }
 function questPay11(s,g){
  if(g.done||g.lock)return '';
+ if(g.guard)return g.xp+' XP';
  if(g.order)return g.xp+' XP · 1 seal';
  const id=g.key;
  return ({pale:'65 XP · +4 attack',moon:'85 XP · +15 health',bells:'Stars · 6 steel on clear'})[id]||(/^case[0-2]$/.test(id)?(75+25*Number(id.slice(4)))+' XP':'');

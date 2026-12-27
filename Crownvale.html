@@ -3736,7 +3736,7 @@ small.seal15{display:block;color:#ffe3ae;font-size:13px;text-align:center}
 .journalPage .chapterSeal .prices i{width:19px;height:19px}
 .journalPage .chapterSeal strong{font:800 14px/1.2 Nunito}
 .journalPage .chapterSeal small{font:700 13px/1.25 Nunito}
-.journalPage .chapterSeal+.folio::before{content:"Next objective";display:block;font:800 13px Nunito;color:#406457;margin:5px 0}
+.journalPage .chapterSeal+.folio[data-view161=active]::before{content:"Next objective";display:block;font:800 13px Nunito;color:#406457;margin:5px 0}
 .journalPage button.dismiss151{flex:none;width:44px;height:44px;color:#fff0cb;border:1px solid #c59a6a;background:#2f2325;border-radius:50%;font-size:21px}
 .mission151{display:block;color:#aaffd7;margin:4px 0 7px;line-height:1.2;overflow-wrap:anywhere}
 #modal .secured{margin:4px 0;padding:4px 6px;border-radius:8px;background:#122f32}
@@ -3893,7 +3893,15 @@ html.large43 #hud .autoRun41:not(.active),html.large43 #hud .autoGather span{fon
 .work16 .jobRefund16{width:100%}
 .work16 .jobRefund16 button{flex:1}
 @media(max-width:355px){.work16 .jobHands16{gap:3px}.work16 .jobHands16 b{font-size:13px}.work16 .jobHands16 i{display:none}.work16>section{padding:7px}}
-
+.work16 .census161{display:grid;gap:8px}
+.work16 .crewHead16>b{color:#9ae6ca}
+.work16 .limits161{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.work16 .limits161 span{display:grid;grid-template-columns:36px auto;align-items:center;justify-content:center;gap:0 4px;background:#10202c;border:1px solid #3c565c;padding:5px;border-radius:8px;font-size:13px}
+.work16 .limits161 .modelTile{grid-row:1 / 3;width:36px;height:36px}
+.work16 .limits161 b{font:800 16px/1.1 Nunito,sans-serif}
+.work16 .limits161 .limit161{border-color:#d7a052;color:#ffce82}
+.work16 .census161 [data-do="jobs16:hire"]:disabled{opacity:1;color:#ffd397;border-color:#8e6745;background:#352c2b}
+@media(max-width:355px){.work16 .limits161 span{grid-template-columns:27px auto;gap:2px}.work16 .limits161 .modelTile{width:27px;height:27px}}
 
 @media(min-height:481px),(max-width:499px){#hud .cityServices{bottom:calc(var(--bottom) + 90px)}}
 /* Work occupies the gap between the two existing city services. */
@@ -4015,6 +4023,112 @@ html.still6 #hud :is(.answer151,.guard151){animation:none}
 .mastery151 summary b{margin-left:auto;color:#9fe9d7}
 .mastery151 summary i{width:24px;height:24px}
 .mastery151 p{margin:0 0 10px;text-align:left;line-height:1.35}
+
+/* Keep each journal page in the same parchment folio. */
+#modal .journalPage .folio [hidden]{display:none!important}
+#modal .folio .tabs161{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 10px;background:#543624;border:3px solid #543624;border-radius:12px}
+#modal .tabs161 button{min-width:0;padding:2px;border-radius:9px;min-height:44px;font:800 14px Nunito;color:#ffebc5;background:transparent}
+#modal .tabs161 button[aria-pressed=true]{background:#fae2aa;color:#492717;text-shadow:none;box-shadow:inset 0 -3px #cf9045}
+#modal .folio .jobRow41{display:grid;grid-template-columns:minmax(0,1fr)}
+#modal .jobRow41 .send41{grid-column:1/-1;min-height:44px}
+#modal .sagaSheet .jobRow41:has(.send41){display:grid;grid-template-columns:minmax(0,1fr) auto}
+#modal .folio .tabs161+section.questNote{margin-top:3px}
+#modal .folio .receipt161{display:flex;align-items:center;gap:10px;padding:8px 4px;color:#1d5a46;border-top:1px solid #a8794280}
+#modal .receipt161 i{width:30px;height:30px;flex:none}
+#modal .receipt161 span{flex:1;min-width:0;overflow-wrap:anywhere}
+#modal .receipt161 b,#modal .receipt161 small{display:block;letter-spacing:normal;text-transform:none;font:800 14px/1.4 Nunito}
+#modal .receipt161 small{font-size:13px;color:#643621}
+#modal .ledger161>summary{font:800 16px Nunito}
+#modal .folio .empty161{font:800 16px/1.4 Nunito;text-align:center;padding:18px 0}
+#modal .folio[data-view161=available] .jobRow41[data-entry161] .trackChoice:disabled{opacity:.78}
+@media(max-width:370px){#modal .tabs161 button{font-size:13px}}
+#modal .folio .pinStrip41{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#modal .folio .pinStrip41 div{display:flex;gap:4px;align-items:stretch}
+#modal .folio .pinStrip41 :is([data-focus161],[data-pin41]){background:#194a61}
+#modal .folio .pinStrip41 [data-pin41]{flex:0 0 44px;font-size:20px;justify-content:center;background:#346175}
+#modal .folio .pinStrip41 [data-focus161] b{color:#b8edff;font-size:13px}
+#modal .folio .pinStrip41 details{padding:0;margin:0}
+#modal .pinStrip41 details div{margin-bottom:4px}
+#modal .folio .pinStrip41 details button{background:#49636b}
+#modal .folio .slots15{font:800 14px Nunito;color:#194a61}
+#modal .folio .chapter161{display:block;font:900 15px/1.3 Nunito;text-transform:none;letter-spacing:normal}
+#modal .folio .trackChoice :is(.replace161,.category161,.questPay11){display:block;letter-spacing:normal;line-height:1.3;font-size:13px;text-transform:none}
+#modal .folio .trackChoice .category161{color:#724323;font-weight:800}
+#modal .folio .trackChoice[aria-pressed=true] .category161{color:#ffdb8b}
+#modal .folio .trackChoice .replace161{opacity:.85;margin-top:3px}
+#modal .folio .trackChoice[aria-pressed=true] b:before{display:none}
+
+/* A single badge identifies the strongest reason to travel. Never changes the pin hit box. */
+#modal .cvChart [data-quest161]{--quest-ink:#ffdb70;--quest-bg:#69351a}
+#modal .cvChart [data-quest161="secondary"]{--quest-ink:#a6e4ff;--quest-bg:#19446b}
+#modal .cvChart [data-quest161="offer"]{--quest-ink:#fff;--quest-bg:#44354b}
+#modal .cvChart [data-quest161="ready"]{--quest-ink:#b4ffca;--quest-bg:#13543d}
+#modal .cvChart .badgeMap161{
+ position:absolute;pointer-events:none;display:grid;place-items:center;box-sizing:border-box;
+ width:20px;height:20px;top:-6px;right:1px;color:var(--quest-ink);background:var(--quest-bg);
+ border:1.5px solid currentColor;border-radius:50%;font:900 15px/1 Nunito,sans-serif;
+ text-shadow:none;box-shadow:0 1px 2px #190e15bd;z-index:3
+}
+#modal .cvChart .questRoute[data-quest161]:after,
+#modal .cvChart .questArea[data-quest161] .cvRibbon:after{content:none}
+#modal .cvChart :is(.atlasTools,.atlasTabs) [data-quest161]{position:relative;overflow:visible}
+#modal .cvChart :is(.atlasTools,.atlasTabs) .badgeMap161{top:-3px;right:-3px;width:17px;height:17px;font-size:13px}
+#modal .cvChart .cvPin[data-quest161] .roamOffer{left:-3px;right:auto}
+#modal .cvChart .cvPin[data-quest161] .cvRibbon>em{display:none}
+#modal .cvChart .cvPin[data-quest161]:is(.questArea,[data-quest161="ready"]) .cvRibbon,
+#modal .cvChart button.questRoute[data-quest161]{
+ background:linear-gradient(#ffffff16,transparent),var(--quest-bg);border-color:var(--quest-ink);
+ box-shadow:0 0 0 1.5px #271c22,0 2px 5px #28190799
+}
+#modal .cvChart .cvPin[data-quest161="secondary"]:before{
+ background:radial-gradient(ellipse,#4eabe7a8,transparent 70%);border-color:#255772
+}
+#modal .cvChart .atlasTask .blue161,#modal .cvChart .blue161{color:#a9dcff}
+#modal .cvChart .green161{color:#9cf1be}
+#modal .cvChart .gold161{color:#ffdf8c}
+#modal .cvChart .questList161{
+ margin:0 0 6px;display:grid;gap:3px;text-align:left;font:800 14px/1.25 Nunito,sans-serif;
+ overflow-wrap:anywhere;color:#faf3de
+}
+#modal .questList161>div{padding:6px 9px;border-radius:7px;background:#241c2d}
+#modal .questList161>div.gold161{background:#4d311d;border-left:3px solid #f8ca68}
+#modal .questList161>div.blue161{background:#18354e;border-left:3px solid #7ec2ff}
+#modal .questList161>div.else161{color:#ffdfb6;background:#47282c}
+#modal .questList161 [data-matches161]>div{display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+#modal .questList161 [data-matches161] b{flex:none;font-variant-numeric:tabular-nums}
+#modal .questList161 small{display:block;margin:0;text-align:left;font:700 12px/1.28 Nunito,sans-serif;color:inherit}
+#modal .questList161 .offer161 small{color:#ded3ff}
+#modal .questList161 [data-matches161] strong{font-size:15px;color:#fff}
+#modal .questList161 .orderPay14{color:#fbd28c}
+#modal .cvChart .atlasScroll91:has(.questList161 [data-matches161]) .thisTrip15{display:none}
+@media(max-width:380px),(max-height:440px){
+ #modal .cvChart .badgeMap161{height:17px;width:17px;right:0;top:-4px;font-size:13px}
+ #modal .questList161>div{padding:4px 7px}
+}
+#modal .worldSheet .goods161{color:#fbe8bf;margin:6px 0;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;border-block:1px solid #755e49;font:800 13px Nunito,sans-serif}
+#modal .goods161 b{margin-right:auto}
+#modal .goods161 span{display:inline-flex;align-items:center;gap:1px}
+#modal .goods161 i,#modal .goods161 svg{width:21px;height:21px}
+
+#hud .area[data-trail161]:not([data-trail161=""]) strong{font:800 13px/1.15 Nunito,sans-serif;text-wrap:balance}
+#hud .area[data-trail161=side] strong,.trailList161 .side b{color:#8cdbff}
+#hud .area[data-trail161=won] strong,.trailList161 .won b,.trailList161 .won small{color:#98f6bb}
+#hud .area[data-trail161=main] strong,.trailList161 .main b{color:#ffdb7d}
+.trailList161{display:grid;gap:5px;align-self:stretch;text-align:left;font:700 14px/1.2 Nunito,sans-serif}
+.trailList161 div:has(>b){display:flex;gap:10px;align-items:center;border:1px solid #89796070;border-radius:10px;padding:7px 10px;background:#11212a}
+.trailList161 div b{font-size:19px}
+.trailList161 .away{background:#262330;color:#eddcc6}
+.trailList161 strong,.trailList161 small{display:block;overflow-wrap:anywhere}
+.trailList161 small{color:#eedbb8;margin-top:2px;font:700 13px/1.15 Nunito,sans-serif}
+.trailList161 summary{padding:10px}
+@media(prefers-reduced-motion:no-preference){
+ #hud .area[data-trail161=won]{animation:earned161 .5s ease-out}
+ @keyframes earned161{from{box-shadow:0 0 15px #93ffb6}to{box-shadow:none}}
+}
+@media(max-height:480px),(max-width:350px){
+ #hud .area[data-trail161]:not([data-trail161=""]) strong{font-size:12px}
+ .trailList161 div:has(>b){padding:5px 7px}
+}
 </style></head>
 <body style="margin:0">
 <canvas aria-label="Crownvale 3D world" style="width:100vw;height:100dvh;display:block"></canvas>
@@ -6200,7 +6314,7 @@ function checkSave(s){
  if(typeof validBoss41==='function'&&!validBoss41(s))return false;
  return (s?.v===1||s?.v===2&&typeof validDomain==='function'&&validDomain(s))&&
  (typeof validLocks!=='function'||validLocks(s))&&
- (s.trackedQuest===undefined||['main','moon','pale','bells','case0','case1','case2'].includes(s.trackedQuest)||s.jobs41&&typeof orderId41==='function'&&!!orderId41(s.trackedQuest))&&
+ (s.trackedQuest===undefined||typeof guardKey161==='function'&&guardKey161(s.trackedQuest)||['main','moon','pale','bells','case0','case1','case2'].includes(s.trackedQuest)||s.jobs41&&typeof orderId41==='function'&&!!orderId41(s.trackedQuest))&&
  (s.inquiries===undefined||typeof validCases==='function'&&validCases(s.inquiries))&&
  Array.isArray(s.town)&&s.town.filter(b=>b?.t==='keep').length===1&&
  validPacks(s.lostPacks)&&Array.isArray(s.tiles)&&fixedTablets.every((n,i)=>!n||n===s.tiles[i])&&new Set(s.tiles.filter(Boolean)).size===s.tiles.filter(Boolean).length&&
@@ -6666,8 +6780,7 @@ function monster(id,x,z,rank,legend){
  return {t:boss?'boss':id===1?'boar':'wolf',x,z,hp,max:hp,elite:!!rank,legend:!!legend,
   range:boss?3.1:rank?2.72:id===1?2.55:2.08,rest:.25,damage};
 }
-function depart(s,id,legend=false){
- if(s.journey||!Number.isInteger(id)||!zones[id]||s.chapter<zones[id][3]||legend&&(id!==0||s.chapter<2))return false;
+function layout161(s,id,legend=false){
  const rooms={},seed=(s.visits+id*3)%8,side=seed%2?-1:1;
  function add(i,gx,gy,...nodes){
   const key=sceneKinds[i],kind=i===6&&(id===1||id===2)?'shrine':key;
@@ -6702,9 +6815,14 @@ function depart(s,id,legend=false){
  if(!(seed&2))link('camp','trial');
  if(!(seed&4))link('hunt','vault');
  if(typeof placeSiteStock==='function')placeSiteStock(id,rooms,s.visits);
+ for(const [room,r] of Object.entries(rooms))markSupplies(s,{id},room,r.nodes);
+ return rooms;
+}
+function depart(s,id,legend=false){
+ if(s.journey||!Number.isInteger(id)||!zones[id]||s.chapter<zones[id][3]||legend&&(id!==0||s.chapter<2))return false;
+ const rooms=layout161(s,id,legend);
  s.visits++;
  s.journey={id,legend,agility:rankOf(s,'grace'),rooms,room:'entry',nodes:rooms.entry.nodes,x:0,z:2.55,face:Math.PI,hp:health(s),kills:0,xp:0,loot:cost(),order:[],lights:[false,true,false,false,true],startLevel:level(s),boon:'',rune:false,turns:0};
- for(const [room,r] of Object.entries(rooms))markSupplies(s,s.journey,room,r.nodes);
  return true;
 }
 const current=j=>j.rooms[j.room];
@@ -10347,6 +10465,7 @@ function journalGoals(s){
 }
 function questGuide(s,key=s.trackedQuest){
  const n=s.chapter,q=story[n],stars=starTotal(s);
+ if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
  const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:'World › '+tool,tool:tool.toLowerCase(),lock,done});
@@ -10372,6 +10491,10 @@ function questGuide(s,key=s.trackedQuest){
   return {...g,title:'Earn keepsakes',progress:landTotal(s)+'/'+(n===4?2:3),where:'World › Wild lands',areas};
  }
  const step=nextStep(s);
+ const [action,value]=step.op.split(':'),building=s.town[+value];
+ const pending=s.jobs16?.queue.find(j=>action==='plan'?j.kind==='build'&&j.t===value:
+  action==='inspect'&&j.kind==='upgrade'&&j.x===building?.x&&j.z===building?.z);
+ if(pending)return {...g,title:structures[pending.t][0]+' · '+pending.level,where:'Work › '+(pending.hands?'In progress':'Queued')};
  if(step.op==='smith')return {...g,title:'Forge steel sword '+(s.blade+1),where:'Craft › Arms'};
  if(step.op.startsWith('inspect:'))return {...g,where:'City › '+structures[s.town[+step.op.split(':')[1]].t][0]};
  return {...g,title:step.text,where:'Build › '+(n===6?'Defense':'Industry')};
@@ -10381,17 +10504,14 @@ function activeQuest(s){
  return g.key!=='main'&&(g.done||g.lock)?questGuide(s,'main'):g;
 }
 function questRibbon(s){
- const g=activeQuest(s),extra=s.jobs41?.pins.length||0;
- const label=(g.key==='main'?(story[s.chapter]?'Chapter '+(s.chapter+1):'Saga'):g.order?jobTypes41[g.lane]:'Side tale')+(extra?' +'+extra:'');
+ const g=activeQuest(s),extra=guides41(s).length-1;
+ const label=(g.key==='main'?(story[s.chapter]?'Chapter '+(s.chapter+1):'Saga'):category161(g))+(extra?' +'+extra:'');
  return btn('quest',icon(g.pic)+'<span><small class="tracking">'+label+' · '+g.progress+(g.key==='main'&&story[s.chapter]?' goals':'')+'</small><strong>'+g.title+'</strong>'+g.where+'</span><b><em>'+g.progress+'</em><svg aria-hidden="true" width="13" height="19" viewBox="0 0 12 18"><path fill="currentColor" d="M1 1h10v16l-5-4-5 4Z"/></svg></b>','frame quest '+(g.ready?'ready':''));
 }
 function bindQuestTracker(){
  const journal=modal.querySelector('.folio');
  bindJobs41(journal);
- for(const button of journal.querySelectorAll('[data-section15]'))button.onclick=()=>{
-  const group=journal.querySelector({nearby:'.nearby15',projects:'.projects15',history:'.ledger11'}[button.dataset.section15]);
-  if(group){group.open=true;group.scrollIntoView({block:'start'})}
- };
+
  if(typeof bindTrace9==='function')bindTrace9(modal);
  const judgment=modal.querySelector('[data-do="judgment:watch"]')?.parentElement;
  if(judgment){
@@ -10413,28 +10533,32 @@ function bindQuestTracker(){
    };
   }
  }
+ bindJournal161(journal);
 }
 function questDetail(){
  const s=state,q=chapter(),n=s.chapter,active=activeQuest(s).key;
  const track=key=>jobButton41(s,questGuide(s,key));
  const recent=typeof travelLedger11==='function'?travelLedger11(s):'';
  const nearby=(typeof taleJournal11==='function'?taleJournal11(s):'')+(typeof traceBook9==='function'?traceBook9(s):'')+(typeof storyBook5==='function'?storyBook5(s):'')+(typeof echoBoard43==='function'?echoBoard43(s):'');
- const projects=(typeof lampJournal11==='function'?lampJournal11(s):'')+(typeof fieldbook5==='function'?fieldbook5(s):'')+jobsBoard41(s,sagaRegion(s));
+ const region=sagaRegion(s);
+ const earlier=acceptedGuides161(s).filter(g=>g.order&&g.r!==region).map(g=>jobButton41(s,g)).join('');
+ const projects=(typeof lampJournal11==='function'?lampJournal11(s):'')+(typeof fieldbook5==='function'?fieldbook5(s):'')+jobsBoard41(s,region);
  const group=(name,title,content)=>content?'<details class="'+name+'15 group15" open><summary>'+title+'</summary>'+content+'</details>':'';
- const board=group('nearby','Nearby stories',nearby)+group('projects','Long projects',projects)+recent;
- const jump=[nearby&&['nearby','Stories'],projects&&['projects','Projects'],recent&&['history','History']].filter(Boolean);
- const index=jump.length>1?'<nav class="index15">'+jump.map(([k,t])=>'<button type="button" data-section15="'+k+'">'+t+'</button>').join('')+'</nav>':'';
- const focusSide=active!=='main'&&!orderId41(active);
- const side='<details class="sideQuests" '+(focusSide?'open':'')+'><summary>Side tales'+(focusSide?' · tracked':'')+'</summary>'+['moon','pale','bells','case0','case1','case2'].map(track).join('')+'</details>';
+ const board=guardOffers161(s)+group('projects','Projects',projects)+group('nearby','Nearby stories',nearby)+recent;
+ const index=earlier?'<section class="earlier161">Other provinces'+earlier+'</section>':'';
+ const focusSide=sideKeys161.includes(active);
+ const locked161=sideKeys161.filter(k=>questGuide(s,k).lock);
+ const side='<details class="sideQuests" '+(focusSide?'open':'')+'><summary>Side quests</summary>'+sideKeys161.filter(k=>!locked161.includes(k)).map(track).join('')+'</details>'+
+  (locked161.length?'<details class="offer161 locked161"><summary>Locked · '+locked161.length+'</summary>'+locked161.map(track).join('')+'</details>':'');
  const seals=(value,max)=>'<div class="sealTrack">'+Array.from({length:max},(_,i)=>'<b class="'+(value>i?'etched':'')+'"></b>').join('')+'</div>';
  if(!q){
   const r=sagaRegion(s),book=s.saga.books[r],a=sagaNext(s);
-  return '<div class="folio">'+questNote(s)+pinStrip41(s)+'<small>'+sagaBooks[r].name+' · '+book.story+'/8</small>'+seals(book.story,8)+track('main')+'<h3>'+a.text+'</h3><p>'+a.detail+'</p>'+
+  return '<div class="folio">'+tabs161()+questNote(s)+pinStrip41(s)+'<small>'+sagaBooks[r].name+' · '+book.story+'/8</small>'+seals(book.story,8)+track('main')+'<h3>'+a.text+'</h3><p>'+a.detail+'</p>'+
    index+side+board+'</div>';
  }
  const goals=journalGoals(s),current=goals.findIndex(g=>!g[2]);
  const clues=['The river carried off our timber.','Silver bells in the pines.','A blade for winter. Bread for the guard.','Listen to the monks at Amber Pass.','Each keepsake comes from a different wild land.','The northern watch has gone dark.','The guard needs eyes and swift feet.','The guard’s spears broke against stone.','A scarlet cloak at Cinder Gate.','Bring home the last wild keepsake.'];
- return '<div class="folio">'+questNote(s)+pinStrip41(s)+'<small>Royal chapter '+(n+1)+' / 10 · '+goals.filter(x=>x[2]).length+'/'+goals.length+' goals</small>'+seals(n+Number(!!complete()),10)+
+ return '<div class="folio">'+tabs161()+questNote(s)+pinStrip41(s)+'<small class="chapter161">'+(n+1)+'/10 · '+q[0]+'</small>'+seals(n+Number(!!complete()),10)+
  '<div class="chronicle">'+(typeof illumination8==='function'?illumination8(n):'')+'</div>'+track('main')+
  (goals.length>1?goals.map(([pic,label,done],i)=>i===current&&pic!=='map'&&!complete()?'':'<div class="journalGoal">'+icon(pic)+label+'<b>'+(done||complete()?'✓':'0/1')+'</b></div>').join(''):'')+
  (complete()?cta('claim',icon('chest')+'Claim reward · +45 XP'):'<div class="spoils chapterGifts15">'+icon('chest')+'<span>On completion</span>'+prices(q[5])+'<b>+45 XP</b></div>')+index+side+board+
@@ -10460,7 +10584,7 @@ function mapPanel(){
  const j=state.journey;
  const bonus=j.oath?(j.broken?'Oath broken · Base reward only':oaths[j.id][1]):{guard:'Ward · 30% less enemy damage',steel:'Keen edge · +7 damage',forage:'Forager · +3 per harvest'}[j.boon]||'Visit a camp to choose a blessing.';
  panel(j.legend?'Pale King':zones[j.id][0],'map','<div class="rank">'+(j.trial?'Trial '+j.trial:zones[j.id][0])+' · '+visited(j)+'/7 rooms · '+(j.rune?'Key found':'No key')+'</div>'+ 
- routeMap(j)+(j.branch10?'<p class="small">'+branchResult10(j)+'</p>':branchOptions10(state,j).length?cta('approach10',icon('map')+'Inspect crossing',''):'')+missionSteps(j)+lootMark41(j)+'<p class="small">'+bonus+'</p><h3>Quest</h3><p>'+roomObjective(j)+'</p>'+
+ routeMap(j)+trailList161(state,j)+(j.branch10?'<p class="small">'+branchResult10(j)+'</p>':branchOptions10(state,j).length?cta('approach10',icon('map')+'Inspect crossing',''):'')+missionSteps(j)+lootMark41(j)+'<p class="small">'+bonus+'</p><h3>Quest</h3><p>'+roomObjective(j)+'</p>'+
  findBadge(j.fieldFind)+'<div class="kit">'+icon('sword')+(power(state)+(j.tracked?5:0)+(j.boon==='steel'?7:0)+(j.fieldFind==='armory'?3:0))+icon('potion')+state.potion+' · '+j.xp+' XP</div>'+prices(j.loot)+cta('close','Resume')+cta('leave','Return to town',''),false);
  bindAdventureChart(j);
 }
@@ -10503,7 +10627,7 @@ function updateRoomHUD(j){
  const a=directionHint(j),bar=document.querySelector('.area'),msg=bar.querySelector('span');
  const cue=j.oath?(j.broken?'Oath broken':j.counter>0?'Counter!':oaths[j.id][0]):'';
  const title=bar.querySelector('strong');
- const caption=cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length;
+ const caption=trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
  if(title.textContent!==caption){title.textContent=caption;hudBounds=null}
  if(j.saga)sagaCircuitHUD(j);
  const task=combatCue(j)||(j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
@@ -10685,7 +10809,7 @@ function workshopAction(op,arg,i){
    const b=s.town[i];
    if(!b||i<=0||i!==e.selected||!e.remove||sumCount(s,b.t)<=1)break;
    if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
-   if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
+   if(removalBlocked161(s,b)){toast('Reassign workers first');break}
    apply(()=>{
     if(s.targetPlan?.startsWith('b:')){
      const pin=Number(s.targetPlan.slice(2));
@@ -11302,7 +11426,9 @@ const expansions={
  harbor:['Harbor','map',4,'Fisher fleet','food',5],caravan:['Caravan station','chest',3,'Tolls','gold',3],cartographer:['Cartographer','map',2,'Surveying','ink',1],lodge:['Hunters’ lodge','wolf',1,'Tracking','food',3]
 };
 const bonusName={ink:'insight',hands:'workers',food:'food',health:'health',power:'attack',alloy:'ore',wood:'wood',gold:'coins',stone:'stone'};
+function beds161(t,l){return t==='house'?l+1:t==='manor'?l*2+3:0}
 function expansionText(t,l){
+ if(t==='manor')return 'Housing · +'+beds161(t,l)+' beds';
  const [,,,name,k,q]=expansions[t];
  return name+' · +'+l*q+' '+bonusName[k]+(['health','power','hands'].includes(k)?'':' per saga win');
 }
@@ -11343,6 +11469,8 @@ function studyParents(t){
 const studyLinked=(d,t)=>!t.n||studyParents(t).some(id=>d.known.includes(id));
 const studyValue=t=>t.kind==='health'?6:t.kind==='gold'?2:1;
 function develop(s){
+ // Snapshot the old free residents once. Future upgrades open beds only.
+ if(s.settlers161===undefined)s.settlers161=founders161(s);
  if(s.v===1){
   s.v=2;s.domain={ink:0,ore:0,bars:0,known:[],secrets:[],log:[],workers:[0,0,0],solves:0};
  }
@@ -11364,14 +11492,40 @@ function validDomain(s){
  validTarget(s)&&d.known.every(i=>nonnegative(i)&&i<studies.length&&studyLinked(d,studies[i]))&&
  Array.isArray(d.secrets)&&d.secrets.every(n=>nonnegative(n)&&n<12)&&new Set(d.secrets).size===d.secrets.length&&
  Array.isArray(d.log)&&d.log.length<=40&&d.log.every(v=>typeof v==='string'&&v.length<=160)&&
- Array.isArray(d.workers)&&d.workers.length===3&&d.workers.every(n=>nonnegative(n)&&n<=30)&&Array.isArray(s.town)&&s.town.length<=150&&s.town.every(b=>b&&(!b.school||b.l>=4&&['trade','guard'].includes(b.school)))&&freeHands(s)>=0&&
+ Array.isArray(d.workers)&&d.workers.length===3&&d.workers.every(n=>nonnegative(n)&&n<=30)&&Array.isArray(s.town)&&s.town.length<=150&&s.town.every(b=>b&&(!b.school||b.l>=4&&['trade','guard'].includes(b.school)))&&validRoster161(s)&&
  (!s.vault||typeof vaultValid==='function'&&vaultValid(s.vault))&&(typeof heroValid!=='function'||heroValid(s))&&(typeof sagaValid!=='function'||sagaValid(s))&&(typeof marchValid!=='function'||marchValid(s));
 }
 function recordDeed(s,txt){
  s.domain.log.unshift(txt.slice(0,160));s.domain.log.length=Math.min(40,s.domain.log.length);
 }
-const workforce=s=>(s.jobs16?.hired||0)+sum(s,'house')*2+3*sum(s,'manor')+lvl(s,'keep');
-const freeHands=s=>workforce(s)-(s.jobs16?.queue?.reduce((n,j)=>n+j.hands,0)||0)-s.domain.workers.reduce((a,b)=>a+b,0);
+const keepCaps161=[2,6,9,12,16,20,25,30,35,42,50,60,70];
+function founders161(s){return Math.max(2,sum(s,'house')*2+3*sum(s,'manor')+lvl(s,'keep'))}
+function roster161(s){return (s.settlers161??founders161(s))+(s.jobs16?.hired||0)}
+function workerLimit161(s){return keepCaps161[lvl(s,'keep')]}
+function housing161(s){return s.town.reduce((n,b)=>n+beds161(b.t,b.l),2)}
+function capacity161(s){return Math.min(workerLimit161(s),housing161(s))}
+function workforce(s){return Math.min(roster161(s),capacity161(s))}
+function crew161(s){return s.jobs16?.queue.reduce((n,j)=>n+j.hands,0)||0}
+function commitments161(s){return crew161(s)+s.domain.workers.reduce((a,b)=>a+b,0)}
+function validRoster161(s){
+ const base=s.settlers161??founders161(s);
+ return Number.isSafeInteger(base)&&base>=2&&base<=149*36+12&&s.settlers161!==null&&
+  commitments161(s)<=roster161(s);
+}
+function freeHands(s){return Math.max(0,workforce(s)-commitments161(s))}
+// Existing projects finish at their saved speed. Surplus service assignments
+// stay recorded but confer no bonus until the keep and housing can support them.
+function service161(s,i){
+ const w=s.domain?.workers;
+ if(!w?.[i])return 0;
+ let n=workforce(s)-crew161(s);
+ for(let k=0;k<i;k++)n-=w[k];
+ return Math.max(0,Math.min(w[i],n));
+}
+function removalBlocked161(s,b){
+ const loss=beds161(b.t,b.l);
+ return loss>0&&housing161(s)-loss<Math.min(workforce(s),commitments161(s));
+}
 function assignHands(s,i,sign){
  const w=s.domain.workers;
  if(s.journey||!lvl(s,'council')||![0,1,2].includes(i)||![1,-1].includes(sign)||sign<0&&!w[i]||sign>0&&(freeHands(s)<=0||w[i]>=30))return false;
@@ -11388,13 +11542,13 @@ function effect(s,kind){
  if(!s.domain)return 0;
  let n=s.verdict==='watch'&&kind==='health'?18:s.verdict==='witness'&&kind==='ink'?2:0;
  for(const b of s.town){
-  const t=expansions[b.t];if(t&&t[4]===kind)n+=b.l*t[5];
+  const t=expansions[b.t];if(t&&t[4]===kind)n+=kind==='hands'?beds161(b.t,b.l):b.l*t[5];
   if(kind==='gold'&&b.school==='trade'||kind==='health'&&b.school==='guard')n+=roleValue(b.school,b.l);
  }
  for(const i of s.domain.known){const q=studies[i];if(q.kind===kind)n+=studyValue(q)}
  return n;
 }
-const civicHealth=s=>effect(s,'health')+3*(s.domain?.workers[2]||0)+2*Math.max(0,lvl(s,'garden')-7);
+const civicHealth=s=>effect(s,'health')+3*service161(s,2)+2*Math.max(0,lvl(s,'garden')-7);
 const civicPower=s=>effect(s,'power');
 const scholarYield=(s,t)=>s.domain&&['wood','stone','food'].includes(t)?Math.min(8,Math.floor(effect(s,t)/3)+(s.domain.known.some(i=>studies[i].kind===t)?1:0)):0;
 function studyBlock(s,t){
@@ -11445,10 +11599,10 @@ function roadNetwork(s){
 }
 function civicVictory(s,j){
  const d=s.domain,r=(j.saga?.region??j.commission?.region??-1)+1;
- const ink=1+(r?3+r+effect(s,'ink')+d.workers[1]:0),ore=r?4+r*2+sum(s,'mine')+effect(s,'alloy'):j.trial||j.oath?3:0;
+ const ink=1+(r?3+r+effect(s,'ink')+service161(s,1):0),ore=r?4+r*2+sum(s,'mine')+effect(s,'alloy'):j.trial||j.oath?3:0;
  d.ink+=ink;d.ore+=ore;j.insight=ink+(j.commission?j.insight:0);j.ore=ore+(j.commission?j.ore:0);
  if(r){
-  const roads=roadNetwork(s),extra=d.workers[0],adj=s.town.filter(b=>b.t==='farm'&&s.town.some(a=>a.t==='granary'&&Math.hypot(a.x-b.x,a.z-b.z)<7)).length;
+  const roads=roadNetwork(s),extra=service161(s,0),adj=s.town.filter(b=>b.t==='farm'&&s.town.some(a=>a.t==='granary'&&Math.hypot(a.x-b.x,a.z-b.z)<7)).length;
   loot(s,cost(effect(s,'wood')+extra,effect(s,'stone')+extra,effect(s,'food')+adj*6+Math.floor(cityPulse(s).morale/10),effect(s,'gold')+roads*2+(s.honors?.length||0)),0);
  }
  recordDeed(s,(r?'Saga '+r:'Sanctum')+' · +'+ink+' insight'+(ore?' · +'+ore+' ore':''));
@@ -11915,8 +12069,8 @@ const artisanRecipes=(all=false)=>(all?studies.map(q=>q.id):state.domain.known).
 function works(){
  const s=state,d=s.domain;
  const crew=[['Foresters','wood','timber + stone / saga'],['Scribes','gem','insight / saga'],['Guards','shield','hero HP · always']];
- stationView('council','service',workerTabs(false)+'<div class="tierLine">Workers<b>'+freeHands(s)+' idle of '+workforce(s)+'</b></div>'+
- crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+d.workers[i]*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
+ stationView('council','service',workerTabs(false)+'<div class="tierLine">Workers<b>'+freeHands(s)+' idle of '+workforce(s)+' · '+capacity161(s)+' max</b></div>'+
+ crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+service161(s,i)*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(service161(s,i)<d.workers[i]?' · '+(d.workers[i]-service161(s,i))+' reserve':d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
  '<small>Supplies on saga wins · Guards immediately</small>'+ 
  '<div class="policies">'+policies.map(([name,pic,info,ok],k)=>btn('policy:'+k,icon(pic)+'<b>'+name+'</b><small>'+(!ok(s)?(s.charters?.length||0)+'/'+[1,3,6,10][k]+' seals':info)+'</small>',s.policy===k?'chosen':'',name,!ok(s))).join('')+'</div>'+
  '<details class="fold"><summary>Town · '+cityPulse(s).morale+'% morale</summary>'+pulsePanel()+'<small>'+roadNetwork(s)+' roads linked · +2 coins each per saga win</small></details>'+
@@ -11998,7 +12152,7 @@ function domainAction(a){
  case 'removeSite':
   if(i>0&&b&&sumCount(s,b.t)>1){
    if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
-   if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
+   if(removalBlocked161(s,b)){toast('Reassign workers first');break}
    if(s.targetPlan?.startsWith('b:')){
     const pin=Number(s.targetPlan.slice(2));
     if(pin===i)delete s.targetPlan;else if(pin>i)s.targetPlan='b:'+(pin-1);
@@ -15120,10 +15274,11 @@ function materials(c){
 }
 function buildingStats(t,l){
  const e=expansions[t],line=(pic,name,n)=>[pic,name,n];
+ if(t==='manor')return [line('helm','Beds',beds161(t,l))];
  if(e)return [line(e[4],bonusName[e[4]]+(['health','power','hands'].includes(e[4])?'':' / saga'),l*e[5]),...(t==='mine'?[line('ore','Ore / saga',l)]:[])];
- if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Workers',2*l)]:[])];
+ if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
  return ({
-  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Workers',l)],
+  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Worker cap',keepCaps161[l])],
   tower:[line('sword','Attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
   abbey:[line('potion','Tonic healing',5*l)],stable:[line('wolf','Field speed',4*l+'%')],
   granary:[line('food','Food / harvest',l)],guild:[line('wood','Wood / win',2*l),line('stone','Stone / win',2*l)],
@@ -17063,7 +17218,7 @@ function atlasPin(entry,id){
  const hunt=wild&&wildKeys.includes(n)&&state.explorations?.[n];
  const risk=info?'<span class="cvRisk">'+Array.from({length:5},(_,i)=>'<b class="'+(i<info.risk?'hot':'')+'"></b>').join('')+'</span>':'';
  const badge=locked?'Ch. '+gate:info?info.seconds+'s '+risk:key==='outdoors'?'12 lands':'City map';
- const mark=state.lostPacks?.[key]?'<span class="roamOffer lostMarker">'+icon('bag')+'</span>':hunt?'<span class="roamOffer">'+pawIcon()+'</span>':info?.known?'<em>✓</em>':'';
+ const mark=state.lostPacks?.[key]?'<span class="roamOffer lostMarker">'+icon('bag')+'</span>':hunt?'<span class="roamOffer">'+pawIcon()+'</span>':info?.known?'<em aria-label="Charted">⌖</em>':'';
  const aria=(info?.name||label)+(state.lostPacks?.[key]?', dropped supplies':'')+(locked?', finish chapter '+gate:info?', '+info.seconds+' seconds, danger '+info.risk+' of 5':'');
  return '<button type="button" data-do="'+op+'" class="cvPin'+(kind==='land'&&info.risk===1?' calm15':'')+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'data-gate15="'+gate+'"':'')+'><span class="cvRibbon"><span>'+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
 }
@@ -17104,6 +17259,7 @@ function worldAtlas(mode='royal'){
   }
  }
  stampDestinations14(state,places,tracked);
+ stampQuestMap161(state,places,mapGuides161(state));
  const field=modal.querySelector('.cvTerrain');
  field.classList.toggle('lands15',mode==='lands');
  function magnify(factor,origin,target=origin){
@@ -17155,9 +17311,7 @@ function atlasPreview(key){
  const tier=land?dangerSheet15(state,i,a.tier,!!a.under43):'';
  const hunt=extra?'<button id="roamHunt" data-do="trackHunt:'+n+'" class="cta">'+pawIcon()+' '+quarryNames[n][(state.explorations[n]-1)%3]+' · +3 Starsteel</button>':'';
  const destination=land?{expanse:i,under43:a.under43,tier:a.tier}:wild?{wild:n}:{id:i};
- const matches=matchingGoals41(state,destination);
  const surface=land&&!a.under43,bookmarked=surface&&(state.trace9?.focus===i||state.trace9?.relay===i);
- const tracked=matches.length?'<div class="atlasMatch">✦ Tracked · '+matches.map(g=>escapeVale(g.title+' '+g.progress)).join(' · ')+orderPay14(matches)+'</div>':bookmarked?'':journeyMark(state,{...destination,under43:land&&a.under43});
  const trophy=land&&typeof relicPromise42==='function'?relicPromise42(i):'';
  const offers=
   (surface&&typeof localOffer9==='function'?localOffer9(i):'')+
@@ -17170,13 +17324,13 @@ function atlasPreview(key){
  const lead=surface&&typeof traceBanner9==='function'?traceBanner9(state,i):'';
  const routes=land&&typeof routeChoice43==='function'?routeChoice43(state,i,a):'';
  const stakes=stakes14(state,destination),warning=stakes.some(r=>!r.eligible),alongside=stakes.some(r=>r.eligible);
- const notice=alongside&&!matches.length&&guides41(state).some(q=>q.key==='pale')?'<span class="apart14">Pale King · Separate hunt</span>':'';
+ const questList=tripQuests161(state,key,destination,mapGuides161(state),bookmarked||alongside);
  const brief=(bookmarked?lead:'')+goalRows14(state,stakes);
  const bonus=surface&&a.find11?.filter!=='tale'?'<small class="conditional15">'+badge15('pennant')+(state.tales11?.[i]?'Service · '+benefit11(state.tales11[i],i):'Optional · Pennant +30 XP')+'</small>':'';
  const body='<div class="worldHead">'+(a.find11?.reading?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>'+t.name+'</h2>'+'<span class="routeTag">Walk '+t.seconds+'s · '+(land?'Danger '+a.tier:'Road '+t.risk)+'/5</span>'+btn(a.find11?.reading?'exitFind11':'dismissWorld','×','round','Dismiss')+'</div>'+
-  '<div class="atlasScroll91">'+brief+(warning?tier:'')+tripFacts11(state,g,notice+tracked,alongside)+(land?cargo14(state,destination):'')+bonus+packPreview(key)+
+  '<div class="atlasScroll91">'+questList+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+packPreview(key)+
   (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+'</div>'+
-  '<div class="split">'+hunt+cta(land?'venture':key,icon('map')+(warning?'⚠ No credit · Prepare':extra?'Explore':!land&&!wild&&i===0&&guides41(state).some(x=>x.key==='pale')?'Pack Leader':'Prepare trip')+' · '+t.seconds+'s')+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
+  '<div class="split">'+hunt+cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':!land&&!wild&&i===0&&guides41(state).some(x=>x.key==='pale')?'Pack Leader':'Prepare trip')+' · '+t.seconds+'s')+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
  const parent=modal.querySelector('.cvChart');
  if(!parent)return;
  const prior=parent.querySelector('.worldSheet'),same=prior?.dataset.destination===key;
@@ -17184,6 +17338,7 @@ function atlasPreview(key){
  const open=same&&prior.querySelector('.atlasExtra91')?.open;
  prior?.remove();
  parent.insertAdjacentHTML('beforeend','<section class="worldSheet frame" data-destination="'+key+'">'+body+'</section>');
+ if(!land)parent.querySelector('.atlasFacts.pay11').insertAdjacentHTML('afterend',lootPreview161(state,destination));
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -18400,7 +18555,8 @@ function stockPanel(){
 function questNote(s){
  const g=activeQuest(s);
  if(g.order)return '<section class="questNote"><b>★ '+g.title+'</b><span>'+g.where+'</span><small>'+sagaBooks[g.r].name+' · +1 seal · +'+g.xp+' XP</small></section>';
- if(g.key==='main')return '<div class="questNote" hidden></div>';
+ if(g.key==='main')return '';
+ if(g.guard)return '<section class="questNote"><b>★ '+g.title+' · '+g.progress+'</b><span>'+g.where+'</span><small>+'+g.xp+' XP</small></section>';
  const tip={pale:'World › Tales › Wolf. Regular Briarwood gives no credit.',moon:'Tales › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
  const quest=g.key==='main'?story[s.chapter]?.[0]||g.title:g.title;
  const goal=g.key.startsWith('case')?caseHint(s,+g.key.slice(4)):tip||g.where+' · '+g.title;
@@ -18409,7 +18565,7 @@ function questNote(s){
 }
 function matchingGoals41(s,j){
  const tracked=typeof guides41==='function'?guides41(s):[activeQuest(s)];
- return tracked.filter(g=>goalCounts41(s,j,g));
+ return tracked.filter(g=>typeof questMatches161==='function'?questMatches161(s,g,j):goalCounts41(s,j,g));
 }
 function missionCredit(s,j){return matchingGoals41(s,j).length>0}
 function goalCounts41(s,j,g){
@@ -18546,6 +18702,7 @@ function resolveCase(s,i,choice){
  const wallet=Object.hasOwn(s.domain,k)?s.domain:s;
  wallet[k]+=n;s.xp+=75+i*25;
  if(s.trackedQuest==='case'+i)s.trackedQuest='main';
+ if(typeof updateJobs41==='function')updateJobs41(s);
  recordDeed(s,caseNames[i]+' · '+name);
  return true;
 }
@@ -19469,6 +19626,7 @@ function bossPose41(n,ring){
 <script>'use strict';
 // One visible step in each of four independent paths per province.
 // A permanent receipt is the stage unlock, the seal and the replay guard.
+function guardKey161(key){return typeof key==='string'&&/^guard(?:[0-9]|1[0-2])$/.test(key)}
 const jobTypes41=['Hunt','Survey','Search','Supply'];
 function orderId41(key){
  const m=typeof key==='string'&&/^job(1[01]|[0-9])-([0-3])-([0-6])$/.exec(key);
@@ -19481,7 +19639,9 @@ function nextOrder41(s,r,lane){
 }
 function validJobs41(s){
  const a=s.jobs41;
- if(!a||!Array.isArray(a.done)||a.done.length>336||!Array.isArray(a.pins)||a.pins.length>2)return false;
+ if(!a||!Array.isArray(a.done)||a.done.length>336||!Array.isArray(a.pins)||a.pins.length>3)return false;
+ const accepted=a.accepted===undefined?[]:a.accepted;
+ if(!Array.isArray(accepted)||accepted.length>67||new Set(accepted).size!==accepted.length||accepted.includes('main'))return false;
  const won=new Set(a.done),focus=s.trackedQuest||'main',pins=[focus,...a.pins];
  if(won.size!==a.done.length||new Set(pins).size!==pins.length)return false;
  const validRegion=r=>s.saga?.books?.[r]&&r<=sagaRegion(s)&&s.chapter>=(r?10:2);
@@ -19489,14 +19649,14 @@ function validJobs41(s){
   const id=orderId41(key);
   if(!id||!validRegion(id[0])||id[2]&&!won.has(key.slice(0,-1)+(id[2]-1)))return false;
  }
- return pins.every(key=>{
+ return [...pins,...accepted].every(key=>{
   const id=orderId41(key);
-  if(!id)return ['main','moon','pale','bells','case0','case1','case2'].includes(key);
+  if(!id)return guardKey161(key)||['main','moon','pale','bells','case0','case1','case2'].includes(key);
   return validRegion(id[0])&&key===nextOrder41(s,id[0],id[1]);
  });
 }
 function orderMatches41(g,j){
- return !!j&&!j.trial&&!j.legend&&!j.saga&&g.areas.includes(trailKey(j));
+ return !!j&&!j.hunt&&!j.trial&&!j.legend&&!j.saga&&g.areas.includes(trailKey(j));
 }
 function orderGuide41(s,key){
  const [r,lane,i]=orderId41(key),j=s.journey;
@@ -19556,11 +19716,27 @@ function guides41(s){
  }
  return list;
 }
+// A pin controls visibility only. Previously accepted jobs still earn one receipt.
+function acceptedGuides161(s){
+ const list=guides41(s),keys=new Set(list.map(g=>g.key));
+ for(const key of s.jobs41?.accepted||[]){
+  if(keys.has(key))continue;
+  const g=questGuide(s,key);
+  if(!g.done&&!g.lock){list.push(g);keys.add(key)}
+ }
+ return list;
+}
+function remember161(s){
+ const a=s.jobs41;
+ if(!a)return;
+ a.accepted=acceptedGuides161(s).map(g=>g.key).filter(k=>k!=='main');
+}
 function grantOrder41(s,g){
  if(!g?.met||g.done||g.lock||g.key!==nextOrder41(s,g.r,g.lane))return false;
  if(g.price&&!pay(s,g.price))return false;
  const a=s.jobs41;
  a.done.push(g.key);s.xp+=g.xp;
+ if(a.accepted)a.accepted=a.accepted.filter(k=>k!==g.key);
  a.pins=a.pins.filter(k=>k!==g.key);
  if(s.trackedQuest===g.key)s.trackedQuest=a.pins.shift()||'main';
  const reward='+'+g.xp+' XP · +1 seal';
@@ -19575,12 +19751,14 @@ function updateJobs41(s){
  const tracked=guides41(s);
  s.trackedQuest=tracked[0].key;
  a.pins=tracked.slice(1).map(g=>g.key);
+ const accepted=acceptedGuides161(s);
+ if(a.accepted)a.accepted=accepted.map(g=>g.key).filter(k=>k!=='main');
  if(!s.journey||s.journey.road||s.journey.hp<=0)return;
- for(const g of tracked)if(g.order&&!g.price)grantOrder41(s,g);
+ for(const g of accepted)if(g.order&&!g.price)grantOrder41(s,g);
 }
 function orderConflict41(s,g,pin){
  if(!g.order||g.price)return false;
- return guides41(s).slice(pin?0:1).some(other=>other.key!==g.key&&other.lane===g.lane&&other.areas[0]===g.areas[0]);
+ return acceptedGuides161(s).some(other=>other.key!==g.key&&other.lane===g.lane&&other.areas[0]===g.areas[0]);
 }
 function toggleJob41(s,key,pin=false,deliver=false){
  if(s.journey)return false;
@@ -19588,7 +19766,7 @@ function toggleJob41(s,key,pin=false,deliver=false){
  if(id){
   const [r,lane]=id;
   if(r>sagaRegion(s)||s.chapter<(r?10:2)||r>=4&&lvl(s,'keep')<r||key!==nextOrder41(s,r,lane))return false;
- }else if(!['main','moon','pale','bells','case0','case1','case2'].includes(key))return false;
+ }else if(!guardKey161(key)&&!['main','moon','pale','bells','case0','case1','case2'].includes(key))return false;
  const g=questGuide(s,key);
  if(g.done||g.lock)return false;
  const first=activeQuest(s).key;
@@ -19596,36 +19774,42 @@ function toggleJob41(s,key,pin=false,deliver=false){
  if(deliver)return g.price&&grantOrder41(s,g);
  if(first===key||orderConflict41(s,g,pin))return false;
  const pos=a.pins.indexOf(key);
+ if(pin&&pos===-1&&a.pins.length>=3)return false;
+ remember161(s);
  if(pin){
   if(pos!==-1)a.pins.splice(pos,1);
-  else if(a.pins.length<2)a.pins.push(key);
-  else return false;
+  else a.pins.push(key);
  }else{
   if(pos!==-1)a.pins[pos]=first;
   s.trackedQuest=key;
  }
+ remember161(s);
  return true;
 }
 function jobButton41(s,g){
- const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=2;
+ const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=3;
  const conflict=orderConflict41(s,g,false),overlap=orderConflict41(s,g,true);
  const locked=conflict||g.lock||g.done&&g.key!=='main';
  const count15=g.order&&g.lane===1?g.progress.replace('/','% of ')+'%':g.key==='main'&&story[s.chapter]&&!g.ready&&g.pic!=='map'?'0/1':g.progress;
  const shift15=!first&&!pinned&&!locked&&activeQuest(s).key!=='main'?'Replace '+activeQuest(s).title:'';
- const caption=conflict?'Unpin matching order':locked?g.done?'✓ Complete':g.lock:g.where;
+ const caption=conflict?'Finish the matching order first':locked?g.done?'✓ Complete':g.lock:g.where;
  const pay11=typeof questPay11==='function'?questPay11(s,g):'';
  const what=g.order?'data-order41':'data-track';
  const main='<button type="button" class="trackChoice" '+what+'="'+g.key+'" aria-pressed="'+first+'" '+(locked?'disabled':'')+'>'+
-  (g.key==='case0'?badge15('quilt'):icon(g.pic))+'<span><strong>'+g.title+'</strong><span>'+caption+' · '+count15+'</span>'+(shift15?'<small>'+escapeVale(shift15)+'</small>':'')+(pay11?'<small class="questPay11">'+pay11+'</small>':'')+'</span><b>'+(locked?'':first?'★ Tracked':pinned?'★ Focus':'☆ Track')+'</b></button>';
+  (g.key==='case0'?badge15('quilt'):icon(g.pic))+'<span>'+(typeof category161==='function'&&g.key!=='main'?'<small class="category161">'+category161(g)+'</small>':'')+'<strong>'+g.title+'</strong><span>'+caption+' · '+count15+'</span>'+(shift15?'<small class="replace161">'+escapeVale(shift15)+'</small>':'')+(pay11?'<small class="questPay11">'+pay11+'</small>':'')+'</span><b>'+(locked?'':first?'★ Tracked':pinned?'★ Focus':'☆ Track')+'</b></button>';
  const pin=first||locked||overlap?'':'<button type="button" class="pin41" data-pin41="'+g.key+'" aria-label="'+(pinned?'Unpin ':full?'Unpin another quest first · ':'Also track ')+g.title+'" aria-pressed="'+!!pinned+'" '+(full&&!pinned?'disabled':'')+'>'+(pinned?'✓':full?'Full':'Also track')+'</button>';
  const stock15=g.price?Object.keys(g.price)[0]:'';
  const send=g.price&&g.met?'<button type="button" class="send41" data-deliver41="'+g.key+'">'+g.where+' · '+s[stock15]+' → '+(s[stock15]-g.price[stock15])+' held · +'+g.xp+' XP</button>':'';
- return '<div class="jobRow41">'+main+pin+'</div>'+send;
+ return '<div class="jobRow41" data-entry161="'+g.key+'">'+main+pin+send+'</div>';
 }
 function pinStrip41(s){
  const pins=guides41(s).slice(1);
- if(!pins.length&&s.chapter<2)return '';
- return '<div class="pinStrip41"><span class="slots15">Also track '+pins.length+'/2 '+('◇'.repeat(2-pins.length))+'</span>'+pins.map(g=>'<button type="button" data-pin41="'+g.key+'" aria-label="Unpin '+g.title+'">'+icon(g.pic)+'<span>'+g.title+'</span> ×</button>').join('')+'</div>';
+ const background=acceptedGuides161(s).slice(1+pins.length).filter(g=>g.key!=='main');
+ if(!pins.length&&!background.length)return '';
+ const focus=g=>'<button type="button" data-focus161="'+g.key+'" aria-label="Focus '+escapeVale(g.title)+'">'+icon(g.pic)+'<span>'+escapeVale(g.title)+'</span><b>'+g.progress+'</b></button>';
+ return '<div class="pinStrip41">'+(pins.length?'<span class="slots15">Pinned · '+pins.length+'/3</span>':'')+
+  pins.map(g=>'<div>'+focus(g)+'<button type="button" data-pin41="'+g.key+'" aria-label="Unpin '+escapeVale(g.title)+'">×</button></div>').join('')+
+  (background.length?'<details><summary>In progress · '+background.length+'</summary>'+background.map(g=>'<div>'+focus(g)+'</div>').join('')+'</details>':'')+'</div>';
 }
 function jobsBoard41(s,r){
  if(s.chapter<(r?10:2)||r>=4&&lvl(s,'keep')<r)return '';
@@ -19642,20 +19826,22 @@ function jobsBoard41(s,r){
  return '<details class="board41" '+(active.some(g=>g.r===r)||n<b.story&&b.story<8?'open':'')+'><summary>Field orders · '+unlocked+'</summary>'+
   '<div class="rule41">'+sagaBooks[r].name+' · '+n+(n===1?' seal':' seals')+(r===0?' · Cases count too':'')+'</div>'+
   (last?'<div class="receipt41">✓ Last seal · '+last.title+' · +'+last.xp+' XP</div>':'')+
-  '<div class="rule41">★ Primary · Also track ('+active.length+'/3).</div>'+offers+'</details>';
+  '<div class="rule41">★ Primary · Also track ('+active.length+'/4).</div>'+offers+'</details>';
 }
 function bindJobs41(card,r){
  if(!card)return;
  card.addEventListener('click',e=>{
-  const button=e.target.closest('[data-track],[data-pin41],[data-order41],[data-deliver41]');
+  const button=e.target.closest('[data-track],[data-focus161],[data-pin41],[data-order41],[data-deliver41]');
   if(!button||button.disabled||state.journey)return;
-  const {track,pin41,order41,deliver41}=button.dataset;
-  if(!toggleJob41(state,track||pin41||order41||deliver41,!!pin41,!!deliver41))return;
+  const {track,pin41,focus161,order41,deliver41}=button.dataset;
+  if(!toggleJob41(state,track||focus161||pin41||order41||deliver41,!!pin41,!!deliver41))return;
   const open=[...card.querySelectorAll('details[open]')].map(el=>el.className).filter(Boolean);
   const scroll=card.closest('.card').scrollTop;
+  const tab=card.dataset.view161;
   save();screen();
   if(r==null)questPanel();else sagaPanel(r);
   for(const el of modal.querySelectorAll('details'))if(open.includes(el.className))el.open=true;
+  if((tab==='available'||focus161)&&r==null){selectTab161('active');return}
   modal.querySelector('.card').scrollTop=scroll;
  });
 }
@@ -19869,7 +20055,7 @@ function expeditionHUD41(j){
   status.won=true;
   const slain=j.nodes.find(n=>n.done&&enemy(n)&&n.duel?.first);
   const prize=slain?bossReceipt41(j,slain):'';
-  jobVictory41(j.trial?'Trial complete':'Quest complete',missionTitle41(j)+' ✓'+prize);
+  jobVictory41(j.trial?'Trial complete':j.trail161?.some(t=>t.match&&trailOutcome161(state,j,t).finished)?'Quest complete':'Expedition complete',missionTitle41(j)+' ✓'+prize);
   document.getElementById('banner41').dataset.mission='true';
  }
  const exit=hud.querySelector('.exitRun');
@@ -29843,9 +30029,9 @@ function recordTrip10(s,j,fell){
   if(receipt)rows.push(receipt);
  }
  if(!actual&&!j.tale11?.resolved)rows.push('<strong>'+(j.id===0&&j.rooms&&!j.saga&&!j.trial&&!away?(j.legend?'Pale King':'Pack Leader')+' escaped · 0/1':'Unfinished · '+escapeVale(objective))+'</strong>');
- if(was&&!was.main&&!delta&&was.key!=='main'&&!g.ready&&was.key===g.key)rows.push(escapeVale(was.title.replace(/^Hunt the Pale King$/i,'Pale King'))+' · Different trip');
- if(delta)rows.push(escapeVale(was.title)+' · '+escapeVale(was.progress)+' → '+escapeVale(String(g.progress)));
- if(g.ready)rows.push('Journal · Reward ready');
+ if(!j.trail161&&was&&!was.main&&!delta&&was.key!=='main'&&!g.ready&&was.key===g.key)rows.push(escapeVale(was.title.replace(/^Hunt the Pale King$/i,'Pale King'))+' · Different trip');
+ if(!j.trail161&&delta)rows.push(escapeVale(was.title)+' · '+escapeVale(was.progress)+' → '+escapeVale(String(g.progress)));
+ if(!j.trail161&&g.ready)rows.push('Journal · Reward ready');
  if(j.branch10)rows.push(branchResult10(j));
  if(away){
   const log=s.routes10??={v:1,recent:[]};
@@ -29902,6 +30088,7 @@ function markProjects10(s,mode,places){
 function validCrown10(s){
  const v=s.routes10,j=s.journey,i=j?.intent10;
  if(v!==undefined&&(!v||v.v!==1||!Array.isArray(v.recent)||v.recent.length>10||!v.recent.every(a=>Array.isArray(a)&&a.length===5&&a.every((x,k)=>Number.isInteger(x)&&x>=0&&x<=[19,5,4,1,2][k]))))return false;
+ if(j?.trail161!==undefined&&(typeof validTrail161!=='function'||!validTrail161(j.trail161)))return false;
  if(i!==undefined&&(!i||typeof i.main!=='boolean'||!['key','progress','title'].every(k=>typeof i[k]==='string'&&i[k].length<=96)))return false;
  return !j||j.branch10===undefined||validBranch10(s,j);
 }
@@ -30071,14 +30258,14 @@ function startItinerary11(s,j){
  if(audit10.enabled)note10('departure',key+' '+kind,j);
 }
 function validItinerary11(s){
- const validOrders=a=>a===undefined||Array.isArray(a)&&a.length<=3&&a.every(k=>typeof orderId41==='function'&&orderId41(k));
+ const validOrders=a=>a===undefined||Array.isArray(a)&&a.length<=4&&new Set(a).size===a.length&&a.every(k=>typeof orderId41==='function'&&orderId41(k));
  const ticket=v=>v&&validOrders(v.orders)&&['change','tracked','no lead','repeat'].includes(v.kind)&&
   (v.target===''||typeof v.target==='string'&&v.target.startsWith('land:')&&Object.hasOwn(trailTable,v.target));
  const m=s.journey?.itinerary11;
  if(m?.xpBefore!==undefined&&(!Number.isSafeInteger(m.xpBefore)||m.xpBefore<0||m.xpBefore>s.xp))return false;
  if(m!==undefined&&(!ticket(m)||!Number.isSafeInteger(m.start)||m.start<0||m.start>(s.activeMs||0)))return false;
  return s.log11===undefined||Array.isArray(s.log11)&&s.log11.length<=32&&s.log11.every(r=>ticket(r)&&typeof r.key==='string'&&Object.hasOwn(trailTable,r.key)&&
-  (r.awards===undefined||typeof r.awards==='string'&&/^[01]{1,3}$/.test(r.awards)&&r.awards.length===r.orders?.length)&&(r.mission===undefined||typeof r.mission==='string'&&r.mission.length<=64)&&(r.xp===undefined||Number.isSafeInteger(r.xp)&&r.xp>=0)&&typeof r.style==='string'&&/^[a-z0-9/]{1,36}$/i.test(r.style)&&Number.isSafeInteger(r.seconds)&&r.seconds>=0&&[0,1,2,3].includes(r.result));
+  (r.awards===undefined||typeof r.awards==='string'&&/^[01]{1,4}$/.test(r.awards)&&r.awards.length===r.orders?.length)&&(r.mission===undefined||typeof r.mission==='string'&&r.mission.length<=64)&&(r.xp===undefined||Number.isSafeInteger(r.xp)&&r.xp>=0)&&typeof r.style==='string'&&/^[a-z0-9/]{1,36}$/i.test(r.style)&&Number.isSafeInteger(r.seconds)&&r.seconds>=0&&[0,1,2,3].includes(r.result));
 }
 function endItinerary11(s,j,fell){
  const ticket=j.itinerary11;
@@ -30138,6 +30325,7 @@ function mapRoad11(s,g){
 }
 function questPay11(s,g){
  if(g.done||g.lock)return '';
+ if(g.guard)return g.xp+' XP';
  if(g.order)return g.xp+' XP · 1 seal';
  const id=g.key;
  return ({pale:'65 XP · +4 attack',moon:'85 XP · +15 health',bells:'Stars · 6 steel on clear'})[id]||(/^case[0-2]$/.test(id)?(75+25*Number(id.slice(4)))+' XP':'');
@@ -32485,7 +32673,8 @@ function loss15(i){
  const changed=cityPulse(state).protectedSites-cityPulse(after).protectedSites;
  const hands=workforce(state)-workforce(after),linked=roadNetwork(state)-roadNetwork(after);
  const badges=[];
- if(hands)badges.push(glyph('helm')+'−'+hands+' workers');
+ if(beds161(b.t,b.l))badges.push(glyph('helm')+'−'+beds161(b.t,b.l)+' beds');
+ if(hands)badges.push(hands+' to reserve');
  if(yields[b.t])badges.push(glyph(yields[b.t])+'−'+b.l+'/5m'+(ready(b)?' · '+ready(b)+' ready lost':''));
  if(changed)badges.push(glyph('shield')+'−'+changed+' guarded');
  if(linked)badges.push(glyph('gold')+'−'+2*linked+'/saga');
@@ -32948,7 +33137,7 @@ function objective151(j){
   detail=j.cleared?'Return home':target?'Marked on surveyed ground':'Explore beyond the mist';
  }else title=zones[j.id][0];
  const body='<section class="task151"><b>'+escapeVale(title)+'</b><span>'+escapeVale(detail)+'</span>'+adventureChart(j)+'</section>';
- panel('Current objective','quest',body+cta('close','Resume',''),false);
+ panel('Current objective','quest',trailList161(state,j)+body+cta('close','Resume',''),false);
  bindAdventureChart(j,target||j,direction);
 }
 
@@ -33008,7 +33197,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 16.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 16.1 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -33084,7 +33273,7 @@ function validJobs16(s){
  const w=s.jobs16;
  if(w===undefined)return true;
  if(!w||typeof w.classic!=='boolean'||!Array.isArray(w.queue)||w.queue.length>6||w.classic&&w.queue.length||!Array.isArray(w.history)||w.history.length>3||
- !w.history.every(u=>typeof u==='string'&&u.length<=100&&!/[<>]/.test(u))||![w.at,w.hired,w.serial].every(v=>Number.isSafeInteger(v)&&v>=0)||w.hired>12||w.at>8640000000000000)return false;
+ !w.history.every(u=>typeof u==='string'&&u.length<=100&&!/[<>]/.test(u))||![w.at,w.hired,w.serial].every(v=>Number.isSafeInteger(v)&&v>=0)||w.hired>(s.settlers161===undefined?12:68)||w.at>8640000000000000)return false;
  if(!w.queue.length)return true;
  if(!w.queue.every(j=>j&&typeof j==='object'&&!Array.isArray(j)))return false;
  if(!Array.isArray(s.town)||!s.town.every(b=>b&&typeof b==='object')||!Array.isArray(s.domain?.known)||!Array.isArray(s.domain?.workers)||!s.domain.workers.every(Number.isInteger)||!Array.isArray(s.districts))return false;
@@ -33109,7 +33298,7 @@ function validJobs16(s){
    }else if(j.kind!=='upgrade'||!s.town.some(b=>b.t===j.t&&b.x===j.x&&b.z===j.z&&b.l+1===j.level))return false;
   }
  }
- return freeHands(s)>=0&&s.town.length+w.queue.filter(j=>j.kind==='build').length<=150;
+ return validRoster161(s)&&s.town.length+w.queue.filter(j=>j.kind==='build').length<=150;
 }
 function staffJobs16(s){
  for(const j of s.jobs16.queue){
@@ -33223,10 +33412,46 @@ function requestBuild16(p){
  leavePlan(false);refresh();soundCue('gear');toast(titleJob16(j)+' · '+etaJob16(j));
 }
 function jobBlocked16(s){
- return s.jobs16.queue.length>=6?'Work queue full':!freeHands(s)?'Work · Assign workers':'Check requirements';
+ return s.jobs16.queue.length>=6?'Work queue full':!freeHands(s)?'Work · Free a worker':'Check requirements';
+}
+function recruitment161(s){
+ const workers=workforce(s),beds=housing161(s),keep=workerLimit161(s),limit=Math.min(keep,beds);
+ const reserve=roster161(s)-workers,cost=12+(s.jobs16?.hired||0)*8;
+ const blocked=workers>=limit?(beds<keep?'More housing needed':beds===keep?'Upgrade Highkeep + housing':'Upgrade Highkeep'):'';
+ return {workers,beds,keep,limit,reserve,cost,blocked};
+}
+function hire161(s){
+ const {blocked,cost}=recruitment161(s);
+ if(blocked||s.journey||s.front16||!pay(s,{gold:cost}))return false;
+ if(!s.jobs16){initJobs16(s);s.jobs16.classic=true}
+ s.jobs16.hired++;staffJobs16(s);return true;
+}
+// A fully staffed Council must never prevent building new homes.
+function recallCount161(s){
+ return freeHands(s)||crew161(s)>=workforce(s)?0:commitments161(s)-workforce(s)+1;
+}
+function recall161(s){
+ let n=recallCount161(s);
+ if(!n)return;
+ for(let i=2;i>=0&&n;i--){
+  const count=Math.min(n,s.domain.workers[i]);
+  s.domain.workers[i]-=count;n-=count;
+ }
+ if(timed16(s))staffJobs16(s);
+}
+function census161(s,action){
+ const {workers,limit,beds,keep,reserve,cost,blocked}=recruitment161(s);
+ const building=t=>modelTile(t,s.town.find(b=>b.t===t)||{});
+ const stat=(pic,k,n)=>'<span class="'+(n===workers?'limit161':'')+'">'+building(pic)+k+'<b>'+workers+'/'+n+'</b></span>';
+ const recall=recallCount161(s);
+ return '<section class="census161"><div class="crewHead16">'+glyph('helm')+'<strong>Workers '+workers+'/'+limit+'</strong><b>'+freeHands(s)+' idle</b></div>'+
+  '<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
+  (reserve?'<small>'+reserve+' in reserve · Return as capacity grows</small>':'')+
+  action('hire',blocked?glyph('lock')+blocked:(s.gold<cost?'Need ':'Hire +1 · ')+glyph('gold')+cost,!!blocked||s.gold<cost)+
+  (recall?action('recall','Recall '+recall+' from Council'):'')+'</section>';
 }
 function workPanel16(confirm=''){
- const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s),cost=12+(w?.hired||0)*8;
+ const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s);
  const action=(cmd,text,off=false,cls='')=>btn('jobs16:'+cmd,text,cls,'',off);
  const card=j=>{
   const queued=!j.hands;
@@ -33239,15 +33464,13 @@ function workPanel16(confirm=''){
  };
  const active=timed16(s);
  const mode=active?(confirm==='classic'?'<small>Instant work · Smaller stores</small>'+action('keep','Keep timers')+action('confirm','Use classic'):action('classic','Classic mode',!!q.length)):
-   '<small>Build offline · Hire workers · Larger stores</small>'+action('timed','Enable timed work',false,'primary');
- const work=active?'<div class="crewHead16">'+glyph('helm')+'<strong>'+idle+' idle / '+workforce(s)+'</strong>'+
-  ((w.hired<12)?action('hire','Hire +1 · '+glyph('gold')+cost,s.gold<cost):'<small>All hired</small>')+'</div>'+
-  (q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
+   '<small>Build offline · Larger stores</small>'+action('timed','Enable timed work',false,'primary');
+ const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
   '<small>2 sites · 1 study · '+q.length+'/6 orders<br>Quest wins advance active work</small>'+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+(typeof dividend16==='function'?dividend16(s):'')+
-   work+'<div class="mode16">'+mode+'</div></div>',false);
+   census161(s,action)+work+'<div class="mode16">'+mode+'</div></div>',false);
  modal.firstChild.scrollTop=scroll;
 }
 function jobsAction16(cmd=''){
@@ -33256,12 +33479,13 @@ function jobsAction16(cmd=''){
  const done=settleJobs16(s),w=s.jobs16;
  const [op,n]=cmd.split('-'),id=Number(n);
  if(op==='timed'){initJobs16(s);s.jobs16.classic=false}
+ if(op==='hire')hire161(s);
+ if(op==='recall')recall161(s);
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
    for(const b of s.town)if(yields[b.t])collect(s,s.town.indexOf(b));
    w.classic=true;
   }
-  if(op==='hire'&&w.hired<12&&pay(s,{gold:12+w.hired*8})){w.hired++;staffJobs16(s)}
   if(op==='add'||op==='sub')adjustJob16(s,id,op==='add'?1:-1);
   if(op==='refund'&&cancelJob16(s,id))toast('Materials returned');
  }
@@ -33279,6 +33503,7 @@ function pollJobs16(){
   const site=modal.querySelector('.sitePanel[data-mode="upgrade"]');
   const study=studies[modal.querySelector('.studySelection')?.dataset.study16];
   if(work)workPanel16();
+  else if(modal.querySelector('.journalPage .folio'))syncJournal161();
   else if(study)researchHall(study.branch,'',study.id);
   else if(site)management(+site.dataset.site);
   soundCue('gear');toast('✓ '+s.jobs16.history[0]+(done>1?' +'+(done-1):''));
@@ -34314,6 +34539,292 @@ function runFront16(dt){
 }
 </script>
 <script>'use strict';
+const sideKeys161=['moon','pale','bells','case0','case1','case2'];
+function guardGuide161(s,key){
+ const i=Number(key.slice(5)),drill=i===12,hard=i>=6&&!drill;
+ const done=drill?!!s.drill16:!!(s.badges16&1<<i);
+ const lock=drill?(s.council13?'Joined':''):!s.council13?'Join towns':hard?
+  (!(s.badges16&1<<(i-6))?'Defend town first':frontierGoal16(s,i-6)):'';
+ return {key,guard:true,pic:'shield',title:drill?'Defend Highkeep':(hard?'Veteran · ':'Defend ')+border13[i%6][0],
+  progress:done?'1/1':'0/1',xp:drill?15:hard?70:35,where:'Kingdom › Border towns',areas:[],tool:'',done,lock};
+}
+function guardOffers161(s){
+ const guards=(s.council13?Array.from({length:12},(_,i)=>i):[12]).map(i=>guardGuide161(s,'guard'+i)).filter(g=>!g.done&&!g.lock);
+ return guards.length?'<details class="offer161 guards161"><summary>Defense</summary>'+guards.map(g=>jobButton41(s,g)).join('')+'</details>':'';
+}
+function category161(g){
+ if(g.guard)return 'Defense';
+ if(g.key==='pale'||g.order&&g.lane===0)return 'Hunt';
+ if(g.key.startsWith('case')||g.order&&g.lane===2)return 'Investigation';
+ if(g.key==='main'){
+  if(g.ready||g.areas?.length||g.tool)return 'Campaign';
+  return g.pic==='bow'?'Defense':'Kingdom';
+ }
+ return g.price?'Kingdom':'Side quest';
+}
+function availableGuides161(s){
+ const seen=new Set(acceptedGuides161(s).map(g=>g.key));
+ const open=sideKeys161.map(key=>questGuide(s,key));
+ for(let r=0;r<=sagaRegion(s);r++){
+  if(s.chapter<(r?10:2)||r>=4&&lvl(s,'keep')<r)continue;
+  for(let lane=0;lane<4;lane++){
+   const key=nextOrder41(s,r,lane);
+   if(key)open.push(orderGuide41(s,key));
+  }
+ }
+ return open.filter(g=>!g.done&&!g.lock&&!seen.has(g.key));
+}
+function tabs161(){
+ return '<nav class="tabs161" aria-label="Journal pages">'+['Active','Available','Completed'].map((title,i)=>
+  '<button type="button" data-tab161="'+title.toLowerCase()+'" '+(i?'data-section15="'+(i===1?'nearby':'history')+'"':'')+
+   ' aria-pressed="'+(!i)+'">'+title+'</button>').join('')+'</nav>';
+}
+function history161(s){
+ const mark=(pic,title,sub)=>'<div class="receipt161">'+icon(pic)+'<span><b>'+escapeVale(title)+'</b><small>'+escapeVale(sub)+'</small></span>✓</div>';
+ const chapters=story.slice(0,s.chapter).map((q,i)=>mark('crown',q[0],'Chapter '+(i+1))).reverse();
+ const side=sideKeys161.map(k=>questGuide(s,k)).filter(g=>g.done).map(g=>mark(g.pic,g.title,category161(g)));
+ const orders=(s.jobs41?.done||[]).slice().reverse().map(key=>{
+  const g=orderGuide41(s,key);
+  return mark(g.pic,g.title,sagaBooks[g.r].name+' · +'+g.xp+' XP');
+ });
+ const sagas=s.saga.books.flatMap((b,i)=>b.story?[mark('quest',sagaBooks[i].name,b.story+' / 8 episodes')]:[]);
+ const forts=Array.from({length:12},(_,i)=>i).filter(i=>s.badges16&1<<i).map(i=>mark('shield',border13[i%6][0],i>=6?'Veteran defense':'Defense'));
+ if(s.drill16)forts.unshift(mark('shield','Highkeep drill','Defense'));
+ const group=(title,items,open)=>items.length?'<details class="ledger161" '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+items.join('')+'</details>':'';
+ const html=group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
+ return html||s.log11?.length?html:'<p class="empty161">Finish a quest to earn your first seal.</p>';
+}
+function selectTab161(tab){
+ const root=modal.querySelector('.folio');
+ if(!root)return;
+ const active=tab==='active',available=tab==='available',done=tab==='completed';
+ if(done&&!root.querySelector('.receipts161')){
+  const box=document.createElement('section');box.className='receipts161';box.innerHTML=history161(state);root.append(box);
+ }
+ for(const b of root.querySelectorAll('[data-tab161]'))b.setAttribute('aria-pressed',String(b.dataset.tab161===tab));
+ const known=new Set(acceptedGuides161(state).map(g=>g.key));
+ for(const el of root.children){
+  if(el.matches('.tabs161'))continue;
+  const log=el.matches('.ledger11,.receipts161');
+  const offers=el.matches('.sideQuests,.group15,.earlier161,.offer161');
+  el.hidden=log?!done:offers?done:!active;
+  if(el.matches('.ledger11')&&done)el.open=true;
+  if(el.matches('.sideQuests,.board41')&&available)el.open=true;
+ }
+ for(const row of root.querySelectorAll('[data-entry161]')){
+  const key=row.dataset.entry161,g=questGuide(state,key);
+  row.hidden=done||(key==='main'?!active:g.done||known.has(key)!==active);
+  if(row.previousElementSibling?.matches('.step41'))row.previousElementSibling.hidden=row.hidden;
+ }
+ for(const group of root.querySelectorAll('.sideQuests,.board41,.guards161,.earlier161')){
+  group.hidden=done||!group.querySelector('.jobRow41:not([hidden])');
+  if(!group.hidden)group.open=available||!!group.querySelector('.trackChoice[aria-pressed=true]');
+ }
+ const locked=root.querySelector('.locked161');if(locked)locked.hidden=!available;
+ const projects=root.querySelector('.projects15');
+ if(projects)projects.hidden=done||!Array.from(projects.children).some(el=>el.tagName!=='SUMMARY'&&!el.hidden);
+ root.dataset.view161=tab;
+ const card=root.closest('.card');card.scrollTop=0;
+}
+function syncJournal161(){
+ const root=modal.querySelector('.journalPage .folio'),tab=root.dataset.view161;
+ const scroll=root.closest('.card').scrollTop;
+ const sections=el=>Array.from(el.querySelectorAll('details'));
+ const key=d=>d.className||d.querySelector('summary')?.textContent;
+ const expanded=new Map(sections(root).map(d=>[key(d),d.open]));
+ questPanel();selectTab161(tab);
+ const next=modal.querySelector('.folio');
+ for(const d of sections(next))if(expanded.has(key(d)))d.open=expanded.get(key(d));
+ next.closest('.card').scrollTop=scroll;
+}
+function bindJournal161(root){
+ for(const b of root.querySelectorAll('[data-tab161]'))b.onclick=()=>selectTab161(b.dataset.tab161);
+ selectTab161('active');
+}
+</script>
+<script>'use strict';
+// The map and the expedition use the same trip identity. Sharing a trail alone is insufficient.
+function questMatches161(s,g,j){
+ if(!j||!g||g.lock||g.ready||g.done||g.price)return false;
+ if(g.key==='pale')return !!j.legend&&!j.saga&&!j.trial;
+ if(g.key==='bells')return !!j.trial;
+ if(g.key==='main'&&g.tool!=='sagas'&&(j.legend||j.trial||j.hunt))return false;
+ return goalCounts41(s,j,g);
+}
+function rewardRoute161(s){
+ const zone=({1:0,3:1,5:2,8:3})[s.chapter];
+ return zone!==undefined&&story[s.chapter]?.[4](s)?'zone:'+zone:'';
+}
+function mapGuides161(s){
+ const available=availableGuides161(s);
+ return {tracked:guides41(s),available,accepted:acceptedGuides161(s),reward:rewardRoute161(s)};
+}
+function targetName161(g){
+ if(g.key==='pale')return 'Tales › Pale King';
+ if(g.key==='moon')return 'Tales › Ninth stone';
+ if(g.price)return 'Journal › '+g.where;
+ return g.where.replace(/^World › /,'');
+}
+function mapBadge161(el,kind,text){
+ if(!el||el.dataset.quest161||el.classList.contains('shut'))return;
+ el.dataset.quest161=kind;
+ const name=el.getAttribute('aria-label')||el.textContent;
+ el.setAttribute('aria-label',name+', '+text);
+ const badge=document.createElement('span');
+ badge.className='badgeMap161';badge.setAttribute('aria-hidden','true');
+ badge.textContent=({primary:'◆',secondary:'◇',ready:'✓',offer:'!'})[kind];
+ el.append(badge);
+}
+function stampQuestMap161(s,places,data){
+ const {tracked,available,accepted,reward}=data;
+ const mode=atlas23.mode;
+ const select=op=>modal.querySelector('.cvChart [data-do="'+op+'"]');
+ const badge=(el,g)=>mapBadge161(el,g===tracked[0]?'primary':'secondary',(g===tracked[0]?'Primary':'Secondary')+' quest, '+g.title);
+ for(const g of tracked){
+  if(g.done||g.lock||g.ready)continue;
+  if(g.tool)badge(select(g.tool),g);
+  for(const area of g.areas||[]){
+   const section=atlasMode(area);
+   if(section!==mode)badge(select(({royal:'travel',lands:'expeditions',wild:'outdoors'})[section]),g);
+  }
+ }
+ if(story[s.chapter]?.[4](s)&&!reward)mapBadge161(select('cityMap'),'ready','Chapter reward ready in Journal');
+ for(const [index,[key]] of places.entries()){
+  if(!/^(zone|wild|land):/.test(key))continue;
+  const pin=modal.querySelector('.cvPin[data-index="'+index+'"]');
+  if(!pin||pin.dataset.gate15)continue;
+  const j=tripSpec11(s,key).j;
+  const match=tracked.find(g=>questMatches161(s,g,j));
+  if(match)badge(pin,match);
+  else if(reward===key)mapBadge161(pin,'ready','Chapter reward ready in Journal');
+  else{
+   const side=accepted.find(g=>questMatches161(s,g,j));
+   const offer=available.find(g=>questMatches161(s,g,j));
+   if(side)mapBadge161(pin,'secondary','Accepted quest, '+side.title);
+   else if(offer)mapBadge161(pin,'offer','Available in Journal, '+offer.title);
+  }
+ }
+ for(const g of available)if(g.tool)mapBadge161(select(g.tool),'offer','New quest in Journal');
+ const primary=tracked[0],legend=modal.querySelector('.atlasTask');
+ if(primary.ready){
+  legend.innerHTML='<strong class="green161">✓ Chapter reward ready</strong><small>Claim in Journal</small>';
+ }else if(!primary.done&&(primary.tool||primary.areas?.length)){
+  legend.innerHTML='<strong>◆ '+escapeVale(primary.title)+'</strong><small>'+escapeVale(primary.progress+' · '+targetName161(primary))+'</small>';
+ }else if(!legend.classList.contains('case9')&&legend.textContent.includes('Charted · Ride')){
+  legend.innerHTML='<strong>◆ Main · <span class="blue161">◇ Also tracked</span></strong><small>! New · <span class="green161">✓ Reward</span></small>';
+ }
+}
+function tripQuests161(s,key,j,data,alongside=false){
+ const {tracked,available,accepted,reward}=data,main=tracked[0];
+ const matches=g=>questMatches161(s,g,j);
+ const active=tracked.filter(matches);
+ const background=accepted.filter(g=>!tracked.some(t=>t.key===g.key)&&matches(g));
+ const offers=available.filter(matches);
+ const lines=[],exploreOnly=j.wild&&wildKeys.includes(j.wild)&&s.explorations?.[j.wild];
+ if(main.ready||reward===key)lines.push('<div class="green161">✓ Claim chapter reward in Journal</div>');
+ if(!main.ready&&!main.done&&!active.includes(main)){
+  const alternative=active.length||background.length||alongside;
+  const world=main.tool||main.areas?.length;
+  const prefix=world?(alternative?'Primary elsewhere':'Different trip'):'Town goal';
+  const place=world?targetName161(main):main.where;
+  lines.push('<div class="else161">'+prefix+' · '+escapeVale(place)+'<small>'+(world?'No primary quest credit':escapeVale(main.title)+' · Travel optional')+'</small></div>');
+ }
+ for(const g of [...active,...background]){
+  const primary=g===main,label=primary?'Tracked':active.includes(g)?'Also tracked':'Accepted';
+  lines.push('<div data-matches161="'+escapeVale(g.key)+'" class="'+(primary?'gold161':'blue161')+'"><small>'+(primary?'◆ ':'◇ ')+label+(g.order?(exploreOnly?' · Explore only':' · This trip only'):'')+'</small><div><strong>'+escapeVale(g.title)+'</strong><b>'+escapeVale(g.progress)+'</b></div></div>');
+ }
+ if(offers.length)lines.push('<div class="offer161"><small>! Available in Journal'+(exploreOnly?' · Explore only':'')+'</small>'+offers.map(g=>escapeVale(g.title)).join(' · ')+'</div>');
+ return lines.length?'<section class="questList161 atlasMatch">'+lines.join('')+orderPay14([...active,...background])+'</section>':'';
+}
+function lootPreview161(s,j){
+ const row=(kind,n)=>'<span data-loot161="'+kind+'" aria-label="'+(kind==='chest'?'Chest':ledger4[kind][0])+(n?' '+n:'')+'">'+glyph(kind)+(n?'+'+n:'')+'</span>';
+ const wrap=(title,items)=>items?'<div class="goods161"><b>'+title+'</b>'+items+'</div>':'';
+ if(j.wild){
+  const bundle=wildRegions[j.wild].reward;
+  return wrap('Clear bonus',goods.filter(k=>bundle[k]).map(k=>row(k,bundle[k])).join(''));
+ }
+ // Use the actual room stock without starting a trip or reading the equipped hero.
+ if(!Number.isInteger(j.id)||!zones[j.id]||s.chapter<zones[j.id][3])return '';
+ const rooms=Object.values(layout161(s,j.id)),available=new Set();
+ for(const room of rooms)for(const n of room.nodes)if(!n.done)available.add(n.t);
+ return wrap('Possible finds',['wood','stone','food','chest'].filter(k=>available.has(k)).map(k=>row(k)).join(''));
+}
+</script>
+<script>'use strict';
+// Snapshot identity at departure. A completed order can disappear from the pins during a fight.
+function startTrail161(s,j){
+ if(j.road||j.trail161)return;
+ const visible=guides41(s),all=acceptedGuides161(s);
+ if(!all.some(g=>g.key==='main'))all.push(questGuide(s,'main'));
+ j.trail161=[];
+ for(const g of all){
+  const match=questMatches161(s,g,j),rank=visible.findIndex(t=>t.key===g.key);
+  if(rank!==0&&!match)continue;
+  j.trail161.push({key:g.key,rank,match,title:g.title.slice(0,96),before:String(g.progress).slice(0,24),ready:!!g.ready});
+ }
+}
+function validTrail161(a){
+ return a===undefined||Array.isArray(a)&&a.length>0&&a.length<=56&&new Set(a.map(t=>t?.key)).size===a.length&&
+  a.every((t,i)=>t&&typeof t.key==='string'&&(/^(main|moon|pale|bells|case[0-2]|guard(?:[0-9]|1[0-2]))$/.test(t.key)||!!orderId41(t.key))&&
+  Number.isInteger(t.rank)&&t.rank>=-1&&t.rank<=3&&(i===0)===(t.rank===0)&&typeof t.match==='boolean'&&typeof t.ready==='boolean'&&
+  typeof t.before==='string'&&t.before.length<=24&&typeof t.title==='string'&&t.title.length<=96);
+}
+function trailOutcome161(s,j,t){
+ const g=questGuide(s,t.key),paid=g.order&&g.done,finished=paid||g.done||g.ready&&!t.ready;
+ const progress=paid?g.progress.split('/').at(-1):g.progress;
+ return {g,paid,finished,progress:paid?progress+'/'+progress:String(progress)};
+}
+const trailFrames161=new WeakMap();
+function trailCaption161(j,fallback){
+ if(!j.trail161||j.saga||j.oath||j.deep6?.below)return fallback;
+ const now=performance.now(),cache=trailFrames161.get(j);
+ if(cache&&cache.at>now&&lastSave===cache.saved)return cache.label||fallback;
+ const candidates=j.trail161.filter(t=>t.match);
+ let label='',tone='';
+ for(const t of candidates){
+  const {finished,progress}=trailOutcome161(state,j,t);
+  if(label&&finished)continue;
+  tone=finished?'won':t.rank===0?'main':'side';
+  label=(finished?'✓ ':'◆ ')+t.title+' · '+progress;
+  if(!finished)break;
+ }
+ trailFrames161.set(j,{at:now+280,saved:lastSave,label});
+ const area=hud.querySelector('.area');
+ if(area&&area.dataset.trail161!==tone)area.dataset.trail161=tone;
+ return label||fallback;
+}
+function wildTrail161(j){
+ if(!j.trail161||j.deep6?.below)return;
+ const title=hud.querySelector('.area strong');
+ if(!title)return;
+ title.dataset.land161??=title.textContent;
+ const caption=trailCaption161(j,title.dataset.land161);
+ if(title.textContent!==caption){title.textContent=caption;hudBounds=null}
+}
+function trailList161(s,j,returning=false){
+ if(!j.trail161)return '';
+ const rows=[];
+ for(const t of j.trail161){
+  const {g,finished,paid,progress}=trailOutcome161(s,j,t);
+  const done=finished&&t.match;
+  let note='';
+  if(t.ready)note='Reward ready · Journal';
+  else if(!t.match)note=(g.areas?.length||g.tool?'Different trip · ':'Town goal · ')+targetName161(g);
+  else if(paid)note='+'+g.xp+' XP · +1 seal';
+  else if(done)note=g.ready?'Claim reward · Journal':'Completed';
+  else if(returning&&g.order)note='This run · '+progress+' · Retry from zero';
+  else if(returning&&progress!==t.before)note=t.before+' → '+progress;
+  else if(returning)note='Unfinished · '+progress;
+  else note=category161(g)+' · '+progress;
+  const mark=done||t.ready?'✓':t.match?'◆':'◇',tone=done||t.ready?'won':!t.match?'away':t.rank===0?'main':'side';
+  const title=t.key==='pale'&&!t.match?'Pale King':t.title;
+  rows.push('<div class="'+tone+'"><b aria-hidden="true">'+mark+'</b><div><strong>'+escapeVale(title)+'</strong><small>'+escapeVale(note)+'</small></div></div>');
+ }
+ const shown=rows.slice(0,3).join(''),more=rows.length>3?'<details><summary>+'+(rows.length-3)+' objectives</summary>'+rows.slice(3).join('')+'</details>':'';
+ return '<section aria-label="Quest progress" class="trailList161'+(returning?' returnTrail161':'')+'">'+shown+more+'</section>';
+}
+</script>
+<script>'use strict';
 const $=id=>document.getElementById(id),hud=$('hud'),pins=$('pins'),modal=$('modal'),canvas=renderer.domElement;
 const key='crownvale-v1';
 let storageOK=true,readFailed=false;
@@ -34409,7 +34920,7 @@ function screen(){
  const j=state.journey;
  if(!j&&townEditor){drawWorkshop();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
- if(j)departure10(state,j);
+ if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
  if(j){
   hud.innerHTML=btn('vitals15',icon('heart')+'<span><b id="health"></b>'+meter(j.hp,health(state),'life')+'</span>','hp smallframe')+
@@ -34549,7 +35060,7 @@ function refresh(){
  closePanel();save();rebuild();screen();
 }
 function questPanel(){
- panel(activeQuest(state).key==='main'?chapter()?.[0]||'Crown of the Vale':'Quests','quest',questDetail()+verdictPanel(),false);
+ panel('Journal','quest',questDetail()+verdictPanel(),false);
  modal.firstElementChild.classList.add('journalPage');
  if(state.lastClaim151?.chapter===state.chapter&&story[state.chapter-1])chapterCelebration(state.chapter,false,true);
  bindQuestTracker();
@@ -34595,6 +35106,7 @@ function homecoming(fell=false){
  const echoes13=typeof bondsReturn13==='function'?bondsReturn13(state,j,won,fell):'';
  const watchPay13=!fell&&typeof settleWatch13==='function'?settleWatch13(state,j):'';
  const city13=!fell&&typeof worksReturn13==='function'?worksReturn13(state,j,won):'';
+ const questResult161=trailList161(state,j,true);
  state.journey=null;const labor16=won?winJobs16(state):'';if(won)delete state.scars16;if(state.vault?.region)delete state.vault;
  const outcome10=recordTrip10(state,j,fell)+(typeof settleLamp11==='function'?settleLamp11(state,j,fell):'');
  goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();
@@ -34602,12 +35114,13 @@ function homecoming(fell=false){
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
  const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
- const main=won?'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>'+(labor16?'<small>'+labor16+'</small>':''):'';
+ const named161=j.trail161?.some(t=>t.match&&t.title.toLowerCase()===missionTitle41(j).toLowerCase());
+ const main=won?(named161?'':'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>')+(labor16?'<small>'+labor16+'</small>':''):'';
  const journal=results14(outcome10,watchPay13,city13,echoes13)+(evidence?'<p>✓ Evidence · Journal</p>':'');
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+loss+endingBenefits(j)+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+loss+questResult161+endingBenefits(j)+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -34866,7 +35379,14 @@ function approach(n){
 }
 function reachable(j){
  const foe=nextTarget(j,true);if(foe&&dist(foe,j)<=heroReach(state)&&clearRoom10(j,foe))return foe;
- const n=nextTarget(j);return n&&!enemy(n)&&dist(n,j)<=2.15&&clearRoom10(j,n)?n:null;
+ const n=nextTarget(j);
+ if(!n||enemy(n)||dist(n,j)>2.15||!clearRoom10(j,n))return null;
+ // A random beacon may land on the sluice. The exact story target wins a tie.
+ if(j.well10&&!autoGather){
+  const task=storyAction10(j);
+  if(task?.key==='gate'&&dist(j,task)<=dist(j,n))return null;
+ }
+ return n;
 }
 function searchGround(j){
  const nearby=j.nodes.filter(n=>!n.done&&(n.t==='track'||goods.includes(n.t))&&
@@ -34927,7 +35447,7 @@ function fieldHUD(){
  if(typeof bossHUD41==='function')bossHUD41(j);
  if(typeof expeditionHUD41==='function')expeditionHUD41(j);
  roll.classList.toggle('counter',combatCue(j).includes('Dodge!'));
- if(j.wild)return wildernessHUD(j,n,act);
+ if(j.wild){wildTrail161(j);return wildernessHUD(j,n,act)}
  const type=n?.t||'search';
  const mode=n?type:j.rooms&&!j.cleared&&threat(j)?'engage':'search';
  if(act.dataset.mode!==mode){

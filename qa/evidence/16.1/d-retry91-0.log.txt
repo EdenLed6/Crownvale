@@ -1,0 +1,15 @@
+
+BEGIN city151 2026-12-27T01:38:32.977Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-27T01:38:38.171Z
+
+BEGIN atlas4 2026-12-27T01:38:38.172Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 252 controls
+
+PASS atlas4 2026-12-27T01:38:43.718Z
+
+BEGIN hall14 2026-12-27T01:38:43.719Z
+PASS 5 screen sizes, Kingdom Back, filters, districts, Hartwalk partial return
+
+PASS hall14 2026-12-27T01:38:48.339Z

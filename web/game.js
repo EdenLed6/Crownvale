@@ -94,7 +94,7 @@ function screen(){
  const j=state.journey;
  if(!j&&townEditor){drawWorkshop();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
- if(j)departure10(state,j);
+ if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
  if(j){
   hud.innerHTML=btn('vitals15',icon('heart')+'<span><b id="health"></b>'+meter(j.hp,health(state),'life')+'</span>','hp smallframe')+
@@ -234,7 +234,7 @@ function refresh(){
  closePanel();save();rebuild();screen();
 }
 function questPanel(){
- panel(activeQuest(state).key==='main'?chapter()?.[0]||'Crown of the Vale':'Quests','quest',questDetail()+verdictPanel(),false);
+ panel('Journal','quest',questDetail()+verdictPanel(),false);
  modal.firstElementChild.classList.add('journalPage');
  if(state.lastClaim151?.chapter===state.chapter&&story[state.chapter-1])chapterCelebration(state.chapter,false,true);
  bindQuestTracker();
@@ -280,6 +280,7 @@ function homecoming(fell=false){
  const echoes13=typeof bondsReturn13==='function'?bondsReturn13(state,j,won,fell):'';
  const watchPay13=!fell&&typeof settleWatch13==='function'?settleWatch13(state,j):'';
  const city13=!fell&&typeof worksReturn13==='function'?worksReturn13(state,j,won):'';
+ const questResult161=trailList161(state,j,true);
  state.journey=null;const labor16=won?winJobs16(state):'';if(won)delete state.scars16;if(state.vault?.region)delete state.vault;
  const outcome10=recordTrip10(state,j,fell)+(typeof settleLamp11==='function'?settleLamp11(state,j,fell):'');
  goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();
@@ -287,12 +288,13 @@ function homecoming(fell=false){
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
  const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
- const main=won?'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>'+(labor16?'<small>'+labor16+'</small>':''):'';
+ const named161=j.trail161?.some(t=>t.match&&t.title.toLowerCase()===missionTitle41(j).toLowerCase());
+ const main=won?(named161?'':'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>')+(labor16?'<small>'+labor16+'</small>':''):'';
  const journal=results14(outcome10,watchPay13,city13,echoes13)+(evidence?'<p>✓ Evidence · Journal</p>':'');
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+loss+endingBenefits(j)+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+loss+questResult161+endingBenefits(j)+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -551,7 +553,14 @@ function approach(n){
 }
 function reachable(j){
  const foe=nextTarget(j,true);if(foe&&dist(foe,j)<=heroReach(state)&&clearRoom10(j,foe))return foe;
- const n=nextTarget(j);return n&&!enemy(n)&&dist(n,j)<=2.15&&clearRoom10(j,n)?n:null;
+ const n=nextTarget(j);
+ if(!n||enemy(n)||dist(n,j)>2.15||!clearRoom10(j,n))return null;
+ // A random beacon may land on the sluice. The exact story target wins a tie.
+ if(j.well10&&!autoGather){
+  const task=storyAction10(j);
+  if(task?.key==='gate'&&dist(j,task)<=dist(j,n))return null;
+ }
+ return n;
 }
 function searchGround(j){
  const nearby=j.nodes.filter(n=>!n.done&&(n.t==='track'||goods.includes(n.t))&&
@@ -612,7 +621,7 @@ function fieldHUD(){
  if(typeof bossHUD41==='function')bossHUD41(j);
  if(typeof expeditionHUD41==='function')expeditionHUD41(j);
  roll.classList.toggle('counter',combatCue(j).includes('Dodge!'));
- if(j.wild)return wildernessHUD(j,n,act);
+ if(j.wild){wildTrail161(j);return wildernessHUD(j,n,act)}
  const type=n?.t||'search';
  const mode=n?type:j.rooms&&!j.cleared&&threat(j)?'engage':'search';
  if(act.dataset.mode!==mode){

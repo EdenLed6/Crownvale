@@ -161,8 +161,8 @@ const artisanRecipes=(all=false)=>(all?studies.map(q=>q.id):state.domain.known).
 function works(){
  const s=state,d=s.domain;
  const crew=[['Foresters','wood','timber + stone / saga'],['Scribes','gem','insight / saga'],['Guards','shield','hero HP · always']];
- stationView('council','service',workerTabs(false)+'<div class="tierLine">Workers<b>'+freeHands(s)+' idle of '+workforce(s)+'</b></div>'+
- crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+d.workers[i]*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
+ stationView('council','service',workerTabs(false)+'<div class="tierLine">Workers<b>'+freeHands(s)+' idle of '+workforce(s)+' · '+capacity161(s)+' max</b></div>'+
+ crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+service161(s,i)*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(service161(s,i)<d.workers[i]?' · '+(d.workers[i]-service161(s,i))+' reserve':d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
  '<small>Supplies on saga wins · Guards immediately</small>'+ 
  '<div class="policies">'+policies.map(([name,pic,info,ok],k)=>btn('policy:'+k,icon(pic)+'<b>'+name+'</b><small>'+(!ok(s)?(s.charters?.length||0)+'/'+[1,3,6,10][k]+' seals':info)+'</small>',s.policy===k?'chosen':'',name,!ok(s))).join('')+'</div>'+
  '<details class="fold"><summary>Town · '+cityPulse(s).morale+'% morale</summary>'+pulsePanel()+'<small>'+roadNetwork(s)+' roads linked · +2 coins each per saga win</small></details>'+
@@ -244,7 +244,7 @@ function domainAction(a){
  case 'removeSite':
   if(i>0&&b&&sumCount(s,b.t)>1){
    if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
-   if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
+   if(removalBlocked161(s,b)){toast('Reassign workers first');break}
    if(s.targetPlan?.startsWith('b:')){
     const pin=Number(s.targetPlan.slice(2));
     if(pin===i)delete s.targetPlan;else if(pin>i)s.targetPlan='b:'+(pin-1);

@@ -18,10 +18,11 @@ function materials(c){
 }
 function buildingStats(t,l){
  const e=expansions[t],line=(pic,name,n)=>[pic,name,n];
+ if(t==='manor')return [line('helm','Beds',beds161(t,l))];
  if(e)return [line(e[4],bonusName[e[4]]+(['health','power','hands'].includes(e[4])?'':' / saga'),l*e[5]),...(t==='mine'?[line('ore','Ore / saga',l)]:[])];
- if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Workers',2*l)]:[])];
+ if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
  return ({
-  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Workers',l)],
+  keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Worker cap',keepCaps161[l])],
   tower:[line('sword','Attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
   abbey:[line('potion','Tonic healing',5*l)],stable:[line('wolf','Field speed',4*l+'%')],
   granary:[line('food','Food / harvest',l)],guild:[line('wood','Wood / win',2*l),line('stone','Stone / win',2*l)],

@@ -31,7 +31,8 @@ function stockPanel(){
 function questNote(s){
  const g=activeQuest(s);
  if(g.order)return '<section class="questNote"><b>★ '+g.title+'</b><span>'+g.where+'</span><small>'+sagaBooks[g.r].name+' · +1 seal · +'+g.xp+' XP</small></section>';
- if(g.key==='main')return '<div class="questNote" hidden></div>';
+ if(g.key==='main')return '';
+ if(g.guard)return '<section class="questNote"><b>★ '+g.title+' · '+g.progress+'</b><span>'+g.where+'</span><small>+'+g.xp+' XP</small></section>';
  const tip={pale:'World › Tales › Wolf. Regular Briarwood gives no credit.',moon:'Tales › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
  const quest=g.key==='main'?story[s.chapter]?.[0]||g.title:g.title;
  const goal=g.key.startsWith('case')?caseHint(s,+g.key.slice(4)):tip||g.where+' · '+g.title;
@@ -40,7 +41,7 @@ function questNote(s){
 }
 function matchingGoals41(s,j){
  const tracked=typeof guides41==='function'?guides41(s):[activeQuest(s)];
- return tracked.filter(g=>goalCounts41(s,j,g));
+ return tracked.filter(g=>typeof questMatches161==='function'?questMatches161(s,g,j):goalCounts41(s,j,g));
 }
 function missionCredit(s,j){return matchingGoals41(s,j).length>0}
 function goalCounts41(s,j,g){
@@ -177,6 +178,7 @@ function resolveCase(s,i,choice){
  const wallet=Object.hasOwn(s.domain,k)?s.domain:s;
  wallet[k]+=n;s.xp+=75+i*25;
  if(s.trackedQuest==='case'+i)s.trackedQuest='main';
+ if(typeof updateJobs41==='function')updateJobs41(s);
  recordDeed(s,caseNames[i]+' · '+name);
  return true;
 }

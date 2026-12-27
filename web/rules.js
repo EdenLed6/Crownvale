@@ -246,7 +246,7 @@ function checkSave(s){
  if(typeof validBoss41==='function'&&!validBoss41(s))return false;
  return (s?.v===1||s?.v===2&&typeof validDomain==='function'&&validDomain(s))&&
  (typeof validLocks!=='function'||validLocks(s))&&
- (s.trackedQuest===undefined||['main','moon','pale','bells','case0','case1','case2'].includes(s.trackedQuest)||s.jobs41&&typeof orderId41==='function'&&!!orderId41(s.trackedQuest))&&
+ (s.trackedQuest===undefined||typeof guardKey161==='function'&&guardKey161(s.trackedQuest)||['main','moon','pale','bells','case0','case1','case2'].includes(s.trackedQuest)||s.jobs41&&typeof orderId41==='function'&&!!orderId41(s.trackedQuest))&&
  (s.inquiries===undefined||typeof validCases==='function'&&validCases(s.inquiries))&&
  Array.isArray(s.town)&&s.town.filter(b=>b?.t==='keep').length===1&&
  validPacks(s.lostPacks)&&Array.isArray(s.tiles)&&fixedTablets.every((n,i)=>!n||n===s.tiles[i])&&new Set(s.tiles.filter(Boolean)).size===s.tiles.filter(Boolean).length&&

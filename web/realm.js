@@ -7,7 +7,9 @@ const expansions={
  harbor:['Harbor','map',4,'Fisher fleet','food',5],caravan:['Caravan station','chest',3,'Tolls','gold',3],cartographer:['Cartographer','map',2,'Surveying','ink',1],lodge:['Hunters’ lodge','wolf',1,'Tracking','food',3]
 };
 const bonusName={ink:'insight',hands:'workers',food:'food',health:'health',power:'attack',alloy:'ore',wood:'wood',gold:'coins',stone:'stone'};
+function beds161(t,l){return t==='house'?l+1:t==='manor'?l*2+3:0}
 function expansionText(t,l){
+ if(t==='manor')return 'Housing · +'+beds161(t,l)+' beds';
  const [,,,name,k,q]=expansions[t];
  return name+' · +'+l*q+' '+bonusName[k]+(['health','power','hands'].includes(k)?'':' per saga win');
 }
@@ -48,6 +50,8 @@ function studyParents(t){
 const studyLinked=(d,t)=>!t.n||studyParents(t).some(id=>d.known.includes(id));
 const studyValue=t=>t.kind==='health'?6:t.kind==='gold'?2:1;
 function develop(s){
+ // Snapshot the old free residents once. Future upgrades open beds only.
+ if(s.settlers161===undefined)s.settlers161=founders161(s);
  if(s.v===1){
   s.v=2;s.domain={ink:0,ore:0,bars:0,known:[],secrets:[],log:[],workers:[0,0,0],solves:0};
  }
@@ -69,14 +73,40 @@ function validDomain(s){
  validTarget(s)&&d.known.every(i=>nonnegative(i)&&i<studies.length&&studyLinked(d,studies[i]))&&
  Array.isArray(d.secrets)&&d.secrets.every(n=>nonnegative(n)&&n<12)&&new Set(d.secrets).size===d.secrets.length&&
  Array.isArray(d.log)&&d.log.length<=40&&d.log.every(v=>typeof v==='string'&&v.length<=160)&&
- Array.isArray(d.workers)&&d.workers.length===3&&d.workers.every(n=>nonnegative(n)&&n<=30)&&Array.isArray(s.town)&&s.town.length<=150&&s.town.every(b=>b&&(!b.school||b.l>=4&&['trade','guard'].includes(b.school)))&&freeHands(s)>=0&&
+ Array.isArray(d.workers)&&d.workers.length===3&&d.workers.every(n=>nonnegative(n)&&n<=30)&&Array.isArray(s.town)&&s.town.length<=150&&s.town.every(b=>b&&(!b.school||b.l>=4&&['trade','guard'].includes(b.school)))&&validRoster161(s)&&
  (!s.vault||typeof vaultValid==='function'&&vaultValid(s.vault))&&(typeof heroValid!=='function'||heroValid(s))&&(typeof sagaValid!=='function'||sagaValid(s))&&(typeof marchValid!=='function'||marchValid(s));
 }
 function recordDeed(s,txt){
  s.domain.log.unshift(txt.slice(0,160));s.domain.log.length=Math.min(40,s.domain.log.length);
 }
-const workforce=s=>(s.jobs16?.hired||0)+sum(s,'house')*2+3*sum(s,'manor')+lvl(s,'keep');
-const freeHands=s=>workforce(s)-(s.jobs16?.queue?.reduce((n,j)=>n+j.hands,0)||0)-s.domain.workers.reduce((a,b)=>a+b,0);
+const keepCaps161=[2,6,9,12,16,20,25,30,35,42,50,60,70];
+function founders161(s){return Math.max(2,sum(s,'house')*2+3*sum(s,'manor')+lvl(s,'keep'))}
+function roster161(s){return (s.settlers161??founders161(s))+(s.jobs16?.hired||0)}
+function workerLimit161(s){return keepCaps161[lvl(s,'keep')]}
+function housing161(s){return s.town.reduce((n,b)=>n+beds161(b.t,b.l),2)}
+function capacity161(s){return Math.min(workerLimit161(s),housing161(s))}
+function workforce(s){return Math.min(roster161(s),capacity161(s))}
+function crew161(s){return s.jobs16?.queue.reduce((n,j)=>n+j.hands,0)||0}
+function commitments161(s){return crew161(s)+s.domain.workers.reduce((a,b)=>a+b,0)}
+function validRoster161(s){
+ const base=s.settlers161??founders161(s);
+ return Number.isSafeInteger(base)&&base>=2&&base<=149*36+12&&s.settlers161!==null&&
+  commitments161(s)<=roster161(s);
+}
+function freeHands(s){return Math.max(0,workforce(s)-commitments161(s))}
+// Existing projects finish at their saved speed. Surplus service assignments
+// stay recorded but confer no bonus until the keep and housing can support them.
+function service161(s,i){
+ const w=s.domain?.workers;
+ if(!w?.[i])return 0;
+ let n=workforce(s)-crew161(s);
+ for(let k=0;k<i;k++)n-=w[k];
+ return Math.max(0,Math.min(w[i],n));
+}
+function removalBlocked161(s,b){
+ const loss=beds161(b.t,b.l);
+ return loss>0&&housing161(s)-loss<Math.min(workforce(s),commitments161(s));
+}
 function assignHands(s,i,sign){
  const w=s.domain.workers;
  if(s.journey||!lvl(s,'council')||![0,1,2].includes(i)||![1,-1].includes(sign)||sign<0&&!w[i]||sign>0&&(freeHands(s)<=0||w[i]>=30))return false;
@@ -93,13 +123,13 @@ function effect(s,kind){
  if(!s.domain)return 0;
  let n=s.verdict==='watch'&&kind==='health'?18:s.verdict==='witness'&&kind==='ink'?2:0;
  for(const b of s.town){
-  const t=expansions[b.t];if(t&&t[4]===kind)n+=b.l*t[5];
+  const t=expansions[b.t];if(t&&t[4]===kind)n+=kind==='hands'?beds161(b.t,b.l):b.l*t[5];
   if(kind==='gold'&&b.school==='trade'||kind==='health'&&b.school==='guard')n+=roleValue(b.school,b.l);
  }
  for(const i of s.domain.known){const q=studies[i];if(q.kind===kind)n+=studyValue(q)}
  return n;
 }
-const civicHealth=s=>effect(s,'health')+3*(s.domain?.workers[2]||0)+2*Math.max(0,lvl(s,'garden')-7);
+const civicHealth=s=>effect(s,'health')+3*service161(s,2)+2*Math.max(0,lvl(s,'garden')-7);
 const civicPower=s=>effect(s,'power');
 const scholarYield=(s,t)=>s.domain&&['wood','stone','food'].includes(t)?Math.min(8,Math.floor(effect(s,t)/3)+(s.domain.known.some(i=>studies[i].kind===t)?1:0)):0;
 function studyBlock(s,t){
@@ -150,10 +180,10 @@ function roadNetwork(s){
 }
 function civicVictory(s,j){
  const d=s.domain,r=(j.saga?.region??j.commission?.region??-1)+1;
- const ink=1+(r?3+r+effect(s,'ink')+d.workers[1]:0),ore=r?4+r*2+sum(s,'mine')+effect(s,'alloy'):j.trial||j.oath?3:0;
+ const ink=1+(r?3+r+effect(s,'ink')+service161(s,1):0),ore=r?4+r*2+sum(s,'mine')+effect(s,'alloy'):j.trial||j.oath?3:0;
  d.ink+=ink;d.ore+=ore;j.insight=ink+(j.commission?j.insight:0);j.ore=ore+(j.commission?j.ore:0);
  if(r){
-  const roads=roadNetwork(s),extra=d.workers[0],adj=s.town.filter(b=>b.t==='farm'&&s.town.some(a=>a.t==='granary'&&Math.hypot(a.x-b.x,a.z-b.z)<7)).length;
+  const roads=roadNetwork(s),extra=service161(s,0),adj=s.town.filter(b=>b.t==='farm'&&s.town.some(a=>a.t==='granary'&&Math.hypot(a.x-b.x,a.z-b.z)<7)).length;
   loot(s,cost(effect(s,'wood')+extra,effect(s,'stone')+extra,effect(s,'food')+adj*6+Math.floor(cityPulse(s).morale/10),effect(s,'gold')+roads*2+(s.honors?.length||0)),0);
  }
  recordDeed(s,(r?'Saga '+r:'Sanctum')+' · +'+ink+' insight'+(ore?' · +'+ore+' ore':''));

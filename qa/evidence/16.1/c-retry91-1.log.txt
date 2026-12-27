@@ -1,0 +1,65 @@
+
+BEGIN journal161 2026-12-27T01:37:20.460Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-27T01:37:25.705Z
+
+BEGIN world15-sagas 2026-12-27T01:37:25.706Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2026-12-27T01:37:29.572Z
+
+BEGIN world15-trips 2026-12-27T01:37:29.573Z
+PASS three map toolbars, locked detail, danger preview, hunt and normal, trial, low health route, ledger
+
+PASS world15-trips 2026-12-27T01:37:33.460Z
+
+BEGIN story10-ui 2026-12-27T01:37:33.461Z
+PASS town edit visibility, field actions and reload across 2 verdicts, 2 touch layouts
+
+PASS story10-ui 2026-12-27T01:37:39.249Z
+
+BEGIN jobs41 2026-12-27T01:37:39.263Z
+PASS 4 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+
+PASS jobs41 2026-12-27T01:37:43.876Z
+
+BEGIN guide31 2026-12-27T01:37:43.877Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-27T01:37:48.988Z
+
+BEGIN routes29 2026-12-27T01:37:48.988Z
+360 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999454576416679
+}
+780 {
+  routes: 48,
+  poses: 7728,
+  framePairs: 96,
+  culledDifferences: 0,
+  maxVelocity: 0.9999817536852186
+}
+PASS walking, riding, camera and culling across all routes
+
+PASS routes29 2026-12-27T01:37:52.537Z
+
+BEGIN world27 2026-12-27T01:37:52.537Z
+World checks 537 []
+
+PASS world27 2026-12-27T01:37:57.198Z
+
+BEGIN dungeon 2026-12-27T01:37:57.199Z
+PASS 32 dungeon routes, key and fight locks, fog, traps, camp, persistence, clear rewards and malformed maps
+PASS training costs, rank caps and trial prerequisites, all rooms and single star payout
+
+PASS dungeon 2026-12-27T01:37:57.299Z
+
+BEGIN world23 2026-12-27T01:37:57.299Z
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+
+PASS world23 2026-12-27T01:38:10.404Z

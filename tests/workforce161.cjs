@@ -1,0 +1,94 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+  const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:360,height:780}});
+  p.setDefaultTimeout(5000);
+  const errors=[];p.on('pageerror',e=>errors.push(e.stack));
+  const ev=s=>p.evaluate(s),tap=k=>p.locator('[data-do="'+k+'"]:visible').last().tap();
+  const snap=async name=>{if(process.env.HOUSING161_DIR)await p.screenshot({path:path.join(process.env.HOUSING161_DIR,name+'.png')})};
+  await p.goto(require('node:url').pathToFileURL(path.resolve('web/index.html')).href);
+  await ev('document.fonts.ready');
+  assert.equal(await ev('workforce(state)'),5);
+  await ev('state.gold=900;refresh()');await tap('jobs16');await tap('jobs16:hire');
+  assert.equal(await ev('workforce(state)'),6);
+  await ev("action('jobs16:hire')");
+  assert.equal(await ev('workforce(state)'),6,'Highkeep and beds prevent a seventh hire');
+  assert.equal(await ev('state.gold'),888,'no charge when blocked');
+  assert(await p.locator('[data-do="jobs16:hire"]').isDisabled());
+  await snap('full');
+  await ev('state.town[0].l=2;workPanel16()');
+  assert.match(await p.locator('[data-do="jobs16:hire"]').innerText(),/housing/i);
+  await snap('housing');
+  await ev('state.town[2].l=2;workPanel16()');
+  assert.equal(await ev('workforce(state)'),6,'vacancy before hire');
+  await tap('jobs16:hire');
+  assert.equal(await ev('workforce(state)'),7);
+  await ev('state.town[0].l=1;workPanel16()');
+  assert.match(await p.locator('[data-do="jobs16:hire"]').innerText(),/Highkeep/i);
+  await snap('reserve');
+  for(const [width,height] of [[320,568],[568,320],[360,780]]){
+   await p.setViewportSize({width,height});
+   assert.deepEqual(await ev("[...document.querySelectorAll('.work16,.work16 button,.census161')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className)"),[]);
+  }
+  await tap('jobs16:classic');await tap('jobs16:confirm');
+  await ev('state.town[0].l=2;state.town[3].l=2;workPanel16()');
+  await tap('jobs16:hire');assert(await ev('!timed16(state)&&workforce(state)===8'));
+  await tap('close');await p.reload();
+  assert(await ev('workforce(state)===8&&state.gold===840&&!timed16(state)&&checkSave(state)'));
+  const checks=await p.evaluate(()=>{
+   const failed=[],test=(x,k)=>{if(!x)failed.push(k)};
+   const base=()=>initJobs16(fresh(),1);
+   const s=base();
+   test(housing161(s)===6&&workforce(s)===5,'initial');
+   for(const [l,k,c,m] of [[1,6,2,5],[2,9,3,7],[3,12,4,9],[5,20,6,13],[8,35,9,19],[10,50,11,23],[12,70,13,27]]){
+    s.town[0].l=l;s.town[2].l=l;
+    test(workerLimit161(s)===k&&beds161('house',l)===c&&beds161('manor',l)===m,'curve '+l);
+    test(buildingStats('keep',l).some(a=>a[1]==='Worker cap'&&a[2]===k)&&buildingStats('house',l).some(a=>a[1]==='Beds'&&a[2]===c)&&buildingStats('manor',l).some(a=>a[1]==='Beds'&&a[2]===m),'preview '+l);
+   }
+   test(workforce(s)===5,'no free residents');
+   const old=base();delete old.settlers161;
+   old.jobs16.hired=12;old.town[2].l=3;
+   old.domain.workers=[5,0,0];
+   const job=queueJob16(old,{kind:'build',t:'mill',x:8,z:-5},1);
+   test(!!job,'queue');
+   const resumed=unpackVale(JSON.stringify(old));
+   test(resumed.settlers161===9&&resumed.jobs16.hired===12&&workforce(resumed)===6&&freeHands(resumed)===0,'preserve 21, activate 6');
+   test(resumed.domain.workers[0]===5&&resumed.jobs16.queue[0].hands===1,'existing assignments');
+   test(!adjustJob16(resumed,job.id,1,1),'no reserves assigned');
+   settleJobs16(resumed,1000001);
+   test(lvl(resumed,'mill')===1&&freeHands(resumed)===1&&checkSave(resumed),'offline finish');
+   resumed.town[0].l=6;resumed.town[2].l=12;resumed.town[3].l=12;
+   const grown=unpackVale(JSON.stringify(resumed));
+   test(workforce(grown)===21&&freeHands(grown)===16,'reserve returns');
+   test(!checkSave({...grown,settlers161:-1})&&!checkSave({...grown,jobs16:{...grown.jobs16,hired:1000}}),'bad roster');
+   const crowded=base();crowded.domain.workers=[3,1,1];
+   test(freeHands(crowded)===0&&recallCount161(crowded)===1,'all in Council');
+   recall161(crowded);
+   test(freeHands(crowded)===1&&crowded.domain.workers.join(',')==='3,1,0','recall one builder');
+   test(!!queueJob16(crowded,{kind:'build',t:'house',x:8,z:-5},1),'rebuild without deadlock');
+   test(removalBlocked161(crowded,crowded.town[2]),'protect staffed plot');
+   settleJobs16(crowded,300001);
+   test(housing161(crowded)===8&&workforce(crowded)===5&&!removalBlocked161(crowded,crowded.town[2]),'offline new vacancy');
+   const rich=base();rich.gold=100000;rich.town[0].l=12;
+   rich.town[2].l=rich.town[3].l=12;
+   rich.town.push({t:'manor',l:12,x:8,z:-5,at:1},{t:'manor',l:12,x:3,z:-7,at:1});
+   for(let i=5;i<70;i++)test(hire161(rich),'recruit '+i);
+   test(checkSave(rich)&&workforce(rich)===70&&!hire161(rich),'endgame cap and save');
+   test(unpackVale(JSON.stringify(rich)).jobs16.hired===65,'endgame restore');
+   const low=base();low.gold=11;
+   test(!hire161(low)&&low.gold===11&&workforce(low)===5,'insufficient gold');
+   const overflow=base();overflow.jobs16.hired=12;overflow.domain.workers=[4,1,4];
+   test(service161(overflow,2)===1&&freeHands(overflow)===0,'no reserve guard buffs');
+   test(createAssault16(overflow,0).repairs===2,'no reserve repair buffs');
+   test(!checkSave({...overflow,domain:{...overflow.domain,workers:[24,0,0]}}),'reject surplus assignments');
+   const classic=fresh();classic.gold=12;
+   test(!classic.jobs16&&hire161(classic)&&!timed16(classic)&&workforce(classic)===6,'legacy Classic');
+   return failed;
+  });
+  assert.deepEqual(checks,[]);
+  assert.deepEqual(errors,[]);
+  console.log('PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

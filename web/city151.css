@@ -11,7 +11,7 @@
 .journalPage .chapterSeal .prices i{width:19px;height:19px}
 .journalPage .chapterSeal strong{font:800 14px/1.2 Nunito}
 .journalPage .chapterSeal small{font:700 13px/1.25 Nunito}
-.journalPage .chapterSeal+.folio::before{content:"Next objective";display:block;font:800 13px Nunito;color:#406457;margin:5px 0}
+.journalPage .chapterSeal+.folio[data-view161=active]::before{content:"Next objective";display:block;font:800 13px Nunito;color:#406457;margin:5px 0}
 .journalPage button.dismiss151{flex:none;width:44px;height:44px;color:#fff0cb;border:1px solid #c59a6a;background:#2f2325;border-radius:50%;font-size:21px}
 .mission151{display:block;color:#aaffd7;margin:4px 0 7px;line-height:1.2;overflow-wrap:anywhere}
 #modal .secured{margin:4px 0;padding:4px 6px;border-radius:8px;background:#122f32}

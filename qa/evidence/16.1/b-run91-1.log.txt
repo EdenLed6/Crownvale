@@ -1,0 +1,422 @@
+
+BEGIN outdoor 2026-12-27T01:33:03.672Z
+wood 12 scout treeheart 3 -1.5 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.8 13.4
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.1
+dunes 24 scout obelisk 3 9.5 -2.1
+PASS dunes 81 percent charted, completion and reload
+
+PASS outdoor 2026-12-27T01:34:07.341Z
+
+BEGIN combat24 2026-12-27T01:34:07.341Z
+PASS frontier combat and traversal {
+  dormant: true,
+  rejectEarlyEscort: true,
+  rejectFalseProgress: true,
+  rejectNaNLoot: true,
+  reach: true,
+  oneCache: true,
+  noPeek: true,
+  noLootThroughWalls: true,
+  fixtureGrounded: true,
+  validEscort: true,
+  noRescueThroughWalls: true,
+  detour: true,
+  landing: true,
+  safeVictory: true,
+  treeFootprint: true,
+  footClearance: true,
+  legacyEscape: true,
+  edgeTap: true,
+  routes: true,
+  escorts: true
+}
+
+PASS combat24 2026-12-27T01:34:09.330Z
+
+BEGIN hero-balance 2026-12-27T01:34:09.330Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-27T01:34:13.464Z
+
+BEGIN city25 2026-12-27T01:34:13.464Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-27T01:34:17.107Z
+
+BEGIN sweep25 2026-12-27T01:34:17.107Z
+360 {"routes":48,"buttons":981,"forks":91,"controls":17,"issues":[]}
+640 {"routes":48,"buttons":981,"forks":91,"controls":17,"issues":[]}
+
+PASS sweep25 2026-12-27T01:34:30.719Z
+
+BEGIN control26 2026-12-27T01:34:30.720Z
+Control and renderer faults []
+
+PASS control26 2026-12-27T01:34:34.887Z
+
+BEGIN world27 2026-12-27T01:34:34.888Z
+World checks 537 []
+
+PASS world27 2026-12-27T01:34:38.927Z
+
+BEGIN restore27 2026-12-27T01:34:38.927Z
+Recovery faults []
+
+PASS restore27 2026-12-27T01:34:41.190Z
+
+BEGIN perf28 2026-12-27T01:34:41.191Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 45, 7 ],
+  warm: [ 46, 9 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":26,"wild":78.8,"lands":105.6,"dungeon":78.8,"forest":75.9,"town":50.7,"tile":14.9},"heap":[{"round":2,"usedSize":8401208,"backingStorageSize":21199666,"nodes":775,"jsEventListeners":74},{"round":5,"usedSize":8851244,"backingStorageSize":21199666,"nodes":775,"jsEventListeners":74}],"first":{"geometries":47,"textures":2,"programs":13,"materials":240,"models":5},"last":{"geometries":47,"textures":2,"programs":13,"materials":240,"models":5},"variants":[{"geometries":47,"textures":2,"programs":13,"materials":240,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-27T01:34:46.238Z
+
+BEGIN hazards28 2026-12-27T01:34:46.238Z
+{ checks: 1202, unsafe: 0, covered: 0 }
+
+PASS hazards28 2026-12-27T01:34:46.425Z
+
+BEGIN travel-load29 2026-12-27T01:34:46.425Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-27T01:34:49.029Z
+
+BEGIN flicker29 2026-12-27T01:34:49.029Z
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":1,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":3,"checked":789655}]
+
+PASS flicker29 2026-12-27T01:34:51.295Z
+
+BEGIN hunt29 2026-12-27T01:34:51.296Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3122000000000016,
+    mesh: 1.3122000000000016,
+    ring: 1.3122000000000016,
+    shadow: 1.3122000000000016,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3742999999999985,
+    mesh: 1.3742999999999985,
+    ring: 1.3742999999999985,
+    shadow: 1.3742999999999985,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-27T01:35:03.463Z
+
+BEGIN research31-ui 2026-12-27T01:35:03.463Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-27T01:35:07.394Z
+
+BEGIN map31 2026-12-27T01:35:07.394Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-27T01:35:12.584Z
+
+BEGIN charts32 2026-12-27T01:35:12.584Z
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+
+PASS charts32 2026-12-27T01:35:17.350Z
+
+BEGIN controls32 2026-12-27T01:35:17.350Z
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+
+PASS controls32 2026-12-27T01:35:20.770Z
+
+BEGIN atlas4 2026-12-27T01:35:20.770Z
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'gem')
+    at heroStats (file:///web/hero.js:149:8)
+    at heroHealth (file:///web/hero.js:167:53)
+    at health (file:///web/rules.js:54:298)
+    at depart (file:///web/dungeon.js:66:119)
+    at lootPreview161 (file:///web/atlas161.js:104:6)
+    at atlasPreview (file:///web/atlas.js:150:83)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:27)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (tests\atlas4.cjs:9:17)
+    at tests\atlas4.cjs:69:11 {
+  log: []
+}
+
+FAIL atlas4 2026-12-27T01:35:23.123Z
+
+BEGIN fieldguide4 2026-12-27T01:35:23.123Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-27T01:35:25.896Z
+
+BEGIN boss41 2026-12-27T01:35:25.896Z
+boss41 passed {
+  names: [
+    'Pack leader',
+    'Pale King',
+    'Veil brewer',
+    'Stoneheart',
+    'Cinder mage',
+    'Orrek'
+  ],
+  moves: [
+    'Pounce',
+    'Moon rush',
+    'Venom',
+    'Cave-in',
+    'Fire ring',
+    'Great cleave'
+  ],
+  prizes: [ 'pack', 'pale', 'alchemist', 'quarry', 'fire', 'captain' ]
+} reaction cooldown 5.9168
+
+PASS boss41 2026-12-27T01:35:28.702Z
+
+BEGIN city42 2026-12-27T01:35:28.702Z
+PASS 32 choices, 9 invalid saves, all cargo and merchant recipes, anti-replay and location checks
+PASS lantern and lock puzzle touch, mid-puzzle reload, district assignment
+PASS 12 layouts, campaign and trade touch, mid-case and mid-shipment reload
+
+PASS city42 2026-12-27T01:35:33.448Z
+
+BEGIN path42 2026-12-27T01:35:33.448Z
+PASS held input, traversal, route priorities, untouched locks, persistence
+
+PASS path42 2026-12-27T01:35:41.025Z
+
+BEGIN routes43 2026-12-27T01:35:41.025Z
+PASS 1,920 simulated frontier choices, all regions and objective types represented [ [ 20, 8 ], [ 20, 8 ], [ 20, 8 ], [ 20, 8 ] ]
+
+PASS routes43 2026-12-27T01:35:42.975Z
+
+BEGIN under43 2026-12-27T01:35:42.975Z
+PASS continuous routes, touch launch and reload, all nodes reached, varied layouts, single payout [
+  [ 7, 80, 1760 ],
+  [ 8, 80, 1760 ],
+  [ 9, 80, 1920 ],
+  [ 11, 80, 1760 ],
+  [ 12, 80, 1840 ]
+]
+
+PASS under43 2026-12-27T01:35:48.259Z
+
+BEGIN battle5 2026-12-27T01:35:48.260Z
+PASS 31 combat and state assertions
+PASS tactical pause, touch orders, mounted movement, save resume, 10 layouts
+
+PASS battle5 2026-12-27T01:35:52.665Z
+
+BEGIN bonds8 2026-12-27T01:35:52.666Z
+PASS 36 settlements and divergent rehearsals, paths 14,13,3,3,4,6,13,18,3,3,8,5,3,4,6,10,13,26,4,3,12,8,22,13,9,10,13,34,5,4,12,11,30,13,4,5
+PASS six puzzle interfaces, five mobile layouts, 44px controls, saved moves and practice
+
+PASS bonds8 2026-12-27T01:35:59.434Z
+
+BEGIN field9 2026-12-27T01:35:59.435Z
+PASS field contracts, escape, touch, handedness, trials { posts: 600, pacts: 320 }
+
+PASS field9 2026-12-27T01:36:04.835Z
+
+BEGIN shell9 2026-12-27T01:36:04.835Z
+PASS shell [ 84, 84, 84, 84, 84, 84 ]
+
+PASS shell9 2026-12-27T01:36:09.376Z
+
+BEGIN combat91 2026-12-27T01:36:09.376Z
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 92, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 66, evade: 0 }
+  ],
+  death: true
+}
+One-tap Briarwood {
+  start: 108,
+  low: 80,
+  hits: 2,
+  evades: 0,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+PASS automatic and manual incoming damage, optional assistance, manual dodge, fatal blow, one-tap navigation, healing and boss handoff
+
+PASS combat91 2026-12-27T01:36:12.673Z
+
+BEGIN linked-year7 2026-12-27T01:36:12.674Z
+PASS three linked 365-win histories, weekly serialization, 72 cases, 123 deaths, 1095 save validations [{"plan":0,"combined":false,"cases":24,"orders":365,"events":365,"territories":35,"last100":9,"incomeBands":4,"laws":[1,1,1,1,1,1],"bytes":5077},{"plan":1,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":9,"incomeBands":3,"laws":[2,2,2,2,2,2],"bytes":5012},{"plan":2,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":14,"incomeBands":4,"laws":[1,2,1,2,1,2],"bytes":5075}]
+
+PASS linked-year7 2026-12-27T01:36:14.728Z
+
+BEGIN mysteries7 2026-12-27T01:36:14.728Z
+PASS 48 solutions, 192 verdicts, 64 councils, 5 distinct epilogues, journey credit and 248 corrupt saves
+PASS five phone layouts, touch, resume and outcomes
+
+PASS mysteries7 2026-12-27T01:36:20.774Z
+
+BEGIN craft6 2026-12-27T01:36:20.774Z
+PASS 10 runes, 20 molds, rank-3 mastery, 2 sockets, craft / forge touch and reload
+
+PASS craft6 2026-12-27T01:36:23.509Z
+
+BEGIN companions6 2026-12-27T01:36:23.510Z
+PASS 24 household histories, 168 invalid saves, oath conditions, influence, loyalty, cross-family conflict and inheritance [[6,9],[5,10],[2,3,2,1,3,2],[1,0,1,2,0,1],[1,6],[1,11]]
+PASS six mobile layouts, touch, investigations, interrupted hearings, succession
+
+PASS companions6 2026-12-27T01:36:31.951Z
+
+BEGIN story10 2026-12-27T01:36:31.951Z
+PASS field clues, both origins and verdicts, saved jobs, 48 working shortcuts and defense returns
+
+PASS story10 2026-12-27T01:36:34.632Z
+
+BEGIN roundtrip10 2026-12-27T01:36:34.632Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-27T01:36:37.814Z
+
+BEGIN work11 2026-12-27T01:36:37.814Z
+PASS 128 new field decisions, simultaneous imports and stale workshop quotes
+
+PASS work11 2026-12-27T01:36:39.451Z
+
+BEGIN story11-ui 2026-12-27T01:36:39.452Z
+PASS touch opt-in, cancel, read evidence, reload, verdict, healing and scouting at 360 and 320
+
+PASS story11-ui 2026-12-27T01:36:43.318Z
+
+BEGIN wayfinder11 2026-12-27T01:36:43.319Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-27T01:36:46.449Z
+
+BEGIN guest12 2026-12-27T01:36:46.449Z
+PASS guest transfer, cancellation, close, replaced panel, double confirmation, backup
+
+PASS guest12 2026-12-27T01:36:48.101Z
+
+BEGIN bonds13 2026-12-27T01:36:48.102Z
+PASS 24 histories, 144 milestones, 18 challenge variants, save validation, shared skills, all three powers
+PASS Kingdom, 4 layouts, Wild lands, map hint, two partial returns, pact, undo, mid-board reload, finish, rest
+
+PASS bonds13 2026-12-27T01:36:52.315Z
+
+BEGIN tales14 2026-12-27T01:36:52.315Z
+PASS { completed: 400, walks: 80, titles: 20, puzzles: 5 }
+
+PASS tales14 2026-12-27T01:37:02.161Z
+
+BEGIN bench14 2026-12-27T01:37:02.161Z
+PASS missing workshop and study, multi-term search, research to craft touch purchase, 24 matched recipes, 96 mobile recipe layouts
+
+PASS bench14 2026-12-27T01:37:06.954Z
+
+BEGIN hero15-protection 2026-12-27T01:37:06.955Z
+PASS Masterworks: 10 protected, worn across 3 kits and unworn, later gold persists, normal salvage allowed
+
+PASS hero15-protection 2026-12-27T01:37:08.519Z
+
+BEGIN city15 2026-12-27T01:37:08.520Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2026-12-27T01:37:11.397Z
+
+BEGIN player15 2026-12-27T01:37:11.397Z
+focus contained true
+recovery [ 87, true, true, true ]
+PASS focus, recovery, previews, cover award
+
+PASS player15 2026-12-27T01:37:13.948Z
+
+BEGIN art16 2026-12-27T01:37:13.948Z
+PASS art16 {"frames":[["first",35],["start",36],["roof",36],["wall",44],["land",70]],"memory":[43,43,43],"views":36,"sites":[true,true,true,true]}
+
+PASS art16 2026-12-27T01:37:16.689Z
+
+BEGIN workforce161 2026-12-27T01:37:16.690Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-27T01:37:18.900Z
+
+BEGIN trail161 2026-12-27T01:37:18.900Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-27T01:37:26.723Z

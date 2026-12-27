@@ -10,16 +10,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await ev('document.fonts.ready');
  assert.equal(await ev("(()=>{const s=fresh();s.chapter=2;const b=sagaInit(s).books[0];b.story=1;b.bond.push(0);return sagaLock(s,0,'story',1)})()"),'','One chosen job should open the next chapter');
  await ev("state=fresh();state.chapter=2;state.sound=false;save();screen();questPanel()");
- await tap('.board41 summary');
+ await tap('[data-tab161=available]');assert(await p.locator('.board41 summary').isVisible());
  assert.equal(await p.locator('[data-order41]').count(),4);
  await tap('[data-order41="job0-0-0"]');
- await tap('[data-pin41="job0-2-0"]');
- await tap('[data-pin41="job0-1-0"]');
- assert(await p.locator('[data-pin41="job0-3-0"]').isDisabled());
- assert.deepEqual(await ev('guides41(state).map(g=>g.key)'),['job0-0-0','job0-2-0','job0-1-0']);
+ await tap('[data-tab161=available]');await tap('[data-pin41="job0-2-0"]');
+ await tap('[data-tab161=available]');await tap('[data-pin41="job0-1-0"]');
+ await tap('[data-tab161=available]');await tap('[data-pin41="job0-3-0"]');
+ assert(await p.locator('[data-pin41="moon"]').isDisabled());
+ assert.deepEqual(await ev('guides41(state).map(g=>g.key)'),['job0-0-0','job0-2-0','job0-1-0','job0-3-0']);
  if(process.argv.includes('--shots'))await p.screenshot({path:'qa/jobs41-board.png'});
  await p.reload();
- assert.equal(await ev('guides41(state).length'),3,'persist all 3 goals');
+ assert.equal(await ev('guides41(state).length'),4,'persist all 4 goals');
  await tap('[data-do="travel"]');
  assert.equal(await p.locator('.questArea').count(),1,'overlapping quest destination');
  assert.equal(await p.locator('.questRoute[data-do="outdoors"]').count(),1,'parallel route');
@@ -67,7 +68,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    {done:['job1-0-0'],pins:[]},
    {done:['job0-0-0'],pins:['job0-0-0']},
    {done:[],pins:['pale','pale']},
-   {done:[],pins:['pale','moon','case0']},
+   {done:[],pins:['pale','moon','case0','case1']},
    {done:[],pins:['job0-0-0<script>']},
    {done:[],pins:['job0-0-1']},null
   ].map(a=>!!checkSave({...s,jobs41:a}));
@@ -176,7 +177,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     if(r)Object.assign(s.saga.books[r-1],{story:8,choice:1});
     s.saga.books[r].story=1;
     for(const show of [()=>questPanel(),()=>sagaPanel(r)]){
-     show();
+     show();if(modal.querySelector('.folio'))selectTab161('available');
      const card=modal.querySelector('.card');
      if(card.scrollWidth>card.clientWidth+1)bad.push(['width',r]);
      for(const a of card.querySelectorAll('.board41 button')){
@@ -191,6 +192,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.deepEqual(issues,[]);
  }
  assert.deepEqual(errors,[]);
- console.log('PASS 3 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.');
+ console.log('PASS 4 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

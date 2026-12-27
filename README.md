@@ -2,11 +2,13 @@
 
 An offline, Android-first 3D kingdom RPG. Build a city, take expeditions, solve local mysteries and defend the border towns.
 
-**Android 16.0 playtest** · [Download APK](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-16.0.apk) · [Download ZIP](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-16.0-Android.zip) · [Play guide and QA](qa/Review-16.0.md)
+**Android 16.1 playtest** · [Download APK](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-16.1.apk) · [Download ZIP](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-16.1-Android.zip) · [Play guide and QA](qa/Review-16.1.md)
+
+In Work, compare Housing and Highkeep to see how many workers you can support. In Journal, track a primary goal and pin up to three others. Follow the gold diamond on the world map.
 
 Try Kingdom > Border towns > Defend Highkeep. Open Work for daily supplies and crews. Existing kingdoms retain Classic speed until you choose Enable timed work.
 
-The existing Android app is `games.crownvale.realm`, version code 35. Back up the current kingdom in Settings > Your save before updating. Install the APK over the existing app to preserve its local storage. If Android refuses an update, first check the signing certificate. Uninstalling can delete progress.
+The existing Android app is `games.crownvale.realm`, version code 36. Back up the current kingdom in Settings > Your save before updating. Install the APK over the existing app to preserve its local storage. If Android refuses an update, first check the signing certificate. Uninstalling can delete progress.
 
 ## Development
 
@@ -17,7 +19,7 @@ The existing Android app is `games.crownvale.realm`, version code 35. Back up th
 | iOS | [Native source preview and Mac instructions](ios/README.md). The bundled iOS preview is an earlier build. |
 | Account experiments | [Local prototype](accounts12), [design and limitations](docs/Accounts-12.0.md) |
 | Assets | [Original audio](audio-originals), [store materials](store) |
-| QA | [16.0 review](qa/Review-16.0.md), [16.0 test matrix](qa/checks16.csv), [15.1 review](qa/Review-15.1.md), [15.1 test matrix](qa/checks151.csv), [15.0 review](qa/Review-15.0.md), [test matrix](qa/checks15.csv), [14.0 UX audit](qa/UX-Audit-14/Crownvale-14-UX-Audit.md), [screenshots and logs](qa/evidence), [earlier QA file index](qa/archive/index.csv) |
+| QA | [16.1 review](qa/Review-16.1.md), [16.1 test matrix](qa/checks161.csv), [16.0 review](qa/Review-16.0.md), [16.0 test matrix](qa/checks16.csv), [15.1 review](qa/Review-15.1.md), [15.1 test matrix](qa/checks151.csv), [15.0 review](qa/Review-15.0.md), [test matrix](qa/checks15.csv), [14.0 UX audit](qa/UX-Audit-14/Crownvale-14-UX-Audit.md), [screenshots and logs](qa/evidence), [earlier QA file index](qa/archive/index.csv) |
 | History | [Original README](docs/Original-README.md), versioned backups in the repository and [large archive downloads](https://github.com/EdenLed6/Crownvale/releases/tag/historical-archives) |
 | Integrity | [Workspace transfer manifest](docs/Workspace-transfer.csv), [archive SHA-256](docs/Archive-checksums.sha256) |
 

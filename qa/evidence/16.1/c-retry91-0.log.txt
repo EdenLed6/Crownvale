@@ -1,0 +1,26 @@
+
+BEGIN trail161 2026-12-27T01:37:20.455Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-27T01:37:29.682Z
+
+BEGIN world15-stories 2026-12-27T01:37:29.683Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-27T01:37:32.996Z
+
+BEGIN story10 2026-12-27T01:37:32.996Z
+PASS field clues, both origins and verdicts, saved jobs, 48 working shortcuts and defense returns
+
+PASS story10 2026-12-27T01:37:36.060Z
+
+BEGIN route91 2026-12-27T01:37:36.061Z
+Route audit {"runs":162,"ticks":196622,"transitions":190,"hits":373,"fallen":85,"why":{"handoff":22,"Scouted · Your turn":51,"death":85,"No safe trail":4},"notes":[],"faults":[]}
+PASS alternate weapons through four dungeons, three wildlands and twenty frontiers
+
+PASS route91 2026-12-27T01:38:00.117Z
+
+BEGIN return21 2026-12-27T01:38:00.117Z
+PASS short start, locked gear, both Orrek outcomes, reload, validation, active time excluding idle and suspend
+
+PASS return21 2026-12-27T01:38:04.032Z

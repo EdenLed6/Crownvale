@@ -1,0 +1,15 @@
+
+BEGIN atlas161 2026-12-27T01:38:32.998Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T01:38:36.730Z
+
+BEGIN workforce161 2026-12-27T01:38:36.730Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-27T01:38:39.573Z
+
+BEGIN roundtrip10 2026-12-27T01:38:39.573Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-27T01:38:44.718Z

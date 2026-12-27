@@ -1,0 +1,71 @@
+
+BEGIN atlas161 2026-12-27T01:37:20.464Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T01:37:25.569Z
+
+BEGIN world15-oath 2026-12-27T01:37:25.570Z
+PASS WU20 food refund before walking, save and reload, paid cancellation after walking, regular trip
+
+PASS world15-oath 2026-12-27T01:37:29.752Z
+
+BEGIN hall14 2026-12-27T01:37:29.752Z
+PASS 5 screen sizes, Kingdom Back, filters, districts, Hartwalk partial return
+
+PASS hall14 2026-12-27T01:37:34.192Z
+
+BEGIN atlas7 2026-12-27T01:37:34.193Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-27T01:37:38.169Z
+
+BEGIN routes43 2026-12-27T01:37:38.169Z
+PASS 1,920 simulated frontier choices, all regions and objective types represented [ [ 20, 8 ], [ 20, 8 ], [ 20, 8 ], [ 20, 8 ] ]
+
+PASS routes43 2026-12-27T01:37:40.397Z
+
+BEGIN fieldguide4 2026-12-27T01:37:40.397Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-27T01:37:43.612Z
+
+BEGIN map31 2026-12-27T01:37:43.613Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-27T01:37:50.809Z
+
+BEGIN travel-load29 2026-12-27T01:37:50.810Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-27T01:37:53.569Z
+
+BEGIN maps25 2026-12-27T01:37:53.570Z
+[]
+
+PASS maps25 2026-12-27T01:38:00.764Z

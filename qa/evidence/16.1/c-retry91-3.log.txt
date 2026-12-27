@@ -1,0 +1,44 @@
+
+BEGIN workforce161 2026-12-27T01:37:20.469Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-27T01:37:24.661Z
+
+BEGIN jobs16 2026-12-27T01:37:24.661Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T01:37:30.031Z
+
+BEGIN returns10 2026-12-27T01:37:30.031Z
+PASS saved trip before return, audit privacy, 100 changing route recommendations
+
+PASS returns10 2026-12-27T01:37:32.815Z
+
+BEGIN roundtrip10 2026-12-27T01:37:32.815Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-27T01:37:36.557Z
+
+BEGIN world91 2026-12-27T01:37:36.557Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-27T01:37:43.189Z
+
+BEGIN atlas4 2026-12-27T01:37:43.190Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 252 controls
+
+PASS atlas4 2026-12-27T01:37:48.120Z
+
+BEGIN packs30 2026-12-27T01:37:48.120Z
+{ walked: 24, rode: 24 }
+PASS loss and arrival ledger, unrelated packs retained, persistence and receipt across all destinations
+
+PASS packs30 2026-12-27T01:37:57.478Z
+
+BEGIN atlas22 2026-12-27T01:37:57.479Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-27T01:38:04.092Z

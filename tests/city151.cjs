@@ -40,6 +40,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    assert.match(await p.locator('.chapterSeal').innerText(),/Timber for the Crown/i);
    assert.match(await p.locator('.folio').innerText(),/pack leader/i);
    assert.equal(await p.locator('.chapterSeal .prices span').count(),4);
+   for(const tab of ['completed','available','active']){
+    await p.locator('[data-tab161='+tab+']').tap();
+    assert.equal(await ev("getComputedStyle(modal.querySelector('.folio'),'::before').content.includes('Next objective')"),tab==='active',tab+' chapter caption');
+   }
    await p.locator('.dismiss151').tap();await p.reload();await tap('quest');
    assert.equal(await p.locator('.chapterSeal').count(),0);assert.deepEqual(await ev('[state.chapter,state.xp,state.wood,state.stone,state.food,state.gold]'),given);
   }

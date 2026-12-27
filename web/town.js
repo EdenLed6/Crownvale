@@ -147,7 +147,7 @@ function workshopAction(op,arg,i){
    const b=s.town[i];
    if(!b||i<=0||i!==e.selected||!e.remove||sumCount(s,b.t)<=1)break;
    if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
-   if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
+   if(removalBlocked161(s,b)){toast('Reassign workers first');break}
    apply(()=>{
     if(s.targetPlan?.startsWith('b:')){
      const pin=Number(s.targetPlan.slice(2));

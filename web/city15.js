@@ -33,7 +33,8 @@ function loss15(i){
  const changed=cityPulse(state).protectedSites-cityPulse(after).protectedSites;
  const hands=workforce(state)-workforce(after),linked=roadNetwork(state)-roadNetwork(after);
  const badges=[];
- if(hands)badges.push(glyph('helm')+'−'+hands+' workers');
+ if(beds161(b.t,b.l))badges.push(glyph('helm')+'−'+beds161(b.t,b.l)+' beds');
+ if(hands)badges.push(hands+' to reserve');
  if(yields[b.t])badges.push(glyph(yields[b.t])+'−'+b.l+'/5m'+(ready(b)?' · '+ready(b)+' ready lost':''));
  if(changed)badges.push(glyph('shield')+'−'+changed+' guarded');
  if(linked)badges.push(glyph('gold')+'−'+2*linked+'/saga');

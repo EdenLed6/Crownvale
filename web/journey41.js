@@ -207,7 +207,7 @@ function expeditionHUD41(j){
   status.won=true;
   const slain=j.nodes.find(n=>n.done&&enemy(n)&&n.duel?.first);
   const prize=slain?bossReceipt41(j,slain):'';
-  jobVictory41(j.trial?'Trial complete':'Quest complete',missionTitle41(j)+' ✓'+prize);
+  jobVictory41(j.trial?'Trial complete':j.trail161?.some(t=>t.match&&trailOutcome161(state,j,t).finished)?'Quest complete':'Expedition complete',missionTitle41(j)+' ✓'+prize);
   document.getElementById('banner41').dataset.mission='true';
  }
  const exit=hud.querySelector('.exitRun');

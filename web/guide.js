@@ -55,6 +55,7 @@ function journalGoals(s){
 }
 function questGuide(s,key=s.trackedQuest){
  const n=s.chapter,q=story[n],stars=starTotal(s);
+ if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
  const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:'World › '+tool,tool:tool.toLowerCase(),lock,done});
@@ -80,6 +81,10 @@ function questGuide(s,key=s.trackedQuest){
   return {...g,title:'Earn keepsakes',progress:landTotal(s)+'/'+(n===4?2:3),where:'World › Wild lands',areas};
  }
  const step=nextStep(s);
+ const [action,value]=step.op.split(':'),building=s.town[+value];
+ const pending=s.jobs16?.queue.find(j=>action==='plan'?j.kind==='build'&&j.t===value:
+  action==='inspect'&&j.kind==='upgrade'&&j.x===building?.x&&j.z===building?.z);
+ if(pending)return {...g,title:structures[pending.t][0]+' · '+pending.level,where:'Work › '+(pending.hands?'In progress':'Queued')};
  if(step.op==='smith')return {...g,title:'Forge steel sword '+(s.blade+1),where:'Craft › Arms'};
  if(step.op.startsWith('inspect:'))return {...g,where:'City › '+structures[s.town[+step.op.split(':')[1]].t][0]};
  return {...g,title:step.text,where:'Build › '+(n===6?'Defense':'Industry')};
@@ -89,17 +94,14 @@ function activeQuest(s){
  return g.key!=='main'&&(g.done||g.lock)?questGuide(s,'main'):g;
 }
 function questRibbon(s){
- const g=activeQuest(s),extra=s.jobs41?.pins.length||0;
- const label=(g.key==='main'?(story[s.chapter]?'Chapter '+(s.chapter+1):'Saga'):g.order?jobTypes41[g.lane]:'Side tale')+(extra?' +'+extra:'');
+ const g=activeQuest(s),extra=guides41(s).length-1;
+ const label=(g.key==='main'?(story[s.chapter]?'Chapter '+(s.chapter+1):'Saga'):category161(g))+(extra?' +'+extra:'');
  return btn('quest',icon(g.pic)+'<span><small class="tracking">'+label+' · '+g.progress+(g.key==='main'&&story[s.chapter]?' goals':'')+'</small><strong>'+g.title+'</strong>'+g.where+'</span><b><em>'+g.progress+'</em><svg aria-hidden="true" width="13" height="19" viewBox="0 0 12 18"><path fill="currentColor" d="M1 1h10v16l-5-4-5 4Z"/></svg></b>','frame quest '+(g.ready?'ready':''));
 }
 function bindQuestTracker(){
  const journal=modal.querySelector('.folio');
  bindJobs41(journal);
- for(const button of journal.querySelectorAll('[data-section15]'))button.onclick=()=>{
-  const group=journal.querySelector({nearby:'.nearby15',projects:'.projects15',history:'.ledger11'}[button.dataset.section15]);
-  if(group){group.open=true;group.scrollIntoView({block:'start'})}
- };
+
  if(typeof bindTrace9==='function')bindTrace9(modal);
  const judgment=modal.querySelector('[data-do="judgment:watch"]')?.parentElement;
  if(judgment){
@@ -121,28 +123,32 @@ function bindQuestTracker(){
    };
   }
  }
+ bindJournal161(journal);
 }
 function questDetail(){
  const s=state,q=chapter(),n=s.chapter,active=activeQuest(s).key;
  const track=key=>jobButton41(s,questGuide(s,key));
  const recent=typeof travelLedger11==='function'?travelLedger11(s):'';
  const nearby=(typeof taleJournal11==='function'?taleJournal11(s):'')+(typeof traceBook9==='function'?traceBook9(s):'')+(typeof storyBook5==='function'?storyBook5(s):'')+(typeof echoBoard43==='function'?echoBoard43(s):'');
- const projects=(typeof lampJournal11==='function'?lampJournal11(s):'')+(typeof fieldbook5==='function'?fieldbook5(s):'')+jobsBoard41(s,sagaRegion(s));
+ const region=sagaRegion(s);
+ const earlier=acceptedGuides161(s).filter(g=>g.order&&g.r!==region).map(g=>jobButton41(s,g)).join('');
+ const projects=(typeof lampJournal11==='function'?lampJournal11(s):'')+(typeof fieldbook5==='function'?fieldbook5(s):'')+jobsBoard41(s,region);
  const group=(name,title,content)=>content?'<details class="'+name+'15 group15" open><summary>'+title+'</summary>'+content+'</details>':'';
- const board=group('nearby','Nearby stories',nearby)+group('projects','Long projects',projects)+recent;
- const jump=[nearby&&['nearby','Stories'],projects&&['projects','Projects'],recent&&['history','History']].filter(Boolean);
- const index=jump.length>1?'<nav class="index15">'+jump.map(([k,t])=>'<button type="button" data-section15="'+k+'">'+t+'</button>').join('')+'</nav>':'';
- const focusSide=active!=='main'&&!orderId41(active);
- const side='<details class="sideQuests" '+(focusSide?'open':'')+'><summary>Side tales'+(focusSide?' · tracked':'')+'</summary>'+['moon','pale','bells','case0','case1','case2'].map(track).join('')+'</details>';
+ const board=guardOffers161(s)+group('projects','Projects',projects)+group('nearby','Nearby stories',nearby)+recent;
+ const index=earlier?'<section class="earlier161">Other provinces'+earlier+'</section>':'';
+ const focusSide=sideKeys161.includes(active);
+ const locked161=sideKeys161.filter(k=>questGuide(s,k).lock);
+ const side='<details class="sideQuests" '+(focusSide?'open':'')+'><summary>Side quests</summary>'+sideKeys161.filter(k=>!locked161.includes(k)).map(track).join('')+'</details>'+
+  (locked161.length?'<details class="offer161 locked161"><summary>Locked · '+locked161.length+'</summary>'+locked161.map(track).join('')+'</details>':'');
  const seals=(value,max)=>'<div class="sealTrack">'+Array.from({length:max},(_,i)=>'<b class="'+(value>i?'etched':'')+'"></b>').join('')+'</div>';
  if(!q){
   const r=sagaRegion(s),book=s.saga.books[r],a=sagaNext(s);
-  return '<div class="folio">'+questNote(s)+pinStrip41(s)+'<small>'+sagaBooks[r].name+' · '+book.story+'/8</small>'+seals(book.story,8)+track('main')+'<h3>'+a.text+'</h3><p>'+a.detail+'</p>'+
+  return '<div class="folio">'+tabs161()+questNote(s)+pinStrip41(s)+'<small>'+sagaBooks[r].name+' · '+book.story+'/8</small>'+seals(book.story,8)+track('main')+'<h3>'+a.text+'</h3><p>'+a.detail+'</p>'+
    index+side+board+'</div>';
  }
  const goals=journalGoals(s),current=goals.findIndex(g=>!g[2]);
  const clues=['The river carried off our timber.','Silver bells in the pines.','A blade for winter. Bread for the guard.','Listen to the monks at Amber Pass.','Each keepsake comes from a different wild land.','The northern watch has gone dark.','The guard needs eyes and swift feet.','The guard’s spears broke against stone.','A scarlet cloak at Cinder Gate.','Bring home the last wild keepsake.'];
- return '<div class="folio">'+questNote(s)+pinStrip41(s)+'<small>Royal chapter '+(n+1)+' / 10 · '+goals.filter(x=>x[2]).length+'/'+goals.length+' goals</small>'+seals(n+Number(!!complete()),10)+
+ return '<div class="folio">'+tabs161()+questNote(s)+pinStrip41(s)+'<small class="chapter161">'+(n+1)+'/10 · '+q[0]+'</small>'+seals(n+Number(!!complete()),10)+
  '<div class="chronicle">'+(typeof illumination8==='function'?illumination8(n):'')+'</div>'+track('main')+
  (goals.length>1?goals.map(([pic,label,done],i)=>i===current&&pic!=='map'&&!complete()?'':'<div class="journalGoal">'+icon(pic)+label+'<b>'+(done||complete()?'✓':'0/1')+'</b></div>').join(''):'')+
  (complete()?cta('claim',icon('chest')+'Claim reward · +45 XP'):'<div class="spoils chapterGifts15">'+icon('chest')+'<span>On completion</span>'+prices(q[5])+'<b>+45 XP</b></div>')+index+side+board+
@@ -168,7 +174,7 @@ function mapPanel(){
  const j=state.journey;
  const bonus=j.oath?(j.broken?'Oath broken · Base reward only':oaths[j.id][1]):{guard:'Ward · 30% less enemy damage',steel:'Keen edge · +7 damage',forage:'Forager · +3 per harvest'}[j.boon]||'Visit a camp to choose a blessing.';
  panel(j.legend?'Pale King':zones[j.id][0],'map','<div class="rank">'+(j.trial?'Trial '+j.trial:zones[j.id][0])+' · '+visited(j)+'/7 rooms · '+(j.rune?'Key found':'No key')+'</div>'+ 
- routeMap(j)+(j.branch10?'<p class="small">'+branchResult10(j)+'</p>':branchOptions10(state,j).length?cta('approach10',icon('map')+'Inspect crossing',''):'')+missionSteps(j)+lootMark41(j)+'<p class="small">'+bonus+'</p><h3>Quest</h3><p>'+roomObjective(j)+'</p>'+
+ routeMap(j)+trailList161(state,j)+(j.branch10?'<p class="small">'+branchResult10(j)+'</p>':branchOptions10(state,j).length?cta('approach10',icon('map')+'Inspect crossing',''):'')+missionSteps(j)+lootMark41(j)+'<p class="small">'+bonus+'</p><h3>Quest</h3><p>'+roomObjective(j)+'</p>'+
  findBadge(j.fieldFind)+'<div class="kit">'+icon('sword')+(power(state)+(j.tracked?5:0)+(j.boon==='steel'?7:0)+(j.fieldFind==='armory'?3:0))+icon('potion')+state.potion+' · '+j.xp+' XP</div>'+prices(j.loot)+cta('close','Resume')+cta('leave','Return to town',''),false);
  bindAdventureChart(j);
 }
@@ -211,7 +217,7 @@ function updateRoomHUD(j){
  const a=directionHint(j),bar=document.querySelector('.area'),msg=bar.querySelector('span');
  const cue=j.oath?(j.broken?'Oath broken':j.counter>0?'Counter!':oaths[j.id][0]):'';
  const title=bar.querySelector('strong');
- const caption=cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length;
+ const caption=trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
  if(title.textContent!==caption){title.textContent=caption;hudBounds=null}
  if(j.saga)sagaCircuitHUD(j);
  const task=combatCue(j)||(j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':

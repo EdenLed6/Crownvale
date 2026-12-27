@@ -1,0 +1,39 @@
+
+BEGIN front16 2026-12-27T01:37:20.472Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-27T01:37:33.832Z
+
+BEGIN atlas6 2026-12-27T01:37:33.832Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",62],["wild",39],["lands",99],["royal",13],["wild",27],["lands",28],["royal",14],["wild",21],["lands",27]]
+
+PASS atlas6 2026-12-27T01:37:37.392Z
+
+BEGIN phone8 2026-12-27T01:37:37.393Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-27T01:37:41.063Z
+
+BEGIN inquiries4 2026-12-27T01:37:41.063Z
+PASS 3 cases, 6 crime scenes, 18 clues, 6 choices, wrong answers, replay, quest credit, 3 layouts, mid-case reload and save validation
+
+PASS inquiries4 2026-12-27T01:37:48.791Z
+
+BEGIN pack-map30 2026-12-27T01:37:48.792Z
+360 36 []
+320 36 []
+740 36 []
+844 36 []
+PASS 144 recovery pins clear of names and screen edges, 12 pack previews
+
+PASS pack-map30 2026-12-27T01:37:52.150Z
+
+BEGIN routes28 2026-12-27T01:37:52.151Z
+PASS 480 alternate field contracts, 20 maps, 5 danger levels, credit, validation, touch launch, reload and retreat
+
+PASS routes28 2026-12-27T01:37:59.790Z
+
+BEGIN travel22 2026-12-27T01:37:59.790Z
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+
+PASS travel22 2026-12-27T01:38:09.337Z

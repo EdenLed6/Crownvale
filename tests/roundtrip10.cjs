@@ -56,7 +56,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const tide=await ev(`(()=>{
    state=fresh();state.chapter=10;state.sound=false;state.mysteries7=riverBlank7();
    const a=state.mysteries7;a.origins[0]=1;a.answers[0]=2;a.returns[0]=1;state.story10={leg:1,clues:3};
-   startExpanse(state,1,1);const j=state.journey;Object.assign(j,wellSites10(j).gate,{clock:7.95});j.well10.cargo=2;refresh();
+   startExpanse(state,1,1);const j=state.journey;Object.assign(j,wellSites10(j).gate,{clock:7.95});j.well10.cargo=2;const beacon=j.nodes.find(n=>n.site===0);Object.assign(beacon,wellSites10(j).gate);refresh();
    const act=hud.querySelector('.strike'),r=act.getBoundingClientRect(),params={clientX:r.x+r.width/2,clientY:r.y+r.height/2,pointerId:40,pointerType:'touch',bubbles:true,isPrimary:true};
    act.dispatchEvent(new PointerEvent('pointerdown',params));const before=act.textContent;
    j.clock=8.02;fieldHUD();const after=act.textContent;

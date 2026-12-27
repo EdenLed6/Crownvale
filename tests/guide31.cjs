@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert((await ev('modal.innerText')).split(/\s+/).length<36);
   await shot('first');
   const track=async key=>p.locator('[data-track="'+key+'"]').tap();
-  const sides=async()=>{if(!await ev('!!modal.querySelector(".sideQuests[open]")'))await p.locator('.sideQuests summary').tap()};
+  const sides=async()=>{await p.locator('[data-tab161=available]').tap();assert(await p.locator('.sideQuests summary').isVisible())};
   await sides();
   assert(await p.locator('[data-track="pale"]').isDisabled());
   await track('moon');
@@ -51,10 +51,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     if(quest.getBoundingClientRect().right>hud.querySelector('.tools').getBoundingClientRect().left)issues.push('overlap');
     for(let i=0;i<=10;i++){
      state=fresh();state.chapter=i;questPanel();
-     modal.querySelector('.sideQuests').open=true;
+     selectTab161('active');
      const card=modal.firstElementChild;
      if(card.scrollWidth>card.clientWidth+1||card.querySelector('[data-do]:not([data-do=close]):not([data-do=claim])'))issues.push(i);
      for(const b of card.querySelectorAll('[data-track]')){
+      selectTab161(b.dataset.track==='main'?'active':'available');
+      if(b.closest('details'))b.closest('details').open=true;
       b.scrollIntoView({block:'center'});
       const rect=b.getBoundingClientRect(),hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
       if(rect.height<44||!b.contains(hit))issues.push([i,b.dataset.track]);

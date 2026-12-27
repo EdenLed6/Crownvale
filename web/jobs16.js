@@ -33,7 +33,7 @@ function validJobs16(s){
  const w=s.jobs16;
  if(w===undefined)return true;
  if(!w||typeof w.classic!=='boolean'||!Array.isArray(w.queue)||w.queue.length>6||w.classic&&w.queue.length||!Array.isArray(w.history)||w.history.length>3||
- !w.history.every(u=>typeof u==='string'&&u.length<=100&&!/[<>]/.test(u))||![w.at,w.hired,w.serial].every(v=>Number.isSafeInteger(v)&&v>=0)||w.hired>12||w.at>8640000000000000)return false;
+ !w.history.every(u=>typeof u==='string'&&u.length<=100&&!/[<>]/.test(u))||![w.at,w.hired,w.serial].every(v=>Number.isSafeInteger(v)&&v>=0)||w.hired>(s.settlers161===undefined?12:68)||w.at>8640000000000000)return false;
  if(!w.queue.length)return true;
  if(!w.queue.every(j=>j&&typeof j==='object'&&!Array.isArray(j)))return false;
  if(!Array.isArray(s.town)||!s.town.every(b=>b&&typeof b==='object')||!Array.isArray(s.domain?.known)||!Array.isArray(s.domain?.workers)||!s.domain.workers.every(Number.isInteger)||!Array.isArray(s.districts))return false;
@@ -58,7 +58,7 @@ function validJobs16(s){
    }else if(j.kind!=='upgrade'||!s.town.some(b=>b.t===j.t&&b.x===j.x&&b.z===j.z&&b.l+1===j.level))return false;
   }
  }
- return freeHands(s)>=0&&s.town.length+w.queue.filter(j=>j.kind==='build').length<=150;
+ return validRoster161(s)&&s.town.length+w.queue.filter(j=>j.kind==='build').length<=150;
 }
 function staffJobs16(s){
  for(const j of s.jobs16.queue){
@@ -172,10 +172,46 @@ function requestBuild16(p){
  leavePlan(false);refresh();soundCue('gear');toast(titleJob16(j)+' · '+etaJob16(j));
 }
 function jobBlocked16(s){
- return s.jobs16.queue.length>=6?'Work queue full':!freeHands(s)?'Work · Assign workers':'Check requirements';
+ return s.jobs16.queue.length>=6?'Work queue full':!freeHands(s)?'Work · Free a worker':'Check requirements';
+}
+function recruitment161(s){
+ const workers=workforce(s),beds=housing161(s),keep=workerLimit161(s),limit=Math.min(keep,beds);
+ const reserve=roster161(s)-workers,cost=12+(s.jobs16?.hired||0)*8;
+ const blocked=workers>=limit?(beds<keep?'More housing needed':beds===keep?'Upgrade Highkeep + housing':'Upgrade Highkeep'):'';
+ return {workers,beds,keep,limit,reserve,cost,blocked};
+}
+function hire161(s){
+ const {blocked,cost}=recruitment161(s);
+ if(blocked||s.journey||s.front16||!pay(s,{gold:cost}))return false;
+ if(!s.jobs16){initJobs16(s);s.jobs16.classic=true}
+ s.jobs16.hired++;staffJobs16(s);return true;
+}
+// A fully staffed Council must never prevent building new homes.
+function recallCount161(s){
+ return freeHands(s)||crew161(s)>=workforce(s)?0:commitments161(s)-workforce(s)+1;
+}
+function recall161(s){
+ let n=recallCount161(s);
+ if(!n)return;
+ for(let i=2;i>=0&&n;i--){
+  const count=Math.min(n,s.domain.workers[i]);
+  s.domain.workers[i]-=count;n-=count;
+ }
+ if(timed16(s))staffJobs16(s);
+}
+function census161(s,action){
+ const {workers,limit,beds,keep,reserve,cost,blocked}=recruitment161(s);
+ const building=t=>modelTile(t,s.town.find(b=>b.t===t)||{});
+ const stat=(pic,k,n)=>'<span class="'+(n===workers?'limit161':'')+'">'+building(pic)+k+'<b>'+workers+'/'+n+'</b></span>';
+ const recall=recallCount161(s);
+ return '<section class="census161"><div class="crewHead16">'+glyph('helm')+'<strong>Workers '+workers+'/'+limit+'</strong><b>'+freeHands(s)+' idle</b></div>'+
+  '<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
+  (reserve?'<small>'+reserve+' in reserve · Return as capacity grows</small>':'')+
+  action('hire',blocked?glyph('lock')+blocked:(s.gold<cost?'Need ':'Hire +1 · ')+glyph('gold')+cost,!!blocked||s.gold<cost)+
+  (recall?action('recall','Recall '+recall+' from Council'):'')+'</section>';
 }
 function workPanel16(confirm=''){
- const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s),cost=12+(w?.hired||0)*8;
+ const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s);
  const action=(cmd,text,off=false,cls='')=>btn('jobs16:'+cmd,text,cls,'',off);
  const card=j=>{
   const queued=!j.hands;
@@ -188,15 +224,13 @@ function workPanel16(confirm=''){
  };
  const active=timed16(s);
  const mode=active?(confirm==='classic'?'<small>Instant work · Smaller stores</small>'+action('keep','Keep timers')+action('confirm','Use classic'):action('classic','Classic mode',!!q.length)):
-   '<small>Build offline · Hire workers · Larger stores</small>'+action('timed','Enable timed work',false,'primary');
- const work=active?'<div class="crewHead16">'+glyph('helm')+'<strong>'+idle+' idle / '+workforce(s)+'</strong>'+
-  ((w.hired<12)?action('hire','Hire +1 · '+glyph('gold')+cost,s.gold<cost):'<small>All hired</small>')+'</div>'+
-  (q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
+   '<small>Build offline · Larger stores</small>'+action('timed','Enable timed work',false,'primary');
+ const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
   '<small>2 sites · 1 study · '+q.length+'/6 orders<br>Quest wins advance active work</small>'+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+(typeof dividend16==='function'?dividend16(s):'')+
-   work+'<div class="mode16">'+mode+'</div></div>',false);
+   census161(s,action)+work+'<div class="mode16">'+mode+'</div></div>',false);
  modal.firstChild.scrollTop=scroll;
 }
 function jobsAction16(cmd=''){
@@ -205,12 +239,13 @@ function jobsAction16(cmd=''){
  const done=settleJobs16(s),w=s.jobs16;
  const [op,n]=cmd.split('-'),id=Number(n);
  if(op==='timed'){initJobs16(s);s.jobs16.classic=false}
+ if(op==='hire')hire161(s);
+ if(op==='recall')recall161(s);
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
    for(const b of s.town)if(yields[b.t])collect(s,s.town.indexOf(b));
    w.classic=true;
   }
-  if(op==='hire'&&w.hired<12&&pay(s,{gold:12+w.hired*8})){w.hired++;staffJobs16(s)}
   if(op==='add'||op==='sub')adjustJob16(s,id,op==='add'?1:-1);
   if(op==='refund'&&cancelJob16(s,id))toast('Materials returned');
  }
@@ -228,6 +263,7 @@ function pollJobs16(){
   const site=modal.querySelector('.sitePanel[data-mode="upgrade"]');
   const study=studies[modal.querySelector('.studySelection')?.dataset.study16];
   if(work)workPanel16();
+  else if(modal.querySelector('.journalPage .folio'))syncJournal161();
   else if(study)researchHall(study.branch,'',study.id);
   else if(site)management(+site.dataset.site);
   soundCue('gear');toast('✓ '+s.jobs16.history[0]+(done>1?' +'+(done-1):''));
