@@ -1,0 +1,47 @@
+
+BEGIN council13 2026-12-27T00:52:32.005Z
+PASS March towns, delayed claims, pacts, mobile controls, trade, six missions, invasion, branch gates, peace and cold reload { wins: 44, hold: 6, ruling: [ 1, 2, 1 ], compact: true }
+
+PASS council13 2026-12-27T00:52:39.479Z
+
+BEGIN city15 2026-12-27T00:52:39.484Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2026-12-27T00:52:46.328Z
+
+BEGIN life22 2026-12-27T00:52:46.328Z
+PASS city scenery, people, trim and cache through all three edit modes
+PASS continuous street turns, rerouting, city growth and workshop motion {
+  start: 5,
+  upgraded: 19,
+  busy: 32,
+  saver: 14,
+  floor: 25632,
+  bridge: false,
+  smoke: 2,
+  columns: 8,
+  animated: {
+    flag: true,
+    windmill: true,
+    grain: true,
+    hoist: true,
+    flywheel: true,
+    hammer: true
+  },
+  disposed: 6,
+  horizontal: true,
+  vertical: true,
+  walking: true,
+  turns: 4,
+  strides: 112,
+  path: 7,
+  split: [ 3, 3 ],
+  blocked: false
+}
+
+PASS life22 2026-12-27T00:52:52.881Z
+
+BEGIN phone8 2026-12-27T00:52:52.882Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-27T00:53:00.435Z

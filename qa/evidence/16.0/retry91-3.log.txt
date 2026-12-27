@@ -1,0 +1,46 @@
+
+BEGIN art16 2026-12-27T00:52:31.781Z
+PASS art16 {"frames":[["first",35],["start",36],["roof",36],["wall",44],["land",70]],"memory":[43,43,43],"views":36,"sites":[true,true,true,true]}
+
+PASS art16 2026-12-27T00:52:39.412Z
+
+BEGIN city151 2026-12-27T00:52:39.414Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-27T00:52:49.818Z
+
+BEGIN travel-load29 2026-12-27T00:52:49.822Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 508,
+  sustained: 457,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-27T00:52:58.724Z
+
+BEGIN restore27 2026-12-27T00:52:58.725Z
+Recovery faults []
+
+PASS restore27 2026-12-27T00:53:02.474Z

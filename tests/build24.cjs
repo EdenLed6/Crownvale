@@ -10,6 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const shot=async n=>{if(process.argv.includes('--captures')){await p.waitForFunction('!hud.querySelector("[data-model]")');await p.screenshot({path:'qa/build24-'+n+'.png'})}};
   p.setDefaultTimeout(5000);
   await p.goto(require('url').pathToFileURL(require('path').resolve('web/index.html')).href);
+  await require('./classic16.cjs')(p);
   await ev('state.sound=false;state.town[0].l=2;give(state,cost(1000,1000,1000,1000));state.steel=60;save();document.fonts.ready');
   const initial=await ev('JSON.stringify([state.town,state.trim,state.districts,state.wood,state.stone,state.gold,state.steel,state.xp])');
   await tap('build');await tap('plan:mill');await tap('put');await tap('build');await tap('plan:quarry');

@@ -26,6 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),crea
  try{
  if(realtime)await realtime.observe(page,tag);
  await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const opening16=process.argv.includes('--timed-opening');
+ if(!opening16)await require('./classic16.cjs')(page);
  await wait('window.gameBack && navigator.serviceWorker.controller');
  await page.context().setOffline(true);
  await page.reload();
@@ -43,7 +45,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),crea
   lastChapter=now;
   await tap('close');
  }
- await claim(1);await tap('home');await tap('travel');await tap('brief:0');await tap('zone:0');
+ if(opening16){
+  await tap('jobs16');await tap('jobs16:add-1');await tap('close');
+  assert(await ev('timed16(state)&&state.jobs16.queue[0].hands===2&&!lvl(state,"mill")'));
+ }else await claim(1);
+ await tap('home');await tap('travel');await tap('brief:0');await tap('zone:0');
  async function approach(type){
   const target=await ev('state.journey.nodes.findIndex(n=>n.t==="'+type+'"&&!n.done)');
   assert(target>=0);
@@ -107,7 +113,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),crea
  }
  await door('camp');await approach('camp');await tap('pledge:steel');await door('entry');
  await keyRoute();await fight();assert(dodges>0,'Opening hunt needs an active dodge');
- assert(await ev('complete()'));await returnFromDungeon();await claim(2);
+ if(opening16)assert(await ev('!complete()&&state.chapter===0&&state.journey.cleared'));
+ else assert(await ev('complete()'));
+ await returnFromDungeon();
+ if(opening16){
+  assert(await ev('state.chapter===0&&state.jobs16.queue[0].work<=420000&&checkSave(state)'));
+  await page.reload();assert(await ev('state.jobs16.queue[0].hands===2&&state.victories===1'));
+  assert.deepEqual(errors,[]);console.log('PASS offline timed sawmill, active hunt, quest work bonus and reload');return;
+ }
+ await claim(2);
  async function build(t){
   await fund('price("'+t+'",0)');
   await tap('build');await tap('plan:'+t);await tap('put');await tap('doneBuild');await tap('home');

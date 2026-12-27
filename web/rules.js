@@ -114,6 +114,7 @@ function markPlot(s,x,z,t){
  const marks=s.trim??=[],i=marks.findIndex(p=>p.x===x&&p.z===z);
  if(t==='erase'){if(i<0)return false;marks.splice(i,1);return true}
  const d=districtAt(x,z);
+ if(typeof reserved16==='function'&&reserved16(s,x,z,1.5))return false;
  if(!brushes.includes(t)||d&&!s.districts?.includes(d)||(t==='bridge'?Math.abs(x-river(z))>2.3:Math.abs(x-river(z))<1.75)||s.town.some(b=>Math.abs(x-b.x)<(b.t==='keep'?2.25:1.5)&&Math.abs(z-b.z)<(b.t==='keep'?2:1.5))||i<0&&marks.length>=1200||marks[i]?.t===t)return false;
  if(i>=0)marks[i].t=t;else marks.push({x,z,t});
  return true;
@@ -133,6 +134,7 @@ function plot(s,x,z,skip=-1){
  if(!Number.isFinite(x+z)||d==='outside')return 'Outside the valley';
  if(d&&!s.districts?.includes(d))return 'Annex '+districts[d][0]+' first';
  for(let i=-1.6;i<=1.6;i+=.4)if(Math.abs(x-river(z+i))<3.15)return 'Too close to the river';
+ if(typeof reserved16==='function'&&reserved16(s,x,z))return 'Construction site';
  if(s.town.some((b,i)=>i!==skip&&Math.abs(b.x-x)<(b.t==='keep'?4.45:3.37)&&Math.abs(b.z-z)<(b.t==='keep'?3.95:3.37)))return 'Too close to a building';
  return '';
 }
@@ -140,22 +142,29 @@ function construct(s,t,x,z,index=-1){
  if(s.journey||!Object.hasOwn(structures,t)||t==='keep'||plot(s,x,z,index))return false;
  const clear=()=>{if(s.trim)s.trim=s.trim.filter(p=>Math.abs(x-p.x)>=1.5||Math.abs(z-p.z)>=1.5)};
  if(index>=0){
-  if(s.town[index]?.t!==t)return false;
+  if(s.town[index]?.t!==t||typeof jobsHere16==='function'&&jobsHere16(s,s.town[index]))return false;
   clear();Object.assign(s.town[index],{x,z});return true;
  }
  if(lockReason(s,t,0)||sumCount(s,t)>=(typeof planCap==='function'?planCap(t):permits[t]?1:3)||!pay(s,price(t,0)))return false;
- clear();s.town.push({t,l:1,x,z,at:Date.now()});s.xp+=18;
+ clear();return finishBuild16(s,t,x,z,Date.now());
+}
+function finishBuild16(s,t,x,z,at,turn){
+ s.town.push({t,l:1,x,z,at,...(turn!==undefined?{turn}:{})});s.xp+=18;
  if(typeof construction8==='function')construction8(s,s.town.at(-1),false);
  return true;
 }
 const sumCount=(s,t)=>s.town.filter(b=>b.t===t).length;
 function upgrade(s,i){
  const b=s.town[i];
- if(s.journey||!b||lockReason(s,b.t,b.l)||!canPay(s,price(b.t,b.l)))return false;
+ if(s.journey||!b||typeof jobsHere16==='function'&&jobsHere16(s,b)||lockReason(s,b.t,b.l)||!canPay(s,price(b.t,b.l)))return false;
  if(typeof refineNeeded==='function'&&!consumeWork(s,b))return false;
  pay(s,price(b.t,b.l));
+ return finishUpgrade16(s,i,Date.now());
+}
+function finishUpgrade16(s,i,at){
+ const b=s.town[i];
  // Settle completed batches at their original rate, preserving partial time.
- collect(s,i);
+ collect(s,i,at);
  if(s.targetPlan==='b:'+i)delete s.targetPlan;
  b.l++;s.xp+=30;
  if(typeof construction8==='function')construction8(s,b,true);
@@ -166,13 +175,15 @@ function craft(s,t){
  s[t]++;s.xp+=t==='potion'?0:18;return true;
 }
 const yields={mill:'wood',quarry:'stone',farm:'food',house:'gold',market:'gold'};
-function ready(b,now=Date.now()){
+function ready(b,now=Date.now(),owner){
  const g=yields[b.t];if(!g)return 0;
- return Math.min(3,Math.floor(Math.max(0,now-b.at)/300000))*b.l;
+ const s=owner||(typeof document!=='undefined'&&typeof state!=='undefined'&&state.town.includes(b)?state:null);
+ const cap=s?.jobs16&&typeof cap16==='function'?cap16(s,b):3*b.l;
+ return Math.min(cap,Math.floor(Math.max(0,now-b.at)/300000)*b.l);
 }
 function collect(s,i,now=Date.now()){
  const b=s.town[i];if(s.journey||!b)return 0;
- const n=ready(b,now);if(!n)return 0;
+ const n=ready(b,now,s);if(!n)return 0;
  s[yields[b.t]]+=n;b.at=now-(now-b.at)%300000;return n;
 }
 function claim(s){
@@ -198,6 +209,8 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(!s||s.jobs16!==undefined&&(typeof validJobs16!=='function'||!validJobs16(s)))return false;
+ if(typeof validRealm16==='function'&&!validRealm16(s))return false;
  if(!s||s.jobs41!==undefined&&(typeof validJobs41!=='function'||!validJobs41(s)))return false;
  if(typeof validLands42==='function'&&!validLands42(s))return false;
  if(typeof validCombat42==='function'&&!validCombat42(s))return false;

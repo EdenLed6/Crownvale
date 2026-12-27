@@ -8,6 +8,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
   const check=(ok,msg)=>{if(!ok)errors.push(msg)};
   await p.goto(require('url').pathToFileURL(require('path').resolve(process.argv.includes('--before')?'backup-v2.5/web/index.html':'web/index.html')).href);
+  await require('./classic16.cjs')(p);
   await ev('document.fonts.ready');
 
   const result=await p.evaluate(()=>{

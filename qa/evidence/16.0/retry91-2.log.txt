@@ -1,0 +1,34 @@
+
+BEGIN assault16 2026-12-27T00:52:31.762Z
+PASS assault creation, targeting, restore and validation
+PASS 12 prepared victories, 4 enemy roles, tower projectiles. Combat seconds 70, 44, 76, 51, 60, 64, 80, 92, 104, 93, 93, 94 and fresh drill 62
+PASS gate crossing, wall collision, river bridge, worker cost and restoration, empty volley
+
+PASS assault16 2026-12-27T00:52:34.616Z
+
+BEGIN siege14 2026-12-27T00:52:34.617Z
+PASS 12 solvable and losable battles, guarded lanes, raid, resume, stale turn, rewards, layouts and Back [
+  '0101',     '00201',
+  '00011',    '002101',
+  '002202',   '0001021',
+  '2111202',  '1220101',
+  '10202121', '01111100',
+  '01202100', '222112102'
+]
+
+PASS siege14 2026-12-27T00:52:40.718Z
+
+BEGIN edges27 2026-12-27T00:52:40.719Z
+PASS 40 supplemental checks
+
+PASS edges27 2026-12-27T00:52:46.421Z
+
+BEGIN sound42 2026-12-27T00:52:46.422Z
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+
+PASS sound42 2026-12-27T00:52:52.939Z
+
+BEGIN context26 2026-12-27T00:52:52.940Z
+GPU loss and restoration with resize []
+
+PASS context26 2026-12-27T00:52:58.771Z

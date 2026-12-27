@@ -7,6 +7,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(4500);
   const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
   await p.goto(require('url').pathToFileURL(require('path').resolve('web/index.html')).href);
+  await require('./classic16.cjs')(p);
   await ev('openPane("learn")');
   assert(await ev('!!modal.querySelector(".researchMap")'),'Preview before Academy');
   assert(await ev('modal.querySelector(".dvCard").innerText.includes("Academy required")'));

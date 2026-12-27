@@ -10,6 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const ev=q=>p.evaluate(q),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
   const shot=async n=>{if(process.argv.includes('--captures')){await p.waitForFunction('!hud.querySelector("[data-model]")');await p.screenshot({path:'qa/build23-'+n+'.png'})}};
   await p.goto(require('url').pathToFileURL(require('path').resolve('web/index.html')).href);
+  await require('./classic16.cjs')(p);
   await ev('state.sound=false;state.town[0].l=2;give(state,cost(650,650,650,650));state.steel=60;save();document.fonts.ready');
   await tap('build');
   assert(await ev('modal.hidden&&!!hud.querySelector(".workshop")'),'build needs a persistent in-world drawer');

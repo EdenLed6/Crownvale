@@ -7,6 +7,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   const errors=[],ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(4000);
   await p.goto(require('node:url').pathToFileURL(require('node:path').resolve(old?'backup-v2.9/web/index.html':'web/index.html')).href);
+  await require('./classic16.cjs')(p);
   const shot=async name=>{if(!old&&process.argv.includes('--captures'))await p.screenshot({path:'qa/role30-'+name+'.png',animations:'disabled'})};
   await ev('document.fonts.ready');await ev('state.sound=false;refresh()');
   await tap('realm');await tap('inspect:2');await tap('station:ranks');

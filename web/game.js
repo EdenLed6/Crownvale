@@ -64,6 +64,7 @@ function returnToWorld(){
  return true;
 }
 function dismissPanel(){
+ if(frontActive16())return frontAction16('resume');
  if(!returnToWorld())closePanel();
 }
 function panel(title,pic,body,showTrail=true){
@@ -87,6 +88,7 @@ function closePanel(){
  releaseLock(true);modal.hidden=true;modal.innerHTML='';
 }
 function screen(){
+ if(frontActive16())return drawFront16();
  applyAccess43();
  soundtrack.sceneMix();
  const j=state.journey;
@@ -116,7 +118,7 @@ function screen(){
    hud.innerHTML='<div class="headStock">'+btn('bag',(typeof gearPortrait==='function'?gearPortrait(state):'<i class="knight"></i>')+'<span><small>Lv '+l+'</small>'+meter(state.xp-xpNeed(l),xpNeed(l+1)-xpNeed(l))+'</span>','frame profile','Hero and equipment')+res+'</div>'+controls+
     questRibbon(state)+
     '<div class="tools">'+btn('cityMap',roof15,'round','City map')+btn('home',centerIcon,'round','Center on Highkeep')+btn('all',icon('chest'),'round','Collect all')+'</div>'+
-    '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+btn('learn',icon('codex')+'Research','frame')+'</div>'+
+    '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+jobsButton16(state).replace('jobsToggle16','jobsToggle16'+(giftStatus16(state).available?' gift16':''))+btn('learn',icon('codex')+'Research','frame')+'</div>'+
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
   }
  }
@@ -173,6 +175,7 @@ function roomPin(blocked,x,y,door,plate){
 }
 function makePins(){
  pins.innerHTML='';pinList=[];
+ if(frontActive16())return;
  const j=state.journey;
  if(townEditor||placement||brush||styling>=0)return;
  if(j?.rooms){doorMarkers(j);branchMarker10(j)}
@@ -277,14 +280,14 @@ function homecoming(fell=false){
  const echoes13=typeof bondsReturn13==='function'?bondsReturn13(state,j,won,fell):'';
  const watchPay13=!fell&&typeof settleWatch13==='function'?settleWatch13(state,j):'';
  const city13=!fell&&typeof worksReturn13==='function'?worksReturn13(state,j,won):'';
- state.journey=null;if(state.vault?.region)delete state.vault;
+ state.journey=null;const labor16=won?winJobs16(state):'';if(won)delete state.scars16;if(state.vault?.region)delete state.vault;
  const outcome10=recordTrip10(state,j,fell)+(typeof settleLamp11==='function'?settleLamp11(state,j,fell):'');
  goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();
  const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.cleared?'Sanctum cleared':'Home again';
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
  const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
- const main=won?'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>':'';
+ const main=won?'<strong class="mission151">✓ '+escapeVale(missionTitle41(j))+'</strong>'+(labor16?'<small>'+labor16+'</small>':''):'';
  const journal=results14(outcome10,watchPay13,city13,echoes13)+(evidence?'<p>✓ Evidence · Journal</p>':'');
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
@@ -358,6 +361,13 @@ function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
 function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
+ if(!j&&op==='front16')return frontAction16(arg);
+ if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
+ if(!j&&op==='jobs16')return jobsAction16(arg);
+ if(!j&&op==='supply16'){
+  if(claimGift16(state)){save();screen();workPanel16();soundCue('gear');toast('Daily supplies collected')}
+  return;
+ }
  if(audit10.enabled)note10('control',op);
  if(!j&&op==='siege14')return siegeAction14(arg);
  if(!j&&op==='council13')return councilAction13(a.slice(10));
@@ -387,7 +397,7 @@ function action(a){
   case 'help':return help();
   case 'reset':return panel('New game','helm','<p>Highkeep '+lvl(state,'keep')+' · '+state.town.length+' buildings<br>Erase your local kingdom, quest progress and equipment? This cannot be undone.</p>'+cta('settings','Keep my kingdom')+cta('records','Back up my town','')+cta('erase','Erase and start over','red'),false);
   case 'erase':{
-   const next=fresh();
+   const next=initJobs16(fresh());
    try{
     writePrimary(localStorage,key,JSON.stringify(next),localStorage.getItem(key));
     state=next;loadedVale=null;readFailed=false;
@@ -466,11 +476,13 @@ function action(a){
   case 'cancel':leavePlan();streetScene();screen();return;
   case 'put':{
    const {x,z,t,index}=placement;
+   if(index<0&&timed16(s))return requestBuild16(placement);
    if(!construct(s,t,x,z,index))return toast('Cannot build here');
    s.town[index<0?s.town.length-1:index].turn=placement.turn;
    leavePlan(false);fanAndRefresh(structures[t][0]+(index<0?' built':' moved'));startConstruction(index<0?s.town.length-1:index);return;
   }
   case 'up':
+   if(timed16(s))return requestUpgrade16(i);
    if(!upgrade(s,i))return toast('Check the upgrade requirements');
    save();rebuild();screen();management(i,true);soundCue('gear');startConstruction(i,true);return;
   case 'judgment':if(passJudgment(s,arg)){save();screen();questPanel();fanfare()}return;
@@ -636,6 +648,7 @@ document.addEventListener('click',e=>{
  else if(e.target===modal)dismissPanel();
 });
 window.gameBack=()=>{
+ if(frontActive16()){frontAction16(modal.hidden?'pause':'resume');return true}
  if(townEditor){workshopBack();return true}
  if(!modal.hidden&&modal.querySelector('.worldSheet')){dismissWorldSheet();return true}
  if(!modal.hidden&&heroBack())return true;
@@ -762,11 +775,18 @@ canvas.onpointerdown=e=>{
  if(pointers.size===2){
   clearFocus151();
   dragged=true;pinch=span();
-  if(!state.journey){pointers.values().next().value.grip=null;cityGesture()}
+  if(!state.journey&&!frontActive16()){pointers.values().next().value.grip=null;cityGesture()}
  }
 };
 canvas.onpointermove=e=>{
  const p=pointers.get(e.pointerId);if(!p)return;
+ if(frontActive16()){
+  const dx=e.clientX-p.x,dy=e.clientY-p.z;p.x=e.clientX;p.z=e.clientY;
+  if(pointers.size===2){const d=span();if(pinch>0&&d>0)zoomFront16(d/pinch);pinch=d;return}
+  if(Math.hypot(p.ox-p.x,p.oz-p.z)>7)dragged=true;
+  if(dragged)panFront16(dx,dy);
+  return;
+ }
  const x=e.clientX,z=e.clientY,prev=pointers.size===1&&!state.journey?ground(p.x,p.z):null;
  p.x=x;p.z=z;
  if(pointers.size===2){
@@ -781,6 +801,7 @@ canvas.onpointerup=e=>{
  const start=pointers.get(e.pointerId);
  if(!pointers.delete(e.pointerId)||dragged||!modal.hidden||state.journey?.road||Math.hypot(start.ox-e.clientX,start.oz-e.clientY)>6)return;
  const x=e.clientX,y=e.clientY,p=ground(x,y),j=state.journey;
+ if(frontActive16())return targetFront16(p);
  if(start.j){
   if(j!==start.j||start.room!==j.room||stickId!=null||attackId!=null)return;
   if(start.mark){
@@ -863,8 +884,10 @@ let last=0,graphicsLost=false;
 function frame(t){
  requestAnimationFrame(frame);
  // Allow the next refresh without paying the GPU query on discarded frames.
- if(document.hidden||graphicsLost||t-last<(state.quality?15.5:27.5)||renderer.getContext().isContextLost())return;
+ if(document.hidden||graphicsLost||t-last<(state.quality&&!slowDevice?15.5:27.5)||renderer.getContext().isContextLost())return;
  const elapsed=(t-last)/1000,dt=Math.min(.1,elapsed);last=t;
+ if(!frontActive16())pollJobs16();
+ if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
  if(!modal.hidden){if(endingScene)return drawEnding(t);if(modal.querySelector('.cvTerrain')&&t*.001-atlas23.rendered>.12)drawAtlas(t*.001);return}
  if(state.journey?.road){
   tickRoad(elapsed);
@@ -898,16 +921,17 @@ function cancelControls(){
  stick=goal=stickId=attackId=null;
  const nub=hud.querySelector('.stick div');if(nub)nub.style.transform='';
 }
-window.crownPause=()=>{playClock(state,performance.now(),true);soundtrack.pause();cancelControls();save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
+window.crownPause=()=>{playClock(state,performance.now(),true);soundtrack.pause();cancelControls();if(frontActive16())return frontAction16('pause');save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
 window.crownResume=()=>{soundtrack.resume();last=performance.now();resize();positionPins();redrawScene()};
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)window.crownPause();else window.crownResume()
 });
 window.addEventListener('blur',cancelControls);
-setInterval(()=>{hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
+setInterval(()=>{if(frontActive16())return;hud.querySelector('.jobsToggle16')?.classList.toggle('gift16',giftStatus16(state).available);hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
 if(state.journey&&!state.journey.rooms)focus={x:state.journey.x,z:state.journey.z};
-resize();rebuild();screen();redrawScene();$('boot').remove();requestAnimationFrame(frame);
+if(!frontActive16())settleJobs16(state);
+resize();rebuild();screen();redrawScene();if(frontActive16())frontAction16('pause');$('boot').remove();requestAnimationFrame(frame);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();graphicsLost=true;cancelControls();save();if(storageOK)toast('Graphics interrupted. Progress saved.')});
 canvas.addEventListener('webglcontextrestored',()=>{
  graphicsLost=false;last=performance.now();cancelControls();

@@ -205,8 +205,8 @@ function marchBoard13(s,i,tab,confirm){
  };
  let controls='';
  if(!s.council13){
-  controls='<p>Win roads to claim towns. Block raids every third eligible win.</p>'+
-   marchButton13('join',s.chapter<2?'Defense · Finish chapter 2':'Join the border towns','c13go c13join',s.chapter<2);
+  controls='<p>Practice here. Join to defend six towns and earn raid shields.</p>'+
+   marchButton13('join',s.chapter<2?'Join towns · Finish chapter 2':'Join the border towns','c13go c13join',s.chapter<2);
  }else if(tab==='market'){
   const {ask,out,askCount,giveCount}=marketOffer13(s,c,i);
   controls='<div class="c13deal"><div><small>Give</small><b>'+icon(ask)+askCount+'</b><small>'+short(s[ask])+' → '+Math.max(0,s[ask]-askCount)+'</small></div><strong>→</strong><div><small>Get</small><b>'+icon(out)+giveCount+'</b><small>'+short(s[out])+' → '+(s[out]+giveCount)+'</small></div></div>'+
@@ -234,7 +234,7 @@ function marchBoard13(s,i,tab,confirm){
   else if(reserve)controls+=prices(reserve)+run('reserve',reserve);
   else if(!confirm)controls+='<small>Peace · Rule all three disputes and hold six rank 3 towns.</small>';
  }
- return '<section class="c13board">'+header+(s.council13?place+siegeEntry14(s,i)+tabs:'')+'<div class="c13controls">'+controls+'</div>'+(s.council13?status:'')+'</section>';
+ return '<section class="c13board">'+header+(s.council13?place+frontDoor16(s,i)+siegeEntry14(s,i)+tabs:frontDoor16(s,i))+'<div class="c13controls">'+controls+'</div>'+(s.council13?status:'')+'</section>';
 }
 function council13(i=0,tab='market',confirm=null){
  if(state.journey)return;

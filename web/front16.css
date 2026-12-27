@@ -1,0 +1,81 @@
+@media(min-height:481px),(max-width:499px){#hud .cityServices{bottom:calc(var(--bottom) + 90px)}}
+/* Work occupies the gap between the two existing city services. */
+#hud .cityServices .jobsToggle16{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-content:center;gap:0 4px;padding:4px 6px;width:28%;background:linear-gradient(#57432d,#2b2130);border:1px solid #edba68;color:#fff0bf}
+#hud .jobsToggle16 i{grid-row:1/3;width:23px;height:23px}
+#hud .jobsToggle16 b{font:800 14px/1.1 Nunito}
+#hud .jobsToggle16 small{font:800 12px/1.1 Nunito;color:#ffd28c;white-space:nowrap}
+#hud .cityServices .working16{background:linear-gradient(#246158,#122e3b)}
+#hud .jobsToggle16{position:relative}
+#hud .jobsToggle16.gift16:after{content:"✦";position:absolute;top:-6px;right:-5px;border-radius:50%;background:#a44024;border:1px solid #ffde8a;color:#fff2ac;font:700 16px/18px Nunito;width:18px}
+.day16{display:grid;grid-template-columns:1fr auto;gap:5px 8px;background:linear-gradient(120deg,#5b3529,#272333);border:1px solid #a97d49;border-radius:14px;padding:10px;margin:9px 0;text-align:left}
+.day16>small{grid-column:1/-1}
+.day16 small{display:block;color:#f2dbc0;font:700 13px/1.18 Nunito}
+.day16 span:not(.prices span){display:flex;gap:3px;margin-top:4px}
+.day16 i:not(.prices i){background:#221e26;height:7px;width:11px;border-radius:2px}
+.day16 i.lit{background:#ffce6a}
+.day16 .claim16{display:flex;flex-direction:column;gap:2px;min-height:46px;background:#296151;border:1px solid #f8d797;border-radius:9px;padding:4px 8px;color:#fff1cb;font:800 15px/1 Nunito}
+.day16 .claim16 .prices{margin:0;gap:5px}
+.day16 .prices i{width:18px;height:18px}
+.frontDoor16{display:flex;gap:6px;margin:7px 0}
+.c13board .frontDoor16 button.march16{flex:1;min-height:55px;display:flex;text-align:left;gap:10px;padding:5px 12px;background:linear-gradient(110deg,#165456,#226959 55%,#154444);border-color:#ffcf7e;box-shadow:inset 0 2px #c0fbde22,0 3px 4px #160d2480;font:800 17px Nunito}
+.march16 span{flex:1}.march16 b{font-size:26px}
+.c13board .frontDoor16 .march16 i{width:32px;height:32px}
+.march16 small{display:block;font:700 13px Nunito;color:#ffdf95}
+.c13board .lineEntry14:not(:disabled){background:#1c2330;color:#f8d6a4;font-size:14px}
+.front16{position:absolute;inset:var(--top) var(--right) var(--bottom) var(--left);display:flex;align-items:center;justify-content:space-between;flex-direction:column;pointer-events:none;font:800 15px Nunito;color:#fff2ce;text-align:center}
+.watch16,.orders16,.crest16{display:flex;align-items:center;justify-content:center;gap:8px}
+.watch16,.belt16{width:min(100%,480px)}
+.watch16 button,.front16 .orders16 button,.crest16{border:1px solid #edc079;background:linear-gradient(#293d49,#111d2b);box-shadow:0 3px 5px #13081988,inset 0 2px #ffffff1a}
+.watch16 button{width:46px;height:46px;flex:none;font-size:21px}
+.crest16{flex:1;border-radius:13px;min-width:0;height:48px;padding:3px 9px}
+.crest16 i{width:28px;height:28px}
+.crest16>div{flex:1}
+.crest16 strong{font:700 15px Cinzel}
+.bar16{height:8px;background:#131420;border-radius:4px;overflow:hidden;margin-top:2px}
+.bar16 b{display:block;background:linear-gradient(#8ce2c3,#38a395);height:100%}
+.hp16{font-size:13px;color:#ffdc87}
+.next16,.call16{border-radius:11px;color:#fff1cc;background:#151524e8;border:1px solid #bb914e;padding:4px 12px;line-height:1.22}
+.next16{margin-top:5px;margin-bottom:auto}
+.call16{width:fit-content;max-width:100%;margin:0 auto 7px}
+.orders16 button{flex:1;min-width:0;flex-direction:column;gap:1px;height:67px;border-radius:14px;position:relative;font-weight:800}
+.orders16 button i{width:31px;height:31px}
+.front16 .orders16 [aria-pressed=true],.front16 .orders16 .begin16{background:linear-gradient(#358472,#174745);border:2px solid #ffe39a;color:#fff3bd}
+.front16 .orders16 .begin16{flex:2;flex-direction:row;gap:8px;font-size:17px}
+.front16 .orders16 button:disabled{opacity:.88;background:#232633}
+.pause16,.report16{text-align:center;display:grid;gap:10px;padding:4px 0}
+.pause16 summary{padding:12px}
+.report16>i{width:70px;height:70px;margin:auto}
+.report16 h3,.report16 p,.report16 .prices{margin:0}
+@media(max-width:380px){
+ #hud .cityServices .jobsToggle16{display:flex;flex-direction:column;gap:2px}
+ #hud .jobsToggle16 i{display:none}
+ #hud .cityServices .frame{font-size:13px;gap:2px}
+ .front16{font-size:14px}
+ .crest16 i{display:none}
+ .crest16 strong{font-size:13px}
+ .watch16,.orders16,.crest16{gap:4px}
+ .day16{padding:6px;gap:6px;grid-template-columns:1fr}
+}
+@media(max-height:480px) and (min-width:500px){
+ #hud .cityServices .jobsToggle16{position:absolute;right:0;bottom:calc(100% + 6px);width:calc(50% - 195px);display:flex;flex-direction:column;gap:1px;height:45px}
+ #hud .jobsToggle16 i{display:none}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .front16{font-size:13px}
+ .watch16{width:100%;justify-content:space-between}
+ .crest16{height:44px;max-width:210px;margin-right:auto}
+ .next16{position:absolute;right:55px;top:6px;max-width:39%;margin:0;padding:4px}
+ .belt16{display:flex;align-items:center;gap:6px;width:100%}
+ .call16{max-width:30%;margin:0 auto 0 0;padding:4px 6px}
+ .orders16{width:68%;gap:4px}
+ .orders16 button,.front16 .orders16 button.begin16{height:48px;font-size:13px;flex-direction:row;gap:3px}
+ .orders16 button i{width:23px;height:23px}
+}
+@media(max-width:479px) and (orientation:landscape){
+ .crest16 i,.orders16 button i{display:none}
+ .crest16{max-width:34%;display:block;height:auto;padding:2px}
+ .hp16{font-size:10px}
+ .next16{max-width:30%;font-size:11px}
+}
+
+.front16.hint16 [data-do="front16:volley"]{outline:2px solid #ffda77;background:#853c2d;box-shadow:0 0 12px #ffaf4c99}

@@ -22,6 +22,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   }
   const legacy=require('node:fs').readFileSync(fixture,'utf8');
   await p.goto(require('node:url').pathToFileURL(require('path').resolve('web/index.html')).href);
+  await require('./classic16.cjs')(p);
   await ev('document.fonts.ready');
   await tap('bag');
   assert.deepEqual(await ev('[...modal.querySelectorAll("button")].map(b=>b.dataset.do).filter(k=>!/^hr:|^close$/.test(k))'),[],'No crafting or other pages in Bag');

@@ -6,6 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
  try{
   await p.goto(require('url').pathToFileURL(require('path').resolve(process.argv.includes('--source')?'web/index.html':'Crownvale.html')).href);
+  await require('./classic16.cjs')(p);
   await p.evaluate(()=>document.fonts.ready);
   await tap('build');await p.screenshot({path:'qa/plans.png'});await tap('plan:stable');
   assert(await ev('hud.innerText.includes("Highkeep 2")&&modal.hidden'));

@@ -13,7 +13,7 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('web/in
   await ev("state=fresh();state.sound=false;refresh();council13()");
   assert.equal(await p.locator('.c13join:disabled').count(),1);
   await ev('state.chapter=1;refresh();council13()');
-  assert.equal(await p.locator('.c13join:disabled').innerText(),'Defense · Finish chapter 2');
+  assert.equal(await p.locator('.c13join:disabled').innerText(),'Join towns · Finish chapter 2');
   await ev('state.chapter=2;refresh()');
   await p.locator('[data-do="realm"]').tap();await tap('open');
   await shot('begin');await tap('join');

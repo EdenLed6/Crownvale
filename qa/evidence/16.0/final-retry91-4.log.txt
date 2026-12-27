@@ -1,0 +1,6 @@
+
+BEGIN jobs16 2026-12-27T01:00:09.831Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T01:00:14.497Z

@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6000);
   const ev=f=>p.evaluate(f),tap=k=>p.locator(k).tap(),shot=async label=>{if(process.argv.includes('--shots'))await p.screenshot({path:'qa/kingdom9-'+label+'.png'})};
   await p.goto(pathToFileURL(require('path').resolve('web/index.html')).href);
+  await require('./classic16.cjs')(p);
   const regression=await ev(()=>{
    state.sound=false;
    const s=fresh();

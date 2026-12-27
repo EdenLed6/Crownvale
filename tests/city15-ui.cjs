@@ -24,7 +24,10 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
   assert.equal(await ev('hud.querySelector("[data-do=all]").dataset.ready'),'4');
   await button('all');await capture('03-paid');
   assert.equal(await ev('state.gold'),25);
-  await button('stock');await capture('04-stock');assert.match(await p.locator('[data-good=gold]').innerText(),/Bazaar[\s\S]+Ready 0\/9/);
+  await button('stock');await capture('04-stock');
+  assert.match(await p.locator('[data-good=gold]').innerText(),/Bazaar[\s\S]+Ready 0\/16 · 3 sites/);
+  await button('close');await require('./classic16.cjs')(p);
+  await button('stock');assert.match(await p.locator('[data-good=gold]').innerText(),/Bazaar[\s\S]+Ready 0\/9/);
   await button('close');await button('build');await capture('05-plans');
   await button('plan:mill');await capture('06-place');
   assert.match(await p.locator('[data-do=put]').innerText(),/24/);

@@ -5,7 +5,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),shar
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6000);
  const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap(),shot=async name=>await p.screenshot({path:'qa/v2-'+name+'.png',animations:'disabled'});
  try{
-  await p.goto(require('node:url').pathToFileURL(require('path').resolve('Crownvale.html')).href);await p.evaluate(()=>document.fonts.ready);
+  await p.goto(require('node:url').pathToFileURL(require('path').resolve('Crownvale.html')).href);
+  await require('./classic16.cjs')(p);await p.evaluate(()=>document.fonts.ready);
   await ev('state.town.push({t:"academy",x:8,z:6,l:1,at:1},{t:"council",x:10,z:-5,l:1,at:1});refresh()');await tap('realm');await tap('inspect:5');await tap('station:service');await shot('research');await tap('goBack');assert(await ev('modal.innerText.includes("Upgrades")'));
   await tap('inspect:6');await tap('station:service');await tap('plusCrew:0');await tap('goBack');await tap('inspect:5');await tap('station:service');await tap('vaults');assert(await ev('activeService()==="academy"&&!modal.querySelector(`[data-do="work"]`)'));await tap('vaultOpen:9');await tap('vaultHint');await shot('vault');
   await tap('vaultStep:'+await ev('vaultHint(state.vault)'));await p.reload();

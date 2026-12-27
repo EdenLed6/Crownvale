@@ -111,7 +111,7 @@ function siegeEntry14(s,i){
  if(!s.council13)return '';
  const v=s.siege14,r=v?.run,active=r&&!siegeState14(r).over;
  const n=active?r.id:i+((v?.wins&(1<<i))?6:0),k=n%6,blocks=reserves15(s,k);
- return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Defend ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
+ return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Formation training · ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
  (blocks?'<small class="reserve14">'+blocks+' raid block'+(blocks===1?'':'s')+(s.council13.owner[k]===3?' active':' stored until claimed')+'</small>':'');
 }
 function diagram15(s,id){

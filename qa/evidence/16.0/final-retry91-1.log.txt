@@ -1,0 +1,5 @@
+
+BEGIN art16 2026-12-27T01:00:09.623Z
+PASS art16 {"frames":[["first",35],["start",36],["roof",36],["wall",44],["land",70]],"memory":[43,43,43],"views":36,"sites":[true,true,true,true]}
+
+PASS art16 2026-12-27T01:00:12.569Z

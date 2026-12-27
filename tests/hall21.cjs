@@ -6,7 +6,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),shar
  const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
  async function shot(){parts.push({input:await p.screenshot({animations:'disabled'}),left:parts.length*365,top:0})}
  try{
-  await p.goto(require('url').pathToFileURL(require('path').resolve('Crownvale.html')).href);await ev('document.fonts.ready');
+  await p.goto(require('url').pathToFileURL(require('path').resolve('Crownvale.html')).href);
+  await require('./classic16.cjs')(p);await ev('document.fonts.ready');
   await ev('state.town.push({t:"academy",x:8,z:6,l:1,at:1},{t:"council",x:10,z:-5,l:1,at:1});state.chapter=4;state.steel=80;give(state,cost(600,600,600,600));state.explorations={wood:1,coast:1};refresh()');
   await tap('realm');await shot();await tap('inspect:0');await tap('up:0');
   assert(await ev('!modal.hidden&&modal.querySelector("h2").textContent==="Highkeep"&&state.town[0].l===2'),'purchase lost selection');

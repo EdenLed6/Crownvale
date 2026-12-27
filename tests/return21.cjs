@@ -6,6 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  p.setDefaultTimeout(5000);p.on('pageerror',e=>errors.push(e.message));
  try{
   await p.goto(require('url').pathToFileURL(require('path').resolve('Crownvale.html')).href);
+  await require('./classic16.cjs')(p);
   await tap('quest');assert((await ev('modal.innerText')).split(/\s+/).length<36,'too many words before the first action');
   assert.equal(await p.locator('#modal [data-do^="plan:"]').count(),0);await tap('close');await tap('build');await tap('plan:mill');await tap('put');await tap('doneBuild');await tap('quest');await tap('claim');await tap('close');
   await tap('bag');assert.equal(await p.locator('#modal [data-do^="craft:"]').count(),0);assert(await ev('!craft(state,"blade")'));await tap('close');

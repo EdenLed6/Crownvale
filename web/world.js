@@ -205,9 +205,9 @@ function adjustResolution(t){
  const average=frameTotal/frameWindow,old=detailScale;
  // On a 60 Hz screen saver mode takes every second frame. Recover after steady windows.
  stableWindows=average<(state.quality ? .019:.0355)?stableWindows+1:0;
- if(average>.042){
+ if(average>.042||state.quality&&average>.036&&frameWindow>=16){
   slowDevice=true;
-  detailScale=Math.max(.67,detailScale-(average>.058?.255:.13));
+  detailScale=Math.max(.67,detailScale-(average>.058?.255:average>.042?.13:.07));
  }else if(stableWindows>=(state.quality?4:6)){
   stableWindows=0;detailScale=Math.min(1,detailScale+.059);
  }
@@ -245,6 +245,7 @@ function updateModelDetail(){
  modelDetail=mode;renderer.shadowMap.needsUpdate=true;
 }
 function updateCam(projectOnly=false){
+ if(typeof frontView16!=='undefined'&&frontView16)return frontCam16(projectOnly);
  if(!projectOnly){
   aimShadows(!state.journey);if(!state.journey){updateModelDetail();syncCityEditor()}
  }
@@ -306,8 +307,10 @@ function tree(p,x,z,f,broad=false){
  }
 }
 function terrain(){
+ const siege=zone<0&&typeof frontView16!=='undefined'?frontView16:null;
+ const frontClear=(x,z)=>siege&&Math.abs((x-siege.keep.x)*siege.dz-(z-siege.keep.z)*siege.dx)<8.2&&Math.abs((x-siege.keep.x)*siege.dx+(z-siege.keep.z)*siege.dz-6)<11;
  const pos=[],col=[],deco=new T.Group(),small=new T.Group(),foam=new T.Group();
- const land=zone===2?0xb7d6df:zone===1?0xc5a34f:zone===3?0x6b4951:0x95c64e;
+ const land=zone===2?0xb7d6df:zone===1?0xc5a34f:zone===3?0x6b4951:siege?0x82a752:0x95c64e;
  const dirt=zone===2?0x98b1bc:zone===3?0x996450:0xe1b569;
  const triangle=(a,b,c,color,k=1)=>{
   const rgb=new T.Color(color).multiplyScalar(k);
@@ -361,9 +364,11 @@ function terrain(){
   trail([[-12,1],[-6,2],[0,1],[5,-1],[12,-1]],.49,.032);
  }
  const canopy=new T.Group();
- const nearTown=(x,z,r=2)=>state.town.some(b=>Math.hypot(x-b.x,z-b.z)<r+(b.t==='keep'?1.57:0));
+ const sites=zone<0?state.jobs16?.queue.filter(b=>b.kind==='build'):null;
+ const nearTown=(x,z,r=2)=>state.town.some(b=>Math.hypot(x-b.x,z-b.z)<r+(b.t==='keep'?1.57:0))||sites?.some(b=>Math.hypot(x-b.x,z-b.z)<r);
  for(let i=0;i<1700;i++){
   const x=rnd()*76-38,z=rnd()*78-39;
+  if(frontClear(x,z))continue;
   const cover=zone<0&&districtAt(x,z)!=='outside'?canopy:deco;
   const edge=zone<0?Math.max(Math.abs(x)/16,Math.abs(z)/15):Math.max(Math.abs(x)/11,Math.abs(z)/13);
   if(zone<0&&(Math.abs(x-river(z))<1.87||nearTown(x,z,2.45)||nearRoad(x,z,1.15)))continue;
@@ -381,7 +386,7 @@ function terrain(){
  }
  if(zone<0){
   for(const [x,z,f] of [[-5.1,1.5,.83],[-4.6,-4.3,1.25],[6.4,.8,1],[5.6,6.6,1],[-2.8,8.55,.98],[1.6,-5.35,.79],[-1.4,9.8,.88],[7,-2.8,1.23]]){
-   if(!nearTown(x,z,1.92)&&!nearRoad(x,z,1))tree(canopy,x,z,f,true);
+   if(!frontClear(x,z)&&!nearTown(x,z,1.92)&&!nearRoad(x,z,1))tree(canopy,x,z,f,true);
   }
  }
  if(zone>=0)wilderness(deco,small);
@@ -636,9 +641,12 @@ function disposeTerrain42(group){
 function rebuild(){
  if(typeof finishCross42==='function')finishCross42();
  clearConstruction();discardVacantModels();
+ if(typeof frontView16!=='undefined'){frontView16=null;sites16=null}
  disposeTerrain42(root3);
  cityTrees.clear();cityScenery.length=0;cityEditing=null;walkCity=null;valleyCells.length=0;actors=[];spinners=[];folk=[];waves=null;preview=null;roomTick=null;
  zone=state.journey?.id??-1;seed=4123+zone*72;
+ const battle=typeof frontRun16==='function'?frontRun16():null;
+ if(battle)frontView16=frontSetup16(battle);
  const region=state.journey?.saga?.region;
  sky.color.set(region==null?0xfff6ed:[0xc2e9ff,0xf6fff2,0xffdb8a,0xb7e8ff,0xff9b63,0xc5ebae,0xe1d9ff,0xd59bff,0xffca98,0xe7e6ff,0xff9684,0xf7c7fc][region]);
  sun.color.set(region!=null?[0xc3efe2,0xffeabe,0xffd492,0xc2eaff,0xffaf79,0xe5deaf,0xf2deff,0xffd3ff,0xffe597,0xabcbff,0xffb893,0xffdfa0][region]:zone===3?0xffbd9d:zone===2?0xe2efff:0xffefcc);
@@ -647,6 +655,14 @@ function rebuild(){
  else terrain();
  if(zone<0){
   state.town.forEach(addBuilding);
+  if(battle){
+   // The static host and gates give way to a destructible copy. Troops do not
+   // cast live shadow maps. Their ground insignia follow the simulation.
+   streetLayer=gateLayer=gridLayer=null;cityGates=[];
+   updateModelDetail();aimShadows(true);
+   stageFront16(frontView16);prepareSurface();renderer.shadowMap.needsUpdate=true;
+   return;
+  }
   walkCity=cityWorkers();
   if(state.quality)roomTick=chimneySmoke();
   streetScene();
@@ -788,7 +804,11 @@ function drawWorld(){
 
 function animateWorld(t){
  adjustResolution(t);
+ if(typeof frontView16!=='undefined'&&frontView16){
+  paintFront16(t);drawWorld();return;
+ }
  const editing=syncCityEditor();
+ if(zone<0&&typeof animateSites16==='function')animateSites16(t,editing);
  if(typeof moveLight13==='function')moveLight13(state,t);
  if(typeof animateStory10==='function')animateStory10(t,editing);
  if(typeof moveInn14==='function')moveInn14(t);

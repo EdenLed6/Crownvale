@@ -73,7 +73,7 @@ function readKingdom(store,key){
   try{const saved=readSlot15(store,key,raw);if(path!==key)restored15='Restored previous save · Check progress';return saved}
   catch(err){console.warn('Save recovery',path,err.message)}
  }
- return fresh();
+ return typeof initJobs16==='function'?initJobs16(fresh()):fresh();
 }
 function writePrimary(store,key,data,previous){
  store.setItem(key,data);
@@ -138,7 +138,7 @@ function archiveAction(op){
  case 'commitSave':
   if(loadedVale){
    try{storeKingdom(localStorage,key,loadedVale)}catch(err){toast('Save failed. Town unchanged.');return true}
-   state=loadedVale;loadedVale=null;readFailed=false;recenter();refresh();if(state.journey)status();
+   state=loadedVale;loadedVale=null;readFailed=false;recenter();refresh();if(state.front16){resetFront16();frontAction16('pause')}else if(state.journey)status();
   }break;
  default:return false;
  }

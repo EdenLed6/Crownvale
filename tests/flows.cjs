@@ -13,6 +13,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  };
  try{
  await p.goto(require('node:url').pathToFileURL(require('node:path').resolve('Crownvale.html')).href);
+  await require('./classic16.cjs')(p);
  await ev('document.fonts.ready');await screen('01-valley');
  await tap('quest');await screen('02-chronicle');assert.equal(await p.locator('#modal [data-do^="plan:"]').count(),0);await tap('close');await tap('build');await tap('plan:mill');await tap('put');await tap('doneBuild');await tap('home');
  await tap('quest');await tap('claim');await tap('close');await tap('travel');await tap('brief:0');await tap('zone:0');

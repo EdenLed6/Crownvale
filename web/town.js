@@ -4,7 +4,7 @@ let townEditor=null;
 function editorView(){return {focus:{...focus},zoom,cityYaw,page:townEditor?.page,selected:townEditor?.selected??-1}}
 function townSnapshot(view=editorView()){
  const {town,trim,districts,targetPlan,wood,stone,food,gold,steel,xp}=state;
- return {view,data:{domain:{...state.domain},paths8:state.paths8&&JSON.parse(JSON.stringify(state.paths8)),town:town.map(b=>({...b})),trim:trim.map(p=>({...p})),districts:districts.slice(),targetPlan,wood,stone,food,gold,steel,xp}};
+ return {view,data:{jobs16:state.jobs16&&JSON.parse(JSON.stringify(state.jobs16)),domain:{...state.domain},paths8:state.paths8&&JSON.parse(JSON.stringify(state.paths8)),town:town.map(b=>({...b})),trim:trim.map(p=>({...p})),districts:districts.slice(),targetPlan,wood,stone,food,gold,steel,xp}};
 }
 function rememberBuild(before){
  townEditor.undo.push(before);
@@ -98,6 +98,7 @@ function workshopAction(op,arg,i){
    resetTool();
    const t=op==='move'?s.town[i]?.t:arg;
    if(!Object.hasOwn(structures,t)||t==='keep')break;
+   if(op==='move'&&s.jobs16&&jobsHere16(s,s.town[i])){toast('Upgrade in progress');break}
    if(op==='plan'&&(lockReason(s,t,0)||sumCount(s,t)>=planCap(t)||!canPay(s,price(t,0)))){
     e.offer=t;screen();break;
    }
@@ -110,6 +111,11 @@ function workshopAction(op,arg,i){
    if(!placement)break;
    const {x,z,t,index,turn}=placement;
    const before=townSnapshot(e.beforePlan);
+   if(index<0&&s.jobs16&&!s.jobs16.classic){
+    const job=queueJob16(s,{kind:'build',x,z,t,turn});
+    if(!job){toast(plot(s,x,z)||jobBlocked16(s));break}
+    rememberBuild(before);resetTool();e.page='build';focus={x,z};refresh();soundCue('gear');toast(titleJob16(job)+' · '+etaJob16(job)+' · Undo ↶');break;
+   }
    if(!construct(s,t,x,z,index)){toast('Cannot build here');break}
    const id=index<0?s.town.length-1:index;
    s.town[id].turn=turn;
@@ -140,6 +146,7 @@ function workshopAction(op,arg,i){
   case 'removeYes':{
    const b=s.town[i];
    if(!b||i<=0||i!==e.selected||!e.remove||sumCount(s,b.t)<=1)break;
+   if(s.jobs16&&jobsHere16(s,b)){toast('Upgrade in progress');break}
    if(freeHands(s)<(b.t==='house'?2:b.t==='manor'?3:0)*b.l){toast('Reassign workers first');break}
    apply(()=>{
     if(s.targetPlan?.startsWith('b:')){
@@ -520,10 +527,10 @@ function plansTray(){
  const groups={all:null,homes:'house manor tavern baths infirmary garden abbey',trade:'market harbor caravan treasury guild embassy court council',craft:'quarry mill farm forge mine carpenter tannery alchemist granary',defense:'tower barracks stable armory range siege fortress',lore:'academy archive cartographer lodge'};
  const tabs=Object.keys(groups).map(k=>btn('category:'+k,k==='craft'?'industry':k,e.filter===k?'active':'')).join('');
  const cards=buildingOrder.slice(1).filter(t=>!groups[e.filter]||groups[e.filter].split(' ').includes(t)).map(t=>{
-  const [name]=structures[t],cap=planCap(t),n=sumCount(s,t),lock=lockReason(s,t,0),done=n>=cap;
-  const tile='<span class="blueprint">'+modelTile(t)+'<b>Owned '+n+'/'+cap+'</b></span>';
+  const [name]=structures[t],cap=planCap(t),n=sumCount(s,t),planned=s.jobs16?booked16(s,t):0,lock=lockReason(s,t,0),done=n+planned>=cap;
+  const tile='<span class="blueprint">'+modelTile(t)+'<b>Owned '+n+(planned?' +'+planned:'')+'/'+cap+'</b></span>';
   const service=typeof stationInfo==='object'?stationInfo[t]?.[1]:'';
-  const status=done?glyph('check')+'Built':lock?glyph('lock')+lock:prices(price(t,0),true);
+  const status=done?glyph('check')+(planned?'Queued':'Built'):lock?glyph('lock')+lock:prices(price(t,0),true);
   return btn('plan:'+t,tile+'<span class="planHead"><strong>'+(nextStep(s).op==='plan:'+t?glyph(structures[t][1]):'')+name+'</strong></span>'+(service?'<span class="benchService">'+service+'</span>':'')+planBenefits(t)+'<span class="planCost">'+status+'</span>','',name,done);
  });
  return '<div class="benchTabs">'+tabs+'</div><div class="plans">'+cards.join('')+'</div>';
@@ -549,7 +556,7 @@ function designTray(){
 }
 function workshopTray(){
  const e=townEditor;
- if(placement)return '<div class="benchTitle">'+structures[placement.t][0]+'<small id="valid"></small></div><div class="benchRow">'+btn('cancel',placement.index>=0?'Cancel move':'Cancel')+btn('rotatePlan','↻ Rotate')+btn('put',placement.index>=0?'Move':'Place'+prices(price(placement.t,0),true),'active')+'</div>';
+ if(placement)return '<div class="benchTitle">'+structures[placement.t][0]+(placement.index<0&&state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,placement.t,1):'')+'<small id="valid"></small></div><div class="benchRow">'+btn('cancel',placement.index>=0?'Cancel move':'Cancel')+btn('rotatePlan','↻ Rotate')+btn('put',placement.index>=0?'Move':'Place'+prices(price(placement.t,0),true),'active')+'</div>';
  if(e.offer){
   const t=e.offer,missing=shortages(price(t,0));
   return '<div class="offer">'+modelTile(t)+'<div><strong>'+structures[t][0]+'</strong>'+planBenefits(t)+prices(price(t,0),true)+'<small>'+ (lockReason(state,t,0)||'Need '+missing)+'</small></div>'+btn('cancel','Back')+'</div>';

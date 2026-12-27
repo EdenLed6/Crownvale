@@ -8,6 +8,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   const ev=s=>p.evaluate(s),tap=async a=>{await p.locator('[data-do="'+a+'"]:visible').last().tap();await followRoad(p,a)};
   const pin=()=>p.locator('#modal .pinned');
   await p.goto(require('url').pathToFileURL(require('path').resolve('Crownvale.html')).href);
+  await require('./classic16.cjs')(p);
   await tap('realm');await tap('inspect:0');
   assert.equal(await p.locator('#modal .pinPlan').count(),1,'Cannot track the next building level');
   await tap('pinSite:0');await tap('goBack');assert.match(await pin().innerText(),/Highkeep/);

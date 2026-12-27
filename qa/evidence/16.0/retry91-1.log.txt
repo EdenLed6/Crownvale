@@ -1,0 +1,16 @@
+
+BEGIN jobs16 2026-12-27T00:52:31.750Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T00:52:40.461Z
+
+BEGIN economy10 2026-12-27T00:52:40.463Z
+PASS catalog relaunch, exact favorites, project, bounded batch, stale and repeated payment, stores, seven-unit placement, supply, capped trade forecast
+
+PASS economy10 2026-12-27T00:52:58.713Z
+
+BEGIN cache26 2026-12-27T00:52:58.714Z
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+
+PASS cache26 2026-12-27T00:52:58.933Z

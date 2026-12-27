@@ -31,6 +31,7 @@ function buildingStats(t,l){
 function outputClock(i){
  const b=state.town[i],qty=ready(b);
  const wait=Math.ceil((300000-Math.max(0,Date.now()-b.at)%300000)/1000);
+ if(state.jobs16&&!state.jobs16.classic&&qty)return icon(yields[b.t])+'Collect '+qty+(qty===cap16(state,b)?' · Full':' · Next '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
  return icon(yields[b.t])+(qty?'Collect '+qty:'Next · '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
 }
 function hallClock(){
@@ -53,6 +54,7 @@ function shortage91(k,delta){
 }
 function management(i,paid=false){
  const b=state.town[i],{t,l}=b,[name,pic]=structures[t],max=l===12;
+ const upgrading=state.jobs16&&jobsHere16(state,b);
  const c={...price(t,l),bars:refineNeeded(b)},lock=lockReason(state,t,l);
  const missing=Object.keys(c).filter(k=>stockCount(k)<c[k]);
  const rail='<div class="lvRail">'+Array.from({length:12},(_,n)=>'<i class="'+(n<l?'lit':'')+'"></i>').join('')+'</div>';
@@ -65,10 +67,10 @@ function management(i,paid=false){
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+3*l:now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+(state.jobs16?cap16(state,b):3*l):now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
   (shared?'<small>Best level counts · '+best+'</small>':'')+stats+roleGain(b)+
- (!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade to '+(l+1),'primary',!!req):'')+
+ (upgrading?cta('jobs16',glyph('helm')+'Upgrading · <time data-clock16="'+upgrading.id+'">'+etaJob16(upgrading)+'</time>'):!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade to '+(l+1)+(state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,t,l+1):''),'primary',!!req):'')+
  (yields[t]?cta('get:'+i,outputClock(i),'batch',!ready(b)):'')+
  '</div>');
  if(paid){
@@ -82,14 +84,15 @@ function management(i,paid=false){
 function upgrades(filter='all'){
  const a=nextStep(state),counts={},sites=state.town.map((b,i)=>{
   const {t,l}=b,[name,pic]=structures[t],lock=lockReason(state,t,l);
-  const rank=l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
-  const marker={ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
+  const active=state.jobs16&&jobsHere16(state,b);
+  const rank=active?'working':l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
+  const marker={working:'helm',ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
   const id=sumCount(state,t)>1?' '+(counts[t]=(counts[t]||0)+1):'';
-  const title=name+id,desc={ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
+  const title=name+id,desc={working:'Upgrading',ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
   const role=b.school?icon(buildingRoles[b.school][0]):l>=4?icon('helm'):'';
   const flow=siteYield14(b);
   const gap=rank==='cost'&&Object.entries({...price(t,l),bars:refineNeeded(b)}).find(([k,n])=>stockCount(k)<n);
-  const reason=rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
+  const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
   const roleName=b.school?buildingRoles[b.school][1]:role?'Free role':'';
   return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every five minutes':'')+', '+desc+(role?', '+roleName:''))};
  });

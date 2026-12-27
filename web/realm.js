@@ -75,8 +75,8 @@ function validDomain(s){
 function recordDeed(s,txt){
  s.domain.log.unshift(txt.slice(0,160));s.domain.log.length=Math.min(40,s.domain.log.length);
 }
-const workforce=s=>sum(s,'house')*2+3*sum(s,'manor')+lvl(s,'keep');
-const freeHands=s=>workforce(s)-s.domain.workers.reduce((a,b)=>a+b,0);
+const workforce=s=>(s.jobs16?.hired||0)+sum(s,'house')*2+3*sum(s,'manor')+lvl(s,'keep');
+const freeHands=s=>workforce(s)-(s.jobs16?.queue?.reduce((n,j)=>n+j.hands,0)||0)-s.domain.workers.reduce((a,b)=>a+b,0);
 function assignHands(s,i,sign){
  const w=s.domain.workers;
  if(s.journey||!lvl(s,'council')||![0,1,2].includes(i)||![1,-1].includes(sign)||sign<0&&!w[i]||sign>0&&(freeHands(s)<=0||w[i]>=30))return false;
@@ -105,6 +105,7 @@ const scholarYield=(s,t)=>s.domain&&['wood','stone','food'].includes(t)?Math.min
 function studyBlock(s,t){
  if(!t)return 'Missing record';
  if(s.domain.known.includes(t.id))return 'Discovered';
+ if(s.jobs16?.queue.some(j=>j.kind==='study'&&j.study===t.id))return 'Research in progress';
  if(!lvl(s,'academy'))return 'Academy required';
  if(!studyLinked(s.domain,t))return studyParents(t).map(i=>studies[i].name).join(' or ')+' first';
  if(lvl(s,'keep')<t.rank)return 'Highkeep '+t.rank;
@@ -116,7 +117,10 @@ function studyBlock(s,t){
 function research(s,id){
  const t=studies[id];
  if(s.journey||!Number.isInteger(id)||studyBlock(s,t)||!pay(s,{gold:t.gold}))return false;
- s.domain.ink-=t.ink;s.domain.known.push(id);
+ s.domain.ink-=t.ink;return finishStudy16(s,id);
+}
+function finishStudy16(s,id){
+ const t=studies[id];s.domain.known.push(id);
  if(s.targetPlan==='r:'+id)delete s.targetPlan;
  recordDeed(s,'Discovered '+t.name);return true;
 }
