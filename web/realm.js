@@ -35,7 +35,7 @@ const colleges=[
  ['Mysticism','gem','academy','Runes|Wards|Sigils|Candle rites|Sun glass|Moon wells|Dreams|Veil stones|Spirit songs|Relics|Ancient script|Whispering|Blood oaths|Heart stones|Seers|Star metal|Soul binding|Storm glass|Echoes|Ascension']
 ];
 const pickStudies=[83,88,93];
-const lockTraining=s=>pickStudies.filter(id=>s.domain?.known.includes(id)).length;
+const lockTraining=s=>Number(s.houses174?.[1]===3)+pickStudies.filter(id=>s.domain?.known.includes(id)).length;
 const studies=colleges.flatMap(([school,pic,site,list],branch)=>list.split('|').map((name,n)=>({
  id:branch*20+n,name,branch,site,n,pic,rank:Math.max(1,Math.ceil((n+1)/2)),ink:1+2*n+Math.floor(n*n/4),
  gold:3+4*n+(n%5===1?1:n%5===2?-1:0)*4*(1+Math.floor(n/5)),
@@ -69,7 +69,7 @@ function validTarget(s){
 }
 function validDomain(s){
  const d=s.domain,nonnegative=n=>Number.isSafeInteger(n)&&n>=0;
- return !!d&&[d.ink,d.ore,d.bars,d.solves].every(nonnegative)&&Array.isArray(d.known)&&new Set(d.known).size===d.known.length&&
+ return !!d&&(typeof validCargo174!=='function'||validCargo174(s.cargo174)&&validHouses174(s.houses174))&&[d.ink,d.ore,d.bars,d.solves].every(nonnegative)&&Array.isArray(d.known)&&new Set(d.known).size===d.known.length&&
  validTarget(s)&&d.known.every(i=>nonnegative(i)&&i<studies.length&&studyLinked(d,studies[i]))&&
  Array.isArray(d.secrets)&&d.secrets.every(n=>nonnegative(n)&&n<12)&&new Set(d.secrets).size===d.secrets.length&&
  Array.isArray(d.log)&&d.log.length<=40&&d.log.every(v=>typeof v==='string'&&v.length<=160)&&
@@ -91,7 +91,7 @@ const posts17=[['farm','food','Bakers',0],['mill','wood','Sawyers',80],['quarry'
 function postSlots17(s,i){return Math.min(3,Math.ceil(lvl(s,posts17[i][0])/2))}
 function postYield17(s,i){
  const n=s.posts17?.[i]||0;
- return n+(n&&s.domain.known.includes(posts17[i][3])?1:0);
+ return n+(n&&i===1&&s.houses174?.[1]===4?2:0)+(n&&s.domain.known.includes(posts17[i][3])?1:0);
 }
 function postWorker17(s,i,delta){
  if(s.journey||s.front16||!Number.isInteger(i)||!posts17[i]||![1,-1].includes(delta))return false;
@@ -152,8 +152,8 @@ function effect(s,kind){
  for(const i of s.domain.known){const q=studies[i];if(q.kind===kind)n+=studyValue(q)}
  return n;
 }
-const civicHealth=s=>effect(s,'health')+3*service161(s,2)+2*Math.max(0,lvl(s,'garden')-7);
-const civicPower=s=>effect(s,'power');
+const civicHealth=s=>(s.houses174?.[0]===3?12:0)+effect(s,'health')+3*service161(s,2)+2*Math.max(0,lvl(s,'garden')-7);
+const civicPower=s=>effect(s,'power')+(s.houses174?.[2]===3?4:0);
 const scholarYield=(s,t)=>s.domain&&['wood','stone','food'].includes(t)?Math.min(8,Math.floor(effect(s,t)/3)+(s.domain.known.some(i=>studies[i].kind===t)?1:0)):0;
 function studyBlock(s,t){
  if(!t)return 'Missing record';

@@ -1,0 +1,24 @@
+
+BEGIN living174 2026-12-27T09:13:16.932Z
+PASS five districts, ten paths, first-use controls, commitments, eligibility, death, reload, regional effects and three layouts
+
+PASS living174 2026-12-27T09:13:21.250Z
+
+BEGIN workforce161 2026-12-27T09:13:21.251Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-27T09:13:24.105Z
+
+BEGIN field151 2026-12-27T09:13:24.107Z
+PASS objective focus, map independence, touch overlap, drag reversal, pinch, three live rescue posts and unpaid bonus
+
+PASS field151 2026-12-27T09:13:28.487Z
+
+BEGIN combat151 2026-12-27T09:13:28.488Z
+OK Direct skills, locked mount and fighting style
+OK Telegraph, stamina, cooldown, counter and stale touches
+OK Brace by touch in a real hunt
+OK Safe rehearsal, interruption and real bind
+OK Both hands, small landscape and portrait layouts with incoming hit
+
+PASS combat151 2026-12-27T09:13:32.409Z

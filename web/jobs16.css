@@ -41,3 +41,20 @@
 .crew17 strong{font-size:14px}
 .paid17{display:flex;gap:5px;justify-content:center;align-items:center;color:#a8f3c7;font-weight:800}
 @media(max-width:355px){.crew17>div{grid-template-columns:minmax(0,1fr) 44px 28px 44px}.crew17>div>:first-child{display:none}}
+
+.work16 .supply174{background:linear-gradient(120deg,#30273a,#172537);border:1px solid #8a724d;border-radius:12px;padding:0 10px}
+.work16 .supply174 summary{padding:11px 0;cursor:pointer;min-height:44px;color:#ffdf9a}
+.work16 .supply174 article{display:grid;gap:5px;border-top:1px solid #645664;padding:9px 0}
+.work16 .supply174 header,.source174,.haul174{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.work16 .supply174 header span,.source174 b{margin-left:auto;color:#ffe0a0}
+.work16 .supply174 button{width:100%;min-height:44px;font-size:14px;white-space:normal}
+.work16 .supply174 button:disabled{opacity:1;color:#dfd4c7;background:#302d33;border-color:#7c6c59}
+.work16 .supply174 small{color:#c5dcda;font-size:13px;text-align:start}
+.source174,.haul174{background:#17282b;border-radius:8px;color:#beefdb;padding:6px 8px;font:800 13px/1.25 Nunito,sans-serif}
+.haul174{justify-content:center}
+
+.work16 .tale174{display:grid;gap:6px;padding:9px;border-radius:8px;background:#223f44;border-left:3px solid #ffcd6b}
+.tale174 strong{color:#ffe6ab}
+.work16 .tale174 button{display:grid;gap:3px;padding-block:7px}
+.work16 .tale174 button small,.notes174 p{margin:0;text-align:center}
+.source174 small{flex-basis:100%;color:#ffe5b1}

@@ -54,7 +54,7 @@ function objective151(j){
   detail=j.cleared?'Return home':target?'Marked on surveyed ground':'Explore beyond the mist';
  }else title=zones[j.id][0];
  const body='<section class="task151"><b>'+escapeVale(title)+'</b><span>'+escapeVale(detail)+'</span>'+adventureChart(j)+'</section>';
- panel('Current objective','quest',trailList161(state,j)+body+cta('close','Resume',''),false);
+ panel('Current objective','quest',trailList161(state,j)+houseTrail174(state,j)+body+cta('close','Resume',''),false);
  bindAdventureChart(j,target||j,direction);
 }
 

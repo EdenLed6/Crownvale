@@ -1,0 +1,17 @@
+Total frames rendered: 108
+Janky frames: 92 (85.19%)
+Janky frames (legacy): 108 (100.00%)
+50th percentile: 73ms
+90th percentile: 121ms
+95th percentile: 129ms
+99th percentile: 150ms
+Number Missed Vsync: 68
+Number Slow UI thread: 54
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 92
+Number Frame deadline missed: 92
+Number Frame deadline missed (legacy): 92
+50th gpu percentile: 6ms
+90th gpu percentile: 12ms
+95th gpu percentile: 16ms
+99th gpu percentile: 22ms

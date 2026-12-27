@@ -1,0 +1,67 @@
+
+BEGIN atlas7 2026-12-27T09:20:46.525Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-27T09:20:51.316Z
+
+BEGIN industry174 2026-12-27T09:20:51.317Z
+PASS 48 sources, 3 supply chains, research, adjacency, caps, save validation, duplicate payment and 3 phone sizes
+
+PASS industry174 2026-12-27T09:20:58.745Z
+
+BEGIN perf174 2026-12-27T09:20:58.746Z
+{"pan":{"tris":56419,"calls":46},"town":56016,"pairs":8,"idle":5027,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T09:21:02.916Z
+
+BEGIN roundtrip10 2026-12-27T09:21:02.917Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-27T09:21:08.331Z
+
+BEGIN routes43 2026-12-27T09:21:08.332Z
+PASS 1,920 simulated frontier choices, all regions and objective types represented [ [ 20, 8 ], [ 20, 8 ], [ 20, 8 ], [ 20, 8 ] ]
+
+PASS routes43 2026-12-27T09:21:11.785Z
+
+BEGIN travel-load29 2026-12-27T09:21:11.786Z
+{
+  high: true,
+  initial: 682,
+  paused: 682,
+  stable: 682,
+  loaded: 457,
+  sustained: 390,
+  detailScale: 0.67,
+  progress: 0.04184615384615386,
+  after: 0.5587692307692308,
+  visible: true,
+  gl: 0
+}
+{
+  high: false,
+  initial: 429,
+  paused: 429,
+  stable: 429,
+  loaded: 319,
+  sustained: 287,
+  detailScale: 0.67,
+  progress: 0.08369230769230772,
+  after: 0.600615384615385,
+  visible: true,
+  gl: 0
+}
+PASS stable, paused and overloaded mounted travel at both graphics settings
+
+PASS travel-load29 2026-12-27T09:21:16.431Z
+
+BEGIN world15-oath 2026-12-27T09:21:16.434Z
+PASS WU20 food refund before walking, save and reload, paid cancellation after walking, regular trip
+
+PASS world15-oath 2026-12-27T09:21:21.660Z
+
+BEGIN world15-trips 2026-12-27T09:21:21.661Z
+PASS three map toolbars, locked detail, danger preview, hunt and normal, trial, low health route, ledger
+
+PASS world15-trips 2026-12-27T09:21:26.471Z

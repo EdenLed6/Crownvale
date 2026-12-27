@@ -172,11 +172,16 @@ function bestiaryPlan(b){
 function bestiaryWind(j,n,code){
  const b=n.beast,[name,kind,r,tell,force]=bestiaryMoves[code],d=dist(j,n);
  delete b.form43;delete b.swipe14;
+ if(typeof steps174!=='undefined')steps174.delete(n);
  n.face=d<.001?n.face:Math.atan2(j.x-n.x,j.z-n.z);
  n.range=r*(b.boss>=0?1.09:1);
  b.code=code;b.aimX=j.x;b.aimZ=j.z;
  n.moveName=name;n.wind=n.windTotal=Math.max(.67,tell+.09-.036*b.tier-(b.phase-1)*.053);
  n.force=Math.round(n.damage*force*(b.phase===3||b.mutation===6&&n.hp<n.max*.5?1.27:1));
+ if(b.boss>=0&&typeof wardStep174==='function'&&wardStep174(j,n)){
+  n.wind=n.windTotal=Math.max(n.wind,1.35);
+  n.moveName=name+' → ✦';
+ }
  b.turn++;n.walk=false;
  if(code==='O')bestiarySignal(j,n);
 }
@@ -227,6 +232,10 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
   // Do not fire a hidden shot from the fog after the hero retreats.
   if(!visible){n.wind=0;n.rest=.58;delete b.form43;delete b.swipe14;if(j.formation7&&b.boss>=0)clearVolley7(j.formation7);return 0}
   if(b.form43!==undefined)n.moveName=onStar43(j,n)?'★ Hold':duels43[b.form43][0]+' → ★';
+  if(typeof wardStep174==='function'&&b.boss>=0&&Object.hasOwn(terrainWards42,b.code)){
+   const point=wardStep174(j,n),name=terrainWards42[b.code][0];
+   if(point)n.moveName=typeof autoGather!=='undefined'&&autoGather?name:dist(j,point)<=stepRadius174?'✦ Hold':name+' → ✦';
+  }
   const impact=n.wind;
   n.wind=Math.max(0,n.wind-dt);
   return n.wind?0:bestiaryImpact(s,n,protectedFor>=impact,guardFor>=impact,impact);
@@ -292,6 +301,7 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
 // with the number of generated maps. All coordinates use the combat footprint.
 const bestiaryWarnings=new Map();
 function bestiaryWarning(n,ring){
+ if(ring.userData.ward174)ring.userData.ward174.visible=false;
  if(n.beast.form43!==undefined)return drawDuel43(n,ring);
  if(ring.userData.star43)ring.userData.star43.visible=false;
  if(n.beast.swipe14)return drawStrike14(n,ring);
@@ -325,6 +335,7 @@ function bestiaryWarning(n,ring){
  }else if(shape==='lane')ring.scale.set(n.range,size,1);
  const progress=n.wind/n.windTotal;
  ring.children[0].scale.setScalar(1+.021*Math.sin(progress*13));
+ if(b.boss>=0&&typeof drawStep174==='function'&&typeof state!=='undefined')drawStep174(state.journey,n,ring);
 }
 function bestiaryModel(n){
  const b=n.beast,[,body]=bestiaryProfile(b),[,skin,shine]=bestiaryRegions[b.region];

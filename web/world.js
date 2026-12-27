@@ -146,7 +146,7 @@ function addBuilding(b,i){
 // Culling whole chunks avoids sending all the valley's foliage to the GPU.
 // Foliage vertices already use world coordinates. The meshes never move.
 const valleyCells=[],viewFrustum=new T.Frustum(),clipMatrix=new T.Matrix4();
-function groveChunks(canopy,name='townTrees',stride=12){
+function groveChunks(canopy,name='townTrees',stride=12,cast=false){
  const cells=new Map(),forest=new T.Group();
  forest.name=name;
  for(const obj of canopy.children){
@@ -155,16 +155,50 @@ function groveChunks(canopy,name='townTrees',stride=12){
   cells.get(id).children.push(obj);
  }
  for(const cell of cells.values()){
-  const part=bake(cell,false);
+  const part=bake(cell,cast);
   part.geometry.computeBoundingBox();
-  forest.add(part);valleyCells.push(part);
+  forest.add(part);
+  // Shadow casters outside the main camera can still cast into view.
+  if(!cast)valleyCells.push(part);
  }
  return forest;
+}
+// The floor's strips are stored in map order. Reuse one index buffer,
+ // copying only runs that intersect the camera. The complete attributes
+ // remain available for picking and bounds checks.
+let floorTiles174=null;
+function indexFloor174(geo){
+ const p=geo.attributes.position,blocks=[],a=new V();
+ const indices=p.count<=65535?new Uint16Array(p.count):new Uint32Array(p.count);
+ const all=indices.slice();
+ for(let start=0;start<p.count;start+=72){
+  const bounds=new T.Box3(),end=Math.min(start+72,p.count);
+  for(let i=start;i<end;i++){
+   bounds.expandByPoint(a.fromBufferAttribute(p,i));
+   all[i]=indices[i]=i;
+  }
+  blocks.push({bounds,vertices:all.subarray(start,end),active:true});
+ }
+ geo.setIndex(new T.BufferAttribute(indices,1).setUsage(T.DynamicDrawUsage));
+ floorTiles174={geo,blocks,indices};
 }
 function cullValley(){
  if(!valleyCells.length)return;
  viewFrustum.setFromProjectionMatrix(clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
  for(const part of valleyCells)part.visible=viewFrustum.intersectsBox(part.geometry.boundingBox);
+ if(floorTiles174){
+  const {geo,blocks,indices}=floorTiles174;
+  let changed=false;
+  for(const b of blocks){
+   const visible=viewFrustum.intersectsBox(b.bounds);
+   if(b.active!==visible){b.active=visible;changed=true}
+  }
+  if(changed){
+   let n=0;
+   for(const b of blocks)if(b.active){indices.set(b.vertices,n);n+=b.vertices.length}
+   geo.setDrawRange(0,n);geo.index.needsUpdate=true;
+  }
+ }
 }
 
 // The editor shows land, water, the reserved crossing and the player's own work.
@@ -231,7 +265,10 @@ function adjustResolution(t){
 }
 function resize(){
  const w=innerWidth,h=innerHeight;
- const ratio=detailScale*Math.min(devicePixelRatio,state.quality?1.75:1.1,Math.sqrt((state.quality?1850000:760000)/(w*h)));
+ // A high-DPI phone can still supersample after throttling. Ease the
+ // remaining surplus down to one pixel per CSS pixel at sustained load.
+ const requested=detailScale*Math.min(devicePixelRatio,state.quality?1.75:1.1,Math.sqrt((state.quality?1850000:760000)/(w*h)));
+ const ratio=slowDevice&&state.quality?Math.min(requested,1+(detailScale-.67)*2.3):requested;
  retireSurface();
  renderer.setDrawingBufferSize(w,h,ratio);
  const size=slowDevice?1024:2048;
@@ -417,7 +454,8 @@ function terrain(){
  const groundMesh=batchMesh(pos,col,false);
  groundMesh.name='valleyFloor';root3.add(groundMesh);
  if(zone<0){
-  const trees=groveChunks(canopy,'townTrees',15),meadow=groveChunks(small,'meadows',13),scenery=bake(deco);
+  indexFloor174(groundMesh.geometry);
+  const trees=groveChunks(canopy,'townTrees',15),meadow=groveChunks(small,'meadows',13),scenery=groveChunks(deco,'banks',15,true);
   root3.add(scenery,meadow,trees);
   root3.traverse(o=>{if(o.isMesh)o.userData.fixed=true});
   waves=bake(foam,false);root3.add(waves);
@@ -658,7 +696,7 @@ function rebuild(){
  clearConstruction();discardVacantModels();
  if(typeof frontView16!=='undefined'){frontView16=null;sites16=null}
  disposeTerrain42(root3);
- cityTrees.clear();cityScenery.length=0;cityEditing=null;walkCity=null;valleyCells.length=0;actors=[];spinners=[];folk=[];waves=null;preview=null;roomTick=null;
+ cityTrees.clear();cityScenery.length=0;cityEditing=null;walkCity=null;valleyCells.length=0;floorTiles174=null;actors=[];spinners=[];folk=[];waves=null;preview=null;roomTick=null;
  zone=state.journey?.id??-1;seed=4123+zone*72;
  const battle=typeof frontRun16==='function'?frontRun16():null;
  if(battle)frontView16=frontSetup16(battle);
@@ -769,10 +807,10 @@ function prepareSurface(){
  const c=surfaceCache;
  c.ready=false;c.stable=0;c.objects.length=0;
  if(state.journey?.wild){retireSurface();return}
- const dense=state.town.length>16;
+ // A building's last child is its static hull. Its flags, sails and smoke stay live.
  for(const root of root3.children){
   if(root.userData.build!=null){
-   if(dense)c.objects.push(root.children.at(-1));
+   c.objects.push(root.children.at(-1));
   }else root.traverse(part=>{if(part.userData.fixed)c.objects.push(part)});
  }
 }

@@ -1,0 +1,92 @@
+BEGIN combat42 2026-12-27T09:06:44.701Z
+page.evaluate: TypeError: Cannot read properties of null (reading 'expanse')
+    at drawStep174 (web/combat42.js:270:47)
+    at bestiaryWarning (web/bestiary.js:334:48)
+    at eval (eval at evaluate (:311:30), <anonymous>:15:92)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at tests\combat42.cjs:15:23 {
+  log: []
+}
+
+FAIL combat42 2026-12-27T09:06:47.131Z
+
+BEGIN field25 2026-12-27T09:06:47.132Z
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+
+PASS field25 2026-12-27T09:06:50.640Z
+
+BEGIN duels43 2026-12-27T09:06:44.706Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2026-12-27T09:06:50.462Z
+
+BEGIN combat91 2026-12-27T09:06:44.709Z
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 92, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 66, evade: 0 }
+  ],
+  death: true
+}
+One-tap Briarwood {
+  start: 108,
+  low: 80,
+  hits: 2,
+  evades: 0,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+PASS automatic and manual incoming damage, optional assistance, manual dodge, fatal blow, one-tap navigation, healing and boss handoff
+
+PASS combat91 2026-12-27T09:06:48.832Z
+
+BEGIN hero27 2026-12-27T09:06:48.834Z
+Combat and vaults { checks: 874, failures: [] }
+
+PASS hero27 2026-12-27T09:06:51.254Z
+
+BEGIN bestiary23 2026-12-27T09:06:44.713Z
+Bestiary {
+  names: 140,
+  bodies: 23,
+  moves: 21,
+  skilled: 80,
+  hold: 15,
+  rolls: 397,
+  seconds: 920
+}
+PASS 100 base encounters, 40 bosses across two tiers, 5000 stats, dormant lords, sight, patrols, telegraphs, delayed shots, rewards and region saves
+PASS 140 WebGL rigs, live warden warning, suspension, restore and touch strike on actual terrain
+
+PASS bestiary23 2026-12-27T09:06:48.151Z
+
+BEGIN edges27 2026-12-27T09:06:48.152Z
+PASS 40 supplemental checks
+
+PASS edges27 2026-12-27T09:06:51.045Z
+
+BEGIN foes14 2026-12-27T09:06:44.716Z
+Regional foes {
+  models: 1000,
+  casts: 4500,
+  openings: 3600,
+  rays: 13500,
+  restores: 20,
+  revisits: 340
+}
+
+PASS foes14 2026-12-27T09:06:49.752Z

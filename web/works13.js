@@ -41,6 +41,10 @@ function routeProjects13(s,key){
   const p=workSpec13(s,f);
   plans.push(p.title+' · Risk '+p.tier+'+');
  }
+ if(key.startsWith('land:')){
+  const deal=districtPact172(s,+key.slice(5));
+  if(deal&&!deal.sealed)plans.push(deal.p.name+' · '+deal.p.task);
+ }
  const watch=watchSelected13(s);
  if(watch&&key==='land:'+watch.region)plans.push(duties13[watch.duty][0]+' · Risk '+watch.tier+'+');
  const team=s.bonds13,person=team?.folk[team.lead];
@@ -79,11 +83,12 @@ function workSpec13(s,i){
 }
 function validWorks13(s){
  const v=s.works13,q=s.journey?.survey13;
- if(v===undefined)return q===undefined;
+ if(v===undefined)return q===undefined&&s.journey?.pact172===undefined;
  const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
  if(!v||!Array.isArray(v.levels)||v.levels.length!==20||!v.levels.every(n=>int(n,3))||
   !int(v.trim,2)||!int(v.proof,1048575)||v.focus!==-1&&!int(v.focus,19))return false;
  if(v.levels.some((n,i)=>(n||v.proof&(1<<i))&&!openAct13(s,i>>2)||n===3&&(v.proof&(1<<i))))return false;
+ if(!validPacts172(s))return false;
  if(v.focus<0)return q===undefined;
  if(!openAct13(s,v.focus>>2)||grade13(s,v.focus)===3)return false;
  if(v.proof&(1<<v.focus))return false;
@@ -118,6 +123,16 @@ function worksAction13(cmd){
  if(s.journey||typeof cmd!=='string')return false;
  const v=s.works13||blankWorks13();
  if(cmd==='open')return worksBoard13(v.focus>=0?v.focus:v.proof?Math.floor(Math.log2(v.proof)):Math.max(0,v.levels.findIndex((n,i)=>!n&&openAct13(s,i>>2))));
+ if(/^pact-[0-9]$/.test(cmd)){
+  const n=+cmd[5],a=n>>1,k=-(n%2+1);
+  if(!countWorks13(s,a)||v.pacts172?.[a]>0)return false;
+  v.pacts172??=[0,0,0,0,0];
+  v.pacts172[a]=v.pacts172[a]===k?0:k;
+  const index=Number(modal.querySelector('.guild13')?.dataset.work);
+  save();worksBoard13(Number.isInteger(index)&&index>>2===a?index:a*4);
+  const box=modal.querySelector('.pact172');box.open=true;box.scrollIntoView({block:'nearest'});
+  return true;
+ }
  const match=/^(pick|take|confirm|build|release|trim)-(\d{1,2})$/.exec(cmd);
  if(!match||!charters13[+match[2]])return false;
  const i=+match[2],p=workSpec13(s,i);
@@ -148,6 +163,8 @@ function worksAction13(cmd){
 // The route uses existing reachable cache cells even if a cache has already been harvested.
 function embarkWorks13(s,j){
  beginWatch13(s,j);
+ const deal=districtPact172(s,j.expanse);
+ if(deal&&!j.under43)j.pact172={i:deal.p.i,hold:0,done:false,used:false};
  const v=s.works13;
  if(!v||v.focus<0||j.under43||j.expanse==null||v.proof&(1<<v.focus))return;
  const p=workSpec13(s,v.focus);
@@ -217,11 +234,11 @@ function tickWorks13(s,j,dt){
 function worksReturn13(s,j,win){
  const v=s.works13;
  if(!v||j.under43||j.expanse==null||j.road||j.hp<=0||j.deep6?.below)return '';
- let line='';
+ let line=pactReturn172(s,j);
  const q=j.survey13;
  if(q&&q.id===v.focus&&surveyed13(j,workSpec13(s,q.id))&&!(v.proof&(1<<q.id))){
   v.proof|=1<<q.id;v.focus=-1;
-  line='<p class="bank14">'+glyph('check')+'Plan secured · '+charters13[q.id][4]+'<small>Kingdom › Great works</small></p>';
+  line+='<p class="bank14">'+glyph('check')+'Plan secured · '+charters13[q.id][4]+'<small>Kingdom › Great works</small></p>';
  }
  if(win&&!j.workPaid13){
   j.workPaid13=true;
@@ -269,7 +286,7 @@ function worksBoard13(i){
   prices(p.price,true)+(proof&&!workReady13(s,p)?'<small>Need '+(lvl(s,p.t)<p.rank?structures[p.t][0]+' '+p.rank:known<p.research?(p.research-known)+' discoveries':'materials marked above')+'</small>':'')+(proof?btn('works13:build-'+i,'Build · +'+50*(p.stage+1)+' XP','cta','Build '+p.title,!workReady13(s,p)):
    cta('works13:'+(busy?'release':'take')+'-'+i,busy?'Tracking · Unpin':v.focus>=0?'Track instead':'Track on expedition',busy?'':'green'));
  const pigment=total?'<div class="tints13">'+['Amber','Jade','Azure'].map((label,k)=>'<button data-do="works13:trim-'+k+'" aria-pressed="'+(v.trim===k)+'">'+label+'</button>').join('')+'</div>':'';
- panel('Great works','build','<div class="guild13" data-work="'+i+'">'+head+watchList13(s)+seals+'<main>'+skyline13(v,a)+'<div><h3>'+p.title+' · '+['I','II','III','✓'][p.stage]+'</h3><small>+'+local+' '+benefits13[a]+(done?'':' · Next +1')+'</small>'+perk+decisions+'</div></main>'+pigment+'</div>',false);
+ panel('Great works','build','<div class="guild13" data-work="'+i+'">'+head+watchList13(s)+seals+pactChoice172(s,a)+'<main>'+skyline13(v,a)+'<div><h3>'+p.title+' · '+['I','II','III','✓'][p.stage]+'</h3><small>+'+local+' '+benefits13[a]+(done?'':' · Next +1')+'</small>'+perk+decisions+'</div></main>'+pigment+'</div>',false);
 }
 const colors13=[0xffad46,0x52e7b3,0x78cdff];
 function skyline13(v,a){
@@ -285,8 +302,9 @@ function skyline13(v,a){
 }
 let workLight13=null;
 function mountWorks13(s){
- workLight13=null;
+ workLight13=null;flag172=null;
  if(!s.works13)return;
+ mountPact172(s);
  const c=colors13[s.works13.trim],brass=0xd89f46;
  if(s.journey){
   if(!s.journey.survey13||s.journey.deep6?.below||s.journey.road)return;
@@ -307,6 +325,12 @@ function mountWorks13(s){
   const b=s.town.find(x=>x.t===t&&x.l===lvl(s,t));
   if(!b)return;
   const part=new T.Group(),h=1.9+.39*stage;
+  const side=s.works13.pacts172?.[i>>2];
+  if(side>0){
+   post(part,brass,1.23,h+.52,1.16,.06,1.15);
+   box3(part,side===1?0x62e8cd:0xe85749,.85,h+.85,1.16,.78,.48,.08);
+   box3(part,brass,.85,h+.85,1.16,.21,.21,.09).rotation.z=Math.PI/4;
+  }
   for(const d of [-1,1]){
    post(part,0x7d5840,d*1.23,h/2,1.16,.09,h);
    post(part,brass,d*1.23,h,1.16,.17,.19);
@@ -326,6 +350,7 @@ function mountWorks13(s){
  if(count){const model=bake(g,false);model.name='Civic works';root3.add(model);cityScenery.push(model)}
 }
 function moveLight13(s,t){
+ if(flag172)wavePact172(s,t);
  if(!workLight13)return;
  const j=s.journey,q=j?.survey13;
  workLight13.visible=false;
@@ -336,4 +361,134 @@ function moveLight13(s,t){
  if(!n||dist(j,n)>fieldVision(j)||!bestiarySight(j,n))return;
  workLight13.visible=true;workLight13.position.set(n.x,0,n.z);
  if(!s.motion6&&!matchMedia('(prefers-reduced-motion: reduce)').matches)workLight13.rotation.y=t*.6;
+}
+
+const mappedPacts172=new WeakMap();
+function mapped172(j,threshold){
+ const memo=mappedPacts172.get(j);
+ // Field surveys only add explored cells. Cache a qualifying map permanently for this trip.
+ if(memo?.percent>=threshold)return true;
+ if(memo&&memo.cell===fieldCell(j.x,j.z)&&memo.until>j.clock)return false;
+ const percent=exploration(j);
+ mappedPacts172.set(j,{percent,cell:fieldCell(j.x,j.z),until:j.clock+.2});
+ return percent>=threshold;
+}
+// A district can honor one household. Negative numbers are revocable promises,
+// positive numbers are the same choices sealed by returning alive.
+const pleas172=[
+ 'One boat remains. Families or the pilots?',
+ 'One pump remains. Miners or the hospice?',
+ 'The seal can pardon the masons or scouts.',
+ 'One bell for the barges or the forgotten dead?',
+ 'Who rules in exile? The envoy or the regent?'
+];
+const pacts172=[
+ [0,'Reed boats','Map 35%','Ferry families mark safe trails.','First track · +14 HP',j=>mapped172(j,35)],
+ [6,'Pilot’s lantern','Reach the survivor','The stranded pilots guide the coast.','First kill · 4s ward',j=>j.found>=2],
+ [7,'The silver lift','Mine two seams','The miners brace the shafts.','First seam · clear two traps',j=>j.found>=2],
+ [5,'The clean well','Cleanse a spring above half HP','Clear water reaches the hospice.','Second spring · +25 HP',(j,s)=>j.found>=1&&j.hp>health(s)/2],
+ [9,'Mason’s mark','Escort the mason home','The masons reopen the west road.','Rescue · 4s haste',j=>j.found===3],
+ [10,'Runaway scouts','Defeat two guards','The pardoned scouts return to duty.','First kill · +20 HP',j=>j.nodes.filter(n=>n.role==='guard'&&n.done).length>=2],
+ [14,'Lantern barges','Open two sluices and map 30%','The barges light the old canal.','Second sluice · 6s ward',j=>j.found>=2&&mapped172(j,30)],
+ [11,'Unmarked graves','Restore all three seals','The missing names return to the register.','First seal · 3s haste',j=>j.found===3],
+ [17,'A white banner','Claim two standards and defeat three foes','The envoy opens a field hospital.','Third standard · +35 HP',j=>j.found>=2&&j.kills>=3],
+ [19,'The last regent','Defeat the lord','The court stands watch in exile.','Last seal · 4s ward and haste',j=>j.cleared]
+].map(([region,name,task,story,gift,ready],i)=>({i,region,name,task,story,gift,ready}));
+function districtPact172(s,region){
+ const choices=s.works13?.pacts172;
+ if(!choices)return null;
+ for(let a=0;a<5;a++){
+  const k=choices[a];
+  if(!k)continue;
+  const p=pacts172[2*a+Math.abs(k)-1];
+  if(p.region===region)return {p,sealed:k>0};
+ }
+ return null;
+}
+function validPacts172(s){
+ const w=s.works13,c=w.pacts172,j=s.journey,q=j?.pact172;
+ if(c!==undefined&&(!Array.isArray(c)||c.length!==5||!pleas172.every((_,a)=>
+  [-2,-1,0,1,2].includes(c[a])&&(!c[a]||countWorks13(s,a)>0))))return false;
+ if(q===undefined)return true;
+ const deal=districtPact172(s,j.expanse);
+ return !!q&&!!deal&&!j.under43&&deal.p.i===q.i&&typeof q.done==='boolean'&&typeof q.used==='boolean'&&
+  !(q.done&&deal.sealed)&&!(q.used&&!deal.sealed)&&Number.isFinite(q.hold)&&q.hold>=0&&q.hold<=1;
+}
+function pactChoice172(s,a){
+ if(!countWorks13(s,a))return '';
+ const k=s.works13.pacts172?.[a]||0,p=k?pacts172[2*a+Math.abs(k)-1]:null;
+ const summary=k>0?'✓ '+p.name:k<0?'◆ '+p.name+' · '+regions23[p.region].name:'Choose a regional pact';
+ const body=k>0?'<p>'+p.story+'</p><small>'+regions23[p.region].name+' · '+p.gift+'</small>':
+  '<p>'+pleas172[a]+'</p>'+[0,1].map(side=>{
+   const o=pacts172[2*a+side],r=regions23[o.region],chosen=p===o;
+   return '<button data-do="works13:pact-'+o.i+'" aria-pressed="'+chosen+'">'+glyph(r.pic)+'<span><b>'+o.name+'</b><small>'+r.name+' · '+o.task+'</small><small>'+o.gift+'</small></span>'+(chosen?'✓':'›')+'</button>';
+  }).join('')+'<small>Frontiers · Stand by the gold flag. Return alive to seal one path forever.</small>';
+ return '<details class="pact172"'+(k<0?' open':'')+'><summary>'+summary+'</summary>'+body+'</details>';
+}
+function pactSite172(j){return j.nodes.find(n=>n.stash&&n.homeCell===j.pact172.i%6)}
+function pactHint172(j,s,full=false){
+ const q=j.pact172;
+ if(!q||j.deep6?.below||j.under43)return '';
+ const p=pacts172[q.i];
+ if(s.works13.pacts172[q.i>>1]>0)return full?(q.used?'✓ ':'')+p.gift:'';
+ if(q.done)return full?'✓ Return alive to seal':'';
+ if(!p.ready(j,s))return full?p.task:'';
+ const n=pactSite172(j);
+ if(!n)return '';
+ if(dist(j,n)<2.7&&bestiarySight(j,n))return 'Gold flag · Stand still 1s';
+ return (full||!j.survey13&&!j.watch13)?'Gold flag · '+heading13(j,n)+' '+Math.ceil(dist(j,n))+' m':'';
+}
+function pactCard172(s,j){
+ if(!j.pact172||j.deep6?.below)return '';
+ const p=pacts172[j.pact172.i];
+ return '<div class="survey13 pactField172">'+glyph(regions23[p.region].pic)+'<span>'+p.name+'<small>'+pactHint172(j,s,true)+'</small></span></div>';
+}
+function tickPact172(s,j,dt){
+ const q=j.pact172;
+ if(!q||q.done||q.used||j.road||j.deep6?.below||j.under43||j.hp<=0)return;
+ const p=pacts172[q.i],k=s.works13?.pacts172?.[q.i>>1];
+ if(s.journey!==j||!p||j.expanse!==p.region||Math.abs(k)!==q.i%2+1)return;
+ if(k>0){
+  if([1,5].includes(q.i)?!j.kills:j.found<[1,0,1,2,2,0,2,1,3,3][q.i])return;
+  const heal=[14,0,0,25,0,20,0,0,35,0][q.i];
+  if(heal)j.hp=Math.min(health(s),j.hp+heal);
+  if(q.i===2)j.hazards.splice(0,2);
+  if([1,6,9].includes(q.i))j.immune=Math.max(j.immune||0,q.i===6?6:4);
+  if([4,7,9].includes(q.i))j.haste=Math.max(j.haste||0,q.i===7?3:4);
+  q.used=true;toast(p.name+' · '+p.gift);save();return;
+ }
+ if(j.walk){q.hold=0;return}
+ const n=pactSite172(j);
+ if(!n||dist(j,n)>=2.7||!bestiarySight(j,n)||!p.ready(j,s)){q.hold=0;return}
+ q.hold=Math.min(1,q.hold+dt);
+ if(q.hold>=1){
+  q.done=true;soundCue('gear');toast('✓ '+p.name+' · Return alive');save();
+ }
+}
+function pactReturn172(s,j){
+ const q=j.pact172;
+ if(!q?.done||j!==s.journey||!validPacts172(s)||s.works13.pacts172[q.i>>1]>=0)return '';
+ const p=pacts172[q.i];
+ s.works13.pacts172[q.i>>1]=q.i%2+1;
+ s.xp+=45;recordDeed(s,p.name+' · '+p.story);
+ return '<p class="bank14">'+glyph('check')+p.name+' · +45 XP<small>'+p.story+' '+regions23[p.region].name+' · '+p.gift+'</small></p>';
+}
+let flag172=null;
+function mountPact172(s){
+ const j=s.journey,q=j?.pact172;
+ if(!q||q.done||j.road||j.deep6?.below||s.works13.pacts172[q.i>>1]>0)return;
+ const g=new T.Group();
+ post(g,0x8b5124,0,1.8,0,.08,3.6);
+ box3(g,0xffda68,.7,3,0,1.4,.8,.16);
+ box3(g,0x914126,.7,3,0,.42,.42,.18).rotation.z=Math.PI/4;
+ flag172=bake(g,false);flag172.visible=false;root3.add(flag172);
+}
+function wavePact172(s,t){
+ const j=s.journey;
+ flag172.visible=false;
+ if(!j?.pact172||j.pact172.done||j.deep6?.below||j.road)return;
+ const n=pactSite172(j);
+ if(!n||dist(j,n)>fieldVision(j)||!bestiarySight(j,n))return;
+ flag172.visible=true;flag172.position.set(n.x+.5,0,n.z);
+ if(!s.motion6&&!matchMedia('(prefers-reduced-motion: reduce)').matches)flag172.rotation.y=.4*Math.sin(t*2);
 }

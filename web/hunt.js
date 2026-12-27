@@ -132,7 +132,7 @@ function evade(j,dir){
 function tonicAmount15(s){
  const j=s.journey;
  const healing=typeof heroTraining==='function'?4*heroTraining(s,4,0)+3*heroStats(s).sets[4]:0;
- const restoreHP=45+5*lvl(s,'abbey')+10*bellRank(s,3)+healing+(typeof bondPower13==='function'?bondPower13(s,1):0);
+ const restoreHP=45+(s.houses174?.[0]===4?10:0)+5*lvl(s,'abbey')+10*bellRank(s,3)+healing+(typeof bondPower13==='function'?bondPower13(s,1):0);
  return Math.min(health(s)-j.hp,j.watch13?.rule===2&&!j.deep6?.below?Math.ceil(restoreHP/2):restoreHP);
 }
 function tonic(s){

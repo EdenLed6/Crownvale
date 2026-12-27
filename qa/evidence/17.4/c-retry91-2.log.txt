@@ -1,0 +1,32 @@
+
+BEGIN atlas4 2026-12-27T09:20:46.509Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 252 controls
+
+PASS atlas4 2026-12-27T09:20:52.987Z
+
+BEGIN map31 2026-12-27T09:20:52.989Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-27T09:21:01.715Z
+
+BEGIN perf28 2026-12-27T09:21:01.716Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 53, 7 ],
+  warm: [ 54, 9 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":47.7,"wild":93.2,"lands":141.8,"dungeon":108.1,"forest":105.9,"town":77,"tile":15.7},"heap":[{"round":2,"usedSize":8694768,"backingStorageSize":21341210,"nodes":777,"jsEventListeners":74},{"round":5,"usedSize":9149096,"backingStorageSize":21341210,"nodes":777,"jsEventListeners":74}],"first":{"geometries":55,"textures":2,"programs":13,"materials":240,"models":5},"last":{"geometries":55,"textures":2,"programs":13,"materials":240,"models":5},"variants":[{"geometries":55,"textures":2,"programs":13,"materials":240,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-27T09:21:08.798Z
+
+BEGIN scene25 2026-12-27T09:21:08.799Z
+Scene ownership []
+
+PASS scene25 2026-12-27T09:21:12.994Z
+
+BEGIN travel22 2026-12-27T09:21:12.998Z
+PASS isolated journal, city positions, real timed walk and ride, restore, risk, retreat, roads, horses, charters and save validation
+
+PASS travel22 2026-12-27T09:21:25.382Z

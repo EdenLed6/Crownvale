@@ -225,6 +225,7 @@ function forecastPlacement10(s,p,peer){
   const oldGold=2*roadNetwork(s),gold=2*roadNetwork({...s,town,trim});
   if(oldGold!==gold)changes.push('Roads · Gold '+oldGold+' → '+gold+' / saga win');
  }
+ if(typeof placement174==='function'){const link=placement174(s,town,next,peer);if(link)changes.push(link)}
  if(!s.wards7?.lots.some(Boolean))return changes.join(' · ');
  const before=wardForecast10(s),after=wardForecast10({...s,town});
  after.forEach((v,i)=>{

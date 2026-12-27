@@ -1,0 +1,4 @@
+left/top 240 layouts for 48 forced geometry reads per marker, max error 0.0156 CSS pixels
+translate 0 layouts for 48 forced geometry reads per marker, max error 0.0000 CSS pixels
+translate 0 layouts for 48 forced geometry reads per marker, max error 0.0000 CSS pixels
+left/top 240 layouts for 48 forced geometry reads per marker, max error 0.0156 CSS pixels

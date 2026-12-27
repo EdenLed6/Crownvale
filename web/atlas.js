@@ -144,7 +144,7 @@ function atlasPreview(key){
  const brief=(bookmarked?lead:'')+goalRows14(state,stakes);
  const bonus=surface&&a.find11?.filter!=='tale'?'<small class="conditional15">'+badge15('pennant')+(state.tales11?.[i]?'Service · '+benefit11(state.tales11[i],i):'Optional · Pennant +30 XP')+'</small>':'';
  const body='<div class="worldHead">'+(a.find11?.reading?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>'+t.name+'</h2>'+'<span class="routeTag">Walk '+t.seconds+'s · '+(land?'Danger '+a.tier:'Road '+t.risk)+'/5</span>'+btn(a.find11?.reading?'exitFind11':'dismissWorld','×','round','Dismiss')+'</div>'+
-  '<div class="atlasScroll91">'+(leadWolf?wolfChoice17(state,true):'')+questList+(leadWolf?'<details class="other17"'+(warning?' open':'')+'><summary>Pack Leader · Dungeon details</summary>':'')+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+packPreview(key)+
+  '<div class="atlasScroll91">'+(leadWolf?wolfChoice17(state,true):'')+questList+(leadWolf?'<details class="other17"'+(warning?' open':'')+'><summary>Pack Leader · Dungeon details</summary>':'')+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+source174(state,key)+packPreview(key)+
   (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+(leadWolf?'</details>':'')+(paired&&!leadWolf?wolfChoice17(state,false):'')+'</div>'+
   '<div class="split'+(paired?' pair17':'')+'">'+buttons+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
  const parent=modal.querySelector('.cvChart');
@@ -197,19 +197,21 @@ function worldAction(op,arg,i,input){
 
 
 // Each baked triangle already has a face normal. Reuse it even on subpixel faces.
+const travelFrustum174=new T.Frustum(),travelClip174=new T.Matrix4();
 const chartMaterial=new T.MeshLambertMaterial({vertexColors:true});
 function atlasChunks(land,royal){
- // The six-pin map fits one batch. Splitting it saves few triangles on the short ride.
- const cells=new Map();
+ // Keep the six-stop chart in one draw. Cull local cells on larger routes.
+ const cells=new Map(),stride=8;
  if(royal)cells.set('royal',land);
- else for(const part of [...land.children]){
-  const key=Math.floor(part.position.x/9)+':'+Math.floor(part.position.z/9);
+ else for(const part of land.children){
+  const key=Math.floor(part.position.x/stride)+':'+Math.floor(part.position.z/stride);
   if(!cells.has(key))cells.set(key,new T.Group());
-  cells.get(key).add(part);
+  cells.get(key).children.push(part);
  }
  return Array.from(cells.values(),cell=>{
   const chunk=bake(cell,false);
   chunk.material=chartMaterial;
+  chunk.geometry.computeBoundingBox();
   chunk.geometry.computeBoundingSphere();
   return chunk;
  });
@@ -581,10 +583,17 @@ function drawAtlas(t){
   pennant.position.set(city.x,0,city.z);
  }
  man.visible=halo.visible=pennant.visible=!!travel;
- for(const chunk of v.chunks)chunk.visible=!!travel;
+
  pennant.rotation.y=.18+.12*Math.sin(t*3);
  Object.assign(c,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});
  c.position.set(x,100*angle,z+100*Math.sqrt(1-angle*angle));c.lookAt(x,0,z);c.updateProjectionMatrix();
+ // The chart is untransformed and has no shadow casters. A sphere around
+ // a long bridge can intersect the view even when the bridge is offscreen.
+ if(travel){
+  c.updateMatrixWorld();
+  travelFrustum174.setFromProjectionMatrix(travelClip174.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
+ }
+ for(const chunk of v.chunks)chunk.visible=!!travel&&travelFrustum174.intersectsBox(chunk.geometry.boundingBox);
  renderer.render(root,c);
 }
 

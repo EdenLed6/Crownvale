@@ -1,0 +1,11 @@
+
+BEGIN front16 2026-12-27T09:13:16.942Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-27T09:13:28.337Z
+
+BEGIN jobs16 2026-12-27T09:13:28.338Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T09:13:32.420Z

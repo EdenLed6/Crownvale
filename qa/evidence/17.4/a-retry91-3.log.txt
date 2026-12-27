@@ -1,0 +1,21 @@
+
+BEGIN perf174 2026-12-27T09:13:16.938Z
+{"pan":{"tris":56419,"calls":46},"town":56016,"pairs":8,"idle":5027,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T09:13:20.227Z
+
+BEGIN atlas161 2026-12-27T09:13:20.228Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T09:13:23.782Z
+
+BEGIN journal161 2026-12-27T09:13:23.783Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-27T09:13:27.505Z
+
+BEGIN world15-trips 2026-12-27T09:13:27.506Z
+PASS three map toolbars, locked detail, danger preview, hunt and normal, trial, low health route, ledger
+
+PASS world15-trips 2026-12-27T09:13:30.991Z

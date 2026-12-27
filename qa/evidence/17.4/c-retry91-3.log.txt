@@ -1,0 +1,40 @@
+
+BEGIN atlas6 2026-12-27T09:20:46.516Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",68],["wild",51],["lands",163],["royal",20],["wild",36],["lands",36],["royal",15],["wild",30],["lands",41]]
+
+PASS atlas6 2026-12-27T09:20:51.085Z
+
+BEGIN combat174 2026-12-27T09:20:51.086Z
+PASS 80 regional warden phases, ten terrain tells and six counter arts
+
+PASS combat174 2026-12-27T09:20:56.918Z
+
+BEGIN opening17 2026-12-27T09:20:56.920Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-27T09:21:01.785Z
+
+BEGIN performance 2026-12-27T09:21:01.785Z
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":28,"p95":42.4,"draw":14,"tris":5027,"w":457,"h":989,"resources":60,"growth":0}
+capital {"p50":27,"p95":42.7,"draw":17,"tris":12676,"w":457,"h":989,"resources":89,"growth":0}
+forest {"p50":34.2,"p95":70.3,"draw":25,"tris":12770,"w":390,"h":844,"resources":63,"growth":0}
+dungeon {"p50":27.5,"p95":34.1,"draw":21,"tris":3202,"w":390,"h":844,"resources":22,"growth":0}
+saver {"p50":27.4,"p95":29.7,"draw":13,"tris":5027,"w":287,"h":622,"resources":56,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":57112,"tris":5027,"cached":true,"light":126,"delta":3.52},"hall":{"base":16315,"tris":3202,"cached":true,"light":44,"delta":8.38},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+
+PASS performance 2026-12-27T09:21:17.598Z
+
+BEGIN world15-sagas 2026-12-27T09:21:17.599Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2026-12-27T09:21:22.103Z
+
+BEGIN world23 2026-12-27T09:21:22.105Z
+PASS continuous travel, hidden doors, tier selection, arrival, survey and persistence
+
+PASS world23 2026-12-27T09:21:36.402Z

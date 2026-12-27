@@ -219,7 +219,7 @@ function crewPanel17(s,open){
   if(!cap)return '';
   const control=(add)=>btn('jobs16:crew'+(add?'Add':'Sub')+'-'+i,add?'+':'−','',(add?'Assign ':'Release ')+name,add?(!freeHands(s)||n>=cap):!n);
   const bonus=s.domain.known.includes(id);
-  return '<div>'+glyph(k)+'<strong>'+name+'<small>'+structures[t][0]+' · +'+(n?postYield17(s,i):1+Number(bonus))+' '+k+(n?'':' if staffed')+'</small></strong>'+control(false)+'<b>'+n+'/'+cap+'</b>'+control(true)+'</div>';
+  return '<div>'+glyph(k)+'<strong>'+name+'<small>'+structures[t][0]+' · +'+(n?postYield17(s,i):1+Number(bonus)+(i===1&&s.houses174?.[1]===4?2:0))+' '+k+(n?'':' if staffed')+'</small></strong>'+control(false)+'<b>'+n+'/'+cap+'</b>'+control(true)+'</div>';
  }).join('');
  return rows?'<details class="crew17"'+(open?' open':'')+'><summary>'+glyph('sword')+' Production · '+staffTotal17(s)+' assigned</summary><small>Paid on wins · Extra slots at Lv 3 and 5</small>'+rows+'</details>':'';
 }
@@ -241,10 +241,10 @@ function workPanel16(confirm=''){
  const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
   '<small>2 sites · 1 study · '+q.length+'/6 orders<br>Quest wins advance active work</small>'+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
- const open=modal.querySelector('.crew17')?.open;
+ const open=modal.querySelector('.crew17')?.open,supplies=modal.querySelector('.supply174')?.open;
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+
-   census161(s,action)+crewPanel17(s,open)+work+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
+   census161(s,action)+crewPanel17(s,open)+supplies174(s,supplies,confirm)+work+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
  modal.firstChild.scrollTop=scroll;
 }
 function jobsAction16(cmd=''){
@@ -254,6 +254,10 @@ function jobsAction16(cmd=''){
  const [op,n]=cmd.split('-'),id=Number(n);
  if(op==='timed'){initJobs16(s);s.jobs16.classic=false}
  if(op==='hire')hire161(s);
+ if(op==='agree'&&modal.querySelector('.supply174 [data-do="jobs16:agree-'+id+'"]')&&chooseHouse174(s,id)){soundCue('gear');toast('Legacy recorded')}
+ if(op==='make'&&process174(s,id)){
+  const r=chains174[id];toast('+'+amount174(s,id)+' '+r.name);soundCue('gear');
+ }
  if(op==='recall')recall161(s);
  if(op==='crewAdd'||op==='crewSub')postWorker17(s,id,op==='crewAdd'?1:-1);
  if(timed16(s)&&w){

@@ -214,8 +214,17 @@ function positionPins(){
    px=clamp(x,edge,innerWidth-edge);
   }
   if(blocked&&!hit)[px,pz]=roomPin(blocked,px,pz,door,n.plate);
+  // Keep the CSS anchor and touch target together without relaying out the town.
+  if(!state.journey&&'translate' in el.style){
+   if(el._px42!==px||el._py42!==pz){
+    if(el._px42===undefined&&pinList.length<=20)el.style.willChange='translate';
+    el._px42=px;el._py42=pz;
+    el.style.translate=px+'px '+pz+'px';
+   }
+  }else{
    if(el._px42!==px){el._px42=px;el.style.left=px+'px'}
    if(el._py42!==pz){el._py42=pz;el.style.top=pz+'px'}
+  }
 
   if(state.journey)el.classList.toggle('pursued15',autoGather?.target===n||autoGather?.engaged15===n);
   if(hit){$('life'+i).style.width=100*n.hp/n.max+'%';el.classList.toggle('warning',!!n.wind&&n.wind<=dodgeWindow)}
@@ -278,6 +287,8 @@ function homecoming(fell=false){
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
  const shifts17=[];
+ const rescue174=houseReturn174(state,j,won);
+ const haul174=won?award174(state,trailKey(j)):'';
  if(won&&staffTotal17(state))posts17.forEach(([,k],i)=>{
   const n=postYield17(state,i);
   if(n){state[k]+=n;shifts17.push(icon(k)+'+'+n)}
@@ -301,7 +312,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+loss+questResult161+endingBenefits(j)+paid17+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
