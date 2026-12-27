@@ -1,0 +1,48 @@
+/* Dark enamel controls, gold for progression, sea green for the chosen route. */
+#hud .headStock{background:linear-gradient(#223847,#101f2d);border:1px solid #e2ba75;border-radius:19px;box-shadow:inset 0 0 0 3px #111f2c,0 3px 6px #1c1e2380}
+#hud .headStock .profile{background:#142c39;border-radius:16px 5px 5px 16px}
+#hud .nav.dock189{background:linear-gradient(#203f4d,#0e1e30);border:1px solid #c59c60;box-shadow:0 3px 8px #12152680,inset 0 0 0 3px #0e1d30;border-radius:22px}
+#hud .nav.dock189>button{border-radius:17px;color:#fff1d4;text-shadow:0 2px #112031}
+#hud .nav.dock189>button.hero i{background:radial-gradient(#e7dc97 0 26%,#259d91 27%,#104447 67%);box-shadow:0 0 0 2px #172633,0 0 0 4px #ffdf90,0 3px 7px #161321}
+#hud .cityServices>button.frame{background:linear-gradient(120deg,#1b3f49,#162838);border:1px solid #c6a577}
+#hud .cityServices>button.frame:first-child{border-radius:18px 6px 6px 18px}
+#hud .cityServices>button.frame:last-child{border-radius:6px 18px 18px 6px}
+#hud .cityServices{gap:3px}
+#hud button.ribbon190{border-radius:15px 6px 15px 6px;box-shadow:0 3px 6px #18223160,inset 4px 0 #ffd786}
+#pins .nameplate151 .portrait190{width:34px;height:34px;pointer-events:auto;cursor:pointer}
+#modal .card.hall14,#modal .card:has(.interior190),#modal .card:has(.sitePanel){background:linear-gradient(141deg,#244352,#111f30 65%);border-color:#cfab6a}
+#modal .card.hall14 .headrow,#modal .card:has(.interior190) .headrow{color:#ffdb95}
+#modal .people209{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;max-width:100%;flex:none;padding:3px 0 6px;justify-content:center}
+#modal .people209 button{flex:0 0 auto;display:flex;gap:3px;background:linear-gradient(140deg,#365969,#163544);border:1px solid #498188;border-radius:100%;min-height:46px;width:46px;padding:3px}
+#modal .people209 svg{width:37px;height:37px;flex:none;pointer-events:none}
+#modal .people209 button:active{background:#166e61}
+#modal .hall14 .sites .site{background:linear-gradient(123deg,#294955,#1b303c);border-radius:13px}
+#modal .hall14 .sites .site.ready{background:#104940;border-color:#66d4b7}
+#modal .cvChart .atlasTabs button.chosen{background:linear-gradient(#1c8276,#125151);box-shadow:inset 0 -3px #f0c47a}
+#modal .cvChart .atlasTools button:not(.questRoute){background:#182c3b}
+#modal .cvChart .cvTerrain.lands15 .cvPin:not([data-rank175],.questArea,.pledged190,.casePin9) .cvRibbon{background:linear-gradient(#293943f5,#192537f5);border-color:#f2d6a0;border-radius:9px;box-shadow:0 2px 3px #2b201a70}
+#modal .cvChart .cvTerrain.lands15 .cvPin.calm15:not([data-rank175]) .cvRibbon{background:linear-gradient(#226456,#123b39);border-color:#98f5ce}
+#modal .cvChart.focus209 .cvTerrain .cvPin:not([data-rank175],.pledged190,.casePin9,.questArea) .cvRibbon{box-shadow:none;border-color:#a8a38e}
+#modal .cvChart .cvPin .flag209{position:absolute;bottom:0;right:0;display:flex;pointer-events:none;filter:drop-shadow(0 1px 2px #131725)}
+#modal .flag209 svg{width:17px;height:20px}
+#modal .cvChart .cvPin[data-border209] .cvRibbon{box-shadow:inset 0 -3px var(--house209)}
+#modal .peace209,#modal .treaty209{border:1px solid #a48956;border-radius:11px;padding:5px 8px;background:#182d39;color:#ffdc9c;margin:5px 0;font-size:13px}
+#modal .treaty209 summary,#modal .peace209{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:800}
+#modal .treaty209 summary:after{content:'+';margin-left:auto;font-size:19px}
+#modal .treaty209[open] summary:after{content:'−'}
+#modal .treaty209 svg,#modal .peace209 svg{width:24px;height:28px;flex:none}
+#modal .treaty209>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-block:6px}
+#modal .treaty209 button{background:#205356;color:#fff6dc;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;padding:7px 1px;border-radius:9px;min-width:0}
+#modal .treaty209 button+button{background:#673a35}
+#modal .treaty209 button span{display:flex;align-items:center;gap:4px}
+#modal .treaty209 small{color:#f0daa7}
+@media(max-height:430px){#modal .people209 button{font-size:12px}#modal .people209 svg{width:31px;height:31px}}
+@media(prefers-reduced-motion:no-preference){body:not(.lessMotion) #modal .people209 button:active{transform:translateY(1px)}}
+
+.outpost209{display:none}
+@media(min-height:655px) and (orientation:portrait){
+ #modal .cvChart .cvTerrain.lands15.overview15 .cvPin:not([data-rank175],.questArea,.pledged190,.casePin9,[data-owner190]) .outpost209{display:block;position:absolute;pointer-events:none;bottom:calc(50% + 5px);width:42px;height:30px;z-index:-1}
+ #modal .cvChart .lands15.overview15 .cvPin:not([data-rank175],.questArea,.pledged190,.casePin9,[data-owner190]) .cvRibbon{transform:translateY(8px);border-radius:6px;padding-block:2px}
+ #modal .cvChart .lands15.overview15 .cvPin:not([data-rank175],.questArea,.pledged190,.casePin9,[data-owner190]) .cvRibbon>small{display:none}
+ #modal .cvChart .lands15.overview15 .cvPin:not([data-rank175],.questArea,.pledged190,.casePin9,[data-owner190]) .cvRibbon>.sigil11{display:none}
+}

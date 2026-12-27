@@ -72,6 +72,7 @@ function worldAtlas(mode='royal',filter='active',focus=''){
  if(filter==='active')stampQuestMap161(state,places,quests);
  if(typeof stampRoads179==='function')stampRoads179(state,places);
  paintMap175(state,places,quests,filter,focus);
+ if(typeof focus209==='function')focus209();
  const field=modal.querySelector('.cvTerrain');
  field.classList.toggle('lands15',mode==='lands');
  function magnify(factor,origin,target=origin){
@@ -104,7 +105,7 @@ function worldAtlas(mode='royal',filter='active',focus=''){
  drawAtlas(last*.001);
 }
 function outdoorAtlas(){worldAtlas('wild')}
-function dismissWorldSheet(){if(dismissFinder11())return;modal.querySelector('.worldSheet')?.remove();atlas23.selection=null}
+function dismissWorldSheet(){if(modal.querySelector('.chart209')){atlasPreview(atlas23.selection);return}if(dismissFinder11())return;modal.querySelector('.worldSheet')?.remove();atlas23.selection=null}
 function atlasPreview(key){
  const a=atlas23,t=routeInfo(key),[kind,n]=key.split(':'),land=kind==='land',wild=kind==='wild',i=Number(n);
  if(a.selection!==key){a.tier=land&&a.find11?.filter==='best'&&typeof suggestedTier13==='function'?suggestedTier13(state,i,t.risk):t.risk;a.under43=false;
@@ -178,6 +179,7 @@ function worldAction(op,arg,i,input){
  if(op==='previewTrial15'){trialPreview15(i);return true}
  const a=atlas23;
  const chart=modal.querySelector('.cvChart');
+ if(chart&&typeof voyageAction209==='function'&&voyageAction209(op,i))return true;
  if(chart&&mapAction175(op,arg))return true;
  if(chart&&['travel','outdoors','expeditions'].includes(op)){
   worldAtlas(({travel:'royal',outdoors:'wild',expeditions:'lands'})[op],a.filter175,a.focus175);return true;

@@ -303,7 +303,7 @@ function gearWardrobe(worn,h,kit){
   worn+'</div><div class="gearBench">'+
   (pieces.length?'<div class="gearNote" role="status">'+tips+'</div><div class="gearTray">'+
    '<button aria-label="Previous gear" type="button">‹</button><div class="gearRack">'+rack+'</div><button aria-label="Next gear" type="button">›</button></div>':'')+
-  '</div></div>';
+  (typeof birdPanel209==='function'?birdPanel209(state):'')+'</div></div>';
 }
 function mountGear(){
  const canvas=$('wearModel');

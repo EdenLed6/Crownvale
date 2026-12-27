@@ -138,10 +138,19 @@ function itinerary190(parent,g,j){
   const row=unrelated.closest('.questList161');
   if(row.children.length===1){row.classList.add('townElse190');body.append(row)}
  }
+ const offer=body.querySelector('button.offer209'),reward=body.querySelector('.pay11');
+ if(offer&&reward){
+  (body.querySelector('.why11')||reward).after(offer);
+  offer.querySelector('small')?.prepend('Side path · ');
+ }
  const extra=body.querySelector(':scope>.cargo14');
  if(extra){
   const fold=document.createElement('details');fold.className='take190';
   fold.innerHTML='<summary>'+icon('bag')+'Supplies on clear</summary>';extra.before(fold);fold.append(extra);
+ }
+ if(j.expanse!=null&&!j.under43&&typeof treaty209==='function'){
+  const target=body.querySelector('.pay11')||body.firstElementChild;
+  target?.insertAdjacentHTML('afterend',treaty209(state,j.expanse));
  }
  const chosen=body.querySelector('.riskLevels');
  if(chosen&&body.querySelector('.danger15'))chosen.setAttribute('aria-label','Danger level and additional ore');

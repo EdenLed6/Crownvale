@@ -212,6 +212,10 @@ function checkSave(s){
  if(s&&typeof validChronicle190==='function'&&!validChronicle190(s))return false;
  if(s&&typeof validCitizens190==='function'&&!validCitizens190(s))return false;
  if(s&&typeof validVale190==='function'&&!validVale190(s))return false;
+ if(s&&typeof validCity209==='function'&&!validCity209(s))return false;
+ if(s&&typeof validVoyages209==='function'&&!validVoyages209(s))return false;
+ if(s&&typeof validArms209==='function'&&!validArms209(s))return false;
+ if(s&&typeof validCrown209==='function'&&!validCrown209(s))return false;
  if(s&&typeof validRecent189==='function'&&!validRecent189(s))return false;
  if(!s||s.jobs16!==undefined&&(typeof validJobs16!=='function'||!validJobs16(s)))return false;
  if(typeof validRealm16==='function'&&!validRealm16(s))return false;

@@ -90,7 +90,7 @@ function citizenPreview190(s,key){
  const blocked=key.startsWith('land:')&&typeof atlas23!=='undefined'&&atlas23.under43;
  const hint=blocked?'No credit · Surface only':place190(key)+' · Win and return';
 
- return citizenGuides190(s).filter(g=>g.areas[0]===key).map(g=>'<div class="hint189'+(blocked?' warn':'')+'">'+icon('heart')+'<div>'+g.title+'<small>'+hint+'</small></div></div>').join('');
+ return (typeof fairPreview209==='function'?fairPreview209(s,key,blocked):'')+citizenGuides190(s).filter(g=>g.areas[0]===key).map(g=>'<div class="hint189'+(blocked?' warn':'')+'">'+icon('heart')+'<div>'+g.title+'<small>'+hint+'</small></div></div>').join('');
 }
 function citizenJournal190(s){
  const rows=(s.citizens190||[]).map((d,i)=>{
@@ -101,7 +101,8 @@ function citizenJournal190(s){
  return rows.length?'<details class="residentLog190"><summary>Neighbors · '+rows.length+'</summary>'+rows.join('')+'</details>':'';
 }
 function citizenReturn190(s,j,won){
- if(!s.citizens190||!j||!won||j.familyPaid190||j.hp<=0||j.road||j.under43||j.deep6?.below||j.saga||j.trial||j.legend)return '';
+ const fair=typeof shipment209==='function'?shipment209(s,j,won):'';
+ if(!s.citizens190||!j||!won||j.familyPaid190||j.hp<=0||j.road||j.under43||j.deep6?.below||j.saga||j.trial||j.legend)return fair;
  const key=trailKey(j),rows=[];
  s.citizens190.forEach((d,i)=>{
   const p=people190[i];
@@ -118,7 +119,7 @@ function citizenReturn190(s,j,won){
   }
  });
  if(rows.length)j.familyPaid190=true;
- return rows.map(r=>'<p>'+r+'</p>').join('');
+ return fair+rows.map(r=>'<p>'+r+'</p>').join('');
 }
 
 function citizenDoor190(s,t){
@@ -144,7 +145,7 @@ function inside190(s,i,q){
  ][i];
  const art='<svg class="back190" viewBox="0 0 288 212" preserveAspectRatio="none" aria-hidden="true">'+
  '<rect width="288" height="212" fill="'+mantle+'"/><path stroke="#291924" stroke-width="8" opacity=".38" d="M0 28h288M0 74h288M0 120h288M0 166h288"/>'+
- '<path d="M94 124V63Q94 32 144 8Q194 32 194 63V124Z" stroke="#432737" stroke-width="9" fill="'+(evening?'#615284':'#7fc9cb')+'"/><circle cx="119" cy="55" r="12" fill="#fff3bd"/><path d="M98 106l33-29 20 19 21-31 18 18v31H98" fill="'+(evening?'#33385c':'#478477')+'"/><path d="M144 15v109M96 68h96" stroke="#563432" stroke-width="7"/>'+goods+
+ '<path d="M94 124V63Q94 32 144 8Q194 32 194 63V124Z" stroke="#432737" stroke-width="9" fill="'+(evening?'#615284':'#7fc9cb')+'"/><circle cx="119" cy="55" r="12" fill="#fff3bd"/><path d="M98 106l33-29 20 19 21-31 18 18v31H98" fill="'+(evening?'#33385c':'#478477')+'"/><path d="M144 15v109M96 68h96" stroke="#563432" stroke-width="7"/>'+goods+(typeof roomLight209==='function'?roomLight209(s,i):'')+
  '<path d="M0 106h78v8H0m204-14h84v8h-84" fill="#43251f"/><path d="M0 98h78v6H0m204-12h84v6h-84" fill="#e2ab61"/>'+
  '<g class="host190"><path d="M100 163q4-50 44-50t44 50" fill="'+p.hue+'" stroke="#432638" stroke-width="5"/><path d="M128 118l16 24 16-24" fill="#ffddad"/>'+
  '<rect x="115" y="65" width="58" height="60" rx="23" fill="'+skin+'" stroke="#442633" stroke-width="3"/><path d="M113 111Q95 50 142 53Q184 52 175 94L156 73Q142 92 119 85v26Z" fill="'+ink+'"/>'+
@@ -165,7 +166,8 @@ function inside190(s,i,q){
 
 function visit190(i,siteIndex,choice=0,gift=false,mistake=false){
  const p=people190[i],d=state.citizens190?.[i]||emptyBond190(),q=task190(state,i);
- const header='<div class="hostName190"><b>'+p.name+' · '+p.trade+'</b><span>'+icon('heart')+bondTitles190[d.vows.length]+'</span></div>';
+ const shift=typeof couple209==='function'?couple209(state,i)||shifts209[i][shift209(state)]:'';
+ const header='<div class="hostName190"><b>'+p.name+' · '+p.trade+(shift?'<small>'+shift+'</small>':'')+'</b><span>'+icon('heart')+bondTitles190[d.vows.length]+'</span></div>';
  const history=d.vows.split('').map((v,n)=>p.stories[n].slice(-2)[+v-1]).join(' / ');
  const reward=gift?'<div class="thanks190" role="status">'+glyph('check')+history.split(' / ').at(-1)+' · +'+(10+d.vows.length*30)+' XP</div>':'';
  let body='';
@@ -194,6 +196,7 @@ function visit190(i,siteIndex,choice=0,gift=false,mistake=false){
  btn('citizen190:back-'+i,'‹ '+structures[p.site][0],'exit190')+'</section>',false);
 }
 function citizenAction190(arg){
+ if(arg?.startsWith('fair-'))return fairAction209(arg);
  if(state.journey||modal.hidden||!/^([a-z]+)-[0-7](-[0-2])?$/.test(arg))return;
  const b=modal.querySelector('[data-do="citizen190:'+arg+'"]');
  if(!b||b.disabled)return;
@@ -215,16 +218,21 @@ function citizenAction190(arg){
 
 // Doorstep arches and family pennants fit inside each reserved footprint.
 // All architectural accents share one baked draw regardless of the number of shops.
-function life190(alleys){
+function life190(alleys,tile){
  const s=state,rank=lvl(s,'keep'),era=rank<4?1:rank<7?2:rank<10?3:4;
  const stone=[0,0x9e6142,0xaca999,0xc6bb9e,0xf6dbab][era],gold=0xffc663;
  const frame=new T.Group(),walkers=[],lanes=new Set();
- for(const [i,p] of people190.entries()){
-  const b=s.town.find(o=>o.t===p.site);
+ const fair=typeof fairLife209==='function'?fairLife209(s,tile):null;
+ const pairs=[...people190.entries()];
+ if(fair)pairs.sort(([a],[b])=>Number(fair.ends.includes(b))-Number(fair.ends.includes(a)));
+ for(const [i,p] of pairs){
+  const side=fair?.ends.indexOf(i)??-1;
+  const b=side>=0?fair.sites[side]:s.town.find(o=>o.t===p.site);
   if(!b)continue;
   const color=parseInt(p.hue.slice(1),16),keep=!i,d=s.citizens190?.[i];
   const door=new T.Group(),z=keep?2.25:1.4;
   door.position.set(b.x,0,b.z);door.rotation.y=(b.turn||0)*Math.PI/2;frame.add(door);
+  if(side>=0)fairStage209(door,z+.04,fair);
   if(keep||era>=2||d?.vows){
    const h=1.1+era*.1;
    for(const side of [-1,1]){
@@ -241,7 +249,7 @@ function life190(alleys){
    }
   }
   if(walkers.length>=(s.quality?6:3))continue;
-  const route=alleys.filter(a=>!lanes.has(a)&&a.every(o=>o.t==='land'||o.t==='road')).sort((a,c)=>dist(b,a.at(-1))-dist(b,c.at(-1)))[0];
+  const route=(side>=0&&fair.route)||alleys.filter(a=>!lanes.has(a)&&a.every(o=>o.t==='land'||o.t==='road')).sort((a,c)=>dist(b,a.at(-1))-dist(b,c.at(-1)))[0];
   if(!route)continue;
   lanes.add(route);
   const actor=new T.Group(),body=new T.Group(),skin=[0xc27f51,0xffbd7c,0x9c6349,0xd89862,0x7e4735,0xe4a778,0xc59169,0xce855b][i];
@@ -264,16 +272,19 @@ function life190(alleys){
   actor.name='Resident190';actor.userData.name=p.name;actor.userData.trade=p.trade;
   actor.scale.setScalar(.89);
   root3.add(actor);cityScenery.push(actor);
-  walkers.push({actor,route,i});
+  if(side>=0)actor.userData.fair209=true;
+  walkers.push({actor,route,i,side});
  }
  if(frame.children.length){
   const gate=bake(frame,false);gate.name='Age190';gate.userData.era=era;
+  if(fair)gate.userData.fair209=fair.feast?'Feast':'Trading';
   root3.add(gate);cityScenery.push(gate);
  }
  const media=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
  return t=>{
-  const time=s.motion6||media?.matches?0:t;
-  for(const {actor,route,i} of walkers){
+  const time=s.motion6||media?.matches?0:t,shift=typeof shift209==='function'?shift209(s):0;
+  for(const {actor,route,i,side} of walkers){
+   if(side>=0&&fair.route){fairDance209(actor,time,side,fair);continue}
    const length=route.length-1,wait=1.66,period=length+wait,phase=(time*(.9+.044*i)+i*.59)%(period*2);
    const back=phase>=period,travel=phase%period,rest=travel>=length;
    const u=back?Math.max(0,length-travel):Math.min(length,travel),k=Math.min(length-1,Math.floor(u));
@@ -284,6 +295,7 @@ function life190(alleys){
    const step=rest?0:Math.sin(9.6*phase)*.57;
    actor.translateX(-.18);
    actor.children[0].rotation.x=rest?.1+.1*Math.sin(4*time):0;
+   if(typeof shiftsPose209==='function')shiftsPose209(actor,time,shift,i,rest,back);
    actor.children[1].rotation.x=step;
    actor.children[2].rotation.x=-step;
   }

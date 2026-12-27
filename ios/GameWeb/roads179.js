@@ -15,7 +15,7 @@ function roadOffer179(s,i,tier){
  const kind=regions179[i],[title,job,place,item,pic]=routes179[kind],wins=s.landmarks179?.[i]||0;
  return (typeof chronicleOffer190==='function'?chronicleOffer190(s,i,tier):'')+'<details class="road179"><summary>'+icon(pic)+'Optional · '+title+(wins?' ✓':'')+'</summary>'+
  '<p>'+job+'</p><p>'+icon(item)+'+'+payout179(kind,tier)+' on return · '+(wins?place+' '+wins+'/3 · Terrain damage -'+wins:place+' · Terrain damage -1')+'</p>'+
- btn('charter179:'+i,icon('map')+'Prepare with '+title,'cta')+'</details>'+(typeof regionCard189==='function'?regionCard189(s,i,tier):'');
+ btn('charter179:'+i,icon('map')+'Prepare with '+title,'cta')+'</details>'+(typeof voyageOffer209==='function'?voyageOffer209(s,i):'')+(typeof regionCard189==='function'?regionCard189(s,i,tier):'');
 }
 function stampRoads179(s,places){
  if(typeof stampChronicle190==='function')stampChronicle190(s,places);

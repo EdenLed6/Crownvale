@@ -1,0 +1,39 @@
+/* Street fairs share one expandable space inside the building card. */
+#modal .station .fair209{margin:6px 0;background:#112735;border:1px solid #ae8657;color:#ffe2a4;border-radius:11px;overflow:hidden;font:800 14px/1.2 Nunito;text-align:center}
+#modal .fair209 summary{display:flex;align-items:center;min-height:47px;gap:10px;padding:5px 12px;cursor:pointer;text-align:left;background:linear-gradient(115deg,#224049,#162937)}
+#modal .fair209 summary::marker{content:""}
+#modal .fair209 summary::-webkit-details-marker{display:none}
+#modal .fair209 summary span{flex:1}
+#modal .fair209 summary em{font:800 20px/1 Nunito}
+#modal .fair209[open] summary em{transform:rotate(180deg)}
+#modal .fair209 i{display:inline-flex;width:22px;height:22px;flex:none}
+#modal .fair209 small{display:block;color:#c4dbd9;font:700 12px/1.24 Nunito;margin:0;text-align:inherit}
+#modal .bids209{padding:6px;display:grid;gap:6px;grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at top,#2a4c54,#142532 65%)}
+#modal .turn209,#modal .map209,#modal .chain209,#modal .bid209 b{display:flex;align-items:center;justify-content:center;gap:6px}
+#modal .turn209{justify-content:space-between;font:900 16px/1.1 Nunito}
+#modal .fair209 .leaf209{width:44px;min-width:44px;min-height:44px;border-radius:50%;padding:0;flex:none;background:#142432;color:#ffda8b;border:1px solid #ce9554;font:800 25px/1 Nunito}
+#modal .map209{color:#ffb890;font-size:13px}
+#modal .map209.linked{color:#8ceac8}
+#modal .twins209{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#modal .twins209 .bid209{position:relative;display:grid;justify-items:center;gap:1px;text-align:center;width:100%;padding:6px 2px;background:linear-gradient(#694432,#382332);border:1px solid #ebb86b;border-radius:10px;color:#fff3ca;font:800 13px/1.15 Nunito}
+#modal .bid209 .portrait190{width:40px;height:40px}
+#modal .bid209 span{align-self:start;font-size:12px;color:#ffe6c6}
+#modal .bid209 b{color:#fff2b9;font-size:15px}
+#modal .bid209.stamp::after{content:"✓";position:absolute;right:6px;top:6px;color:#7bffb8}
+#modal .twins209 .bid209:disabled{opacity:.76;filter:saturate(.32)}
+#modal .twins209 .bid209.chosen{border-color:#86e4cd;background:#154c4a;opacity:1;filter:none}
+#modal .chain209{gap:0}
+#modal .chain209 b{color:#d5dedd;border:1px solid #94a5a1;padding:3px 12px;font-size:12px}
+#modal .chain209 b:first-child{border-radius:16px 0 0 16px}
+#modal .chain209 b:last-child{border-radius:0 16px 16px 0}
+#modal .chain209 b.lit{color:#f9e7b8;background:#297469;border-color:#90c4ac}
+#modal .fair209 button:active:not(:disabled){transform:translateY(1px)}
+#modal .interior190 .hostName190 small{display:block;font:700 12px/1.3 Nunito;text-align:left;color:#a7e7d2;margin-top:2px}
+#modal .station .bids209 strong,#modal .station .bids209 .twins209 strong{font:800 15px/1.18 Nunito;letter-spacing:0;text-transform:none}
+#modal .station .fair209{scroll-margin-top:132px}
+#modal .station .fair209 button:focus-visible{outline:2px solid #98f5dc;outline-offset:1px}
+#modal .worldSheet small.offer209{display:flex;align-items:center;gap:6px;border-bottom:1px solid #cdb57844;color:#ffe09a;font:800 13px/1.3 Nunito;padding:3px 6px}
+#modal .worldSheet small.offer209 i{display:inline-flex;width:20px;height:20px}
+#modal .worldSheet small.offer209 b{margin-left:auto;color:#8ceac8;font:800 13px/1.3 Nunito}
+/* Collapsed fair controls must leave the layout and hit testing together. */
+#modal .fair209:not([open])>.bids209{display:none}

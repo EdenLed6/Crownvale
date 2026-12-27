@@ -110,6 +110,7 @@ function upgrades(filter='all'){
  if(typeof arrangeHall9==='function')arrangeHall9(modal);
  if(typeof worksNav13==='function')worksNav13(state,modal);
  layoutHall14(modal);
+ if(typeof peopleStrip209==='function')peopleStrip209();
 }
 function makePlayClock(){
  let previous,owner;

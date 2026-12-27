@@ -1,0 +1,29 @@
+
+BEGIN voyages209 2026-12-27T22:25:58.619Z
+PASS 20 optional treasures, routes, intermediate saves, payouts, replay protection [
+  20, 17, 19, 20, 28, 19, 23,
+  18, 19, 19, 29, 24, 18, 24,
+  16, 22, 19, 21, 22, 26
+]
+PASS mobile touch, reset, four layouts, reload, recovery and map return
+
+PASS voyages209 2026-12-27T22:26:04.312Z
+
+BEGIN trips17 2026-12-27T22:26:04.313Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-27T22:26:09.520Z
+
+BEGIN chronicle190 2026-12-27T22:26:09.521Z
+PASS combined markers { tested: 400, overlap: 0, dig: 0 }
+PASS {
+  maps: 80,
+  wins: 80,
+  counters: 20,
+  endings: 4,
+  regions: 20,
+  titles: 20,
+  jobs: 8
+} four layouts, cipher controls, reload, influence across 80 regional starts
+
+PASS chronicle190 2026-12-27T22:26:22.708Z

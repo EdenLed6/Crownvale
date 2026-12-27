@@ -76,6 +76,7 @@ function hitEnemy(s,n,dmg){
  }
  if(typeof bossDamage41==='function')dmg=bossDamage41(s,n,dmg);
  n.hp=Math.max(0,n.hp-dmg);n.hit=.16;
+ if(dmg>0&&n.hp>0&&typeof landWing209==='function'){breakOrder209(j,n);landWing209(s,n)}
  if(typeof regaliaImpact13==='function')regaliaImpact13(s,n,dmg);
  if(n.heroType!==undefined)n.alert=true;
  // Phase changes never shorten or widen a warning that is already visible.

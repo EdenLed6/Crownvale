@@ -756,6 +756,7 @@ function rebuild(){
    shadow.material=shadeMat;
    if(n===j){
     obj.add(slash);root3.add(heroRing,shot);
+    if(typeof mountWing209==='function')mountWing209(state,obj);
     shot.visible=false;
    }
    let burst;
@@ -957,6 +958,7 @@ function animateWorld(t){
     if(still)obj.rotation.x=0;
     else if(typeof pose13==='function')pose13(obj,n,heroWeapon(state));
    }
+   if(obj.wing209)flyWing209(obj,n,t);
    if(typeof animateBattle5==='function')animateBattle5(n,obj,t,rise);
    heroRing.position.set(n.x,.106+rise,n.z);
    heroRing.material.color.set(n.guard>0?0xffda54:n.might>0?0xff6541:n.ward>0?0xa491ff:0x8cfff9);

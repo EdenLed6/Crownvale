@@ -1,0 +1,41 @@
+
+BEGIN arms209 2026-12-27T22:25:58.615Z
+PASS mobile charm selection, reloaded spell interrupt, animated familiar and enemy maneuvers {
+  pairs: 675,
+  orders: 480,
+  paid: 240,
+  dodged: 240,
+  autoLoss: 103642,
+  manualLoss: 0,
+  saved: 60,
+  linked: 36
+}
+
+PASS arms209 2026-12-27T22:26:03.766Z
+
+BEGIN atlas4 2026-12-27T22:26:03.768Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 270 controls
+
+PASS atlas4 2026-12-27T22:26:09.642Z
+
+BEGIN combat190 2026-12-27T22:26:09.643Z
+PASS saved counter and touch interrupt {
+  pulses: 120,
+  patterns: 40,
+  rays: 9720,
+  totalAuto: 45472,
+  totalManual: 0
+}
+
+PASS combat190 2026-12-27T22:26:12.834Z
+
+BEGIN jobs16 2026-12-27T22:26:12.835Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T22:26:18.827Z
+
+BEGIN hall14 2026-12-27T22:26:18.828Z
+PASS 5 screen sizes, Kingdom Back, filters, districts, Hartwalk partial return
+
+PASS hall14 2026-12-27T22:26:23.394Z

@@ -2,7 +2,9 @@
 
 An offline, Android-first 3D kingdom RPG. Build a city, take expeditions, solve local mysteries and defend the border towns.
 
-**Android 19.0 playtest** · [Download APK](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-19.0.apk) · [Download ZIP](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-19.0-Android.zip) · [Play guide and QA](qa/Review-19.0.md)
+**Android 20.9 playtest** · [Download APK](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-20.9.apk) · [Download ZIP](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-20.9-Android.zip) · [Play guide and QA](qa/Review-20.9.md)
+
+Try World > Frontiers > Alderfall > Foxglove Ford for a turn-based escape. To start a trade route, open Highkeep > Upgrade > Street fairs. Visit residents directly from Kingdom.
 
 Tap Highkeep and meet a resident. After two chapters or a region clear, try World > Frontiers > Alderfall > The missing names. Watch the field map for a gold excavation mark.
 
@@ -29,7 +31,7 @@ The existing Android app is `games.crownvale.realm`, version code 40. Back up th
 | iOS | [Native source preview and Mac instructions](ios/README.md). The bundled iOS preview is an earlier build. |
 | Account experiments | [Local prototype](accounts12), [design and limitations](docs/Accounts-12.0.md) |
 | Assets | [Original audio](audio-originals), [store materials](store) |
-| QA | [19.0 review](qa/Review-19.0.md), [19.0 test matrix](qa/checks190.csv), [18.10 review](qa/Review-18.10.md), [18.10 test matrix](qa/checks1810.csv), [18.9 review](qa/Review-18.9.md), [18.9 test matrix](qa/checks189.csv), [17.9 review](qa/Review-17.9.md), [17.9 test matrix](qa/checks179.csv), [17.5 review](qa/Review-17.5.md), [17.5 test matrix](qa/checks175.csv), [17.4 review](qa/Review-17.4.md), [17.4 test matrix](qa/checks174.csv), [17.0 review](qa/Review-17.0.md), [17.0 test matrix](qa/checks17.csv), [16.1 review](qa/Review-16.1.md), [16.1 test matrix](qa/checks161.csv), [16.0 review](qa/Review-16.0.md), [16.0 test matrix](qa/checks16.csv), [15.1 review](qa/Review-15.1.md), [15.1 test matrix](qa/checks151.csv), [15.0 review](qa/Review-15.0.md), [test matrix](qa/checks15.csv), [14.0 UX audit](qa/UX-Audit-14/Crownvale-14-UX-Audit.md), [screenshots and logs](qa/evidence), [earlier QA file index](qa/archive/index.csv) |
+| QA | [20.9 review](qa/Review-20.9.md), [20.9 test matrix](qa/checks209.csv), [19.0 review](qa/Review-19.0.md), [19.0 test matrix](qa/checks190.csv), [18.10 review](qa/Review-18.10.md), [18.10 test matrix](qa/checks1810.csv), [18.9 review](qa/Review-18.9.md), [18.9 test matrix](qa/checks189.csv), [17.9 review](qa/Review-17.9.md), [17.9 test matrix](qa/checks179.csv), [17.5 review](qa/Review-17.5.md), [17.5 test matrix](qa/checks175.csv), [17.4 review](qa/Review-17.4.md), [17.4 test matrix](qa/checks174.csv), [17.0 review](qa/Review-17.0.md), [17.0 test matrix](qa/checks17.csv), [16.1 review](qa/Review-16.1.md), [16.1 test matrix](qa/checks161.csv), [16.0 review](qa/Review-16.0.md), [16.0 test matrix](qa/checks16.csv), [15.1 review](qa/Review-15.1.md), [15.1 test matrix](qa/checks151.csv), [15.0 review](qa/Review-15.0.md), [test matrix](qa/checks15.csv), [14.0 UX audit](qa/UX-Audit-14/Crownvale-14-UX-Audit.md), [screenshots and logs](qa/evidence), [earlier QA file index](qa/archive/index.csv) |
 | History | [Original README](docs/Original-README.md), versioned backups in the repository and [large archive downloads](https://github.com/EdenLed6/Crownvale/releases/tag/historical-archives) |
 | Integrity | [Workspace transfer manifest](docs/Workspace-transfer.csv), [archive SHA-256](docs/Archive-checksums.sha256) |
 

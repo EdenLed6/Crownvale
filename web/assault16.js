@@ -204,7 +204,8 @@ const assault16=(()=>{
    if(active(r,'shield')&&targets.length>=Math.min(2,r.enemies.length))counter(r);
    for(const b of targets){
     shot(r,{x:b.x-1.5,z:b.z+.75},b,'ally','volley');
-    hurt(r,b,31+Math.min(r.keep.l,8)*2);
+    // A charging formation resists arrows until the rally intercepts it.
+    hurt(r,b,active(r,'rush')?10:31+Math.min(r.keep.l,8)*2);
    }
    r.volley=r.signal189?9:10;reap(r);return true;
   }
@@ -233,7 +234,7 @@ const assault16=(()=>{
   u.attack=.4;u.cd=u.delay;
   if(u.range>3)shot(r,u,b,ally?'ally':'enemy');
   const bonus=u.t==='sapper'&&b.l?3.5:u.t==='pike'&&b.t==='rider'||u.t==='horse'&&b.t==='archer'?1.8:1;
-  hurt(r,b,Math.round(u.force*bonus*(!ally&&active(r,'rush')?1.55:1)));
+  hurt(r,b,Math.round(u.force*bonus*(!ally&&active(r,'rush')?2.15:1)));
  }
  function walk(g,u,p,stop){
   const d=Math.sqrt(d2(u,p)),ahead=Math.min(u.speed*dt*(g.roads[idx(g,u)]?1.18:1),d-stop);

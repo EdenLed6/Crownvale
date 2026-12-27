@@ -1,0 +1,56 @@
+
+BEGIN city209 2026-12-27T22:33:43.527Z
+PASS Street fairs, distinct shipments, partnerships, touch, reload, four layouts and celebration 72 { actors: 3, celebration: 'Feast' }
+
+PASS city209 2026-12-27T22:33:48.242Z
+
+BEGIN voyages209 2026-12-27T22:33:48.243Z
+PASS 20 optional treasures, routes, intermediate saves, payouts, replay protection [
+  20, 17, 19, 20, 28, 19, 23,
+  18, 19, 19, 29, 24, 18, 24,
+  16, 22, 19, 21, 22, 26
+]
+PASS mobile touch, reset, four layouts, reload, recovery and map return
+
+PASS voyages209 2026-12-27T22:33:53.194Z
+
+BEGIN vale190 2026-12-27T22:33:53.195Z
+PASS 60 reachable excavations, 20 recoveries, death and double payments, four phone layouts, touch and reload
+
+PASS vale190 2026-12-27T22:33:56.961Z
+
+BEGIN citizens190 2026-12-27T22:33:56.961Z
+PASS { branches: 192, checks: 576, places: 25 }
+
+PASS citizens190 2026-12-27T22:34:01.400Z
+
+BEGIN perf174 2026-12-27T22:34:01.401Z
+{"pan":{"tris":56252,"calls":60},"town":56520,"pairs":8,"idle":5747,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T22:34:04.773Z
+
+BEGIN assault16 2026-12-27T22:34:04.773Z
+PASS assault creation, targeting, restore and validation
+PASS 12 prepared victories, 4 enemy roles, tower projectiles. Combat seconds 70, 44, 76, 51, 60, 64, 80, 92, 104, 93, 93, 94 and fresh drill 62
+PASS gate crossing, wall collision, river bridge, worker cost and restoration, empty volley
+
+PASS assault16 2026-12-27T22:34:05.860Z
+
+BEGIN siege14 2026-12-27T22:34:05.861Z
+PASS 12 solvable and losable battles, guarded lanes, raid, resume, stale turn, rewards, layouts and Back [
+  '0101',     '00201',
+  '00011',    '002101',
+  '002202',   '0001021',
+  '2111202',  '1220101',
+  '10202121', '01111100',
+  '01202100', '222112102'
+]
+
+PASS siege14 2026-12-27T22:34:10.942Z
+
+BEGIN town26 2026-12-27T22:34:10.943Z
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+
+PASS town26 2026-12-27T22:34:19.004Z

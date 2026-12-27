@@ -292,7 +292,8 @@ function homecoming(fell=false){
  const lost=fell?lostSupplies(state,j):null,cue=fell?'lament':victoryKind(j);
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
- const local190=(typeof citizenReturn190==='function'?citizenReturn190(state,j,won):'')+
+ const local190=(typeof settleCrown209==='function'?settleCrown209(state,j,fell):'')+
+  (typeof citizenReturn190==='function'?citizenReturn190(state,j,won):'')+
   (typeof returnChronicle190==='function'?returnChronicle190(state,j,fell):'')+
   (typeof returnVale190==='function'?returnVale190(state,j,fell):'');
  const shifts17=[];
@@ -390,6 +391,8 @@ function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
 function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
+ if(!j&&op==='meet209')return meet209(i);
+ if(!j&&op==='treaty209')return sign209(arg);
  if(!j&&op==='front16')return frontAction16(arg);
  if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
  if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
@@ -681,7 +684,7 @@ document.addEventListener('click',e=>{
  if(b?.dataset.do==='act'&&e.detail&&consumedStrike){consumedStrike=false;return}
  if(b?.dataset.do&&!b.disabled){
   const stock=b.dataset.do==='stock'&&e.target.closest('[data-stock]')?.dataset.stock;
-  openPane(b.dataset.do);
+  openPane(e.target.closest('.nameplate151 .portrait190')&&b.dataset.do.startsWith('inspect:')?b.dataset.do.replace('inspect:','meet209:'):b.dataset.do);
   if(stock){
    const entry=Array.from(modal.querySelectorAll('[data-good]')).find(x=>x.dataset.good===stock);
    if(entry){entry.classList.add('focus9');entry.parentElement.prepend(entry)}
@@ -807,7 +810,7 @@ canvas.onpointerdown=e=>{
  stopGather();
  canvas.setPointerCapture(e.pointerId);
  const x=e.clientX,z=e.clientY;
- pointers.set(e.pointerId,{x,z,ox:x,oz:z,control:e.target?.closest('button')});if(pointers.size===1)dragged=false;
+ pointers.set(e.pointerId,{x,z,ox:x,oz:z,resident:!!e.target?.closest('.nameplate151 .portrait190'),control:e.target?.closest('button')});if(pointers.size===1)dragged=false;
  if(state.journey){
   const start=pointers.get(e.pointerId);
   start.j=state.journey;start.room=start.j.room;
@@ -853,7 +856,7 @@ canvas.onpointerup=e=>{
   }
  }
  if(start.control){
-  if(!j&&start.control.isConnected&&start.control.contains(document.elementFromPoint(x,y)))openPane(start.control.dataset.do);
+  if(!j&&start.control.isConnected&&start.control.contains(document.elementFromPoint(x,y)))openPane(start.resident&&start.control.dataset.do?.startsWith('inspect:')?start.control.dataset.do.replace('inspect:','meet209:'):start.control.dataset.do);
   return;
  }
  if(townEditor&&!placement&&!brush)return workshopPick();

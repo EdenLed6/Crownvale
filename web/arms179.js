@@ -120,9 +120,11 @@ function cueArms179(s,n,button){
  }
  const weak=foe?weakArms179(n):null,phase=foe?phaseArms179(n):0;
  const name=weak!=null?heroWeapons[weak][0]:'';
- const combo=foe&&n.beast?.reply190&&!autoArms179();
- const text=combo?(n.beast.pulse190?'Interrupt!':'+25%'):!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
- const hint=combo?(n.beast.pulse190?'Strike now for +25% damage and interrupt the blast.':'Strike now for +25% damage.'):armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
+ const manual=foe&&!autoArms179();
+ const spell=manual&&n.wind&&n.beast&&typeof order209==='function'&&order209(n)===1&&dist(j,n)<=heroReach(s);
+ const combo=manual&&(spell||n.beast?.reply190);
+ const text=combo?(spell||n.beast.pulse190?'Interrupt!':'+25%'):!foe?'':armored?'Parry':autoArms179()?'Auto':held&&j.stamina<15+c.cost?'Low ⚡':held?(typeof pathLabel189==='function'?pathLabel189(s):'Power'):'Hold +45%';
+ const hint=spell?'Strike now to break the spell.':combo?(n.beast.pulse190?'Strike now for +25% damage and interrupt the blast.':'Strike now for +25% damage.'):armored?'Parry to pierce armor.':foe?'Hold Strike for power. '+(name?'Weak to '+name+'. ':'')+(phase?'Phase '+phase+'. ':'')+'Auto uses basic strikes.':'';
  if(button.dataset.edge179!==text)button.dataset.edge179=text;
  if(button.getAttribute('aria-description')!==hint)button.setAttribute('aria-description',hint);
 }

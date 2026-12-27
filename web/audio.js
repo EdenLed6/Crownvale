@@ -183,6 +183,24 @@ const soundtrack=(()=>{
   resolutions10++;
   resultCue=key;chooseScore(key);
  }
+ // Keep telegraphs audible above the score. Do not alter the user's bus levels.
+ function intensity209(j){
+  if(!j||j.road||j.cleared||j.trophy)return 0;
+  const warns=j.nodes?.some(n=>!n.done&&n.wind&&enemy(n)&&(!n.legend||j.tracked)&&(!j.wild||inSight(j,n)));
+  if(warns)return -1;
+  return score==='warden'||score==='skirmish'?1:0;
+ }
+ function dynamics209(j){
+  if(!theme||!scores.includes(score))return;
+  const level=intensity209(j);
+  if(level===theme.level209)return;
+  const g=theme.gain.gain,t=context.currentTime;
+  if(level||theme.level209!==undefined){
+   const now=g.value;g.cancelScheduledValues(t);g.setValueAtTime(now,t);
+   g.setTargetAtTime(level===-1?.24:level===1?.51:.43,t,level===-1?.055:.24);
+  }
+  theme.level209=level;
+ }
  function follow(j,t){
   if(!context||silent()||t<checkAt)return;
   checkAt=t+180;
@@ -193,9 +211,9 @@ const soundtrack=(()=>{
   }
   if(resultCue)return;
   const next=musicFor(j,scene);
-  if(next===score){holdUntil=t+650;return}
+  if(next===score){dynamics209(j);holdUntil=t+650;return}
   if(t<holdUntil&&['warden','skirmish','peril'].includes(score)&&!['warden','skirmish'].includes(next))return;
-  chooseScore(next);
+  chooseScore(next);dynamics209(j);
  }
  async function unlock(retry=false){
   if(silent()||(!localClips&&location.protocol==='file:'))return;
@@ -297,7 +315,7 @@ const soundtrack=(()=>{
  });
  document.addEventListener('change',e=>{if(e.target.dataset.mix){save();play('tap');sceneMix()}});
  return {play,at,foley,foil179,options,sceneMix,unlock,result,follow,pause(){paused=true;sceneMix()},resume(){paused=false;if(context)unlock()},
-  get status(){return {context,master,limiter,buses,buffers,loading,scene,score,weather,airTrack,resolutions10}}};
+  get status(){return {intensity:theme?.level209??0,context,master,limiter,buses,buffers,loading,scene,score,weather,airTrack,resolutions10}}};
 })();
 function tone(hz){soundtrack.play(hz===440?'tap':hz===68?'hurt':hz===94||hz===172?'strike':hz===244?'roll':hz<=300?'step':'cache')}
 function fanfare(){soundtrack.play('victory')}

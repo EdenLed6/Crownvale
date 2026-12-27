@@ -118,6 +118,7 @@ function heroValid(s){
  if(!Array.isArray(h.skills)||h.skills.length>54||heroSkillFree(h)<0||new Set(h.skills).size!==h.skills.length||!h.skills.every(i=>heroInRange(i,0,89)&&heroNodes[i].req.every(k=>h.skills.includes(k))))return false;
  if(!Array.isArray(h.bag)||h.bag.length>150||!h.bag.every(v=>v&&heroInRange(v.id,0,149)&&heroInRange(v.gem,-1,2)&&heroInRange(v.enchant,-1,2))||new Set(h.bag.map(v=>v.id)).size!==h.bag.length)return false;
  if(!h.kits.every(k=>k&&array(k.wear,8)&&k.wear.every((id,slt)=>id===-1||heroInRange(id,0,149)&&heroCatalog[id].slot===slt&&h.bag.some(v=>v.id===id))&&array(k.bar,4)&&k.bar.every(v=>v===-1||heroInRange(v,0,13)&&heroKnows(h,v))&&new Set(k.bar.filter(v=>v>=0)).size===k.bar.filter(v=>v>=0).length))return false;
+ if(typeof validWing209==='function'&&!validWing209(s.journey))return false;
  if(typeof validArms189==='function'&&!validArms189(s))return false;
  const j=s.journey;
  if(j?.shot>0){
@@ -441,6 +442,7 @@ function heroCast(s,index){
 function heroCost(s,id,stats=heroStats(s)){return Math.ceil(heroArts[id][2]*(1-.02*heroTraining(s,3,3)-stats.traits[4]/100)*(id===6&&heroLinked(s,1)?.5:1))}
 function heroAdvance(s,dt){
  const j=s.journey;
+ if(j.wing209&&(j.wing209-=dt)<=0)delete j.wing209;
  if(j.stamina!=null){
   const stats=heroStats(s);
   j.stamina=Math.min(stats.stamina,j.stamina+stats.regen*dt);
@@ -647,6 +649,7 @@ function heroInspect(id){
   (v?.gem>=0?'<small>'+heroGems[v.gem]+' · '+heroGemEffects[v.gem]+'</small>':'')+
   (v?.enchant>=0?'<small>'+heroEnchants[v.enchant]+' · '+heroEnchantEffects[v.enchant]+'</small>':'')+'</span></div>'+
   (s.master7&&typeof masterEffect7==='function'&&masterEffect7(s,p)?'<div class="wardLine7">♛ '+masterEffect7(s,p)+'</div>':'')+(active?'<div class="hrCompared">Worn · Kit '+(h.active+1)+' · '+p.name+'</div><div class="hrCompare">'+[['sword','Power',power(s)],['heart','Life',health(s)],['energy','Stamina',heroStats(s).stamina]].map(([i,l,n])=>'<span>'+(i==='energy'?energy15:icon(i))+'<small>'+l+'</small><b>'+n+'</b></span>').join('')+'</div>':(forge&&v?'<div class="hrCompared">In bag · If worn</div>':'')+heroCompare(p,false,!!v))+(typeof favor9==='function'?'<div class="itemStar9">'+favor9({id:'g'+id,name:p.name})+'<b>Favorite</b> · Show first</div>':'');
+ if(typeof birdPanel209==='function')body+=birdPanel209(s,p);
  if(typeof explain189==='function')body+=explain189(p,s,!forge&&!!v);
  if(typeof regaliaBadge13==='function')body+=regaliaBadge13(s,p);
  if(v&&!forge){

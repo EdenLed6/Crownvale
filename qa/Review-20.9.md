@@ -1,0 +1,42 @@
+# Crownvale 20.9 | Streets and frontiers
+
+Android offline playtest, version code 44. [APK](../Crownvale-20.9.apk) · [ZIP](../Crownvale-20.9-Android.zip) · [SHA-256](checksums209.txt) · [Test matrix](checks209.csv)
+
+## What to play
+
+1. Open [Kingdom](evidence/20.9/finalKingdom.png) and tap a portrait to enter the resident's room. Tap a building row to manage the building. Inspect [Highkeep](evidence/20.9/finalHall.png) and expand Street fairs. Choose a household, then win at three different eligible locations. Look for Trade on the destination card. Play the other bid to establish a partnership. [Trade and active shifts](city209.md)
+2. Open [World > Frontiers](evidence/20.9/finalFrontiers.png), tap Alderfall and select **Foxglove Ford**. This optional tactical side path has its own goal, turn budget and payout. Prepare trip still takes the hero into the regular 3D expedition. Clearing the side path alone does not defeat a regional boss or deliver a trade shipment. [Rules and other destinations](voyages209.md)
+3. Win a surface frontier expedition and return alive. Revisit the province to [rebuild the village](evidence/20.9/charter.png). Four gold secures a permanent ally. River League pays food and Sun Guard pays stone on subsequent wins there. Adjacent allies improve income and the XP from signing. Houses contest unbuilt roads, leaving rebuilt villages safe. [State and payouts](../web/crown209.js#L7-L60) · [Map](../web/crown209.js#L64-L121)
+4. Equip a weapon in Hero and inspect the [bird](evidence/20.9/arms-owl.png). A charm can change the companion. On a risk 3 to 5 frontier, isolate enemies to deny support and look for a warden's [interrupt opportunity](evidence/20.9/arms-interrupted.png). [Combat guide](arms209.md)
+
+## What changed across the ten work areas
+
+| Version | Shipped in the combined build | Limits |
+| --- | --- | --- |
+| 20.0 | Portrait shortcuts, map silhouettes, a dedicated Side path action and clearer distinction between trade and travel | Existing management screens remain. Compact portrait overview puts time and risk in the destination preview. |
+| 20.1 | Four active play shifts, neighborhood conflicts, celebrations and permanent partnerships | Named residents still use shared routines and illustrated interiors. |
+| 20.2 | Twelve disputes with 24 bids. A third nearby workshop and relationship status change payout. | Proximity determines supply, while walking needs a free route. |
+| 20.3 | Twenty optional missions with nine objective types including escort, escape, tracking and stealth | Turn-based paths share movement and patrol rules. |
+| 20.4 | Six illustrated settings covering settlements, mines, canals, abbeys, woods and mountain snow | Single connected charts. Free-roaming 3D interior exploration remains open. |
+| 20.5 | Retreat and reinforcement, four boss orders and revised Expert rushes | One supporting enemy moves from the existing field. |
+| 20.6 | Two rival houses, pressure across neighboring roads, permanent treaties and rebuilt village income | Political state and bonuses are local to the frontier. Independent kingdom economies, wars and 3D village reconstruction remain open. |
+| 20.7 | Three animated birds, six weapon families, charm overrides and kit synergy | They supplement existing companions. New human companion storylines remain open. |
+| 20.8 | [Adaptive mix](../web/audio.js#L187-L218) brings warnings forward and restores combat music. The town keeps Ferry, Festival and work sounds without speech. | The new instrumental could not be saved. No additional recording ships. |
+| 20.9 | Android upgrade, manual controls, save/reload, performance fixtures, advanced defense checks, iOS source refresh | Physical-device acceptance and store distribution remain open. |
+
+## QA and corrections
+
+- Android API 36 emulator, software graphics, offline. On 19.0 [hire the sixth worker](evidence/20.9/oldHired.png) and [find the quilt](evidence/20.9/oldClue.png). Install candidate B with `adb install -r`. Confirm [six idle workers and four gold](evidence/20.9/androidTown.png), [the quilt](evidence/20.9/androidClue.png) and [Iva's room](evidence/20.9/androidIva.png).
+- Play [two turns](evidence/20.9/androidTrack.png), install C over B and [resume](evidence/20.9/finalResume.png). I took the chest and [ran out of turns](evidence/20.9/finalShort.png) one step from the keep. No reward. On a shorter route I waited out the guard, carried the chest home and [earned 45 XP and one starsteel](evidence/20.9/finalWin.png) with two turns left. [Back to the destination](evidence/20.9/finalBack.png) showed a check mark. After force stop and [cold launch](evidence/20.9/finalTown.png), level 2 and starsteel persisted. I then [accepted a bid](evidence/20.9/finalBid.png). [Installed digests and crash buffer](evidence/20.9/installed.txt).
+- Packaged checks used `node tools/check91.cjs` on extracted assets. [Pilot](evidence/20.9/a.csv) 19/19. [Full suite](evidence/20.9/b.csv) 262/265. The hall21 and kingdom9 checks caught 50 words in the new kingdom screen. Removing the extra labels preserved named assistive descriptions. The menus25 sweep found offscreen residents and intercepted trade controls. Portraits now wrap and closed bids leave the layout. A separate integration test caught the trade preview taking the tactical route's label. The two controls now have distinct selectors.
+- [Corrections](evidence/20.9/c.csv) reran 29 checks on the final APK, including all three failures and a mobile campaign in Classic mode. The [combined result](checks209.csv) uses the latest run of each test. [Timed construction](evidence/20.9/timed.txt) was exercised separately. Run `node tools/audit209.cjs` to verify records and hashes.
+- [36 max-level Expert fixtures before](evidence/20.9/siege-before.txt) and [after](evidence/20.9/final-siege.txt) cover six wavesets and two constructed layouts. Before changes, volley and repair won 12/12. The [charge rule](../web/assault16.js#L203-L210) and [unanswered attack](../web/assault16.js#L230-L238) now favor rallying during a rush. Idle lost 12/12, volley and repair won 6/12 and counterplay won 12/12. [48 earlier siege replays](evidence/20.9/defense.txt). Measure human timing before further tuning.
+- [Route placement](evidence/20.9/route-matrix.txt), [landmarks](evidence/20.9/landmarks.txt), [touch walk](evidence/20.9/walk.txt), [worker assignments](evidence/20.9/fieldwork.txt), [track rotation](evidence/20.9/listen.txt), [audio meter](evidence/20.9/meter.txt). Browser audio only. The emulator ran without audio.
+- [Packaging](evidence/20.9/package.txt) checked 244 assets and the standalone HTML. The 19.0 and 20.9 certificates matched. The ZIP contains the same test-signed APK. The bundle is unsigned.
+
+## Remaining acceptance work
+
+- **200 distinct hours are unverified.** The [three linked campaigns](evidence/20.9/linked.txt) and [recommendation fixtures](evidence/20.9/diversity.txt) check persistence and selection. Repeated trade wins, map variants and loadout combinations do not constitute separate hours. Classic mode can complete the royal arc quickly through scripted input. The main risk remains repeated trips between story decisions.
+- Record voluntary changes of route, team, settlement or allegiance at 1, 10, 25, 50, 100 and 200 active hours. Separate new decisions from repeated travel, grinding, automated actions, waiting and time in menus. Check if players can identify which goal will advance before leaving town. No first-time participant study or 200-hour player diary has been collected in this cycle.
+- On physical phones measure misses, frame pacing, memory, heat, battery and interruptions over 15 minutes in a crowded city, 10 riding, 15 fighting and 10 defending. Observe whether the portrait strip, trade bids, side paths, boss counters and return controls are understood without instructions.
+- [Local account tests](evidence/20.9/accounts.txt) and [restore drill](evidence/20.9/roundtrip.txt) passed. The [account prototype](../docs/Accounts-12.0.md) remains offline. Hosted authentication and recovery require a production service and operator. [Rights and privacy review](../docs/Rights-12.0.md), production signing, Play Console and store submission remain open. [iOS assets](evidence/20.9/ios.txt) and [Swift syntax and project checks](evidence/20.9/apple.txt) passed. Xcode build, signing and Apple device validation remain open. Monetization remains deferred.

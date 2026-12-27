@@ -1,0 +1,45 @@
+
+BEGIN crown209 2026-12-27T22:33:43.524Z
+PASS 20 rebuilt towns, rejected duplicate and corrupt state, 4 layouts, resident and diplomacy touch, saved treaty
+
+PASS crown209 2026-12-27T22:33:48.411Z
+
+BEGIN arms209 2026-12-27T22:33:48.413Z
+PASS mobile charm selection, reloaded spell interrupt, animated familiar and enemy maneuvers {
+  pairs: 675,
+  orders: 480,
+  paid: 240,
+  dodged: 240,
+  autoLoss: 103642,
+  manualLoss: 0,
+  saved: 60,
+  linked: 36
+}
+
+PASS arms209 2026-12-27T22:33:52.930Z
+
+BEGIN trips17 2026-12-27T22:33:52.932Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-27T22:33:57.195Z
+
+BEGIN sound189 2026-12-27T22:33:57.196Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-27T22:34:00.014Z
+
+BEGIN journal161 2026-12-27T22:34:00.015Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-27T22:34:04.385Z
+
+BEGIN hall14 2026-12-27T22:34:04.385Z
+PASS 5 screen sizes, Kingdom Back, filters, districts, Hartwalk partial return
+
+PASS hall14 2026-12-27T22:34:09.238Z
+
+BEGIN stations23 2026-12-27T22:34:09.239Z
+PASS station ownership, missing building refusals, 9 local services, recipes, persistence, 4 phone sizes, v2.2 import and 5 recovered stations
+
+PASS stations23 2026-12-27T22:34:18.838Z

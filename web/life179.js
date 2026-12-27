@@ -47,7 +47,7 @@ function yardScenes179(tile,alleys){
    shows.push({actor,moving,post,role,animal,level:b.l,base});break;
   }
  }
- const updatePeople=typeof life190==='function'?life190(alleys):null;
+ const updatePeople=typeof life190==='function'?life190(alleys,tile):null;
  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
  return t=>{
   updatePeople?.(t);

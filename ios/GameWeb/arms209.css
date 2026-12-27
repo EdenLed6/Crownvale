@@ -1,0 +1,14 @@
+#modal .wing209 summary{scroll-margin-block-start:75px}
+#modal details.wing209{margin:6px 0 0;border:1px solid #716043;border-radius:11px;background:linear-gradient(116deg,#274047,#182335 75%);padding:0;min-width:0}
+#modal .wing209 summary{font:800 14px/1.15 Nunito;display:flex;list-style:none;align-items:center;gap:7px;min-height:50px;padding:4px 8px;color:var(--plume);cursor:pointer}
+#modal .wing209 summary::-webkit-details-marker{display:none}
+#modal .wing209 summary::after{content:'+';font-size:18px;color:#ffe1af}
+#modal .wing209[open] summary::after{content:'−'}
+#modal .wing209 summary span{flex:1;min-width:0;text-align:left}
+#modal .wing209 summary svg{width:38px;height:38px;flex-shrink:0}
+#modal .wing209 summary strong{font-size:13px}
+#modal .wing209 small{font:700 12px/1.2 Nunito;display:block;color:#e2efec;margin-top:2px}
+#modal .wing209>div{border-top:1px solid #f9d09944;padding:7px 10px 10px;text-align:left;color:#ffe0a4;font-size:13px}
+@media(max-height:450px){#modal .wing209 summary{gap:4px;padding:3px 5px}#modal .wing209 summary svg{width:30px;height:30px}}
+.pop.wingCue209{display:flex;align-items:center;gap:3px;background:#162739e8;color:#fff2c4;border:1px solid #e7c175;border-radius:22px;padding:2px 6px 2px 2px;font:800 13px Nunito;pointer-events:none}
+.pop.wingCue209 svg{width:24px;height:24px}

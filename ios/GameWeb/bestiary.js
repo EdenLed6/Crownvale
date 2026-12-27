@@ -96,7 +96,7 @@ function bestiaryValid(n){
  const b=n.beast;
  let base;
  try{base=bestiaryFoe(b.region,b.variant,b.tier,b.homeX,b.homeZ,b.boss)}catch(e){if(e instanceof RangeError)return false;throw e}
- return (typeof validPulse190!=='function'||validPulse190(n))&&['heroName','t','max','damage','elite','deadXP'].every(k=>base[k]===n[k])&&b.mutation===base.beast.mutation&&
+ return (typeof validPack209!=='function'||validPack209(b))&&(typeof validPulse190!=='function'||validPulse190(n))&&['heroName','t','max','damage','elite','deadXP'].every(k=>base[k]===n[k])&&b.mutation===base.beast.mutation&&
   [n.x,n.z,b.homeX,b.homeZ].every(k=>Number.isFinite(k)&&Math.abs(k)<36)&&
   [n.swing,n.open,n.hit,n.slow].every(k=>k===undefined||Number.isFinite(k)&&k>=0&&k<=8)&&
   (b.lunge===undefined||Number.isFinite(b.lunge)&&b.lunge>=0&&b.lunge<=.29&&Number.isFinite(b.toX+b.toZ)&&Math.abs(b.toX)<=44&&Math.abs(b.toZ)<=44)&&
@@ -219,6 +219,7 @@ function bestiaryImpact(s,n,immune,guard,impact=0){
  }
  const rapid=b.mutation===5&&b.turn%3===1||b.mutation===3&&b.turn%3===2;
  n.rest=(rapid?.24:.95)+.13*(5-b.tier)-(phase-1)*.14+(guard?.5:0);
+ if(typeof settleOrder209==='function')settleOrder209(s,n,hit,contact,guard);
  if(j.formation7)settleVolley7(j,n,hit);
  if(!contact&&['M','G','Q','C'].includes(b.code))n.open=Math.max(n.open||0,n.rest);
  if(typeof pulseNext190==='function'){
@@ -286,7 +287,9 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
  const ready=d<reach*(b.boss>=0?1.04:.94);
  const other=j.nodes.some(m=>m!==n&&m.beast&&!m.done&&m.wind>.04&&m.windTotal-m.wind<.62);
  if(visible&&b.tier>=4&&b.boss<0&&typeof screenLord190==='function'&&screenLord190(j,n,d,sn,cs,drift,speed))return 0;
+ if(typeof relay209==='function'&&relay209(j,n,dt,visible,drift,speed))return 0;
  if(visible&&!n.rest&&!other&&j.formation7&&warbandWind7(j,n,d))return 0;
+ if(visible&&!n.rest&&!other&&typeof openOrder209==='function'&&openOrder209(j,n,d))return 0;
  if(visible&&ready&&!n.rest&&!other){
   const form=typeof duelChoice43==='function'?duelChoice43(b):-1;
   if(form>=0&&armDuel43(j,n,form))return 0;
