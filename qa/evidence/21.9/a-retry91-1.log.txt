@@ -1,0 +1,54 @@
+
+BEGIN guild219 2026-12-27T23:14:38.808Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2026-12-27T23:14:44.486Z
+
+BEGIN trips17 2026-12-27T23:14:44.487Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-27T23:14:49.299Z
+
+BEGIN menus25 2026-12-27T23:14:49.299Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'omen219')
+    at omenHUD219 (file:///web/legend219.js:194:100)
+    at heroVitals (file:///web/hero.js:812:36)
+    at fieldHUD (file:///web/game.js:658:2)
+    at screen (file:///web/game.js:133:143)
+    at refresh (file:///web/game.js:247:32)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:62)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (tests\menus25.cjs:7:39)
+    at tests\menus25.cjs:45:9 {
+  log: []
+}
+
+Node.js v24.24.0
+
+FAIL menus25 2026-12-27T23:14:53.580Z
+
+BEGIN city209 2026-12-27T23:14:53.581Z
+PASS Street fairs, distinct shipments, partnerships, touch, reload, four layouts and celebration 72 { actors: 3, celebration: 'Feast' }
+
+PASS city209 2026-12-27T23:14:58.886Z
+
+BEGIN perf174 2026-12-27T23:14:58.888Z
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'omen219')
+    at omenHUD219 (file:///web/legend219.js:194:100)
+    at heroVitals (file:///web/hero.js:812:36)
+    at fieldHUD (file:///web/game.js:658:2)
+    at screen (file:///web/game.js:133:143)
+    at eval (eval at evaluate (:311:30), <anonymous>:50:90)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at tests\perf174.cjs:29:19 {
+  log: []
+}
+
+FAIL perf174 2026-12-27T23:15:02.209Z

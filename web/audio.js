@@ -45,7 +45,7 @@ const soundtrack=(()=>{
  async function read(k){
   const data=localClips?Uint8Array.from(atob(localClips[k]),x=>x.charCodeAt(0)).buffer:await fetch(k+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+k);return r.arrayBuffer()});
   const decoded=await context.decodeAudioData(data);
-  buffers[k]=scores.includes(k)?musicLoop(decoded):decoded;
+  buffers[k]=(k==='saltwind'||scores.includes(k))?musicLoop(decoded):decoded;
  }
  // Arrange only the approved Foley recordings. No market voices on the town bus.
  function courtyard189(){
@@ -135,8 +135,20 @@ const soundtrack=(()=>{
   if(j?.road)resultCue='';
   chooseScore(resultCue||musicFor(j,zone));
  }
+ // Decode this regional loop only after the player reaches the court or Lantern Road.
+ let district219=false,tune219=null;
+ function districtMix219(){
+  const active=!!document.querySelector('#modal:not([hidden]) .court219,#modal:not([hidden]) .places219');
+  if(district219===active)return;
+  district219=active;
+  if(context&&!silent())sceneMix();
+ }
  function musicFor(j,zone){
   if(!j){
+   if(district219){
+    if(buffers.saltwind)return 'saltwind';
+    if(!tune219)tune219=read('saltwind').then(()=>{if(district219)sceneMix()},error=>{console.error(error);tune219=null});
+   }
    const preferred=state.paths8?.active>=0&&state.paths8.points[state.paths8.active]>=6?'festival':'ferry';
    return townTune&&buffers[townTune]?townTune:buffers[preferred]?preferred:buffers.ferry?'ferry':'festival';
   }
@@ -160,7 +172,7 @@ const soundtrack=(()=>{
   if(!buffers[key]||!mix.Music)key='';
   if(theme){fadeOut(theme);theme=null}
   score=key;if(!key)return;
-  const loop=scores.includes(key),result=finales.includes(key);
+  const loop=key==='saltwind'||scores.includes(key),result=finales.includes(key);
   const track=layer(key,'Music',0,buffers[key].duration,result?.79:loop?.43:.56,loop,result?.06:.45);
   theme=track;
 
@@ -314,7 +326,7 @@ const soundtrack=(()=>{
   state.mix={...mix,[k]:+e.target.value};e.target.nextElementSibling.value=e.target.value;levels();
  });
  document.addEventListener('change',e=>{if(e.target.dataset.mix){save();play('tap');sceneMix()}});
- return {play,at,foley,foil179,options,sceneMix,unlock,result,follow,pause(){paused=true;sceneMix()},resume(){paused=false;if(context)unlock()},
+ return {districtMix219,play,at,foley,foil179,options,sceneMix,unlock,result,follow,pause(){paused=true;sceneMix()},resume(){paused=false;if(context)unlock()},
   get status(){return {intensity:theme?.level209??0,context,master,limiter,buses,buffers,loading,scene,score,weather,airTrack,resolutions10}}};
 })();
 function tone(hz){soundtrack.play(hz===440?'tap':hz===68?'hurt':hz===94||hz===172?'strike':hz===244?'roll':hz<=300?'step':'cache')}

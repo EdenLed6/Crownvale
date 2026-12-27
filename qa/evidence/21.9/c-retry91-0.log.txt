@@ -1,0 +1,40 @@
+
+BEGIN city151 2026-12-27T23:23:47.862Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-27T23:23:53.514Z
+
+BEGIN atlas179 2026-12-27T23:23:53.515Z
+PASS permanent Realm, direct tracking and retention, stale inputs, minimum risk and reversible preview
+
+PASS atlas179 2026-12-27T23:23:56.860Z
+
+BEGIN hall21 2026-12-27T23:23:56.861Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-27T23:24:02.835Z
+
+BEGIN perf174 2026-12-27T23:24:02.836Z
+{"pan":{"tris":56252,"calls":60},"town":56520,"pairs":8,"idle":5747,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T23:24:06.445Z
+
+BEGIN city209 2026-12-27T23:24:06.446Z
+PASS Street fairs, distinct shipments, partnerships, touch, reload, four layouts and celebration 72 { actors: 3, celebration: 'Feast' }
+
+PASS city209 2026-12-27T23:24:11.190Z
+
+BEGIN chronicle190 2026-12-27T23:24:11.191Z
+PASS combined markers { tested: 400, overlap: 0, dig: 0 }
+PASS {
+  maps: 80,
+  wins: 80,
+  counters: 20,
+  endings: 4,
+  regions: 20,
+  titles: 20,
+  jobs: 8
+} four layouts, cipher controls, reload, influence across 80 regional starts
+
+PASS chronicle190 2026-12-27T23:24:23.854Z

@@ -403,6 +403,11 @@ function heroDamage(s,n,base){
  if(j.blaze>0)force*=1.5;
  if(j.might>0){force*=2+traits[6]/100+.05*(sets[8]+heroTraining(s,0,2));j.might=0}
  j.hits=(j.hits||0)+1;
+ if(typeof rankLegend219==='function'&&s.legend219){
+  if(n.hp>n.max*.8)force*=1+.09*rankLegend219(s,3);
+  if(n.elite)force*=1+.04*rankLegend219(s,5);
+  if(counter)force*=1+.13*rankLegend219(s,7);
+ }
  if(typeof regaliaStrike13==='function')force=regaliaStrike13(s,n,force,stat);
  return Math.max(1,Math.round(force));
 }
@@ -472,13 +477,15 @@ function heroAdvance(s,dt){
 function heroMitigate(s,loss){
  const j=s.journey;
  const {traits,sets}=heroStats(s),passive=traits[2]/100+.02*sets[6]+.01*heroTraining(s,1,1);
+ if(typeof rankLegend219==='function')loss*=1-.03*rankLegend219(s,0);
  const guard=j.ward>0?.5+.04*heroTraining(s,1,3):0;
  return Math.max(1,Math.round(loss*(1-passive-guard)*(s.hero?.assist?.72:1)));
 }
 function heroOnKill(s){
+ const medicRank=typeof rankLegend219==='function'?rankLegend219(s,4):0,lockRank=typeof rankLegend219==='function'?rankLegend219(s,6):0;
  const j=s.journey,stat=heroStats(s);
- if(!(j.oath&&j.id===3))j.hp=Math.min(health(s),j.hp+stat.traits[7]+stat.sets[11]+heroTraining(s,4,2));
- if(j.stamina!=null)j.stamina=Math.min(stat.stamina,j.stamina+stat.traits[8]+2*heroTraining(s,5,3));
+ if(!(j.oath&&j.id===3))j.hp=Math.min(health(s),j.hp+2*medicRank+stat.traits[7]+stat.sets[11]+heroTraining(s,4,2));
+ if(j.stamina!=null)j.stamina=Math.min(stat.stamina,j.stamina+3*lockRank+stat.traits[8]+2*heroTraining(s,5,3));
 }
 
 
@@ -802,6 +809,7 @@ function heroHUD(s){
  return '<div class="hrBattle">'+energy15+'<div class="hrMeter"><div id="hrEnergy"></div></div><div>'+skills+'</div></div>';
 }
 function heroVitals(s){
+ if(typeof omenHUD219==='function')omenHUD219(s);
  const danger=typeof incoming151==='function'?incoming151(s):null;
  const target=s.journey&&nextTarget(s.journey,true);
  if(typeof planVitals5==='function')planVitals5(s,danger,target);

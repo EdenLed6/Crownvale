@@ -1,0 +1,47 @@
+
+BEGIN places219 2026-12-27T23:14:38.815Z
+Lantern Road · touch, resume, routes, guards and layout checked 316
+
+PASS places219 2026-12-27T23:14:52.031Z
+
+BEGIN world23 2026-12-27T23:14:52.033Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')",
++   "Cannot read properties of undefined (reading 'omen219')"
++ ]
+- []
+
+    at tests\world23.cjs:46:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')",
+    "Cannot read properties of undefined (reading 'omen219')"
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+FAIL world23 2026-12-27T23:15:06.275Z

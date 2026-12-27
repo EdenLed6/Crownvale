@@ -12,6 +12,9 @@ function layoutHall14(root){
  card.classList.add('hall14');
  const head=card.querySelector('.headrow');
  head.querySelector('h2').insertAdjacentHTML('beforebegin','<span class="king14">Kingdom</span>');
+ const king=head.querySelector('.king14');
+ king.remove();
+ head.querySelector('.round').insertAdjacentHTML('beforebegin',btn('court219:open',icon('crown')+'Court'+(state.court219?.pending>=0?'<b class="dot">!</b>':''),'courtOpen219','Court and diplomacy'));
  const tabs=card.querySelector('.realmTabs9');
  const list=card.querySelector('.buildingList9');
  const scroll=document.createElement('div');

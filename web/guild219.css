@@ -1,0 +1,41 @@
+#modal .guild219{margin:6px 0;scroll-margin-top:118px;color:#ffefc6;background:#152938;border:1px solid #bd985e;border-radius:12px;overflow:hidden;font:800 14px/1.2 Nunito;text-align:center}
+#modal .guild219:not([open])>.work219{display:none}
+#modal .guild219 summary{display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px;background:linear-gradient(110deg,#1e534e,#193846);cursor:pointer}
+#modal .guild219 summary::-webkit-details-marker{display:none}
+#modal .guild219 summary b{color:#b9e8d2}
+#modal .guild219 summary span{margin-left:auto}
+#modal .guild219[open] summary span{transform:rotate(180deg)}
+#modal .guild219 i,#modal .memory219 i{display:inline-flex;flex:none;width:19px;height:19px;vertical-align:middle}
+#modal .guild219 small{display:block;font:700 12px/1.24 Nunito;color:#d5e4d5;text-align:center;margin:0}
+#modal .guild219 .work219{padding:5px;display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+#modal .guild219 .tabs219{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+#modal .guild219 button{min-width:0;min-height:44px;padding:3px;text-align:center;font:800 13px/1.18 Nunito;overflow-wrap:anywhere;border-radius:9px;border:1px solid #8e7b57;background:#223c4b;color:#ffeece}
+#modal .guild219 button:disabled{opacity:.69;filter:saturate(.55)}
+#modal .guild219 .tabs219 button{position:relative;padding:1px;background:#1b3342;border-color:#355463}
+#modal .guild219 .tabs219 .lit{background:#23635e;border-color:#f3d18e}
+#modal .guild219 .tabs219 svg{width:31px;height:30px;max-width:100%}
+#modal .tabs219 b{position:absolute;right:0;bottom:0;display:block;padding:1px 3px;border-radius:6px;color:white;background:#0d1c2a;font-size:11px}
+#modal .guild219 .flow219{display:flex;align-items:center;padding:4px 0;color:#f8c98b}
+#modal .flow219 span{flex:1;min-width:0;display:grid;justify-items:center;gap:2px;text-align:center;font-size:13px}
+#modal .flow219 b{display:block;font:800 13px/1.2 Nunito;overflow-wrap:anywhere;color:#fff4d6}
+#modal .flow219 svg{width:43px;height:40px;max-width:100%}
+#modal .flow219 em{font:normal 24px/1 Nunito}
+#modal .flow219 .loaded{color:#9ff4c9}
+#modal .flow219 .loaded svg{background:#256959;border-radius:45%}
+#modal .guild219 .status219{color:#ffdd96;font-size:14px}
+#modal .deals219{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#modal .deals219 button{display:block;padding:5px 1px}
+#modal .deals219 button strong{display:block;letter-spacing:0;font:800 13px/1.18 Nunito;color:inherit}
+#modal .guild219 .sell219,#modal .guild219 .pupil219 button{background:#1d5750;color:#eeffe7}
+#modal .guild219 .pupil219{display:flex;align-items:center;justify-content:center;gap:6px;border-top:1px solid #385463;padding-top:6px}
+#modal .guild219 .pupil219 button{flex:none;display:flex;gap:3px;align-items:center}
+#modal .guild219 .portrait190{width:32px;height:32px;flex:none}
+#modal .future219{width:100%}
+#modal .future219>span{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px}
+#modal .future219 button{flex-direction:column}
+@media(max-width:349px){#modal .guild219 .tabs219{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#modal .guild219 button:active:not(:disabled){background:#356653}
+#modal .interior190 .memory219{display:flex;align-items:center;gap:6px;padding:6px;text-align:left;background:#543f32;border-radius:9px;font:700 13px/1.2 Nunito;color:#ffdfa7}
+#modal .memory219 b{display:block}
+#modal .guildPay219{display:block;color:#b9e9c2}
+@media(prefers-reduced-motion:no-preference){#modal .guild219 button:active:not(:disabled){transform:translateY(1px)}}

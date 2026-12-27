@@ -152,6 +152,7 @@ function itinerary190(parent,g,j){
   const target=body.querySelector('.pay11')||body.firstElementChild;
   target?.insertAdjacentHTML('afterend',treaty209(state,j.expanse));
  }
+ if(typeof tripLabel219==='function')tripLabel219(sheet,j);
  const chosen=body.querySelector('.riskLevels');
  if(chosen&&body.querySelector('.danger15'))chosen.setAttribute('aria-label','Danger level and additional ore');
 }

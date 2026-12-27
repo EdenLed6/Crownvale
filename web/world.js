@@ -726,6 +726,7 @@ function rebuild(){
  else terrain();
  if(zone<0){
   state.town.forEach(addBuilding);
+ if(typeof townLanterns219==='function')townLanterns219(state);
   if(battle){
    // The static host and gates give way to a destructible copy. Troops do not
    // cast live shadow maps. Their ground insignia follow the simulation.

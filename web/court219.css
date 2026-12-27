@@ -1,0 +1,38 @@
+/* The same enamel seal marks decisions in town and in the field. */
+#modal .hall14 .headrow{grid-template-columns:auto minmax(0,1fr) auto auto}
+#modal .hall14 .headrow>h2{grid-row:1/3;align-self:center;font-size:clamp(14px,4vw,19px)}
+#modal .hall14 .headrow .courtOpen219{grid-row:1/3;grid-column:3;min-height:44px;position:relative;display:flex;gap:5px;align-items:center;border-radius:12px;border:1px solid #e6c67c;background:#235258;color:#ffe3a4;font:bold 14px Nunito;padding:0 10px}
+#modal .courtOpen219 i{width:22px;height:22px}
+#modal .courtOpen219 .dot{position:absolute;right:-3px;top:-4px;background:#9f4038;color:#fff6dd;border:1px solid #ebbd7d;border-radius:100%;width:18px}
+#modal .card:has(.court219){background:linear-gradient(150deg,#1c3945,#151c2c);border:1px solid #e7c686;max-width:540px;color:#fff1d1}
+.court219{display:grid;gap:8px;text-align:left;padding:2px 0 8px;font:750 14px/1.3 Nunito}
+.court219 .houses219{display:grid;grid-template-columns:41% 1fr;align-items:center;gap:8px}
+.court219 .houses219>div>div{display:flex;align-items:center;gap:4px;min-height:43px}
+.court219 .houses219 em{display:flex;align-items:center;margin-left:auto;font-style:normal;color:#ffe3a4}
+.court219 .houses219 em i,.court219 .tax219 i{width:16px;height:16px;vertical-align:middle}
+.court219 .crest219{width:32px;height:36px}
+.court219 .climate219{width:100%;border:1px solid #ad965d;padding:4px;border-radius:8px;background:#112631}
+#modal .court219 small{display:block;font:700 12px/1.32 Nunito;color:#aed3ce;text-align:left;padding:0;margin:0}
+.court219 .dispatch219{font-size:13px;color:#ffe09f;text-align:center;background:#0d202b;padding:6px;border-radius:9px}
+.court219 .ruling219{background:linear-gradient(160deg,#ffe6b2,#d2a469);color:#3d231b;padding:12px;border-radius:13px}
+#modal .ruling219>small{color:#593824}
+#modal .ruling219 h3{font-size:17px;margin:5px 0;color:#3d231b;text-shadow:none;text-align:left}
+#modal .ruling219 p,.court219 details p{font:700 14px/1.3 Nunito;margin:5px 0;text-align:left;color:inherit}
+#modal .ruling219 button{width:100%;display:flex;align-items:center;justify-content:start;text-align:left;gap:9px;margin-top:6px;min-height:51px;background:#203648;border:1px solid #56392b;border-radius:10px;color:#fff3d1;font:800 14px/1.25 Nunito;padding:5px 9px}
+#modal .ruling219 button strong{margin-left:auto;font-size:19px}
+#modal .ruling219 button[aria-pressed=true]{background:#145952;box-shadow:0 0 0 2px #ffdf87}
+#modal .court219 summary{cursor:pointer;font-size:14px;min-height:44px;padding:12px;border-top:1px solid #e9c18555}
+.court219 .tax219{margin:8px 0;padding:8px;background:#182d39;border-radius:8px;color:#eed19d}
+.court219 .calm219,.news219{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;color:#ffdf9f;background:#124744;border-radius:12px}
+#modal .letters219 article:not([hidden]){display:flex;align-items:center;gap:9px;margin:7px 0;padding:9px;border-radius:11px;background:#194442;color:#fff1ca;font:800 15px/1.25 Nunito;text-align:left}
+#modal .letters219 article i{flex:none;width:26px;height:26px}
+#modal .letters219 article b{margin-left:auto;font-size:13px}
+#modal .letters219 article small,#modal .letters219 article span{display:block;text-align:left;color:#aee9db;margin:2px 0;font:750 13px/1.25 Nunito}
+#modal .letters219 article span{color:#fff2d7}
+#modal .lanes189 button{min-height:48px;font-size:clamp(10px,2.85vw,13px);padding-inline:1px}
+#modal .lanes189 button:is([data-kind189=contract],[data-kind189=investigation]){flex:1.45}
+#modal .lanes189 button[data-kind189=all]{flex:.65}
+#modal .itinerary190.counts219 .worldHead{box-shadow:inset 0 0 0 2px #8ce4bc}
+#modal .kind219{color:#f8ce89}
+@media(max-width:360px){#modal .hall14 .headrow .courtOpen219{padding:0 6px;font-size:12px}.court219 .crest219{width:26px}}
+@media(max-height:425px) and (min-width:530px){.court219 .houses219{grid-template-columns:110px auto}.court219 .houses219>div{display:flex;justify-content:space-between}.court219 .houses219>div>div{flex-direction:column}.court219 .houses219 em{margin:auto}}

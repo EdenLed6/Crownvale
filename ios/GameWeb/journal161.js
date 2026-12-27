@@ -87,6 +87,7 @@ function selectTab161(tab){
  const projects=root.querySelector('.projects15');
  if(projects)projects.hidden=done||!Array.from(projects.children).some(el=>el.tagName!=='SUMMARY'&&!el.hidden);
  if(typeof journalFilters189==='function')journalFilters189(root,available);
+ if(typeof journalCourt219==='function')journalCourt219(root,tab);
  root.dataset.view161=tab;
  const card=root.closest('.card');card.scrollTop=0;
 }

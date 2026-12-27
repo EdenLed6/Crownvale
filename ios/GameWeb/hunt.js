@@ -85,7 +85,7 @@ function hitEnemy(s,n,dmg){
   if(j.trial9&&j.nodes[j.trial9.index]===n)delete j.trial9;
   n.done=true;n.wind=0;n.follow=false;n.chain=false;j.kills++;s.kills++;
   if(n.beast){
-   delete n.beast.pulse190;delete n.beast.reply190;
+   delete n.beast.pulse190;delete n.beast.reply190;delete n.beast.omen219;
    if(s.hero&&typeof heroOnKill==='function')heroOnKill(s);
    loot(s,cost(0,0,0,(n.beast.boss>=0?4:1)*n.beast.tier),n.deadXP);
    if(typeof takeRelic42==='function')takeRelic42(s,n);

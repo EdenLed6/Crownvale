@@ -101,7 +101,7 @@ function citizenJournal190(s){
  return rows.length?'<details class="residentLog190"><summary>Neighbors · '+rows.length+'</summary>'+rows.join('')+'</details>':'';
 }
 function citizenReturn190(s,j,won){
- const fair=typeof shipment209==='function'?shipment209(s,j,won):'';
+ const fair=(typeof shipment209==='function'?shipment209(s,j,won):'')+(typeof shiftGuild219==='function'?shiftGuild219(s,j,won):'');
  if(!s.citizens190||!j||!won||j.familyPaid190||j.hp<=0||j.road||j.under43||j.deep6?.below||j.saga||j.trial||j.legend)return fair;
  const key=trailKey(j),rows=[];
  s.citizens190.forEach((d,i)=>{
@@ -192,10 +192,11 @@ function visit190(i,siteIndex,choice=0,gift=false,mistake=false){
    body+='<p>Choose a promise</p><div class="split190">'+q.choices.map((text,n)=>btn('citizen190:gift-'+i+'-'+(n+1),'<strong>'+text+'</strong><small>'+favorText190(favors190(i,k)[n])+'</small>')).join('')+'</div>';
   }
  }
- panel(structures[p.site][0],p.icons[0],'<section data-site190="'+siteIndex+'" class="interior190'+(state.motion6?' still190':'')+'">'+header+inside190(state,i,q)+reward+body+
+ panel(structures[p.site][0],p.icons[0],'<section data-site190="'+siteIndex+'" class="interior190'+(state.motion6?' still190':'')+'">'+header+inside190(state,i,q)+reward+body+(typeof guildMemory219==='function'?guildMemory219(state,i):'')+
  btn('citizen190:back-'+i,'‹ '+structures[p.site][0],'exit190')+'</section>',false);
 }
 function citizenAction190(arg){
+ if(arg?.startsWith('g-'))return guildAction219(arg);
  if(arg?.startsWith('fair-'))return fairAction209(arg);
  if(state.journey||modal.hidden||!/^([a-z]+)-[0-7](-[0-2])?$/.test(arg))return;
  const b=modal.querySelector('[data-do="citizen190:'+arg+'"]');

@@ -221,7 +221,7 @@ function bonds13(i,receipt='',offer=-1){
  if(state.journey||!bondsInit13(state))return;
  const b=state.bonds13;
  if(!b.folk[i])i=b.lead<0?Math.max(0,b.folk.findIndex(p=>p.ready)):b.lead;
- panel('Companions','heart',bondPage13(b,i,receipt,offer),false);
+ panel('Companions','heart',(typeof campDoor219==='function'?campDoor219():'')+bondPage13(b,i,receipt,offer),false);
  modal.firstElementChild.classList.add('bondCard13');
  modal.firstElementChild.dataset.person=i;
  modal.firstElementChild.dataset.pick=offer;

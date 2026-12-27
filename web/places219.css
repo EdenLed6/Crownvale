@@ -1,0 +1,44 @@
+#modal .worldSheet button.enter219{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;min-height:52px;border:1px solid #d8ae5c;border-radius:11px;color:#ffe5a8;background:linear-gradient(120deg,#673542,#342637);text-align:left;margin:6px 0}
+#modal .worldSheet .enter219>span{flex:1;text-align:left}
+#modal .worldSheet button.enter219 small{display:block;color:#f9dcca;text-align:left;margin:2px 0 0;font:800 12px/1.17 Nunito}
+#modal .worldSheet button.enter219>i{width:28px;height:28px}
+#modal .cvChart.inside219{background:none;display:block;isolation:isolate}
+#modal .cvChart.inside219>:not(.places219){display:none}
+#modal .cvChart.inside219 .places219{inset:0;position:absolute;display:block;width:100%;max-width:none;height:100%;max-height:none;transform:none;background:none;border:none;border-radius:0;overflow:hidden;padding:0;touch-action:none;box-shadow:none}
+#modal .inside219 .field219{position:absolute;inset:0;touch-action:none;background:linear-gradient(0deg,#10102155,transparent 23% 79%,#10102155);cursor:crosshair}
+#modal .places219.hurt219 .field219{box-shadow:inset 0 0 25px #f53a26}
+#modal .inside219 .head219,#modal .inside219 .hands219,#modal .inside219 .objective219{position:absolute;left:max(var(--left),9px);right:max(var(--right),9px);padding:6px 10px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#172d3df5,#162130f7);color:#ffedc3;border:1px solid #deb271;border-radius:16px;box-shadow:0 4px 6px #20192955;gap:8px;font:750 14px/1.17 Nunito}
+#modal .inside219 .head219{top:max(var(--top),7px);padding-right:6px}
+#modal .inside219 .head219 h2{font-size:clamp(14px,4.8vw,20px);margin:0;color:#ffe2a9}
+#modal .inside219 .head219 small{color:#8edac3;font:800 11px/1.14 Nunito;text-align:left;margin:0 0 3px}
+#modal .inside219 .head219 button{min-width:44px;min-height:44px}
+#modal .inside219 .objective219{top:calc(max(var(--top),7px) + 61px);padding:7px 10px;font-size:13px;pointer-events:none;border-color:#7bbeac}
+#modal .inside219 .objective219 span{color:#ff8683;white-space:nowrap}
+#modal .inside219 .hands219{bottom:max(var(--bottom),9px);padding-right:6px;pointer-events:none}
+#modal .inside219 .hands219 .tool219{min-width:94px;min-height:48px;padding:5px 11px;flex:none;background:linear-gradient(#278572,#18554e);border:1px solid #ffd990;color:#fff1c9;font-size:15px;pointer-events:auto}
+#modal .inside219 .tool219:disabled{background:#1a2635;opacity:.62}
+#modal .inside219 .stick219{position:fixed;display:none;transform:translate(-50%,-50%);width:75px;height:75px;border:1px solid #ffc963aa;border-radius:50%;background:#18233488;pointer-events:none}
+#modal .inside219 .stick219 i{width:33px;height:33px;background:#edc78c;position:absolute;left:21px;top:21px;border-radius:50%}
+#modal .end219{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92%,362px);border:1px solid #ebcb84;border-radius:16px;padding:18px;background:#17293a;display:grid;gap:9px;justify-items:center;text-align:center;color:#ffdda1}
+#modal .end219>i{width:66px;height:66px}
+@media(orientation:landscape){
+ #modal .inside219 .head219,#modal .inside219 .objective219,#modal .inside219 .hands219{right:auto;width:calc((100% - 65vh)/2 - 12px);min-width:124px;padding:5px;font-size:12px;gap:4px}
+ #modal .inside219 .head219 h2{font-size:14px}
+ #modal .inside219 .objective219{top:auto;bottom:max(var(--bottom),8px);flex-direction:column}
+ #modal .inside219 .hands219{right:max(var(--right),6px);left:auto;flex-direction:column}
+ #modal .inside219 .head219{flex-direction:column-reverse;align-items:start}
+}
+@media (max-height:550px) and (orientation:portrait){
+ #modal .inside219 .head219{padding-block:1px}
+ #modal .inside219 .objective219{top:calc(max(var(--top),6px) + 48px)}
+}
+
+#modal .cvChart.cvChartCard.inside219>.worldSheet.places219{inset:0;max-height:none;height:100%;max-width:none;width:100%}
+#modal .inside219 .places219 .tool219{border-radius:12px}
+#modal .inside219 .head219>div{flex:1}
+#modal .inside219 .head219 .round{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#192c3b;border:1px solid #efbf70;border-radius:50%}
+#modal .inside219 .head219 .round i{width:24px;height:24px}
+@media(orientation:landscape){
+ #modal .inside219 .head219{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ #modal .inside219 .head219>div{grid-column:1/-1}
+}

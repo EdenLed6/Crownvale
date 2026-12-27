@@ -105,7 +105,7 @@ function worldAtlas(mode='royal',filter='active',focus=''){
  drawAtlas(last*.001);
 }
 function outdoorAtlas(){worldAtlas('wild')}
-function dismissWorldSheet(){if(modal.querySelector('.chart209')){atlasPreview(atlas23.selection);return}if(dismissFinder11())return;modal.querySelector('.worldSheet')?.remove();atlas23.selection=null}
+function dismissWorldSheet(){if(modal.querySelector('.places219'))return storyExit219();if(modal.querySelector('.chart209')){atlasPreview(atlas23.selection);return}if(dismissFinder11())return;modal.querySelector('.worldSheet')?.remove();atlas23.selection=null}
 function atlasPreview(key){
  const a=atlas23,t=routeInfo(key),[kind,n]=key.split(':'),land=kind==='land',wild=kind==='wild',i=Number(n);
  if(a.selection!==key){a.tier=land&&a.find11?.filter==='best'&&typeof suggestedTier13==='function'?suggestedTier13(state,i,t.risk):t.risk;a.under43=false;
@@ -170,6 +170,11 @@ function atlasPreview(key){
  if(typeof itinerary190==='function')itinerary190(parent,g,destination);
  if(surface&&typeof departChoice189==='function')departChoice189(parent,charterOpen);
  if(!land)parent.querySelector('.atlasFacts.pay11').insertAdjacentHTML('afterend',lootPreview161(state,destination));
+ if(kind==='zone'&&typeof placeOffer219==='function'){
+  const entrance=parent.querySelector('.worldSheet .atlasScroll91');
+  const tag=entrance?.querySelector(':scope>.pay11')||entrance?.firstElementChild;
+  if(tag)tag.insertAdjacentHTML('afterend',placeOffer219(state,key));
+ }
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -179,6 +184,14 @@ function worldAction(op,arg,i,input){
  if(op==='previewTrial15'){trialPreview15(i);return true}
  const a=atlas23;
  const chart=modal.querySelector('.cvChart');
+ if(chart&&op==='enter219'){enterPlace219();return true}
+ if(chart&&op==='exit219'){storyExit219();return true}
+ if(chart&&op==='lens219'&&roadView219){
+  roadView219.zoomed=!roadView219.zoomed;
+  roadView219.box.querySelector('[data-do="lens219"]').innerHTML=roadView219.zoomed?icon('map'):'+';
+  framePlaces219(0,performance.now()*.001);return true;
+ }
+ if(chart&&op==='use219'){usePlace219();return true}
  if(chart&&typeof voyageAction209==='function'&&voyageAction209(op,i))return true;
  if(chart&&mapAction175(op,arg))return true;
  if(chart&&['travel','outdoors','expeditions'].includes(op)){

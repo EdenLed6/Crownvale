@@ -1,0 +1,22 @@
+
+BEGIN court219 2026-12-27T23:14:38.803Z
+{ treaties: 48, turns: 360, endings: 4 }
+PASS four political histories, mobile layouts, filtering, decisions and reload
+
+PASS court219 2026-12-27T23:14:45.356Z
+
+BEGIN hall21 2026-12-27T23:14:45.357Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-27T23:14:52.500Z
+
+BEGIN crown209 2026-12-27T23:14:52.501Z
+PASS 20 rebuilt towns, rejected duplicate and corrupt state, 4 layouts, resident and diplomacy touch, saved treaty
+
+PASS crown209 2026-12-27T23:14:58.043Z
+
+BEGIN sound189 2026-12-27T23:14:58.045Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-27T23:15:01.216Z

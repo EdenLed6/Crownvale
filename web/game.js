@@ -67,6 +67,7 @@ function dismissPanel(){
  if(frontActive16())return frontAction16('resume');
  if(!returnToWorld())closePanel();
 }
+new MutationObserver(()=>soundtrack.districtMix219()).observe(modal,{childList:true,subtree:true});
 function panel(title,pic,body,showTrail=true){
  loadedVale=null;
  finishCross42();
@@ -292,7 +293,9 @@ function homecoming(fell=false){
  const lost=fell?lostSupplies(state,j):null,cue=fell?'lament':victoryKind(j);
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
- const local190=(typeof settleCrown209==='function'?settleCrown209(state,j,fell):'')+
+ const local190=(typeof legendReturn219==='function'?legendReturn219(state,j,won):'')+
+  (typeof courtReturn219==='function'?courtReturn219(state,j,won):'')+
+  (typeof settleCrown209==='function'?settleCrown209(state,j,fell):'')+
   (typeof citizenReturn190==='function'?citizenReturn190(state,j,won):'')+
   (typeof returnChronicle190==='function'?returnChronicle190(state,j,fell):'')+
   (typeof returnVale190==='function'?returnVale190(state,j,fell):'');
@@ -322,7 +325,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+local190+roadPay179+casePay189+legacyPay189+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+loss+questResult161+endingBenefits(j)+paid17+local190+roadPay179+casePay189+legacyPay189+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -333,7 +336,7 @@ function settings(){
  if(old)modal.firstElementChild.scrollTop=scroll;
 }
 function licenses15(){
- panel('Licenses','quest','<nav class="audioDemo15">'+['Three.js','Cinzel','Nunito'].map((name,i)=>btn('license15:'+i,name)).join('')+'</nav><pre class="legal"></pre>',false);
+ panel('Licenses','quest','<nav class="audioDemo15">'+['Three.js','Cinzel','Nunito'].map((name,i)=>btn('license15:'+i,name)).join('')+'</nav><p>Saltwind · Original instrumental generated with Sound for Crownvale.</p><pre class="legal"></pre>',false);
  showLicenses();
  const legal=modal.querySelector('.legal'),text=legal.textContent;
  const cuts=[0,...[...text.matchAll(/^Copyright [^\n]*(?:Cinzel|Nunito)[^\n]*/gm)].map(m=>m.index)];
@@ -391,6 +394,8 @@ function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
 function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
+ if(!j&&op==='legend219')return legendAction219(arg);
+ if(!j&&op==='court219')return courtAction219(arg);
  if(!j&&op==='meet209')return meet209(i);
  if(!j&&op==='treaty209')return sign209(arg);
  if(!j&&op==='front16')return frontAction16(arg);
@@ -937,6 +942,7 @@ function frame(t){
   sample1810(t,area,!!(j&&autoGather));
  }
  if(!frontActive16())pollJobs16();
+ if(!modal.hidden&&typeof framePlaces219==='function'&&framePlaces219(dt,t*.001))return;
  if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
  if(!modal.hidden){if(endingScene)return drawEnding(t);if(modal.querySelector('.cvTerrain')&&t*.001-atlas23.rendered>.12)drawAtlas(t*.001);return}
  if(state.journey?.road){

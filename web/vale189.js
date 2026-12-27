@@ -47,15 +47,16 @@ function variedTrips189(s,items){
  return [...items].sort((a,b)=>rank.get(a)-rank.get(b));
 }
 const lanes189={
- all:['map','All'],campaign:['crown','Story'],investigation:['search','Cases'],
- contract:['sword','Hunts'],kingdom:['build','Town'],world:['gem','World']
+ all:['map','All'],campaign:['crown','Crown'],investigation:['search','Adventures'],
+ kingdom:['build','Kingdom'],contract:['sword','Challenges']
 };
 function lane189(g){
  if(g.key==='main'||/^chapter|^book/.test(g.key))return 'campaign';
- if(g.guard||g.price||/^house|^guard/.test(g.key))return 'kingdom';
+ if(g.guard||/^guard/.test(g.key))return 'contract';
+ if(g.price||/^house/.test(g.key))return 'kingdom';
  if(g.key==='moon'||g.key.startsWith('mystery189')||g.key.startsWith('case')||g.lane===2)return 'investigation';
  if(g.key==='pale'||g.key==='bells'||g.order&&g.lane===0)return 'contract';
- return 'world';
+ return 'investigation';
 }
 function filters189(host,groups,change){
  const shown=new Set(groups.map(pair=>pair[1]));
@@ -90,7 +91,7 @@ function journalFilters189(root,available){
   groups.push([row,lane]);
   if(row.previousElementSibling?.matches('.step41'))groups.push([row.previousElementSibling,lane]);
  }
- for(const el of root.querySelectorAll(':scope>.nearby15:not([hidden])'))groups.push([el,'world']);
+ for(const el of root.querySelectorAll(':scope>.nearby15:not([hidden])'))groups.push([el,'investigation']);
  filters189(root.querySelector('.tabs161'),groups,key=>{
   for(const g of root.querySelectorAll('.sideQuests,.guards161,.board41,.earlier161,.locked161')){
    const match=g.querySelector('[data-entry161]:not([hidden],.dim189)');
@@ -102,7 +103,7 @@ function journalFilters189(root,available){
   }
   for(const g of root.querySelectorAll('.projects15')){
    const match=g.querySelector('[data-entry161]:not([hidden],.dim189)');
-   g.classList.toggle('dim189',!match&&!['kingdom','world','all'].includes(key));
+   g.classList.toggle('dim189',!match&&!['kingdom','investigation','all'].includes(key));
    if(match)g.open=true;
   }
   root.closest('.card').scrollTop=0;

@@ -92,6 +92,7 @@ function bestiaryFoe(region,variant,tier,x,z,boss=-1){
  return {beast,heroName,t:large?'boar':'wolf',x,z,openAir:true,face:0,walk:false,hp:max,max,damage,elite:boss>=0,range:2,wind:0,rest:.54,deadXP:(boss>=0?38:4)*tier};
 }
 function bestiaryValid(n){
+ if(typeof validOmen219==='function'&&!validOmen219(n))return false;
  if(!n||!n.beast)return false;
  const b=n.beast;
  let base;
@@ -151,6 +152,7 @@ function bestiarySignal(j,n){
 function bestiaryDamage(s,n,force){
  const b=n.beast,j=s.journey;
  b.sense=3.2;
+ if(b.omen219&&typeof omenBlock219==='function')force=omenBlock219(b,force);
  if(b.boss>=0&&j.deep6?.delivered>=0&&j.deep6.cargo===1)force*=1.24;
  if(b.mutation===1&&!b.called){bestiarySignal(j,n);b.called=true}
  if(n.wind&&b.code==='G'&&!(j.counter>0))force*=.28;
@@ -237,6 +239,7 @@ function bestiaryTick(s,n,dt,protectedFor,guardFor){
  b.beat+=dt;b.sense=Math.max(0,b.sense-dt);b.alarm=Math.max(0,b.alarm-dt);
  const dx=j.x-n.x,dz=j.z-n.z,d=Math.hypot(dx,dz),sn=dx/(d||1),cs=dz/(d||1);
  const visible=inSight(j,n);
+ if(b.boss>=0&&typeof tickOmen219==='function'&&tickOmen219(s,n,dt,visible,d))return 0;
  if(b.boss>=0&&j.formation7?.volley===2&&!n.wind&&(!visible||n.slow>0||n.open>0))clearVolley7(j.formation7);
  if(n.wind){
   // Do not fire a hidden shot from the fog after the hero retreats.
@@ -506,6 +509,7 @@ function bestiaryModel(n){
   for(let k=0;k<=b.region%3;k++)horn(core,trim,(k-b.region%3/2)*.133,y+.284,-.171,.073,.169+.058*(b.region%4),-.48);
   if(b.mutation&&typeof crest14==='function')crest14(b,core,mask,y,skin,shine);
  }
+ if(b.boss>=0&&b.tier>=3&&typeof crest219==='function')crest219(b,mask,horn,spike);
  const torso=bake(core),head=bake(mask),left=bake(legs[0]),right=bake(legs[1]);
  root.add(torso,head,left,right);
  const mark=new T.Group();

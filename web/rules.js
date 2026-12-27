@@ -216,6 +216,10 @@ function checkSave(s){
  if(s&&typeof validVoyages209==='function'&&!validVoyages209(s))return false;
  if(s&&typeof validArms209==='function'&&!validArms209(s))return false;
  if(s&&typeof validCrown209==='function'&&!validCrown209(s))return false;
+ if(s&&typeof validGuild219==='function'&&!validGuild219(s))return false;
+ if(s&&typeof validPlaces219==='function'&&!validPlaces219(s))return false;
+ if(s&&typeof validLegend219==='function'&&!validLegend219(s))return false;
+ if(s&&typeof validCourt219==='function'&&!validCourt219(s))return false;
  if(s&&typeof validRecent189==='function'&&!validRecent189(s))return false;
  if(!s||s.jobs16!==undefined&&(typeof validJobs16!=='function'||!validJobs16(s)))return false;
  if(typeof validRealm16==='function'&&!validRealm16(s))return false;

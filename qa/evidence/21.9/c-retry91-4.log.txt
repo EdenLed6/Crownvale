@@ -1,0 +1,42 @@
+
+BEGIN guild219 2026-12-27T23:23:47.877Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2026-12-27T23:23:52.785Z
+
+BEGIN atlas175 2026-12-27T23:23:52.785Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T23:23:58.960Z
+
+BEGIN menus25 2026-12-27T23:23:58.960Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2026-12-27T23:24:06.820Z
+
+BEGIN sound189 2026-12-27T23:24:06.821Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-27T23:24:09.861Z
+
+BEGIN return21 2026-12-27T23:24:09.861Z
+PASS short start, locked gear, both Orrek outcomes, reload, validation, active time excluding idle and suspend
+
+PASS return21 2026-12-27T23:24:15.932Z
+
+BEGIN life179 2026-12-27T23:24:15.934Z
+PASS {"base":["idle","flock","trader"],"staffed":["farm","flock","trader"],"roles":["drill","farm","flock","trader"],"changed":true,"hidden":true,"still":true,"visible":true}
+
+PASS life179 2026-12-27T23:24:18.531Z
+
+BEGIN combat151 2026-12-27T23:24:18.532Z
+OK Direct skills, locked mount and fighting style
+OK Telegraph, stamina, cooldown, counter and stale touches
+OK Brace by touch in a real hunt
+OK Safe rehearsal, interruption and real bind
+OK Both hands, small landscape and portrait layouts with incoming hit
+
+PASS combat151 2026-12-27T23:24:23.178Z

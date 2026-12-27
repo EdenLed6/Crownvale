@@ -1,0 +1,24 @@
+{
+  length: 98,
+  tracks: [
+    {
+      key: 'ferry',
+      at: 0.16,
+      music: 0.040037164883498344,
+      work: 0.006465841320891677
+    },
+    {
+      key: 'festival',
+      at: 48.16,
+      music: 0.10505535198577563,
+      work: 0.006050399210470466
+    },
+    {
+      key: 'ferry',
+      at: 98.31466666666667,
+      music: 0.007157290574159046,
+      work: 0.001723880195802717
+    }
+  ]
+}
+PASS two complete natural tracks, music and ambience active
