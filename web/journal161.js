@@ -48,12 +48,13 @@ function history161(s){
   const g=orderGuide41(s,key);
   return mark(g.pic,g.title,sagaBooks[g.r].name+' · +'+g.xp+' XP');
  });
- const sagas=s.saga.books.flatMap((b,i)=>b.story?[mark('quest',sagaBooks[i].name,b.story+' / 8 episodes')]:[]);
+ const sagas=s.saga.books.flatMap((b,i)=>b.story===8?[mark('quest',sagaBooks[i].name,b.story+' / 8 episodes')]:[]);
  const forts=Array.from({length:12},(_,i)=>i).filter(i=>s.badges16&1<<i).map(i=>mark('shield',border13[i%6][0],i>=6?'Veteran defense':'Defense'));
  if(s.drill16)forts.unshift(mark('shield','Highkeep drill','Defense'));
  const group=(title,items,open)=>items.length?'<details class="ledger161" '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+items.join('')+'</details>':'';
  const legacies=typeof houses174==='undefined'?[]:houses174.flatMap((h,i)=>s.houses174?.[i]>=3?[mark(chains174[i].pic,h[0],h[s.houses174[i]+2].join(' · '))]:[]);
- const html=group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
+ const witnesses=(s.cases189?.files||[]).filter(f=>f.verdict).map(f=>mark('quest',cases189[f.id][0],cases189[f.id][4+f.verdict]));
+ const html=group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
  return html||s.log11?.length?html:'<p class="empty161">Finish a quest to earn your first seal.</p>';
 }
 function selectTab161(tab){

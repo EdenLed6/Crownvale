@@ -1,0 +1,18 @@
+
+BEGIN relief1810 2026-12-27T16:46:38.861Z
+PASS { jobs: 20, old: 10 }
+PASS { entry: 80, finished: 64, declined: 40 }
+PASS 4 touch layouts, selection, reload, stale code, wrong code, sequence, 2 envoy costs
+
+PASS relief1810 2026-12-27T16:46:51.485Z
+
+BEGIN wayfinder11 2026-12-27T16:46:51.486Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-27T16:46:57.459Z
+
+BEGIN perf174 2026-12-27T16:46:57.460Z
+{"pan":{"tris":55772,"calls":50},"town":56040,"pairs":8,"idle":5267,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T16:47:01.409Z

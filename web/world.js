@@ -163,28 +163,38 @@ function groveChunks(canopy,name='townTrees',stride=12,cast=false){
  }
  return forest;
 }
-// The floor's strips are stored in map order. Reuse one index buffer,
- // copying only runs that intersect the camera. The complete attributes
- // remain available for picking and bounds checks.
+// Keep each pair of floor triangles intact. Group them by location so a
+// strip wrapping between rows cannot make distant ground visible.
 let floorTiles174=null;
 function indexFloor174(geo){
- const p=geo.attributes.position,blocks=[],a=new V();
+ const p=geo.attributes.position,cells=new Map(),a=new V();
  const indices=p.count<=65535?new Uint16Array(p.count):new Uint32Array(p.count);
- const all=indices.slice();
- for(let start=0;start<p.count;start+=72){
-  const bounds=new T.Box3(),end=Math.min(start+72,p.count);
-  for(let i=start;i<end;i++){
-   bounds.expandByPoint(a.fromBufferAttribute(p,i));
-   all[i]=indices[i]=i;
+ for(let start=0;start<p.count;start+=6){
+  const outer=Math.abs(p.getZ(start+1)-p.getZ(start))>2;
+  const stride=outer?24:8;
+  const key=(outer?2048:0)+Math.floor(p.getX(start)/stride)+64*Math.floor(p.getZ(start)/stride);
+  if(!cells.has(key))cells.set(key,{bounds:new T.Box3(),vertices:[],active:true});
+  const block=cells.get(key);
+  for(let i=start;i<start+6;i++){
+   block.bounds.expandByPoint(a.fromBufferAttribute(p,i));
+   block.vertices.push(i);indices[i]=i;
   }
-  blocks.push({bounds,vertices:all.subarray(start,end),active:true});
  }
+ const blocks=Array.from(cells.values());
+ for(const b of blocks)b.vertices=new indices.constructor(b.vertices);
+ geo.setDrawRange(0,p.count);
  geo.setIndex(new T.BufferAttribute(indices,1).setUsage(T.DynamicDrawUsage));
- floorTiles174={geo,blocks,indices};
+ floorTiles174={geo,blocks,indices,view:new T.Matrix4()};
 }
 function cullValley(){
  if(!valleyCells.length)return;
- viewFrustum.setFromProjectionMatrix(clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+ clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+ // The floor and vegetation bounds stay fixed until terrain is rebuilt.
+ if(floorTiles174){
+  if(floorTiles174.view.equals(clipMatrix))return;
+  floorTiles174.view.copy(clipMatrix);
+ }
+ viewFrustum.setFromProjectionMatrix(clipMatrix);
  for(const part of valleyCells)part.visible=viewFrustum.intersectsBox(part.geometry.boundingBox);
  if(floorTiles174){
   const {geo,blocks,indices}=floorTiles174;
@@ -196,7 +206,10 @@ function cullValley(){
   if(changed){
    let n=0;
    for(const b of blocks)if(b.active){indices.set(b.vertices,n);n+=b.vertices.length}
-   geo.setDrawRange(0,n);geo.index.needsUpdate=true;
+   geo.setDrawRange(0,n);
+   // A second input event before drawing supersedes any earlier upload.
+   geo.index.clearUpdateRanges();
+   if(n){geo.index.addUpdateRange(0,n);geo.index.needsUpdate=true}
   }
  }
 }
@@ -691,6 +704,11 @@ function disposeTerrain42(group){
  for(const resource of dispose)resource.dispose();
  group.clear();
 }
+// Three traverses invisible children during scene matrix updates. Fogged
+// actors do not contribute shadows, picking or effects until revealed.
+function updateActorWorld1810(force){
+ if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);
+}
 function rebuild(){
  if(typeof finishCross42==='function')finishCross42();
  clearConstruction();discardVacantModels();
@@ -750,6 +768,11 @@ function rebuild(){
     burst=bake(stars,false);burst.visible=false;root3.add(burst);
    }
    obj.visible=shadow.visible=actorVisible(j,n);
+   if(j.wild&&n!==j){
+    for(const model of [obj,shadow,ring,burst]){
+     if(model?.updateMatrixWorld===T.Object3D.prototype.updateMatrixWorld)model.updateMatrixWorld=updateActorWorld1810;
+    }
+   }
    root3.add(obj);actors.push({obj,n,ring,shadow,burst});
   }
  }

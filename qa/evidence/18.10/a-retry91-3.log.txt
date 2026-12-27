@@ -1,0 +1,24 @@
+
+BEGIN continuity1810 2026-12-27T16:46:38.879Z
+{
+  data: [ 36, 36 ],
+  result: [ 'lands', 'active', 'mystery189', 'main' ]
+}
+PASS optional rotation, case map focus, save validation and primary preserved
+
+PASS continuity1810 2026-12-27T16:46:44.777Z
+
+BEGIN tales189 2026-12-27T16:46:44.778Z
+PASS { paths: 96, people: 30, clues: 48, regions: 20 }
+
+PASS tales189 2026-12-27T16:46:54.148Z
+
+BEGIN atlas179 2026-12-27T16:46:54.150Z
+PASS permanent Realm, direct tracking and retention, stale inputs, minimum risk and reversible preview
+
+PASS atlas179 2026-12-27T16:46:58.636Z
+
+BEGIN world15-stories 2026-12-27T16:46:58.638Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-27T16:47:02.289Z

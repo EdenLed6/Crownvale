@@ -199,11 +199,15 @@ function focusCase189(s){
  const list=s.cases189?.files;
  return list?.find(f=>f.id===s.cases189.focus&&!f.verdict)||list?.find(f=>!f.verdict);
 }
-function taleGuide189(s){
- const f=focusCase189(s);
+function allLeads1810(s){
+ const focus=focusCase189(s);
+ if(!focus)return [];
+ return [focus,...s.cases189.files.filter(f=>!f.verdict&&f!==focus)].map(f=>taleGuide189(s,f));
+}
+function taleGuide189(s,f=focusCase189(s)){
  if(!f)return null;
  const field=f.route&&!f.proof?test189(s,f):null;
- return {key:'mystery189',title:cases189[f.id][0],areas:field?[field.key]:[],where:field?field.region+' · Risk '+field.risk+'+':'World › Tales › Witnesses',tool:field?'':'tales',progress:f.proof?'2/3':f.route?'1/3':'0/3',pic:'quest',minRisk:field?.risk||0};
+ return {key:'mystery189'+(focusCase189(s)===f?'':'_'+f.id),task:field?field.title:f.proof?'Verdict':'Choose a lead',title:cases189[f.id][0],areas:field?[field.key]:[],where:field?field.region+' · Risk '+field.risk+'+':'World › Tales › Witnesses',tool:field?'':'tales',progress:f.proof?'2/3':f.route?'1/3':'0/3',pic:'quest',minRisk:field?.risk||0};
 }
 function leads189(s,key){
  return (s.cases189?.files||[]).filter(f=>f.route&&!f.proof&&test189(s,f).key===key);
@@ -384,6 +388,8 @@ function talesAction189(arg){
  if(op==='pick'&&!f.route)return viewTale189(id,route);
  if(op==='solve'&&!f.route){
   const solved=reason189(s,id,route,+c);
+  // Closing a solved lead should reveal its marker without changing the primary quest.
+  if(solved&&worldReturn)Object.assign(worldReturn,{mode:'lands',filter175:'active',focus175:'mystery189',selection:null,under43:false,scale:1,offset:[0,0]});
   save();screen();return viewTale189(id,solved?0:route,!solved);
  }
  if(op==='hear'&&courtNeeded189(f)){

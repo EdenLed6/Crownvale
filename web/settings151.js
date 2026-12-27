@@ -29,8 +29,8 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 18.9 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
-   '<details class="feedback151"><summary>Optional feedback</summary>'+diaryTools10()+diary8(state)+'</details>')+'</div>';
+  group('about','codex','About & support','<small>Crownvale 18.10 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+   '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
  const name={pinch:'Pinch to zoom',swap:'Swap defenders',strike:'Hold to strike'}[k];
@@ -69,3 +69,44 @@ document.addEventListener('click',e=>{
  void demo.offsetWidth;
  demo.setAttribute('aria-pressed','true');
 },true);
+
+// Optional, bounded, in-memory intervals between eligible game ticks. No save or device identifiers.
+const probe1810={on:false,rows:{},last:0,scene:'',suspended:false};
+function sample1810(t,scene,auto){
+ const p=probe1810,elapsed=t-p.last,prior=p.scene;
+ p.scene=scene;p.last=t;
+ if(!scene||scene!==prior||elapsed<=0)return;
+ const r=p.rows[scene]??={n:0,total:0,auto:0,slow:0,ms:new Uint32Array(501)};
+ r.n++;r.total+=elapsed;
+ if(auto)r.auto+=elapsed;
+ if(elapsed>50)r.slow++;
+ r.ms[Math.min(500,Math.round(elapsed))]++;
+}
+function percentile1810(r,q){
+ let count=0;
+ for(let k=0;k<r.ms.length;k++)if((count+=r.ms[k])>=r.n*q)return k;
+}
+function probeText1810(){
+ const rows=Object.entries(probe1810.rows);
+ const p=probe1810;
+ const result=rows.map(([scene,r])=>{
+  const ms=percentile1810(r,.95);
+  return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
+ });
+ return ['Crownvale 18.10 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+}
+function report1810(){
+ const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
+ const p=probe1810,has=Object.keys(p.rows).length>0;
+ return '<section class="report1810"><b>Phone check · '+(p.on?'Recording':'Local only')+'</b>'+
+ (has?'<small>Game ticks over 50 ms count as slow. P95 covers 95% of intervals.</small><textarea aria-label="Timing report" readonly rows="5">'+escapeVale(probeText1810())+'</textarea>':'<small>Measure game timing until stopped. Cleared on restart.</small>')+
+ (p.on?cmd('stop','Stop check'):cmd('start',has?'Continue check':'Start check'))+(has?cmd('clear','Clear results'):'')+'</section>';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-probe1810]'),box=b?.closest('.report1810');
+ if(!box||!modal.contains(box))return;
+ const op=b.dataset.probe1810;
+ probe1810.scene='';probe1810.on=op==='start';
+ if(op==='clear')probe1810.rows={};
+ box.outerHTML=report1810();
+});

@@ -1,0 +1,7 @@
+Matching APKs 068B81712BAE6D77972FFC77677A6075A76D1ABC5B4725482611CDE013B3ADB4
+Matching bundles 8C868D71B637508002D2D69214174A43276FF7154122B0AA11C7338C1C413E8D
+Verified signature, launcher and zip alignment.
+Verified version 18.10 (42), target 36, no permissions, DEX, 228 matching assets.
+Verified signature, launcher and zip alignment.
+Verified version 18.10 (42), target 36, no permissions, DEX, 228 matching assets.
+PASS 228 APK assets, standalone HTML rebuilt and identical. APK 6E17E23A1D3A9637ECC5E2B8D47D4EC41A7FA306A458106438A587A2FD55C6A5

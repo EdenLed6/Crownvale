@@ -921,6 +921,11 @@ function frame(t){
  // Allow the next refresh without paying the GPU query on discarded frames.
  if(document.hidden||graphicsLost||t-last<(state.quality&&!slowDevice?15.5:27.5)||renderer.getContext().isContextLost())return;
  const elapsed=(t-last)/1000,dt=Math.min(.1,elapsed);last=t;
+ if(typeof probe1810!=='undefined'&&probe1810.on){
+  const j=state.journey;
+  const area=probe1810.suspended||!modal.hidden||endingScene?'':frontActive16()?'Siege':!j?'Town':j.road?roadMoving?j.road.riding?'Ride':'Walk':'':j.rooms?'Dungeon':'Field';
+  sample1810(t,area,!!(j&&autoGather));
+ }
  if(!frontActive16())pollJobs16();
  if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
  if(!modal.hidden){if(endingScene)return drawEnding(t);if(modal.querySelector('.cvTerrain')&&t*.001-atlas23.rendered>.12)drawAtlas(t*.001);return}
@@ -956,8 +961,8 @@ function cancelControls(){
  stick=goal=stickId=attackId=null;
  const nub=hud.querySelector('.stick div');if(nub)nub.style.transform='';
 }
-window.crownPause=()=>{playClock(state,performance.now(),true);soundtrack.pause();cancelControls();if(frontActive16())return frontAction16('pause');save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
-window.crownResume=()=>{soundtrack.resume();last=performance.now();resize();positionPins();redrawScene()};
+window.crownPause=()=>{probe1810.suspended=true;probe1810.scene='';playClock(state,performance.now(),true);soundtrack.pause();cancelControls();if(frontActive16())return frontAction16('pause');save();if(state.journey?.road)roadView();else if(state.journey&&modal.hidden)status()};
+window.crownResume=()=>{probe1810.suspended=false;probe1810.scene='';soundtrack.resume();last=performance.now();resize();positionPins();redrawScene()};
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)window.crownPause();else window.crownResume()

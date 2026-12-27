@@ -13,16 +13,24 @@ function trailStamp189(s,j,result){
  return [place,goal,biome,foe,prize,weapon,result].map(x=>String(x).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,28)).join('/');
 }
 function validRecent189(s){
+ const queue=s.rotation1810;
+ if(queue!==undefined&&(!Array.isArray(queue)||queue.length>48||new Set(queue).size!==queue.length||
+  !queue.every(k=>typeof k==='string'&&/^[a-zA-Z0-9_-]{1,28}$/.test(k))))return false;
  return s.recent189===undefined||Array.isArray(s.recent189)&&s.recent189.length<=24&&s.recent189.every(x=>typeof x==='string'&&x.length<=202&&/^[\w-]{1,28}(\/[\w-]{0,28}){5}\/[012]$/.test(x));
 }
 function remember189(s,j,fell){
  if(j.road||j.trial||!j.nodes)return;
  const outcome=fell?0:j.cleared||j.trophy||j.road179?.step===3?2:1;
- s.recent189=[trailStamp189(s,j,outcome),...(s.recent189||[])].slice(0,24);
+ const stamp=trailStamp189(s,j,outcome),place=stamp.split('/')[0];
+ const previous=s.rotation1810||new Set((s.recent189||[]).map(x=>x.split('/')[0]));
+ s.rotation1810=[place,...Array.from(previous).filter(x=>x!==place)].slice(0,48);
+ s.recent189=[stamp,...(s.recent189||[])].slice(0,24);
 }
 function variedTrips189(s,items){
  if(!s.recent189?.length)return items;
  const past=s.recent189.map(x=>x.split('/'));
+ const visited=s.rotation1810||Array.from(new Set(past.map(row=>row[0])));
+ const age=new Map(visited.map((key,i)=>[key,i]));
  const score=g=>{
   const v=trailStamp189(s,g.j,1).split('/');
   let total=g.risk*.8+(g.first?-5:0);
@@ -31,7 +39,9 @@ function variedTrips189(s,items){
    for(let k=0;k<5;k++)if(v[k]&&p[k]===v[k])total+=w*[46,20,11,6,4][k];
    if(p[0]===v[0]&&p[6]==='0')total-=12*w;
   }
-  return total;
+  // Unvisited first. Within the oldest few options prefer different jobs and terrain.
+  const index=age.get(v[0]);
+  return index===undefined?total:1000+total-4*index;
  };
  const rank=new Map(items.map(g=>[g,score(g)]));
  return [...items].sort((a,b)=>rank.get(a)-rank.get(b));
@@ -43,7 +53,7 @@ const lanes189={
 function lane189(g){
  if(g.key==='main'||/^chapter|^book/.test(g.key))return 'campaign';
  if(g.guard||g.price||/^house|^guard/.test(g.key))return 'kingdom';
- if(g.key==='moon'||g.key==='mystery189'||g.key.startsWith('case')||g.lane===2)return 'investigation';
+ if(g.key==='moon'||g.key.startsWith('mystery189')||g.key.startsWith('case')||g.lane===2)return 'investigation';
  if(g.key==='pale'||g.key==='bells'||g.order&&g.lane===0)return 'contract';
  return 'world';
 }
@@ -99,8 +109,9 @@ function journalFilters189(root,available){
  });
 }
 function caseJournal189(s){
- const g=typeof taleGuide189==='function'&&taleGuide189(s);
- return g?'<div class="case189note">'+icon('quest')+'<span><b>'+escapeVale(g.title)+'</b><small>'+escapeVale(g.where)+'</small></span><strong>'+escapeVale(g.progress)+'</strong></div>':'';
+ const leads=typeof allLeads1810==='function'?allLeads1810(s):[];
+ const row=g=>'<div class="case189note">'+icon('quest')+'<span><b>'+escapeVale(g.title)+'</b><small>'+escapeVale(g.where)+' · '+escapeVale(g.task)+'</small></span><strong>'+escapeVale(g.progress)+'</strong></div>';
+ return leads.length?row(leads[0])+(leads.length>1?'<details class="offerWitness1810"><summary>Other leads · '+(leads.length-1)+'</summary>'+leads.slice(1).map(row).join('')+'</details>':''):'';
 }
 function departChoice189(parent,priorOpen){
  const sheet=parent.querySelector('.worldSheet'),offer=sheet.querySelector('details.road179');

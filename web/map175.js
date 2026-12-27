@@ -24,6 +24,7 @@ function questRows175(s,data,filter){
   rows.push({...g,kind,areas,where});
  };
  if(filter==='completed'){
+  for(const f of s.cases189?.files||[])if(f.verdict)add({key:'mystery189_'+f.id,title:cases189[f.id][0],where:cases189[f.id][4+f.verdict],progress:'3/3'},'done');
   for(let i=s.chapter-1;i>=0;i--){
    const z=({1:0,3:1,5:2,8:3})[i];
    add({key:'chapter'+i,title:story[i][0],where:'Chapter '+(i+1)},'done',z==null?[]:['zone:'+z]);
@@ -48,8 +49,7 @@ function questRows175(s,data,filter){
    const kind=g.ready?'ready':g.key===data.tracked[0].key?'primary':'secondary';
    add(g,kind,g.ready&&data.reward?[data.reward]:mapAreas175(g));
   }
-  const lead=typeof taleGuide189==='function'&&taleGuide189(s);
-  if(lead)add(lead,'secondary');
+  if(typeof allLeads1810==='function')for(const lead of allLeads1810(s))add(lead,'secondary');
   if(s.trace9?.focus>=0){
    const i=s.trace9.focus;
    add({key:'trace'+i,title:chronicles9[i][0],progress:bitCount9(s.trace9.mask[i])+'/2'},'secondary',['land:'+i]);
@@ -167,6 +167,12 @@ function mapAction175(op,arg){
  }
  if(op==='show175'){
   const g=a.rows175.find(g=>g.key===arg);
+  if(g?.areas.length&&g.key.startsWith('mystery189_')){
+   const id=Number(g.key.slice('mystery189_'.length));
+   const f=archive189(state,id);
+   if(f&&!f.verdict&&f.route&&!f.proof){state.cases189.focus=id;save();worldAtlas('lands',a.filter175,'mystery189')}
+   return true;
+  }
   if(g&&landmark175(g))worldAtlas('royal',a.filter175,g.key);
   else if(g?.areas.length)worldAtlas(atlasMode(g.areas[0]),a.filter175,g.key);
   return true;

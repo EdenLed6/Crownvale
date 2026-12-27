@@ -7,12 +7,13 @@ function validRealm16(s){
  if(s.drill16!==undefined&&s.drill16!==true)return false;
  const n=s.badges16??0;
  if(!Number.isInteger(n)||n<0||n>4095||((n>>6)&~n))return false;
+ if(s.banners1810!==undefined&&(!Number.isInteger(s.banners1810)||s.banners1810<0||s.banners1810>63||(s.banners1810&~(n>>6))))return false;
  if(s.scars16!=null&&s.scars16!==true)return false;
  const gift=s.gift16;
  if(gift!==undefined&&(!gift||!Number.isSafeInteger(gift.day)||gift.day<0||gift.day>1e8||!Number.isInteger(gift.count)||gift.count<1||gift.count>7))return false;
  const r=s.front16;
  return r===undefined||(!s.journey&&!!r&&typeof validAssault16==='function'&&validAssault16(r)&&
-   (r.phase==='fight'||r.phase==='prepare')&&(s.council13||r.id===0)&&(!r.id||r.id<6||!!(n&(1<<(r.id-6)))));
+   (!r.elite1810||!!(n&(1<<r.id)))&&(r.phase==='fight'||r.phase==='prepare')&&(s.council13||r.id===0)&&(!r.id||r.id<6||!!(n&(1<<(r.id-6)))));
 }
 function localDay16(now=Date.now()){
  const d=new Date(now);
@@ -52,10 +53,18 @@ function frontDoor16(s,i){
  const title=intro?'Defend Highkeep':(hard?'Veteran · ':'Defend ')+border13[i][0];
  const sub=intro?(s.drill16?'Practice · No losses':'First drill · +15 XP'):clear&&req?'Veteran needs '+req:expert?'Mastered · Practice':sorties14[id][1]+' attack · +'+(hard?18:10)+' '+supplyNames[gift];
  return '<div class="frontDoor16">'+btn('front16:enter-'+id,icon('shield')+'<span>'+title+'<small>'+sub+'</small></span><b>›</b>','march16')+
- (hard?btn('front16:enter-'+i,'Normal','plain16'):'')+'</div>'+(typeof armyTreaty189==='function'?armyTreaty189(s):'');
+ (hard?btn('front16:enter-'+i,'Normal','plain16'):'')+'</div>'+
+ (expert&&!intro?btn('front16:elite-'+(i+6),badge15('pennant')+'Expert siege · '+(s.banners1810&1<<i?'Banner won':'4 steel + 90 XP'),'elite1810'):'')+
+ (typeof armyTreaty189==='function'?armyTreaty189(s):'');
 }
 function frontReward16(s,r){
  const id=r.id,i=id%6,b=1<<id;
+ if(r.elite1810){
+  if(r.phase!=='won'||id<6||!(s.badges16&b)||(s.banners1810&1<<i))return '';
+  s.banners1810=(s.banners1810||0)|1<<i;
+  s.steel+=4;s.xp+=90;
+  return '<p>'+badge15('pennant')+border13[i][0]+' banner · +4 steel · +90 XP</p>';
+ }
  if(s.badges16&b)return '';
  s.badges16=(s.badges16||0)|b;
  const goods16={[border13[i][1]]:id>=6?18:10,steel:id>=6?3:0};
@@ -69,10 +78,12 @@ function frontReward16(s,r){
  return prices(goods16)+'<p>+'+xp+' XP'+(message?' · '+message:'')+'</p>'+
  (prior?'':'<small>'+border13[i][0]+' · 1 raid shield '+(s.council13.owner[i]===3?'active':'stored until claimed')+'</small>');
 }
-function enterFront16(id){
+function enterFront16(id,elite=false){
  if(!Number.isInteger(id)||id<0||id>=12||state.journey||townEditor||placement||brush||state.front16||(!state.council13&&id!==0))return;
- if(id>=6&&(!(state.badges16&1<<(id-6))||frontierGoal16(state,id-6)))return;
- const r=createAssault16(state,id);
+ if(elite){
+  if(id<6||!(state.badges16&1<<id))return;
+ }else if(id>=6&&(!(state.badges16&1<<(id-6))||frontierGoal16(state,id-6)))return;
+ const r=createAssault16(state,id,elite);
  if(state.scars16)r.keep.hp=Math.ceil(r.keep.max*.9);
  document.getElementById('banner41')?.remove();
  cancelControls();closePanel();state.front16=r;
@@ -98,7 +109,7 @@ function concludeFront16(r,abandon=false){
   '<h3>'+sorties14[r.id][0]+'</h3><b>'+r.kills+' defeated · '+r.wave+' / '+r.waves+' waves</b>'+
   (won?receipt||'<p>Practice complete</p>':lost)+
   '<small>All buildings retained</small>'+cta('close','Back to town','green')+
-  (!won?cta('front16:enter-'+r.id,'Try again',''):'')+'</div>',false);
+  (!won?cta('front16:'+(r.elite1810?'elite-':'enter-')+r.id,'Try again',''):'')+'</div>',false);
  // A volley tap released on the first result frame must not dismiss the reward.
  const report=modal.querySelector('.report16');
  const controls=Array.from(modal.querySelectorAll('button:enabled'));
@@ -111,6 +122,7 @@ function concludeFront16(r,abandon=false){
 function frontAction16(op){
  const r=liveAssault16();
  if(!r){
+  if(/^elite-\d+$/.test(op))return enterFront16(+op.slice(6),true);
   if(/^enter-\d+$/.test(op))return enterFront16(+op.slice(6));
   if(op==='mend'&&state.scars16&&state.stone>=3&&modal.querySelector('.report16')){
    state.stone-=3;delete state.scars16;closePanel();refresh();toast('Highkeep repaired');
@@ -173,14 +185,21 @@ function updateFront16(r,force=false){
  const mend=teach&&!hint&&damaged&&r.repairs;
  box.classList.toggle('hint16',!!hint);
  box.classList.toggle('mend17',!!mend);
- label('.call16',prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap ground to move your guards'):
+ const threat=assault16.threat(r);
+ const warning=threat&&!r.elite1810.broken;
+ const fireClock=threat==='fire'&&r.enemies.length?' '+Math.ceil(4-r.elite1810.clock)+'s':'';
+ const cue=warning?({shield:r.enemies.length===1?'Shield · Volley last foe':'Shields · Volley 2+ foes',rush:'Rush · Rally on foes',fire:'Fire'+fireClock+(r.repairs?' · Repair Highkeep':' · No repairs')})[threat]:'';
+ const counter=warning&&r.enemies.length&&({shield:'volley',rush:'rally',fire:'repair'})[threat];
+ box.classList.toggle('warning1810',!!warning);
+ label('.call16',prep&&warning?cue:prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap ground to move your guards'):
   hint?'Tap Volley, then a red squad':mend?(keepHit?'Tap Repair, then Highkeep':'Repair a damaged building'):
-  command16==='repair'?(keepHit?'Tap Highkeep to repair':'Tap a damaged wall or building'):command16==='volley'?'Tap enemies to rain arrows':
-  r.time<9?'Protect Highkeep · Tap to move guards':'Tap ground to rally');
+  command16==='repair'?(keepHit?'Tap Highkeep to repair':'Tap a damaged wall or building'):command16==='volley'?(counter==='volley'?cue:'Tap enemies to rain arrows'):
+  cue||(!threat?'':'✓ Countered · Rally guards')||(r.time<9?'Protect Highkeep · Tap to move guards':'Tap ground to rally'));
  for(const b of box.querySelectorAll('.order16')){
   const k=b.dataset.do.split(':')[1];
   const pressed=String(k===command16),disabled=k==='volley'?left>0:k==='repair'?!r.repairs||!damaged:false;
   if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
+  b.classList.toggle('counter1810',k===counter&&!disabled);
   if(b.disabled!==disabled)b.disabled=disabled;
   const name=k==='volley'?(left?'Volley in '+left+' seconds':'Volley'):k==='repair'?'Repair · '+r.repairs+' left':null;
   if(name&&b.getAttribute('aria-label')!==name)b.setAttribute('aria-label',name);

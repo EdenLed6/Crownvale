@@ -97,7 +97,19 @@ const assault16=(()=>{
   raider:[59,.91,11,1.19,1.25],sapper:[67,.86,8,1.25,1.38],rider:[68,1.65,15,1.28,1.46],archer:[45,.86,9,5.05,1.72],
   pike:[94,1.77,12,1.61,1.03],bow:[68,1.56,10,5.15,1.26],horse:[106,2.44,15,1.48,1.15],worker:[1,0,0,0,1]
  };
- const multiplier=(r,ally)=>ally?r.training:1+.05*r.id+(r.id>=6 ? .19 : 0);
+ // Expert replays use the ordinary wave formations and a rotating combat rule.
+ function threat(r){
+  return r.elite1810?['shield','rush','fire'][(r.id+(r.id<9?1:2)*(r.wave-1))%3]:null;
+ }
+ const active=(r,key)=>threat(r)===key&&!r.elite1810.broken;
+ function counter(r){
+  r.elite1810.broken=true;
+  for(const enemy of r.enemies){
+   enemy.cd=1.8;
+   hurt(r,enemy,24);
+  }
+ }
+ const multiplier=(r,ally)=>ally?r.training:(1+.05*r.id+(r.id>=6 ? .19 : 0))*(r.elite1810?1.235:1);
  function troop(r,p,t,ally){
   const [health,speed,force,range,delay]=stats[t],bonus=multiplier(r,ally),hp=Math.round(health*bonus);
   return {id:++r.seq,x:p.x,z:p.z,t,hp,max:hp,speed,force:Math.round(force*bonus),range,delay,yaw:Math.atan2(r.keep.x-p.x,r.keep.z-p.z)+(ally?Math.PI:0),moving:false,redeploy:false,hit:0,attack:0,cd:.3,cell:-1};
@@ -112,7 +124,7 @@ const assault16=(()=>{
    else u.hp=Math.min(u.max,u.hp+Math.ceil(u.max*.4));
   }
  }
- function create(s,id=0){
+ function create(s,id=0,elite=false){
   if(!Number.isInteger(id)||!plans[id])throw RangeError('Invalid assault');
   const keep=obj(s.town[0],0),local=p=>Math.abs(p.x-keep.x)<=H&&Math.abs(p.z-keep.z)<=H;
   const level=t=>Math.max(0,...s.town.filter(b=>b.t===t).map(b=>b.l));
@@ -128,6 +140,10 @@ const assault16=(()=>{
   const roads=(s.trim||[]).filter(p=>local(p)&&(p.t==='road'||p.t==='bridge')).map(({x,z,t})=>({x,z,t}));
   const r={id,phase:'prepare',wave:1,waves:plans[id].length,eta:3,bearing:sorties14[id][1],time:0,seq:0,kills:0,volley:0,repairs,maxRepairs:repairs,keep,forts,roads,allies:[],enemies:[],shots:[],next:[],roster,training:1+Math.min(.65,(treaty.drill?.08:0)+.05*level('barracks')+.02*level('forge')),lag:0};
   if(signal189)r.signal189=true;
+  if(elite){
+   if(id<6||!(s.badges16&1<<id))throw RangeError('Veteran victory required');
+   r.elite1810={broken:false,clock:0};
+  }
   r.rally=groundSpot(r,approach(r,4,0));
   guards(r);plan(r);
   return r;
@@ -138,6 +154,7 @@ const assault16=(()=>{
  }
  function hurt(r,b,damage){
   if(b.hp<=0)return;
+  if(active(r,'shield')&&b.slot===undefined&&!b.l&&b.t!=='worker')damage=Math.ceil(damage*.4);
   b.hp=Math.max(0,b.hp-damage);b.hit=.24;
   if(!b.hp&&b.l){b.dead=true;b.repair=0;b.open=b.t==='gate';cache.delete(r)}
  }
@@ -151,10 +168,12 @@ const assault16=(()=>{
    const q=groundSpot(r,p,false,null,from);
    if(!q)return false;
    r.rally=q;
+   const intercept=active(r,'rush')&&r.enemies.some(u=>d2(u,q)<=3.7**2);
    const g=grid(r);g.routes.clear();
    if(r.phase==='fight')for(const u of r.allies)if(u.t!=='worker'){
     u.redeploy=true;u.cell=-1;
    }
+   if(intercept){counter(r);reap(r)}
    if(r.phase==='prepare'){
     const used=new Set();
     for(const u of r.allies){
@@ -175,12 +194,14 @@ const assault16=(()=>{
    const spawn=groundSpot(r,target);
    if(!spawn)return false;
    r.repairs--;target.repair=4;
+   if(target===r.keep&&active(r,'fire')&&r.enemies.length){counter(r);reap(r)}
    r.allies.push({...troop(r,spawn,'worker',true),site:target.id});
    return true;
   }
   if(cmd==='volley'&&!r.volley&&r.enemies.length){
    const targets=r.enemies.filter(u=>u.hp>0&&d2(u,p)<=3.2**2);
    if(!targets.length)return false;
+   if(active(r,'shield')&&targets.length>=Math.min(2,r.enemies.length))counter(r);
    for(const b of targets){
     shot(r,{x:b.x-1.5,z:b.z+.75},b,'ally','volley');
     hurt(r,b,31+Math.min(r.keep.l,8)*2);
@@ -212,7 +233,7 @@ const assault16=(()=>{
   u.attack=.4;u.cd=u.delay;
   if(u.range>3)shot(r,u,b,ally?'ally':'enemy');
   const bonus=u.t==='sapper'&&b.l?3.5:u.t==='pike'&&b.t==='rider'||u.t==='horse'&&b.t==='archer'?1.8:1;
-  hurt(r,b,Math.round(u.force*bonus));
+  hurt(r,b,Math.round(u.force*bonus*(!ally&&active(r,'rush')?1.55:1)));
  }
  function walk(g,u,p,stop){
   const d=Math.sqrt(d2(u,p)),ahead=Math.min(u.speed*dt*(g.roads[idx(g,u)]?1.18:1),d-stop);
@@ -288,6 +309,15 @@ const assault16=(()=>{
     r.next=[];
    }
   }
+  if(active(r,'fire')&&r.enemies.length){
+   const e=r.elite1810;
+   e.clock+=dt;
+   if(e.clock>=3.99){
+    e.clock=0;
+    shot(r,r.enemies[0],r.keep,'enemy');
+    hurt(r,r.keep,46);
+   }
+  }
   for(let i=r.shots.length-1;i>=0;i--){
    const a=r.shots[i];a.f+=dt/.34;
    if(a.f>=1)r.shots.splice(i,1);
@@ -314,6 +344,7 @@ const assault16=(()=>{
    if(r.wave===r.waves)r.phase='won';
    else{
     r.wave++;r.eta=8;
+    if(r.elite1810){r.elite1810={broken:false,clock:0};r.volley=0}
     guards(r);plan(r);
    }
   }
@@ -338,6 +369,10 @@ const assault16=(()=>{
   const site=(b,i)=>inside(b)&&b.id===i&&typeof b.t==='string'&&b.t.length<=40&&int(b.l,1,12)&&b.max===hpFor(b.t,b.l)&&num(b.hp,0,b.max)&&b.dead===(b.hp===0)&&num(b.cd,0,2)&&num(b.repair,0,4)&&num(b.hit,0,.25)&&typeof b.open==='boolean';
   if(!site(r.keep,0)||!list(r.forts,1350)||!r.forts.every((b,i)=>site(b,i+1)&&b.t!=='keep')||!list(r.roads,1200)||!r.roads.every(a=>pointGrid(a)&&['road','bridge'].includes(a.t)))return false;
   if(r.waves!==plans[r.id].length||!int(r.wave,1,r.waves)||r.bearing!==sorties14[r.id][1]||!pointGrid(r.rally)||!num(r.time,0,3600)||!num(r.lag,0,dt)||!num(r.eta,0,8)||!num(r.volley,0,10)||!int(r.maxRepairs,2,5)||!int(r.repairs,0,r.maxRepairs)||!int(r.seq,1,128)||!int(r.kills,0,36)||!num(r.training,1,1.65))return false;
+  if(r.elite1810!==undefined){
+   const e=r.elite1810;
+   if(r.id<6||!e||typeof e.broken!=='boolean'||!num(e.clock,0,4)||threat(r)!=='fire'&&e.clock!==0||r.next?.length&&(e.clock||e.broken))return false;
+  }
   if(r.signal189!==undefined&&(r.signal189!==true||r.roster?.length!==5))return false;
   if(!list(r.roster,5)||r.roster.length<3||!r.roster.every(t=>['pike','horse','bow'].includes(t)))return false;
   const ids=new Set(),hostile=t=>['raider','archer','rider','sapper'].includes(t);
@@ -356,9 +391,9 @@ const assault16=(()=>{
   if(r.phase==='prepare'&&(r.time!==0||r.wave!==1||r.allies.length!==r.roster.length||!r.next.length))return false;
   return (r.phase==='lost')===r.keep.dead&&(r.phase!=='won'||r.wave===r.waves&&!r.next.length&&!r.enemies.length);
  }
- return {create,tick,order,valid};
+ return {create,tick,order,valid,threat};
 })();
-function createAssault16(s,id=0){return assault16.create(s,id)}
+function createAssault16(s,id=0,elite=false){return assault16.create(s,id,elite)}
 function tickAssault16(r,dt){assault16.tick(r,dt)}
 function orderAssault16(r,cmd,x,z){return assault16.order(r,cmd,x,z)}
 function validAssault16(r){return assault16.valid(r)}

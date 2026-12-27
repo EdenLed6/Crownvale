@@ -190,7 +190,14 @@ function pickTrips11(s,filter){
  const nextLamp=choices.find(g=>g.j.expanse!=null&&lampQuest11(s,g.j.expanse));
  if(nextLamp)add(nextLamp);
  const pool=typeof variedTrips189==='function'&&s.recent189?.length?variedTrips189(s,choices):choices;
- if(pool!==choices)add(pool.find(g=>!selected.includes(g)&&g.risk<=Math.min(5,2+Math.floor(s.chapter/3))));
+ if(pool!==choices){
+  const fresh=pool.find(g=>g.risk<=Math.min(5,2+Math.floor(s.chapter/3)));
+  if(fresh){
+   fresh.rotation1810=true;
+   if(selected.includes(fresh))selected.splice(selected.indexOf(fresh),1);
+   selected.splice(1,0,fresh);
+  }
+ }
  const varied=suggest10(s);
  if(varied>=0)add(choices.find(g=>g.j.expanse===varied));
  for(const section of ['zone:','wild:','land:']){
@@ -232,7 +239,7 @@ function finder11(filter='best',reset=false){
   const shown=offeredRisk===g.risk?g:tripSpec11(state,g.key,offeredRisk);
   const links=filter==='best'?stakes14(state,shown.j).filter(r=>r.eligible):[];
   const first=links[0],focus=matches.map(q=>q.title).join(' · ');
-  const reason=filter==='best'?planReason15(state,g,on,first,lamp)+' · ':'';
+  const reason=filter==='best'?(g.rotation1810&&!on&&!first&&!lamp?'Change of pace':planReason15(state,g,on,first,lamp))+' · ':'';
   const also=['ink','ore'].includes(filter)&&g.earn.ore&&g.earn.ink?' · Also +'+(filter==='ore'?g.earn.ink+' insight':g.earn.ore+' ore'):'';
   const goal=filter==='best'&&focus?focus:first?links.map(r=>r.title+' · '+r.detail).join(' / '):lamp?lamp[4]:shortGoal11(state,g,filter);
   const why=filter==='best'&&on&&matches.some(q=>q.order)?orderPay14(matches):first?first.returnRule:lamp?lamp[2]+' · +40 XP':filter==='tale'?(state.tales11?.[i]?'✓ Settled':'Pennant · +30 XP'):filter==='keepsake'?(g.first?'Find ':'✓ ')+g.gift+' · Highkeep'+(g.first?' · +95 XP':' · Hunt +3 Starsteel'):'Clear · '+prize11(shown,filter==='best'&&i!=null?'ore':filter);

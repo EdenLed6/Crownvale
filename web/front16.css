@@ -82,3 +82,7 @@
 .front16.deployed17 .begin16,.front16.mend17 [data-do="front16:repair"]{outline:2px solid #ffda77;box-shadow:0 0 12px #ffaf4c99}
 .front16.deployed17 .call16{color:#caffde;border-color:#7dd5ae}
 .front16 .orders16:has(.begin16) .order16{font-size:13px;line-height:1.08;padding:2px}
+.c13board button.elite1810{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:4px 7px;color:#fff1bb;font:800 14px/1.15 Nunito;margin:0 0 7px;border:1px solid #d29955;border-radius:12px;background:linear-gradient(#6e3542,#3d2432)}
+.c13board button.elite1810 i{width:22px;height:22px}
+.front16.warning1810 .call16{color:#fff5d1;background:#692836f5;border-color:#ffa778}
+.front16 .orders16 .counter1810{outline:2px solid #ffce75;box-shadow:0 0 10px #ff9448aa}

@@ -22,6 +22,13 @@ const regionDramas189=[
  ['Oakbound','Loggers crossed a forbidden boundary.',9,5],
  ['Last light','The royal beacon has gone dark.',2,0]
 ];
+// Alternating return objectives switch on the next twenty-incident cycle.
+// An 18.9 promise already selected or in the field keeps its original terms.
+function returning1810(turn){return !!((turn+Math.floor(turn/20))%2)}
+function vowJob1810(i,r,p){
+ const changed=r.plan===p?r.return1810===true:returning1810(r.turn);
+ return drama189(i,r)[2+p]+(changed?10:0);
+}
 // Distinct win conditions. Neither path requires defeating the same boss again.
 const vows189=[
  ['Bread run','food','Gather 2 caches · reach the flag',0,2],
@@ -33,7 +40,17 @@ const vows189=[
  ['Escort','shield','Escort the scout · 4 hits max',1,4],
  ['New road','gold','Chart 30% · reach the flag',2,30],
  ['Torch relay','fire','Light three signal fires',1,3],
- ['Green oath','potion','Gather 2 caches without kills',3,2]
+ ['Green oath','potion','Gather 2 caches without kills',3,2],
+ ['Trading post','gold','Bring two different cache types to the flag',0],
+ ['Shield wall','shield','Defeat 2 before opening any cache',1],
+ ['Kiln watch','fire','Guard two kilns · 3s each · hits reset',2],
+ ['Safe passage','heart','Reach scout · no kills on return leg',3],
+ ['Dispatch','map','Race through 3 posts · lose 8s per hit',0],
+ ['Safe conduct','quest','Meet envoy · chart 30% or pay 3 food',0],
+ ['Bodyguard','shield','Meet scout · take at most 1 hit on escort',1],
+ ['Survey crew','map','Visit 2 local sites and chart 35%',2],
+ ['Signal code','fire','Reach flag · repeat the three crests',1],
+ ['Seed vault','potion','Hold flag for 5s · leave caches sealed',3]
 ];
 const banners189=[['Commons','heart','Heal 4 on first hit'],['Garrison','shield','Reserve or faster volleys'],['Guild','gold','+2 gold on local wins'],['Grove','potion','+1 sight here']];
 const crafts189=[
@@ -74,9 +91,15 @@ function openRegion189(s,i){
 }
 function drama189(i,r){return regionDramas189[(i+7*r.turn)%regionDramas189.length]}
 function delivery189(s,i,r,plan){
- const job=drama189(i,r)[2+plan],v=vows189[job],k=v[3];
+ const job=vowJob1810(i,r,plan),v=vows189[job],k=v[3];
  const deadline=90+15*Number(joins189(s,3));
- const goal=job===4?'Reach flag · '+deadline+'s':job===5?'Meet envoy · '+(joins189(s,5)?'free':'offer 3 food'):v[2];
+ let goal=job===14?'3 posts · '+deadline+'s · -8s per hit':job===15&&joins189(s,5)?'Envoy · free with district':job===4?'Reach flag · '+deadline+'s':job===5?'Meet envoy · '+(joins189(s,5)?'free':'offer 3 food'):v[2];
+ const spent=s.depleted?.['land:'+i];
+ if(spent?.length&&[0,9,10].includes(job)){
+  const slots=Array.from({length:6},(_,n)=>n).filter(n=>!spent.includes('cache-'+n));
+  const stock=job===10?new Set(slots.map(n=>n%3)).size:slots.length;
+  if(stock<2)goal=supplyGoal1810(job,stock);
+ }
  return {job,k,goal,deadline};
 }
 function reliefPay189(s,i,r,k,tier,clear){
@@ -96,7 +119,7 @@ function regionCard189(s,i,tier,expanded=false){
  };
  const crest='Relief · '+(r.flag<0?'':banners189[r.flag][0]+' · ');
  const aid=r.loss?'<small>Setback · Relief gives +'+(2*r.loss)+' HP on first hit</small>':'';
- return '<details class="region189"'+(expanded?' open':'')+'><summary>'+glyph(r.plan<0?'quest':'map')+' '+crest+(r.plan<0?name:vows189[drama189(i,r)[2+r.plan]][0]+' ✓')+'</summary>'+
+ return '<details class="region189"'+(expanded?' open':'')+'><summary>'+glyph(r.plan<0?'quest':'map')+' '+crest+(r.plan<0?name:vows189[vowJob1810(i,r,r.plan)][0]+' ✓')+'</summary>'+
  '<p>'+story+'</p>'+aid+'<div>'+card(0)+card(1)+'</div><small>Return alive · Ally perk at 3/3</small><small>'+(r.plan<0?'Optional · Pick one for this road':'Included on either surface trip · Tap again to clear')+'</small></details>';
 }
 function vowPick189(arg){
@@ -105,6 +128,7 @@ function vowPick189(arg){
  const [,a,b,c]=found,i=+a,node=modal.querySelector('.region189[open] [data-do="vow189:'+arg+'"]');
  if(!node||!regions23[i]||!openRegion189(state,i)||atlas23.selection!=='land:'+a||atlas23.under43||+b!==province189(state,i).turn)return;
  const r=province189(state,i,true);r.plan=r.plan===+c?-1:+c;
+ if(r.plan>=0&&returning1810(r.turn))r.return1810=true;else delete r.return1810;
  save();
  node.closest('.region189').outerHTML=regionCard189(state,i,atlas23.tier,true);
  modal.querySelector('.region189').scrollIntoView({block:'nearest'});
@@ -137,7 +161,7 @@ function pledgeReady189(s,j){
  const free=flood.list.filter(c=>j.grid[c]===1&&flood.dist[c]>4&&!busy.has(c));
  if(free.length<3)return;
  const sites=[.1,.48,.85].map(f=>free[Math.floor(f*free.length)]);
- j.relief189={turn:r.turn,plan:r.plan,job,k,sites,last:j.hp,ticks:0,hits:0,fires:0,deadline,left:deadline,done:false,failed:false};
+ j.relief189={...(job>=10?{return1810:true}:{}),turn:r.turn,plan:r.plan,job,k,sites,last:j.hp,ticks:0,hits:0,fires:0,deadline,left:deadline,done:false,failed:false};
 }
 function validRealm189(s){
  const int=(x,n)=>Number.isInteger(x)&&x>=0&&x<=n;
@@ -145,7 +169,7 @@ function validRealm189(s){
   const a=s.reaches189;
   if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length>20)return false;
   for(const [name,r] of Object.entries(a)){
-   if(!/^(?:[0-9]|1[0-9])$/.test(name)||!r||!int(r.turn,999999)||![-1,0,1].includes(r.plan)||![-1,0,1,2,3].includes(r.flag)||!int(r.loss,3)||
+   if(!/^(?:[0-9]|1[0-9])$/.test(name)||!r||!int(r.turn,999999)||(r.return1810!==undefined&&(r.return1810!==true||!returning1810(r.turn)||r.plan<0))||![-1,0,1].includes(r.plan)||![-1,0,1,2,3].includes(r.flag)||!int(r.loss,3)||
     !Array.isArray(r.links)||r.links.length!==4||!r.links.every(n=>int(n,3)))return false;
   }
  }
@@ -155,8 +179,11 @@ function validRealm189(s){
  if(q===undefined)return true;
  // validWild also validates an isolated journey with no kingdom fields.
  const r=s.v===undefined?q:s.reaches189?.[j.expanse];
- return !!(q&&int(j.expanse,19)&&int(q.turn,999999)&&int(q.plan,1)&&j.wild==='expanse'&&!j.under43&&r&&r.plan>=0&&r.turn===q.turn&&r.plan===q.plan&&q.job===drama189(j.expanse,r)[2+r.plan]&&
+ return !!(q&&int(j.expanse,19)&&int(q.turn,999999)&&int(q.plan,1)&&j.wild==='expanse'&&!j.under43&&r&&r.plan>=0&&r.turn===q.turn&&r.plan===q.plan&&q.job===vowJob1810(j.expanse,r,r.plan)&&q.return1810===r.return1810&&
+  (q.return1810===undefined||q.return1810===true&&returning1810(q.turn))&&
   q.k===vows189[q.job][3]&&Array.isArray(q.sites)&&q.sites.length===3&&new Set(q.sites).size===3&&q.sites.every(c=>int(c,840)&&j.grid?.[c])&&
+  (q.job===13&&q.fires?int(q.oath1810,j.kills):q.oath1810===undefined)&&
+  (![13,16].includes(q.job)||q.fires<=1)&&
   Number.isFinite(q.last)&&q.last>=0&&Number.isFinite(q.ticks)&&q.ticks>=0&&q.ticks<=8&&int(q.hits,5)&&int(q.fires,3)&&[90,105].includes(q.deadline)&&Number.isFinite(q.left)&&q.left>=0&&q.left<=q.deadline&&
   typeof q.done==='boolean'&&typeof q.failed==='boolean'&&!(q.done&&q.failed));
 }
@@ -164,23 +191,52 @@ function validRealm189(s){
 const reliefBearings189=new WeakMap();
 function reliefSite189(j){
  const q=j.relief189;
- return q.sites[q.job===8?Math.min(2,q.fires):q.job===1||q.job===6?2:1];
+ if(q.job===12||q.job===13||q.job===16)return q.sites[q.fires?2:0];
+ return q.sites[q.job===8||q.job===14?Math.min(2,q.fires):q.job===1||q.job===6?2:1];
 }
 function byFlag189(j){
  const p=fieldPoint(reliefSite189(j));
  return dist(j,p)<2.65&&bestiarySight(j,p);
 }
-function reliefWares189(j){return j.nodes.filter(n=>n.stash&&n.done&&!n.spentBefore).length}
+function reliefWares189(j){return j.nodes.some(n=>n.stash&&n.done&&!n.spentBefore)}
+function supplyGoal1810(job,stock){
+ return 'Depleted · '+(stock?'1 cache + ':'')+'chart '+(stock?15:30)+'%'+(job===9?' · No kills':' · then flag');
+}
+function reserve1810(j){
+ const different=j.relief189.job===10;
+ let first,collected,need=0,have=0;
+ for(const n of j.nodes){
+  if(!n.stash||n.spentBefore)continue;
+  if(!need){first=n.t;need=1}
+  else if(!different||first!==n.t)need=2;
+  if(!n.done)continue;
+  if(!have){collected=n.t;have=1}
+  else if(!different||collected!==n.t)return '';
+ }
+ const map=(2-need)*15;
+ if(have<need)return (different?'Kinds ':'Cache ')+have+'/'+need;
+ if(map&&exploration(j)<map)return 'Chart '+exploration(j)+'/'+map+'%';
+ return '';
+}
+function fieldTarget1810(job){return ![9,11,17].includes(job)}
 function reliefTask189(s,j){
  const q=j.relief189,at=byFlag189(j),where='Reach flag';
  if(q.done)return '✓ Return alive';
  if(q.failed)return 'Lost · Retry next trip';
  switch(q.job){
-  case 0:case 9:{
-   const collected=reliefWares189(j);
-   if(collected<2)return 'Cache '+collected+'/2'+(q.job===9?' · No kills':'');
-   return where;
+  case 0:case 9:case 10:{
+   const missing=reserve1810(j);
+   return missing?missing+(q.job===9?' · No kills':''):where;
   }
+  case 11:return 'Foes '+j.kills+'/2 · No loot';
+  case 12:return 'Kiln '+(q.fires+1)+' · '+Math.floor(q.ticks)+'/3s';
+  case 13:return q.fires?'No kills':'Find scout';
+  case 14:return 'Post '+(q.fires+1)+' · '+Math.ceil(q.left)+'s';
+  case 15:return at?'Map · Treaty':'Envoy';
+  case 16:return q.fires?'Hits '+q.hits+'/1':'Find scout';
+  case 17:return 'Sites '+Math.min(j.found,2)+'/2 · '+exploration(j)+'/35%';
+  case 18:return at?'Map · Code '+q.fires+'/3':'Code';
+  case 19:return 'Sealed · '+Math.floor(q.ticks)+'/5s';
   case 1:return j.kills<3?'Fight '+j.kills+'/3':where;
   case 2:return 'Hold '+Math.floor(q.ticks)+'/8s';
   case 3:return 'No kills';
@@ -205,7 +261,7 @@ function reliefBearing189(j){
 function reliefHint189(j){
  const q=j.relief189;
  if(q.done||q.failed)return '';
- const show=q.job!==9&&(q.job!==0||reliefWares189(j)>=2)&&(q.job!==1||j.kills>=3)&&(q.job!==7||exploration(j)>=30);
+ const show=fieldTarget1810(q.job)&&(![0,10].includes(q.job)||!reserve1810(j))&&(q.job!==1||j.kills>=3)&&(q.job!==7||exploration(j)>=30);
  return '⚑ '+reliefTask189(state,j)+(show?' '+reliefBearing189(j):'');
 }
 function finishRelief189(j,win){
@@ -222,7 +278,7 @@ function tickRelief189(j,dt){
  if(!q||q.done||q.failed||j.deep6?.below||j.road||j.hp<=0)return;
  const near=byFlag189(j);
  switch(q.job){
-  case 0:if(near&&reliefWares189(j)>=2)finishRelief189(j,true);break;
+  case 0:case 10:if(near&&!reserve1810(j))finishRelief189(j,true);break;
   case 1:if(near&&j.kills>=3)finishRelief189(j,true);break;
   case 2:
    q.ticks=near?Math.min(8,q.ticks+dt):0;
@@ -240,22 +296,77 @@ function tickRelief189(j,dt){
    break;
   case 7:if(near&&exploration(j)>=30)finishRelief189(j,true);break;
   case 8:if(near&&++q.fires===3)finishRelief189(j,true);break;
-  case 9:if(j.kills||reliefWares189(j)>=2)finishRelief189(j,!j.kills);break;
+  case 9:if(j.kills||!reserve1810(j))finishRelief189(j,!j.kills);break;
+  case 11:if(reliefWares189(j)||j.kills>=2)finishRelief189(j,!reliefWares189(j));break;
+  case 12:
+   q.ticks=near&&j.hp>=q.last?Math.min(3,q.ticks+dt):0;
+   q.last=j.hp;
+   if(q.ticks===3){q.ticks=0;if(++q.fires===2)finishRelief189(j,true)}
+   break;
+  case 13:case 16:
+   if(!q.fires){
+    if(near){q.fires=1;q.last=j.hp;if(q.job===13)q.oath1810=j.kills}
+   }else{
+    if(j.hp<q.last&&q.job===16)q.hits++;
+    q.last=j.hp;
+    const broken=q.job===13?j.kills>q.oath1810:q.hits>1;
+    if(broken||near)finishRelief189(j,!broken);
+   }
+   break;
+  case 14:
+   q.left=Math.max(0,q.left-dt-(j.hp<q.last?8:0));q.last=j.hp;
+   if(!q.left)finishRelief189(j,false);
+   else if(near&&++q.fires===3)finishRelief189(j,true);
+   break;
+  case 17:if(j.found>=2&&exploration(j)>=35)finishRelief189(j,true);break;
+  case 19:
+   if(reliefWares189(j))finishRelief189(j,false);
+   else if((q.ticks=near?Math.min(5,q.ticks+dt):0)===5)finishRelief189(j,true);
+   break;
  }
+}
+function envoyPrice1810(s,j){
+ return joins189(s,5)||j.relief189.job===15&&exploration(j)>=30?0:3;
+}
+function code1810(j){
+ const start=((j.seed>>>0)+j.relief189.turn)%3,step=j.seed%2?1:2;
+ return [start,(start+step)%3,(start+2*step)%3];
+}
+function signals1810(j){
+ const q=j.relief189,icons=['fire','shield','heart'],names=['Fire','Shield','Heart'];
+ const code=code1810(j);
+ return '<div class="signals1810"><div>'+code.map((id,i)=>'<span class="'+(i<q.fires?'lit':i===q.fires?'next':'')+'">'+(i<q.fires?'✓':glyph(icons[id]))+'</span>').join(' · ')+'</div>'+
+ icons.map((pic,k)=>btn('parley189:'+q.turn+'-'+q.fires+'-'+k,glyph(pic),'',names[k])).join('')+'</div>';
 }
 function reliefCard189(s,j){
  const q=j.relief189,[name,pic]=vows189[q.job],r=province189(s,j.expanse);
- const pay=joins189(s,5)?0:3,meet=q.job===5&&!q.done&&!q.failed&&byFlag189(j);
- const hint=q.done||q.failed?'':delivery189(s,j.expanse,r,q.plan).goal;
- const bearing=hint&&q.job!==9?reliefBearing189(j):'';
+ const pay=envoyPrice1810(s,j),at=!q.done&&!q.failed&&byFlag189(j),meet=[5,15].includes(q.job)&&at;
+ let hint=q.done||q.failed?'':delivery189(s,j.expanse,r,q.plan).goal;
+ if(hint&&[0,9,10].includes(q.job)&&j.nodes.some(n=>n.stash&&n.spentBefore)){
+  const samples=j.nodes.filter(n=>n.stash&&!n.spentBefore);
+  const shortage=2-Math.min(2,q.job===10?new Set(samples.map(n=>n.t)).size:samples.length);
+  if(shortage)hint=supplyGoal1810(q.job,2-shortage);
+ }
+ const bearing=hint&&fieldTarget1810(q.job)?reliefBearing189(j):'';
  return '<section class="relief189"><b>'+glyph(pic)+name+' · '+reliefTask189(s,j)+'</b>'+
  (hint?'<small>'+hint+(bearing?' · ⚑ '+bearing:'')+'</small>':'')+
+ (at&&q.job===18?signals1810(j):'')+
  (meet?cta('parley189:'+q.turn,icon('quest')+(pay?'Share 3 food · '+s.food+' held':'Envoy treaty'),'green',s.food<pay):'')+'</section>';
 }
 function parley189(arg){
  const j=state.journey,q=j?.relief189;
- if(!q||q.done||q.failed||q.job!==5||!byFlag189(j)||j.deep6?.below||j.road||j.hp<=0||String(q.turn)!==arg||modal.hidden||!modal.querySelector('.relief189 [data-do="parley189:'+arg+'"]'))return;
- const price=joins189(state,5)?0:3;if(state.food<price)return;
+ if(!q||q.done||q.failed||!byFlag189(j)||j.deep6?.below||j.road||j.hp<=0||modal.hidden)return;
+ const m=/^(\d{1,6})(?:-([012])-([012]))?$/.exec(arg);
+ if(!m||String(q.turn)!==m[1]||!modal.querySelector('.relief189 [data-do="parley189:'+arg+'"]'))return;
+ if(q.job===18){
+  if(+m[2]!==q.fires)return;
+  if(+m[3]===code1810(j)[q.fires])q.fires++;
+  else{q.fires=0;toast('Code reset')}
+  if(q.fires===3)finishRelief189(j,true);else save();
+  fieldMap(j);return;
+ }
+ if(![5,15].includes(q.job)||m[2]!=null)return;
+ const price=envoyPrice1810(state,j);if(state.food<price)return;
  state.food-=price;finishRelief189(j,true);fieldMap(j);
 }
 function realmReturn189(s,j,fell){
@@ -272,7 +383,7 @@ function realmReturn189(s,j,fell){
  const name=drama189(i,r)[0],k=q.k,[clan,pic,effect]=banners189[k];
  const {local,qty,gold,ore,xp}=reliefPay189(s,i,r,k,j.tier,j.cleared);
  s[local]+=qty;s.gold+=gold;if(ore)s.domain.ore+=ore;
- r.turn++;r.plan=-1;r.flag=k;r.loss=0;
+ r.turn++;r.plan=-1;delete r.return1810;r.flag=k;r.loss=0;
  r.links[k]=Math.min(3,r.links[k]+1);
  s.xp+=xp;
  const message=name+' · '+clan+' '+r.links[k]+'/3';
@@ -298,7 +409,7 @@ function terrainShift189(r,grid){
 }
 function reliefChart189(el,j,mini=false){
  const q=j.relief189;
- if(!q||q.failed||q.done||q.job===9||!el||!trailCharts.get(j)?.map)return;
+ if(!q||q.failed||q.done||!fieldTarget1810(q.job)||!el||!trailCharts.get(j)?.map)return;
  const k=reliefSite189(j);
  if(!j.fog[k])return;
  const c=el.getContext('2d'),{pos}=trailCharts.get(j).map,[px,py]=pos(j),[x,y]=pos(fieldPoint(k));
@@ -344,13 +455,13 @@ function reliefScene189(s,j){
   box3(g,color,-.65,pole-.14,-.39,.57,.29,.075);
   camp=model(g);const p={x:-1.6,z:29.3};camp.position.set(p.x,floor(p),p.z);
  }
- if(q&&q.job!==9){
+ if(q&&fieldTarget1810(q.job)){
   const g=new T.Group();
   post(g,timber,0,1,0,.075,2.15);box3(g,0xd088ff,.45,1.81,0,.88,.51,.09);
   for(let i=0;i<8;i++)box3(g,cream,.97*Math.sin(i*Math.PI/4),.08,.97*Math.cos(i*Math.PI/4),.42,.069,.16).rotation.y=i*Math.PI/4;
-  if(q.job===8){post(g,timber,.6,.41,.47,.12,.82);cone(g,0xff9827,.6,1,.47,.24,.66)}
+  if([8,12,18].includes(q.job)){post(g,timber,.6,.41,.47,.12,.82);cone(g,0xff9827,.6,1,.47,.24,.66)}
   marker=model(g);
-  if(q.job===5||q.job===6){
+  if([5,6,13,15,16].includes(q.job)){
    const o=new T.Group();box3(o,0x5066a3,0,.54,0,.47,.71,.43);box3(o,0xffcb98,0,1,.015,.36,.32,.33);
    for(const x of [-.12,.12])box3(o,timber,x,.15,0,.16,.3,.19);
    cone(o,0x744c8a,0,1.27,0,.33,.37);scout=model(o);
@@ -364,8 +475,9 @@ function reliefScene189(s,j){
   marker.visible=live&&dist(j,p)<sight(j)&&bestiarySight(j,p);
   if(marker.visible)marker.position.set(p.x,floor(p),p.z);
   if(!scout)return;
-  scout.visible=live&&(q.job===6||marker.visible);
-  if(q.job===5)scout.position.set(p.x-.51,floor(p),p.z);
+  const follow=q.job===6||([13,16].includes(q.job)&&q.fires);
+  scout.visible=live&&(follow||marker.visible);
+  if(!follow)scout.position.set(p.x-.51,floor(p),p.z);
   else if(live){
    if(!track.length||dist(j,track.at(-1))>.2)track.push({x:j.x,z:j.z});
    if(track.length>7)track.shift();

@@ -57,3 +57,7 @@
 @media(max-height:480px){#modal .cvChart .book175{gap:3px;padding:6px}#modal .cvChart .book175 .worldHead{margin-block:0}#modal .cvChart .book175 .lanes189 button{flex-direction:row}#modal .cvChart .book175 .lanes189 button i{width:16px;height:16px}}
 @media(prefers-reduced-motion:no-preference){html:not(.still6) #modal .booked189 .departure189 button:not([hidden]){animation:choose189 .19s ease-out}}
 @keyframes choose189{from{transform:translateY(4px);opacity:.65}to{transform:translateY(0);opacity:1}}
+
+#modal .report1810{display:grid;gap:6px;padding:9px;border:1px solid #b59460;border-radius:10px;margin:6px 0;min-width:0}
+#modal .report1810 textarea{background:#172e32;color:#ffefcd;font:14px/1.4 Nunito;padding:6px;border-radius:6px;width:100%;box-sizing:border-box;min-width:0}
+#modal .report1810 button{min-height:46px}
