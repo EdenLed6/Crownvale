@@ -1,0 +1,51 @@
+
+BEGIN hud32 2026-12-26T23:26:47.183Z
+HUD layouts 60 []
+
+PASS hud32 2026-12-26T23:26:58.065Z
+
+BEGIN combat151 2026-12-26T23:26:58.067Z
+OK Direct skills, locked mount and fighting style
+OK Telegraph, stamina, cooldown, counter and stale touches
+OK Brace by touch in a real hunt
+OK Safe rehearsal, interruption and real bind
+OK Both hands, small landscape and portrait layouts with incoming hit
+
+PASS combat151 2026-12-26T23:27:05.661Z
+
+BEGIN battle5 2026-12-26T23:27:05.665Z
+PASS 31 combat and state assertions
+PASS tactical pause, touch orders, mounted movement, save resume, 10 layouts
+
+PASS battle5 2026-12-26T23:27:15.715Z
+
+BEGIN combat91 2026-12-26T23:27:15.718Z
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 92, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 66, evade: 0 }
+  ],
+  death: true
+}
+One-tap Briarwood {
+  start: 108,
+  low: 80,
+  hits: 2,
+  evades: 0,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+PASS automatic and manual incoming damage, optional assistance, manual dodge, fatal blow, one-tap navigation, healing and boss handoff
+
+PASS combat91 2026-12-26T23:27:23.557Z
+
+BEGIN tactics7 2026-12-26T23:27:23.559Z
+{ strokes: 15000, builds: 9, regions: 100, patterns: 720 }
+
+PASS tactics7 2026-12-26T23:27:31.735Z

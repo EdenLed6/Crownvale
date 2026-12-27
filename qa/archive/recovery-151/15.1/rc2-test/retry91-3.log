@@ -1,0 +1,40 @@
+
+BEGIN city25 2026-12-26T23:26:47.205Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '320x568 build focus hidden at 1.68'
++ ]
+- []
+
+    at qa-stages\rc2-test\tests\city25.cjs:94:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL city25 2026-12-26T23:26:54.675Z
+
+BEGIN resume22 2026-12-26T23:26:54.676Z
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+
+PASS resume22 2026-12-26T23:27:00.517Z
+
+BEGIN settings151 2026-12-26T23:27:00.518Z
+PASS settings groups, active state, support and licenses, three illustrated gestures, HUD sample and reload
+
+PASS settings151 2026-12-26T23:27:06.293Z
+
+BEGIN combat11-ui 2026-12-26T23:27:06.296Z
+PASS two-hit audio, 4 boss handoffs and counters, 240 cancel, slip and committed counter groups
+
+PASS combat11-ui 2026-12-26T23:27:19.560Z
+
+BEGIN field9 2026-12-26T23:27:19.561Z
+PASS field contracts, escape, touch, handedness, trials { posts: 600, pacts: 320 }
+
+PASS field9 2026-12-26T23:27:30.354Z

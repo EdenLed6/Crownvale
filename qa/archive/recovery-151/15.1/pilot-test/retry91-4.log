@@ -1,0 +1,44 @@
+
+BEGIN menus25 2026-12-26T23:19:34.721Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2026-12-26T23:19:43.106Z
+
+BEGIN experience15 2026-12-26T23:19:43.107Z
+PASS save preview, licenses, undo, 12 accessible boards, health, hunt, zoom and reversible project/watch swaps
+
+PASS experience15 2026-12-26T23:19:52.736Z
+
+BEGIN city151 2026-12-26T23:19:52.737Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'no reason for zero boss credit'
++ ]
+- []
+
+    at qa-stages\pilot-test\tests\city151.cjs:73:38 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL city151 2026-12-26T23:20:00.408Z
+
+BEGIN siege14 2026-12-26T23:20:00.409Z
+PASS 12 solvable and losable battles, guarded lanes, raid, resume, stale turn, rewards, layouts and Back [
+  '0101',     '00201',
+  '00011',    '002101',
+  '002202',   '0001021',
+  '2111202',  '1220101',
+  '10202121', '01111100',
+  '01202100', '222112102'
+]
+
+PASS siege14 2026-12-26T23:20:04.361Z

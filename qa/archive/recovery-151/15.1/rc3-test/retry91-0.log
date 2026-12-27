@@ -1,0 +1,19 @@
+
+BEGIN city25 2026-12-26T23:28:22.707Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-26T23:28:31.387Z
+
+BEGIN layout 2026-12-26T23:28:31.388Z
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 112, 19, 16971 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+
+PASS layout 2026-12-26T23:28:41.523Z
+
+BEGIN flows 2026-12-26T23:28:41.523Z
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+
+PASS flows 2026-12-26T23:28:52.669Z

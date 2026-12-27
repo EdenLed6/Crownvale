@@ -1,0 +1,21 @@
+
+BEGIN combat151 2026-12-26T23:28:22.763Z
+OK Direct skills, locked mount and fighting style
+OK Telegraph, stamina, cooldown, counter and stale touches
+OK Brace by touch in a real hunt
+OK Safe rehearsal, interruption and real bind
+OK Both hands, small landscape and portrait layouts with incoming hit
+
+PASS combat151 2026-12-26T23:28:31.772Z
+
+BEGIN player15 2026-12-26T23:28:31.774Z
+focus contained true
+recovery [ 87, true, true, true ]
+PASS focus, recovery, previews, cover award
+
+PASS player15 2026-12-26T23:28:37.170Z
+
+BEGIN shell9 2026-12-26T23:28:37.171Z
+PASS shell [ 84, 84, 84, 84, 84, 84 ]
+
+PASS shell9 2026-12-26T23:28:43.843Z

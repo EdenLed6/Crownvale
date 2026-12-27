@@ -1,0 +1,17 @@
+Test,Result,Log
+settings151,PASS,retry91-3.log
+city25,PASS,retry91-0.log
+city151,PASS,retry91-1.log
+combat151,PASS,retry91-4.log
+city27,PASS,retry91-2.log
+field151,PASS,retry91-3.log
+player15,PASS,retry91-4.log
+controls6,PASS,retry91-2.log
+experience15,PASS,retry91-1.log
+access43,PASS,retry91-3.log
+layout,PASS,retry91-0.log
+shell9,PASS,retry91-4.log
+siege14,PASS,retry91-2.log
+gestures27,PASS,retry91-1.log
+menus25,PASS,retry91-3.log
+flows,PASS,retry91-0.log

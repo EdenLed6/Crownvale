@@ -1,0 +1,23 @@
+
+BEGIN controls6 2026-12-26T23:19:34.709Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2026-12-26T23:19:39.305Z
+
+BEGIN flows 2026-12-26T23:19:39.307Z
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+
+PASS flows 2026-12-26T23:19:54.739Z
+
+BEGIN combat151 2026-12-26T23:19:54.741Z
+OK Direct skills, locked mount and fighting style
+OK Telegraph, stamina, cooldown, counter and stale touches
+OK Safe rehearsal, interruption and real bind
+OK Both hands, small landscape and portrait layouts with incoming hit
+
+PASS combat151 2026-12-26T23:20:00.552Z
+
+BEGIN gestures27 2026-12-26T23:20:00.553Z
+Gesture faults []
+
+PASS gestures27 2026-12-26T23:20:04.302Z

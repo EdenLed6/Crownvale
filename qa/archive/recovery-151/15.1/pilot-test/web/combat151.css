@@ -1,0 +1,24 @@
+#hud .skills151,#hud .guard151{
+ position:absolute;bottom:calc(var(--bottom) + 117px);right:calc(var(--right) + var(--offset151));
+ width:45px;height:48px;padding:0;display:flex;gap:1px;flex-direction:column;font-size:12px;
+ color:#fff2c2;pointer-events:auto;--offset151:78px
+}
+#hud .skills151 i{width:22px;height:22px}
+#hud .guard151{--offset151:126px;background:#793022;border:2px solid #ffd16a}
+#hud .guard151[hidden]{display:none}
+html.left43 #hud :is(.guard151,.skills151){right:auto;left:calc(var(--left) + var(--offset151))}
+@media (orientation:landscape){
+ #hud :is(.guard151,.skills151){right:auto;bottom:var(--bottom);left:calc(var(--left) + 48px + var(--offset151))}
+ html.left43 #hud :is(.guard151,.skills151){left:auto;right:calc(var(--right) + 48px + var(--offset151))}
+}
+#hud .hrArt b:not(:empty)::after{
+ content:"";position:absolute;inset:1px;border-radius:50%;
+ background:conic-gradient(#ffdf95 var(--cool151),transparent 0);
+ mask:radial-gradient(closest-side,transparent 86%,black 88%)
+}
+#hud .answer151,#hud .guard151{outline:2px solid #ffe88a;outline-offset:-2px;animation:ready151 .55s alternate infinite}
+@keyframes ready151{from{box-shadow:inset 0 0 2px #ffef8a}to{box-shadow:inset 0 0 14px #ffef8a}}
+html.still6 #hud :is(.answer151,.guard151){animation:none}
+@media(prefers-reduced-motion:reduce){#hud :is(.answer151,.guard151){animation:none}}
+.pickExtra151{display:grid;grid-template-columns:1fr 1.2fr;gap:6px}
+.pickBench .pinControls .pickExtra151 .cta{margin:6px 0 0;min-height:44px;font-size:14px;padding:3px}

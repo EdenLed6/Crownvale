@@ -1,0 +1,23 @@
+function settings(){
+ const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
+ const local=storageOK?'Saved locally · '+Math.floor((state.activeMs||0)/3600000)+'h '+Math.floor((state.activeMs||0)/60000)%60+'m active':'Storage blocked. Keep this session open.';
+ panel('Settings','helm','<div class="settings15">'+
+ '<div class="split">'+cta('help','How to play','')+cta('records','Your save','')+'</div>'+
+ '<h3>Play</h3><div class="split">'+cta('hr:aid:0','Combat assist · '+(state.hero.assist?'On':'Off')+'<small>28% less damage</small>','')+cta('graphics',state.quality?'Graphics · High<small>More detail</small>':'Graphics · Battery saver<small>Less detail</small>','')+'</div>'+
+ '<h3>Sound · 0 to 100</h3>'+soundtrack.options()+
+ '<div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>'+
+ accessOptions43()+(typeof shellSettings9==='function'?shellSettings9():'')+motionOption6()+
+ '<h3>Your save</h3><small>'+local+'</small>'+cta('records','Transfer or recover','')+
+ '<h3>Optional feedback</h3>'+diaryTools10()+(typeof diary8==='function'?diary8(state):'')+
+ '<h3>About</h3><small>Crownvale 15.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+
+ '<hr>'+cta('reset','New game','red')+'</div>',false);
+ if(old)modal.firstElementChild.scrollTop=scroll;
+}
+function licenses15(){
+ panel('Licenses','quest','<nav class="audioDemo15">'+['Three.js','Cinzel','Nunito'].map((name,i)=>btn('license15:'+i,name)).join('')+'</nav><pre class="legal"></pre>',false);
+ showLicenses();
+ const legal=modal.querySelector('.legal'),text=legal.textContent;
+ const cuts=[0,...[...text.matchAll(/^Copyright [^\n]*(?:Cinzel|Nunito)[^\n]*/gm)].map(m=>m.index)];
+ if(cuts.length!==3)return;
+ legal.replaceChildren(...cuts.map((start,i)=>{const span=document.createElement('span');span.id='notice15'+i;span.style.scrollMarginTop='80px';span.textContent=text.slice(start,cuts[i+1]);return span}));
+}

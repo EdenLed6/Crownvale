@@ -1,0 +1,91 @@
+'use strict';
+const paths={
+ valor:['Swordcraft','sword','+3 damage per rank'],
+ grace:['Footwork','shield','Dodge recharges 0.2s faster per rank'],
+ supply:['Woodcraft','axe','+2 per harvest per rank']
+};
+const rankOf=(s,k)=>s.training?.[k]||0;
+const unspent=s=>Math.max(0,Math.min(6,level(s)-1)-Object.keys(paths).reduce((n,k)=>n+rankOf(s,k),0));
+const tuition=(s,k)=>cost(0,0,18+rankOf(s,k)*12,12+rankOf(s,k)*12);
+function train(s,k){
+ if(s.journey||!lvl(s,'barracks')||!Object.hasOwn(paths,k)||!unspent(s)||rankOf(s,k)>=2||!pay(s,tuition(s,k)))return false;
+ s.training??={};s.training[k]=rankOf(s,k)+1;return true;
+}
+function trainingPanel(){
+ const s=state;hrPage={...hrFresh(),site:'barracks'};
+ stationView('barracks','service',trainingTabs('train')+
+ '<div class="tierLine">'+icon('helm')+' Level '+level(s)+'<b>'+unspent(s)+' points</b></div>'+inventory()+
+ Object.entries(paths).map(([k,[name,pic,note]])=>{
+  const r=rankOf(s,k);
+  return row('train:'+k,pic,name+' · '+r+'/2',note+(r===2?'<br>Mastered':prices(tuition(s,k),true)),!unspent(s)||r===2||!canPay(s,tuition(s,k)));
+ }).join(''));
+}
+const medals=s=>s.medals||[0,0,0,0];
+function trialsPanel(){
+ const s=state;
+ panel('Bell trials','crown','<p>Revisit each sanctum with stronger guardians. A trial asks for every room and the final chamber in one expedition. Earn three stars per region.</p>'+
+ zones.map(([name,,,req],id)=>{
+  const n=medals(s)[id];
+  return row('trial:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3),n===3?'Mastered':routeInfo('zone:'+id).seconds+'s · Tier '+(n+1)+' · +'+35*(n+1)+'% enemy health',n>=3||s.chapter<10);
+ }).join('')+cta('travel','Standard expeditions',''));
+}
+function trialStart(s,id){
+ if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
+ const j=s.journey,rank=medals(s)[id]+1;
+ j.trial=rank;
+ for(const r of Object.values(j.rooms))for(const n of r.nodes)if(enemy(n)){
+  n.hp=n.max=Math.ceil(n.max*(1+.35*rank));n.damage+=rank*4;
+ }
+ return true;
+}
+function awardTrial(s){
+ const j=s.journey;
+ if(!j?.trial||j.medal||!j.cleared||visited(j)!==7)return false;
+ s.medals??=[0,0,0,0];s.medals[j.id]=j.trial;j.medal=true;
+ loot(s,cost(20,20,10,25),80);return true;
+}
+function trialHint(j){
+ // A revealed frontier keeps the player from needing to memorize the whole map.
+ if(!j.trial||j.medal||!j.cleared||visited(j)===7)return null;
+ const next=Object.keys(j.rooms).find(k=>!j.rooms[k].seen);
+ const d=pathTo(j,next);
+ return {text:compass[d]+' • Explore all 7 rooms',op:'door:'+d,label:'Go '+compass[d].toLowerCase(),d};
+}
+
+const oaths=[
+ ['Ironwood','Break the pack leader’s armor. A timed dodge opens a short window to deal full damage.','Counter after a dodge','wood',2],
+ ['Copper tithe','Defeat the guards in the hunt and the vault. Take the brass key, then solve the seals.','Slay both guards','stone',4],
+ ['Ashless flame','Cross the traps and light the shrine without taking damage. A single wound breaks the oath.','Take no damage','gold',6],
+ ['The empty flask','Face Orrek without tonics or camp blessings. His guard breaks after a timed dodge.','Counter · No healing','steel',9]
+];
+function swear(s,id){
+ if(!Number.isInteger(id)||!oaths[id]||s.chapter<oaths[id][4]||s.food<18||!depart(s,id))return false;
+ const j=s.journey;s.food-=18;j.oath=true;
+ for(const r of Object.values(j.rooms))for(const n of r.nodes)if(enemy(n)){
+  n.hp=n.max=Math.ceil(n.max*1.4);n.damage+=7;
+  if(n.elite)n.armored=true;
+ }
+ return true;
+}
+function oathPay(id){
+ const reward=cost();const metal=id===3?5:2;
+ if(id<3)reward[oaths[id][3]]=[45,45,25][id];
+ return {...reward,steel:metal};
+}
+function oathAward(s){
+ const j=s.journey;
+ if(!j?.oath||!j.cleared||j.oathReward||j.broken)return false;
+ if(j.id===1&&['hunt','vault'].some(k=>j.rooms[k].nodes.some(n=>enemy(n)&&!n.done)))return false;
+ const reward=oathPay(j.id);
+ j.oathReward=true;s.writs??=[0,0,0,0];s.writs[j.id]++;
+ s.steel+=reward.steel;j.steelEarned+=reward.steel;
+ loot(s,reward,60);return true;
+}
+function oathBoard(){
+ panel('Royal oaths','shield','<div class="rank">18 food per run · '+state.food+' stored</div><small>Elite foes · +40% health · +7 damage</small>'+
+ oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+cta('market','Buy provisions','')+cta('travel','Standard expeditions',''));
+}
+function oathBrief(id){
+ const [name,info,prompt,pic]=oaths[id];
+ panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite</div><p>'+info+'</p><h3>Bonus</h3>'+prices(oathPay(id))+'<small>Paid on top of the normal dungeon reward.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18)+cta('oaths','Other oaths',''));
+}
