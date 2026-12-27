@@ -1,0 +1,156 @@
+
+BEGIN layout 2026-12-27T12:59:53.119Z
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 162, 50, 59472 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+
+PASS layout 2026-12-27T13:00:02.514Z
+
+BEGIN atlas22 2026-12-27T13:00:02.515Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-27T13:00:11.920Z
+
+BEGIN combat26 2026-12-27T13:00:11.921Z
+Combat checks 74 []
+
+PASS combat26 2026-12-27T13:00:14.222Z
+
+BEGIN audio26 2026-12-27T13:00:14.223Z
+PASS worker denial, transient missing audio retry, decoded clip end, no duplicated theme
+
+PASS audio26 2026-12-27T13:00:17.256Z
+
+BEGIN render26 2026-12-27T13:00:17.257Z
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+
+PASS render26 2026-12-27T13:00:19.292Z
+
+BEGIN world27 2026-12-27T13:00:19.292Z
+World checks 537 []
+
+PASS world27 2026-12-27T13:00:25.030Z
+
+BEGIN hunt29 2026-12-27T13:00:25.032Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.5633000000000026,
+    mesh: 1.5633000000000026,
+    ring: 1.5633000000000026,
+    shadow: 1.5633000000000026,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2505499999999983,
+    mesh: 1.2505499999999983,
+    ring: 1.2505499999999983,
+    shadow: 1.2505499999999983,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-27T13:00:38.907Z
+
+BEGIN tactics7 2026-12-27T13:00:38.908Z
+{ strokes: 15000, builds: 9, regions: 100, patterns: 720 }
+
+PASS tactics7 2026-12-27T13:00:45.344Z
+
+BEGIN combat11 2026-12-27T13:00:45.346Z
+PASS bow and staff impact occlusion, counterplay and missed opportunities [
+  [ false, 'brew', false ],
+  [ false, 'rock', false ],
+  [ false, 'fire', false ],
+  [ false, 'axe', false ],
+  [ true, 'brew', true ],
+  [ true, 'rock', true ],
+  [ true, 'fire', true ],
+  [ true, 'axe', true ]
+]
+
+PASS combat11 2026-12-27T13:00:47.839Z
+
+BEGIN wayfinder11 2026-12-27T13:00:47.840Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-27T13:00:53.162Z
+
+BEGIN world15-stories 2026-12-27T13:00:53.162Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-27T13:00:57.168Z
+
+BEGIN world15-oath 2026-12-27T13:00:57.169Z
+PASS WU20 food refund before walking, save and reload, paid cancellation after walking, regular trip
+
+PASS world15-oath 2026-12-27T13:01:02.170Z
+
+BEGIN art16 2026-12-27T13:01:02.171Z
+PASS art16 {"frames":[["first",38],["start",39],["roof",39],["wall",47],["land",77]],"memory":[56,56,56],"views":36,"sites":[true,true,true,true]}
+
+PASS art16 2026-12-27T13:01:05.527Z
+
+BEGIN workforce161 2026-12-27T13:01:05.527Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-27T13:01:09.128Z
+
+BEGIN life179 2026-12-27T13:01:09.129Z
+PASS {"base":["idle","flock","trader"],"staffed":["farm","flock","trader"],"roles":["drill","farm","flock","trader"],"changed":true,"hidden":true,"still":true,"visible":true}
+
+PASS life179 2026-12-27T13:01:11.863Z
+
+BEGIN atlas175 2026-12-27T13:01:11.864Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T13:01:19.162Z
+
+BEGIN trips17 2026-12-27T13:01:19.164Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-27T13:01:24.305Z
+
+BEGIN opening17 2026-12-27T13:01:24.306Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-27T13:01:28.603Z
+
+BEGIN perf174 2026-12-27T13:01:28.603Z
+{"pan":{"tris":56648,"calls":50},"town":56256,"pairs":8,"idle":5267,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T13:01:32.889Z
+
+BEGIN industry174 2026-12-27T13:01:32.890Z
+PASS 48 sources, 3 supply chains, research, adjacency, caps, save validation, duplicate payment and 3 phone sizes
+
+PASS industry174 2026-12-27T13:01:38.422Z

@@ -1,0 +1,27 @@
+
+BEGIN arms179 2026-12-27T12:51:04.491Z
+page.evaluate: Error: outdoor room uses stone
+    at ok (eval at evaluate (:311:30), <anonymous>:2:43)
+    at eval (eval at evaluate (:311:30), <anonymous>:26:4)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at tests\arms179.cjs:13:23 {
+  log: []
+}
+
+FAIL arms179 2026-12-27T12:51:06.444Z
+
+BEGIN atlas175 2026-12-27T12:51:06.445Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-27T12:51:12.456Z
+
+BEGIN way14-extra 2026-12-27T12:51:12.457Z
+PASS secondary hunt, two order projections, courier surface vs underground, five front-loaded tale mechanics and 250 actual clear goods checks
+
+PASS way14-extra 2026-12-27T12:51:17.654Z
+
+BEGIN trail161 2026-12-27T12:51:17.654Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-27T12:51:24.738Z

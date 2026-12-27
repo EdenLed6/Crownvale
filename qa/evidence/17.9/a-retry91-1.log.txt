@@ -1,0 +1,20 @@
+
+BEGIN life179 2026-12-27T12:51:04.480Z
+PASS {"base":["idle","flock","trader"],"staffed":["farm","flock","trader"],"roles":["drill","farm","flock","trader"],"changed":true,"hidden":true,"still":true,"visible":true}
+
+PASS life179 2026-12-27T12:51:06.857Z
+
+BEGIN atlas161 2026-12-27T12:51:06.857Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T12:51:10.774Z
+
+BEGIN atlas4 2026-12-27T12:51:10.775Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 270 controls
+
+PASS atlas4 2026-12-27T12:51:15.444Z
+
+BEGIN combat42 2026-12-27T12:51:15.445Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-27T12:51:20.922Z

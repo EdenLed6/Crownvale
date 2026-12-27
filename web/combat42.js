@@ -176,7 +176,7 @@ function strikeCue42(s){
 function showArt42(s){
  const [name,effect]=arts42[heroWeapon(s)];
  const extra=s.armory42?.modes43?.[s.hero.active]?'<small>+ '+arts43[relicPair42(relicKit42(s))]+'</small>':'';
- return '<div class="technique42">'+icon(heroWeapons[heroWeapon(s)][1])+'<span><b>'+name+'</b> · Strike after a parry or dodge<small>'+effect+'</small>'+extra+'</span></div>';
+ return '<div class="technique42">'+icon(heroWeapons[heroWeapon(s)][1])+'<span><b>'+name+'</b> · Strike after a parry or dodge<small>'+effect+'</small>'+extra+(typeof artArms179==='function'?artArms179(s):'')+'</span></div>';
 }
 function relicDye42(s,slot){
  const id=relicKit42(s)?.[slot];

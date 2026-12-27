@@ -16,6 +16,7 @@ function researchHall(branch=0,paid='',choice=-1){
  else stationView('academy','service',graph,false);
  if(!standalone)modal.querySelector('.headrow h2').insertAdjacentHTML('afterend',btn('vaults',icon('gem')+'Vaults','studyVault'));
  const canvas=modal.querySelector('.researchMap');
+ if(typeof bindArts179==='function')bindArts179(canvas,focus);
  if([1,2].includes(focus.n%5))researchHeader15(canvas,branch);
  moveResearchMap(canvas,camera,choice===-1||!camera);
  modal.querySelector('.fit15').onclick=()=>canvas.fitFork15();

@@ -789,11 +789,12 @@ function heroHUD(s){
 }
 function heroVitals(s){
  const danger=typeof incoming151==='function'?incoming151(s):null;
- if(typeof planVitals5==='function')planVitals5(s,danger);
+ const target=s.journey&&nextTarget(s.journey,true);
+ if(typeof planVitals5==='function')planVitals5(s,danger,target);
  if(typeof strikeCue42==='function')strikeCue42(s);
  const bar=$('hrEnergy');if(!bar)return;
  const j=s.journey,k=heroKit(s),stat=heroStats(s),mana=j.stamina??stat.stamina;
- const target=nextTarget(j,true),weak=!!(target?.open>0);
+ const weak=!!(target?.open>0);
  document.querySelector('.strike')?.classList.toggle('hrWindow',weak);
  const value=Math.floor(mana*100/stat.stamina)+'%';
  if(bar.style.width!==value)bar.style.width=value;

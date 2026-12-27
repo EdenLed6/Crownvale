@@ -35,7 +35,7 @@ const colleges=[
  ['Mysticism','gem','academy','Runes|Wards|Sigils|Candle rites|Sun glass|Moon wells|Dreams|Veil stones|Spirit songs|Relics|Ancient script|Whispering|Blood oaths|Heart stones|Seers|Star metal|Soul binding|Storm glass|Echoes|Ascension']
 ];
 const pickStudies=[83,88,93];
-const lockTraining=s=>Number(s.houses174?.[1]===3)+pickStudies.filter(id=>s.domain?.known.includes(id)).length;
+const lockTraining=s=>Number(s.houses174?.[1]===3)+pickStudies.filter(id=>s.domain?.known.includes(id)).length+Number(typeof artReady179==='function'&&artReady179(s,'archive'));
 const studies=colleges.flatMap(([school,pic,site,list],branch)=>list.split('|').map((name,n)=>({
  id:branch*20+n,name,branch,site,n,pic,rank:Math.max(1,Math.ceil((n+1)/2)),ink:1+2*n+Math.floor(n*n/4),
  gold:3+4*n+(n%5===1?1:n%5===2?-1:0)*4*(1+Math.floor(n/5)),

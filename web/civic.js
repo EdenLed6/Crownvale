@@ -178,7 +178,7 @@ function townRoutes(){
   for(let p=stop;p;p=from.get(p))line.push(p);
   if(line.length>=3)alleys.push(line);
  }
- return {paths,alleys};
+ return {paths,alleys,tile};
 }
 
 function freightCart(){
@@ -224,8 +224,9 @@ function townsfolkModel(job){
 }
 
 function cityWorkers(){
- const {paths,alleys}=townRoutes();
+ const {paths,alleys,tile}=townRoutes();
  if(!paths.length&&!alleys.length)return null;
+ const yards=typeof yardScenes179==="function"?yardScenes179(tile,alleys):null;
  const growth=state.town.reduce((sum,b)=>sum+1+(b.l-1)*.46,0);
  const settlers=state.realms5?borough5(state,state.realms5).households:0;
  const count=Math.min(state.quality?36:14,3+Math.floor(growth*.55)+settlers);
@@ -272,6 +273,7 @@ function cityWorkers(){
   o.rotation.y=Math.atan2(dx,dz)+(forward?0:PI);
  }
  const tick=t=>{
+  yards?.(t);
   if(stalls&&!state.motion6)stalls.position.y=.064*Math.sin(t*3.1);
   if(courtFlags)courtFlags.rotation.x=.11*Math.sin(t*2.4);
   if(riverTraffic)riverTraffic(t);

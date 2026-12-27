@@ -89,7 +89,7 @@ function tripQuests161(s,key,j,data,alongside=false){
  }
  const pay=orderPay14([...active,...background]);
  if(pay)lines.push(pay);
- if(offers.length)lines.push('<details class="offer161"><summary>! '+offers.length+' available in Journal'+(exploreOnly?' · Explore only':'')+'</summary>'+offers.map(g=>escapeVale(g.title)).join(' · ')+'</details>');
+ if(offers.length)lines.push('<details class="offer161"'+(offers.length<=2&&!active.length&&!alongside?' open':'')+'><summary>! '+offers.length+' quests here'+(exploreOnly?' · Explore only':'')+'</summary>'+offers.map(g=>'<div class="offer179">'+escapeVale(g.title)+takeButton179(s,g,true)+'</div>').join('')+'</details>');
  return lines.length?'<section class="questList161 atlasMatch">'+lines.join('')+'</section>':'';
 }
 function lootPreview161(s,j){

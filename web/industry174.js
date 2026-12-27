@@ -34,7 +34,7 @@ function award174(s,key){
  if(!full)s.cargo174[i]++;
  return (full?'Full · ':'+1 ')+chains174[i].find+' · Work › Supplies';
 }
-function amount174(s,i){return chains174[i].n+Number(i===2&&s.houses174?.[i]===4)}
+function amount174(s,i){return chains174[i].n+Number(i===2&&s.houses174?.[i]===4)+Number(i===0&&typeof artReady179==='function'&&artReady179(s,'alchemist'))}
 function terms174(s,i){
  const r=chains174[i],[source,k,worker,id]=posts17[i],stock=s.cargo174?.[i]||0;
  const holder=i===2?s.domain:s,amount=holder[r.out]||0;

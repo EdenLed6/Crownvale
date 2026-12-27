@@ -71,6 +71,7 @@ function management(i,paid=false){
  '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+(state.jobs16?cap16(state,b):3*l):now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
   (shared?'<small>Best level counts · '+best+'</small>':'')+stats+roleGain(b)+site174(state,t)+
+  (typeof townPower179==='function'?townPower179(state,t):'')+
  (upgrading?cta('jobs16',glyph('helm')+'Upgrading · <time data-clock16="'+upgrading.id+'">'+etaJob16(upgrading)+'</time>'):!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade to '+(l+1)+(state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,t,l+1):''),'primary',!!req):'')+
  (yields[t]?cta('get:'+i,outputClock(i),'batch',!ready(b)):'')+
  '</div>');
@@ -176,7 +177,7 @@ function stationView(id,tab,content,returnTo=''){
  if(b.t==='market'&&tab==='service'&&typeof caravan42==='function')content=caravan42(state)+content;
  const frame=modal.querySelector('.sitePanel');
  if(frame&&+frame.dataset.site===i){
-  for(const tool of modal.querySelectorAll('.headrow .schoolMenu15,.headrow .studyVault'))tool.remove();
+  for(const tool of modal.querySelectorAll('.headrow .schoolMenu15,.headrow .studyVault,.headrow .artsButton179'))tool.remove();
   const local=modal.querySelector('.headrow .hrBack,.headrow .siteBack');
   if(local) local.outerHTML=paneHistory.length>1?btn('goBack','‹','dvBack','Go back'):'';
   frame.dataset.mode=tab;

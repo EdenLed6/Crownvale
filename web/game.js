@@ -273,6 +273,7 @@ function homecoming(fell=false){
  const j=state.journey;if(!j)return;
  if(typeof updateJobs41==='function')updateJobs41(state);
  fell=fell||j.hp<=0;
+ const roadPay179=typeof settleRoad179==='function'?settleRoad179(state,j,fell):'';
  settleSeam10(state,j,fell);
  const household=typeof companionJourney6==='function'?companionJourney6(state,j,fell).map(x=>'<p>'+escapeVale(x)+'</p>').join(''):'';
  const border=typeof dominionReturn7==='function'?dominionReturn7(state,j,fell):'';
@@ -312,7 +313,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+roadPay179+loss+questResult161+endingBenefits(j)+paid17+(rescue174?'<div class="haul174">'+rescue174+'</div>':'')+(haul174?'<div class="haul174">'+icon('bag')+haul174+'</div>':'')+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;
@@ -383,6 +384,7 @@ function action(a){
 
  if(!j&&op==='front16')return frontAction16(arg);
  if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
+ if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
  if(!j&&op==='jobs16')return jobsAction16(arg);
  if(!j&&op==='supply16'){
   if(claimGift16(state)){save();screen();workPanel16();soundCue('gear');toast('Daily supplies collected')}
@@ -634,6 +636,7 @@ function fieldHUD(){
  if(!act||!roll){cancelControls();return screen()}
  const n=reachable(j);
  heroVitals(state);
+ if(typeof cueArms179==='function')cueArms179(state,n,act);
  statusVoice6(j);
  updateMini(j);
  if(typeof bossHUD41==='function')bossHUD41(j);

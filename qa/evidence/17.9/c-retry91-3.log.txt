@@ -1,0 +1,140 @@
+
+BEGIN hero-ui 2026-12-27T12:59:53.124Z
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+
+PASS hero-ui 2026-12-27T13:00:03.836Z
+
+BEGIN bestiary23 2026-12-27T13:00:03.837Z
+Bestiary {
+  names: 140,
+  bodies: 23,
+  moves: 21,
+  skilled: 80,
+  hold: 15,
+  rolls: 397,
+  seconds: 920
+}
+PASS 100 base encounters, 40 bosses across two tiers, 5000 stats, dormant lords, sight, patrols, telegraphs, delayed shots, rewards and region saves
+PASS 140 WebGL rigs, live warden warning, suspension, restore and touch strike on actual terrain
+
+PASS bestiary23 2026-12-27T13:00:07.971Z
+
+BEGIN hero 2026-12-27T13:00:07.973Z
+PASS 150 patterns, eight slots, six weapon families, delayed hits, three kits, 90 talents, 14 arts, 36 foe types, 18 elites, 12 lords, reward and save checks
+
+PASS hero 2026-12-27T13:00:08.083Z
+
+BEGIN roads 2026-12-27T13:00:08.084Z
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+
+PASS roads 2026-12-27T13:00:08.221Z
+
+BEGIN wild 2026-12-27T13:00:08.222Z
+PASS 12 field runs, fog, landmark gating, coast rescue, stag guide, unique sky orders, duplicate reward prevention, bounds, save shape
+
+PASS wild 2026-12-27T13:00:08.320Z
+
+BEGIN combat 2026-12-27T13:00:08.321Z
+Opening pack leader {"auto":{"hp":0,"win":false,"rolls":0,"strikes":9,"seconds":4.4,"follow":true,"enraged":false},"skilled":{"hp":108,"win":true,"rolls":7,"strikes":22,"seconds":9.6,"follow":true,"enraged":true}}
+PASS timed dodges in 30 fights across three frame intervals
+PASS phase timing, follow-up persistence, delayed frames, leaving range, Abbey healing, defeat lockout
+
+PASS combat 2026-12-27T13:00:08.430Z
+
+BEGIN city 2026-12-27T13:00:08.431Z
+PASS 20 charter seals, council policies and once-only convoy bonus
+PASS 14 buildings, five tiers, four annexes, ornament validation, legacy migration, steel gates and 600s passive cap
+
+PASS city 2026-12-27T13:00:08.504Z
+
+BEGIN hero-balance 2026-12-27T13:00:08.505Z
+[region, hero level, max hp, power, final encounter seconds] [[1,15,178,42,45],[2,21,368,89,53],[3,26,393,100,48],[4,30,415,113,106],[5,33,475,131,114],[6,36,569,161,45],[7,39,674,181,41],[8,42,755,200,58],[9,44,841,223,55],[10,47,924,242,86],[11,49,990,260,64],[12,51,1090,298,42]]
+Combat sample {
+  battles: 4244,
+  clears: 672,
+  rolls: 26582,
+  seconds: 42716,
+  holdWins: 0,
+  harms: 72
+}
+PASS 12 saga arcs using live combat rules. Routes and puzzle solutions idealized, city snapshot per region. No combat skips.
+
+PASS hero-balance 2026-12-27T13:00:14.789Z
+
+BEGIN wild26 2026-12-27T13:00:14.789Z
+PASS four legacy terrains, atlas wheel and five risk tiers, seven marks, twelve contract views, hunt, fog tap, scout, four sky rotations and accurate single-use rest
+
+PASS wild26 2026-12-27T13:00:20.203Z
+
+BEGIN city27 2026-12-27T13:00:20.204Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 85 []
+
+PASS city27 2026-12-27T13:00:27.363Z
+
+BEGIN atlas4 2026-12-27T13:00:27.364Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 270 controls
+
+PASS atlas4 2026-12-27T13:00:32.471Z
+
+BEGIN duels43 2026-12-27T13:00:32.472Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2026-12-27T13:00:38.719Z
+
+BEGIN atlas7 2026-12-27T13:00:38.720Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-27T13:00:43.158Z
+
+BEGIN atlas6 2026-12-27T13:00:43.159Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",72],["wild",66],["lands",136],["royal",14],["wild",43],["lands",35],["royal",14],["wild",23],["lands",39]]
+
+PASS atlas6 2026-12-27T13:00:47.645Z
+
+BEGIN focus11 2026-12-27T13:00:47.647Z
+PASS selected tale stays primary through road, arrival, reload, clues and settled return
+
+PASS focus11 2026-12-27T13:00:52.637Z
+
+BEGIN way14-extra 2026-12-27T13:00:52.638Z
+PASS secondary hunt, two order projections, courier surface vs underground, five front-loaded tale mechanics and 250 actual clear goods checks
+
+PASS way14-extra 2026-12-27T13:00:58.806Z
+
+BEGIN city15 2026-12-27T13:00:58.807Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2026-12-27T13:01:03.613Z
+
+BEGIN city151 2026-12-27T13:01:03.614Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-27T13:01:09.988Z
+
+BEGIN atlas161 2026-12-27T13:01:09.994Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T13:01:14.961Z
+
+BEGIN journal161 2026-12-27T13:01:14.962Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-27T13:01:19.917Z
+
+BEGIN render17 2026-12-27T13:01:19.918Z
+{"vertices":391152,"layers":128,"entry":{"calls":1,"hidden":0,"actors":16},"nearby":{"calls":2,"hidden":0,"actors":16}}
+Pickup, dodge, elite and common warning gains [ 0.19, 6.9, 0.3648, 3.312 ]
+PASS baked geometry parity and hidden, revealed, defeated actor transitions
+
+PASS render17 2026-12-27T13:01:23.989Z
+
+BEGIN provisions17 2026-12-27T13:01:23.990Z
+PASS worker assignments, reload, recall, reserve, research, automatic queue protection, retreat, defeat and victory
+
+PASS provisions17 2026-12-27T13:01:27.633Z
+
+BEGIN living174 2026-12-27T13:01:27.634Z
+PASS five districts, ten paths, first-use controls, commitments, eligibility, death, reload, regional effects and three layouts
+
+PASS living174 2026-12-27T13:01:33.433Z

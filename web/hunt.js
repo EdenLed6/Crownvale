@@ -53,6 +53,7 @@ function attack(s,n){
   j.cool=heroWeapons[w][3]*(1-.02*heroTraining(s,0,3))/(j.haste>0?3:1);
   if(typeof counter42==='function')dmg=counter42(s,n,dmg);
   if(typeof strikeBattle5==='function')dmg=strikeBattle5(s,n,dmg,w);
+  if(typeof strikeArms179==='function')dmg=strikeArms179(s,n,dmg,w);
   if(w===3||w===5){
    j.shot=.22;j.mark={index:j.nodes.indexOf(n),room:j.room,x:n.x,z:n.z,damage:dmg,slow:w===5};
    if(j.rooms)j.mark.from11={x:j.x,z:j.z};
@@ -190,7 +191,7 @@ function advance(s,dt){
    if(!n.wind){
     const hits=threatened(j,n),parried=hits&&(guardFor>=impact||typeof intercept5==='function'&&intercept5(s,n,impact));
     if(n.heroType!==undefined&&typeof heroRecover==='function')heroRecover(j,n,d,parried,protectedFor>=impact);
-    if(parried){j.cool=0;j.counter=1.65}
+    if(parried){j.cool=0;j.counter=1.65;if(typeof parryArms179==='function')parryArms179(s,n)}
     else if(hits&&protectedFor<impact){
      const force=n.force??n.damage;
      const guarded=j.boon==='guard'?Math.ceil(force*.7):force;
@@ -222,6 +223,7 @@ function advance(s,dt){
  if(j.wild&&j.hp>0)updateWild(j,dt);
  boundRoom(j);
  if(j.rooms)for(const n of j.nodes)if(enemy(n))clipChamber(j,n);
+ if(typeof tickArms179==='function')tickArms179(s,dt,hurt);
  return hurt;
 }
 

@@ -70,5 +70,6 @@ function pose13(obj,n,type){
  if(type===3)arm.rotation.set(-.38*swing,.29*turn,.13*swing);
  if(type===4)arm.rotation.set(.68*swing,-.26*swing,.51*turn);
  if(type===5)arm.rotation.set(-.42*swing,-.28*turn,.29*swing);
+ if(typeof poseArms179==='function')poseArms179(obj,n,type,u);
 }
 

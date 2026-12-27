@@ -189,7 +189,10 @@ function bestiaryImpact(s,n,immune,guard,impact=0){
  const j=s.journey,b=n.beast,contact=bestiaryThreat(j,n),phase=b.phase;
  if(contact&&!guard&&typeof intercept5==='function')guard=intercept5(s,n,impact);
  let hit=0;
- if(contact&&guard){j.cool=0;j.counter=1.65;n.open=Math.max(n.open||0,1.48)}
+ if(contact&&guard){
+  j.cool=0;j.counter=1.65;n.open=Math.max(n.open||0,1.48);
+  if(typeof parryArms179==='function')parryArms179(s,n);
+ }
  else if(contact&&!immune){
   const baseForce=typeof rallyForce5==='function'?rallyForce5(j,n):n.force;
   const force=j.watch13?.rule===4&&!j.deep6?.below&&!j.found?Math.ceil(baseForce*1.25):baseForce;

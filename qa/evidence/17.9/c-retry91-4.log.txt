@@ -1,0 +1,172 @@
+
+BEGIN performance 2026-12-27T12:59:53.131Z
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":27.7,"p95":28.9,"draw":18,"tris":5267,"w":457,"h":989,"resources":64,"growth":0}
+capital {"p50":27.4,"p95":45.6,"draw":17,"tris":12676,"w":457,"h":989,"resources":89,"growth":0}
+forest {"p50":31.7,"p95":61.4,"draw":25,"tris":12770,"w":390,"h":844,"resources":63,"growth":0}
+dungeon {"p50":27.8,"p95":29.6,"draw":21,"tris":3202,"w":390,"h":844,"resources":22,"growth":0}
+saver {"p50":27.7,"p95":28.5,"draw":17,"tris":5267,"w":287,"h":622,"resources":60,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":57352,"tris":5267,"cached":true,"light":126,"delta":3.52},"hall":{"base":16315,"tris":3202,"cached":true,"light":44,"delta":8.38},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+
+PASS performance 2026-12-27T13:00:07.436Z
+
+BEGIN combat24 2026-12-27T13:00:07.437Z
+PASS frontier combat and traversal {
+  dormant: true,
+  rejectEarlyEscort: true,
+  rejectFalseProgress: true,
+  rejectNaNLoot: true,
+  reach: true,
+  oneCache: true,
+  noPeek: true,
+  noLootThroughWalls: true,
+  fixtureGrounded: true,
+  validEscort: true,
+  noRescueThroughWalls: true,
+  detour: true,
+  landing: true,
+  safeVictory: true,
+  treeFootprint: true,
+  footClearance: true,
+  legacyEscape: true,
+  edgeTap: true,
+  routes: true,
+  escorts: true
+}
+
+PASS combat24 2026-12-27T13:00:10.383Z
+
+BEGIN maps25 2026-12-27T13:00:10.384Z
+[]
+
+PASS maps25 2026-12-27T13:00:18.069Z
+
+BEGIN hero27 2026-12-27T13:00:18.070Z
+Combat and vaults { checks: 874, failures: [] }
+
+PASS hero27 2026-12-27T13:00:21.581Z
+
+BEGIN perf28 2026-12-27T13:00:21.581Z
+Shadow widths {
+  initial: 2048,
+  off: 0,
+  restored: 2048,
+  cold: [ 57, 7 ],
+  warm: [ 58, 9 ]
+}
+{"source":"web/index.html","rounds":5,"pressure":{"checks":[[144,144,144,144],[36,36,36,36],[0,0,0,0]],"triples":0,"vertices":210303},"stale":0,"medians":{"royal":29.4,"wild":93.3,"lands":104.1,"dungeon":97.7,"forest":82.5,"town":46.9,"tile":11.7},"heap":[{"round":2,"usedSize":8865648,"backingStorageSize":21429521,"nodes":797,"jsEventListeners":74},{"round":5,"usedSize":9863584,"backingStorageSize":21429521,"nodes":797,"jsEventListeners":74}],"first":{"geometries":59,"textures":2,"programs":13,"materials":253,"models":5},"last":{"geometries":59,"textures":2,"programs":13,"materials":253,"models":5},"variants":[{"geometries":59,"textures":2,"programs":13,"materials":253,"models":5}],"errors":[]}
+
+PASS perf28 2026-12-27T13:00:27.613Z
+
+BEGIN boss41 2026-12-27T13:00:27.614Z
+boss41 passed {
+  names: [
+    'Pack leader',
+    'Pale King',
+    'Veil brewer',
+    'Stoneheart',
+    'Cinder mage',
+    'Orrek'
+  ],
+  moves: [
+    'Pounce',
+    'Moon rush',
+    'Venom',
+    'Cave-in',
+    'Fire ring',
+    'Great cleave'
+  ],
+  prizes: [ 'pack', 'pale', 'alchemist', 'quarry', 'fire', 'captain' ]
+} reaction cooldown 6
+
+PASS boss41 2026-12-27T13:00:31.925Z
+
+BEGIN combat42 2026-12-27T13:00:31.925Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-27T13:00:38.300Z
+
+BEGIN world91 2026-12-27T13:00:38.301Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-27T13:00:47.140Z
+
+BEGIN combat11-ui 2026-12-27T13:00:47.141Z
+PASS two-hit audio, 4 boss handoffs and counters, 240 cancel, slip and committed counter groups
+
+PASS combat11-ui 2026-12-27T13:00:54.868Z
+
+BEGIN world15-sagas 2026-12-27T13:00:54.868Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2026-12-27T13:00:59.314Z
+
+BEGIN city15-ui 2026-12-27T13:00:59.315Z
+01-arrive
+02-ready
+03-paid
+04-stock
+05-plans
+06-place
+07-placed
+08-stroke
+09-erase
+10-expand
+11-hall
+12-empty
+13-upgrade
+14-pin
+15-market
+16-smith
+17-smelt
+18-brew
+19-roles
+20-workers
+21-charter
+22-diplomacy
+23-war
+24-preview
+25-people
+26-review
+27-heir
+28-zoom
+29-sea
+PASS city interactions and previews
+
+PASS city15-ui 2026-12-27T13:01:06.154Z
+
+BEGIN jobs16 2026-12-27T13:01:06.155Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-27T13:01:12.139Z
+
+BEGIN arms179 2026-12-27T13:01:12.140Z
+Arms 17.9 passed { bodies: 23, weak: 6, ground: 4 } samples [ 3600, 2041, 5760, 4320, 4081, 6240 ]
+
+PASS arms179 2026-12-27T13:01:16.132Z
+
+BEGIN focus17 2026-12-27T13:01:16.133Z
+PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery
+
+PASS focus17 2026-12-27T13:01:20.554Z
+
+BEGIN trail161 2026-12-27T13:01:20.555Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-27T13:01:29.800Z
+
+BEGIN combat151 2026-12-27T13:01:29.801Z
+OK Direct skills, locked mount and fighting style
+OK Telegraph, stamina, cooldown, counter and stale touches
+OK Brace by touch in a real hunt
+OK Safe rehearsal, interruption and real bind
+OK Both hands, small landscape and portrait layouts with incoming hit
+
+PASS combat151 2026-12-27T13:01:35.358Z

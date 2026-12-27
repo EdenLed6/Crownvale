@@ -1,0 +1,9 @@
+.road179{background:linear-gradient(115deg,#16332f,#192827);border:1px solid #5b8375;border-radius:12px;color:#eedeba;padding:9px 12px;margin:8px 0;line-height:1.35;font-size:14px;text-align:left}
+.road179 summary,.road179 strong{color:#a5ecd4;cursor:pointer;font-weight:700;font-size:15px;line-height:26px}
+.road179 summary{min-height:28px}
+.road179 svg{vertical-align:middle;width:21px;height:21px;margin-right:6px}
+.road179 p{margin:5px 0;font-size:14px;color:#ffebc9}
+.road179>div{display:flex;flex-wrap:wrap;gap:6px}
+.road179 .cta{flex:1 1 72px;padding:5px 8px;font-size:14px;min-height:44px;margin:4px 0 0;min-width:0;line-height:1.2}
+.road179 .aid179{flex-basis:100%;background:#275749;color:#c5f6d2}
+.cvPin.built179:not(.questArea){outline:2px solid #8aedbc;outline-offset:1px}

@@ -200,6 +200,34 @@ const soundtrack=(()=>{
   if(Number.isFinite(d))play(name,clamp(pan/4,-.86,.86),strength/(1+.032*d*d));
  }
  const alarms=new WeakMap();
+ // Short filtered-noise transients. Reuse six mono clips on the Effects bus.
+ const texture179=new Map();
+ const grains179={
+  block:[.17,.91,.22,6],charged:[.26,.16,.36,10],
+  0:[.15,.48,.065,3],1:[.085,.87,.085,5],2:[.24,.22,.085,4],3:[.18,.12,.105,2]
+ };
+ function foil179(key){
+  if(!context||silent()||!mix.Effects||!Object.hasOwn(grains179,key))return false;
+  const now=context.currentTime,stamp='foil'+key;
+  if(now-(last[stamp]??-1)<.12)return false;
+  last[stamp]=now;
+  const [length,cut,gain,decay]=grains179[key];
+  if(!texture179.has(key)){
+   const rate=context.sampleRate,clip=context.createBuffer(1,Math.ceil(length*rate),rate),data=clip.getChannelData(0);
+   let low=0,seed=257;
+   for(let i=0;i<data.length;i++){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+    const t=i/data.length;
+    low+=(seed/2147483648-1-low)*cut;
+    const envelope=key==='charged'?Math.sin(Math.PI*t)**2:(1-t)**decay;
+    data[i]=low*gain*envelope*Math.min(1,i/(rate*.002));
+   }
+   texture179.set(key,clip);
+  }
+  const source=context.createBufferSource();
+  source.buffer=texture179.get(key);source.connect(buses.Effects);source.start(now);
+  return true;
+ }
  let footstep=0;
  function foley(j,t){
   if(!context||silent()||!mix.Effects)return;
@@ -215,6 +243,7 @@ const soundtrack=(()=>{
   if(!j.walk||t<footstep)return;
   footstep=t+385;
   const ground=j.rooms&&typeof siteOf==='function'?siteOf(j):'';
+  if(typeof floorArms179==='function'&&!j.nodes.some(n=>n.wind>0&&!n.done))foil179(floorArms179(j));
   play(['forge','abbey','bastion','quarry'].includes(ground)?'tap':'step',0,.24);
  }
  function play(name,pan=null,strength=1){
@@ -236,7 +265,7 @@ const soundtrack=(()=>{
   state.mix={...mix,[k]:+e.target.value};e.target.nextElementSibling.value=e.target.value;levels();
  });
  document.addEventListener('change',e=>{if(e.target.dataset.mix){save();play('tap');sceneMix()}});
- return {play,at,foley,options,sceneMix,unlock,result,follow,pause(){paused=true;sceneMix()},resume(){paused=false;if(context)unlock()},
+ return {play,at,foley,foil179,options,sceneMix,unlock,result,follow,pause(){paused=true;sceneMix()},resume(){paused=false;if(context)unlock()},
   get status(){return {context,master,limiter,buses,buffers,loading,scene,score,weather,airTrack,resolutions10}}};
 })();
 function tone(hz){soundtrack.play(hz===440?'tap':hz===68?'hurt':hz===94||hz===172?'strike':hz===244?'roll':hz<=300?'step':'cache')}

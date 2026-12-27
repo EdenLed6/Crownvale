@@ -2,9 +2,11 @@
 
 An offline, Android-first 3D kingdom RPG. Build a city, take expeditions, solve local mysteries and defend the border towns.
 
-**Android 17.5 playtest** · [Download APK](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-17.5.apk) · [Download ZIP](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-17.5-Android.zip) · [Play guide and QA](qa/Review-17.5.md)
+**Android 17.9 playtest** · [Download APK](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-17.9.apk) · [Download ZIP](https://github.com/EdenLed6/Crownvale/raw/refs/heads/main/Crownvale-17.9-Android.zip) · [Play guide and QA](qa/Review-17.9.md)
 
-Open World to see the tracked region. One caption shows the current map objective. Tap Quests for Active, Available or Completed, then use the crosshair on a location to preview it. Your Journal selection stays in place. In Briarwood, choose the Pale King hunt or the Pack Leader dungeon to match the task.
+Open World > Quests. Tap a place to preview it, or Take & track to follow the quest. In Briarwood, choose Pale King for the hunt or Pack Leader for the dungeon. Under Frontiers, expand an optional expedition and use its own Prepare button. Follow the mint diamond and tap the field map near a site. Return alive to improve its landmark.
+
+Research > Field arts pairs discoveries with buildings. Work > Production puts crews on shift. Hold Strike on a foe to charge a manual hit. Match three pieces of the weapon family to halve the extra stamina cost.
 
 Bring Sunmint home from Briarwood. Use Work > Supplies to turn it into tonics and begin The Last Lantern. Pick a side in Kingdom > Great works, then prove your choice in the field. At a regional warden, move to the mint diamond before the blow lands and strike back.
 
@@ -14,7 +16,7 @@ In Work, compare Housing and Highkeep to see how many workers you can support. I
 
 Try Kingdom > Border towns > Defend Highkeep. Open Work for daily supplies and crews. Existing kingdoms retain Classic speed until you choose Enable timed work.
 
-The existing Android app is `games.crownvale.realm`, version code 39. Back up the current kingdom in Settings > Your save before updating. Install the APK over the existing app to preserve its local storage. If Android refuses an update, first check the signing certificate. Uninstalling can delete progress.
+The existing Android app is `games.crownvale.realm`, version code 40. Back up the current kingdom in Settings > Your save before updating. Install the APK over the existing app to preserve its local storage. If Android refuses an update, first check the signing certificate. Uninstalling can delete progress.
 
 ## Development
 
@@ -25,7 +27,7 @@ The existing Android app is `games.crownvale.realm`, version code 39. Back up th
 | iOS | [Native source preview and Mac instructions](ios/README.md). The bundled iOS preview is an earlier build. |
 | Account experiments | [Local prototype](accounts12), [design and limitations](docs/Accounts-12.0.md) |
 | Assets | [Original audio](audio-originals), [store materials](store) |
-| QA | [17.5 review](qa/Review-17.5.md), [17.5 test matrix](qa/checks175.csv), [17.4 review](qa/Review-17.4.md), [17.4 test matrix](qa/checks174.csv), [17.0 review](qa/Review-17.0.md), [17.0 test matrix](qa/checks17.csv), [16.1 review](qa/Review-16.1.md), [16.1 test matrix](qa/checks161.csv), [16.0 review](qa/Review-16.0.md), [16.0 test matrix](qa/checks16.csv), [15.1 review](qa/Review-15.1.md), [15.1 test matrix](qa/checks151.csv), [15.0 review](qa/Review-15.0.md), [test matrix](qa/checks15.csv), [14.0 UX audit](qa/UX-Audit-14/Crownvale-14-UX-Audit.md), [screenshots and logs](qa/evidence), [earlier QA file index](qa/archive/index.csv) |
+| QA | [17.9 review](qa/Review-17.9.md), [17.9 test matrix](qa/checks179.csv), [17.5 review](qa/Review-17.5.md), [17.5 test matrix](qa/checks175.csv), [17.4 review](qa/Review-17.4.md), [17.4 test matrix](qa/checks174.csv), [17.0 review](qa/Review-17.0.md), [17.0 test matrix](qa/checks17.csv), [16.1 review](qa/Review-16.1.md), [16.1 test matrix](qa/checks161.csv), [16.0 review](qa/Review-16.0.md), [16.0 test matrix](qa/checks16.csv), [15.1 review](qa/Review-15.1.md), [15.1 test matrix](qa/checks151.csv), [15.0 review](qa/Review-15.0.md), [test matrix](qa/checks15.csv), [14.0 UX audit](qa/UX-Audit-14/Crownvale-14-UX-Audit.md), [screenshots and logs](qa/evidence), [earlier QA file index](qa/archive/index.csv) |
 | History | [Original README](docs/Original-README.md), versioned backups in the repository and [large archive downloads](https://github.com/EdenLed6/Crownvale/releases/tag/historical-archives) |
 | Integrity | [Workspace transfer manifest](docs/Workspace-transfer.csv), [archive SHA-256](docs/Archive-checksums.sha256) |
 

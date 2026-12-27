@@ -91,7 +91,7 @@ function coatTonic5(s){
 }
 function strikeBattle5(s,n,dmg,weapon){
  const j=s.journey,b=tactics5(j);
- let bonus=0;
+ let bonus=typeof temper179==='function'?temper179(s,n,weapon):0;
  if(typeof schoolBonus7==='function'&&dmg>1&&selected7(s)>=0)bonus+=schoolBonus7(s,n,weapon,{
   ambush:b?.veil>0,charge:b?.ride>0&&b.run>=3,oil:b?.coat>0||b?.oil>0&&j.nodes[b.oilId]===n
  });
@@ -155,7 +155,7 @@ function planButton5(s){
  return btn('hr:skills151',icon('sword')+'<span>Skills</span>','skills151 smallframe','Combat skills and styles')+
   btn('hr:plan5','<b>Ⅱ</b><span>Pause</span>','tactics5 smallframe','Pause expedition')+(typeof jobButton9==='function'?jobButton9(s.journey):'');
 }
-function planVitals5(s,alert=incoming151(s)){
+function planVitals5(s,alert=incoming151(s),focus=null){
  const j=s.journey,b=tactics5(j),label=document.querySelector('.tactics5 span');
  if(!label)return;
  const guard=document.querySelector('.guard151');
@@ -168,7 +168,8 @@ function planVitals5(s,alert=incoming151(s)){
   if(!hit||el.hidden||n.done)continue;
   const role=j.formation7?formationBadge7(j,n):'';
   const badge=role?role:b?.oil&&j.nodes[b.oilId]===n?'Ignite':b?.hunt&&j.nodes[b.huntId]===n?'Hunt':n.slow>0&&n.open>0?'Exposed':
-   n.beast&&(n.wind||captain5(n))&&dist(j,n)<9&&packMate5(j,n)?n.beast.phase===3?'Rally!':'Linked':'';
+   n.beast&&(n.wind||captain5(n))&&dist(j,n)<9&&packMate5(j,n)?n.beast.phase===3?'Rally!':'Linked':
+   n===focus&&!n.wind&&dist(j,n)<6.5&&typeof badgeArms179==='function'?badgeArms179(n):'';
   if(badge){if(el.dataset.mark5!==badge)el.dataset.mark5=badge}
   else if(el.dataset.mark5)delete el.dataset.mark5;
   const x=el._px42,y=el._py42,half=el._half43||64;
@@ -224,7 +225,7 @@ function planAction5(s,op,value){
   const lesson=j.trial9&&j.nodes[j.trial9.index]===focus&&typeof trialTips9!=='undefined'?trialTips9[j.trial9.kind]:
    j.formation7?readHint7(j,focus):'';
   const tactical=lesson?lesson:pair?(focus.beast.phase===3?'Rally +25% · Snare to break':'Linked guard · Snare to break'):b?.oil&&j.nodes[b.oilId]===focus?'Oiled · Strike to ignite':focus.open>0?'Exposed · Strike':focus.beast?.phase===3?'Last stand · Brace or evade':'Face to block';
-  h+='<div class="foe5"><b>'+safeName5(focus.heroName||focus.t)+'</b> · '+tell+' · '+tactical+(scholar?' · '+(focus.beast?safeName5(bestiaryPlan(focus.beast).mode)+' · ':'')+(focus.wind>0&&focus.beast?rallyForce5(j,focus):focus.wind>0?focus.force||focus.damage:focus.damage)+' power':'')+'</div>';
+  h+='<div class="foe5"><b>'+safeName5(focus.heroName||focus.t)+'</b> · '+tell+' · '+tactical+(scholar?' · '+(focus.beast?safeName5(bestiaryPlan(focus.beast).mode)+' · ':'')+(focus.wind>0&&focus.beast?rallyForce5(j,focus):focus.wind>0?focus.force||focus.damage:focus.damage)+' power':'')+(typeof readFoe179==='function'?readFoe179(s,focus):'')+'</div>';
  }
  if(quick&&typeof rank9==='function'){
   const w=heroWeapon(s),rank=rank9(s,w),marks=s.shell9?.stars[w]||0;

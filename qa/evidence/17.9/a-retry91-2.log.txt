@@ -1,0 +1,51 @@
+
+BEGIN roads179 2026-12-27T12:51:04.484Z
+100 region/risk combinations, 8 touch expeditions, save/reload, legacy travel, failure and payout checks
+
+PASS roads179 2026-12-27T12:51:12.739Z
+
+BEGIN roundtrip10 2026-12-27T12:51:12.740Z
+AssertionError [ERR_ASSERTION]: 360 learn
++ actual - expected
+
++ [
++   undefined
++ ]
+- []
+
+    at tests\roundtrip10.cjs:35:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL roundtrip10 2026-12-27T12:51:15.678Z
+
+BEGIN perf174 2026-12-27T12:51:15.680Z
+{"pan":{"tris":56648,"calls":50},"town":56256,"pairs":8,"idle":5267,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-27T12:51:19.008Z
+
+BEGIN city25 2026-12-27T12:51:19.009Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Stationary traffic trapped in shut gate under reduced motion'
++ ]
+- []
+
+    at tests\city25.cjs:94:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL city25 2026-12-27T12:51:22.805Z

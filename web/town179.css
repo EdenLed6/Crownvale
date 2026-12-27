@@ -1,0 +1,40 @@
+#modal .headrow .artsButton179{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;min-width:48px;padding-inline:7px;color:#ffe3a7;font-size:14px;font-weight:800;border:1px solid #bd9154;border-radius:10px;background:#254446;white-space:nowrap}
+#modal .artsButton179 i,#modal .artsTree179 i,#modal .townPower179 i{width:18px;height:18px;flex:none}
+#modal .scholar.showArts179{position:relative}
+#modal .showArts179>:not(.artsTree179){visibility:hidden;pointer-events:none}
+#modal .artsTree179{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:#122a31;padding:7px;border-radius:13px;touch-action:pan-y}
+#modal .artsTree179 p{font-size:13px;line-height:1.25;margin:0 5px;color:#dbe5dc}
+#modal .artsTree179 section{position:relative;margin:10px 0 14px}
+#modal .artsTree179 h3{display:flex;justify-content:center;align-items:center;gap:5px;font-size:15px;color:#fada9d;margin:0}
+#modal .artsTree179 section>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:13px;position:relative}
+#modal .artsTree179 section>div:before{content:'';position:absolute;top:5px;left:25%;right:25%;height:8px;border:2px solid #8fb0a4;border-bottom:0;border-radius:7px 7px 0 0}
+#modal .artsTree179 section>div:after{content:'';position:absolute;height:6px;left:50%;top:0;border-left:2px solid #8fb0a4}
+#modal .artsTree179 button{display:flex;align-items:stretch;flex-direction:column;gap:6px;padding:7px;border-radius:10px;background:linear-gradient(#243849,#172633);border:1px solid #6f8989;font-size:13px;color:#fff1d9;line-height:1.2}
+#modal .artsTree179 button.lit{background:linear-gradient(#286251,#173a39);border-color:#a5f2ba}
+#modal .artsTree179 button.current179{outline:2px solid #ffd782;outline-offset:-2px}
+#modal .artsTree179 :is(b,strong),#modal .townPower179 span{display:flex;align-items:center;justify-content:center;gap:3px}
+#modal .artsTree179 strong{color:#ffdb95;border-top:1px solid #ffffff2c;padding-top:5px;margin-top:auto}
+#modal .townPower179{background:#172937;border:1px solid #476062;border-radius:10px;padding:7px;font-size:13px;margin:5px 0;color:#ffedcb;text-align:center}
+#modal .townPower179 span{color:#a9f5cf}
+#modal .townPower179 small{display:block;color:#d1dbdb;font-size:12px}
+#modal .headrow:has(.artsButton179){width:100%;gap:6px}
+#modal .headrow:has(.artsButton179) .round{margin-left:auto}
+#modal .headrow:has(.artsButton179) .round:before{inset:0}
+#modal .researchPlane button span{grid-template-columns:19px minmax(0,1fr) 15px;gap:2px;padding-inline:3px}
+#modal .researchPlane button span>i:first-child{width:19px}
+#modal .researchPlane button b{font-size:12.5px}
+#modal .townPower179 span:nth-child(2){margin-top:5px;border-top:1px solid #ffffff2c;padding-top:4px}
+#modal .townPower179 span:not(.lit):nth-child(2){color:#ffdd97}
+@media(max-width:420px){
+ #modal .headrow:has(.artsButton179) h2{font-size:16px}
+ #modal .headrow:has(.studyVault,.schoolMenu15):has(.artsButton179)>i{display:none}
+ #modal .headrow .artsButton179{font-size:13px;padding-inline:4px}
+ #modal .headrow:has(.studyVault) .artsButton179 i{display:none}
+}
+@media(max-width:350px){
+ #modal .headrow:has(.studyVault):has(.artsButton179) h2{display:none}
+ #modal .headrow:has(.studyVault):has(.artsButton179){gap:4px}
+ #modal .headrow:has(.studyVault):has(.artsButton179) .schoolMenu15{font-size:12px}
+ #modal .artsTree179 button{padding:5px;font-size:12px}
+ #modal .headrow:has(.artsButton179) :is(.schoolMenu15,.studyVault) i{display:none}
+}

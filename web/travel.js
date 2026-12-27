@@ -17,6 +17,7 @@ function routeInfo(key,s=state){
  const seconds=Math.max(2,Math.ceil(base/(1+horse*.05)));
  let fast=known?Math.max(1,Math.round(base*.56*(1-(typeof pathBoon8==='function'?pathBoon8(s,2):0)/100)/(1+roads*.04+horse*.13+Math.min(2,towns*.14)))):0;
  if(fast>1&&typeof lampLit11==='function'&&lampLit11(s,key))fast=Math.max(1,fast-Math.ceil(fast*.25));
+ if(fast>1&&typeof artReady179==='function'&&artReady179(s,'stable'))fast=Math.max(1,Math.round(fast*.8));
  const name=type==='land'?regions23[n].name:type==='saga'?sagaBooks[n].name:type==='wild'?wildRegions[n].name:zones[n][0];
  return {name,risk,seconds,known,fast,roads,horse,towns};
 }
@@ -61,10 +62,11 @@ function startRoad(){
 }
 function roadEvent(){
  const j=state.journey,r=j.road,t=routeInfo(trailKey(j)),count=Math.ceil(t.seconds/6);
- const [pic,name,verb,cost]=crossings[(r.seed+3*(r.stage-1))%crossings.length]||[];
+ const index=(r.seed+3*(r.stage-1))%crossings.length,[pic,name,verb,cost]=crossings[index]||[];
+ const pass=r.stage>0&&typeof freePass179==='function'?freePass179(state,index):'';
  if(j.tier)t.risk=j.tier;
  const hp=cost==='-HP',qty=hp?Math.ceil(health(state)*(.025+.012*t.risk)):1+Math.floor(t.risk/2);
- return {pic,name,verb,cost,hp,qty,t,count,can:hp?j.hp>qty:state[cost]>=qty};
+ return {pic,name,verb,cost,hp,qty:pass?0:qty,t,count,pass,can:!!pass||(hp?j.hp>qty:state[cost]>=qty)};
 }
 function roadView(){
  const j=state.journey,r=j.road,ev=roadEvent(),{t,count}=ev;
@@ -74,7 +76,9 @@ function roadView(){
  const left=(p=r.progress)=>Math.ceil((1-p)*t.seconds)+'s';
  const balance=ev.hp?j.hp:state[ev.cost],remain=balance-ev.qty;
  const options=fork?'<strong>'+icon(ev.pic)+ev.name+'</strong><div class="split">'+
-  cta('walkRoad',icon('shield')+'<span>Detour · '+left()+'<br>'+balance+(ev.hp?' HP':' '+ev.cost)+'</span>','primary')+cta('cutRoad',icon(ev.hp?'heart':ev.cost)+'<span>'+ev.verb+' · '+left(r.progress+.6/count)+'<br>'+(ev.can?balance+' → '+remain:(ev.hp?'Need '+(ev.qty+1):'Need '+ev.qty))+(ev.hp?' HP':' '+ev.cost)+'</span>','',!ev.can)+'</div>':
+  cta('walkRoad',icon('shield')+'<span>Detour · '+left()+'<br>'+balance+(ev.hp?' HP':' '+ev.cost)+'</span>',ev.pass?'':'primary')+
+  (ev.pass?cta('cutRoad',glyph('check')+'<span>'+ev.pass+'<br>Free · '+left(r.progress+.6/count)+'</span>','primary'):cta('cutRoad',icon(ev.hp?'heart':ev.cost)+'<span>'+ev.verb+' · '+left(r.progress+.6/count)+'<br>'+(ev.can?balance+' → '+remain:(ev.hp?'Need '+(ev.qty+1):'Need '+ev.qty))+(ev.hp?' HP':' '+ev.cost)+'</span>','',!ev.can))+'</div>':
+  (!r.progress&&count>1&&lvl(state,'cartographer')?'<strong>'+icon('map')+'Ahead · '+crossings[r.seed][1]+'</strong>':'')+
   '<div class="split">'+cta('walkRoad',(r.riding?mountIcon15():icon('map'))+(r.riding?'Resume ride':r.progress?'Resume':'Walk · '+t.seconds+'s'),'primary')+
    (!r.progress&&!r.riding&&t.fast?cta('rideRoad',mountIcon15()+'Ride · '+t.fast+'s',''):'')+'</div>';
  hud.innerHTML='<div class="roadScene"><div class="roadName">'+btn('roadPause','‹','round','Travel options')+'<div><small>Risk '+(j.tier||t.risk)+'/5 · '+(r.riding?'Riding':t.known?'Charted':'Uncharted')+'</small><h2>'+t.name+'</h2><div class="roadAim41">'+escapeVale(typeof travelAim11==='function'?travelAim11(j):missionTitle41(j))+'</div></div><b id="roadETA"></b></div>'+
@@ -93,6 +97,7 @@ function tickRoad(dt){
  if(r.progress>=1){
   const k=trailKey(j);if(!(state.routes??=[]).includes(k))state.routes.push(k);
   roadMoving=false;delete j.road;
+  if(typeof recover179==='function')j.hp=recover179(state,j.hp);
   const recovered=state.lostPacks?.[k];
   if(recovered){give(state,recovered);delete state.lostPacks[k]}
   save();screen();animateWorld(last*.001);

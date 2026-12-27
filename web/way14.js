@@ -57,6 +57,7 @@ function goalRows14(s,rows){
  }).join('');
 }
 function roadLead14(s,j){
+ if(j.road179)return routes179[j.road179.kind][0]+' · Follow ◆ and tap map';
  const row=stakes14(s,j).find(r=>r.eligible);
  return row?row.title+' · '+row.detail:'';
 }

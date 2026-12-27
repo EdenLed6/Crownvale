@@ -1,0 +1,15 @@
+
+BEGIN town179 2026-12-27T12:51:04.487Z
+PASS 5 branches · 10 unlocks · 8 crossing costs · 8 saved support actions · 4 touch layouts · weapon, tonic, triage and cipher gates
+
+PASS town179 2026-12-27T12:51:08.675Z
+
+BEGIN atlas22 2026-12-27T12:51:08.676Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-27T12:51:16.313Z
+
+BEGIN focus17 2026-12-27T12:51:16.314Z
+PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery
+
+PASS focus17 2026-12-27T12:51:20.147Z

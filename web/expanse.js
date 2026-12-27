@@ -159,6 +159,7 @@ function relicBonus(s,kind){
 }
 const relicEffect=i=>({life:'+4 HP',strike:'+1 attack',gold:'+2 gold / boss',wood:'+1 wood / cache',stone:'+1 stone / cache',food:'+1 food / cache',vision:'+0.5 sight'})[relicKinds[i]];
 function validExpanseSave(s){
+ if(typeof validRoad179==='function'&&!validRoad179(s))return false;
  if(s.outlands!=null&&(!Array.isArray(s.outlands)||s.outlands.length!==20||!s.outlands.every(n=>Number.isSafeInteger(n)&&n>=0)))return false;
  if(s.explorations!=null&&(typeof s.explorations!=='object'||Array.isArray(s.explorations)||!Object.entries(s.explorations).every(([k,n])=>allWildKeys.includes(k)&&Number.isSafeInteger(n)&&n>=0)))return false;
  const j=s.journey;
@@ -268,7 +269,7 @@ function fieldControls(j,n,act){
  const side=j.front43&&!n?frontPrompt43(j):null;
  const seasonal=j.season5&&!n&&seasonHint5(j);
  const local=!n&&!j.mission8?.fuse&&typeof storyAction10==='function'?storyAction10(j):null;
- const message=(j.deep6?.storm?.time?storms6[j.deep6.storm.kind]:null)||combatCue(j)||(j.pact172&&pactHint172(j,state))||(j.watch13&&watchHint13(j))||(j.survey13&&workHint13(state,j))||local?.hint||(typeof caseAim11==='function'&&caseAim11(j))||(door>=0?settlements6[j.expanse][door]:null)||(side?.label&&side.hint)||seasonal?.hint||side?.hint||(j.cleared?secured41(j):crossing?'Cross · '+landBoons42[crossing.boon][1]:fieldGoal(j));
+ const message=(j.deep6?.storm?.time?storms6[j.deep6.storm.kind]:null)||combatCue(j)||(j.road179&&roadHint179(j))||(j.pact172&&pactHint172(j,state))||(j.watch13&&watchHint13(j))||(j.survey13&&workHint13(state,j))||local?.hint||(typeof caseAim11==='function'&&caseAim11(j))||(door>=0?settlements6[j.expanse][door]:null)||(side?.label&&side.hint)||seasonal?.hint||side?.hint||(j.cleared?secured41(j):crossing?'Cross · '+landBoons42[crossing.boon][1]:fieldGoal(j));
  if($('taskLine').textContent!==message)$('taskLine').textContent=message;
  const job=regions23[j.expanse].job;
  const verb=n?.site!=null?({tracks:'Trace',fires:'Light',shelter:'Warm',vents:'Seal',stars:'Read',cleanse:'Cleanse',rescue:['Light','Rescue','Dock'][n.site],ore:'Mine',mirror:'Turn',seals:'Unseal',siege:'Take',sluice:'Drain'})[job]:n?'Gather':'Search';
@@ -287,12 +288,13 @@ function fieldControls(j,n,act){
  if($('radar').dataset.stamp!==String(t)){$('radar').dataset.stamp=t;fieldRadar($('radar'),j,true)}
  captureVitals(j);
 }
-function fieldRadar(el,j,local=false){paintChart(el,j,local)}
+function fieldRadar(el,j,local=false){paintChart(el,j,local);if(j.road179)chartRoad179(el,j,local)}
 function fieldMap(j){
  if(j.deep6?.below)return deepMap6(j);
  const a=regions23[j.expanse];
- panel(j.under43?halls43[j.expanse][0]:a.name,'map','<div class="tierLine">'+(typeof following11==='function'&&following11(j)?tales11[j.expanse][0]:fieldGoal(j))+'<b>'+exploration(j)+'%</b></div>'+adventureChart(j)+(j.pact172?pactCard172(state,j):'')+(typeof surveyCard13==='function'?surveyCard13(state,j):'')+(typeof lampCard11==='function'?lampCard11(state,j):'')+(typeof storyMap10==='function'?storyMap10(j):'')+(j.land42?'<details class="fieldOptions15"><summary>Local trails · Crossings & rewards</summary>'+atlasCrossings42(j)+'</details>':'')+'<div class="kit">'+icon(a.pic)+a.gift+' · '+relicEffect(j.expanse)+icon('sword')+j.kills+'</div>'+lootMark41(j)+prices(j.loot)+cta('close','Resume'),false);
+ panel(j.under43?halls43[j.expanse][0]:a.name,'map','<div class="tierLine">'+(typeof following11==='function'&&following11(j)?tales11[j.expanse][0]:fieldGoal(j))+'<b>'+exploration(j)+'%</b></div>'+(j.road179?roadCard179(j):'')+adventureChart(j)+(j.pact172?pactCard172(state,j):'')+(typeof surveyCard13==='function'?surveyCard13(state,j):'')+(typeof lampCard11==='function'?lampCard11(state,j):'')+(typeof storyMap10==='function'?storyMap10(j):'')+(j.land42?'<details class="fieldOptions15"><summary>Local trails · Crossings & rewards</summary>'+atlasCrossings42(j)+'</details>':'')+'<div class="kit">'+icon(a.pic)+a.gift+' · '+relicEffect(j.expanse)+icon('sword')+j.kills+'</div>'+lootMark41(j)+prices(j.loot)+cta('close','Resume'),false);
  bindAdventureChart(j);
+ if(j.road179)chartRoad179(modal.querySelector('.chartView canvas'),j,false);
 }
 function useField(j,n){
  if(!n){
@@ -338,6 +340,7 @@ function useField(j,n){
 function updateField(j,dt){
  j.clock+=dt;
  if(j.deep6?.below)return stepDeep6(j,dt);
+ if(j.road179)tickRoad179(j,dt);
  if(j.watch13)tickWatch13(j);
  if(j.pact172)tickPact172(state,j,dt);
  if(j.survey13)tickWorks13(state,j,dt);
@@ -363,7 +366,8 @@ function updateField(j,dt){
  if(!j.cleared)resolveField(state);
  const hazard=!j.cleared&&j.hazards.includes(fieldCell(j.x,j.z));
  if(hazard&&!(j.immune>0)&&!(j.recoverAt>j.clock)){
-  const loss=Math.min(j.hp,(1+j.tier)*(j.land42?.boon===2?1:2));j.hp-=loss;if(!j.hp)j.lastBlow={name:'Hazardous terrain',icon:'map',damage:loss};j.recoverAt=j.clock+1.25;pop(j,'-'+loss);soundCue('hurt');
+  const shield=!j.under43&&state.landmarks179?.[j.expanse]||0;
+  const loss=Math.min(j.hp,Math.max(1,(1+j.tier)*(j.land42?.boon===2?1:2)-shield));j.hp-=loss;if(!j.hp)j.lastBlow={name:'Hazardous terrain',icon:'map',damage:loss};j.recoverAt=j.clock+1.25;pop(j,'-'+loss);soundCue('hurt');
  }
  surveyField(j);
 }
@@ -511,10 +515,12 @@ function expanseTerrain(j){
   }
   signs.push({n,obj,fire});
  }
+ const roadVisual=!j.under43&&typeof terrain179==='function'&&terrain179(state,j);
  const trail=new T.Group();for(let d=-1;d<=1;d++)cone(trail,0xffdd73,d*.24,.27,0,.115,.49).rotation.z=d*.54;
  const guide=bake(trail,false);root3.add(guide);
  return t=>{
   if(landscape)landscape(t);
+  if(roadVisual)roadVisual(t);
   for(const c of chunks){const b=c.geometry.boundingSphere;c.visible=Math.hypot(b.center.x-j.x,b.center.z-j.z)<b.radius+12}
   for(const {obj,k,y} of markers){obj.visible=!j.cleared&&j.hazards.includes(k);obj.position.y=y+.08*Math.sin(t*5)}
   for(const {obj,n,fire} of signs){

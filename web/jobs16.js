@@ -268,7 +268,7 @@ function jobsAction16(cmd=''){
   if(op==='add'||op==='sub')adjustJob16(s,id,op==='add'?1:-1);
   if(op==='refund'&&cancelJob16(s,id))toast('Materials returned');
  }
- if(done||cmd){save();if(done||op==='refund')rebuild();screen()}
+ if(done||cmd){save();if(done||op==='refund'||(!walkCity&&['crewAdd','crewSub','recall'].includes(op)))rebuild();screen()}
  workPanel16(cmd);
 }
 let nextPoll16=0;
