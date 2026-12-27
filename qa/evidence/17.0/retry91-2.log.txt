@@ -1,0 +1,12 @@
+
+BEGIN render17 2026-12-27T02:02:04.016Z
+{"vertices":391152,"layers":128,"entry":{"calls":1,"hidden":0,"actors":16},"nearby":{"calls":2,"hidden":0,"actors":16}}
+Pickup, dodge, elite and common warning gains [ 0.19, 6.9, 0.3648, 3.312 ]
+PASS baked geometry parity and hidden, revealed, defeated actor transitions
+
+PASS render17 2026-12-27T02:02:07.238Z
+
+BEGIN front16 2026-12-27T02:02:07.239Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-27T02:02:18.523Z

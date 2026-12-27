@@ -161,11 +161,14 @@ function toggleJob41(s,key,pin=false,deliver=false){
  remember161(s);
  return true;
 }
+function progress17(g){
+ return g.order&&g.lane===1?g.progress.replace('/','% of ')+'%':g.progress;
+}
 function jobButton41(s,g){
  const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=3;
  const conflict=orderConflict41(s,g,false),overlap=orderConflict41(s,g,true);
  const locked=conflict||g.lock||g.done&&g.key!=='main';
- const count15=g.order&&g.lane===1?g.progress.replace('/','% of ')+'%':g.key==='main'&&story[s.chapter]&&!g.ready&&g.pic!=='map'?'0/1':g.progress;
+ const count15=g.key==='main'&&story[s.chapter]&&!g.ready&&g.pic!=='map'?'0/1':progress17(g);
  const shift15=!first&&!pinned&&!locked&&activeQuest(s).key!=='main'?'Replace '+activeQuest(s).title:'';
  const caption=conflict?'Finish the matching order first':locked?g.done?'✓ Complete':g.lock:g.where;
  const pay11=typeof questPay11==='function'?questPay11(s,g):'';
@@ -181,7 +184,7 @@ function pinStrip41(s){
  const pins=guides41(s).slice(1);
  const background=acceptedGuides161(s).slice(1+pins.length).filter(g=>g.key!=='main');
  if(!pins.length&&!background.length)return '';
- const focus=g=>'<button type="button" data-focus161="'+g.key+'" aria-label="Focus '+escapeVale(g.title)+'">'+icon(g.pic)+'<span>'+escapeVale(g.title)+'</span><b>'+g.progress+'</b></button>';
+ const focus=g=>'<button type="button" data-focus161="'+g.key+'" aria-label="Focus '+escapeVale(g.title)+'">'+icon(g.pic)+'<span>'+escapeVale(g.title)+'</span><b>'+progress17(g)+'</b></button>';
  return '<div class="pinStrip41">'+(pins.length?'<span class="slots15">Pinned · '+pins.length+'/3</span>':'')+
   pins.map(g=>'<div>'+focus(g)+'<button type="button" data-pin41="'+g.key+'" aria-label="Unpin '+escapeVale(g.title)+'">×</button></div>').join('')+
   (background.length?'<details><summary>In progress · '+background.length+'</summary>'+background.map(g=>'<div>'+focus(g)+'</div>').join('')+'</details>':'')+'</div>';

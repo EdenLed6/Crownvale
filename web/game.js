@@ -92,7 +92,7 @@ function screen(){
  applyAccess43();
  soundtrack.sceneMix();
  const j=state.journey;
- if(!j&&townEditor){drawWorkshop();makePins();if(placement)ghost();return}
+ if(!j&&townEditor){drawWorkshop();lead17();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
  if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
@@ -120,6 +120,7 @@ function screen(){
     '<div class="tools">'+btn('cityMap',roof15,'round','City map')+btn('home',centerIcon,'round','Center on Highkeep')+btn('all',icon('chest'),'round','Collect all')+'</div>'+
     '<div class="cityServices">'+btn('catalog',icon('anvil')+'Craft','frame')+jobsButton16(state).replace('jobsToggle16','jobsToggle16'+(giftStatus16(state).available?' gift16':''))+btn('learn',icon('codex')+'Research','frame')+'</div>'+
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
+   lead17();
   }
  }
  if(j&&!j.road){
@@ -276,6 +277,12 @@ function homecoming(fell=false){
  const lost=fell?lostSupplies(state,j):null,cue=fell?'lament':victoryKind(j);
  document.querySelector('#banner41[data-mission]')?.remove();
  const won=!fell&&!!cue;
+ const shifts17=[];
+ if(won&&staffTotal17(state))posts17.forEach(([,k],i)=>{
+  const n=postYield17(state,i);
+  if(n){state[k]+=n;shifts17.push(icon(k)+'+'+n)}
+ });
+ const paid17=shifts17.length?'<div class="paid17">Workers '+shifts17.join(' ')+'</div>':'';
  const march13=typeof councilReturn13==='function'?councilReturn13(state,j,won):'';
  const echoes13=typeof bondsReturn13==='function'?bondsReturn13(state,j,won,fell):'';
  const watchPay13=!fell&&typeof settleWatch13==='function'?settleWatch13(state,j):'';
@@ -294,7 +301,7 @@ function homecoming(fell=false){
  const town=(march13?'<p>'+escapeVale(march13)+'</p>':'')+wards+border+household+recruits+stamps;
  const hero=skillMarks+pathMarks+tempered+(typeof combatReceipt42==='function'?combatReceipt42(j):'');
  const route='<p>'+place+(surveyed?' · '+surveyed:'')+'</p>';
- endScene(title,main+loss+questResult161+endingBenefits(j)+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
+ endScene(title,main+loss+questResult161+endingBenefits(j)+paid17+(won?lesson17(state):'')+route+returnGroup151('quest','Journal',journal)+returnGroup151('keep','Town',town)+returnGroup151('helm','Hero',hero),cue,j);
 }
 function settings(){
  const old=modal.querySelector('.settings15'),scroll=old?.closest('.card').scrollTop||0;

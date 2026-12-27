@@ -83,14 +83,18 @@ function tripQuests161(s,key,j,data,alongside=false){
   const world=main.tool||main.areas?.length;
   const prefix=world?(alternative?'Primary elsewhere':'Different trip'):'Town goal';
   const place=world?targetName161(main):main.where;
-  lines.push('<div class="else161">'+prefix+' · '+escapeVale(place)+'<small>'+(world?'No primary quest credit':escapeVale(main.title)+' · Travel optional')+'</small></div>');
+  if(main.key==='pale'&&key==='zone:0'&&s.chapter>=2){
+   lines.push('<div class="regular17"><strong>Pack Leader</strong><small>Different trip from Tales › Pale King</small></div>');
+  }else lines.push('<div class="else161">'+prefix+' · '+escapeVale(place)+'<small>'+(world?'No primary quest credit':escapeVale(main.title)+' · Travel optional')+'</small></div>');
  }
  for(const g of [...active,...background]){
   const primary=g===main,label=primary?'Tracked':active.includes(g)?'Also tracked':'Accepted';
   lines.push('<div data-matches161="'+escapeVale(g.key)+'" class="'+(primary?'gold161':'blue161')+'"><small>'+(primary?'◆ ':'◇ ')+label+(g.order?(exploreOnly?' · Explore only':' · This trip only'):'')+'</small><div><strong>'+escapeVale(g.title)+'</strong><b>'+escapeVale(g.progress)+'</b></div></div>');
  }
- if(offers.length)lines.push('<div class="offer161"><small>! Available in Journal'+(exploreOnly?' · Explore only':'')+'</small>'+offers.map(g=>escapeVale(g.title)).join(' · ')+'</div>');
- return lines.length?'<section class="questList161 atlasMatch">'+lines.join('')+orderPay14([...active,...background])+'</section>':'';
+ const pay=orderPay14([...active,...background]);
+ if(pay)lines.push(pay);
+ if(offers.length)lines.push('<details class="offer161"><summary>! '+offers.length+' available in Journal'+(exploreOnly?' · Explore only':'')+'</summary>'+offers.map(g=>escapeVale(g.title)).join(' · ')+'</details>');
+ return lines.length?'<section class="questList161 atlasMatch">'+lines.join('')+'</section>':'';
 }
 function lootPreview161(s,j){
  const row=(kind,n)=>'<span data-loot161="'+kind+'" aria-label="'+(kind==='chest'?'Chest':ledger4[kind][0])+(n?' '+n:'')+'">'+glyph(kind)+(n?'+'+n:'')+'</span>';

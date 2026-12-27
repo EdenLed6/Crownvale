@@ -74,6 +74,7 @@ function enterFront16(id){
  if(id>=6&&(!(state.badges16&1<<(id-6))||frontierGoal16(state,id-6)))return;
  const r=createAssault16(state,id);
  if(state.scars16)r.keep.hp=Math.ceil(r.keep.max*.9);
+ document.getElementById('banner41')?.remove();
  cancelControls();closePanel();state.front16=r;
  pausedFront16=false;command16='rally';paintAt16=0;
  resetFront16();refresh();redrawScene();
@@ -136,6 +137,7 @@ function targetFront16(p){
  if(!r||!p||!modal.hidden||pausedFront16||!Number.isFinite(p.x+p.z))return;
  const op=command16;
  if(!orderAssault16(r,op,p.x,p.z))return toast(op==='repair'?(r.repairs?'Tap a damaged building':'Repairs spent'):op==='volley'?(r.volley>0?'Arrows reloading':'Aim at a red squad'):'Choose open ground');
+ if(r.phase==='prepare')hud.querySelector('.front16').classList.add('deployed17');
  command16='rally';soundCue('gear');updateFront16(r,true);
 }
 function drawFront16(){
@@ -145,7 +147,7 @@ function drawFront16(){
  hud.innerHTML='<section class="front16"><div class="watch16">'+btn('front16:pause','Ⅱ','round','Pause defense')+
  '<div class="crest16">'+icon('shield')+'<div><strong>Highkeep</strong><div class="bar16"><b></b></div></div><b class="hp16"></b></div>'+
  btn('front16:reset',centerIcon,'round','Center battlefield')+'</div><div class="next16"></div>'+
- '<div class="belt16"><div class="call16"></div><div class="orders16">'+cmd('rally','sword','Rally')+
+ '<div class="belt16"><div class="call16" role="status"></div><div class="orders16">'+cmd('rally','sword',r.phase==='prepare'?'Move guards':'Rally')+
  (r.phase==='prepare'?btn('front16:start',icon('shield')+'Start defense','begin16'):cmd('volley','bow','Volley')+cmd('repair','build','Repair'))+
  '</div></div></section>';
  updateFront16(r,true);
@@ -162,15 +164,26 @@ function updateFront16(r,force=false){
  const bar=box.querySelector('.bar16 b'),width=Math.max(0,Math.min(100,100*r.keep.hp/r.keep.max));
  if(bar.style.width!==width+'%')bar.style.width=width+'%';
  label('.next16',prep?bearing+' · '+incoming+' · '+r.waves+' waves':'Wave '+r.wave+' / '+r.waves+' · '+(r.eta>0?incoming+' in '+Math.ceil(r.eta)+'s':r.kills+' defeated'));
- const damaged=[r.keep,...r.forts].some(b=>b.hp>0&&b.hp<b.max&&!b.repair);
- const hint=!state.drill16&&!state.badges16&&!prep&&!left&&r.enemies.length&&command16==='rally';
+ const repairable=b=>b.hp>0&&b.hp<b.max&&!b.repair;
+ const keepHit=repairable(r.keep),damaged=keepHit||r.forts.some(repairable);
+ // A target can fall while the player is aiming a repair.
+ if(command16==='repair'&&(!damaged||!r.repairs))command16='rally';
+ const teach=!state.drill16&&!state.badges16&&!prep&&command16==='rally';
+ const hint=teach&&!left&&r.enemies.length;
+ const mend=teach&&!hint&&damaged&&r.repairs;
  box.classList.toggle('hint16',!!hint);
- label('.call16',hint?'Tap Volley, then a red squad':command16==='repair'?'Tap a damaged wall or building':command16==='volley'?'Tap enemies to rain arrows':prep?'Tap the field to place your guard':r.time<9?'Protect Highkeep · Tap to move guards':'Tap ground to rally');
+ box.classList.toggle('mend17',!!mend);
+ label('.call16',prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap ground to move your guards'):
+  hint?'Tap Volley, then a red squad':mend?(keepHit?'Tap Repair, then Highkeep':'Repair a damaged building'):
+  command16==='repair'?(keepHit?'Tap Highkeep to repair':'Tap a damaged wall or building'):command16==='volley'?'Tap enemies to rain arrows':
+  r.time<9?'Protect Highkeep · Tap to move guards':'Tap ground to rally');
  for(const b of box.querySelectorAll('.order16')){
   const k=b.dataset.do.split(':')[1];
   const pressed=String(k===command16),disabled=k==='volley'?left>0:k==='repair'?!r.repairs||!damaged:false;
   if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
   if(b.disabled!==disabled)b.disabled=disabled;
+  const name=k==='volley'?(left?'Volley in '+left+' seconds':'Volley'):k==='repair'?'Repair · '+r.repairs+' left':null;
+  if(name&&b.getAttribute('aria-label')!==name)b.setAttribute('aria-label',name);
   if(k!=='rally')label('[data-do="front16:'+k+'"] span',k==='volley'?(left?'Volley '+left+'s':'Volley'):'Repair ×'+r.repairs);
  }
 }

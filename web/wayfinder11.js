@@ -90,20 +90,24 @@ function specialTrip11(s,filter){
  if(filter!=='best')return '';
  if(guides41(s).some(q=>q.key==='pale')){
   const t=routeInfo('zone:0',s);
-  return '<button type="button" class="pick11 featured11" data-do="wolf11">'+icon('wolf')+'<span><strong>★ Hunt the Pale King</strong><small>Read tracks → defeat the white wolf</small><b>Pale Fang · +4 attack · 65 XP</b></span><em>'+t.seconds+'s<br>Boss</em></button>';
+  return '<button type="button" class="pick11 '+(g.key==='pale'?'featured11':'pinned17')+'" data-do="wolf11">'+icon('wolf')+'<span><strong>'+(g.key==='pale'?'★':'◇')+' Hunt the Pale King</strong><small>Read tracks → defeat the white wolf</small><b>Pale Fang · +4 attack · 65 XP</b></span><em>'+t.seconds+'s<br>Boss</em></button>';
  }
  if(g.tool)return '<div class="special11">'+escapeVale(g.title)+'<small>'+escapeVale(g.where)+' · '+escapeVale(g.progress)+'</small></div>';
  return '';
+}
+function wolfChoice17(s,primary){
+ const mark=primary?'◆ Tracked':'◇ Also tracked';
+ return '<div class="hunt17 '+(primary?'lead17':'side17')+'">'+icon('wolf')+'<div><small>'+mark+' · Special hunt</small><strong>Hunt the Pale King</strong><small>Read tracks → slay the white wolf</small><b>+65 XP · '+(s.hunts?'Pale Fang owned':'Pale Fang +4 attack')+'</b></div></div>';
 }
 function wolfPreview11(){
  const a=atlas23,f=a.find11,chart=modal.querySelector('.cvChart');
  if(!chart||state.chapter<2||state.journey)return;
  if(f&&!f.reading){f.scroll=chart.querySelector('.pickList11').scrollTop;f.reading=true}
- const t=routeInfo('zone:0'),key='zone:0';
+ const t=routeInfo('zone:0'),key='zone:0',fromBriar=a.selection===key&&!!chart.querySelector('.worldSheet[data-destination="zone:0"]');
  chart.querySelector('.worldSheet')?.remove();
  a.selection=null;
  const wolf=monster(0,0,0,true,state.hunts+1);
- const head='<div class="worldHead">'+(f?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>The Pale King</h2><span class="routeTag">Road '+t.risk+'/5</span>'+btn('exitFind11','×','round','Dismiss')+'</div>';
+ const head='<div class="worldHead">'+(fromBriar?btn('backHunts17','‹','round','Back to Briarwood'):f?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>The Pale King</h2><span class="routeTag">Road '+t.risk+'/5</span>'+btn('exitFind11','×','round','Dismiss')+'</div>';
  const combat='<div class="foe14">'+icon('wolf')+'<span>Boss</span>'+icon('heart')+wolf.hp+' HP '+icon('sword')+wolf.damage+' attack</div>';
  const aim='<div class="aim11"><div><small>Briarwood · Special hunt</small><strong>Read tracks → find the key → slay the white wolf</strong></div></div>';
  const payment='<div class="atlasFacts pay11"><span>On victory</span><b>'+ledgerIcon('steel')+'+4 Starsteel · +65 XP</b></div><div class="why11">'+(state.hunts?'Pale Fang already owned':'Pale Fang · permanent +4 attack')+'</div>';
@@ -155,13 +159,14 @@ function tripFacts11(s,g,tracked,alongside=false){
  const effect=land?(g.first?'Unlock ':'Owned · ')+g.gift+' · '+relicEffect(i):g.keepsake?(g.first?g.gift+' · Highkeep upgrade':g.gift+' already owned'):wild?(g.first?'New · ':'Owned · ')+g.gift:'Starsteel for equipment';
  const hint=typeof projectHint10==='function'&&projectHint10(s,j);
  const lead=!wild&&!land&&typeof branchLead11==='function'&&branchLead11(s,j.id);
+ const paired=j.id===0&&s.chapter>=2&&guides41(s).some(q=>q.key==='pale');
  const label=target&&!wild&&!land?'Find the brass key':g.step;
  const foe=!wild&&!land&&(j.id===0||j.id===3)?monster(j.id,0,0,true,0):null;
  const power=foe?'<div class="foe14">'+icon('sword')+'<strong>'+foe.hp+' HP · '+foe.damage+' attack</strong></div>':'';
- const alternate=j.id===0&&guides41(s).some(x=>x.key==='pale');
+
  const selected=land&&!j.under43&&atlas23.find11?.filter==='tale';
  const tale=selected?'<div class="aim11 primaryTale11">'+badge15('pennant')+'<div><strong>'+tales11[i][0]+'</strong><small>Silver pennant · '+(s.tales11?.[i]?benefit11(s.tales11[i],i):rule11[tales11[i][1]]+' · +30 XP')+'</small></div></div>':'';
- return tale+(selected&&typeof innPreview14==='function'?innPreview14(s,i):'')+tracked+orderNotice15(s,j)+(alternate?btn('wolf11',icon('wolf')+'Pale King · Separate hunt','wolfLink11'):'')+'<div class="aim11">'+(g.keepsake?badge15(g.j.wild,!g.first):icon(g.pic))+'<div><small>'+(selected||alongside?'Separate clear · ':'')+tripLabel11(g)+'</small><strong>'+escapeVale(label)+'</strong></div></div>'+power+
+ return tale+(selected&&typeof innPreview14==='function'?innPreview14(s,i):'')+tracked+orderNotice15(s,j)+'<div class="aim11">'+(g.keepsake?badge15(g.j.wild,!g.first):icon(paired?'brassKey':g.pic))+'<div><small>'+(selected||alongside?'Separate clear · ':'')+tripLabel11(g)+'</small><strong>'+escapeVale(label)+'</strong></div></div>'+power+
   '<div class="atlasFacts pay11"><span>On clear</span><b>'+prize11(g)+'</b></div>'+
   '<div class="why11">'+escapeVale(effect)+'</div>'+
   (hint?'<div class="project10">'+icon('anvil')+escapeVale(hint)+'</div>':'')+
@@ -214,7 +219,11 @@ function finder11(filter='best',reset=false){
  const f=a.find11??={view:{mode:a.mode,scale:a.scale,offset:[...a.offset]},scroll:0};
  if(reset||filter!==f.filter)f.scroll=0;
  f.filter=filter;f.reading=false;
- const tiles=pickTrips11(state,filter).filter(g=>filter!=='best'||activeQuest(state).key!=='pale'||g.key!=='zone:0'||missionCredit(state,g.j)).map(g=>{
+ const primary=activeQuest(state),special=specialTrip11(state,filter);
+ const trips=pickTrips11(state,filter).filter(g=>filter!=='best'||primary.key!=='pale'||g.key!=='zone:0'||missionCredit(state,g.j));
+ const best=filter==='best'?trips.findIndex(g=>questMatches161(state,primary,g.j)):-1;
+ if(best>0)trips.unshift(trips.splice(best,1)[0]);
+ const tiles=trips.map(g=>{
   const matches=matchingGoals41(state,g.j),on=matches.length>0,i=g.j.expanse;
   const lamp=filter==='best'&&i!=null&&lampQuest11(state,i);
   const offeredRisk=filter==='best'&&i!=null?suggestedTier13(state,i,g.risk):g.risk;
@@ -225,11 +234,12 @@ function finder11(filter='best',reset=false){
   const also=['ink','ore'].includes(filter)&&g.earn.ore&&g.earn.ink?' · Also +'+(filter==='ore'?g.earn.ink+' insight':g.earn.ore+' ore'):'';
   const goal=filter==='best'&&focus?focus:first?links.map(r=>r.title+' · '+r.detail).join(' / '):lamp?lamp[4]:shortGoal11(state,g,filter);
   const why=filter==='best'&&on&&matches.some(q=>q.order)?orderPay14(matches):first?first.returnRule:lamp?lamp[2]+' · +40 XP':filter==='tale'?(state.tales11?.[i]?'✓ Settled':'Pennant · +30 XP'):filter==='keepsake'?(g.first?'Find ':'✓ ')+g.gift+' · Highkeep'+(g.first?' · +95 XP':' · Hunt +3 Starsteel'):'Clear · '+prize11(shown,filter==='best'&&i!=null?'ore':filter);
-  return '<button class="pick11'+(first||on?' linked14':'')+'" data-do="see11:'+g.key+'">'+(filter==='keepsake'?badge15(g.j.wild,!g.first):first?glyph(first.pic):icon(g.pic))+'<span><strong>'+(on?'★ ':'')+escapeVale(g.name)+'</strong><small>'+escapeVale(reason+goal)+'</small><b>'+why+also+'</b></span><em>'+g.seconds+'s<br>Risk '+offeredRisk+'<br><span class="prior14">'+routeStatus14(state,g)+'</span></em></button>';
- }).join('');
+  return '<button class="pick11'+(first||on?' linked14':'')+'" data-do="see11:'+g.key+'">'+(filter==='keepsake'?badge15(g.j.wild,!g.first):first?glyph(first.pic):icon(g.key==='zone:0'?'brassKey':g.pic))+'<span><strong>'+(on?questMatches161(state,primary,g.j)?'★ ':'◇ ':'')+escapeVale(g.name)+'</strong><small>'+escapeVale(reason+goal)+'</small><b>'+why+also+'</b></span><em>'+g.seconds+'s<br>Risk '+offeredRisk+'<br><span class="prior14">'+routeStatus14(state,g)+'</span></em></button>';
+ });
+ if(special)tiles.splice(best<0?0:1,0,special);
  chart.querySelector('.worldSheet')?.remove();
  a.selection=null;
- chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame findSheet11"><div class="worldHead"><h2>Find a trip</h2>'+btn('dismissWorld','×','round','Close finder')+'</div><div class="findBody11"><div class="filters11">'+Object.entries(purposes11).map(([k,[pic,name]])=>btn('purpose11:'+k,(['ore','ink','steel'].includes(k)?ledgerIcon(pic):icon(pic))+name,k===filter?'chosen':'')).join('')+'</div><div class="pickList11"><div class="advice11">'+escapeVale(toolTip11(state,filter))+'</div>'+specialTrip11(state,filter)+tiles+'</div></div></section>');
+ chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame findSheet11"><div class="worldHead"><h2>Find a trip</h2>'+btn('dismissWorld','×','round','Close finder')+'</div><div class="findBody11"><div class="filters11">'+Object.entries(purposes11).map(([k,[pic,name]])=>btn('purpose11:'+k,(['ore','ink','steel'].includes(k)?ledgerIcon(pic):icon(pic))+name,k===filter?'chosen':'')).join('')+'</div><div class="pickList11"><div class="advice11">'+escapeVale(toolTip11(state,filter))+'</div>'+tiles.join('')+'</div></div></section>');
  chart.querySelector('.pickList11').scrollTop=f.scroll;
 }
 function openPick11(key){

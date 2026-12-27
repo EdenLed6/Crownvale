@@ -1,0 +1,5 @@
+Verified signature, launcher and zip alignment.
+Verified version 17.0 (37), target 36, no permissions, DEX, 210 matching assets.
+Verified signature, launcher and zip alignment.
+Verified version 17.0 (37), target 36, no permissions, DEX, 210 matching assets.
+PASS 210 APK assets, standalone HTML rebuilt and identical. APK E2B627B86B6B2FB8D893648ECACA831D384F0FBDAE17C2B3FF3DB0B33FBBA200

@@ -79,3 +79,6 @@
 }
 
 .front16.hint16 [data-do="front16:volley"]{outline:2px solid #ffda77;background:#853c2d;box-shadow:0 0 12px #ffaf4c99}
+.front16.deployed17 .begin16,.front16.mend17 [data-do="front16:repair"]{outline:2px solid #ffda77;box-shadow:0 0 12px #ffaf4c99}
+.front16.deployed17 .call16{color:#caffde;border-color:#7dd5ae}
+.front16 .orders16:has(.begin16) .order16{font-size:13px;line-height:1.08;padding:2px}

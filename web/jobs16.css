@@ -31,3 +31,13 @@
 .work16 .limits161 .limit161{border-color:#d7a052;color:#ffce82}
 .work16 .census161 [data-do="jobs16:hire"]:disabled{opacity:1;color:#ffd397;border-color:#8e6745;background:#352c2b}
 @media(max-width:355px){.work16 .limits161 span{grid-template-columns:27px auto;gap:2px}.work16 .limits161 .modelTile{width:27px;height:27px}}
+
+.work16 .crew17{padding:0 9px 5px;background:#10202c;border-radius:12px;border:1px solid #907449}
+.crew17 summary{padding:12px 0 8px;min-height:44px;cursor:pointer;color:#ffdc94}
+.crew17>div{display:grid;align-items:center;gap:3px;grid-template-columns:22px minmax(0,1fr) 44px 30px 44px;padding:6px 0;border-top:1px solid #40535b}
+.crew17>div button{min-width:0;min-height:44px;padding:0;font-size:20px}
+.crew17 b{text-align:center}
+.work16 .crew17 small{display:block;font-size:12px;line-height:1.25;color:#badecd;padding-bottom:4px}
+.crew17 strong{font-size:14px}
+.paid17{display:flex;gap:5px;justify-content:center;align-items:center;color:#a8f3c7;font-weight:800}
+@media(max-width:355px){.crew17>div{grid-template-columns:minmax(0,1fr) 44px 28px 44px}.crew17>div>:first-child{display:none}}

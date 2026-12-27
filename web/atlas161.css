@@ -49,3 +49,29 @@
 #modal .goods161 b{margin-right:auto}
 #modal .goods161 span{display:inline-flex;align-items:center;gap:1px}
 #modal .goods161 i,#modal .goods161 svg{width:21px;height:21px}
+#modal .worldSheet .pair17{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;margin:6px 0 0}
+#modal .worldSheet .pair17 .cta{display:flex;justify-content:center;align-items:center;gap:4px;font:900 15px/1.12 Nunito,sans-serif;min-width:0;margin:0;padding:4px;text-align:center;text-transform:none}
+#modal .pair17 .cta>i{width:24px;height:24px;flex:none}
+#modal .worldSheet .pair17 .alt17{background:#1f2830;color:#e1e9eb;border:1px solid #779397;box-shadow:none}
+#modal .worldSheet .pair17 .primary{border:2px solid #ffdc78;background:linear-gradient(#217566,#044840);color:#fff5d1}
+#modal .worldSheet .hunt17{padding:9px 10px;display:flex;align-items:center;gap:12px;margin:1px 0 10px;text-align:left;border-radius:10px;font:800 14px/1.3 Nunito,sans-serif}
+#modal .worldSheet .lead17{border:1px solid #dfb46e;color:#ffe6a4;background:linear-gradient(120deg,#65391c,#362226)}
+#modal .worldSheet .side17{border:1px solid #67badd;color:#b0e5ff;background:#1e324d}
+#modal .hunt17>i{flex:none;width:36px;height:36px}
+#modal .worldSheet .hunt17 strong{display:block;color:#fff8e7;font-size:17px}
+#modal .worldSheet .hunt17 small{display:block;font:800 13px/1.2 Nunito,sans-serif;color:inherit;margin:0;text-align:left}
+#modal .questList161 .regular17{background:none;padding:0 4px;color:#e3dacc}
+#modal .regular17 strong{font-size:17px}
+#modal .questList161 details.offer161{padding-inline:7px;border-radius:7px;background:#241c2d}
+#modal .questList161 details.offer161 summary{display:list-item;cursor:pointer;min-height:44px;align-content:center;color:#ded3ff;font-size:13px}
+#modal .questList161 details.offer161[open]{padding-bottom:6px}
+@media(max-width:414px){
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag){display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:auto auto;gap:2px}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) h2{grid-area:1/2;text-align:center;font-size:16px}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) .routeTag{grid-area:2/2;justify-self:center;padding:1px 5px}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) button:first-child{grid-area:1/1/3/2}
+ #modal .worldSheet .worldHead:has(button:first-child+h2+.routeTag) button:last-child{grid-area:1/3/3/4}
+}
+
+#modal .worldSheet details.other17>summary{padding:12px 6px;min-height:44px;cursor:pointer;color:#ffe2a6;font-weight:800;border-top:1px solid #aa8747}
+#modal .worldSheet .other17[open]{padding-bottom:8px}

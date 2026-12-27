@@ -87,8 +87,29 @@ function housing161(s){return s.town.reduce((n,b)=>n+beds161(b.t,b.l),2)}
 function capacity161(s){return Math.min(workerLimit161(s),housing161(s))}
 function workforce(s){return Math.min(roster161(s),capacity161(s))}
 function crew161(s){return s.jobs16?.queue.reduce((n,j)=>n+j.hands,0)||0}
-function commitments161(s){return crew161(s)+s.domain.workers.reduce((a,b)=>a+b,0)}
+const posts17=[['farm','food','Bakers',0],['mill','wood','Sawyers',80],['quarry','stone','Masons',20]];
+function postSlots17(s,i){return Math.min(3,Math.ceil(lvl(s,posts17[i][0])/2))}
+function postYield17(s,i){
+ const n=s.posts17?.[i]||0;
+ return n+(n&&s.domain.known.includes(posts17[i][3])?1:0);
+}
+function postWorker17(s,i,delta){
+ if(s.journey||s.front16||!Number.isInteger(i)||!posts17[i]||![1,-1].includes(delta))return false;
+ const n=s.posts17?.[i]||0;
+ if(delta>0?(!freeHands(s)||n>=postSlots17(s,i)):!n)return false;
+ s.posts17??=[0,0,0];s.posts17[i]+=delta;
+ if(timed16(s))staffJobs16(s);
+ return true;
+}
+function staffTotal17(s){return s.posts17?.reduce((a,b)=>a+b,0)||0}
+function validPosts17(s){
+ const p=s.posts17;
+ return p===undefined||Array.isArray(p)&&p.length===3&&posts17.every((_,i)=>i in p)&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=postSlots17(s,i))
+  &&(!staffTotal17(s)||commitments161(s)<=workforce(s));
+}
+function commitments161(s){return crew161(s)+staffTotal17(s)+s.domain.workers.reduce((a,b)=>a+b,0)}
 function validRoster161(s){
+ if(!validPosts17(s))return false;
  const base=s.settlers161??founders161(s);
  return Number.isSafeInteger(base)&&base>=2&&base<=149*36+12&&s.settlers161!==null&&
   commitments161(s)<=roster161(s);
@@ -99,11 +120,13 @@ function freeHands(s){return Math.max(0,workforce(s)-commitments161(s))}
 function service161(s,i){
  const w=s.domain?.workers;
  if(!w?.[i])return 0;
- let n=workforce(s)-crew161(s);
+ let n=workforce(s)-crew161(s)-staffTotal17(s);
  for(let k=0;k<i;k++)n-=w[k];
  return Math.max(0,Math.min(w[i],n));
 }
 function removalBlocked161(s,b){
+ const k=posts17.findIndex(p=>p[0]===b.t);
+ if(k>=0&&s.posts17?.[k]>postSlots17({town:s.town.filter(a=>a!==b)},k))return true;
  const loss=beds161(b.t,b.l);
  return loss>0&&housing161(s)-loss<Math.min(workforce(s),commitments161(s));
 }

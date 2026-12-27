@@ -250,3 +250,31 @@ function captureVitals(j){
  for(const key in values)if($(key).textContent!==values[key])$(key).textContent=values[key];
  const pct=j.hp/h*100+'%';if($('life').style.width!==pct)$('life').style.width=pct;
 }
+
+// One marker on the next relevant control. Never change focus or open a panel.
+function lead17(){
+ const s=state,g=activeQuest(s);
+ let action='';
+ if(townEditor){
+  const e=townEditor;
+  if(e.page!=='build'||e.offer||g.key!=='main'||s.chapter!==0)return;
+  if(placement)action=placement.t==='mill'?'put':'';
+  else if(e.undo.length&&(lvl(s,'mill')||booked16(s,'mill')))action='doneBuild';
+  else if(!lvl(s,'mill')&&!booked16(s,'mill'))action='plan:mill';
+ }else if(g.ready)action='quest';
+ else if(g.areas?.length||g.tool)action='travel';
+ else if(g.key==='main'){
+  const op=nextStep(s).op.split(':')[0];
+  if(g.where?.startsWith('Work'))action='jobs16';
+  else if(op==='plan')action='build';
+  else if(op==='smith')action='catalog';
+ }
+ if(!action)return;
+ const el=hud.querySelector('.nav [data-do="'+action+'"],.cityServices [data-do="'+action+'"],.workshop [data-do="'+action+'"]');
+ if(el&&!el.disabled)el.classList.add('guide17');
+}
+function lesson17(s){
+ if(s.domain.known.length||s.domain.ink<1||s.jobs16?.queue.some(j=>j.kind==='study'))return '';
+ const text=lvl(s,'academy')?'Research › Seed bank · Baker +1 food per win':booked16(s,'academy')?'Academy underway · Research next':'Build › Lore › Academy';
+ return '<div class="lesson17">'+icon('codex')+'<span>First discovery · '+text+'</span></div>';
+}

@@ -133,13 +133,20 @@ function atlasPreview(key){
  const lead=surface&&typeof traceBanner9==='function'?traceBanner9(state,i):'';
  const routes=land&&typeof routeChoice43==='function'?routeChoice43(state,i,a):'';
  const stakes=stakes14(state,destination),warning=stakes.some(r=>!r.eligible),alongside=stakes.some(r=>r.eligible);
- const questList=tripQuests161(state,key,destination,mapGuides161(state),bookmarked||alongside);
+ const data=mapGuides161(state);
+ const paired=key==='zone:0'&&state.chapter>=2&&data.tracked.some(q=>q.key==='pale');
+ const leadWolf=paired&&data.tracked[0].key==='pale';
+ const questList=tripQuests161(state,key,destination,data,bookmarked||alongside);
+ const departure=paired?'':cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':'Prepare trip')+' · '+t.seconds+'s');
+ const wolf=paired?cta('wolf11',icon('wolf')+'Pale King',leadWolf?'primary':'alt17'):'';
+ const pack=paired?cta(key,icon('brassKey')+'Pack Leader',leadWolf?'alt17':'primary'):'';
+ const buttons=paired?(leadWolf?wolf+pack:pack+wolf):hunt+departure;
  const brief=(bookmarked?lead:'')+goalRows14(state,stakes);
  const bonus=surface&&a.find11?.filter!=='tale'?'<small class="conditional15">'+badge15('pennant')+(state.tales11?.[i]?'Service · '+benefit11(state.tales11[i],i):'Optional · Pennant +30 XP')+'</small>':'';
  const body='<div class="worldHead">'+(a.find11?.reading?btn('dismissWorld','‹','round','Back to trips'):'')+'<h2>'+t.name+'</h2>'+'<span class="routeTag">Walk '+t.seconds+'s · '+(land?'Danger '+a.tier:'Road '+t.risk)+'/5</span>'+btn(a.find11?.reading?'exitFind11':'dismissWorld','×','round','Dismiss')+'</div>'+
-  '<div class="atlasScroll91">'+questList+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+packPreview(key)+
-  (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+'</div>'+
-  '<div class="split">'+hunt+cta(land?'venture':key,icon('map')+(warning?'⚠ Task limits · Prepare':extra?'Explore':!land&&!wild&&i===0&&guides41(state).some(x=>x.key==='pale')?'Pack Leader':'Prepare trip')+' · '+t.seconds+'s')+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
+  '<div class="atlasScroll91">'+(leadWolf?wolfChoice17(state,true):'')+questList+(leadWolf?'<details class="other17"'+(warning?' open':'')+'><summary>Pack Leader · Dungeon details</summary>':'')+brief+(warning?tier:'')+tripFacts11(state,g,'',alongside)+(land?cargo14(state,destination):'')+bonus+packPreview(key)+
+  (warning?'':tier)+routes+(land?mapRoad11(state,g):'')+lampCard11(state,destination)+(surface?optional11(state,i,bookmarked?'':lead,story):'')+extraInfo+(leadWolf?'</details>':'')+(paired&&!leadWolf?wolfChoice17(state,false):'')+'</div>'+
+  '<div class="split'+(paired?' pair17':'')+'">'+buttons+'</div>'+(t.fast?'<small>Ride available · '+t.fast+'s</small>':'');
  const parent=modal.querySelector('.cvChart');
  if(!parent)return;
  const prior=parent.querySelector('.worldSheet'),same=prior?.dataset.destination===key;
@@ -158,6 +165,7 @@ function worldAction(op,arg,i,input){
  const a=atlas23;
  if(op==='expeditions'){worldAtlas('lands');return true}
  if(!modal.querySelector('.cvChart'))return false;
+ if(op==='backHunts17'&&modal.querySelector('.wolfSheet11')){atlasPreview('zone:0');return true}
  if(op==='wolf11'){wolfPreview11();return true}
  if(op==='find11'||op==='purpose11'){finder11(arg||'best',true);return true}
  if(op==='see11'){openPick11(input.slice(6));return true}

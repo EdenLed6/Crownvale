@@ -140,11 +140,11 @@ function studyCard(q){
  const result=unlock&&Object.entries(unlock.out)[0];
  const perk=pickStudies.includes(q.id)?'Lockpicking · +2° tolerance · Less wear':unlock?
   '<span class="studyRecipe14">'+glyph(result[0])+(result[0]==='potion'?'Red tonic · ':'')+unlock.name+' · '+structures[unlock.site][0]+' → '+result[1]+' '+materialName10(result[0])+(result[0]==='potion'&&result[1]>1?'s':'')+'</span>':
-  q.name==='Runes'?'Permanent health · No socket':'';
+  posts17.some(a=>a[3]===q.id)?'Work · Staff '+structures[q.site][0]+' for +1 '+q.kind+' per win':q.name==='Runes'?'Permanent health · No socket':'';
  const cost=(k,n,label)=>'<span class="'+(stockCount(k)<n?'deficit':'')+'">'+glyph(k)+label+' '+short(stockCount(k))+' / '+n+'</span>';
  const running=state.jobs16?.queue.find(j=>j.kind==='study'&&j.study===q.id);
  return '<section class="dvCard studySelection" data-study16="'+q.id+'"><div class="studyTitle"><strong>'+q.name+'</strong>'+(!known?pinButton('r',q.id):'<b class="gold">'+glyph('check')+'Discovered</b>')+'</div>'+
-  '<div class="studyEffect">'+glyph(q.kind==='health'?'heart':q.kind==='power'?'sword':'crown')+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id))?'<small>'+perk+'</small>':'')+
+  '<div class="studyEffect">'+glyph(q.kind==='health'?'heart':q.kind==='power'?'sword':'crown')+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id)||posts17.some(a=>a[3]===q.id))?'<small>'+perk+'</small>':'')+
   ([1,2].includes(q.n%5)?forkCompare15(q):typeof branchCard10==='function'?branchCard10(q):'')+
   (known?'':running?'<div class="studyNeed">'+glyph('helm')+'Research · <time data-clock16="'+running.id+'">'+etaJob16(running)+'</time></div>':'<div class="studyCost">'+cost('ink',q.ink,'Insight')+cost('gold',q.gold,'Coins')+'</div>'+
   (block?'<div class="studyNeed">'+glyph('lock')+block+(block==='Academy required'?' · Build › Lore':'')+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';

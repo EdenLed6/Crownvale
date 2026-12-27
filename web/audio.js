@@ -13,6 +13,9 @@ const soundtrack=(()=>{
   strike:['metal',2.38,.67,.55],hurt:['metal',7.02,.74,.65],step:['valley',23.1,.37,4.3],
   cache:['valley',24.1,.58,4.4],roll:['valley',26.05,.54,6.9]
  };
+ // Separate warning cooldowns from gear pickups and dodges. An enemy
+ // winding up may quiet a pickup, never its own warning.
+ sheet.eliteTell=sheet.gear;sheet.foeTell=sheet.roll;
  let context,master,limiter,loading,suspending,scene='',bed,theme,nextTheme=0,paused=false;
  const buffers={},buses={},last={},loops={};
  const scores=['glade','crypt','tide','peril','skirmish','warden','harbor'];
@@ -207,7 +210,7 @@ const soundtrack=(()=>{
    if(alarms.get(foe)===phase||foe.legend&&!j.tracked||j.wild&&!inSight(j,foe))continue;
    alarms.set(foe,phase);
    if(foe.duel?.aim)at(foe.follow?'follow11':'danger10',j,foe,.85);
-   else at(foe.elite||foe.role==='lord'?'gear':'roll',j,foe,.48);
+   else at(foe.elite||foe.role==='lord'?'eliteTell':'foeTell',j,foe,.48);
   }
   if(!j.walk||t<footstep)return;
   footstep=t+385;

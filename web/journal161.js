@@ -14,6 +14,7 @@ function guardOffers161(s){
 }
 function category161(g){
  if(g.guard)return 'Defense';
+ if(g.order&&g.lane===1)return 'Explore';
  if(g.key==='pale'||g.order&&g.lane===0)return 'Hunt';
  if(g.key.startsWith('case')||g.order&&g.lane===2)return 'Investigation';
  if(g.key==='main'){
@@ -62,7 +63,7 @@ function selectTab161(tab){
   const box=document.createElement('section');box.className='receipts161';box.innerHTML=history161(state);root.append(box);
  }
  for(const b of root.querySelectorAll('[data-tab161]'))b.setAttribute('aria-pressed',String(b.dataset.tab161===tab));
- const known=new Set(acceptedGuides161(state).map(g=>g.key));
+ const known=new Set(acceptedGuides161(state).map(g=>g.key)),focus=activeQuest(state).key;
  for(const el of root.children){
   if(el.matches('.tabs161'))continue;
   const log=el.matches('.ledger11,.receipts161');
@@ -73,7 +74,7 @@ function selectTab161(tab){
  }
  for(const row of root.querySelectorAll('[data-entry161]')){
   const key=row.dataset.entry161,g=questGuide(state,key);
-  row.hidden=done||(key==='main'?!active:g.done||known.has(key)!==active);
+  row.hidden=done||(key==='main'?!active:key===focus||g.done||known.has(key)!==active);
   if(row.previousElementSibling?.matches('.step41'))row.previousElementSibling.hidden=row.hidden;
  }
  for(const group of root.querySelectorAll('.sideQuests,.board41,.guards161,.earlier161')){
@@ -97,7 +98,39 @@ function syncJournal161(){
  for(const d of sections(next))if(expanded.has(key(d)))d.open=expanded.get(key(d));
  next.closest('.card').scrollTop=scroll;
 }
+function arrangeFocus17(root,g){
+ const pins=root.querySelector('.pinStrip41'),note=root.querySelector('.questNote');
+ const main=root.querySelector('[data-entry161="main"]');
+ if(!note){
+  const end=root.querySelector('.chapterGifts15,[data-do=claim]')||root.querySelector(':scope > p')||main;
+  if(pins)end.after(pins);
+  const badge=main.querySelector('.trackChoice b');
+  if(!g.done)badge.textContent='★ Primary';
+  if(state.chapter===0&&!g.ready&&g.where.startsWith('Build')){
+   const hint=document.createElement('small');hint.className='place17';
+   hint.textContent='Choose land, then tap Place';
+   main.querySelector('.trackChoice > span').append(hint);
+  }
+  return;
+ }
+ const label=document.createElement('div');label.className='marker17';
+ label.innerHTML=icon(g.pic)+'<span>Primary · '+category161(g)+'</span>';
+ note.prepend(label);
+ const route=note.querySelector(':scope > span');
+ if(g.key==='pale')route.textContent='World › Tales › Pale King';
+ note.querySelector('b').textContent=g.title+' · '+progress17(g);
+ if(g.order){
+  if(!g.price)route.textContent=g.where+' · One trip';
+  const send=root.querySelector('[data-deliver41="'+g.key+'"]');
+  if(send){
+   const stock=Object.keys(g.price)[0],held=state[stock];
+   send.textContent=g.where+' · '+held+' → '+(held-g.price[stock]);
+   route.remove();note.append(send);
+  }
+ }
+}
 function bindJournal161(root){
+ arrangeFocus17(root,activeQuest(state));
  for(const b of root.querySelectorAll('[data-tab161]'))b.onclick=()=>selectTab161(b.dataset.tab161);
  selectTab161('active');
 }

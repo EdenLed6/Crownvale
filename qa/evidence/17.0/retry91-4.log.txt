@@ -1,0 +1,15 @@
+
+BEGIN opening17 2026-12-27T02:02:04.023Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-27T02:02:08.016Z
+
+BEGIN atlas161 2026-12-27T02:02:08.016Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-27T02:02:12.196Z
+
+BEGIN trail161 2026-12-27T02:02:12.196Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-27T02:02:18.711Z

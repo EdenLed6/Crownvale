@@ -26,7 +26,19 @@ function batchMesh(pos,col,cast=true){
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.BufferAttribute(pos instanceof Float32Array?pos:new Float32Array(pos),3));
  geo.setAttribute('color',new T.BufferAttribute(col instanceof Float32Array?col:new Float32Array(col),3));
- geo.computeVertexNormals();
+ // Every baked triangle owns its corners. Normalize once per face, retaining
+ // the float32 cross product and zero-area handling used by Three.js.
+ const p=geo.attributes.position.array,normals=new Float32Array(p.length);
+ for(let i=0;i<p.length;i+=9){
+  const ax=p[i+6]-p[i+3],ay=p[i+7]-p[i+4],az=p[i+8]-p[i+5];
+  const bx=p[i]-p[i+3],by=p[i+1]-p[i+4],bz=p[i+2]-p[i+5];
+  const x=Math.fround(ay*bz-az*by),y=Math.fround(az*bx-ax*bz),z=Math.fround(ax*by-ay*bx);
+  const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+  normals[i]=normals[i+3]=normals[i+6]=x*inv;
+  normals[i+1]=normals[i+4]=normals[i+7]=y*inv;
+  normals[i+2]=normals[i+5]=normals[i+8]=z*inv;
+ }
+ geo.setAttribute('normal',new T.BufferAttribute(normals,3));
  const mesh=new T.Mesh(geo,vertexMat);mesh.castShadow=cast;mesh.receiveShadow=true;
  mesh.userData.batched=true;return mesh;
 }
@@ -202,17 +214,20 @@ function adjustResolution(t){
  if(dt<=0||dt>.35)return;
  frameWindow++;frameTotal+=dt;
  if(frameWindow<(slowDevice?48:16))return;
- const average=frameTotal/frameWindow,old=detailScale;
- // On a 60 Hz screen saver mode takes every second frame. Recover after steady windows.
- stableWindows=average<(state.quality ? .019:.0355)?stableWindows+1:0;
+ const average=frameTotal/frameWindow,old=detailScale,capped=slowDevice;
+ // The frame loop intentionally skips every second frame while throttled.
+ // Restore detail first, then retry full rate after another stable interval.
+ stableWindows=average<(state.quality&&!capped ? .019:.0355)?stableWindows+1:0;
  if(average>.042||state.quality&&average>.036&&frameWindow>=16){
   slowDevice=true;
   detailScale=Math.max(.67,detailScale-(average>.058?.255:average>.042?.13:.07));
  }else if(stableWindows>=(state.quality?4:6)){
-  stableWindows=0;detailScale=Math.min(1,detailScale+.059);
+  stableWindows=0;
+  if(old===1&&state.quality)slowDevice=false;
+  else detailScale=Math.min(1,detailScale+.059);
  }
  frameWindow=frameTotal=0;
- if(old!==detailScale)resize();
+ if(old!==detailScale||capped!==slowDevice)resize();
 }
 function resize(){
  const w=innerWidth,h=innerHeight;
@@ -834,24 +849,32 @@ function animateWorld(t){
   if(walkCity)walkCity(t);
  }
  for(const {obj,n,ring,shadow,burst} of actors){
+  obj.visible=shadow.visible=actorVisible(state.journey,n);
+  // Hide warning overlays too. Boss aim marks live outside the actor group.
+  if(!obj.visible){
+   if(ring){
+    ring.visible=false;
+    if(ring.userData.aim41)ring.userData.aim41.visible=false;
+   }
+   if(burst)burst.visible=false;
+   continue;
+  }
   const rise=state.journey.rooms?hallRise(state.journey,n):typeof landRise42==='function'?landRise42(state.journey,n):0;
-  shadow.visible=actorVisible(state.journey,n);shadow.position.set(n.x,.064+rise,n.z);
-  obj.visible=shadow.visible;
+  shadow.position.set(n.x,.064+rise,n.z);
   if(ring){
-   ring.visible=!!n.wind&&obj.visible;
+   ring.visible=!!n.wind;
    ring.position.set(n.x,.147+rise,n.z);ring.scale.setScalar(n.t==='trap'?1.3:n.range);
    warnMat.opacity=.456+.184*Math.sin(t*15);
    if((n.duel||ring.userData.aim41)&&typeof bossPose41==='function')bossPose41(n,ring);
   }
   if(burst){
-   burst.visible=obj.visible&&n.hit>0;
+   burst.visible=n.hit>0;
    if(burst.visible){
     burst.position.set(n.x,n.elite?1.654:.995,n.z+.242);
     burst.rotation.set(-.789,0,n.hit*3.284);
     burst.scale.setScalar(1.491-5*n.hit);
    }
   }
-  if(!obj.visible)continue;
   obj.position.set(n.x,rise+(n.walk?.05+Math.abs(Math.sin(t*12))*.126:0),n.z);
   if(n.t==='trap')obj.scale.y=n.cool>2?3.674:n.wind?1.344:n.cool?.47:1;
   if(n.t==='camp')obj.scale.y=1+.077*Math.sin(17*t)+.06*Math.sin(8*t);

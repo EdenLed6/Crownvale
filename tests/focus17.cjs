@@ -1,0 +1,80 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+  const p=await browser.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true});
+  const errors=[];p.on('pageerror',e=>errors.push(e.stack));
+  p.setDefaultTimeout(4500);
+  const ev=s=>p.evaluate(s),tap=sel=>p.locator(sel+':visible').first().tap();
+  const shot=async key=>{if(process.env.SHOTS17)await p.screenshot({path:path.join(process.env.SHOTS17,'focus-'+key+'.png')})};
+  await p.goto(require('node:url').pathToFileURL(path.resolve('web/index.html')).href);
+  await ev('document.fonts.ready');
+  await tap('[data-do=quest]');
+  const start=await p.locator('.folio').innerText();
+  await ev(`state.chapter=2;toggleJob41(state,'job0-0-0',true);toggleJob41(state,'pale',true);
+   toggleJob41(state,'case0',true);screen();questPanel()`);
+  const inOrder=()=>ev(`(()=>{
+   const root=modal.querySelector('.folio');
+   const quest=root.querySelector('.questNote')||root.querySelector('[data-track=main]');
+   const pins=root.querySelector('.pinStrip41');
+   return quest.getBoundingClientRect().bottom<=pins.getBoundingClientRect().top&&
+    !!(quest.compareDocumentPosition(pins)&Node.DOCUMENT_POSITION_FOLLOWING);
+  })()`);
+  assert(await inOrder(),'Primary must precede every secondary objective on screen and for screen readers');
+  assert.match(start,/Place/,'First build has a placement cue');
+  assert(await ev('modal.querySelector("[data-track=main]").getBoundingClientRect().bottom<=innerHeight'));
+  await shot('priority');
+  await tap('[data-focus161=pale]');
+  assert.equal(await ev('activeQuest(state).key'),'pale');
+  assert(await inOrder());
+  assert.match(await p.locator('.questNote').innerText(),/Tales › Pale King/);
+  assert.equal(await p.locator('[data-entry161=pale]:visible').count(),0,'Primary objective repeated in side list');
+  await shot('hunt');
+  await tap('[data-focus161=job0-0-0]');
+  assert.match(await p.locator('.questNote').innerText(),/one trip/i);
+  assert(await inOrder());
+  await tap('[data-tab161=available]');
+  assert.equal(await p.locator('.questNote:visible,.pinStrip41:visible').count(),0);
+  await tap('[data-order41=job0-3-0]');
+  assert.equal(await ev('activeQuest(state).key'),'job0-3-0');
+  assert.equal(await p.locator('.questNote [data-deliver41]:visible').count(),1);
+  for(const [width,height] of [[360,780],[320,568],[568,320]]){
+   await p.setViewportSize({width,height});
+   assert(await ev('modal.firstElementChild.scrollWidth<=modal.firstElementChild.clientWidth+1'));
+   assert(await inOrder());
+   if(width===360)await shot('delivery');
+  }
+  await tap('[data-tab161=completed]');
+  assert.equal(await p.locator('[data-deliver41]:visible').count(),0);
+  await tap('[data-tab161=active]');
+  const wood=await ev('state.wood');
+  await tap('[data-deliver41]');
+  assert.equal(await ev('state.wood'),wood-12);
+  assert.equal(await ev('state.jobs41.done.filter(key=>key==="job0-3-0").length'),1);
+  await ev("state=fresh();state.chapter=2;toggleJob41(state,'job0-1-0');screen();questPanel()");
+  assert.match(await p.locator('.questNote').innerText(),/0% of 25%/,'Exploration must state progress in percent');
+  await tap('[data-track=main]');
+  await ev("toggleJob41(state,'job0-1-0',true);questPanel()");
+  assert.match(await p.locator('[data-focus161=job0-1-0]').innerText(),/0%/,'Pinned chart has percent units');
+  await p.setViewportSize({width:360,height:780});
+  await ev('closePanel();state=fresh();refresh()');
+  await tap('[data-do=realm]');await tap('[data-do="council13:open"]');await ev("jobVictory41('Repair the pier','+18 XP · +1 seal')");
+  await tap('[data-do="front16:enter-0"]');
+  assert.equal(await p.locator('#banner41:visible').count(),0,'A stale payment banner covered the incoming enemy markers');
+  const point=await ev("(()=>{const r=state.front16.rally;return screenAt(r.x,0,r.z)})()");
+  await p.touchscreen.tap(...point);
+  assert.match(await p.locator('.call16').innerText(),/Guards set/,'Deploying guards confirms the next action');
+  await shot('deploy');
+  await tap('[data-do="front16:start"]');
+  await ev('state.front16.keep.hp-=12;updateFront16(state.front16,true)');
+  await tap('[data-do="front16:repair"]');
+  assert.match(await p.locator('.call16').innerText(),/Highkeep/i);
+  await shot('repair');
+  await ev('state.front16.keep.hp=state.front16.keep.max;updateFront16(state.front16,true)');
+  assert.equal(await ev('command16'),'rally','Losing the last repair target must not strand the player in Repair');
+  assert.equal(await p.locator('[data-do="front16:rally"]').getAttribute('aria-pressed'),'true');
+  assert.deepEqual(errors,[]);
+  console.log('PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

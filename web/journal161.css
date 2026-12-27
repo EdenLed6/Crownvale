@@ -31,3 +31,11 @@
 #modal .folio .trackChoice[aria-pressed=true] .category161{color:#ffdb8b}
 #modal .folio .trackChoice .replace161{opacity:.85;margin-top:3px}
 #modal .folio .trackChoice[aria-pressed=true] b:before{display:none}
+#modal .folio .questNote{border:1px solid #6c4729;border-radius:11px;background:linear-gradient(120deg,#103f3b,#1b5347);color:#fff1ce;padding:10px 12px;overflow-wrap:anywhere}
+#modal .folio .questNote b{color:#fff3d1;font:900 17px/1.2 Nunito}
+#modal .folio .questNote small{color:#ffdf9a;font:800 13px/1.3 Nunito}
+#modal .folio .questNote .marker17{display:flex;align-items:center;gap:6px;color:#ffdb89;font:900 13px/1.2 Nunito}
+#modal .marker17 i{height:24px;width:24px}
+#modal .folio .questNote .send41{margin:3px 0 0;background:#ffdc96;color:#492b19;text-shadow:none}
+#modal .folio .place17{display:block;color:#ffdf9a;letter-spacing:0;text-transform:none;font:800 13px/1.35 Nunito;margin-top:3px}
+#modal .folio .pinStrip41{margin:10px 0 14px}
