@@ -1,0 +1,32 @@
+#modal .step229.shift239{grid-template-columns:52px minmax(0,1fr) 56px;min-width:0;gap:5px}
+#modal .shift239 button,#modal .shift239>div{height:54px;display:flex;align-items:center;justify-content:center;padding:0;flex-direction:column;min-width:0;overflow:visible}
+#modal .shift239 :is(.sub229,.add229,.slot229){background:#1d4348;border-color:#86c5bb;box-shadow:none;font:800 13px/1 Nunito,sans-serif}
+#modal .shift239 .add229:enabled{background:#226858;border-color:#a7e5c7}
+#modal .shift239 .sub229:enabled{background:#6b443b;border-color:#e4ba80}
+#modal .shift239 button:disabled{color:#bbd0d2;background:#172c39;border-color:#617477;opacity:.85}
+#modal .shift239 small{font:800 12px/1.1 Nunito,sans-serif;color:inherit;display:block;padding:0;text-transform:none;text-align:center}
+#modal .shift239 .slots229{width:100%;gap:3px}
+#modal .person239{flex:0 1 44px;min-width:0;display:grid;justify-items:center;align-items:center}
+#modal .person239 small{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#modal .shift239 .face229{width:28px;height:30px}
+#modal .shift239 .add229:enabled,#modal .shift239 [data-person239]{touch-action:none;user-select:none;cursor:grab}
+#modal .posting239>:nth-child(2),#modal .recalling239>.sub229{outline:2px solid #ffd787;outline-offset:1px}
+.moving239{position:fixed;top:0;left:0;width:40px;height:42px;pointer-events:none;z-index:9999}
+#modal .station :is(.post229,.active229),#modal .work16 :is(.post229,.civic229){background:#15373f}
+#modal .station .active229{background:#29283c}
+#modal .title229 strong{text-transform:none}
+#modal .station .bin229 button:enabled{background:#175448}
+#modal .station .bin229 progress::-webkit-progress-value{background:#ffcf74}
+@media(max-width:355px){
+ #modal .shift239 .slots229{gap:0}
+ #modal .shift239 .face229{width:23px}
+ #modal .step229.shift239{gap:3px;grid-template-columns:47px minmax(0,1fr) 49px}
+ #modal .shift239.jobHands16 .person239 small{font-size:11px}
+}
+#modal .roster239,#modal .perks239{color:#f2e4c4;font:800 14px/1.2 Nunito,sans-serif;text-align:start;min-width:0}
+#modal :is(.roster239,.perks239) summary{padding:13px 0;min-height:44px;cursor:pointer;color:#ffda96}
+#modal .roster239>div{display:grid;gap:3px;margin-bottom:8px}
+#modal .roster239>div>span{display:flex;gap:5px 12px;flex-wrap:wrap}
+#modal .roster239>div>span>span{display:inline-flex;align-items:center;gap:3px}
+#modal .roster239 svg{width:23px;height:25px}
+#modal .shift239 :is(button,[data-person239]):focus-visible,#modal details.roster239 summary:focus-visible{outline:2px solid #ffd787}

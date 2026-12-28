@@ -1,7 +1,7 @@
 'use strict';
 // A fling can suppress a synthesized click in WebView. Limit fallback to stationary navigation.
 (()=>{
- const selector='.nav button,.cityServices button,.atlasTabs button,.atlasTools button,.atlasExit,.cvChart .cvPin';
+ const selector='.nav button,.cityServices button,.atlasTabs button,.atlasTools button,.atlasExit,.cvChart .cvPin,.shift239 .add229,.shift239 .sub229,.roster239 summary,.perks239 summary';
  let tap;
  document.addEventListener('touchstart',e=>{
   const b=e.target.closest(selector),p=e.touches[0];

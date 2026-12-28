@@ -93,12 +93,14 @@ function postYield17(s,i){
  const n=s.posts17?.[i]||0;
  return n+(n&&i===1&&s.houses174?.[1]===4?2:0)+(n&&s.domain.known.includes(posts17[i][3])?1:0);
 }
-function postWorker17(s,i,delta){
+function postWorker17(s,i,delta,now=Date.now()){
  if(s.journey||s.front16||!Number.isInteger(i)||!posts17[i]||![1,-1].includes(delta))return false;
  const n=s.posts17?.[i]||0;
  if(delta>0?(!freeHands(s)||n>=postSlots17(s,i)):!n)return false;
+ if(typeof retime239==='function')retime239(s,i,delta,now);
  s.posts17??=[0,0,0];s.posts17[i]+=delta;
  if(timed16(s))staffJobs16(s);
+ if(typeof remember239==='function')remember239(s);
  return true;
 }
 function staffTotal17(s){return s.posts17?.reduce((a,b)=>a+b,0)||0}
@@ -110,6 +112,8 @@ function validPosts17(s){
 function commitments161(s){return crew161(s)+staffTotal17(s)+s.domain.workers.reduce((a,b)=>a+b,0)}
 function validRoster161(s){
  if(!validPosts17(s))return false;
+ const names=s.hands239;
+ if(names!==undefined&&(!Array.isArray(names)||names.length>110||!names.every(v=>v===null||typeof v==='string'&&/^(?:[pc][012]|j[1-9]\d{0,15})$/.test(v))))return false;
  const base=s.settlers161??founders161(s);
  return Number.isSafeInteger(base)&&base>=2&&base<=149*36+12&&s.settlers161!==null&&
   commitments161(s)<=roster161(s);
@@ -133,7 +137,9 @@ function removalBlocked161(s,b){
 function assignHands(s,i,sign){
  const w=s.domain.workers;
  if(s.journey||!lvl(s,'council')||![0,1,2].includes(i)||![1,-1].includes(sign)||sign<0&&!w[i]||sign>0&&(freeHands(s)<=0||w[i]>=30))return false;
- w[i]+=sign;return true;
+ w[i]+=sign;
+ if(typeof remember239==='function')remember239(s);
+ return true;
 }
 function passJudgment(s,verdict){
  if(s.journey||s.chapter<9||!s.boss||s.verdict||!['watch','witness'].includes(verdict))return false;

@@ -55,7 +55,7 @@
 .benefit span{flex:1;text-transform:capitalize;font-size:15px}
 .benefit strong,.benefit em{color:#8cecb6;font:800 19px Nunito}
 .materials{grid-template-columns:repeat(auto-fit,minmax(78px,1fr));margin-top:6px}
-.materials div{display:flex;flex-direction:column;gap:2px;align-items:center;padding:5px 1px;background:#182326;border-radius:8px;border:1px solid #577f67;color:#aff1c9;line-height:1.15;font-size:13px}
+.materials :is(div,button){display:flex;flex-direction:column;gap:2px;align-items:center;padding:5px 1px;background:#182326;border-radius:8px;border:1px solid #577f67;color:#aff1c9;line-height:1.15;font-size:13px}
 .materials .short{background:#431f2b;border-color:#ad5f5e;color:#ffb8a9}
 .card .materials small{font-size:12px;color:#fff1d9;text-transform:capitalize}
 .blocker,.receipt{justify-content:center;font-weight:bold;text-align:center;padding:8px 4px;border-radius:9px;font-size:15px}

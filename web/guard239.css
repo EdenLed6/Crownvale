@@ -1,0 +1,45 @@
+.front16 .orders16:has(.begin16){gap:4px}
+.front16 .orders16:has(.begin16) button.order16{flex-direction:column;gap:1px;min-width:44px}
+.front16 .orders16:has(.begin16) .begin16{font-size:15px;line-height:1.1;padding:2px 5px;min-width:80px}
+.front16 .orders16:has(.begin16) .begin16 i{display:none}
+.front16 .orders16:has(.begin16) .order16[aria-pressed=true]{background:#175364;outline:2px solid #9cf8fa;outline-offset:-4px}
+.front16 .orders16:has(.begin16) .order16[aria-pressed=false]{background:#182936}
+.front16 .orders16:has(.begin16) .begin16{background:#215d4b}
+.posted239 circle{stroke-width:2;fill:none;filter:drop-shadow(0 1px 1px #132836)}
+.posted239 .chosen239{stroke:#fff3b8;stroke-dasharray:5 4}
+.posted239 .set239{stroke:#b1fcff}
+.breach239{position:relative}
+.report16:has(.breach239)>i{display:none}
+.trace239{width:100%;max-height:138px;display:block;background:#192e30;border-radius:10px}
+.trace239 .attack{color:#ff7058}
+.trace239 .guard{color:#6cedff}
+.trace239 circle{fill:currentColor;stroke:#142237;stroke-width:1.25}
+.trace239 polyline{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 4}
+.trace239 text{font:800 14px Nunito;fill:#ffdaa1}
+.report16 .again239{position:absolute;right:4px;bottom:4px;border:1px solid #dcb770;border-radius:10px;min-height:44px;padding:4px 9px;background:#182536;color:#ffebbc;font:800 14px Nunito}
+.report16 .again239[hidden],.still6 .again239{display:none}
+@media(prefers-reduced-motion:reduce){.report16 .again239{display:none}}
+@media(orientation:landscape) and (max-height:520px){
+ .front16 .orders16:has(.begin16) .order16 i{width:20px;height:20px}
+ .front16 .orders16:has(.begin16) .begin16{font-size:13px}
+}
+@media(max-width:445px) and (orientation:landscape){
+ .front16:has(.begin16) .orders16{width:100%}
+ .front16:has(.begin16) .call16{position:absolute;bottom:56px;left:0;max-width:50%}
+}
+.report16 .trace239{overflow:hidden}
+.front16 .orders16:has(.begin16) button:focus-visible,.report16 .again239:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.trace239 .blow239{stroke:#ffba64;stroke-width:3;stroke-dasharray:5 2;stroke-linecap:round}
+@media(orientation:landscape) and (max-height:520px){
+ .front16 .crest16{max-width:min(210px,calc(58% - 110px));padding:2px 6px}
+ .front16 .next16{top:0;max-width:40%;max-height:50px;display:flex;align-items:center;min-height:44px}
+}
+@media(orientation:landscape) and (max-width:620px){
+ .front16 .crest16 i{display:none}
+ .front16 .crest16 strong,.front16 .hp16{font-size:12px}
+}
+@media(orientation:landscape) and (max-width:475px){
+ .front16 .crest16{display:block}
+ .front16 .crest16>div .bar16{height:5px}
+ .front16 .next16{max-width:calc(44% - 8px);font-size:11px}
+}

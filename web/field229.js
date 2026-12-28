@@ -86,7 +86,7 @@ function turns229(used,limit,stuck=false){
  const left=limit-used;
  if(left>5&&!stuck)return '';
  const text=stuck?'No moves · Undo':!left?'Limit reached · Undo':left+' move'+(left===1?'':'s')+' left';
- return '<span role="status" class="turns229">'+text+'</span>';
+ return '<span role="status" class="turns229"'+(stuck||left<=0?' data-blocked239':'')+'>'+text+'</span>';
 }
 function nearby229(i,k,goal){
  if(i===9&&k<2)return k?'Fund refuge · +12 gold':'Protect witnesses · +3 starsteel';

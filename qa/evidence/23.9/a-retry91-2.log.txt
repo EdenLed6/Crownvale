@@ -1,0 +1,34 @@
+
+BEGIN research31-ui 2026-12-28T01:44:24.210Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: actions clipped at 568
+    at tests\research31-ui.cjs:58:4 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+FAIL research31-ui 2026-12-28T01:44:30.397Z
+
+BEGIN layout 2026-12-28T01:44:30.398Z
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 64, 28, 5747 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+
+PASS layout 2026-12-28T01:44:38.681Z
+
+BEGIN bonds13 2026-12-28T01:44:38.682Z
+PASS 24 histories, 144 milestones, 18 challenge variants, save validation, shared skills, all three powers
+PASS Kingdom, 4 layouts, Wild lands, map hint, two partial returns, pact, undo, mid-board reload, finish, rest
+
+PASS bonds13 2026-12-28T01:44:44.738Z

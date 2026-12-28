@@ -1,0 +1,60 @@
+/* Draw on the map beneath all the hit targets. */
+.cvTerrain .trail239,.cvTerrain .veil239{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;max-width:none;max-height:none}
+.cvTerrain .trail239 path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#modal .cvTerrain .cvPin .veil239{z-index:-1;left:-29%;top:-94%;width:158%;height:230%;overflow:visible}
+#modal .cvTerrain .cvPin .mark175[data-emblem239] i{display:flex;width:21px;height:21px}
+#modal .cvTerrain .cvPin:has([data-emblem239]) .sigil11{display:none}
+#modal .cvChart .cvPin .cvRibbon,#modal .worldSheet.itinerary190 .enter219{background:#392633}
+#modal .cvChart .cvPin.shut .cvRibbon{background:#514841}
+#modal .cvChart .cvPin.known .cvRibbon{background:#17483d}
+#modal .cvChart .cvPin.focus175 .cvRibbon{background:#392216;border-color:#ffe59d}
+#modal .cvChart .cvPin[data-rank175=secondary] .cvRibbon{background:#1b3951}
+#modal .cvChart .cvPin:focus-visible{outline:3px solid #fff8cd;outline-offset:2px}
+#modal .worldSheet.itinerary190 .go229>span>b{overflow-wrap:anywhere}
+#modal .letters219 .storyPin229{display:block;width:23px;height:26px}
+#modal .lanes189 button[data-kind189=all]{flex:none;min-width:44px}
+#modal .lanes189:has(button:nth-child(5)){display:grid;grid-template-columns:44px repeat(2,minmax(0,1fr))}
+#modal .lanes189:has(button:nth-child(5)) button{flex-direction:row;gap:4px;font-size:12px;min-height:44px}
+#modal .lanes189:has(button:nth-child(5)) button:first-child{grid-row:1/3;flex-direction:column}
+@media(min-width:435px),(max-height:380px) and (orientation:landscape){
+ #modal .folio .lanes189:has(button:nth-child(5)){display:flex}
+ #modal .folio .lanes189:has(button:nth-child(5)) button{flex-direction:column;font-size:11px}
+}
+#hud .area i.emblem239,.trailList161 b[data-emblem239] i{display:flex;flex:none;width:23px;height:23px}
+#hud .area i.emblem239{align-self:center}
+#modal .trailList161 .won b[data-emblem239]{display:grid;place-items:center;position:relative}
+#modal .trailList161 .won b[data-emblem239]:after{content:"";width:10px;height:6px;position:absolute;bottom:1px;right:-5px;transform:rotate(-45deg);border:solid #b6fcd7;border-width:0 0 3px 3px;filter:drop-shadow(1px 2px 1px #122421)}
+#modal .pzDemo.response239{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;height:27px}
+#modal .pzDemo.response239 i{width:23px;height:23px;justify-self:center}
+#modal .pzDemo.response239 i svg{width:100%;height:100%}
+#modal .pickBench[data-touch239=release] #turnLock{background:#8e311d;border-color:#ffd799;box-shadow:none;color:#fff7ca}
+#modal .pickBench[data-touch239=release] #pinTravel{stroke:#ffb082}
+#modal .pickBench[data-touch239=hold] #turnLock{background:#115044}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) .changed239{animation:flameFlip239 .27s ease-out}
+ @keyframes flameFlip239{from{transform:translateY(5px)}}
+}
+@media(max-height:440px) and (orientation:landscape){
+ #hud .area i.emblem239{display:none}
+}
+#modal .cvChart .cvPin.focus175 .mark175[data-emblem239]{top:-17px;right:-13px;width:22px;height:22px}
+#modal .cvChart .cvPin.focus175 .mark175[data-emblem239] i{width:18px;height:18px}
+#modal .cvChart .itinerary190 .aim11{border:0;border-radius:8px}
+#modal .cvChart .worldSheet .separate239 .else161{background:#312833;border:1px solid #765c54;padding:5px 7px}
+#modal .cvChart .routeTag[data-risk239="4"],#modal .cvChart .routeTag[data-risk239="5"]{background:#5e2229;color:#ffdf9b}
+#modal .pz[data-result239=matched] .pzStatus{color:#abffde}
+#modal .pz[data-result239=conflict] .undo239{border-color:#ffce8a;color:#ffde9b;background:#502f31}
+#modal .pz[data-result239=reset] .pzStatus{color:#cbe9ff}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still6) #modal .pz[data-result239=matched] .pzRight>.cta,
+ html:not(.still6) #modal .pz[data-result239=reset] .pzLeft{animation:puzzleResponse239 .25s ease-out}
+ @keyframes puzzleResponse239{from{opacity:.6}}
+}
+#modal .card.journalPage:has(.folio[data-view161=available]){height:min(780px,95dvh)}
+@media(max-width:354px){
+ #modal .folio .lanes189:has(button:nth-child(5)) button{font-size:11px;gap:2px}
+ #modal .folio .lanes189:has(button:nth-child(5)) button i{width:17px;height:17px}
+}
+#modal [data-blocked239]~:is(.bondReset13,.tools6,.echoTools,.row7) button:first-child:not(:disabled){
+ outline:2px solid #ffce8a;outline-offset:-3px;background:#502f31;color:#ffde9b
+}

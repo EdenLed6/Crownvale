@@ -34,7 +34,7 @@ function breach229(r){
 // Map cues are disposable projections. Never store UI state or routes in the save.
 function mountGuard229(r){
  const box=hud.querySelector('.front16');
- box.insertAdjacentHTML('afterbegin','<div class="field229" aria-hidden="true"><svg class="hints229"><g class="range229"></g><g class="routes229"></g><g class="aim229"></g></svg></div>'+
+ box.insertAdjacentHTML('afterbegin','<div class="field229" aria-hidden="true"><svg class="hints229"><g class="range229"></g><g class="routes229"></g><g class="posted239"></g><g class="aim229"></g></svg></div>'+
  btn('front16:post',icon('shield')+'Post here','post229','Post guards on the first attack route'));
  const map=box.querySelector('.field229');
  map.run=r;
@@ -101,6 +101,7 @@ function paintGuard229(r){
   }
   else if(!r.volley&&r.enemies.length)tell('Volley · Tap a red squad');
  }
+ if(typeof paintPosts239==='function')paintPosts239(map,r,point,tell,alert);
  const art=command16==='repair'?[r.keep,...r.forts].filter(repairable).map(b=>circle(b,b===r.keep?2.2:1.15,'mend229')).join(''):
   command16==='volley'?r.enemies.map(b=>circle(b,Math.max(.8,13/v.px),'shot229')).join(''):
   prep&&deployed?circle(r.rally,1.52,'rally229'):'';

@@ -74,10 +74,7 @@ function craftOutcome15(r){
 }
 function craftBlockers15(r){
  if(!r.block||r.done)return '';
- const items=r.amounts.filter(([,need,have])=>have<need).map(([key,need,have])=>{
-  const hint=materialSource11(key);
-  return '<details name="craftNeed"><summary>'+glyph(key==='embers'?'fire':key)+'−'+(need-have)+'</summary><small>'+materialName10(key)+(hint?' · '+hint:'')+'</small></details>';
- });
+ const items=[];
  if(r.need&&r.need!==r.block)items.unshift('<details name="craftNeed"><summary>'+glyph('quest')+(r.study?'Study':'Unlock')+'</summary><small>'+r.need+'</small></details>');
  return items.length?'<div class="needed15">'+items.join('')+'</div>':'';
 }

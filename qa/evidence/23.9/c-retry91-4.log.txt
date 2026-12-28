@@ -1,0 +1,40 @@
+
+BEGIN economy10 2026-12-28T01:57:12.779Z
+PASS catalog relaunch, exact favorites, project, bounded batch, stale and repeated payment, stores, seven-unit placement, supply, capped trade forecast
+
+PASS economy10 2026-12-28T01:57:23.099Z
+
+BEGIN guard239 2026-12-28T01:57:23.100Z
+PASS distinct archers, two taps, reload, council troops, regroup, recorded breach playback
+
+PASS guard239 2026-12-28T01:57:30.180Z
+
+BEGIN atlas161 2026-12-28T01:57:30.181Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2026-12-28T01:57:35.419Z
+
+BEGIN trail161 2026-12-28T01:57:35.420Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-28T01:57:46.971Z
+
+BEGIN field229 2026-12-28T01:57:46.973Z
+PASS story and dungeon routing, quest credit, four viewports, auto controls, puzzle and lock rehearsal
+
+PASS field229 2026-12-28T01:57:53.154Z
+
+BEGIN hall21 2026-12-28T01:57:53.155Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-28T01:58:01.406Z
+
+BEGIN focus11 2026-12-28T01:58:01.407Z
+PASS selected tale stays primary through road, arrival, reload, clues and settled return
+
+PASS focus11 2026-12-28T01:58:06.843Z
+
+BEGIN atlas6 2026-12-28T01:58:06.844Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",64],["wild",41],["lands",145],["royal",11],["wild",39],["lands",46],["royal",16],["wild",30],["lands",38]]
+
+PASS atlas6 2026-12-28T01:58:11.493Z

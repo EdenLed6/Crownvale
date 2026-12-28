@@ -130,8 +130,9 @@ const assault16=(()=>{
   }
  }
  const multiplier=(r,ally)=>ally?r.training:(1+.05*r.id+(r.id>=6 ? .19 : 0))*(r.elite1810?1.235:1);
+ const health239=(r,t,base,bonus)=>Math.round(base*bonus)+(['pike','bow','horse'].includes(t)?r.cover239||0:0);
  function troop(r,p,t,ally){
-  const [health,speed,force,range,delay]=stats[t],bonus=multiplier(r,ally),hp=Math.round(health*bonus);
+  const [health,speed,force,range,delay]=stats[t],bonus=multiplier(r,ally),hp=health239(r,t,health,bonus);
   return {id:++r.seq,x:p.x,z:p.z,t,hp,max:hp,speed,force:Math.round(force*bonus),range,delay,yaw:Math.atan2(r.keep.x-p.x,r.keep.z-p.z)+(ally?Math.PI:0),moving:false,redeploy:false,hit:0,attack:0,cd:.3,cell:-1};
  }
  function guards(r){
@@ -160,6 +161,8 @@ const assault16=(()=>{
   const roads=(s.trim||[]).filter(p=>local(p)&&(p.t==='road'||p.t==='bridge')).map(({x,z,t})=>({x,z,t}));
   const r={id,phase:'prepare',wave:1,waves:plans[id].length,eta:3,bearing:sorties14[id][1],time:0,seq:0,kills:0,volley:0,repairs,maxRepairs:repairs,keep,forts,roads,allies:[],enemies:[],shots:[],next:[],roster,training:1+Math.min(.65,(treaty.drill?.08:0)+.05*level('barracks')+.02*level('forge')),lag:0};
   if(signal189)r.signal189=true;
+  const sentries=typeof service161==='function'?service161(s,2):0;
+  if(sentries)r.cover239=3*Math.min(10,sentries);
   if(elite){
    if(id<6||!(s.badges16&1<<id))throw RangeError('Veteran victory required');
    r.elite1810={broken:false,clock:0};
@@ -183,11 +186,23 @@ const assault16=(()=>{
   if(cmd==='start'&&r.phase==='prepare'){r.phase='fight';return true}
   if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x-r.keep.x)>H||Math.abs(z-r.keep.z)>H)return false;
   const p={x,z};
+  if(r.phase==='prepare'&&r.roster.includes(cmd)){
+   const used=new Set(r.allies.filter(u=>u.t!==cmd).map(u=>idx(grid(r),u))),posts=[];
+   for(const u of r.allies)if(u.t===cmd){
+    const spot=groundSpot(r,p,false,used);
+    if(!spot||d2(spot,p)>12.25)return false;
+    posts.push([u,spot]);
+   }
+   if(!posts.length)return false;
+   for(const [u,q] of posts)Object.assign(u,q,{cell:-1});
+   (r.posts239??={})[cmd]=posts[0][1];
+   return true;
+  }
   if(cmd==='rally'){
    const from=r.phase==='fight'&&r.allies.find(a=>a.t!=='worker');
    const q=groundSpot(r,p,false,null,from);
    if(!q)return false;
-   r.rally=q;
+   r.rally=q;delete r.posts239;
    const intercept=active(r,'rush')&&r.enemies.some(u=>d2(u,q)<=3.7**2);
    const g=grid(r);g.routes.clear();
    if(r.phase==='fight')for(const u of r.allies)if(u.t!=='worker'){
@@ -255,7 +270,10 @@ const assault16=(()=>{
   if(u.range>3)shot(r,u,b,ally?'ally':'enemy');
   const bonus=u.t==='sapper'&&b.l?3.5:u.t==='pike'&&b.t==='rider'||u.t==='horse'&&b.t==='archer'?1.8:1;
   hurt(r,b,Math.round(u.force*bonus*(!ally&&active(r,'rush')?2.15:1)));
-  if(!ally&&b===r.keep)lastHit.set(r,u.t);
+  if(!ally&&b===r.keep){
+   lastHit.set(r,u.t);
+   if(typeof blowGuard239==='function')blowGuard239(r,u);
+  }
  }
  function walk(g,u,p,stop){
   const d=Math.sqrt(d2(u,p)),ahead=Math.min(u.speed*dt*(g.roads[idx(g,u)]?1.18:1),d-stop);
@@ -277,7 +295,7 @@ const assault16=(()=>{
    if(!b.repair||b.hp>=b.max){b.repair=0;u.hp=0}
    return;
   }
-  const goal=ally?r.rally:r.keep;
+  const goal=ally?r.posts239?.[u.t]||r.rally:r.keep;
   const candidate=nearest(ally?r.enemies:r.allies,u,ally?Math.max(u.range,3.6):u.range);
   const ranged=u.range>3;
   if(u.redeploy&&d2(u,goal)<3)u.redeploy=false;
@@ -338,6 +356,7 @@ const assault16=(()=>{
     e.clock=0;
     shot(r,r.enemies[0],r.keep,'enemy');
     hurt(r,r.keep,46);lastHit.set(r,'fire');
+    if(typeof blowGuard239==='function')blowGuard239(r,r.enemies[0]);
    }
   }
   for(let i=r.shots.length-1;i>=0;i--){
@@ -361,6 +380,7 @@ const assault16=(()=>{
   for(const u of r.enemies)if(u.hp)move(r,u,false);
   reap(r);
   lineUp(g,r.allies);lineUp(g,r.enemies);
+  if(typeof recordGuard239==='function')recordGuard239(r);
   if(!r.keep.hp)r.phase='lost';
   else if(!r.enemies.length&&!r.next.length){
    if(r.wave===r.waves)r.phase='won';
@@ -397,13 +417,15 @@ const assault16=(()=>{
   }
   if(r.signal189!==undefined&&(r.signal189!==true||r.roster?.length!==5))return false;
   if(!list(r.roster,5)||r.roster.length<3||!r.roster.every(t=>['pike','horse','bow'].includes(t)))return false;
+  if(r.cover239!==undefined&&(!int(r.cover239,3,30)||r.cover239%3))return false;
+  if(r.posts239!==undefined&&(!r.posts239||typeof r.posts239!=='object'||Array.isArray(r.posts239)||!Object.entries(r.posts239).every(([type,p])=>r.roster.includes(type)&&pointGrid(p))))return false;
   const ids=new Set(),hostile=t=>['raider','archer','rider','sapper'].includes(t);
   function unit(a,ally){
    if(!inside(a)||typeof a.redeploy!=='boolean'||!int(a.id,1,r.seq)||ids.has(a.id)||typeof a.moving!=='boolean'||!num(a.yaw,-7,7)||!num(a.attack,0,.4)||!num(a.cd,0,2)||!num(a.hit,0,.25)||!int(a.cell,-1,C-1)||typeof a.t!=='string')return false;
    ids.add(a.id);
    if(ally?(a.t==='worker'?!int(a.site,0,r.forts.length):!int(a.slot,0,r.roster.length-1)||r.roster[a.slot]!==a.t):!hostile(a.t))return false;
    const [h,v,d,range,delay]=stats[a.t],bonus=multiplier(r,ally);
-   return a.max===Math.round(h*bonus)&&num(a.hp,1,a.max)&&a.speed===v&&a.force===Math.round(d*bonus)&&a.range===range&&a.delay===delay;
+   return a.max===health239(r,a.t,h,bonus)&&num(a.hp,1,a.max)&&a.speed===v&&a.force===Math.round(d*bonus)&&a.range===range&&a.delay===delay;
   }
   if(!list(r.allies,10)||!r.allies.every(a=>unit(a,true))||!list(r.enemies,9)||!r.enemies.every(a=>unit(a,false))||!list(r.next,9)||!r.next.every(a=>pointGrid(a)&&hostile(a.t)))return false;
   if(!list(r.shots,256)||!r.shots.every(a=>point(a)&&point({x:a.tx,z:a.tz})&&num(a.y0,0,6)&&num(a.y1,0,2)&&num(a.f,0,1)&&['ally','enemy'].includes(a.team)&&['arrow','volley'].includes(a.t)))return false;

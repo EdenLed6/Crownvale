@@ -107,11 +107,12 @@ function concludeFront16(r,abandon=false){
  const lost='<p>'+r.bearing+' breach · Wave '+r.wave+'</p>'+(typeof breach229==='function'?breach229(r):'')+broken;
  panel(won?'Highkeep held':'Keep breached',won?'crown':'shield','<div class="report16">'+icon(won?'shield':'build')+
   '<h3>'+sorties14[r.id][0]+'</h3><b>'+r.kills+' defeated · '+r.wave+' / '+r.waves+' waves</b>'+
-  (won?receipt||'<p>Practice complete</p>':lost)+
+  (won?receipt||'<p>Practice complete</p>':(typeof breachGuard239==='function'?breachGuard239(r):'')+lost)+
   '<small>All buildings retained</small>'+cta('close','Back to town','green')+
   (!won?cta('front16:'+(r.elite1810?'elite-':'enter-')+r.id,'Try again',''):'')+'</div>',false);
  // A volley tap released on the first result frame must not dismiss the reward.
  const report=modal.querySelector('.report16');
+ if(!won&&typeof replayGuard239==='function')replayGuard239();
  const controls=Array.from(modal.querySelectorAll('button:enabled'));
  for(const button of controls)button.disabled=true;
  setTimeout(()=>{
@@ -123,6 +124,7 @@ function frontAction16(op){
  const r=liveAssault16();
  if(!r){
   if(op==='continue'&&state.scars16&&modal.querySelector('.report16'))return state.council13?council13():enterFront16(0);
+  if(op==='replay'&&typeof replayGuard239==='function')return replayGuard239();
   if(op==='watch'&&typeof watchGuard229==='function')return watchGuard229();
   if(/^elite-\d+$/.test(op))return enterFront16(+op.slice(6),true);
   if(/^enter-\d+$/.test(op))return enterFront16(+op.slice(6));
@@ -145,6 +147,7 @@ function frontAction16(op){
  if(op==='start'&&r.phase==='prepare'&&orderAssault16(r,'start')){
   command16='rally';save();soundCue('gear');drawFront16();return;
  }
+ if(r.phase==='prepare'&&r.roster.includes(op)){command16=op===command16?'rally':op;updateFront16(r,true);return}
  if(['rally','repair','volley'].includes(op)){command16=op;updateFront16(r,true)}
 }
 function targetFront16(p){
@@ -163,10 +166,11 @@ function drawFront16(){
  hud.innerHTML='<section class="front16"><div class="watch16">'+btn('front16:pause','Ⅱ','round','Pause defense')+
  '<div class="crest16">'+icon('shield')+'<div><strong>Highkeep</strong><div class="bar16"><b></b></div></div><b class="hp16"></b></div>'+
  btn('front16:reset',centerIcon,'round','Center battlefield')+'</div><div class="next16"></div>'+
- '<div class="belt16"><div class="call16" role="status"></div><div class="orders16">'+cmd('rally','sword',r.phase==='prepare'?'Move guards':'Rally')+
+ '<div class="belt16"><div class="call16" role="status"></div><div class="orders16">'+(r.phase==='prepare'&&typeof ordersGuard239==='function'?ordersGuard239(r,cmd):cmd('rally','sword',r.phase==='prepare'?'Move guards':'Rally'))+
  (r.phase==='prepare'?btn('front16:start',icon('shield')+'Start defense','begin16'):cmd('volley','bow','Volley')+cmd('repair','build','Repair'))+
  '</div></div></section>';
  if(typeof mountGuard229==='function')mountGuard229(r);
+ if(r.posts239)hud.querySelector('.front16').classList.add('deployed17');
  updateFront16(r,true);
 }
 function updateFront16(r,force=false){
@@ -180,7 +184,7 @@ function updateFront16(r,force=false){
  label('.hp16',Math.max(0,Math.ceil(r.keep.hp))+' / '+r.keep.max);
  const bar=box.querySelector('.bar16 b'),width=Math.max(0,Math.min(100,100*r.keep.hp/r.keep.max));
  if(bar.style.width!==width+'%')bar.style.width=width+'%';
- label('.next16',prep?bearing+' · '+incoming+' · '+r.waves+' waves':'Wave '+r.wave+' / '+r.waves+' · '+(r.eta>0?incoming+' in '+Math.ceil(r.eta)+'s':r.kills+' defeated'));
+ label('.next16',prep?bearing+' · '+incoming+' · '+r.waves+' waves'+(r.cover239?' · +'+r.cover239+' HP each':''):'Wave '+r.wave+' / '+r.waves+' · '+(r.eta>0?incoming+' in '+Math.ceil(r.eta)+'s':r.kills+' defeated'));
  const repairable=b=>b.hp>0&&b.hp<b.max&&!b.repair;
  const keepHit=repairable(r.keep),damaged=keepHit||r.forts.some(repairable);
  // Targets can disappear between selecting an order and placing it.
@@ -209,7 +213,7 @@ function updateFront16(r,force=false){
   if(b.disabled!==disabled)b.disabled=disabled;
   const name=k==='volley'?(left?'Volley in '+left+' seconds':r.enemies.length?'Volley':'Volley when attackers arrive'):k==='repair'?'Repair · '+r.repairs+' left':null;
   if(name&&b.getAttribute('aria-label')!==name)b.setAttribute('aria-label',name);
-  if(k!=='rally')label('[data-do="front16:'+k+'"] span',k==='volley'?(left?'Volley '+left+'s':'Volley'):'Repair ×'+r.repairs);
+  if(k==='volley'||k==='repair')label('[data-do="front16:'+k+'"] span',k==='volley'?(left?'Volley '+left+'s':'Volley'):'Repair ×'+r.repairs);
  }
  if(typeof paintGuard229==='function')paintGuard229(r);
 }

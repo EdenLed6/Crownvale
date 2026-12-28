@@ -123,8 +123,7 @@ function courtPanel219(choice=-1){
    costs.map((cost,i)=>'<button data-do="court219:pick-'+n+'-'+i+'" aria-pressed="'+(choice===i)+'">'+icon(['food','gold','codex'][i])+'<span><b>'+p[i+3]+'</b><small>'+cost+'</small></span><strong>'+(choice===i?'✓':'›')+'</strong></button>').join('')+'</section>';
   if(choice>=0){
    const rival=(k+1)%3;
-   const change=(v,i)=>realms219[i][0]+' '+(choice===2?'⚔ '+v.army[i]+' → '+Math.max(1,v.army[i]-1):'♥ '+v.favor[i]+' → '+clamp(v.favor[i]+(choice===0?(i===k?2:-1):(i===k?-2:1)),-5,5));
-   body+='<div class="dispatch219">'+[k,rival].map(i=>change(v,i)).join(' · ')+'</div><button class="cta primary confirm219" data-do="court219:seal-'+n+'-'+choice+'">'+icon('crown')+'Seal decision</button>';
+   body+='<div class="dispatch219 dispatch239">'+courtPreview239(v,k,rival,choice)+'</div><button class="cta primary confirm219" data-do="court219:seal-'+n+'-'+choice+'">'+icon('crown')+'Seal decision</button>';
   }
  }else body+='<section class="calm219">'+icon(v.history.length===12?'crown':'map')+'<strong>'+(v.history.length===12?empire219(v):'Next petition · '+Math.max(1,v.history.length*2+1-v.turn)+' expedition win'+(v.history.length*2+1-v.turn>1?'s':''))+'</strong></section>';
  const lands=i=>v.land.map((owner,j)=>owner===i?regions23[j].name:'').filter(Boolean).join(' · ');
@@ -154,7 +153,7 @@ function journalCourt219(root,tab){
   rows.push('<article data-lane219="'+type+'">'+icon(pic)+'<div><strong>'+escape(title)+'</strong><small>'+escape(where)+'</small><span>'+escape(task)+'</span></div><b>'+escape(progress)+'</b></article>');
  }
  const g=typeof placeGuide219==='function'?placeGuide219(state):null;
- if(g&&tab===(g.done?'completed':state.places219?'active':'available'))row('investigation','fire',g.title,'Lantern Road · '+g.where,g.clue,g.progress);
+ if(g&&tab===(g.done?'completed':state.places219?'active':'available'))row('campaign','fire',g.title,'Lantern Road · '+g.where,g.clue,g.progress);
  if(tab==='active'){
   if(p)row('kingdom','crown',p[0],'Kingdom · Court','A ruling awaits',v.history.length+'/12');
   const h=typeof legendGuide219==='function'?legendGuide219(state):null;
@@ -165,6 +164,8 @@ function journalCourt219(root,tab){
  if(tab==='completed'&&v?.history.length)row('kingdom','crown',v.history.length===12?empire219(v):'Court decisions','Kingdom · Court','',v.history.length+'/12');
  if(!rows.length)return;
  const section=document.createElement('section');section.className='letters219';section.innerHTML=rows.join('');
+ const lantern=section.querySelector('[data-lane219=campaign] i');
+ if(lantern&&typeof storyPin229==='function'&&!g.done)lantern.innerHTML=storyPin229(state,'zone:0');
  const target=tab==='available'?root.querySelector('.lanes189')||root.querySelector('.tabs161'):root.querySelector('.chapterGifts15,.claim')||root.querySelector('.tabs161');
  target?.after(section);
  for(const button of root.querySelectorAll('[data-kind189]'))button.addEventListener('click',()=>{

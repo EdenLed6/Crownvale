@@ -363,6 +363,10 @@ function paintFront16(t){
  for(const p of r.forts)siegeDamage16(v,p,t);
  for(const n of r.allies)siegeUnit16(v,n,true,t);
  for(const n of r.enemies)siegeUnit16(v,n,false,t);
+ if(typeof turretGuard239==='function'){
+  v.towers239??=r.forts.filter(n=>n.t==='tower'||n.t==='fortress').slice(0,16);
+  for(const b of v.towers239)turretGuard239(v,b);
+ }
  if(r.rally){
   const {x,z}=r.rally;
   stampFront16(v,'banner',x,.06,z,v.cameraAngle);

@@ -1,0 +1,20 @@
+# Crownvale 23.1 and 23.2 | Working city
+
+## Player path
+
+Open the [Windmill](evidence/23.9/work-start.png) and tap Send or drag the portrait into the dashed post. [Wren now bakes](evidence/23.9/work-sent.png). The production interval falls from five to four minutes and the separate expedition reward is visible. Recall returns the last worker, or drag the desired worker onto Recall. A waiting project can immediately take a free worker. [Who works where](evidence/23.9/work-census.png) shows assignments and idle people. A [building being upgraded](evidence/23.9/work-building412.png) has a second crew with its own clock. See the [compact view](evidence/23.9/work-building320.png).
+
+| Decision | Mechanism |
+| --- | --- |
+| Who is available? | [Roster](../web/work239.js#L5-L32) derives identities for earlier saves and retains them by role across changes. Existing headcounts and bed and Highkeep limits remain authoritative. [Work](../web/work239.js#L111-L129) groups residents by current assignment. |
+| Which action changes production? | [Bakers, sawyers and masons](../web/work229.js#L19-L34) change intervals from 5 to 4 to 3 to 2 minutes as posts fill. [Bin accrual and collection](../web/rules.js#L180-L203) use the same interval offline. [Assignments](../web/realm.js#L96-L104) and [recalls](../web/jobs16.js#L195-L209) rescale elapsed time across every matching building without changing completed batches. |
+| What happens after I send someone? | [Touch interactions](../web/work239.js#L33-L110) use existing actions. [City walks](../web/town229.js#L78-L128) start after dismissing the panel when a route is available. Repeated assignments show the latest walk. Reduced motion skips the walk. [Council](../web/work229.js#L72-L82) shows hero and military effects and retains its step controls. |
+| What will the upgrade do? | [The station](../web/hall.js#L62-L86) shows the current batch, storage, upgrade comparison, cost and blocker. [Project crews](../web/work229.js#L48-L70) preview the next worker's finish time. [Building bonuses](../web/town179.js#L46-L55) folds optional neighbor effects while keeping required research visible. |
+
+## Defects reproduced and checks
+
+- The original Windmill failed the first four-minute staffed batch check. A separate check reproduced an obsolete 1h 40m toast over a 56m active project. [Upgrade start](../web/jobs16.js#L165-L170) now uses the live clock. An immediate tap following a drag could disappear in Chrome. The [stationary touch fallback](../web/controls6.js#L1-L22) also covers crew buttons and roster summaries.
+- `node tests/work239.cjs` passed. Chrome mobile emulation used touch drag, invalid drop, reload, a named recall from two workers, a visible walk, a project, reduced motion, a simulated offline clock, distinct partial batches, caps, invalid identity data and 320, 360, 412 and 640 pixel widths.
+- `node tests/work229.cjs`, `node tests/jobs16.cjs`, `node tests/provisions17.cjs`, `node tests/workforce161.cjs` and `node tests/town179.cjs` passed during development. The final packaged suite is tracked in the release review.
+- Names identify assignments. Each Send offers the next available worker. There is no arbitrary recruitment picker. The existing professional posts are shared across matching buildings. Earlier saves with active posts use the new interval for the elapsed period since their previous batch timestamp. Storage caps still apply. Uncoached first-time comprehension and long-term economy balance require human play.
+- The separate fieldwork check caught a missing link between building and payout in Work. [Production](../web/work229.js#L19-L29) now pairs the profession with the interval and the building with its payout, such as Windmill · +2 food / expedition win. `node tools/fieldwork17.cjs` and `node tests/work229.cjs` passed after correction. The first verified payouts of 1, 1, 1, then 2, 1, 1 after research, no automatic transfer from production storage and all three assignments after save import.

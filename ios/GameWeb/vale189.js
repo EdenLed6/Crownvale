@@ -47,7 +47,7 @@ function variedTrips189(s,items){
  return [...items].sort((a,b)=>rank.get(a)-rank.get(b));
 }
 const lanes189={
- all:['map','All'],campaign:['crown','Crown'],investigation:['search','Adventures'],
+ all:['map','All'],campaign:['crown','Story'],investigation:['search','Adventures'],
  kingdom:['build','Kingdom'],contract:['sword','Challenges']
 };
 function lane189(g){
@@ -60,6 +60,7 @@ function lane189(g){
 }
 function filters189(host,groups,change){
  const shown=new Set(groups.map(pair=>pair[1]));
+ if(host.matches('.tabs161')&&typeof placeGuide219==='function'&&!state.places219&&placeGuide219(state))shown.add('campaign');
  if(shown.size<2)return;
  const bar=document.createElement('div');bar.className='lanes189';bar.setAttribute('role','group');bar.setAttribute('aria-label','Quest type');
  for(const [key,[pic,label]] of Object.entries(lanes189)){

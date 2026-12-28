@@ -1,0 +1,37 @@
+
+BEGIN roundtrip10 2026-12-28T01:57:12.763Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-28T01:57:18.197Z
+
+BEGIN hero15-ui 2026-12-28T01:57:18.198Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-28T01:57:32.539Z
+
+BEGIN atlas7 2026-12-28T01:57:32.540Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-28T01:57:38.041Z
+
+BEGIN craft31 2026-12-28T01:57:38.042Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-28T01:57:45.604Z
+
+BEGIN guard229 2026-12-28T01:57:45.605Z
+PASS Highkeep, 4 touch profiles, path preview, rally post, volley, repair, reload, cause of defeat and projected tower range
+
+PASS guard229 2026-12-28T01:57:55.869Z
+
+BEGIN menus25 2026-12-28T01:57:55.870Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2026-12-28T01:58:06.228Z
+
+BEGIN atlas4 2026-12-28T01:58:06.229Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 270 controls
+
+PASS atlas4 2026-12-28T01:58:12.256Z

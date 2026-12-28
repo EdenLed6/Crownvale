@@ -24,6 +24,7 @@ const puzzleUI=(()=>{
   card.classList.add('pzCard');
   if(typeof boardMeter229==='function')boardMeter229(card,progress,total);
   card.scrollTop=pos;
+  if(typeof puzzleResponse239==='function')puzzleResponse239(card,last,ready);
   const buttons=[...card.querySelectorAll('[data-do]:not(:disabled)')];
   card.setAttribute('aria-describedby','pzResult');
   const help=buttons.find(b=>['hint','nineHint','skyHint'].includes(b.dataset.do));
@@ -87,7 +88,7 @@ const puzzleUI=(()=>{
   '<path fill="#ffc75d" d="M3 3H57V9H3Z"/><path fill="#76ffe4" d="M30 10L35 15L30 21L25 15Z"/></svg>';
  function fire(j,hint){
   const v=j.lights,total=v.filter(Boolean).length,done=total===v.length;
-  const last=[...modal.querySelectorAll('.pzTorch')];
+  const last=[...modal.querySelectorAll('.pzTorch')],tap=modal.querySelector('.pz')?.dataset.action239;
   const row=v.map((on,i)=>{
    const changed=last[i]&&last[i].classList.contains('pzLit')!==on;
    const pic=on?icon('fire'):'<span aria-hidden="true" class="pzFrost">❄</span>';
@@ -108,6 +109,7 @@ const puzzleUI=(()=>{
    tools('hint','clear',null,false,'solve','Ring the bell',!done);
   const tip=done?'The bell is ready.':plan?'Try brazier '+plan[0]+'. '+plan.length+' tap'+(plan.length===1?'':'s')+' to go.':'Reset the watch and try again.';
   open('fire','The frozen watch','fire',left,board,tip,hint,done?'All five flames are burning':total+' / '+v.length+' burning',done,'light:0',total,v.length);
+  if(typeof flameResponse239==='function')flameResponse239(modal,last,tap);
  }
  function nine(hint=false){
   const s=state;

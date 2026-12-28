@@ -1,0 +1,45 @@
+
+BEGIN research31-ui 2026-12-28T01:57:12.776Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-28T01:57:20.307Z
+
+BEGIN town239 2026-12-28T01:57:20.308Z
+PASS town239 goal, project, production, accessible source previews and research at four sizes
+
+PASS town239 2026-12-28T01:57:30.086Z
+
+BEGIN atlas179 2026-12-28T01:57:30.087Z
+PASS permanent Realm, direct tracking and retention, stale inputs, minimum risk and reversible preview
+
+PASS atlas179 2026-12-28T01:57:34.408Z
+
+BEGIN map31 2026-12-28T01:57:34.409Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-28T01:57:45.484Z
+
+BEGIN work229 2026-12-28T01:57:45.486Z
+PASS building assignment and release, job speed, council, disabled slots, storage, classic, reload and four touch layouts
+
+PASS work229 2026-12-28T01:57:51.735Z
+
+BEGIN kingdom9 2026-12-28T01:57:51.736Z
+PASS district layout, blockers, 360 voyages, custody, legacy, malformed, restore { generations: 43 }
+
+PASS kingdom9 2026-12-28T01:57:59.798Z
+
+BEGIN atelier12 2026-12-28T01:57:59.799Z
+PASS 150 distinct item and worn geometries, fitted preview rotation, 5 layouts, safe craft, inventory [ 150, 150, 13, 462 ]
+
+PASS atelier12 2026-12-28T01:58:05.611Z
+
+BEGIN workforce161 2026-12-28T01:58:05.612Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-28T01:58:09.916Z
+
+BEGIN access43 2026-12-28T01:58:09.917Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2026-12-28T01:58:13.909Z

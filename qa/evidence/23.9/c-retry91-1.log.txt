@@ -1,0 +1,45 @@
+
+BEGIN bench14 2026-12-28T01:57:12.768Z
+PASS missing workshop and study, multi-term search, research to craft touch purchase, 24 matched recipes, 96 mobile recipe layouts
+
+PASS bench14 2026-12-28T01:57:19.713Z
+
+BEGIN regalia13 2026-12-28T01:57:19.714Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2026-12-28T01:57:25.005Z
+
+BEGIN field239 2026-12-28T01:57:25.006Z
+PASS map memory, travel curve, mist, story filtering, hunt identity, fire and practice, four layouts
+
+PASS field239 2026-12-28T01:57:32.479Z
+
+BEGIN atlas22 2026-12-28T01:57:32.481Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-28T01:57:42.910Z
+
+BEGIN town229 2026-12-28T01:57:42.911Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-28T01:57:50.231Z
+
+BEGIN guild219 2026-12-28T01:57:50.232Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2026-12-28T01:57:57.080Z
+
+BEGIN city151 2026-12-28T01:57:57.081Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-28T01:58:04.349Z
+
+BEGIN research31 2026-12-28T01:58:04.350Z
+PASS 121 legacy save prefixes, both routes in 24 forks, 120 discoveries, costs, locked paths, duplicate protection and save restoration
+
+PASS research31 2026-12-28T01:58:04.497Z
+
+BEGIN city15 2026-12-28T01:58:04.498Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2026-12-28T01:58:10.317Z

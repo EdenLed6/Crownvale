@@ -136,7 +136,7 @@ function guildCard219(s,i,msg=''){
   '<small>'+(p.wanted?'In demand · +3 gold':p.roads?'Roads · +1 trade':'Link 2 buildings · +1 trade')+'</small>'+
   '<div class="pupil219">'+(r.career>=2?portrait190(s,mentor.site)+def.name+' · '+(r.career===2?def.school+' · 1 win / batch':def.shop+' · +2 gold'):
    !partner?'Mentor needs '+structures[mentor.site][0]:
-   !r.career?'<small>'+def.aim+' · 1 '+def.good+'</small>'+train:future)+'</div></section>';
+   !r.career?'<small class="guildNeed239">'+goodsArt219(i,2)+def.aim+' · '+r.stock+'/1 '+def.good+'</small>'+train:future)+'</div></section>';
 }
 function guildDoor219(s,t){
  const i=['market','caravan'].includes(t)?s.guild219?.pick||0:trades219.findIndex(g=>g.finish===t||g.source===t);

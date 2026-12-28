@@ -1,0 +1,15 @@
+
+BEGIN town229 2026-12-28T01:44:24.206Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-28T01:44:30.383Z
+
+BEGIN craft31 2026-12-28T01:44:30.384Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-28T01:44:37.104Z
+
+BEGIN guild219 2026-12-28T01:44:37.105Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2026-12-28T01:44:43.185Z

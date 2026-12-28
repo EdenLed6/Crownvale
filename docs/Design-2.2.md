@@ -1,13 +1,26 @@
 # Crownvale | Design memory and critique
 
-## The first-play standard, 22.9
+## The first-play standard, 23.9
+
+Give players one recognizable object to follow. Put the outcome next to the control, including where a worker went and when a resource is due. A new management action should pass six checks before release.
+
+1. Can a newcomer spot the object and its purpose before reading a paragraph?
+2. Can they see the cost, recipient and timing before spending?
+3. Does the first input produce visible feedback where it happened?
+4. Can they tell what changed in the city, roster, inventory or destination?
+5. Can they cancel a preview, correct a mistake or recognize an irreversible choice?
+6. Would the action make sense in the world without a menu tour?
+
+Target two taps from the city to send or recall at a production building. Track first action, failure recovery and backtracking in an uncoached playtest. Keep long press optional. See [23.9 field protocol](../qa/Review-23.9.md#uncoached-playtest).
+
+## Retained design principles
 
 A player should understand what can be touched, what it costs, how to reverse it, and what changed by playing. Keep deliberate uncertainty in adventure clues and puzzle solutions. Teach the controls, stakes, timing and consequences even there. Preserve choices, challenge and existing saves.
 
 - Put assignment on the workplace itself. Show an empty place, the effect of filling it and the effect of another worker. Distinguish an automatic harvest from expedition rewards and labor on a timed project.
 - Show threats on the actual ground. Preview where defenders will stand and how to issue orders. Explain a defeat with the actual attacker and a useful response.
 - Attach costs, time, capacity, missing prerequisites and source to the current object. A preview must leave the player's place intact. Keep advanced detail optional.
-- Test an uncoached first session. Aim for recognizing purpose in three seconds, staffing from the building in at most three taps, and recognizing threat direction and puzzle controls within five seconds. Observe failed attempts and mistaps. A scripted pass alone cannot establish comprehension.
+- Test an uncoached first session. Aim for recognizing purpose in three seconds, staffing from the building in at most two taps, and recognizing threat direction and puzzle controls within five seconds. Observe failed attempts and mistaps. A scripted pass alone cannot establish comprehension.
 - All current playtime goals refer to 200 meaningful active hours. Keep existing content. Exclude timers and unattended runs from evidence.
 
 ## How to decide

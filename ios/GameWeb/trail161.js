@@ -28,16 +28,18 @@ function trailCaption161(j,fallback){
  const now=performance.now(),cache=trailFrames161.get(j);
  if(cache&&cache.at>now&&lastSave===cache.saved)return cache.label||fallback;
  const candidates=j.trail161.filter(t=>t.match);
- let label='',tone='';
+ let label='',tone='',pic='';
  for(const t of candidates){
-  const {finished,progress}=trailOutcome161(state,j,t);
+  const {finished,progress,g}=trailOutcome161(state,j,t);
   if(label&&finished)continue;
+  pic=g.pic||'quest';
   tone=finished?'won':t.rank===0?'main':'side';
   label=(finished?'✓ ':'◆ ')+t.title+' · '+progress;
   if(!finished)break;
  }
  trailFrames161.set(j,{at:now+280,saved:lastSave,label});
  const area=hud.querySelector('.area');
+ if(area&&typeof emblem239==='function')emblem239(area,pic);
  if(area&&area.dataset.trail161!==tone)area.dataset.trail161=tone;
  return label||fallback;
 }
@@ -66,7 +68,7 @@ function trailList161(s,j,returning=false){
   else note=category161(g)+' · '+progress;
   const mark=done||t.ready?'✓':t.match?'◆':'◇',tone=done||t.ready?'won':!t.match?'away':t.rank===0?'main':'side';
   const title=t.key==='pale'&&!t.match?'Pale King':t.title;
-  rows.push('<div class="'+tone+'"><b aria-hidden="true">'+mark+'</b><div><strong>'+escapeVale(title)+'</strong><small>'+escapeVale(note)+'</small></div></div>');
+  rows.push('<div class="'+tone+'"><b aria-hidden="true" data-emblem239="'+(g.pic||'quest')+'">'+(typeof emblem239==='function'?icon(g.pic||'quest'):mark)+'</b><div><strong>'+escapeVale(title)+'</strong><small>'+escapeVale(note)+'</small></div></div>');
  }
  const shown=rows.slice(0,3).join(''),more=rows.length>3?'<details><summary>+'+(rows.length-3)+' objectives</summary>'+rows.slice(3).join('')+'</details>':'';
  return '<section aria-label="Quest progress" class="trailList161'+(returning?' returnTrail161':'')+'">'+shown+more+'</section>';

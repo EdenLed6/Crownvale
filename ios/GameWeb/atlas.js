@@ -32,11 +32,12 @@ function atlasPin(entry,id){
  const aria=(info?.name||label)+(lamp?', Lantern Road story':'')+(state.lostPacks?.[key]?', dropped supplies':'')+(locked?', finish chapter '+gate:info?', '+info.seconds+' seconds, danger '+info.risk+' of 5':'');
  return '<button type="button" data-do="'+op+'" class="cvPin'+(kind==='land'&&info.risk===1?' calm15':'')+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'data-gate15="'+gate+'"':'')+'><span class="cvRibbon"><span>'+lamp+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
 }
-function worldAtlas(mode='royal',filter='active',focus=''){
- const a=atlas23;a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=1;a.offset=[0,0];a.drag.clear();
+function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
+ const a=atlas23,camera=typeof atlasCamera239==='function'?atlasCamera239(mode,switchLayer):null;
+ a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
- const tools=[['tales','quest','Tales','Clues'],['sagas','crown','Sagas','Story'],['oaths','shield','Oaths','Elite'],['steel','steel','Rewards','Guide'],['sagaCrew','helm','Saga party','Allies'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
+ const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Saga party'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -73,6 +74,7 @@ function worldAtlas(mode='royal',filter='active',focus=''){
  if(filter==='active')stampQuestMap161(state,places,quests);
  if(typeof stampRoads179==='function')stampRoads179(state,places);
  paintMap175(state,places,quests,filter,focus);
+ if(typeof terrain239==='function')terrain239(modal.querySelector('.cvTerrain'),places);
  if(typeof focus209==='function')focus209();
  const field=modal.querySelector('.cvTerrain');
  field.classList.toggle('lands15',mode==='lands');
@@ -177,6 +179,7 @@ function atlasPreview(key){
   if(tag)tag.insertAdjacentHTML('afterend',placeOffer219(state,key));
  }
  if(typeof activity229==='function')activity229(parent,key,data,destination);
+ if(typeof chooseTrip239==='function')chooseTrip239(parent.querySelector('.worldSheet'),g,paired,leadWolf);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -197,7 +200,7 @@ function worldAction(op,arg,i,input){
  if(chart&&typeof voyageAction209==='function'&&voyageAction209(op,i))return true;
  if(chart&&mapAction175(op,arg))return true;
  if(chart&&['travel','outdoors','expeditions'].includes(op)){
-  worldAtlas(({travel:'royal',outdoors:'wild',expeditions:'lands'})[op],a.filter175,a.focus175);return true;
+  worldAtlas(({travel:'royal',outdoors:'wild',expeditions:'lands'})[op],a.filter175,a.focus175,true);return true;
  }
  if(op==='expeditions'){worldAtlas('lands');return true}
  if(!chart)return false;
@@ -608,6 +611,7 @@ function drawAtlas(t){
    el.style.left=left+'px';el.style.top=top+'px';
   }
   if(fitCaption175(field,W,H))return drawAtlas(t);
+  if(typeof trail239==='function')trail239(field,v,W,H,sx,sy,a);
   // Inspection uses the same ink and scene coordinates without a WebGL upload on mobile.
   if(/Android/.test(navigator.userAgent)){
    field.frame179=frame;

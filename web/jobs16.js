@@ -66,6 +66,7 @@ function staffJobs16(s){
   const study=j.kind==='study';
   if(s.jobs16.queue.filter(x=>x.hands&&(x.kind==='study')===study).length<(study?1:2))j.hands=1;
  }
+ if(typeof remember239==='function')remember239(s);
 }
 function queueJob16(s,item,now=Date.now()){
  if(!timed16(s)||s.journey)return false;
@@ -162,9 +163,10 @@ function queueClock16(s){
  return q.length+' · '+(soon?etaJob16(soon):'Idle');
 }
 function requestUpgrade16(i){
- const j=queueJob16(state,{kind:'upgrade',index:i});
+ const old=roster239(state),j=queueJob16(state,{kind:'upgrade',index:i});
  if(!j)return toast(jobBlocked16(state));
- save();screen();management(i);soundCue('gear');toast(titleJob16(j)+' · '+etaJob16(j));
+ save();screen();management(i);soundCue('gear');
+ if(j.hands)projectTrip239(j,1,old);
 }
 function requestBuild16(p){
  const j=queueJob16(state,{...p,kind:'build'});
@@ -194,13 +196,16 @@ function recall161(s){
  let n=recallCount161(s);
  if(!n)return;
  if(s.posts17)for(let i=2;i>=0&&n;i--){
-  const count=Math.min(n,s.posts17[i]);s.posts17[i]-=count;n-=count;
+  const count=Math.min(n,s.posts17[i]);
+  if(count&&typeof retime239==='function')retime239(s,i,-count,Date.now());
+  s.posts17[i]-=count;n-=count;
  }
  for(let i=2;i>=0&&n;i--){
   const count=Math.min(n,s.domain.workers[i]);
   s.domain.workers[i]-=count;n-=count;
  }
  if(timed16(s))staffJobs16(s);
+ else if(typeof remember239==='function')remember239(s);
 }
 function census161(s,action){
  const {workers,limit,beds,keep,reserve,cost,blocked}=recruitment161(s);
@@ -208,7 +213,7 @@ function census161(s,action){
  const stat=(pic,k,n)=>'<span class="'+(n===workers?'limit161':'')+'">'+building(pic)+k+'<b>'+workers+'/'+n+'</b></span>';
  const recall=recallCount161(s);
  return '<section class="census161"><div class="crewHead16">'+glyph('helm')+'<strong>Workers '+workers+'/'+limit+'</strong><b>'+freeHands(s)+' idle</b></div>'+
-  summaryCrew229(s)+'<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
+  summaryCrew229(s)+rosterView239(s)+'<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
   (reserve?'<small>'+reserve+' in reserve · Return as capacity grows</small>':'')+
   action('hire',blocked?glyph('lock')+blocked:(s.gold<cost?'Need ':'Hire +1 · ')+glyph('gold')+cost,!!blocked||s.gold<cost)+
   (recall?action('recall','Recall '+recall+(staffTotal17(s)?' from production':' from Council')):'')+'</section>';
@@ -218,7 +223,7 @@ function crewPanel17(s,open){
  const assigned=staffTotal17(s),owners=posts17.filter((_,i)=>postSlots17(s,i));
  const reward=posts17.map(([t,k],i)=>postYield17(s,i)?glyph(k)+'+'+postYield17(s,i):'').join(' ');
  const sites=posts17.map(([t],i)=>postSlots17(s,i)?modelTile(t):'').join('');
- return rows?'<details class="crew17"'+(open?' open':'')+'><summary><span class="employ229"><b>'+(assigned?'Production · '+assigned+' assigned':'Assign workers')+'</b><small>'+(assigned?reward+' / expedition win':(owners.length===1?structures[owners[0][0]][0]+' · ':'')+'Expedition bonus')+'</small><span>'+sites+'</span></span></summary>'+rows+'</details>':'';
+ return rows?'<details class="crew17"'+(open?' open':'')+'><summary><span class="employ229"><b>'+(assigned?'Production · '+assigned+' assigned':'Assign workers')+'</b><small>'+(assigned?reward+' / expedition win':(owners.length===1?structures[owners[0][0]][0]+' · ':'')+'Faster batches')+'</small><span>'+sites+'</span></span></summary>'+rows+'</details>':'';
 }
 function workPanel16(confirm=''){
  const s=state,w=s.jobs16,q=w?.queue||[];
@@ -236,11 +241,12 @@ function workPanel16(confirm=''){
  const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No projects</strong><small>Build or research · 1 worker joins automatically</small></section>')+
   (q.length?'<small>2 sites + 1 study · '+q.length+'/6 orders<br>Wins speed up active projects</small>':'')+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
- const open=modal.querySelector('.crew17')?.open,supplies=modal.querySelector('.supply174')?.open;
+ const people=modal.querySelector('.roster239')?.open,open=modal.querySelector('.crew17')?.open,supplies=modal.querySelector('.supply174')?.open;
  const services=modal.querySelector('.labor229')?.open;
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+
    census161(s,action)+(q.length?work:'')+crewPanel17(s,open)+councilControls229(s,services)+supplies174(s,supplies,confirm)+(!q.length?work:'')+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
+ if(people)modal.querySelector('.roster239').open=true;
  modal.firstChild.scrollTop=scroll;
 }
 function jobsAction16(cmd=''){
@@ -256,18 +262,20 @@ function jobsAction16(cmd=''){
  }
  if(op==='recall')recall161(s);
  const delta=op==='crewAdd'?1:op==='crewSub'?-1:0;
- const assigned=delta&&postWorker17(s,id,delta);
+ const old=roster239(s),assigned=delta&&postWorker17(s,id,delta);
+ let project;
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
    for(const b of s.town)if(yields[b.t])collect(s,s.town.indexOf(b));
    w.classic=true;
   }
-  if(op==='add'||op==='sub')adjustJob16(s,id,op==='add'?1:-1);
+  if((op==='add'||op==='sub')&&adjustJob16(s,id,op==='add'?1:-1))project=w.queue.find(j=>j.id===id);
   if(op==='refund'&&cancelJob16(s,id))toast('Materials returned');
  }
  if(done||cmd){save();if(done||op==='refund'||(!walkCity&&['crewAdd','crewSub','recall'].includes(op)))rebuild();screen()}
  workPanel16(cmd);
- if(assigned&&typeof workerTrip229==='function')workerTrip229(stationIndex(posts17[id][0]),delta);
+ if(assigned)staffTrip239(stationIndex(posts17[id][0]),delta,'p'+id,old);
+ if(project)projectTrip239(project,op==='add'?1:-1,old);
 }
 let nextPoll16=0;
 function pollJobs16(){
@@ -288,6 +296,11 @@ function pollJobs16(){
  }
  const label=hud.querySelector('.jobsToggle16 small'),clock=queueClock16(s);
  if(label&&label.textContent!==clock)label.textContent=clock;
+ const pin=pins.querySelector('.siteClock239 time');
+ if(pin){
+  const build=s.jobs16.queue.find(j=>j.kind==='build');
+  if(build&&pin.textContent!==etaJob16(build))pin.textContent=etaJob16(build);
+ }
  for(const el of modal.querySelectorAll('[data-clock16]')){
   const j=s.jobs16.queue.find(row=>row.id===+el.dataset.clock16);
   if(j)el.textContent=etaJob16(j);

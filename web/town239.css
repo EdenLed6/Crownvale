@@ -1,0 +1,74 @@
+#hud .quest.ribbon190 .plan239{width:42px;height:42px;flex:none}
+#hud .plan239 canvas{display:block;width:100%;height:100%}
+#hud .nav.dock189:has(.guide17:not(.hero)) .hero i,#hud:has(.cityServices .guide17) .nav.dock189 .hero i{background:none;box-shadow:none;width:36px;height:36px;transform:none;top:auto}
+#hud .guide17[aria-current=step]{outline:2px solid #ffdc7b;background:#12575a;color:#fff}
+#hud .cityServices .frame:not(.guide17),#hud .cityServices>button.jobsToggle16:not(.guide17){background:#173441}
+.siteClock239{position:absolute;left:0;top:0;display:flex;align-items:center;gap:3px;transform:translate(-50%,-50%);padding:4px 8px;min-height:44px;pointer-events:auto;border-radius:13px;border:1px solid #ffd67e;background:#10383b;color:#ffedcc;font:800 14px Nunito}
+.siteClock239 svg{width:26px;height:26px}
+.siteClock239 time{margin-left:4px;color:#a3f7d9;font-variant-numeric:tabular-nums}
+.flight239{position:fixed;z-index:22;inset:0 auto auto 0;width:32px;height:32px;pointer-events:none}
+.flight239 i{display:block;width:100%;height:100%}
+#modal .craftCosts button,#modal .studyCost button{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;padding:1px 0;gap:3px;background:#112833;border-radius:8px;border:1px solid #577474;color:#b1efd7;font:800 13px/1.12 Nunito}
+#modal .craftCosts button{flex-direction:column;gap:0}
+#modal .craftCosts button b{font-variant-numeric:tabular-nums}
+#modal .studyCost button i{width:19px;height:19px;flex:none}
+#modal .craftCosts button.short,#modal .studyCost button.deficit{color:#ffc2aa;background:#3d2227;border-color:#b97a65}
+#modal [data-material239]:is(:focus-visible,:hover){border-color:#ffdc84}
+#modal .studyCost{margin:3px 0;padding:0;border:0;gap:4px}
+#modal .effect239 b{margin-left:auto;display:flex;align-items:center;color:#cbe4e1;font:800 14px Nunito}
+#modal .effect239 b svg{width:18px;height:18px;margin:0 4px}
+#modal .effect239 em{color:#98ffc8;font-style:normal}
+#modal .effect239 i{flex:none}
+@media(max-width:350px),(max-height:600px){
+ #modal .studyCost button{font-size:12px}
+ #modal .scholar .studyCost button{font-size:11px}
+ #modal .studySelection .effect239{font-size:12px}
+ #modal .studySelection .effect239 b{font-size:12px}
+ #hud .quest.ribbon190 .plan239{width:32px;height:32px}
+}
+
+@media(max-width:349px){
+ #modal .card[aria-label=Research] .headrow>i:first-child{display:none}
+}
+@media(max-height:400px),(max-width:549px) and (max-height:640px){
+ #modal .scholar .studySelection:has(.pinPlan){display:grid;grid-template-columns:minmax(0,1fr) 48px;grid-auto-rows:min-content;align-items:center;line-height:1.08}
+ #modal .scholar .studySelection:has(.pinPlan)>*{grid-column:1/-1}
+ #modal .scholar .studySelection:has(.pinPlan) .studyTitle{display:contents}
+ #modal .scholar .studyTitle .pinPlan{grid-area:1/2/3/3;min-width:48px;width:48px;min-height:48px;height:48px;justify-self:end;font-size:0;padding:0}
+ #modal .scholar .studySelection:has(.pinPlan)>.effect239{grid-area:2/1/3/2;gap:2px;font-size:11px}
+ #modal .effect239 b svg{width:13px;margin:0 1px}
+ #modal .scholar .studySelection .studyCost{margin:1px 0;padding:0}
+ #modal .scholar .studySelection .studyNeed{line-height:1.05}
+}
+@media(max-height:350px){
+ #modal .scholar .studySelection .studyNeed:has(.how229) .how229{min-height:48px;height:48px}
+}
+#modal .guildNeed239{display:flex;align-items:center;gap:4px}
+#modal .guildNeed239 i{width:24px;height:24px}
+
+
+.stationArt .rankPreview91{position:relative}
+.stationArt .rankPreview91[data-level]::after{content:attr(data-level);position:absolute;right:0;bottom:0;color:#fff0c8;background:#13483c;border:1px solid #e3c68a;border-radius:6px;font:800 12px Nunito;min-width:18px;text-align:center}
+#modal .materials button{min-height:48px;font-family:inherit}
+#modal .materials button:focus-visible{outline:2px solid #ffdc7b}
+@media(min-height:520px){
+ #modal #craftDetail:not(:empty):has(.atelier12):not(:has(.regalia13)){max-height:min(50dvh,365px)}
+ #modal .craftCosts button.short b{font-size:12px;overflow-wrap:anywhere}
+}
+@media(min-height:520px) and (max-height:630px){
+ #modal .craftBook .stand12{height:89px}
+}
+@media(max-height:350px) and (min-width:550px){
+ #modal .card:has(.scholar){max-height:calc(100dvh - var(--top) - var(--bottom) - 4px);padding-block:0}
+ #modal .card:has(.scholar)>header{padding-block:0;margin-block:0 2px}
+ #modal .scholar .studySelection{padding-block:1px}
+ #modal .scholar .studySelection .fork15{margin:0}
+ #modal .scholar .studySelection .studyRecipe14{font-size:12px;line-height:1}
+}
+#modal .dispatch239{display:block;text-align:left}
+#modal .dispatch239 i{display:inline-block;vertical-align:middle;margin:0 4px;width:17px;height:17px}
+#modal .dispatch239 span{display:inline;margin-right:6px}
+#modal .dispatch239 i svg{display:inline;vertical-align:middle}
+@media(max-height:600px) and (max-width:549px){
+ #modal .sitePanel:not(.researchOnly) .scholar.collapsed15{grid-template-rows:minmax(144px,1fr) auto}
+}

@@ -75,10 +75,10 @@ function clearCrew229(){
  trip229=null;
 }
 // Walk only between reachable doorsteps, using the city's gate and bridge rules.
-function workerTrip229(index,delta){
+function workerTrip229(index,delta,id=0,site=null){
  clearCrew229();
- if(!delta||!state.town[index]||state.journey||state.front16||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const {tile}=townRoutes(),keep=state.town[0],b=state.town[index];
+ if(state.motion6||!delta||!(site||state.town[index])||state.journey||state.front16||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const {tile}=townRoutes(),keep=state.town[0],b=site||state.town[index];
  const from=delta>0?keep:b,to=delta>0?b:keep;
  function doors(site){
   const list=[],r=site.t==='keep'?3:2;
@@ -109,16 +109,17 @@ function workerTrip229(index,delta){
   }
  }
  if(!path.length)return;
- const body=townsfolkModel(b.t==='farm'?0:1),feet=[];
+ const body=townsfolkModel(id%4),feet=[];
  for(const side of [-1,1])feet.push(box3(body,0x452421,side*.105,.125,0,.135,.235,.18));
  cone(body,0xffcc48,0,1.65,0,.19,.29).rotation.x=PI;
- body.name='Assigned worker';body.scale.setScalar(1.21);body.visible=false;
+ body.name=typeof name239==='function'?name239(id):'Assigned worker';body.scale.setScalar(1.21);body.visible=false;
  trip229={body,path,feet,b,keep,start:null};
 }
 function animateCrew229(t,editing){
  const w=trip229;
  if(!w)return;
- if(editing||state.journey||state.front16||state.town[0]!==w.keep||!state.town.includes(w.b))return clearCrew229();
+ if(editing||state.journey||state.front16||state.town[0]!==w.keep||!(state.town.includes(w.b)||state.jobs16?.queue.includes(w.b)))return clearCrew229();
+ if(w.start===null&&!modal.hidden)return;
  if(w.start===null){w.start=t;root3.add(w.body);w.body.visible=true}
  const s=(t-w.start)*Math.max(1.65,(w.path.length-1)/4),k=Math.floor(s),a=w.path[k],b=w.path[k+1];
  if(!b)return clearCrew229();

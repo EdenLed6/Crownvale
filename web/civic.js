@@ -235,11 +235,13 @@ function cityWorkers(){
  const stalls=typeof wardMarket7==='function'&&wardMarket7(state,register);
  const courtFlags=typeof realmCourtFlags5==='function'?realmCourtFlags5(state,register):null;
  const riverTraffic=typeof ferryTraffic42==='function'&&ferryTraffic42(state,register);
+ const patrol=typeof patrolGuard239==='function'?patrolGuard239(tile,register):null;
  const pair=typeof neighborWalk43==='function'&&neighborWalk43(state,[...alleys,...paths],register);
  const deliveries=paths.slice(0,state.quality?5:2);
  for(const route of deliveries){
   const cart=register(freightCart());cart.userData.route=route;folk.push(cart);wagons.push(cart);
  }
+ const gateTraffic=patrol?wagons.concat(patrol.units):wagons;
  const jobs=[0,0,0,0];
  const steps=paths.reduce((sum,p)=>sum+p.length,0);
  const merchants=alleys.length?Math.min(Math.ceil(count*.58),Math.ceil(steps/4)):count;
@@ -297,7 +299,8 @@ function cityWorkers(){
     pose.updateMatrix();arms.setMatrixAt(i*2+d,limb.multiplyMatrices(person.matrix,pose.matrix));
    }
   }
-  if(cityGates.length)animateGates(citizens,wagons);
+  if(patrol)patrol.tick(t);
+  if(cityGates.length)animateGates(citizens,gateTraffic);
   for(const mesh of bodies)if(mesh)mesh.instanceMatrix.needsUpdate=true;
   legs.instanceMatrix.needsUpdate=arms.instanceMatrix.needsUpdate=true;
  };

@@ -213,9 +213,9 @@ function bondPage13(b,i,receipt='',offer=-1){
  return '<section class="bondPage13" style="--bond:'+meta.hue+'"><div class="bondTabs13">'+names+'</div>'+
   (receipt?'<div class="bondReceipt13" role="status">'+receipt+'</div>':'')+
   '<div class="bondStory13">'+body+'</div>'+
-  (!p.ready&&!leading?cta('bonds13:lead-'+i,'Set next companion · '+meta.name):'')+skill+
+  (!p.ready&&!leading?cta('bonds13:lead-'+i,'Set next companion · '+meta.name+(b.lead>=0?'<small>Replace '+bondNames13(b.lead)+'</small>':'')):'')+skill+
   (log?'<details><summary>Shared memories · '+p.votes.length+'</summary>'+log+'</details>':'')+
-  (leading&&!p.ready?cta('bonds13:rest-'+i,'Rest in town',''):'')+'</section>';
+  (leading&&!p.ready?cta('bonds13:rest-'+i,'Rest in town · '+meta.name,''):'')+'</section>';
 }
 function bonds13(i,receipt='',offer=-1){
  if(state.journey||!bondsInit13(state))return;

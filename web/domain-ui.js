@@ -17,6 +17,8 @@ function researchHall(branch=0,paid='',choice=-1){
  if(!standalone)modal.querySelector('.headrow h2').insertAdjacentHTML('afterend',btn('vaults',icon('gem')+'Vaults','studyVault'));
  const canvas=modal.querySelector('.researchMap');
  if(typeof bindArts179==='function')bindArts179(canvas,focus);
+ const result=modal.querySelector('.effect239 em');
+ if(result&&!known(focus)&&!quiet239())result.animate([{transform:'scale(.7)',opacity:.5},{transform:'scale(1.25)',opacity:1},{transform:'none'}],{duration:320});
  if([1,2].includes(focus.n%5))researchHeader15(canvas,branch);
  moveResearchMap(canvas,camera,choice===-1||!camera);
  modal.querySelector('.fit15').onclick=()=>canvas.fitFork15();
@@ -80,7 +82,10 @@ function moveResearchMap(map,prev,center){
   const i=nodes.indexOf(anchor);
   const a=nodes[i-i%5+1];
   c.k=Math.max(.84,Math.min(1.15,(w()-8)/274,(h()-8)/138));
-  c.x=0;c.y=h()/2-(a.y+37.5)*c.k;
+  c.x=0;
+  // When there is room for the branch and its reward, keep the recipe within reach.
+  const target=h()/2-(a.y+37.5)*c.k;
+  c.y=h()>=214*c.k?Math.min(target,h()-(a.y+182)*c.k):target;
   map.fitting15=true;paint();
  };
  function zoom(k,x=w()/2,y=h()/2,tx=x,ty=y){
@@ -142,10 +147,10 @@ function studyCard(q){
  const perk=pickStudies.includes(q.id)?'Lockpicking · +2° tolerance · Less wear':unlock?
   '<span class="studyRecipe14">'+glyph(result[0])+(result[0]==='potion'?'Red tonic · ':'')+unlock.name+' · '+structures[unlock.site][0]+' → '+result[1]+' '+materialName10(result[0])+(result[0]==='potion'&&result[1]>1?'s':'')+'</span>':
   posts17.some(a=>a[3]===q.id)?'Work · Staff '+structures[q.site][0]+' for +1 '+q.kind+' per win':q.name==='Runes'?'Permanent health · No socket':'';
- const cost=(k,n,label)=>'<span class="'+(stockCount(k)<n?'deficit':'')+'">'+glyph(k)+label+' '+short(stockCount(k))+' / '+n+'</span>';
+ const cost=(k,n,label)=>'<button type="button" data-material239="'+k+'" data-cost239="'+n+'" aria-expanded="false" class="'+(stockCount(k)<n?'deficit':'')+'">'+ledgerIcon(k)+label+' '+short(stockCount(k))+' / '+n+'</button>';
  const running=state.jobs16?.queue.find(j=>j.kind==='study'&&j.study===q.id);
  return '<section class="dvCard studySelection" data-study16="'+q.id+'"><div class="studyTitle"><strong>'+q.name+'</strong>'+(!known?pinButton('r',q.id):'<b class="gold">'+glyph('check')+'Discovered</b>')+'</div>'+
-  '<div class="studyEffect">'+glyph(q.kind==='health'?'heart':q.kind==='power'?'sword':'crown')+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id)||posts17.some(a=>a[3]===q.id))?'<small>'+perk+'</small>':'')+
+  impact239(q,known,effect)+(perk&&(!known||recipe||pickStudies.includes(q.id)||posts17.some(a=>a[3]===q.id))?'<small>'+perk+'</small>':'')+
   ([1,2].includes(q.n%5)?forkCompare15(q):typeof branchCard10==='function'?branchCard10(q):'')+
   (known?'':running?'<div class="studyNeed">'+glyph('helm')+'Research · <time data-clock16="'+running.id+'">'+etaJob16(running)+'</time></div>':'<div class="studyCost">'+cost('ink',q.ink,'Insight')+cost('gold',q.gold,'Coins')+'</div>'+
   (block?'<div class="studyNeed">'+(block==='Academy required'?'<button type="button" class="how229" data-guide229="academy" aria-expanded="false">'+glyph('lock')+block+' · Build › Lore <b>›</b></button>':glyph('lock')+block)+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';
@@ -161,7 +166,7 @@ const artisanRecipes=(all=false)=>(all?studies.map(q=>q.id):state.domain.known).
 });
 function works(){
  const s=state,d=s.domain;
- const crew=[['Foresters','wood','timber + stone / saga'],['Scribes','gem','insight / saga'],['Guards','shield','hero HP · always']];
+ const crew=[['Foresters','wood','timber + stone / saga'],['Scribes','gem','insight / saga'],['Guards','shield','hero HP · +'+Math.min(30,3*service161(s,2))+' HP per defender']];
  stationView('council','service',workerTabs(false)+'<div class="tierLine">Workers<b>'+freeHands(s)+' idle of '+workforce(s)+' · '+capacity161(s)+' max</b></div>'+
  crew.map(([name,pic,gain],i)=>'<div class="dvCrew">'+icon(pic)+'<strong>'+name+'<small>+'+service161(s,i)*(i===2?3:1)+' '+gain+'<br>Each +'+(i===2?3:1)+(service161(s,i)<d.workers[i]?' · '+(d.workers[i]-service161(s,i))+' reserve':d.workers[i]?' · − to '+((d.workers[i]-1)*(i===2?3:1)):'')+(freeHands(s)&&d.workers[i]<30?' · + to '+((d.workers[i]+1)*(i===2?3:1)):'')+'</small></strong>'+btn('minusCrew:'+i,'−','','Remove '+name,!d.workers[i])+'<b>'+d.workers[i]+'</b>'+btn('plusCrew:'+i,'+','','Assign '+name,freeHands(s)<1||d.workers[i]>=30)+'</div>').join('')+
  '<small>Supplies on saga wins · Guards immediately</small>'+ 

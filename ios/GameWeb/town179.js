@@ -46,11 +46,12 @@ function temper179(s,n,weapon){
 function townPower179(s,t){
  const a=arts179[t],pair=typeof buildingPair189==='function'?buildingPair189(s,t):'';
  const door=(typeof citizenDoor190==='function'?citizenDoor190(s,t):'')+(typeof fairDoor209==='function'?fairDoor209(s,t):'')+(typeof guildDoor219==='function'?guildDoor219(s,t):'');
- if(!a)return door+pair;
+ const details=info=>info?'<details class="perks239"><summary>Building bonuses</summary>'+info+'</details>':'';
+ if(!a)return door+details(pair);
  const active=artReady179(s,t),known=s.domain.known.includes(a.id),has=lvl(s,t)>=a.level;
  const needs=[has?'':'Level '+a.level,known?'':'Research '+studies[a.id].name].filter(Boolean).join(' + ');
  const aid=aidNames179[roadSites179.indexOf(t)];
- return door+'<div class="townPower179"><span>'+glyph('check')+a.base+'</span><span class="'+(active?'lit':'')+'">'+glyph(active?'check':'lock')+'<b>'+(active?'Active':needs)+'</b></span>'+a.perk+(aid?'<small>'+aid+' · Once per expedition</small>':'')+'</div>'+pair;
+ return door+'<div class="townPower179"><span>'+glyph('check')+a.base+'</span><span class="'+(active?'lit':'')+'">'+glyph(active?'check':'lock')+'<b>'+(active?'Active':needs)+'</b></span>'+a.perk+(aid?'<small>'+aid+' · Once per expedition</small>':'')+'</div>'+details(pair);
 }
 function artsTree179(s,focus){
  const node=t=>{

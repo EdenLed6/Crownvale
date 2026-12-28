@@ -163,8 +163,14 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    core.setAttribute('transform','rotate('+rotation*90+' 160 135)');
    arc.setAttribute('stroke-dasharray',(rotation*100)+' 100');
    const binding=bench.classList.contains('binding');
+   const phase=binding?'release':held!=null?'hold':'aim';
+   if(bench.dataset.touch239!==phase)bench.dataset.touch239=phase;
    if(binding!==bent){
     bent=binding;
+    if(bent){
+     if(typeof soundCue==='function')soundCue('tap');
+     if(held==='demo'&&typeof pulse9==='function')pulse9(true);
+    }
     for(const path of shaft)path.setAttribute('d',bent?'M160 135 Q192 92 160 44':'M160 135V44');
    }
    if(gauge.parentElement.getAttribute('aria-valuenow')!==String(p.wear))tool();

@@ -175,16 +175,31 @@ function craft(s,t){
  s[t]++;s.xp+=t==='potion'?0:18;return true;
 }
 const yields={mill:'wood',quarry:'stone',farm:'food',house:'gold',market:'gold'};
+// A trade serves every site of its type. Keep the same number of earned
+// batches and fraction of the next one when its crew changes.
+function batch239(s,t){
+ const i=t==='farm'?0:t==='mill'?1:t==='quarry'?2:-1;
+ return (5-(i<0?0:s?.posts17?.[i]||0))*60000;
+}
+function rate239(s,t){return batch239(s,t)/60000+' min'}
+function retime239(s,i,delta,now){
+ const type=posts17[i][0],old=batch239(s,type),next=old-delta*60000;
+ for(const b of s.town){
+  if(b.t!==type||b.at>=now)continue;
+  const elapsed=now-b.at,done=Math.floor(elapsed/old);
+  b.at=now-(done*next+Math.floor(elapsed%old*next/old));
+ }
+}
 function ready(b,now=Date.now(),owner){
  const g=yields[b.t];if(!g)return 0;
  const s=owner||(typeof document!=='undefined'&&typeof state!=='undefined'&&state.town.includes(b)?state:null);
  const cap=s?.jobs16&&typeof cap16==='function'?cap16(s,b):3*b.l;
- return Math.min(cap,Math.floor(Math.max(0,now-b.at)/300000)*b.l);
+ return Math.min(cap,Math.floor(Math.max(0,now-b.at)/batch239(s,b.t))*b.l);
 }
 function collect(s,i,now=Date.now()){
  const b=s.town[i];if(s.journey||!b)return 0;
  const n=ready(b,now,s);if(!n)return 0;
- s[yields[b.t]]+=n;b.at=now-(now-b.at)%300000;return n;
+ s[yields[b.t]]+=n;b.at=now-(now-b.at)%batch239(s,b.t);return n;
 }
 function claim(s){
  // Legacy field saves issued their chapter reward before returning to town.

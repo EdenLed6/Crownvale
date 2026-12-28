@@ -9,10 +9,11 @@ const emblems={
 };
 const glyph=k=>['ore','bars','ink'].includes(k)&&typeof ledgerIcon==='function'?ledgerIcon(k):emblems[k]?'<i>'+iconLine(emblems[k])+'</i>':icon(specialIcon[k]||k);
 function stockCount(k){return ['ink','ore','bars'].includes(k)?state.domain[k]:state[k]||0}
-function materials(c){
+function materials(c,interactive=false){
  const names={...supplyNames,ink:'insight',ore:'ore',bars:'ingots'};
  return '<div class="materials">'+Object.entries(c).filter(([,n])=>n).map(([k,n])=>{
   const have=stockCount(k),ok=have>=n,word=names[k]||k;
+  if(interactive)return '<button type="button" data-material239="'+k+'" data-cost239="'+n+'" aria-expanded="false" class="'+(ok?'enough':'short')+'" aria-label="'+have+' of '+n+' '+word+' · Sources">'+ledgerIcon(k)+'<small>'+word+'</small><b>'+short(have)+' / '+n+'</b></button>';
   return '<div class="'+(ok?'enough':'short')+'" aria-label="'+have+' of '+n+' '+word+'">'+glyph(k)+'<small>'+word+'</small><b>'+short(have)+' / '+n+'</b></div>';
  }).join('')+'</div>';
 }
@@ -20,7 +21,7 @@ function buildingStats(t,l){
  const e=expansions[t],line=(pic,name,n)=>[pic,name,n];
  if(t==='manor')return [line('helm','Beds',beds161(t,l))];
  if(e)return [line(e[4],bonusName[e[4]]+(['health','power','hands'].includes(e[4])?'':' / saga'),l*e[5]),...(t==='mine'?[line('ore','Ore / saga',l)]:[])];
- if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / 5 min',l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
+ if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / '+rate239(state,t),l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
  return ({
   keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Worker cap',keepCaps161[l])],
   tower:[line('sword','Attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
@@ -31,7 +32,7 @@ function buildingStats(t,l){
 }
 function outputClock(i){
  const b=state.town[i],qty=ready(b);
- const wait=Math.ceil((300000-Math.max(0,Date.now()-b.at)%300000)/1000);
+ const cycle=batch239(state,b.t),wait=Math.ceil((cycle-Math.max(0,Date.now()-b.at)%cycle)/1000);
  if(state.jobs16&&!state.jobs16.classic&&qty)return icon(yields[b.t])+'Collect '+qty+(qty===cap16(state,b)?' · Full':' · Next '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
  return icon(yields[b.t])+(qty?'Collect '+qty:'Next · '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
 }
@@ -74,13 +75,13 @@ function management(i,paid=false){
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min<small class="auto229">No crew needed</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / '+rate239(state,t)+'<small class="auto229">Level '+l+'</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
   (upgrading?upgradeCrew229(state,upgrading):'')+
   production229(state,i)+
   (typeof stationGuard229==='function'?stationGuard229(state,t):'')+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
   (shared?'<small>Best level counts · '+best+'</small>':'')+stats+
- (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c)+help+upgradeOffer229(state,b,i,req):'')+
+ (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c,true)+help+upgradeOffer229(state,b,i,req):'')+
  roleGain(b)+site174(state,t)+
  (typeof townPower179==='function'?townPower179(state,t):'')+
  '</div>');
@@ -105,7 +106,7 @@ function upgrades(filter='all'){
   const gap=rank==='cost'&&Object.entries({...price(t,l),bars:refineNeeded(b)}).find(([k,n])=>stockCount(k)<n);
   const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
   const roleName=b.school?buildingRoles[b.school][1]:role?'Free role':'';
-  return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every five minutes':'')+', '+desc+(role?', '+roleName:''))};
+  return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every '+rate239(state,t):'')+', '+desc+(role?', '+roleName:''))};
  });
  const legend=[['all','crown','All'],['ready','rise','Ready'],['cost','bag','Missing goods'],['locked','lock','Locked']];
  const cards=sites.filter(v=>filter==='all'||v.rank===filter);
@@ -312,8 +313,8 @@ function craftPortrait(r){const p=fitted12(r);return p?token12(p):glyph(r.pic)}
 function craftPreview(r){
  const cost=r.done?'':'<div class="craftCosts">'+r.amounts.map(([k,n,have])=>{
   const word=materialName10(k);
-  return '<span class="'+(have<n?'short':'')+'" aria-label="'+have+' of '+n+' '+word+'">'+
-   glyph(k==='embers'?'fire':k)+'<small>'+word+'</small><b>'+short(have)+'/'+n+'</b></span>';
+  return '<button type="button" data-material239="'+k+'" data-cost239="'+n+'" data-have239="'+have+'" aria-expanded="false" class="'+(have<n?'short':'')+'" aria-label="'+have+' of '+n+' '+word+' · Sources">'+
+   ledgerIcon(k==='embers'?'fire':k)+'<small>'+word+'</small><b>'+short(have)+'/'+n+'</b></button>';
  }).join('')+'</div>';
  const missing=r.amounts.find(([,need,have])=>need>have)?.[0];
  const hint=materialSource11(missing);

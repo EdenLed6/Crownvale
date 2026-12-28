@@ -2,7 +2,7 @@
 function siteYield14(b){
  const {t,l}=b,shared=['forge','garden','granary'].includes(t),best=shared?lvl(state,t):l;
  const [key,name,val]=buildingStats(t,best)[0],after=buildingStats(t,Math.max(best,Math.min(12,l+1)))[0][2];
- const unit=yields[t]?'/5m':name.includes(' / ')?'/ '+name.split(' / ')[1]:name;
+ const unit=yields[t]?'/'+batch239(state,t)/60000+'m':name.includes(' / ')?'/ '+name.split(' / ')[1]:name;
  const amount=val+(val!==after?'→'+after:'');
  const info=yields[t]?'Max '+(typeof cap16==='function'?cap16(state,b):3*l):name.includes(' / ')?name:'Permanent · '+name;
  return '<small class="yield14" title="'+info+'">'+glyph(key)+amount+(yields[t]?'':' ')+unit+'</small>';
