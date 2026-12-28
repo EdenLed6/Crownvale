@@ -1290,6 +1290,53 @@ var makeBuilding = (() => {
   const factories = { keep, house, farm, market, forge, mill, quarry, tower };
   const civic = { barracks, abbey, stable, granary, guild, garden };
   // Brass studs count advances within a tier. The guild standard grows with the site.
+  // Extend the street-facing corner without changing the occupied plot.
+  function streetFront250(root,type,level){
+    if(level<2)return;
+    const fort=['keep','tower','fortress','barracks','range','armory','siege'].includes(type);
+    const maker=['forge','mill','quarry','mine','tannery','carpenter','alchemist','farm','granary'].includes(type);
+    const stalls=['market','harbor','caravan','tavern','stable','garden'].includes(type);
+    const span=type==='keep'?2.18:1.21;
+    const g=group(root,-span,0,span);
+    g.name='Town extension';
+    const stone=level>=6||fort;
+    const height=[0,0,.24,.45,.64,.85,1.07,1.19,1.32,1.5,1.74,1.92,2.17][level];
+    const width=level>=8?.79:.67;
+    box(g,stone?ash:wood,0,.084,0,width+.08,.165,.76);
+    if(stalls||level<4){
+      box(g,wood,0,.13+Math.min(height,.49)/2,0,width,Math.min(height,.49),.61);
+      box(g,pine,0,.15+Math.min(height,.49),0,width+.05,.073,.67);
+      if(level>2)for(const s of [-1,1])box(g,stalls?red:oak,s*.145,.22+Math.min(.49,height),0,.243,.141,.39);
+      if(level<4)return;
+      for(const x of [-.29,.29])box(g,beam,x,height/2+.17,0,.071,height,.081);
+      for(let i=-1;i<=1;i++){
+        const roof=box(g,i===0?chalk:jade,i*.27,.23+height,0,.27,.11,.72);
+        roof.rotation.x=.26;
+        box(g,i===0?chalk:jade,i*.27,height+.09,.34,.27,.15,.07);
+      }
+      return;
+    }
+    box(g,stone?limestone:cream,0,height*.5+.11,0,width,height,.63);
+    for(const y of [.23,height+.1])box(g,stone?ash:wood,0,y,0,width+.055,.12,.69);
+    if(!fort)for(const x of [-1,1])box(g,beam,x*(width*.5-.036),height*.5+.1,.317,.08,height,.06);
+    for(let y=.51;y<height;y+=.72){
+      box(g,shadow,0,y,.326,.24,.31,.046);
+      box(g,level>=9?light:pine,0,y,.354,.136,.22,.025);
+      box(g,wood,0,y-.172,.343,.33,.054,.102);
+    }
+    if(fort){
+      box(g,mortar,0,height+.19,0,width+.115,.17,.75);
+      for(const x of [-.28,.28])for(const z of [-.26,.26])box(g,limestone,x,height+.35,z,.2,.225,.2);
+      if(level>=10)drum(g,roofPaint?.[0]||claret,0,height+.552,0,.358,.592,.065,8);
+    }else if(maker){
+      box(g,shadow,0,height+.2,0,width+.07,.14,.72);
+      for(const x of level>=9?[-.185,.185]:[0]){
+        drum(g,red,x,height+.37,0,.139,.4,.92,6);
+        drum(g,ash,x,height+.576,0,.16,.088,1,6);
+      }
+    }else gable(g,0,height+.21,0,width+.12,.42,.77,[deep,blue]);
+  }
+
   function standard240(root,type,l){
     if(l<2)return;
     const x=type==='keep'?2.05:1.26,z=type==='keep'?2.19:1.32;
@@ -1322,6 +1369,7 @@ var makeBuilding = (() => {
       box(root, mortar, 0, .142, 0, 3.035, .076, 3.035);
     }
     if (level >= 6) advancedWork(root,type,level);
+    streetFront250(root,type,level);
     standard240(root,type,level);
     if(level>=4&&school)specialty(root,type,level,school);
     if(type==='keep'&&bells){

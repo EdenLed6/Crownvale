@@ -131,6 +131,8 @@ function addBuilding(b,i){
  }
  const template=buildingCache.get(key),g=template.clone();
  const hull=g.children.at(-1);
+ // A plot can still rise during construction or take damage. Its baked hull never moves locally.
+ hull.updateMatrix();hull.matrixAutoUpdate=false;
  hull.full=hull.geometry;
  hull.coarse=template.coarse.geometry;
  modelDetail='';
@@ -890,12 +892,14 @@ function animateWorld(t){
  const editing=syncCityEditor();
  if(typeof animateCrew229==='function')animateCrew229(t,editing);
  if(zone<0&&typeof animateSites16==='function')animateSites16(t,editing);
+ if(zone<0&&spinners.length&&typeof cullMills250==='function')cullMills250();
  if(zone<0&&typeof townShift240==='function')townShift240(t,editing);
  if(typeof moveLight13==='function')moveLight13(state,t);
  if(typeof animateStory10==='function')animateStory10(t,editing);
  if(typeof moveInn14==='function')moveInn14(t);
  if(roomTick&&!editing)roomTick(t);
  for(const {part,motion,start,y,offset,rank} of spinners){
+  if(!part.visible)continue;
   const local=t+offset;
   if(motion==='windmill'||motion==='saw')part.rotation.z=t*(motion==='saw'?3.7:.67);
   else if(motion==='grain'){

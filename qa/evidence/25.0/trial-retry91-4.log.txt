@@ -1,0 +1,10 @@
+
+BEGIN work250 2026-12-28T16:36:06.008Z
+PASS per-site production, direct transfer, full targets, reload
+
+PASS work250 2026-12-28T16:36:09.575Z
+
+BEGIN crown209 2026-12-28T16:36:09.576Z
+PASS 20 rebuilt towns, rejected duplicate and corrupt state, 4 layouts, resident and diplomacy touch, saved treaty
+
+PASS crown209 2026-12-28T16:36:13.969Z

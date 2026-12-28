@@ -29,7 +29,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert(await ev('state.domain.known.includes(0)&&freeHands(state)===2&&checkSave(state)'));
   assert.deepEqual(await stock(),first.map(n=>n+1),'no passive crew grants');
   await tap('jobs16');await p.locator('.crew17 summary').tap();
-  assert.match(await p.locator('.crew17').innerText(),/Windmill · \+2 food/);
+  const windmill=p.locator('.crew17 .post229[aria-label="Windmill"]');
+  assert.equal(await windmill.count(),1);
+  assert.equal(await windmill.locator('strong').innerText(),'Windmill 1/1 · 4 min');
+  assert.equal(await windmill.locator('.line229 span').innerText(),'+2 food / expedition win');
   if(process.env.SHOTS17)await p.screenshot({animations:'disabled',path:path.join(process.env.SHOTS17,'research17.png')});
   await tap('close');await win();
   assert.deepEqual(await stock(),first.map((n,i)=>n+(i===0?3:2)));

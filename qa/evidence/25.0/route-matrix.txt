@@ -1,0 +1,5 @@
+320 41 []
+360 41 []
+568 41 []
+393 41 []
+PASS 164 real route fixtures across four viewports with no clipped or covered primary captions

@@ -55,6 +55,7 @@ function develop(s){
  if(s.v===1){
   s.v=2;s.domain={ink:0,ore:0,bars:0,known:[],secrets:[],log:[],workers:[0,0,0],solves:0};
  }
+ if(typeof migratePosts250==='function')migratePosts250(s);
  if(typeof heroInit==='function'&&!s.hero)heroInit(s);
  if(typeof councilInit13==='function')councilInit13(s);
  if(typeof bondsInit13==='function')bondsInit13(s);
@@ -88,15 +89,26 @@ function capacity161(s){return Math.min(workerLimit161(s),housing161(s))}
 function workforce(s){return Math.min(roster161(s),capacity161(s))}
 function crew161(s){return s.jobs16?.queue.reduce((n,j)=>n+j.hands,0)||0}
 const posts17=[['farm','food','Bakers',0],['mill','wood','Sawyers',80],['quarry','stone','Masons',20]];
-function postSlots17(s,i){return Math.min(3,Math.ceil(lvl(s,posts17[i][0])/2))}
+function capPost250(b){return Math.min(3,Math.ceil(b.l/2))}
+function postSlots17(s,i){
+ return s.town.reduce((n,b)=>n+(b?.t===posts17[i][0]?capPost250(b):0),0);
+}
+function postCount250(s,b){
+ if(s.local250)return b.employees240?.length||0;
+ const i=posts17.findIndex(p=>p[0]===b.t);
+ if(!s.posts17?.[i])return 0;
+ if(typeof roster239==='function')return roster239(s).filter((k,id)=>k==='p'+i&&place240(s,k,id)===b).length;
+ return s.town.find(o=>o.t===b.t)===b?s.posts17[i]:0;
+}
 function postYield17(s,i){
  const n=s.posts17?.[i]||0;
  return n+(n&&i===1&&s.houses174?.[1]===4?2:0)+(n&&s.domain.known.includes(posts17[i][3])?1:0);
 }
-function postWorker17(s,i,delta,now=Date.now()){
+function postWorker17(s,i,delta,now=Date.now(),site,id){
  if(s.journey||s.front16||!Number.isInteger(i)||!posts17[i]||![1,-1].includes(delta))return false;
  const n=s.posts17?.[i]||0;
  if(delta>0?(!freeHands(s)||n>=postSlots17(s,i)):!n)return false;
+ if(typeof staffSite250==='function')return staffSite250(s,i,delta,now,site,id);
  if(typeof retime239==='function')retime239(s,i,delta,now);
  s.posts17??=[0,0,0];s.posts17[i]+=delta;
  if(timed16(s))staffJobs16(s);
@@ -106,18 +118,22 @@ function postWorker17(s,i,delta,now=Date.now()){
 function staffTotal17(s){return s.posts17?.reduce((a,b)=>a+b,0)||0}
 function validPosts17(s){
  const p=s.posts17;
- return p===undefined||Array.isArray(p)&&p.length===3&&posts17.every((_,i)=>i in p)&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=postSlots17(s,i))
+ return p===undefined||Array.isArray(p)&&p.length===3&&posts17.every((_,i)=>i in p)&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=postSlots17(s,i)&&(s.local250||v<=3))
   &&(!staffTotal17(s)||commitments161(s)<=workforce(s));
 }
 function commitments161(s){return crew161(s)+staffTotal17(s)+s.domain.workers.reduce((a,b)=>a+b,0)}
 function validRoster161(s){
- if(!validPosts17(s))return false;
+ if(!validPosts17(s)||s.local250!==undefined&&s.local250!==true)return false;
  const names=s.hands239;
  if(names!==undefined&&(!Array.isArray(names)||names.length>110||!names.every(v=>v===null||typeof v==='string'&&/^(?:[pc][012]|j[1-9]\d{0,15})$/.test(v))))return false;
- const assigned=new Set();
+ const assigned=new Set(),counts=[0,0,0];
  for(const site of s.town)if(site?.employees240!==undefined){
   const ids=site.employees240;
   if(!Array.isArray(ids)||ids.length>110||!(site.t==='council'||posts17.some(row=>row[0]===site.t)))return false;
+  if(s.local250&&site.t!=='council'){
+   if(ids.length>capPost250(site))return false;
+   counts[posts17.findIndex(row=>row[0]===site.t)]+=ids.length;
+  }
   for(const id of ids){
    if(!Number.isInteger(id)||id<0||id>=110||assigned.has(id))return false;
    const key=names?.[id];
@@ -125,6 +141,7 @@ function validRoster161(s){
    assigned.add(id);
   }
  }
+ if(s.local250&&counts.some((n,i)=>n!==(s.posts17?.[i]||0)||n!==(names?.filter(k=>k==='p'+i).length||0)))return false;
  const base=s.settlers161??founders161(s);
  return Number.isSafeInteger(base)&&base>=2&&base<=149*36+12&&s.settlers161!==null&&
   commitments161(s)<=roster161(s);
@@ -141,6 +158,7 @@ function service161(s,i){
 }
 function removalBlocked161(s,b){
  const k=posts17.findIndex(p=>p[0]===b.t);
+ if(k>=0&&postCount250(s,b))return true;
  if(k>=0&&s.posts17?.[k]>postSlots17({town:s.town.filter(a=>a!==b)},k))return true;
  const loss=beds161(b.t,b.l);
  return loss>0&&housing161(s)-loss<Math.min(workforce(s),commitments161(s));

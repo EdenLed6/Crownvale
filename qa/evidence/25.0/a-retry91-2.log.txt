@@ -1,0 +1,100 @@
+
+BEGIN field250 2026-12-28T16:34:38.827Z
+PASS secondary quest route, split credit, location activity and wild challenge
+
+PASS field250 2026-12-28T16:34:45.571Z
+
+BEGIN kingdom91 2026-12-28T16:34:45.572Z
+PASS uncommitted merchant, receipt, stale cards, building preview and starter hero
+
+PASS kingdom91 2026-12-28T16:34:53.369Z
+
+BEGIN hall21 2026-12-28T16:34:53.370Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert((await ev('modal.innerText')).split(/\s+/).length<48)
+
+    at tests\hall21.cjs:22:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+FAIL hall21 2026-12-28T16:34:58.847Z
+
+BEGIN world91 2026-12-28T16:34:58.848Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-28T16:35:06.269Z
+
+BEGIN access43 2026-12-28T16:35:06.270Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2026-12-28T16:35:09.889Z
+
+BEGIN perf174 2026-12-28T16:35:09.890Z
+{"pan":{"tris":56252,"calls":60},"town":56520,"pairs":8,"idle":5747,"cached":true,"road":{"tris":18604,"calls":22},"ride":true,"combat":[390,844],"hall":3298,"err":0,"restored":[682,1477]}
+PASS rotating pan, stationary cache, horseback visibility, battle pixels and recovery
+
+PASS perf174 2026-12-28T16:35:13.246Z
+
+BEGIN menus25 2026-12-28T16:35:13.248Z
+320 83 station views visited
+640 83 station views visited
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '320 all intercepted meet209:20',
++   '320 all offscreen meet209:5',
++   '320 all intercepted meet209:5',
++   '320 all offscreen meet209:28',
++   '320 all intercepted meet209:28',
++   '320 all offscreen meet209:2',
++   '320 all intercepted meet209:2',
++   '320 all offscreen meet209:18',
++   '320 all intercepted meet209:18',
++   '640 all offscreen meet209:18',
++   '640 all intercepted meet209:18'
++ ]
+- []
+
+    at tests\menus25.cjs:100:38 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '320 all intercepted meet209:20',
+    '320 all offscreen meet209:5',
+    '320 all intercepted meet209:5',
+    '320 all offscreen meet209:28',
+    '320 all intercepted meet209:28',
+    '320 all offscreen meet209:2',
+    '320 all intercepted meet209:2',
+    '320 all offscreen meet209:18',
+    '320 all intercepted meet209:18',
+    '640 all offscreen meet209:18',
+    '640 all intercepted meet209:18'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+FAIL menus25 2026-12-28T16:35:22.736Z

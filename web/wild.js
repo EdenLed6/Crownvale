@@ -206,7 +206,8 @@ function validHunt(j){
  if(n&&(!enemy(n)||n.heroName!==huntName(j)||!Number.isFinite(n.hp)||n.hp<0||n.hp>n.max||!!n.done!==(n.hp===0)))return false;
  return !j.cleared||!!n?.done&&j.steelEarned===(h.rushed?5:3);
 }
-const sight=j=>{
+const sight=j=>baseSight250(j)+(j.skill250==='known'||j.skill250==='earned'?1.5:0);
+const baseSight250=j=>{
  if(j.expanse!=null)return fieldVision(j);
  if(frontierKeys.includes(j.wild))return frontierSight(j);
  if(j.hunt&&trailPrey(j)&&huntActive(j))return 7.5;
@@ -266,7 +267,9 @@ function startWild(s,key,hunt=false){
   if(hunt)j.hunt={kind:(run-1)%3,signs:0,rushed:false};
   returnRoute(j);
  }
- markSupplies(s,j,'land',nodes);s.journey=j;s.visits++;survey(j);return true;
+ markSupplies(s,j,'land',nodes);
+ if(typeof openSkill250==='function')openSkill250(s,j);
+ s.journey=j;s.visits++;survey(j);return true;
 }
 function validWild(j){
  if(j.expanse!=null)return typeof validExpanseSave==='function'&&validExpanseSave({journey:j});
@@ -324,6 +327,10 @@ function updateWild(j,dt){
  }
  if(j.rescued&&!j.cleared){
   const fisher=findNode(j,'survivor');fisher.walk=false;
+  if(j.skill250==='open'&&j.wild==='coast'&&j.nodes.some(n=>n.t==='lit'&&dist(fisher,n)<=2.8&&dist(j,n)<=3.5)){
+   j.skill250='warmed';
+   if(typeof toast==='function')toast('Fisher warmed · Reach the landing');
+  }
   if(dist(j,fisher)>1.15)moveTo(fisher,j.x-fisher.x,j.z-fisher.z,dt*3.8);
  }
  survey(j);
@@ -367,6 +374,7 @@ function finishWild(s){
   s.steel=(s.steel||0)+j.steelEarned;
   if(s.domain&&typeof recordDeed==='function')recordDeed(s,huntName(j)+' · +'+j.steelEarned+' starsteel');
  }
+ if(typeof earnSkill250==='function')earnSkill250(s,j);
  const meta=wildRegions[j.wild];j.cleared=true;restock(s,j);
  s.explorations??={};s.explorations[j.wild]=j.run+1;
  if(meta.route&&!j.run&&s.domain){
@@ -406,7 +414,7 @@ function wildUse(s,n){
    if(dist(findNode(j,'survivor'),n)>3.5)return 'Wait for the fisher to catch up';
    finishWild(s);return '';
   case 'obelisk':
-   if(!j.reading.includes(n.index)){j.reading.push(n.index);loot(s,cost(0,3),7)}
+   if(!j.reading.includes(n.index)){j.reading.push(n.index);if(j.skill250==='open'&&!j.found&&j.reading.length===4)j.skill250='read';loot(s,cost(0,3),7)}
    return sigils[n.index]+' bears the '+colorsOfSky[skyHue.indexOf(n.hue)]+' stone';
   case 'orrery':
    return j.found<3?'Recover all three chart shards':j.reading.length<4?'Read the markings on every pillar':'align';

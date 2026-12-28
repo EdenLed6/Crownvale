@@ -126,6 +126,7 @@ function frontAction16(op){
  if(!r){
   if(op==='continue'&&state.scars16&&modal.querySelector('.report16'))return state.council13?council13():enterFront16(0);
   if(/^(staff|dismiss)-/.test(op)&&typeof assignGuard240==='function')return assignGuard240(op);
+  if(op?.startsWith('wall-')&&typeof wallAction250==='function')return wallAction250(op);
   if(op==='replay'&&typeof replayGuard239==='function')return replayGuard239();
   if(op==='watch'&&typeof watchGuard229==='function')return watchGuard229();
   if(/^elite-\d+$/.test(op))return enterFront16(+op.slice(6),true);

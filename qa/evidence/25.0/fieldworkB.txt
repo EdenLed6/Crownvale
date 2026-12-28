@@ -1,0 +1,43 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Windmill · \+2 food/. Input:
+
+'Production · 3 assigned\n' +
+  '+2 \n' +
+  '+1 \n' +
+  '+1 / expedition win\n' +
+  'Windmill 1/1 · 4 min\n' +
+  'Recall\n' +
+  'Wren\n' +
+  'Full\n' +
+  '+2 food / expedition win\n' +
+  'Next slot · Lv 3\n' +
+  'Sawmill 1/1 · 4 min\n' +
+  'Recall\n' +
+  'Bram\n' +
+  'Full\n' +
+  '+1 timber / expedition win\n' +
+  'Next slot · Lv 3\n' +
+  'Quarry 1/1 · 4 min\n' +
+  'Recall\n' +
+  'Iris\n' +
+  'Full\n' +
+  '+1 stone / expedition win\n' +
+  'Next slot · Lv 3'
+
+    at tools\fieldwork17.cjs:32:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Production · 3 assigned\n' +
+    '+2 \n' +
+    '+1 \n' +
+    '+1 / expedition win\n' +
+    'Windmill 1/1 · 4 min\n' +
+    'Recall\n' +
+    'Wren\n' +
+    'Full\n' +
+    '+2 food / expedition win\n' +
+    'Next slot · Lv 3\n' +
+    '...',
+  expected: /Windmill · \+2 food/,
+  operator: 'match',
+  diff: 'simple'
+}

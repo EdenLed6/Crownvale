@@ -56,10 +56,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await ev("closePanel();state=fresh();state.sound=false;state.town[1].at=Date.now()-3200000;refresh();management(1)");
   assert.equal(await ev("document.querySelector('.bin229 progress').value"),3);
   await tap('work229:give-1');assert.equal(await ev('postYield17(state,0)'),1);
-  await ev("state.town.push({...state.town[1],x:10,z:9});management(5)");
-  assert.match(await p.locator('.post229').innerText(),/shared/i);
+  await ev("state.town.push({t:'farm',l:1,at:Date.now(),x:10,z:9});management(5)");
+  assert.match(await p.locator('.post229').innerText(),/Windmill 2 0\/1/i);
+  assert(await p.locator('[data-do="work229:take-5"]').isDisabled());
+  await tap('work229:give-5');
+  assert.deepEqual(await ev('[postYield17(state,0),workersAt240(state,1),workersAt240(state,5)]'),[2,[0],[1]]);
   assert(await p.locator('[data-do="work229:give-5"]').isDisabled());
-  await tap('work229:take-5');assert.equal(await ev('postYield17(state,0)'),0);
+  await tap('work229:take-5');assert.equal(await ev('postYield17(state,0)'),1);
+  await ev("gameBack();management(1)");
+  await tap('work229:take-1');assert.equal(await ev('postYield17(state,0)'),0);
   await ev("closePanel();state=fresh();initJobs16(state);state.sound=false;refresh();workPanel16()");
   await p.setViewportSize({width:360,height:760});
   assert.match(await p.locator('.crew17 summary').innerText(),/Assign workers/i);

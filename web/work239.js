@@ -38,9 +38,9 @@ function name239(id){
  const names=['Wren','Bram','Iris','Nell','Fenn','Otis','Asha','Eli','Pip','Sage','Hal','Mira','Rook','Isla','Fern','Joss','Dara','Orin','Ari','Runa','Ivo','Leo','Rin','Kit'];
  return names[id%names.length]+(id<names.length?'':' '+(1+Math.floor(id/names.length)));
 }
-function crewStep239(s,key,cap,ctrl,slotAction='',slotLabel=''){
+function crewStep239(s,key,cap,ctrl,slotAction='',slotLabel='',site=null){
  const list=roster239(s),active=[],idle=list.indexOf(null);
- list.forEach((v,i)=>{if(v===key)active.push(i)});
+ list.forEach((v,i)=>{if(v===key&&(!site||place240(s,key,i)===site))active.push(i)});
  const n=active.length,first=key[0]==='j'?1:0;
  const slots=Array.from({length:cap},(_,i)=>{
   const id=active[i],on=i<n;
@@ -111,7 +111,7 @@ if(typeof document!=='undefined'&&document.addEventListener){
   if(!hit||control.disabled)return;
   if(!add){
    const id=+source.dataset.person239,key=row.dataset.key239;
-   release239={id,key,owner:state,previous:row.querySelectorAll('[data-person239]').length};
+   release239={id,key,owner:state,previous:roster239(state).filter(k=>k===key).length};
   }
   try{control.click()}finally{release239=null}
  };
@@ -127,5 +127,5 @@ function rosterView239(s){
   groups.get(group).ids.push(id);
  }
  const entries=Array.from(groups.values(),({key,ids})=>rosterRow240(s,key,ids)).join('');
- return '<details class="roster239"><summary>Who works where</summary>'+entries+'</details>';
+ return '<details class="roster239"><summary>Assign or move workers</summary>'+entries+'</details>';
 }

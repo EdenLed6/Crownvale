@@ -1,0 +1,13 @@
+360 x 740, academy and council fixtures for station views. Visible English tokens, scroll height in CSS pixels, enabled button count. Before -> after
+quest [ 54, 747, 6 ] [ 23, 561, 5 ]
+realm [ 50, 914, 15 ] [ 28, 641, 15 ]
+inspect:0 [ 42, 785, 10 ] [ 41, 894, 12 ]
+learn [ 63, 966, 30 ] [ 46, 707, 23 ]
+work [ 119, 1201, 11 ] [ 50, 750, 9 ]
+bag [ 54, 899, 9 ] [ 30, 653, 10 ]
+hero [ 67, 906, 19 ] [ 30, 653, 10 ]
+brief:0 [ 78, 606, 4 ] [ 45, 513, 3 ]
+help [ 196, 1093, 3 ] [ 18, 404, 4 ]
+build [ 182, 2934, 47 ] [ 216, 740, 46 ]
+travel [ 49, 860, 8 ] [ 34, 740, 23 ]
+PASS pinned late-game layouts at four sizes and 44px tracked controls

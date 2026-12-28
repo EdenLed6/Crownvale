@@ -1,5 +1,5 @@
 'use strict';
-// Only the workplace is new. Shared profession counts still control payouts.
+// Keep identity attached to a workplace, including when the site moves.
 function place240(s,key,id){
  if(!key)return null;
  const n=+key.slice(1);
@@ -77,27 +77,32 @@ function rosterRow240(s,key,ids){
 function choices240(s,id){
  const key=roster239(s)[id],role=key&&key[0],n=key&&+key.slice(1);
  if(key===undefined)return '';
- const job=j=>j.hands?j.hands===4?'Full':'+1 · '+eta229(j,1):'Queued';
+ const current=place240(s,key,id);
+ let release='';
  const button=(k,i,title,status='',disabled=false)=>'<button type="button" data-slot240="'+k+'" data-at240="'+i+'" data-send240="'+id+'"'+(disabled?' disabled':'')+'>'+title+(status?'<small>'+status+'</small>':'')+'</button>';
- const actions=[];
+ const actions=[],blocked=[];
  if(key){
-  const b=place240(s,key,id),active=role==='j'&&s.jobs16.queue.find(j=>j.id===n)?.hands===1;
-  actions.push(button(key,s.town.indexOf(b),'Recall '+name239(id),active?'Last worker':role==='j'?'Project':b?stationName240(s,b):'Unavailable',active||!b));
- }else{
-  s.town.forEach((b,i)=>{
-   const p=posts17.findIndex(row=>row[0]===b.t);
-   if(p>=0){
-    const full=(s.posts17?.[p]||0)>=postSlots17(s,p);
-    actions.push(button('p'+p,i,stationName240(s,b),full?'Full':(batch239(s,b.t)/60000-1)+' min batches',full));
-   }
-   if(b.t==='council')for(const [k,title] of ['Foresters','Scribes','Guards'].entries()){
-    const full=s.domain.workers[k]>=30;
-    actions.push(button('c'+k,i,title,full?'Full':stationName240(s,b),full));
-   }
-  });
-  for(const j of s.jobs16?.queue||[])actions.push(button('j'+j.id,-1,titleJob16(j),job(j),!j.hands||j.hands>=4));
+  const active=role==='j'&&s.jobs16.queue.find(j=>j.id===n)?.hands===1;
+  const recall=button(key,s.town.indexOf(current),'Recall '+name239(id),active?'Last worker':role==='j'?'Project':current?stationName240(s,current):'Unavailable',active||!current);
+  release='<div class="recall240">'+recall+'</div>';
+  if(active||!current||commitments161(s)>workforce(s))return '<div class="targets240">'+release+'</div>';
  }
- return '<div class="targets240'+(key?' recall240':'')+'">'+(!key?'<b>Send '+name239(id)+'</b>':'')+(actions.join('')||'No workplaces')+'</div>';
+ s.town.forEach((b,i)=>{
+  const p=posts17.findIndex(row=>row[0]===b.t);
+  if(p>=0&&!(current===b&&role==='p')){
+   const full=postCount250(s,b)>=capPost250(b);
+   (full?blocked:actions).push(button('p'+p,i,stationName240(s,b),full?'Full':(batch239(s,b)/60000-1)+' min batches',full));
+  }
+  if(b.t==='council')for(const [k,title] of ['Foresters','Scribes','Guards'].entries()){
+   if(key==='c'+k)continue;
+   const full=s.domain.workers[k]>=30;
+   (full?blocked:actions).push(button('c'+k,i,title,full?'Full':stationName240(s,b),full));
+  }
+ });
+ for(const j of s.jobs16?.queue||[])if(key!=='j'+j.id)(!j.hands||j.hands===4?blocked:actions).push(button('j'+j.id,-1,titleJob16(j),!j.hands?'Queued':j.hands===4?'Full':'+1 · '+eta229(j,1),!j.hands||j.hands>=4));
+ const heading=(key?'Move ':'Send ')+name239(id);
+ const targets=actions.join('')+release+blocked.join('');
+ return '<div class="targets240" data-from250="'+(key||'')+'">'+(actions.length?'<b>'+heading+'</b>':'')+(targets||'No workplaces')+'</div>';
 }
 function chooseDuty240(s,id,key,index,recall){
  const team=beforeWork240(s);
@@ -107,9 +112,9 @@ function chooseDuty240(s,id,key,index,recall){
  if(kind==='j'?!project:site?.t!==(kind==='p'?posts17[n][0]:'council'))return;
  if(recall)release239={owner:s,id,key,previous:team.filter(k=>k===key).length};
  try{
-  const ok=kind==='p'?postWorker17(s,n,delta):kind==='c'?assignHands(s,n,delta):adjustJob16(s,n,delta,s.jobs16.at);
+  const ok=kind==='p'?postWorker17(s,n,delta,Date.now(),site,id):kind==='c'?assignHands(s,n,delta):adjustJob16(s,n,delta,s.jobs16.at);
   if(!ok)return;
-  if(!recall)namePost240(s,key,site,id,team);
+  if(!recall&&kind!=='p')namePost240(s,key,site,id,team);
   return {team,delta,project};
  }finally{release239=null}
 }
@@ -131,7 +136,8 @@ function dutyClick240(e){
  }
  const row=pick||b,id=+b.dataset.send240,key=row.dataset.slot240,index=+row.dataset.at240;
  const site=modal.querySelector('.sitePanel[data-mode="upgrade"]'),scroll=modal.firstChild.scrollTop;
- const done=settleJobs16(state),result=chooseDuty240(state,id,key,index,!!b.closest('.recall240'));
+ const from=b.closest('.targets240')?.dataset.from250,recall=!!b.closest('.recall240');
+ const done=settleJobs16(state),result=from&&!recall?transfer250(state,id,from,key,index):chooseDuty240(state,id,key,index,recall);
  if(!done&&!result)return;
  save();if(done||!walkCity)rebuild();screen();
  if(site)management(+site.dataset.site);
@@ -139,7 +145,12 @@ function dutyClick240(e){
  modal.firstChild.scrollTop=scroll;
  if(!result)return;
  soundCue('gear');
- if(result.project)projectTrip239(result.project,result.delta,result.team);
+ if(result.moved!==undefined){
+  const target=place240(state,key,id);
+  if(target)workerTrip229(state.town.indexOf(target),1,id,target,result.origin);
+  const label=result.project?titleJob16(result.project):key[0]==='c'?['Foresters','Scribes','Guards'][+key[1]]:stationName240(state,target);
+  toast(name239(id)+' · '+label);
+ }else if(result.project)projectTrip239(result.project,result.delta,result.team);
  else staffTrip239(index,result.delta,key,result.team);
 }
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',dutyClick240);

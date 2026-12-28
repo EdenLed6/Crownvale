@@ -1,5 +1,5 @@
 'use strict';
-// The post belongs to the profession. Duplicate buildings share it and keep separate bins.
+// Crew slots and batch times belong to this workplace. Research bonuses apply once per trade.
 function workerFace229(n,on){
  const skin=['#efbb86','#b9765c','#e49a66','#a86245'][n%4],cloth=['#4bbba8','#d68b58','#487fab','#b3679a'][n%4];
  const path='M2 29Q2 21 9 20Q5 17 6 12L4 11L7 8Q9 1 15 2Q22 2 23 8L26 11L24 12Q24 17 20 20Q28 21 28 29Z';
@@ -16,18 +16,20 @@ function extra229(s,i,n){
  const posts17=s.posts17?.slice()||[0,0,0];posts17[i]=n;
  return postYield17({...s,posts17},i);
 }
-function postControls229(s,i,site){
- const [t,k,name]=posts17[i],cap=postSlots17(s,i),n=s.posts17?.[i]||0,idle=freeHands(s),v=postYield17(s,i);
- const local=Number.isInteger(site),full=n>=cap,shared=sumCount(s,t)>1;
- const ctrl=(add,label,person)=>btn(local?'work229:'+(add?'give':'take')+'-'+site:'jobs16:'+(add?'crewAdd':'crewSub')+'-'+i,label,add?'add229':'sub229',(add?'Assign ':'Release ')+name+(person?' · '+person:''),add?(!idle||full):!n);
- const output='+'+v+' '+supplyNames[k]+' / expedition win';
- const status=full?(cap===3?'Full':'Next slot · Lv '+(cap*2+1)):!idle?'Free a worker in Work':name239(roster239(s).indexOf(null))+' · '+(4-n)+' min batches';
- const duty=shared&&local&&n?'<small class="duty240">'+roster239(s).map((key,id)=>key==='p'+i?name239(id)+' · '+stationName240(s,place240(s,key,id)):'').filter(Boolean).join(' / ')+'</small>':'';
- const assign=crewStep239(s,'p'+i,cap,ctrl,local?'work229:slot-'+site:'','Fill one '+name+' slot');
- return '<section class="post229" aria-label="'+name+'">'+
-  '<div class="title229">'+glyph(k)+'<strong>'+name+' '+n+'/'+cap+(local?'':' · '+rate239(s,t))+(shared?' · Shared':'')+'</strong>'+(local&&!full?shiftChoice240(s,'p'+i,site):'<small>'+idle+' idle</small>')+'</div>'+
-  assign+duty+
-  '<div class="line229"><span aria-live="polite">'+(local?(n?output:'+'+extra229(s,i,1)+' '+supplyNames[k]+' / win with crew'):structures[t][0]+' · '+output)+'</span><small>'+status+'</small></div></section>';
+function postControls229(s,i,site,board=false){
+ const [t,k,name]=posts17[i],b=s.town[site],cap=capPost250(b),n=postCount250(s,b),idle=freeHands(s);
+ const local=!board,full=n>=cap,multiple=sumCount(s,t)>1;
+ const suffix=i+(multiple?'-'+site:'');
+ const ctrl=(add,label,person)=>btn(local?'work229:'+(add?'give':'take')+'-'+site:'jobs16:'+(add?'crewAdd':'crewSub')+'-'+suffix,label,add?'add229':'sub229',(add?'Assign ':'Release ')+name+(person?' · '+person:''),add?(!idle||full):!n);
+ const bonus=multiple?(n||1):n?postYield17(s,i):extra229(s,i,1);
+ const output='+'+bonus+' '+supplyNames[k]+(n?' / expedition win':' / win with crew');
+ const status=full?(cap===3?'Full':'Next slot · Lv '+(cap*2+1)):!idle?'Work · Assign or move workers':name239(roster239(s).indexOf(null))+' · '+(4-n)+' min batches';
+ const assign=crewStep239(s,'p'+i,cap,ctrl,local?'work229:slot-'+site:'','Fill one '+name+' slot',b);
+ const heading=multiple||board?stationName240(s,b):name;
+ return '<section class="post229" aria-label="'+heading+'">'+
+  '<div class="title229">'+glyph(k)+'<strong>'+heading+' '+n+'/'+cap+(local?'':' · '+rate239(s,b))+'</strong>'+(local?full?'<small>'+idle+' idle</small>':shiftChoice240(s,'p'+i,site):'')+'</div>'+
+  assign+
+  '<div class="line229"><span aria-live="polite">'+output+'</span><small>'+status+'</small></div></section>';
 }
 function production229(s,i){
  const b=s.town[i],p=posts17.findIndex(row=>row[0]===b.t);
@@ -102,11 +104,10 @@ function workAction229(arg){
  if(service&&button.closest('.labor229[open]'))changed=assignHands(s,n,delta);
  if(box&&button.closest('.sitePanel')===box){
   const b=s.town[site];
-  if(post&&n===site&&b)changed=postWorker17(s,posts17.findIndex(row=>row[0]===b.t),delta);
+  if(post&&n===site&&b)changed=postWorker17(s,posts17.findIndex(row=>row[0]===b.t),delta,Date.now(),b);
   if((cmd==='faster'||cmd==='slower')&&jobsHere16(s,b)?.id===n)changed=adjustJob16(s,n,delta,s.jobs16.at);
  }
  if(!changed&&!done)return;
- if(changed&&post&&delta>0)namePost240(s,'p'+posts17.findIndex(row=>row[0]===s.town[site].t),s.town[site],-1,old);
  save();
  if(done||post&&!walkCity)rebuild();
  screen();

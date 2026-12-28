@@ -1,0 +1,11 @@
+.skill250{display:flex;align-items:center;gap:9px;text-align:left;margin:6px 0;border:1px solid #658778;background:#183636;padding:8px 10px;border-radius:10px;color:#ffebbe;font:800 14px/1.15 Nunito}
+#modal .skill250 svg{flex:none;width:27px;height:27px}
+#modal .skill250 small{display:block;margin-top:3px;color:#a9e5cd;font:700 12px/1.25 Nunito;text-transform:none}
+#modal .worldSheet .selected250{outline:2px solid #ffdf88;outline-offset:-3px}
+#modal .worldSheet .selected250:focus-visible{outline:3px solid white}
+#modal .cvPin .mark175[data-emblem239] svg,.book175 [data-id175] b .symbol250{height:18px;width:18px;vertical-align:middle}
+#modal .book175 .symbol250>svg{height:20px;width:20px}
+#modal .journalPage .skills250 summary{min-height:44px;line-height:44px}
+#modal .book175 .questRows175>:is(div,button){border:1px solid #c5ab7455}
+#modal .book175 .questRows175 [data-rank175=primary] strong,#modal .book175 .questRows175 [data-rank175=ready] strong{color:var(--accent)}
+#modal .cvTerrain .trail239[data-side250] path+path{stroke:#b4ecff}

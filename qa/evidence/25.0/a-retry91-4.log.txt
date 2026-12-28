@@ -1,0 +1,51 @@
+
+BEGIN work240 2026-12-28T16:34:38.833Z
+PASS worker portrait selection, quick send, dual sites, walk, reload, named recall, jobs, Council, capacity, legacy, malformed placements and four touch layouts
+
+PASS work240 2026-12-28T16:34:45.940Z
+
+BEGIN crown209 2026-12-28T16:34:45.942Z
+PASS 20 rebuilt towns, rejected duplicate and corrupt state, 4 layouts, resident and diplomacy touch, saved treaty
+
+PASS crown209 2026-12-28T16:34:52.355Z
+
+BEGIN hall14 2026-12-28T16:34:52.356Z
+PASS 5 screen sizes, Kingdom Back, filters, districts, Hartwalk partial return
+
+PASS hall14 2026-12-28T16:34:57.364Z
+
+BEGIN kingdom9 2026-12-28T16:34:57.364Z
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(await ev('modal.innerText.split(/\\s+/).length<48'))
+
+    at tests\kingdom9.cjs:20:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+FAIL kingdom9 2026-12-28T16:35:00.067Z
+
+BEGIN roundtrip10 2026-12-28T16:35:00.068Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-28T16:35:04.246Z
+
+BEGIN work11-ui 2026-12-28T16:35:04.247Z
+PASS 4 sizes, exact favorite tier, project materials, research, physical shortcuts, reload and Orrek
+
+PASS work11-ui 2026-12-28T16:35:12.544Z
+
+BEGIN regalia13 2026-12-28T16:35:12.545Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2026-12-28T16:35:16.568Z
+
+BEGIN guild219 2026-12-28T16:35:16.569Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2026-12-28T16:35:21.984Z

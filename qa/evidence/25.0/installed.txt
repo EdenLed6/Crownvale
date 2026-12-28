@@ -1,0 +1,21 @@
+Final Android installed digest 10bae7748e1e4c3605678da3d95730991929b5709083ddaf7b593b7e9ca096c3
+Host CPU before isolated launch 15%
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 479
+WaitTime: 481
+Complete
+Host CPU before isolated launch 18%
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 477
+WaitTime: 479
+Complete
+Matching crash buffer lines 0
+ANR count 1
+12-28 18:42:32.671   685  3035 I am_anr  : [0,2894,games.crownvale.realm,814235204,Input dispatching timed out (31d082f games.crownvale.realm/games.crownvale.realm.RealmActivity is not respondi
+12-28 18:42:33.873 E/ActivityManager(  685): Reason: Input dispatching timed out (31d082f games.crownvale.realm/games.crownvale.realm.RealmActivity is not responding. Waited 5002ms for Mot

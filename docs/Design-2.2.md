@@ -1,5 +1,12 @@
 # Crownvale | Design memory and critique
 
+## One action and its consequence, 25.0
+
+- A named worker affects exactly the workplace shown. A transfer is one transaction. Preserve stock, elapsed fractional production and a project's last worker.
+- A guard's position should explain the defended section and actual reach. A resident portrait needs a name. A locked upgrade should show the first missing requirement before the player scrolls past costs.
+- Use short labels on the first screen. Offer search when an actual list grows long. Test navigation back to the same shortlist. Check touch access on a populated city in portrait and landscape.
+- Selecting a side quest can clarify a shared destination without changing the campaign. A replay challenge should change the player's behavior. Keep optional discoveries separate from the critical path.
+
 ## Follow a person or a place, 24.0
 
 - Let either starting point work. A worker can pick a post and a building can pick a worker. Keep quick assignment available. Keep the tapped project in place through crew changes and confirmation.

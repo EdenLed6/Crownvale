@@ -197,6 +197,10 @@ function recall161(s){
  if(!n)return;
  if(s.posts17)for(let i=2;i>=0&&n;i--){
   const count=Math.min(n,s.posts17[i]);
+  if(count&&typeof staffSite250==='function'){
+   for(let left=count;left;left--)if(staffSite250(s,i,-1,Date.now()))n--;
+   continue;
+  }
   if(count&&typeof retime239==='function')retime239(s,i,-count,Date.now());
   s.posts17[i]-=count;n-=count;
  }
@@ -219,7 +223,7 @@ function census161(s,action){
   (recall?action('recall','Recall '+recall+(staffTotal17(s)?' from production':' from Council')):'')+'</section>';
 }
 function crewPanel17(s,open){
- const rows=posts17.map((_,i)=>postSlots17(s,i)?postControls229(s,i):'').join('');
+ const rows=posts17.map(([t],i)=>s.town.map((b,site)=>b.t===t?postControls229(s,i,site,true):'').join('')).join('');
  const assigned=staffTotal17(s),owners=posts17.filter((_,i)=>postSlots17(s,i));
  const reward=posts17.map(([t,k],i)=>postYield17(s,i)?glyph(k)+'+'+postYield17(s,i):'').join(' ');
  const sites=posts17.map(([t],i)=>postSlots17(s,i)?modelTile(t):'').join('');
@@ -258,7 +262,7 @@ function jobsAction16(cmd=''){
  if(state.journey||townEditor)return;
  const s=state;
  const done=settleJobs16(s),w=s.jobs16;
- const [op,n]=cmd.split('-'),id=Number(n);
+ const [op,n,where]=cmd.split('-'),id=Number(n);
  if(op==='timed'){initJobs16(s);s.jobs16.classic=false}
  if(op==='hire')hire161(s);
  if(op==='agree'&&modal.querySelector('.supply174 [data-do="jobs16:agree-'+id+'"]')&&chooseHouse174(s,id)){soundCue('gear');toast('Legacy recorded')}
@@ -267,8 +271,8 @@ function jobsAction16(cmd=''){
  }
  if(op==='recall')recall161(s);
  const delta=op==='crewAdd'?1:op==='crewSub'?-1:0;
- const old=beforeWork240(s),assigned=delta&&postWorker17(s,id,delta);
- if(assigned&&delta>0)namePost240(s,'p'+id,s.town[stationIndex(posts17[id][0])],-1,old);
+ const site=delta&&posts17[id]?(where===undefined?stationIndex(posts17[id][0]):Number(where)):-1;
+ const old=beforeWork240(s),assigned=delta&&s.town[site]&&postWorker17(s,id,delta,Date.now(),s.town[site]);
  let project;
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
@@ -280,7 +284,7 @@ function jobsAction16(cmd=''){
  }
  if(done||cmd){save();if(done||op==='refund'||(!walkCity&&['crewAdd','crewSub','recall'].includes(op)))rebuild();screen()}
  workPanel16(cmd);
- if(assigned)staffTrip239(stationIndex(posts17[id][0]),delta,'p'+id,old);
+ if(assigned)staffTrip239(site,delta,'p'+id,old);
  if(project)projectTrip239(project,op==='add'?1:-1,old);
 }
 let nextPoll16=0;

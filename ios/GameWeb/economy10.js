@@ -134,7 +134,12 @@ function stockOverview10(){
   const k=entry.dataset.good;
   const rate=state.town.reduce((n,b)=>n+(yields[b.t]===k?b.l:0),0);
   const sites=state.town.filter(b=>yields[b.t]===k);
-  const hint=rate?'Ready '+sites.reduce((n,b)=>n+ready(b),0)+'/'+sites.reduce((n,b)=>n+(typeof cap16==='function'?cap16(state,b):3*b.l),0)+' · '+sites.length+' '+(sites.length===1?'site':'sites')+' · +'+rate+' / '+rate239(state,sites[0].t):({steel:'Realm clear · +1 to +4',ore:'Frontier clear · +1 per risk level',bars:'3 ore + 5 timber + 4 stone',ink:'Realm clear · +1'})[k];
+  const rates=new Map();
+  for(const b of sites){
+   const period=rate239(state,b);
+   rates.set(period,(rates.get(period)||0)+b.l);
+  }
+  const hint=rate?'Ready '+sites.reduce((n,b)=>n+ready(b),0)+'/'+sites.reduce((n,b)=>n+(typeof cap16==='function'?cap16(state,b):3*b.l),0)+' · '+sites.length+' '+(sites.length===1?'site':'sites')+' · '+[...rates].map(([period,n])=>'+'+n+' / '+period).join(' · '):({steel:'Realm clear · +1 to +4',ore:'Frontier clear · +1 per risk level',bars:'3 ore + 5 timber + 4 stone',ink:'Realm clear · +1'})[k];
   if(hint)entry.querySelector('span').insertAdjacentHTML('beforeend','<small class="rate10">'+hint+'</small>');
  }
 }

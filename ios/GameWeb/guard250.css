@@ -1,0 +1,24 @@
+.station .wallDoor250,.wall250 button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #c49a60;border-radius:10px;color:#ffeac2;background:#183b43;min-height:46px;font:800 15px/1.15 Nunito}
+.station .wallDoor250{width:100%;padding:6px 10px;justify-content:flex-start}
+.station .wallDoor250 strong{margin-left:auto;color:#97ebcc;font-size:13px}
+.station .wallDoor250 i,.wall250 .reach250 i{width:24px;height:24px}
+.wall250 .plan250{display:grid;background:#19363a;border:1px solid #a88d5d;border-radius:12px;overflow:hidden}
+.wall250 .plan250 svg{margin:auto;display:block;width:100%;max-height:220px;touch-action:manipulation;cursor:pointer}
+.wall250 text{fill:#fff3c8;font:900 11px Nunito;text-anchor:middle}
+.wall250 .duty250{display:grid;gap:10px;padding-top:10px}
+.wall250 .pick250,.wall250 .reach250,.wall250 .posts250{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wall250 .pick250 strong{font:800 17px/1.15 Nunito;color:#ffe6ac;text-align:center}
+.wall250 .step250{width:46px;padding:0}
+.wall250 .step250 svg{width:22px;height:22px}
+.wall250 .reach250{justify-content:center;font:800 14px/1.2 Nunito;color:#fff6da}
+.wall250 .shift250{flex:1;flex-direction:column;gap:2px;padding:8px 5px;background:#195448}
+.wall250 .shift250 small{font:700 13px/1.2 Nunito;color:#a4eed6}
+.wall250 button:focus-visible,.station .wallDoor250:focus-visible{outline:2px solid #ffda86;outline-offset:2px}
+@media (orientation:landscape) and (max-height:500px) and (min-width:500px){
+ .card:has(.wall250){width:min(96vw,700px);max-width:none}
+ .wall250{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+ .wall250 .duty250{padding-top:0}
+}
+.range229 ellipse.postRange250{fill:#ffce6526;stroke:#f5ce72;stroke-dasharray:3 3}
+.wall250 .step250:disabled{visibility:hidden}
+.wall250 .plan250 svg :is(path,circle,text,g){pointer-events:none}

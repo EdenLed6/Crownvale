@@ -46,7 +46,7 @@ function source239(b){
  panel.setAttribute('role','dialog');panel.setAttribute('aria-label',name);
  const delivery=t&&site&&yields[t]?ready(site):0;
  const source=materialSource11(k)||ledger4[k]?.[1]||materialName10(k)||'';
- const output=t&&site&&yields[t]?(delivery?delivery+' ready':'+'+site.l+' / '+workText16(batch239(state,t))):'';
+ const output=t&&site&&yields[t]?(delivery?delivery+' ready':'+'+site.l+' / '+workText16(batch239(state,site))):'';
  const station=t?'<div>'+modelTile(t,site||{})+'<span>'+structures[t][0]+'<small>'+(output||(site?'Craft':booked16(state,t)?'Under construction':'Build · '+Object.keys(groups229).find(c=>groups229[c].split(' ').includes(t))))+'</small></span></div>':'';
  panel.innerHTML='<header>'+ledgerIcon(k==='embers'?'fire':k)+'<div><strong>'+name+'</strong><small>'+short(have)+' / '+need+(missing?' · Need '+missing:' · In stock')+'</small></div><button class="round" aria-label="Close source" type="button">×</button></header>'+
  '<div class="planCost229">'+station+(source?'<div>'+glyph('map')+'<span>'+source+'</span></div>':'')+'</div>';

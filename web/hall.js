@@ -17,11 +17,11 @@ function materials(c,interactive=false){
   return '<div class="'+(ok?'enough':'short')+'" aria-label="'+have+' of '+n+' '+word+'">'+glyph(k)+'<small>'+word+'</small><b>'+short(have)+' / '+n+'</b></div>';
  }).join('')+'</div>';
 }
-function buildingStats(t,l){
+function buildingStats(t,l,site=t){
  const e=expansions[t],line=(pic,name,n)=>[pic,name,n];
  if(t==='manor')return [line('helm','Beds',beds161(t,l))];
  if(e)return [line(e[4],bonusName[e[4]]+(['health','power','hands'].includes(e[4])?'':' / saga'),l*e[5]),...(t==='mine'?[line('ore','Ore / saga',l)]:[])];
- if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / '+rate239(state,t),l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
+ if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / '+rate239(state,site),l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
  return ({
   keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Worker cap',keepCaps161[l])],
   tower:[line('sword','Hero attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
@@ -32,7 +32,7 @@ function buildingStats(t,l){
 }
 function outputClock(i){
  const b=state.town[i],qty=ready(b);
- const cycle=batch239(state,b.t),wait=Math.ceil((cycle-Math.max(0,Date.now()-b.at)%cycle)/1000);
+ const cycle=batch239(state,b),wait=Math.ceil((cycle-Math.max(0,Date.now()-b.at)%cycle)/1000);
  if(state.jobs16&&!state.jobs16.classic&&qty)return icon(yields[b.t])+'Collect '+qty+(qty===cap16(state,b)?' · Full':' · Next '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
  return icon(yields[b.t])+(qty?'Collect '+qty:'Next · '+Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0'));
 }
@@ -68,20 +68,21 @@ function management(i,paid=false){
  const rail='<div class="lvRail">'+Array.from({length:12},(_,n)=>'<i class="'+(n<l?'lit':'')+'"></i>').join('')+'</div>';
  const shared=['forge','garden','granary'].includes(t)&&sumCount(state,t)>1;
  const best=shared?lvl(state,t):l;
- const now=buildingStats(t,best),after=max?now:buildingStats(t,Math.max(best,l+1));
+ const now=buildingStats(t,best,b),after=max?now:buildingStats(t,Math.max(best,l+1),b);
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
  const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / '+rate239(state,t)+'<small class="auto229">Level '+l+'</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / '+rate239(state,b)+'<small class="auto229">Level '+l+'</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
   (upgrading?upgradeCrew229(state,upgrading):'')+
   production229(state,i)+
   (typeof stationGuard229==='function'?stationGuard229(state,t,i):'')+
+  (!upgrading?help:'')+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
   (shared?'<small>Best level counts · '+best+'</small>':'')+stats+
- (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c,true)+help+upgradeOffer229(state,b,i,req):'')+
+ (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c,true)+upgradeOffer229(state,b,i,req):'')+
  roleGain(b)+site174(state,t)+
  (typeof townPower179==='function'?townPower179(state,t):'')+
  '</div>');
@@ -106,14 +107,14 @@ function upgrades(filter='all'){
   const gap=rank==='cost'&&Object.entries({...price(t,l),bars:refineNeeded(b)}).find(([k,n])=>stockCount(k)<n);
   const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
   const roleName=b.school?buildingRoles[b.school][1]:role?'Free role':'';
-  return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every '+rate239(state,t):'')+', '+desc+(role?', '+roleName:''))};
+  return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every '+rate239(state,b):'')+', '+desc+(role?', '+roleName:''))};
  });
- const legend=[['all','crown','All'],['ready','rise','Ready'],['cost','bag','Missing goods'],['locked','lock','Locked']];
+ const legend=[['all','crown','All'],['ready','rise','Ready'],['cost','bag','Missing'],['locked','lock','Locked']];
  const cards=sites.filter(v=>filter==='all'||v.rank===filter);
  const readyCount=sites.filter(v=>v.rank==='ready').length;
  const summary=readyCount?readyCount+' upgrades available':sites[0].rank==='locked'?lockReason(state,'keep',state.town[0].l):'No upgrades ready';
  panel('Upgrades','crown','<div class="buildingList9">'+pinnedGoal()+
- '<div class="hallFilter">'+legend.map(([id,k,n])=>btn('viewSites:'+id,n+(id==='ready'?' '+readyCount:''),id===filter?'active':'',id==='ready'?summary:n)).join('')+'</div>'+
+ '<div class="hallFilter">'+legend.map(([id,k,n])=>btn('viewSites:'+id,n+(id==='ready'&&readyCount?' '+readyCount:''),id===filter?'active':'',id==='ready'?summary:n)).join('')+'</div>'+
  (cards.length?'<div class="sites">'+cards.map(v=>v.html).join('')+'</div>':'<div class="review15"><b>'+(!readyCount?summary:'No matches')+'</b>'+(filter==='ready'?'<div class="sites">'+(sites.find(v=>v.rank==='cost')||sites[0]).html+'</div>':'')+btn('viewSites:all','All buildings','cta')+'</div>')+'</div>',false);
  if(typeof mountWards7==='function')mountWards7(modal);
  if(typeof mountPaths8==='function')mountPaths8(modal);

@@ -1,0 +1,14 @@
+# Crownvale 25.0 | Local crews and direct transfers
+
+## Try it
+
+- Open Work > Assign or move workers. Pick a [working resident](evidence/25.0/trade25-move.png) and tap an available destination. No idle reserve is needed to move someone. [Available destinations](evidence/25.0/trade25-choices320.png) precede Recall and blocked workplaces. The [wider view](evidence/25.0/trade25-choices412.png) keeps the same controls. A project must keep its last worker.
+- In [Production](evidence/25.0/trade25-local.png), Windmill 1 and Windmill 2 have individual names, controls, crews, storage and clocks. A batch takes five minutes empty, four with one worker, three with two and two with three. Level 3 and level 5 unlock the second and third slots respectively. The keep and beds still cap total residents.
+- Move a worker near the matching processor. A [staffed pair](../web/industry174.js#L21-L28) under seven tiles apart reduces processing cost from eight to four supply units. A distant worker cannot activate another building's discount. The [expedition payout](../web/realm.js#L103-L106) counts each worker and applies research and house bonuses once per profession. The Production summary shows that combined total. Empty buildings retain their base production.
+
+## Integrity and tests
+
+- [Transfers](../web/work250.js#L54-L83) validate the worker, origin, remaining crew and destination before altering either assignment. [Clock conversion](../web/work250.js#L4-L29) preserves earned batches and progress when staff change. Loading an older save distributes workers who exceeded a small site's local capacity among the remaining matching buildings. Each clock converts once. [Save checks](../web/realm.js#L120-L149) reject duplicate, over-capacity and missing production assignments.
+- `node tests/work250.cjs` initially failed with one slot instead of two. Another case caught the unstaffed neighbor discount, four instead of eight units. The final check covers touch assignments, direct transfers, no idle workers, blocked targets, reserved builders, Council, local controls, malformed assignments, actual legacy import, reload, adjacency and four screen sizes.
+- Updated historical expectations in `tests/work229.cjs`, `tests/work239.cjs` and `tests/work240.cjs`. They previously required a worker at one Windmill to fill the second and speed its clock. They now check two local caps, both sides of a batch boundary and release at the correct building.
+- Ran `node tests/<name>.cjs` for work229, work239, work240, provisions17, workforce161, jobs16, town229, city240, industry174, life179, city15, city15-ui, city151, economy10, hall14 and work11-ui. Ran `node tools/fieldwork17.cjs` for expedition payouts, research and save import. Screenshots use prepared browser saves. Measure discovery and transfer success with uncoached players on phones.

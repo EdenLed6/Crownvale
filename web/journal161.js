@@ -44,6 +44,9 @@ function history161(s){
  const mark=(pic,title,sub)=>'<div class="receipt161">'+icon(pic)+'<span><b>'+escapeVale(title)+'</b><small>'+escapeVale(sub)+'</small></span>✓</div>';
  const chapters=story.slice(0,s.chapter).map((q,i)=>mark('crown',q[0],'Chapter '+(i+1))).reverse();
  const side=sideKeys161.map(k=>questGuide(s,k)).filter(g=>g.done).map(g=>mark(g.pic,g.title,category161(g)));
+ if(s.boons250&&typeof skillBit250==='function')for(const k of wildKeys){
+  if(s.boons250&skillBit250(k))side.push(mark(skills250[k].pic,skills250[k].title,wildRegions[k].name+' · +1.5 m sight on Explore'));
+ }
  const orders=(s.jobs41?.done||[]).slice().reverse().map(key=>{
   const g=orderGuide41(s,key);
   return mark(g.pic,g.title,sagaBooks[g.r].name+' · +'+g.xp+' XP');
@@ -88,6 +91,7 @@ function selectTab161(tab){
  if(projects)projects.hidden=done||!Array.from(projects.children).some(el=>el.tagName!=='SUMMARY'&&!el.hidden);
  if(typeof journalFilters189==='function')journalFilters189(root,available);
  if(typeof journalCourt219==='function')journalCourt219(root,tab);
+ if(typeof skillJournal250==='function')skillJournal250(root,tab);
  root.dataset.view161=tab;
  const card=root.closest('.card');card.scrollTop=0;
 }

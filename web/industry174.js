@@ -20,7 +20,7 @@ function validCargo174(c){
 }
 function linked174(s,i,peer){
  const a=posts17[i][0],b=chains174[i].site;
- for(const m of s.town)if(m.t===a){
+ for(const m of s.town)if(m.t===a&&(!s.local250||postCount250(s,m))){
   const partner=s.town.find(n=>n.t===b&&Math.hypot(m.x-n.x,m.z-n.z)<7);
   if(partner){if(peer)peer(m,partner);return true}
  }
@@ -66,7 +66,7 @@ function supplyLine174(s,i,prompt){
  const r=chains174[i],{block,cost,stock,linked,k}=terms174(s,i);
  const a=structures[posts17[i][0]][0],b=structures[r.site][0];
  return '<article>'+houseCard174(s,i,prompt)+'<header>'+glyph(r.pic)+'<b>'+r.find+' · '+stock+'/3</b><span>'+amount174(s,i)+' '+r.name+'</span></header>'+
-  '<small>'+(linked?'✓ ':'')+a+' + '+b+' · '+(linked?'½ cost':'Within 7 tiles for ½ cost')+'</small>'+
+  '<small>'+(linked?'✓ ':'')+(s.local250?'Staffed ':'')+a+' + '+b+' · '+(linked?'½ cost':'Within 7 tiles for ½ cost')+'</small>'+
   btn('jobs16:make-'+i,block?glyph('lock')+block:'Use 1 '+r.find+' + '+cost+' '+k+' › '+amount174(s,i)+' '+r.name,block?'':'primary','',!!block)+'</article>';
 }
 function supplies174(s,open,prompt){
@@ -87,7 +87,7 @@ function placement174(s,town,next,peer){
  const i=chains174.findIndex((r,k)=>r.site===next.t||posts17[k][0]===next.t);
  if(i<0||!s.cargo174)return '';
  const before=linked174(s,i);
- const after=linked174({town},i,(a,b)=>{if(peer&&(a===next||b===next))peer(a===next?b:a)});
+ const after=linked174({...s,town},i,(a,b)=>{if(peer&&(a===next||b===next))peer(a===next?b:a)});
  return before===after?'':chains174[i].name+' · '+(after?'½ cost':'Full cost');
 }
 

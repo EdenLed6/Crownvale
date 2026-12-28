@@ -897,6 +897,7 @@ canvas.onpointerup=e=>{
  }else{
   const hit=ray.intersectObjects(root3.children.filter(o=>o.userData.build!=null),true)[0];
   if(hit)openPane('inspect:'+hit.object.parent.userData.build);
+  else if(typeof tapWall250==='function')tapWall250(x,y,p);
  }
 };
 canvas.onwheel=e=>{e.preventDefault();changeZoom(zoom*Math.exp(-e.deltaY*.0015))};

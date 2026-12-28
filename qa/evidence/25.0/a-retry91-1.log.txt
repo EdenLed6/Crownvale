@@ -1,0 +1,35 @@
+
+BEGIN guard250 2026-12-28T16:34:38.824Z
+PASS city wall tap, guard posting, transfer, recall, attack, touch sizing, save and pause
+
+PASS guard250 2026-12-28T16:34:44.347Z
+
+BEGIN town239 2026-12-28T16:34:44.353Z
+PASS town239 goal, project, production, accessible source previews and research at four sizes
+
+PASS town239 2026-12-28T16:34:55.064Z
+
+BEGIN city240 2026-12-28T16:34:55.064Z
+PASS real assignment, delivery, individual site clocks, crew sizes, edit, reduced motion, reload and four viewports
+
+PASS city240 2026-12-28T16:34:59.826Z
+
+BEGIN realm-ui 2026-12-28T16:34:59.827Z
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+
+PASS realm-ui 2026-12-28T16:35:09.255Z
+
+BEGIN combat42 2026-12-28T16:35:09.256Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-28T16:35:15.167Z
+
+BEGIN opening17 2026-12-28T16:35:15.168Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-28T16:35:18.969Z
+
+BEGIN workforce161 2026-12-28T16:35:18.971Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-28T16:35:22.825Z

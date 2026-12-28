@@ -12,9 +12,11 @@ function terrain239(field,places){
  for(const locked of field.querySelectorAll('.cvPin.shut')){
   locked.insertAdjacentHTML('afterbegin','<svg class="veil239" aria-hidden="true" viewBox="0 0 160 90"><g fill="#e9e6d4"><path opacity=".63" d="M3 56q2-17 22-16Q19 22 49 25Q55 2 84 15q19-9 27 10q23-7 25 11q20 1 19 19q-7 19-27 13q-13 16-31 4Q78 84 59 72Q35 80 26 64Q8 70 3 56Z"/><path opacity=".67" d="M29 48q-1-17 22-17q14-17 32-4q13-12 25 5q21-2 27 13q-43 19-106 3Z"/></g></svg>');
  }
- const focus=field.querySelector('.cvPin.focus175[data-rank175=primary]');
+ const focus=field.querySelector('.cvPin.focus175');
  if(!focus||focus.dataset.site179!=null)return;
- const key=places[focus.dataset.index]?.[0],g=atlas23.rows175.find(row=>row.kind==='primary'&&row.areas.includes(key));
+ const key=places[focus.dataset.index]?.[0],rank=focus.dataset.rank175;
+ if(!['primary','secondary','offer'].includes(rank))return;
+ const g=atlas23.rows175.find(row=>row.kind===rank&&row.areas.includes(key)&&(row.key===atlas23.focus175||rank==='primary'||rank==='secondary'&&!atlas23.focus175));
  if(!g)return;
  const mark=focus.querySelector('.mark175');
  if(g.pic&&mark){
@@ -22,7 +24,7 @@ function terrain239(field,places){
   mark.innerHTML=icon(g.pic);
  }
  // The route is land already drawn by the cartographer. Never reveal puzzle sites.
- field.insertAdjacentHTML('afterbegin','<svg class="trail239" aria-hidden="true" data-key="'+key+'" preserveAspectRatio="none"><path stroke="#472719" stroke-width="5"/><path stroke="#ffe69f" stroke-width="3" stroke-dasharray="2 6"/></svg>');
+ field.insertAdjacentHTML('afterbegin','<svg class="trail239" '+(rank==='primary'?'':'data-side250')+' aria-hidden="true" data-key="'+key+'" preserveAspectRatio="none"><path stroke="#472719" stroke-width="5"/><path stroke="#ffe69f" stroke-width="3" stroke-dasharray="2 6"/></svg>');
 }
 function trail239(field,v,w,h,sx,sy,a){
  const line=field.querySelector('.trail239');

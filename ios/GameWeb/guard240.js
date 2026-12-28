@@ -4,6 +4,7 @@ const postKeys240=['rally','pike','bow','horse'];
 const nearGuard240=(s,b)=>Math.abs(b.x-s.town[0].x)<=20&&Math.abs(b.z-s.town[0].z)<=20;
 const recalled240=new WeakSet();
 function validGuard240(s){
+ if(typeof validWall250==='function'&&!validWall250(s))return false;
  const allowed=b=>b?.sentry240===undefined||b.sentry240===true&&fort240(b);
  if(Array.isArray(s.town)&&!s.town.every(allowed)||Array.isArray(s.front16?.forts)&&!s.front16.forts.every(allowed))return false;
  if(s.front16?.rally240!==undefined&&s.front16.rally240!==true)return false;
@@ -108,7 +109,7 @@ function fixGuard240(r,id){
 // its own gait and raises gates only on clear, walkable lanes.
 function townWatch240(register){
  const {active}=sentries240(state);
- const walls=wallWatch240(state.trim||[]);
+ const walls=typeof wallPosts250==='function'?wallPosts250(state).filter(Boolean):wallWatch240(state.trim||[]);
  function sentry(g,x,y,z,a,bow){
   const unit=new T.Group();
   g.add(unit);unit.position.set(x,y,z);unit.rotation.y=a;
@@ -155,8 +156,8 @@ function townWatch240(register){
  }
 }
 const hitsGuard240=new WeakMap();
-function hitGuard240(r,target,loss){
- if(loss>0)hitsGuard240.set(r,{x:target.x,z:target.z,loss,time:r.time});
+function hitGuard240(r,target,loss,pike=false){
+ if(loss>0)hitsGuard240.set(r,{x:target.x,z:target.z,loss,time:r.time,pike});
 }
 function showHit240(map,r,point){
  const hit=hitsGuard240.get(r);
@@ -170,6 +171,10 @@ function showHit240(map,r,point){
  }
  const [x,y]=point(hit),el=map.hit240;
  el.hidden=false;el.style.left=x+'px';el.style.top=(y-32)+'px';
+ if(map.pike250!==hit.pike){
+  map.pike250=hit.pike;
+  el.innerHTML=icon(hit.pike?'sword':'bow')+'<b></b>';
+ }
  el.lastElementChild.textContent='-'+hit.loss;
 }
 function wallWatch240(parts){
@@ -186,14 +191,16 @@ function wallWatch240(parts){
  return stationed;
 }
 function ramparts240(v){
- v.wallWatch240??=wallWatch240(v.run.forts);
+ v.wallWatch240??=typeof wallPosts250==='function'?v.run.forts.filter(p=>p.pike250):wallWatch240(v.run.forts);
  for(const p of v.wallWatch240){
   if(p.dead)continue;
   const body=v.unit;
   body.position.set(p.x,1.68,p.z);
-  body.scale.setScalar(.74);body.rotation.set(0,Math.atan2(p.x-v.keep.x,p.z-v.keep.z),0,'YXZ');body.updateMatrix();
+  const shot=v.run.shots.find(a=>a.team==='ally'&&a.x===p.x&&a.z===p.z);
+  const yaw=shot?Math.atan2(shot.tx-p.x,shot.tz-p.z):Math.atan2(p.x-v.keep.x,p.z-v.keep.z);
+  body.scale.setScalar(.74);body.rotation.set(0,yaw,0,'YXZ');body.updateMatrix();
   stampFront16(v,'body:pike',0,0,0,0,0,0,1,1,1,body.matrix);
-  stampFront16(v,'arm:pike',-.295,.38,0,0,0,0,1,1,1,body.matrix);
+  stampFront16(v,'arm:pike',-.295,.38,0,0,shot&&!v.still?.65:0,0,1,1,1,body.matrix);
   for(const side of [-1,1])stampFront16(v,'leg',side*.134,.01,0,0,0,0,1,1,1,body.matrix);
  }
 }

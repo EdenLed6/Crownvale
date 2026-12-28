@@ -1,0 +1,24 @@
+#modal .people209{flex-wrap:wrap;justify-content:center;gap:6px;padding:5px 0}
+#modal .people209 button{width:auto;min-width:76px;border-radius:10px;padding:3px 7px 3px 3px;background:#203c46;flex-direction:row;font-size:13px;color:#f9dfac}
+#modal .people209 button svg{width:32px;height:32px}
+#modal .workerSite250{display:block;color:#94e6cf;font-weight:600;line-height:1.2;font-size:12px}
+#modal .sites .site[hidden]{display:none}
+#modal .find250{display:flex;gap:4px;align-items:center;margin-block:5px}
+#modal .find250 input{width:0;flex:1;border:1px solid #8ba5a7;border-radius:10px;min-height:44px;padding:0 11px;font:600 16px Nunito,sans-serif;background:#102632;color:#fff3d9}
+#modal .find250 input::placeholder{font-size:13px;color:#c6d1d4}
+#modal .find250 input::-webkit-search-cancel-button{display:none}
+#modal .find250 button{min-width:44px;min-height:44px}
+#modal .miss250{text-align:center;color:#ffe2ad}
+#modal .find250 :focus-visible,#modal .people209 button:focus-visible{outline:2px solid #ffda6d;outline-offset:-3px}
+#modal .card{scrollbar-color:#b59971 #112029}
+@media(max-height:490px){
+ #modal .buildingList9:has(.find250 input:not(:placeholder-shown)) :is(.hallFilter,.people209){display:none}
+}
+.technique250{background:#152533;color:#f7dca3;border-radius:10px;border:1px solid #a99169}
+.technique250 summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:5px;padding:6px 12px;font-size:14px}
+.technique250 summary::after{content:'+';margin-left:auto;font-size:18px}
+.technique250[open] summary::after{content:'-'}
+.technique250 summary i{width:22px;height:22px}
+#modal .technique250 .technique42{border:0;margin:0;padding:4px 12px 12px}
+#modal .station .blocker{display:flex;align-items:center;justify-content:center;gap:8px;margin-block:6px;background:#3c2729;color:#ffe3b7;border:1px solid #915a46;border-radius:9px;padding:7px}
+#modal .station .blocker small{display:inline-block;margin-left:8px;color:#edd7c2}

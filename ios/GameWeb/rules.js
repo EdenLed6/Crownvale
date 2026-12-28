@@ -175,11 +175,14 @@ function craft(s,t){
  s[t]++;s.xp+=t==='potion'?0:18;return true;
 }
 const yields={mill:'wood',quarry:'stone',farm:'food',house:'gold',market:'gold'};
-// A trade serves every site of its type. Keep the same number of earned
-// batches and fraction of the next one when its crew changes.
-function batch239(s,t){
+// Building objects carry their own staffing. A type lookup describes the first site.
+function batch239(s,site){
+ const t=typeof site==='string'?site:site.t;
  const i=t==='farm'?0:t==='mill'?1:t==='quarry'?2:-1;
- return (5-(i<0?0:s?.posts17?.[i]||0))*60000;
+ if(i<0||!s?.posts17?.[i])return 300000;
+ const b=typeof site==='string'?s.town.find(o=>o.t===t):site;
+ const n=b&&typeof postCount250==='function'?postCount250(s,b):s.posts17[i];
+ return (5-Math.min(3,n))*60000;
 }
 function rate239(s,t){return batch239(s,t)/60000+' min'}
 function retime239(s,i,delta,now){
@@ -194,12 +197,12 @@ function ready(b,now=Date.now(),owner){
  const g=yields[b.t];if(!g)return 0;
  const s=owner||(typeof document!=='undefined'&&typeof state!=='undefined'&&state.town.includes(b)?state:null);
  const cap=s?.jobs16&&typeof cap16==='function'?cap16(s,b):3*b.l;
- return Math.min(cap,Math.floor(Math.max(0,now-b.at)/batch239(s,b.t))*b.l);
+ return Math.min(cap,Math.floor(Math.max(0,now-b.at)/batch239(s,b))*b.l);
 }
 function collect(s,i,now=Date.now()){
  const b=s.town[i];if(s.journey||!b)return 0;
  const n=ready(b,now,s);if(!n)return 0;
- s[yields[b.t]]+=n;b.at=now-(now-b.at)%batch239(s,b.t);return n;
+ s[yields[b.t]]+=n;b.at=now-(now-b.at)%batch239(s,b);return n;
 }
 function claim(s){
  // Legacy field saves issued their chapter reward before returning to town.
@@ -224,6 +227,7 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(s&&typeof validSkills250==='function'&&!validSkills250(s))return false;
  if(s&&typeof validGuard240==='function'&&!validGuard240(s))return false;
  if(s&&typeof validChronicle190==='function'&&!validChronicle190(s))return false;
  if(s&&typeof validCitizens190==='function'&&!validCitizens190(s))return false;

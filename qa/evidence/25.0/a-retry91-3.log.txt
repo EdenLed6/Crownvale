@@ -1,0 +1,43 @@
+
+BEGIN work250 2026-12-28T16:34:38.830Z
+PASS per-site production, direct transfer, full targets, reload
+
+PASS work250 2026-12-28T16:34:43.415Z
+
+BEGIN work229 2026-12-28T16:34:43.416Z
+PASS building assignment and release, job speed, council, disabled slots, storage, classic, reload and four touch layouts
+
+PASS work229 2026-12-28T16:34:49.923Z
+
+BEGIN craft31 2026-12-28T16:34:49.925Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-28T16:34:56.354Z
+
+BEGIN architecture 2026-12-28T16:34:56.356Z
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 432 district models, 144 styles/rotations, finite bounds, distinct rank geometry, maximum triangles 11136
+PASS 108 plots, 36 cached models, road cart, LOD, corner cameras, 12 region palettes, 36 enemy variants, 6 weapons, impacts and cleanup { calls: 82, triangles: 117456, textures: 2, geometries: 82 }
+
+PASS architecture 2026-12-28T16:34:59.477Z
+
+BEGIN economy10 2026-12-28T16:34:59.477Z
+PASS catalog relaunch, exact favorites, project, bounded batch, stale and repeated payment, stores, seven-unit placement, supply, capped trade forecast
+
+PASS economy10 2026-12-28T16:35:07.229Z
+
+BEGIN guard240 2026-12-28T16:35:07.230Z
+PASS persistent tower staffing, gate watch, recalled posts, direct worker repair and save validation
+
+PASS guard240 2026-12-28T16:35:12.125Z
+
+BEGIN town229 2026-12-28T16:35:12.126Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-28T16:35:17.368Z
+
+BEGIN court219 2026-12-28T16:35:17.369Z
+{ treaties: 48, turns: 360, endings: 4 }
+PASS four political histories, mobile layouts, filtering, decisions and reload
+
+PASS court219 2026-12-28T16:35:23.737Z

@@ -20,7 +20,7 @@ const assault16=(()=>{
  const spot=(g,i)=>({x:g.x+i%W,z:g.z+Math.floor(i/W)});
  function grid(r){
   if(cache.has(r))return cache.get(r);
-  const g={x:Math.round(r.keep.x)-H,z:Math.round(r.keep.z)-H,block:Array(C),water:new Uint8Array(C),roads:new Uint8Array(C),routes:new Map(),ranged:r.forts.filter(b=>tower(b.t)),gates:r.forts.filter(b=>b.t==='gate')};
+  const g={x:Math.round(r.keep.x)-H,z:Math.round(r.keep.z)-H,block:Array(C),water:new Uint8Array(C),roads:new Uint8Array(C),routes:new Map(),ranged:r.forts.filter(b=>tower(b.t)||b.pike250),gates:r.forts.filter(b=>b.t==='gate')};
   for(let i=0;i<C;i++){
    const p=spot(g,i);
    if(Math.abs(p.x-river(p.z))<1.5)g.water[i]=1;
@@ -111,7 +111,7 @@ const assault16=(()=>{
   const post=lane.length?groundSpot(r,lane.reduce((a,p)=>Math.abs(d2(p,r.keep)-49)<Math.abs(d2(a,r.keep)-49)?p:a)):null;
   return {lanes,post};
  }
- const radius=b=>5.8+.16*b.l;
+ const radius=b=>b.pike250?2.5:5.8+.16*b.l;
  const lastHit=new WeakMap();
  const stats={
   raider:[59,.91,11,1.19,1.25],sapper:[67,.86,8,1.25,1.38],rider:[68,1.65,15,1.28,1.46],archer:[45,.86,9,5.05,1.72],
@@ -164,6 +164,11 @@ const assault16=(()=>{
    const {active}=sentries240(s);
    if(active.size)for(const b of forts)if(tower(b.t)&&[...active].some(a=>a.t===b.t&&a.x===b.x&&a.z===b.z))b.sentry240=true;
   }
+  if(typeof wallPosts250==='function')wallPosts250(s).forEach((p,i)=>{
+   if(!p)return;
+   const b=forts.find(b=>b.t==='wall'&&b.x===p.x&&b.z===p.z);
+   if(b)b.pike250=i+1;
+  });
   if(signal189)r.signal189=true;
   const sentries=typeof service161==='function'?service161(s,2):0;
   if(sentries)r.cover239=3*Math.min(10,sentries);
@@ -177,7 +182,7 @@ const assault16=(()=>{
  }
 
  function shot(r,a,b,team,t='arrow'){
-  r.shots.push({x:a.x,z:a.z,tx:b.x,tz:b.z,y0:t==='volley'?6:tower(a.t)?2.75:1,y1:b.t==='keep'?1.55:.59,f:0,t,team});
+  r.shots.push({x:a.x,z:a.z,tx:b.x,tz:b.z,y0:t==='volley'?6:a.pike250?2:tower(a.t)?2.75:1,y1:b.t==='keep'?1.55:.59,f:0,t,team});
  }
  function hurt(r,b,damage){
   if(b.hp<=0)return;
@@ -377,8 +382,8 @@ const assault16=(()=>{
    const target=nearest(r.enemies,b,radius(b));
    if(target){
     const prior=target.hp;
-    shot(r,b,target,'ally');hurt(r,target,(b.t==='tower'?8:12)+b.l+(b.sentry240?4:0));
-    if(b.sentry240&&typeof hitGuard240==='function')hitGuard240(r,target,prior-target.hp);
+    shot(r,b,target,'ally');hurt(r,target,b.pike250?8:(b.t==='tower'?8:12)+b.l+(b.sentry240?4:0));
+    if((b.pike250||b.sentry240)&&typeof hitGuard240==='function')hitGuard240(r,target,prior-target.hp,!!b.pike250);
     b.cd=1.55;
    }
   }
@@ -416,6 +421,12 @@ const assault16=(()=>{
   const pointGrid=a=>point(a)&&int(a.x-Math.round(r.keep.x),-H,H)&&int(a.z-Math.round(r.keep.z),-H,H);
   const site=(b,i)=>inside(b)&&b.id===i&&typeof b.t==='string'&&b.t.length<=40&&int(b.l,1,12)&&b.max===hpFor(b.t,b.l)&&num(b.hp,0,b.max)&&b.dead===(b.hp===0)&&num(b.cd,0,2)&&num(b.repair,0,4)&&num(b.hit,0,.25)&&typeof b.open==='boolean';
   if(!site(r.keep,0)||!list(r.forts,1350)||!r.forts.every((b,i)=>site(b,i+1)&&b.t!=='keep')||!list(r.roads,1200)||!r.roads.every(a=>pointGrid(a)&&['road','bridge'].includes(a.t)))return false;
+  const pikemen=new Set();
+  if(r.keep.pike250!==undefined)return false;
+  for(const b of r.forts)if(b.pike250!==undefined){
+   if(b.t!=='wall'||!int(b.pike250,1,2)||pikemen.has(b.pike250))return false;
+   pikemen.add(b.pike250);
+  }
   if(r.waves!==plans[r.id].length||!int(r.wave,1,r.waves)||r.bearing!==sorties14[r.id][1]||!pointGrid(r.rally)||!num(r.time,0,3600)||!num(r.lag,0,dt)||!num(r.eta,0,8)||!num(r.volley,0,10)||!int(r.maxRepairs,2,5)||!int(r.repairs,0,r.maxRepairs)||!int(r.seq,1,128)||!int(r.kills,0,36)||!num(r.training,1,1.65))return false;
   if(r.elite1810!==undefined){
    const e=r.elite1810;

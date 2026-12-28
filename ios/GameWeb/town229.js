@@ -76,11 +76,11 @@ function clearCrew229(){
  trip229=null;
 }
 // Walk only between reachable doorsteps, using the city's gate and bridge rules.
-function workerTrip229(index,delta,id=0,site=null){
+function workerTrip229(index,delta,id=0,site=null,origin=null){
  clearCrew229();
  if(state.motion6||!delta||!(site||state.town[index])||state.journey||state.front16||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const {tile}=townRoutes(),keep=state.town[0],b=site||state.town[index];
- const from=delta>0?keep:b,to=delta>0?b:keep;
+ const from=delta>0?origin||keep:b,to=delta>0?b:keep;
  function doors(site){
   const list=[],r=site.t==='keep'?3:2;
   for(let i=0;i<4;i++){

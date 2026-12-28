@@ -13,9 +13,9 @@ function cityCollect15(){
 function cityReward15(before,b,n){
  const items=before?goods.map(k=>[k,state[k]-before[k]]).filter(([,v])=>v>0):[[yields[b.t],n]];
  if(!items.length){
-  const now=Date.now(),soon=state.town.filter(v=>yields[v.t]).sort((a,c)=>(a.at+batch239(state,a.t))-(c.at+batch239(state,c.t)))[0];
+  const now=Date.now(),soon=state.town.filter(v=>yields[v.t]).sort((a,c)=>(a.at+batch239(state,a))-(c.at+batch239(state,c)))[0];
   if(!soon)return false;
-  const left=Math.max(1,Math.ceil((soon.at+batch239(state,soon.t)-now)/1000));
+  const left=Math.max(1,Math.ceil((soon.at+batch239(state,soon)-now)/1000));
   toast(structures[soon.t][0]+' · +'+soon.l+' '+supplyNames[yields[soon.t]]+' in '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'));
   return true;
  }
@@ -36,7 +36,7 @@ function loss15(i){
  const badges=[];
  if(beds161(b.t,b.l))badges.push(glyph('helm')+'−'+beds161(b.t,b.l)+' beds');
  if(hands)badges.push(hands+' to reserve');
- if(yields[b.t])badges.push(glyph(yields[b.t])+'−'+b.l+'/'+rate239(state,b.t)+(ready(b)?' · '+ready(b)+' ready lost':''));
+ if(yields[b.t])badges.push(glyph(yields[b.t])+'−'+b.l+'/'+rate239(state,b)+(ready(b)?' · '+ready(b)+' ready lost':''));
  if(changed)badges.push(glyph('shield')+'−'+changed+' guarded');
  if(linked)badges.push(glyph('gold')+'−'+2*linked+'/saga');
  if(b.school)badges.push(buildingRoles[b.school][1]+' lost');

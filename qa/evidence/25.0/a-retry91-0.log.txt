@@ -1,0 +1,31 @@
+
+BEGIN city250 2026-12-28T16:34:38.819Z
+PASS staffed routes, stock safety, reduced motion, stable transforms, 396 extensions, ledger, search and Back
+
+PASS city250 2026-12-28T16:34:44.159Z
+
+BEGIN work239 2026-12-28T16:34:44.161Z
+PASS staffed output, partial clock, duplicate sites, cap, offline, roster identity, touch drag, recall, walk, upgrade and four widths
+
+PASS work239 2026-12-28T16:34:49.997Z
+
+BEGIN hero15-ui 2026-12-28T16:34:49.998Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-28T16:35:00.490Z
+
+BEGIN atlas175 2026-12-28T16:35:00.491Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-28T16:35:07.537Z
+
+BEGIN guard239 2026-12-28T16:35:07.539Z
+PASS distinct archers, two taps, reload, council troops, regroup, recorded breach playback
+
+PASS guard239 2026-12-28T16:35:13.838Z
+
+BEGIN city27 2026-12-28T16:35:13.838Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 85 []
+
+PASS city27 2026-12-28T16:35:20.925Z

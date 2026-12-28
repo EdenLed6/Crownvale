@@ -8,7 +8,7 @@ function stationGuard229(s,t,i){
  const perk={tower:'Arrows fire in the blue ring',fortress:'Arrows fire in the blue ring',stable:'Adds a rider',barracks:'Adds a pikeman'}[t];
  const distant=typeof nearGuard240==='function'&&s.town[i]&&fort240(s.town[i])&&!nearGuard240(s,s.town[i]);
  const line=s.scars16?'Highkeep damaged · 3 stone':distant?'Keep defense':perk||(!s.council13?(s.drill16?'Practice · No losses':'First drill · +15 XP'):'Choose a border town');
- return (typeof cardGuard240==='function'?cardGuard240(s,i):'')+btn('front16:watch',icon('shield')+'<span><b>'+(s.scars16?'Repair Highkeep':'Defend Highkeep')+'</b><small>'+line+'</small></span><strong>›</strong>','guardDoor229');
+ return (t==='keep'&&typeof wallDoor250==='function'?wallDoor250(s):'')+(typeof cardGuard240==='function'?cardGuard240(s,i):'')+btn('front16:watch',icon('shield')+'<span><b>'+(s.scars16?'Repair Highkeep':'Defend Highkeep')+'</b><small>'+line+'</small></span><strong>›</strong>','guardDoor229');
 }
 function watchGuard229(){
  if(state.journey||townEditor||placement||brush||state.front16)return;
@@ -45,7 +45,7 @@ function mountGuard229(r){
  map.ranges=box.querySelector('.range229');
  map.routes=box.querySelector('.routes229');
  map.aim=box.querySelector('.aim229');
- map.towers=r.forts.filter(b=>b.t==='tower'||b.t==='fortress');
+ map.towers=r.forts.filter(b=>b.t==='tower'||b.t==='fortress'||b.pike250);
 }
 function postGuard229(r){
  const map=hud.querySelector('.field229');
@@ -73,7 +73,7 @@ function paintGuard229(r){
  };
  if(camKey!==map.camera){
   map.camera=camKey;
-  map.ranges.innerHTML=prep?map.towers.filter(b=>!b.dead).map(b=>circle(b,assault16.radius(b))).join(''):'';
+  map.ranges.innerHTML=prep?map.towers.filter(b=>!b.dead).map(b=>circle(b,assault16.radius(b),b.pike250?'postRange250':'')).join(''):'';
   map.routes.innerHTML=map.preview?map.preview.lanes.map(path=>{
    if(path.length<2)return '';
    return '<path d="M'+path.map(n=>point(n).join(' ')).join('L')+'"></path>';

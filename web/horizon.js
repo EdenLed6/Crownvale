@@ -165,7 +165,7 @@ function wildMap(){
  const offer=h?'<div class="roamCard"><strong>'+pawIcon()+huntName(j)+' · +'+(h.rushed?5:3)+icon('steel')+'</strong>'+
  '<small>'+(huntActive(j)?trailPrey(j)?'Dodge the red ring':'Find tracks · '+h.signs+'/3':j.cleared?'Bounty earned':'Finish the quest for steel')+'</small>'+
  (rush?'<button type="button" id="roamRush" class="cta red">Ambush now · +5 '+icon('steel')+'</button><small>+65% enemy HP · +15 damage</small>':'')+'</div>':'';
- panel(w.name,'map','<div class="rank">'+exploration(j)+'% mapped · '+sight(j).toFixed(1)+' m'+(j.weather!=null?' · '+fieldWeather[j.wild][j.weather]:'')+'</div><h3>'+a.text+' '+heading(j,a.n)+'</h3>'+offer+adventureChart(j)+
+ panel(w.name,'map','<div class="rank">'+exploration(j)+'% mapped · '+sight(j).toFixed(1)+' m'+(j.weather!=null?' · '+fieldWeather[j.wild][j.weather]:'')+'</div><h3>'+a.text+' '+heading(j,a.n)+'</h3>'+offer+(j.skill250?skillProgress250(j):'')+adventureChart(j)+
  (j.wild==='dunes'?skyRecord(j):'')+lootMark41(j)+prices(j.loot)+cta('close','Resume')+cta('leave','Return to town',''),false);
  if(rush)$('roamRush').onclick=e=>{
   e.stopPropagation();
@@ -180,7 +180,7 @@ function wildComplete(j){
  save();fanfare();makePins();fieldHUD();
  panel(w.story,w.pic,'<p>'+ending+'</p><h3>'+w.gift+'</h3><p>'+(j.run?'+40 XP':firstGift(w))+'</p>'+
   (j.hunt?'<div class="roamCard">'+pawIcon()+huntName(j)+' · +'+j.steelEarned+icon('steel')+'</div>':'')+
-  prices(w.reward)+cta('leave','Return to Crownvale')+cta('close','Stay and explore',''),false);
+  (j.skill250?skillProgress250(j):'')+prices(w.reward)+cta('leave','Return to Crownvale')+cta('close','Stay and explore',''),false);
 }
 function interactWild(j,n){
  const kind=n.t,msg=wildUse(state,n);

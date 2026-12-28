@@ -74,6 +74,7 @@ function questRows175(s,data,filter){
    if(s.works13?.pacts172?.[p.i>>1]===1+p.i%2)add({key:'pact'+p.i,title:p.name},'done',['land:'+p.region]);
   }
  }
+ if(typeof activityRows250==='function')activityRows250(s,filter,add);
  return rows;
 }
 function paintMap175(s,places,data,filter,focus){
@@ -146,9 +147,9 @@ function mapBook175(){
   const mode=landmark175(g)?'royal':atlasMode(g.areas[0]||''),kind=g.kind;
   const info=g.ready?'Claim in Journal':g.key==='pale'?'Briarwood · Special hunt':(mode&&!landmark175(g)?mapNames175[mode]+' › ':'')+g.where;
   const tag=mode?'button':'div';
-  const select=kind==='offer'||kind==='secondary'&&choices.has(g.key);
-  const label=info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
-  const row='<'+tag+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+mapMarks175[kind]+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(g.progress||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
+  const select=!g.local&&(kind==='offer'||kind==='secondary'&&choices.has(g.key));
+  const label=(kind==='primary'?'Primary · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
+  const row='<'+tag+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(g.progress||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
  chart.querySelector('.worldSheet')?.remove();

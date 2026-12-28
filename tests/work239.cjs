@@ -50,14 +50,14 @@ const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=
    const twin={...b,x:9,z:9,at:now-75000};s.town.push(twin);
    postWorker17(s,0,1,now);
    const saved=JSON.parse(JSON.stringify(s));
-   const result=[ready(b,now,s),ready(twin,now+179999,s),ready(twin,now+180000,s),
+   const result=[ready(b,now,s),ready(twin,now+179999,s),ready(twin,now+180000,s),ready(twin,now+224999,s),ready(twin,now+225000,s),
     ready(saved.town[1],now+120000,saved),collect(s,1,now+120000),ready(b,now+360000,s)];
    postWorker17(s,0,-1,now+240000);
    result.push(ready(b,now+389999,s),ready(b,now+390000,s),ready(twin,now+99999999,s));
    s.hands239=['not-a-role'];result.push(validRoster161(s));
    delete s.hands239;result.push(validRoster161(s));
    return result;
-  })()`),[1,0,1,2,2,1,0,1,8,false,true]);
+  })()`),[1,0,0,0,1,2,2,1,0,1,8,false,true]);
   await ev(`closePanel();state=initJobs16(fresh());state.sound=false;state.chapter=9;state.boss=true;state.town[0].l=4;
    state.town[1].l=3;state.steel=900;state.domain.bars=50;for(const k of goods)state[k]=800;
    state.domain.known.push(0);refresh();management(1)`);

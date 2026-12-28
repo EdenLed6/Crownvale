@@ -94,6 +94,7 @@ function updateTrade240(){
   occupied.add(x+128*z);
   const o=hand240(id,b.t);o.position.set(x,tile(x,z).y,z);o.rotation.y=a+PI/2;
   o.userData.site=b;crews240.add(o);
+  if(id>=0&&typeof supply250==='function')supply250(o,site,tile);
  }
 }
 function smithStrike240(t){
@@ -109,6 +110,7 @@ function townShift240(t,editing){
   if(!editing)for(const g of crews240.children){
    const {id,task}=g.userData;
    g.visible=!(trip229?.body?.visible&&trip229.id===id);
+   if(g.userData.route250&&errand250(g,t,still))continue;
    const step=still?0:t*(task==='farm'?2.2:4.2)+id;
    g.children[1].rotation.x=task==='farm'?-.35+.32*Math.sin(step):-.63+.88*Math.sin(step);
    g.children[0].rotation.x=still?0:.09*Math.sin(step);
@@ -203,6 +205,7 @@ function focusSite240(row){
 }
 function townLedger240(){
  const list=modal.querySelector('.buildingList9');
+ if(list&&typeof ledger250==='function')ledger250(list);
  if(!list)return;
  for(const button of list.querySelectorAll('.site[data-do^="inspect:"]')){
   const i=Number(button.dataset.do.split(':')[1]),site=state.town[i];

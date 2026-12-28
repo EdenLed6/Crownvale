@@ -51,7 +51,7 @@ const lanes189={
  kingdom:['build','Kingdom'],contract:['sword','Challenges']
 };
 function lane189(g){
- if(g.key==='main'||/^chapter|^book/.test(g.key))return 'campaign';
+ if(g.key==='main'||g.key==='lantern250'||/^chapter|^book/.test(g.key))return 'campaign';
  if(g.guard||/^guard/.test(g.key))return 'contract';
  if(g.price||/^house/.test(g.key))return 'kingdom';
  if(g.key==='moon'||g.key.startsWith('mystery189')||g.key.startsWith('case')||g.lane===2)return 'investigation';

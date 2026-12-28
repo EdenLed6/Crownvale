@@ -44,7 +44,7 @@ function yardScenes179(tile,alleys){
    actor.position.set(x0,.044,z0);actor.rotation.y=a+(side>0?-.84:.84);actor.name='Yards179';
    actor.scale.setScalar(horse?1.07:.86);
    root3.add(actor);cityScenery.push(actor);
-   shows.push({actor,moving,post,role,animal,level:b.l,base});break;
+   shows.push({actor,moving,post,role,animal,b,level:b.l,base});break;
   }
  }
  const updatePeople=typeof life190==='function'?life190(alleys,tile):null;
@@ -53,8 +53,8 @@ function yardScenes179(tile,alleys){
  return t=>{
   updatePeople?.(t);
   deliveries?.(t);
-  for(const {actor,moving,post,role,animal,level,base} of shows){
-   const n=post<0?1:state.posts17?.[post]||0;
+  for(const {actor,moving,post,role,animal,b,level,base} of shows){
+   const n=post<0?1:postCount250(state,b);
    actor.userData.role=n?role:'idle';
    base.visible=moving.visible=!!n;
    if(!n)continue;

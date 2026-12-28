@@ -36,6 +36,9 @@ const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=
   await page.reload();
   assert.deepEqual(await ev('[workersAt240(state,1),workersAt240(state,5)]'),[[],[4]]);
   await ev('management(1)');
+  assert(await page.locator('.post229 .add229').isEnabled());
+  assert(await page.locator('.post229 .sub229').isDisabled());
+  await ev('gameBack();management(5)');
   assert(await page.locator('.post229 .add229').isDisabled());
   await tap('.post229 .sub229');
   assert.deepEqual(await ev('[freeHands(state),trip229?.b===state.town[5]]'),[5,true]);
@@ -48,7 +51,8 @@ const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=
   await tap('.roster239 summary');
   assert.match(await page.locator('.roster239').innerText(),/Windmill 2/);
   await tap('[data-choose240="4"]');
-  assert(await page.locator('.targets240 button').first().isDisabled());
+  assert(await page.locator('.targets240 [data-at240="1"]').isEnabled());
+  assert(await page.locator('.targets240 [data-at240="5"]').isDisabled());
   await ev('gameBack();workPanel16()');
   assert.equal(await page.locator('.targets240').count(),0);
   assert.deepEqual(errors,[]);

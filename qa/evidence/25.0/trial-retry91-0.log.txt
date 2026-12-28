@@ -1,0 +1,10 @@
+
+BEGIN hall21 2026-12-28T16:36:05.990Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-28T16:36:12.371Z
+
+BEGIN work240 2026-12-28T16:36:12.372Z
+PASS worker portrait selection, quick send, dual sites, walk, reload, named recall, jobs, Council, capacity, legacy, malformed placements and four touch layouts
+
+PASS work240 2026-12-28T16:36:16.786Z
