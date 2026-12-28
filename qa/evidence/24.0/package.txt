@@ -1,0 +1,7 @@
+Matching APKs 44960A6E36ED60AFB449DD5D876F9786BCB28F101A994B6AB111F7CC5EEAC215
+Matching bundles E0E427E16C4C7437C70D61BF6E1DBCB320F14808951AFCBFA59C05356B72EEFD
+Verified signature, launcher and zip alignment.
+Verified version 24.0 (48), target 36, no permissions, DEX, 277 matching assets.
+Verified signature, launcher and zip alignment.
+Verified version 24.0 (48), target 36, no permissions, DEX, 277 matching assets.
+PASS 277 APK assets, standalone HTML rebuilt and identical. APK 3A58CE76252A42393BF844A8A0F45C5F18BF1C0B68DEAE61DC4571E853CFC2E9

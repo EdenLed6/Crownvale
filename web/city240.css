@@ -1,0 +1,25 @@
+/* The tracked task uses the same brass focus frame on both rows. */
+#hud .quest.ribbon190[data-next240]{background:#122d38;border-color:#f6d496;box-shadow:0 3px 5px #1611246b}
+#hud .quest.ribbon190[data-next240] .tracking{color:#ffe2aa;text-transform:none;background:none;letter-spacing:0;font-size:12px}
+#hud .quest.ribbon190.ready{background:#165345}
+#hud .nav.dock189>button.hero:not(.guide17) i{padding:0;border:0;box-shadow:none;position:relative;inset:auto;margin:0;width:34px;height:34px}
+#hud .nav.dock189>button.hero:not(.guide17) i svg{width:100%;height:100%}
+#hud .nav.dock189 button.guide17,#hud .cityServices button.guide17{background:#175951;color:#fff4cb;box-shadow:inset 0 0 0 2px #ffdb86;outline-offset:-2px}
+#hud .plans button.target240{border-color:#fee0a1;background:#124742;box-shadow:inset 0 0 0 1px #fad589}
+#hud button:focus-visible,#modal button:focus-visible,#modal summary:focus-visible{outline:2px solid #ffd587;outline-offset:-3px}
+#pins .siteClock239{font-size:13px;min-height:48px;max-width:114px;font-variant-numeric:tabular-nums;padding:3px 7px}
+#pins .siteClock239 time{white-space:nowrap}
+#modal .work16 [data-task16].selected240{border:2px solid #ffde95;background:#153d43;outline:none}
+#modal .work16 [data-task16].selected240 header{color:#ffe3ab}
+#modal .siteMark .stored240{position:absolute;top:-3px;right:-7px;background:#102f24;border:1px solid #86dfb5;border-radius:6px;color:#ccffdf;font:900 12px Nunito;display:flex;align-items:center;gap:1px;padding:0 2px;line-height:16px}
+#modal .siteMark .stored240 i{width:15px;height:15px}
+#modal .siteMark .stored240 svg{width:100%;height:100%}
+#modal .site.ready .reason9{color:#acffcf}
+#modal .site.working .reason9{color:#fcdc8f}
+@media(max-width:345px){
+ #hud .quest.ribbon190[data-next240] .tracking{font-size:10px}
+ #hud .nav.dock189>button.hero:not(.guide17) i{width:29px;height:29px}
+}
+@media(max-height:510px){
+ #hud .nav.dock189>button.hero:not(.guide17) i{width:25px;height:25px}
+}

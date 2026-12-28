@@ -182,7 +182,7 @@ function bondGrid13(i,p){
 }
 function bondPage13(b,i,receipt='',offer=-1){
  const p=b.folk[i],meta=fellowship13[i],step=p.step,ally=bondAlly13(b,i),rank=bondRank13(step),leading=b.lead===i;
- const names=fellowship13.map((h,k)=>btn('bonds13:view-'+k,bondBust13(k)+'<span>'+h.name+(b.folk[k].ready?' ✓':'')+'</span><small>'+(b.lead===k?'⚑ Leading':b.folk[k].step+'/6')+'</small>',(k===i?'chosen ':''),h.name+' '+h.role)).join('');
+ const names=fellowship13.map((h,k)=>btn('bonds13:view-'+k,bondBust13(k)+'<span>'+h.name+(b.folk[k].ready?' ✓':'')+'</span><small>'+(b.lead===k?'Leading':b.folk[k].step+'/6')+'</small>',(k===i?'chosen ':''),h.name+' '+h.role)).join('');
  let body='';
  const task=nextBond13(i,p);
  if(!task){
@@ -193,8 +193,8 @@ function bondPage13(b,i,receipt='',offer=-1){
   body='<small>'+ (step%2?'Promise':'Outing')+' · '+(1+(step>>1))+'/3</small><div class="bondPath13">'+stage+'</div><h3>'+title+' <small>+'+bondXp13(step)+' XP</small></h3>';
   if(!p.ready){
    const lock=key.startsWith('wild:')&&frontierKeys.includes(key.slice(5))&&state.chapter<2;
-   body+='<p>'+(branch?scene[0]+' · '+meta.title:scene[1])+'</p><div class="bondField13">'+icon('map')+'<span><strong>'+place+'</strong><small>'+hint+'</small></span></div>'+
-    '<small>'+(lock?'Finish Tracks in the Pines first':key.startsWith('wild:')?'World · Wild lands · Return alive':'World · Frontiers · Return alive')+'</small>';
+   body+='<div class="bondField13">'+icon('map')+'<span><strong>'+place+'</strong><small>'+hint+'</small></span></div>'+
+    '<small>'+(lock?'Finish Tracks in the Pines first':key.startsWith('wild:')?'World · Wild lands · Return alive':'World · Frontiers · Return alive')+'</small><details class="tale240"><summary>Story · '+meta.name+'</summary><p>'+(branch?scene[0]+' · '+meta.title:scene[1])+'</p></details>';
   }else if(branch)body+=bondGrid13(i,p);
   else{
    body+='<p>'+scene[1]+'</p><small>Choose a partner. Back the same friend twice to share their first skill.</small>';
@@ -213,9 +213,9 @@ function bondPage13(b,i,receipt='',offer=-1){
  return '<section class="bondPage13" style="--bond:'+meta.hue+'"><div class="bondTabs13">'+names+'</div>'+
   (receipt?'<div class="bondReceipt13" role="status">'+receipt+'</div>':'')+
   '<div class="bondStory13">'+body+'</div>'+
-  (!p.ready&&!leading?cta('bonds13:lead-'+i,'Set next companion · '+meta.name+(b.lead>=0?'<small>Replace '+bondNames13(b.lead)+'</small>':'')):'')+skill+
-  (log?'<details><summary>Shared memories · '+p.votes.length+'</summary>'+log+'</details>':'')+
-  (leading&&!p.ready?cta('bonds13:rest-'+i,'Rest in town · '+meta.name,''):'')+'</section>';
+  (leading&&!p.ready?cta('bonds13:rest-'+i,'Rest in town · '+meta.name,''):'')+
+  (!p.ready&&!leading?cta('bonds13:lead-'+i,'Travel with '+meta.name+(b.lead>=0?'<small>Replace '+bondNames13(b.lead)+'</small>':'')):'')+skill+
+  (log?'<details><summary>Shared memories · '+p.votes.length+'</summary>'+log+'</details>':'')+'</section>';
 }
 function bonds13(i,receipt='',offer=-1){
  if(state.journey||!bondsInit13(state))return;

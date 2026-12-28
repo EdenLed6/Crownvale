@@ -115,22 +115,25 @@ function courtPanel219(choice=-1){
  const v=state.court219||freshCourt219(),n=v.pending,p=petitions219[n],k=ruler219(n);
  const houses=realms219.map(([name,ruler],i)=>'<div>'+shield219(i)+'<span><b>'+name+'</b><small>'+ruler+'</small></span><em>'+icon('heart')+(v.favor[i]>0?'+':'')+v.favor[i]+'</em></div>').join('');
  const c=v.change,news=c?regions23[c[0]].name+' · '+(c[1]===c[2]?'Food convoy':realms219[c[2]][0]+' took the road'):'No borders lost';
- let body='<div class="court219"><section class="houses219">'+realmMap219(v)+'<div>'+houses+'</div></section><div class="dispatch219">'+news+'</div>';
+ const realm='<section class="houses219">'+realmMap219(v)+'<div>'+houses+'</div></section><div class="dispatch219">'+news+'</div>';
+ let body='<div class="court219">';
  if(p){
   const a=typeof guildStock219==='function'&&guildStock219(state,p[2])?loads219[p[2]]+' -1':'Gold -'+(4+n);
   const costs=[a+' · '+realms219[k][0]+' +2','Gold +'+(3+Math.floor(n/3))+' · '+realms219[k][0]+' -2','Insight +1 · Disarm both'];
   body+='<section class="ruling219"><small>'+realms219[k][1]+' · '+(n+1)+'/12 · +25 XP</small><h3>'+p[0]+'</h3><p>'+p[1]+'</p>'+
    costs.map((cost,i)=>'<button data-do="court219:pick-'+n+'-'+i+'" aria-pressed="'+(choice===i)+'">'+icon(['food','gold','codex'][i])+'<span><b>'+p[i+3]+'</b><small>'+cost+'</small></span><strong>'+(choice===i?'✓':'›')+'</strong></button>').join('')+'</section>';
-  if(choice>=0){
-   const rival=(k+1)%3;
-   body+='<div class="dispatch219 dispatch239">'+courtPreview239(v,k,rival,choice)+'</div><button class="cta primary confirm219" data-do="court219:seal-'+n+'-'+choice+'">'+icon('crown')+'Seal decision</button>';
-  }
+  if(choice>=0)body+=seal240(state,v,n,choice);
  }else body+='<section class="calm219">'+icon(v.history.length===12?'crown':'map')+'<strong>'+(v.history.length===12?empire219(v):'Next petition · '+Math.max(1,v.history.length*2+1-v.turn)+' expedition win'+(v.history.length*2+1-v.turn>1?'s':''))+'</strong></section>';
+ body+=p?'<details class="lands240"><summary>Frontier map · '+news+'</summary>'+realm+'</details>':realm;
  const lands=i=>v.land.map((owner,j)=>owner===i?regions23[j].name:'').filter(Boolean).join(' · ');
  body+='<details><summary>Houses & trade</summary>'+realms219.map(([name,,people],i)=>'<div class="tax219"><b>'+name+' · '+people+'</b><small>'+icon('food')+v.grain[i]+' '+icon('sword')+v.army[i]+' · Imports '+(['-1','±0','+1'][1+tariff219({court219:v},i)])+'</small><p>'+lands(i)+'</p></div>').join('')+'</details>';
  if(v.history.length)body+='<details><summary>Decisions · '+v.history.length+'</summary>'+v.history.map((x,j)=>'<p>'+petitions219[j][0]+' · '+petitions219[j][3+x]+'</p>').reverse().join('')+'</details>';
  panel('Court','crown',body+'</div>',false);
- if(choice>=0)modal.querySelector('.confirm219')?.scrollIntoView({block:'nearest'});
+ if(choice>=0){
+  const actions=modal.querySelector('.verdict240');
+  actions.querySelector('.reset240').focus({preventScroll:true});
+  actions.scrollIntoView({block:'nearest'});
+ }
 }
 function courtAction219(arg){
  if(arg==='open')return courtPanel219();

@@ -1,0 +1,28 @@
+
+BEGIN art16 2026-12-28T09:50:51.806Z
+PASS art16 {"frames":[["first",38],["start",39],["roof",39],["wall",48],["land",78]],"memory":[57,57,57],"views":36,"sites":[true,true,true,true]}
+
+PASS art16 2026-12-28T09:50:54.960Z
+
+BEGIN architecture 2026-12-28T09:50:54.960Z
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 432 district models, 144 styles/rotations, finite bounds, distinct rank geometry, maximum triangles 10888
+PASS 108 plots, 36 cached models, road cart, LOD, corner cameras, 12 region palettes, 36 enemy variants, 6 weapons, impacts and cleanup { calls: 82, triangles: 111328, textures: 2, geometries: 82 }
+
+PASS architecture 2026-12-28T09:50:58.002Z
+
+BEGIN town239 2026-12-28T09:50:58.003Z
+PASS town239 goal, project, production, accessible source previews and research at four sizes
+
+PASS town239 2026-12-28T09:51:05.846Z
+
+BEGIN kingdom9 2026-12-28T09:51:05.847Z
+PASS district layout, blockers, 360 voyages, custody, legacy, malformed, restore { generations: 43 }
+
+PASS kingdom9 2026-12-28T09:51:11.949Z
+
+BEGIN court219 2026-12-28T09:51:11.950Z
+{ treaties: 48, turns: 360, endings: 4 }
+PASS four political histories, mobile layouts, filtering, decisions and reload
+
+PASS court219 2026-12-28T09:51:17.977Z

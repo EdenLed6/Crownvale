@@ -84,6 +84,7 @@ function enterFront16(id,elite=false){
   if(id<6||!(state.badges16&1<<id))return;
  }else if(id>=6&&(!(state.badges16&1<<(id-6))||frontierGoal16(state,id-6)))return;
  const r=createAssault16(state,id,elite);
+ if(typeof restoreGuard240==='function')restoreGuard240(state,r);
  if(state.scars16)r.keep.hp=Math.ceil(r.keep.max*.9);
  document.getElementById('banner41')?.remove();
  cancelControls();closePanel();state.front16=r;
@@ -124,6 +125,7 @@ function frontAction16(op){
  const r=liveAssault16();
  if(!r){
   if(op==='continue'&&state.scars16&&modal.querySelector('.report16'))return state.council13?council13():enterFront16(0);
+  if(/^(staff|dismiss)-/.test(op)&&typeof assignGuard240==='function')return assignGuard240(op);
   if(op==='replay'&&typeof replayGuard239==='function')return replayGuard239();
   if(op==='watch'&&typeof watchGuard229==='function')return watchGuard229();
   if(/^elite-\d+$/.test(op))return enterFront16(+op.slice(6),true);
@@ -142,9 +144,11 @@ function frontAction16(op){
    '<details><summary>Leave defense</summary>'+cta('front16:quit','Abandon · No reward','red')+'</details></section>',false);return;
  }
  if(pausedFront16||!modal.hidden)return;
+ if(/^fix-\d+$/.test(op)&&typeof fixGuard240==='function')return fixGuard240(r,+op.slice(4));
  if(op==='post'&&r.phase==='prepare'&&typeof postGuard229==='function')return postGuard229(r);
  if(op==='reset'){resetFront16();return}
  if(op==='start'&&r.phase==='prepare'&&orderAssault16(r,'start')){
+  if(typeof rememberGuard240==='function')rememberGuard240(state,r);
   command16='rally';save();soundCue('gear');drawFront16();return;
  }
  if(r.phase==='prepare'&&r.roster.includes(op)){command16=op===command16?'rally':op;updateFront16(r,true);return}
@@ -155,6 +159,8 @@ function targetFront16(p){
  if(!r||!p||!modal.hidden||pausedFront16||!Number.isFinite(p.x+p.z))return;
  const op=command16;
  if(!orderAssault16(r,op,p.x,p.z))return toast(op==='repair'?(r.repairs?'Tap a damaged building':'Repairs spent'):op==='volley'?(r.volley>0?'Arrows reloading':'Aim at a red squad'):'Choose open ground');
+ if(r.phase==='prepare'&&typeof recalled240!=='undefined')recalled240.delete(r);
+ if(r.phase==='prepare'&&op==='rally')r.rally240=true;
  if(r.phase==='prepare')hud.querySelector('.front16').classList.add('deployed17');
  else if(typeof markOrder229==='function')markOrder229(r,op);
  command16='rally';soundCue('gear');updateFront16(r,true);
@@ -170,7 +176,7 @@ function drawFront16(){
  (r.phase==='prepare'?btn('front16:start',icon('shield')+'Start defense','begin16'):cmd('volley','bow','Volley')+cmd('repair','build','Repair'))+
  '</div></div></section>';
  if(typeof mountGuard229==='function')mountGuard229(r);
- if(r.posts239)hud.querySelector('.front16').classList.add('deployed17');
+ if(r.posts239||r.rally240)hud.querySelector('.front16').classList.add('deployed17');
  updateFront16(r,true);
 }
 function updateFront16(r,force=false){

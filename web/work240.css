@@ -1,0 +1,27 @@
+#modal .picker240{min-width:0;max-width:100%}
+#modal .picker240 summary{min-height:44px;display:flex;align-items:center;gap:5px;cursor:pointer;color:#a5e9d9;font:800 13px/1.2 Nunito,sans-serif;list-style:none;padding-inline:5px}
+#modal .picker240 summary::after{content:"";height:6px;width:6px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px)}
+#modal .picker240[open] summary::after{transform:rotate(225deg)}
+#modal .picker240[open]{flex-basis:100%}
+#modal .picker240[open] summary{justify-content:end}
+#modal :is(.picker240,.roster239) .people240{display:flex;gap:6px;flex-wrap:wrap;max-height:162px;overflow:auto;min-width:0;padding:3px;scrollbar-width:thin}
+#modal .people240 button,#modal .targets240 button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;cursor:pointer;color:#ffefcb;font:800 13px/1.17 Nunito,sans-serif;padding:4px;min-width:0;margin:0;min-height:48px;background:#19353f;border:1px solid #688986;box-shadow:none;border-radius:9px;text-align:center;text-transform:none;touch-action:manipulation;white-space:normal}
+#modal .people240 button{width:56px;min-height:55px;flex:none}
+#modal .people240 .face229{width:26px;height:27px}
+#modal .people240 button[aria-expanded=true]{background:#226356;border-color:#ffd387}
+#modal :is(.people240,.targets240) button:focus-visible,#modal .picker240 summary:focus-visible{outline:2px solid #ffe393;outline-offset:1px}
+#modal .targets240{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:6px;color:#ffdb90;padding:4px}
+#modal .targets240 b{grid-column:1/-1}
+#modal .targets240 button:enabled{background:#17584e;border-color:#83dac2}
+#modal .targets240 button:disabled{opacity:1;color:#c1cfd1;background:#162837;border-color:#455961;cursor:default}
+#modal .targets240 small{color:inherit;font:700 12px/1.15 Nunito,sans-serif;padding:0}
+#modal .title229:has(.picker240[open]){justify-content:flex-start}
+#modal .person239 small,#modal .post229 .duty240{color:#cdebe2;font:800 12px/1.2 Nunito,sans-serif}
+#modal .post229 .duty240{display:block;text-align:center}
+#modal .picker240 .people240,#modal .roster239 .people240{gap:4px}
+#modal .people240 button{width:50px;min-width:44px;overflow-wrap:anywhere}
+#modal .speed229 .picker240 summary{justify-content:end}
+@media(max-width:355px){#modal .people240 button{width:45px;font-size:12px}}
+#pins .badge240{position:absolute;left:0;top:0;pointer-events:none;border:1px solid #b7e4d3;border-radius:7px;color:#fff7d7;background:#163c3a;padding:1px 6px;font:800 12px/1.2 Nunito,sans-serif;white-space:nowrap}
+#pins .badge240[hidden]{display:none}
+#modal .picker240:not([open])>.people240,#modal .roster239:not([open])>div{display:none}

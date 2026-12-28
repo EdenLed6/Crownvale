@@ -3,9 +3,9 @@ $ErrorActionPreference = 'Stop'
 if (($manifest.manifest.application.activity.configChanges -split '\|') -contains 'density') {
     throw 'Density changes must recreate the WebView to keep the HUD within the display'
 }
-if ($manifest.manifest.'uses-sdk'.targetSdkVersion -ne '36' -or $manifest.manifest.versionCode -ne '47' -or
-    $manifest.manifest.versionName -ne '23.9' -or $manifest.manifest.application.enableOnBackInvokedCallback -ne 'true') {
-    throw 'Version 23.9 must target API 36, carry code 47 and support predictive Back'
+if ($manifest.manifest.'uses-sdk'.targetSdkVersion -ne '36' -or $manifest.manifest.versionCode -ne '48' -or
+    $manifest.manifest.versionName -ne '24.0' -or $manifest.manifest.application.enableOnBackInvokedCallback -ne 'true') {
+    throw 'Version 24.0 must target API 36, carry code 48 and support predictive Back'
 }
 $apk = "$PSScriptRoot\.build\smoke.apk"
 $hashes = foreach ($run in 1, 2) {

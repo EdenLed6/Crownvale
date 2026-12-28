@@ -89,11 +89,13 @@ function closePanel(){
  releaseLock(true);modal.hidden=true;modal.innerHTML='';
 }
 function screen(){
+ dirty240=true;
+ if(sites16)for(const site of sites16.values())site.dirty240=true;
  if(frontActive16())return drawFront16();
  applyAccess43();
  soundtrack.sceneMix();
  const j=state.journey;
- if(!j&&townEditor){drawWorkshop();lead17();makePins();if(placement)ghost();return}
+ if(!j&&townEditor){drawWorkshop();lead17();focusPlans240();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
  if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
@@ -123,7 +125,7 @@ function screen(){
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
    hud.querySelector('.nav').classList.add('dock189');
    if(typeof townSkin190==='function')townSkin190();
-   lead17();cityBar229();town239();
+   lead17();cityBar229();town239();focusTown240();
   }
  }
  if(j&&!j.road){
@@ -207,7 +209,7 @@ function positionPins(){
   const [x,z]=screenAt(n.x,y+(state.journey?.wild&&typeof landRise42==='function'?landRise42(state.journey,n):0),n.z);
   // A transparent doorway target must stay on the arch. Never slide it onto unrelated floor.
   const obscured=door&&(!blocked||x<0||x>innerWidth||z<0||z>innerHeight||hudBounds.some(r=>x>=r.left&&x<=r.right&&z>=r.top&&z<=r.bottom));
-  const hide=!!(obscured||project239&&hideProject239(x,z)||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
+  const hide=!!(obscured||project239&&hideProject239(x,z,el)||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
   if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
@@ -403,6 +405,14 @@ function action(a){
  if(!j&&op==='front16')return frontAction16(arg);
  if(frontActive16()){if(op==='close'||op==='goBack')frontAction16('resume');return}
  if(typeof roadAction179==='function'&&roadAction179(op,arg))return;
+ if(!j&&op==='site240'&&!townEditor&&modal.hidden){
+  const job=s.jobs16?.queue.find(task=>task.id===i);
+  if(!job)return;
+  jobsAction16();
+  const row=modal.querySelector('[data-task16="'+i+'"]');
+  if(row)focusSite240(row);
+  return;
+ }
  if(!j&&op==='jobs16')return jobsAction16(arg);
  if(!j&&op==='citizen190')return citizenAction190(arg);
  if(j&&op==='dig190')return excavation190(j,arg);

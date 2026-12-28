@@ -306,7 +306,8 @@ function openPane(a,back=false){
   const stored=back?paneHistory.at(-1):{top:pos,folds};
   modal.querySelectorAll('.fold').forEach((f,i)=>f.open=!!stored.folds?.[i]);
   if(back&&stored.hall14&&modal.querySelector('.buildingList9'))restoreHall14(modal,stored.hall14);
-  modal.firstChild.scrollTop=stored.top;
+  const started=!back&&a.startsWith('up:')&&modal.querySelector('.sitePanel .active229');
+  modal.firstChild.scrollTop=started?0:stored.top;
  }
 }
 function pulsePanel(){

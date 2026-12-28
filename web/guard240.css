@@ -1,0 +1,9 @@
+.station .archers240{display:flex;align-items:center;gap:7px;padding:6px;color:#fff0ce;text-align:left;font:800 15px/1.2 Nunito}
+.archers240 i,.front16 .hurt240 i,.front16 .mend240 i{flex:none;width:24px;height:24px}
+.archers240 small{display:block;font:700 13px/1.2 Nunito;color:#8cebd5}
+.archers240 .post240{margin-left:auto;min-height:46px;padding:4px 8px;border:1px solid #dfbd80;border-radius:10px;background:#175248;color:#fff1d3;font:800 14px/1.1 Nunito}
+.archers240 .post240:disabled{background:#27343d;color:#b9c6d5}
+#hud .front16 .mend240:not([hidden]),.front16 .hurt240:not([hidden]){display:flex;align-items:center;gap:3px;position:absolute;transform:translate(-50%,-50%);padding:3px 6px;background:#2d2225;color:#ffe2b6;border-radius:10px;font:800 14px/1.1 Nunito}
+#hud .front16 .mend240:not([hidden]){min-height:44px;min-width:60px;max-width:96px;background:#1d514b;color:#fff6cb;border:2px solid #8befd0;pointer-events:auto}
+#hud .front16 .mend240[hidden],.front16 .hurt240[hidden]{display:none}
+.archers240 .post240:focus-visible,#hud .front16 .mend240:focus-visible{outline:2px solid #ffcb72;outline-offset:2px}

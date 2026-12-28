@@ -22,10 +22,11 @@ function postControls229(s,i,site){
  const ctrl=(add,label,person)=>btn(local?'work229:'+(add?'give':'take')+'-'+site:'jobs16:'+(add?'crewAdd':'crewSub')+'-'+i,label,add?'add229':'sub229',(add?'Assign ':'Release ')+name+(person?' · '+person:''),add?(!idle||full):!n);
  const output='+'+v+' '+supplyNames[k]+' / expedition win';
  const status=full?(cap===3?'Full':'Next slot · Lv '+(cap*2+1)):!idle?'Free a worker in Work':name239(roster239(s).indexOf(null))+' · '+(4-n)+' min batches';
+ const duty=shared&&local&&n?'<small class="duty240">'+roster239(s).map((key,id)=>key==='p'+i?name239(id)+' · '+stationName240(s,place240(s,key,id)):'').filter(Boolean).join(' / ')+'</small>':'';
  const assign=crewStep239(s,'p'+i,cap,ctrl,local?'work229:slot-'+site:'','Fill one '+name+' slot');
  return '<section class="post229" aria-label="'+name+'">'+
-  '<div class="title229">'+glyph(k)+'<strong>'+name+' '+n+'/'+cap+(local?'':' · '+rate239(s,t))+(shared?' · Shared':'')+'</strong><small>'+idle+' idle</small></div>'+
-  assign+
+  '<div class="title229">'+glyph(k)+'<strong>'+name+' '+n+'/'+cap+(local?'':' · '+rate239(s,t))+(shared?' · Shared':'')+'</strong>'+(local&&!full?shiftChoice240(s,'p'+i,site):'<small>'+idle+' idle</small>')+'</div>'+
+  assign+duty+
   '<div class="line229"><span aria-live="polite">'+(local?(n?output:'+'+extra229(s,i,1)+' '+supplyNames[k]+' / win with crew'):structures[t][0]+' · '+output)+'</span><small>'+status+'</small></div></section>';
 }
 function production229(s,i){
@@ -55,7 +56,7 @@ function speed229(s,j,local){
  const ctrl=(add,label,person)=>btn((local?'work229:'+(add?'faster':'slower'):'jobs16:'+(add?'add':'sub'))+'-'+j.id,label,add?'add229':'sub229',(add?'Add worker':'Release worker')+' · '+titleJob16(j)+(person?' · '+person:''),add?(!idle||n===4):n<=1);
  const preview=n===4?'Full':!idle?'No idle workers':name239(roster239(s).indexOf(null))+' · '+eta229(j,1);
  return '<div class="speed229" data-speed229="'+j.id+'">'+crewStep239(s,'j'+j.id,4,ctrl)+
-  '<div class="line229"><b>'+n+'/4 · ×'+jobsSpeeds16[n]/10+' speed</b><small data-faster229>'+preview+'</small></div></div>';
+  '<div class="line229"><b>'+n+'/4 · ×'+jobsSpeeds16[n]/10+' speed</b><small data-faster229>'+preview+'</small></div>'+(local&&idle>1&&n<4?shiftChoice240(s,'j'+j.id,-1):'')+'</div>';
 }
 function upgradeCrew229(s,j){
  return '<section class="active229" data-project229="'+j.id+'"><div class="title229">'+glyph('rise')+'<b>Upgrade · Lv '+j.level+'</b><time data-clock16="'+j.id+'">'+etaJob16(j)+'</time></div>'+
@@ -93,7 +94,7 @@ function workAction229(arg){
  const button=modal.querySelector('button[data-do="work229:'+arg+'"]:not(:disabled)');
  if(!button)return;
  const scroll=modal.firstChild.scrollTop,done=settleJobs16(s);
- const old=roster239(s);
+ const old=beforeWork240(s);
  const service=cmd==='join'||cmd==='leave';
  const post=cmd==='give'||cmd==='slot'||cmd==='take';
  const delta=['give','slot','join','faster'].includes(cmd)?1:-1;
@@ -105,6 +106,7 @@ function workAction229(arg){
   if((cmd==='faster'||cmd==='slower')&&jobsHere16(s,b)?.id===n)changed=adjustJob16(s,n,delta,s.jobs16.at);
  }
  if(!changed&&!done)return;
+ if(changed&&post&&delta>0)namePost240(s,'p'+posts17.findIndex(row=>row[0]===s.town[site].t),s.town[site],-1,old);
  save();
  if(done||post&&!walkCity)rebuild();
  screen();

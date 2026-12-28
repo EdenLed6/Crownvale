@@ -71,6 +71,7 @@ function heroRole229(){
 let trip229=null;
 function clearCrew229(){
  if(!trip229)return;
+ trip229.label?.remove();
  trip229.body.removeFromParent();
  trip229=null;
 }
@@ -113,7 +114,7 @@ function workerTrip229(index,delta,id=0,site=null){
  for(const side of [-1,1])feet.push(box3(body,0x452421,side*.105,.125,0,.135,.235,.18));
  cone(body,0xffcc48,0,1.65,0,.19,.29).rotation.x=PI;
  body.name=typeof name239==='function'?name239(id):'Assigned worker';body.scale.setScalar(1.21);body.visible=false;
- trip229={body,path,feet,b,keep,start:null};
+ trip229={body,path,feet,b,keep,id,delta,start:null};
 }
 function animateCrew229(t,editing){
  const w=trip229;
@@ -126,6 +127,7 @@ function animateCrew229(t,editing){
  const f=s-k;
  w.body.position.set(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f+.04*Math.abs(Math.sin(s*5)),a.z+(b.z-a.z)*f);
  w.body.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+ if(typeof badge240==='function')badge240(w);
  w.feet.forEach((foot,i)=>foot.position.z=(i?-1:1)*.12*Math.sin(s*5));
 }
 

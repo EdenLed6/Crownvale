@@ -3,11 +3,12 @@
 function offerGuard229(s){
  return !s.front16&&!s.journey&&!!(s.scars16||(!s.drill16&&!s.badges16&&(s.chapter>0||lvl(s,'mill'))));
 }
-function stationGuard229(s,t){
+function stationGuard229(s,t,i){
  if(!['keep','tower','fortress','stable','barracks'].includes(t))return '';
  const perk={tower:'Arrows fire in the blue ring',fortress:'Arrows fire in the blue ring',stable:'Adds a rider',barracks:'Adds a pikeman'}[t];
- const line=s.scars16?'Highkeep damaged · 3 stone':perk||(!s.council13?(s.drill16?'Practice · No losses':'First drill · +15 XP'):'Choose a border town');
- return btn('front16:watch',icon('shield')+'<span><b>'+(s.scars16?'Repair Highkeep':'Defend Highkeep')+'</b><small>'+line+'</small></span><strong>›</strong>','guardDoor229');
+ const distant=typeof nearGuard240==='function'&&s.town[i]&&fort240(s.town[i])&&!nearGuard240(s,s.town[i]);
+ const line=s.scars16?'Highkeep damaged · 3 stone':distant?'Keep defense':perk||(!s.council13?(s.drill16?'Practice · No losses':'First drill · +15 XP'):'Choose a border town');
+ return (typeof cardGuard240==='function'?cardGuard240(s,i):'')+btn('front16:watch',icon('shield')+'<span><b>'+(s.scars16?'Repair Highkeep':'Defend Highkeep')+'</b><small>'+line+'</small></span><strong>›</strong>','guardDoor229');
 }
 function watchGuard229(){
  if(state.journey||townEditor||placement||brush||state.front16)return;
@@ -85,7 +86,7 @@ function paintGuard229(r){
   }
  }
  const deployed=box.classList.contains('deployed17');
- map.pin.hidden=!prep||deployed||!map.inPlay;
+ map.pin.hidden=!prep||deployed&&!r.roster.includes(command16)||!map.inPlay;
  const repairable=b=>b.hp>0&&b.hp<b.max&&!b.repair;
  const alert=assault16.threat(r)&&!r.elite1810.broken;
  const hint=box.querySelector('.call16');
@@ -102,6 +103,7 @@ function paintGuard229(r){
   else if(!r.volley&&r.enemies.length)tell('Volley · Tap a red squad');
  }
  if(typeof paintPosts239==='function')paintPosts239(map,r,point,tell,alert);
+ if(typeof fieldGuard240==='function')fieldGuard240(map,r,point,tell,alert);
  const art=command16==='repair'?[r.keep,...r.forts].filter(repairable).map(b=>circle(b,b===r.keep?2.2:1.15,'mend229')).join(''):
   command16==='volley'?r.enemies.map(b=>circle(b,Math.max(.8,13/v.px),'shot229')).join(''):
   prep&&deployed?circle(r.rally,1.52,'rally229'):'';

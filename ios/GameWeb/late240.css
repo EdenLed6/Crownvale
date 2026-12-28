@@ -1,0 +1,80 @@
+/* Keep the next decision and its consequence together. */
+#modal .verdict240{display:grid;grid-template-columns:1fr 2fr;gap:6px}
+#modal .verdict240 button{min-height:48px;border-radius:10px;margin:0;font:800 14px Nunito;padding:5px;gap:5px}
+#modal .verdict240 .confirm219:not(:disabled){background:#145952;border:1px solid #ffdb8d}
+#modal .verdict240 .confirm219:disabled{background:#462129;color:#ffcfbf;opacity:1}
+#modal .verdict240 .reset240{border:1px solid #658697;background:#132833;color:#fff3d8}
+#modal .verdict240 .confirm219>svg{width:24px;height:24px}
+#modal .ruling219 button strong{font-size:16px}
+#modal .ruling219{background:#f1d7a4}
+#modal .ruling219 button[aria-pressed=true]{box-shadow:none;border-color:#105151}
+#modal .court219 .dispatch239{padding:6px 3px}
+#modal .court219 .dispatch239 span{display:inline-block;margin:2px 0;line-height:1.35}
+#modal .court219 .dispatch239 span b{display:inline-block;min-width:60px}
+#modal .court219 .lands240 .dispatch219{display:none}
+#modal .guild13 main summary,#modal .tale240 summary{cursor:pointer;min-height:44px;line-height:1.3;padding:13px 2px;color:#efd69d;font-size:13px}
+#modal .bondCard13 .bondTabs13 button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 4px;padding:4px;min-height:58px;align-content:center;justify-content:center;font-size:14px}
+#modal .bondCard13 .bondTabs13 button>svg{grid-row:1/3;width:35px;height:35px;align-self:center}
+#modal .bondCard13 .bondTabs13 small{font-size:12px}
+#modal .bondCard13 .bondTabs13 .chosen{background:#164444}
+#modal .bondCard13 .bondStory13{padding:8px 10px 0}
+#modal .bondCard13 .bondStory13:not(:has(.tale240)){padding-bottom:9px}
+#modal .bondCard13 .tale240{margin-top:6px}
+#modal .tale240 p{font-weight:600;line-height:1.35;margin:0 0 9px}
+#modal .bondCard13 .bondField13{margin:6px 0}
+#modal .bondPage13>.cta{margin:6px 0;min-height:48px}
+#modal .bondCard13 .bondAbility13{margin-top:6px;padding:7px 10px}
+#modal .guild219 .guildNeed239{display:flex;align-items:center;gap:4px}
+#modal .guildNeed239>svg{width:26px;height:26px;flex:none}
+#modal .guild219 .pupil219{padding:6px 0 0}
+#modal .guild219 .forecast240>summary{background:#213d45;min-height:44px;cursor:pointer;border-radius:7px}
+#modal .forecast240>div{display:flex;justify-content:space-evenly;margin-top:6px}
+#modal .forecast240 span{display:grid;justify-items:center;font-size:12px}
+#modal .forecast240 svg{width:25px;height:25px}
+#modal .guild219 .deals219 button{min-height:48px}
+#modal .guild219 button:disabled{opacity:.82}
+#modal .guild13 main{color:#fff0ca}
+#modal .guild13 .steps240{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;padding:0;margin:7px 0 0}
+#modal .steps240 li{position:relative;display:flex;align-items:center;gap:2px;flex-direction:column;color:#b7cbc7;font:800 12px Nunito;text-align:center}
+#modal .steps240 li:not(:last-child):after{content:'';position:absolute;top:13px;left:calc(50% + 18px);width:calc(100% - 36px);height:2px;background:#59756f}
+#modal .steps240 li[aria-current]{color:#ffe09b}
+#modal .steps240 i{width:27px;height:27px}
+#modal .steps240 li[aria-current] i{border-radius:50%;outline:1px solid #ffd482;background:#145952}
+#modal .route240{display:flex;align-items:center;gap:7px;padding:7px;background:#213d45;border-radius:9px;margin:7px 0}
+#modal .route240 i{width:24px;height:24px;flex:none}
+#modal .guild13 main .cta{min-height:48px}
+#modal .guild13 main .cta i{width:20px;height:20px}
+#modal .guild13 main .cta:disabled{font:800 14px Nunito;opacity:1;background:#3d2831;color:#ffdcc3}
+#modal .guild13 main summary{padding-inline:5px}
+#modal .guild13 main details{border-bottom:1px solid #506469}
+#modal .guild13 main details:last-of-type{margin-bottom:5px}
+#modal .guild13 header button{border:1px solid #546971;border-radius:10px;background:#142b38;font-size:22px}
+#modal .guild13 .sealList13 button{min-height:48px}
+@media(max-width:350px){
+ #modal .bondCard13 .bondTabs13 button{grid-template-columns:1fr;justify-items:center;gap:1px}
+ #modal .bondCard13 .bondTabs13 button>svg{grid-row:auto;width:30px;height:30px}
+}
+@media(max-height:630px) and (min-width:315px){
+ #modal .guild13{gap:5px}
+ #modal .guild13 main>div{padding:6px}
+ #modal .guild13 main>svg{height:42px}
+ #modal .guild13 main:has(.costs240[open])>svg{height:30px}
+ #modal .guild13 .sealList13{gap:3px}
+}
+@media(orientation:landscape) and (max-height:440px) and (min-width:560px){
+ #modal .card:has(.guild13){width:min(720px,100%);max-width:100%}
+ #modal .guild13{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:start}
+ #modal .guild13>*{min-width:0}
+ #modal .guild13 main>svg{display:none}
+ #modal .guild13>main{grid-column:2;grid-row:1/6}
+ #modal .guild13>*:not(main){grid-column:1}
+ #modal .guild13 .sealList13 button{display:block;text-align:center}
+ #modal .guild13 .sealList13 button i{display:none}
+ #modal .guild13>header{margin:0}
+ #modal .guild13>.switchTrip15{grid-column:1/-1}
+}
+#modal .guild219 summary>span{display:flex;width:18px;height:18px}
+#modal .guild219 .forecast240>summary b{margin-left:auto}
+#modal .guild219 .forecast240>summary::after{display:block;content:"";width:7px;height:7px;border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg)}
+#modal .guild219 .forecast240[open]>summary::after{transform:rotate(225deg)}
+#modal .guild13 .cta.green{background:#1b5b52}

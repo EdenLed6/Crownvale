@@ -160,6 +160,10 @@ const assault16=(()=>{
   const forts=s.town.slice(1).filter(local).concat((s.trim||[]).filter(p=>local(p)&&stone(p.t))).map((b,i)=>obj(b,i+1));
   const roads=(s.trim||[]).filter(p=>local(p)&&(p.t==='road'||p.t==='bridge')).map(({x,z,t})=>({x,z,t}));
   const r={id,phase:'prepare',wave:1,waves:plans[id].length,eta:3,bearing:sorties14[id][1],time:0,seq:0,kills:0,volley:0,repairs,maxRepairs:repairs,keep,forts,roads,allies:[],enemies:[],shots:[],next:[],roster,training:1+Math.min(.65,(treaty.drill?.08:0)+.05*level('barracks')+.02*level('forge')),lag:0};
+  if(typeof sentries240==='function'){
+   const {active}=sentries240(s);
+   if(active.size)for(const b of forts)if(tower(b.t)&&[...active].some(a=>a.t===b.t&&a.x===b.x&&a.z===b.z))b.sentry240=true;
+  }
   if(signal189)r.signal189=true;
   const sentries=typeof service161==='function'?service161(s,2):0;
   if(sentries)r.cover239=3*Math.min(10,sentries);
@@ -372,7 +376,9 @@ const assault16=(()=>{
    if(b.cd>0){b.cd=Math.max(0,b.cd-dt);continue}
    const target=nearest(r.enemies,b,radius(b));
    if(target){
-    shot(r,b,target,'ally');hurt(r,target,(b.t==='tower'?8:12)+b.l);
+    const prior=target.hp;
+    shot(r,b,target,'ally');hurt(r,target,(b.t==='tower'?8:12)+b.l+(b.sentry240?4:0));
+    if(b.sentry240&&typeof hitGuard240==='function')hitGuard240(r,target,prior-target.hp);
     b.cd=1.55;
    }
   }

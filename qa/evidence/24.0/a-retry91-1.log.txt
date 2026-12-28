@@ -1,0 +1,54 @@
+
+BEGIN work240 2026-12-28T09:50:51.796Z
+PASS worker portrait selection, quick send, dual sites, walk, reload, named recall, jobs, Council, capacity, legacy, malformed placements and four touch layouts
+
+PASS work240 2026-12-28T09:50:57.552Z
+
+BEGIN hall21 2026-12-28T09:50:57.553Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-28T09:51:03.729Z
+
+BEGIN city15-ui 2026-12-28T09:51:03.730Z
+01-arrive
+02-ready
+03-paid
+04-stock
+05-plans
+06-place
+07-placed
+08-stroke
+09-erase
+10-expand
+11-hall
+12-empty
+13-upgrade
+14-pin
+15-market
+16-smith
+17-smelt
+18-brew
+19-roles
+20-workers
+21-charter
+22-diplomacy
+23-war
+24-preview
+25-people
+26-review
+27-heir
+28-zoom
+29-sea
+PASS city interactions and previews
+
+PASS city15-ui 2026-12-28T09:51:09.203Z
+
+BEGIN guard239 2026-12-28T09:51:09.204Z
+PASS distinct archers, two taps, reload, council troops, regroup, recorded breach playback
+
+PASS guard239 2026-12-28T09:51:15.152Z
+
+BEGIN hero15-ui 2026-12-28T09:51:15.152Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-28T09:51:23.216Z

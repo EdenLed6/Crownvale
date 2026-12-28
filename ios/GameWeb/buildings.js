@@ -1289,6 +1289,23 @@ var makeBuilding = (() => {
 
   const factories = { keep, house, farm, market, forge, mill, quarry, tower };
   const civic = { barracks, abbey, stable, granary, guild, garden };
+  // Brass studs count advances within a tier. The guild standard grows with the site.
+  function standard240(root,type,l){
+    if(l<2)return;
+    const x=type==='keep'?2.05:1.26,z=type==='keep'?2.19:1.32;
+    const tier=Math.floor((l-1)/3),cloth=roofPaint?.[1]||[deep,jade,claret,0x552574][tier];
+    const h=1.06+.23*tier;
+    const pole=group(root,x,0,z);
+    pole.name='Guild standard '+l;
+    box(pole,tier<2?oak:limestone,0,h/2,0,.091,h,.091);
+    box(pole,tier<2?beam:gold,-.18,h,0,.58,.074,.08);
+    box(pole,cloth,-.19,h-.31,0,.383,.55,.052);
+    box(pole,tier===0?cream:gold,-.19,h-.556,0,.4,.064,.07);
+    for(let i=0;i<1+(l-1)%3;i++)box(pole,light,-.19,h-.139-i*.134,.037,.21,.074,.044);
+    if(tier>=1)box(pole,shadow,0,.207,0,.21,.414,.21);
+    if(tier>=2)box(pole,gold,0,h+.112,0,.16,.157,.157,PI/4);
+    if(tier===3)box(pole,light,0,h+.279,0,.084,.23,.084);
+  }
   return function makeBuilding(type, level = 1, paint = 0, turn = 0, variant = 0, school = '', bells = 0) {
     const root = new THREE.Group();
     root.name = type;
@@ -1305,6 +1322,7 @@ var makeBuilding = (() => {
       box(root, mortar, 0, .142, 0, 3.035, .076, 3.035);
     }
     if (level >= 6) advancedWork(root,type,level);
+    standard240(root,type,level);
     if(level>=4&&school)specialty(root,type,level,school);
     if(type==='keep'&&bells){
       for(const side of [-1,1]){

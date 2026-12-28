@@ -147,6 +147,10 @@ function turretGuard239(v,p){
  if(shot)(v.aim239??=new WeakMap()).set(p,Math.atan2(shot.tx-p.x,shot.tz-p.z));
  const yaw=v.aim239?.get(p)??Math.atan2(v.dx,v.dz);
  stampFront16(v,'#684123',x,y,z,Math.atan2(v.dx,v.dz),0,0,1,.16,.95);
+ if(p.sentry240){
+  stampFront16(v,'gold',x,y+.1,z,0,-PI/2,0,.62);
+  stampFront16(v,'#ffca57',x,y-.1,z,Math.atan2(v.dx,v.dz),0,0,1,.13,.95);
+ }
  const body=v.unit;
  body.position.set(x,y+.39,z);
  body.scale.setScalar(.76);body.rotation.set(0,yaw,0,'YXZ');body.updateMatrix();

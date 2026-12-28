@@ -1,5 +1,13 @@
 # Crownvale | Design memory and critique
 
+## Follow a person or a place, 24.0
+
+- Let either starting point work. A worker can pick a post and a building can pick a worker. Keep quick assignment available. Keep the tapped project in place through crew changes and confirmation.
+- Show the work and its result at the site. An animation cannot create resources, extend a timer or make an unstaffed building look staffed. Retain readable static cues with reduced motion.
+- Distinguish assigned archers from decorative wall sentries. Show the effect of a post before it consumes a slot. Keep previous orders for returning players.
+- Show the next decision first in advanced play, with costs and consequences before commitment. Keep the choice to investigate. Never solve an expedition puzzle through a hint in town.
+- Validate with a first-time player. Observe the first mistaken tap and whether they can recover without help. Automated checks cannot answer this.
+
 ## The first-play standard, 23.9
 
 Give players one recognizable object to follow. Put the outcome next to the control, including where a worker went and when a resource is due. A new management action should pass six checks before release.

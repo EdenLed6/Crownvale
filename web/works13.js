@@ -276,17 +276,21 @@ function worksBoard13(i){
   return '<button data-do="works13:pick-'+n+'" aria-pressed="'+(n===i)+'">'+glyph(structures[c[1]][1])+'<span>'+c[4]+'<small>'+(v.proof&(1<<n)?'Plan ✓':n===v.focus?'Tracking':v.levels[n]+' / 3')+'</small></span></button>';
  }).join('')+'</div>';
  const need=(met,pic,label,detail)=>'<div class="proof13'+(met?' earned13':'')+'">'+glyph(pic)+'<span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span>'+(met?'✓':'')+'</div>';
- const field=regions23[p.region],known=s.domain.known.length;
+ const known=s.domain.known.length;
+ const blocker=lvl(s,p.t)<p.rank?structures[p.t][0]+' level '+p.rank:known<p.research?'Research '+(p.research-known)+' more':!canPay(s,p.price)?'Missing supplies':'';
  const perk='<small>'+(guildGift13(s,a)?'✓ ':v.levels.slice(4*a,4*a+4).filter(Boolean).length+'/4 sites · ')+guildGifts13[a]+'</small>';
  const decisions=done?need(true,'crown','Masterwork',p.lore):
   !open?need(false,'lock',districts13[a-1]+' · '+countWorks13(s,a-1)+'/2','Build two ranks in the previous chapter'):
-  '<div class="chain15">'+(proof?'✓ Plan secured → Build':'Survey → Bring plan home → Build')+'</div><details><summary>Story</summary><p>'+p.lore+'</p></details>'+need(proof,field.pic,field.name+' · Risk '+p.tier+'+',proof?'Plans recovered':(p.mode===3?'Map '+p.cover+'%, then reach the light.':instructions13[p.mode])+' Return alive.')+
+  workSteps240(proof)+
+  (proof?'':route240(p)+cta('works13:'+(busy?'release':'take')+'-'+i,busy?'Stop tracking':v.focus>=0?'Track instead':'Track survey',busy?'':'green'))+
+  '<details class="costs240"'+(proof?' open':'')+'><summary>Building requirements</summary>'+
   need(lvl(s,p.t)>=p.rank,structures[p.t][1],structures[p.t][0]+' · '+lvl(s,p.t)+' / '+p.rank,'')+
-  (p.research?need(known>=p.research,'ink','Research · '+known+' / '+p.research,''): '')+
-  prices(p.price,true)+(proof&&!workReady13(s,p)?'<small>Need '+(lvl(s,p.t)<p.rank?structures[p.t][0]+' '+p.rank:known<p.research?(p.research-known)+' discoveries':'materials marked above')+'</small>':'')+(proof?btn('works13:build-'+i,'Build · +'+50*(p.stage+1)+' XP','cta','Build '+p.title,!workReady13(s,p)):
-   cta('works13:'+(busy?'release':'take')+'-'+i,busy?'Tracking · Unpin':v.focus>=0?'Track instead':'Track on expedition',busy?'':'green'));
+  (p.research?need(known>=p.research,'ink','Research · '+known+' / '+p.research,''):'')+
+  prices(p.price,true)+'</details>'+
+  (proof?btn('works13:build-'+i,blocker?glyph('lock')+blocker:'Build · +'+50*(p.stage+1)+' XP','cta',blocker||'Build '+p.title,!workReady13(s,p)):'')+
+  '<details><summary>Story</summary><p>'+p.lore+'</p></details>';
  const pigment=total?'<div class="tints13">'+['Amber','Jade','Azure'].map((label,k)=>'<button data-do="works13:trim-'+k+'" aria-pressed="'+(v.trim===k)+'">'+label+'</button>').join('')+'</div>':'';
- panel('Great works','build','<div class="guild13" data-work="'+i+'">'+head+watchList13(s)+seals+pactChoice172(s,a)+'<main>'+skyline13(v,a)+'<div><h3>'+p.title+' · '+['I','II','III','✓'][p.stage]+'</h3><small>+'+local+' '+benefits13[a]+(done?'':' · Next +1')+'</small>'+perk+decisions+'</div></main>'+pigment+'</div>',false);
+ panel('Great works','build','<div class="guild13" data-work="'+i+'">'+head+seals+'<main>'+skyline13(v,a)+'<div><h3>'+p.title+' · '+['I','II','III','✓'][p.stage]+'</h3><small>+'+local+' '+benefits13[a]+(done?'':' · Next +1')+'</small>'+decisions+perk+'</div></main>'+pactChoice172(s,a)+watchList13(s)+pigment+'</div>',false);
 }
 const colors13=[0xffad46,0x52e7b3,0x78cdff];
 function skyline13(v,a){
@@ -298,7 +302,7 @@ function skyline13(v,a){
    (h>=2?'<path fill="#ece3ba" d="M-1 -30h2v12h-2z"/><path fill="'+color+'" d="M1 -30l14 4 -14 4Z"/>':'')+
    (h>=3?'<path fill="#ffedb4" d="M-24 0h48v4h-48zM-25 -6h5v7h-5zM20 -6h5v7h-5z"/>':'')+'</g>';
  }
- return '<svg viewBox="0 0 292 69" aria-hidden="true"><rect width="292" height="69" fill="'+['#304356','#4b6376','#755354','#215863','#423751'][a]+'"/><circle cx="218" cy="22" r="15" fill="#ffe2a7"/><path d="M0 44L56 9 99 45 161 19 217 50 263 11 292 42V69H0Z" fill="#142c3e"/>'+row+'<path fill="#253b42" d="M0 62h292v7H0z"/></svg>';
+ return '<svg viewBox="0 0 292 69" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="292" height="69" fill="'+['#304356','#4b6376','#755354','#215863','#423751'][a]+'"/><circle cx="218" cy="22" r="15" fill="#ffe2a7"/><path d="M0 44L56 9 99 45 161 19 217 50 263 11 292 42V69H0Z" fill="#142c3e"/>'+row+'<path fill="#253b42" d="M0 62h292v7H0z"/></svg>';
 }
 let workLight13=null;
 function mountWorks13(s){

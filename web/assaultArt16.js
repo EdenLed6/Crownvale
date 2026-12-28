@@ -364,9 +364,10 @@ function paintFront16(t){
  for(const n of r.allies)siegeUnit16(v,n,true,t);
  for(const n of r.enemies)siegeUnit16(v,n,false,t);
  if(typeof turretGuard239==='function'){
-  v.towers239??=r.forts.filter(n=>n.t==='tower'||n.t==='fortress').slice(0,16);
+  v.towers239??=r.forts.filter(n=>n.t==='tower'||n.t==='fortress').sort((a,b)=>+!!b.sentry240-+!!a.sentry240).slice(0,16);
   for(const b of v.towers239)turretGuard239(v,b);
  }
+ if(typeof ramparts240==='function')ramparts240(v);
  if(r.rally){
   const {x,z}=r.rally;
   stampFront16(v,'banner',x,.06,z,v.cameraAngle);
@@ -427,11 +428,7 @@ function frameSite16(job){
   building.rotation.y=(job.turn||0)*PI/2;
   shell.add(building);g.add(shell,bake(floor,false));
  }
- const worker=new T.Group(),hammer=new T.Mesh(frontModel16('hammer'),vertexMat);
- hammer.userData.batched=true;hammer.position.set(.27,.68,.14);
- worker.add(bake(townsfolkModel(1),false),hammer);
- worker.position.set(a,1.69,-a*.45);worker.rotation.y=-PI/2;
- worker.scale.setScalar(.81);g.add(worker);
+ const crew240=[];
  const progress=new T.Group();
  box3(progress,0x3d2737,0,0,0,1.96,.16,.115);
  const base=bake(progress,false),meter=new T.Group();
@@ -442,7 +439,7 @@ function frameSite16(job){
  bar.position.set(0,up?(job.t==='keep'?4.2:3.32):3.18,0);g.add(bar);
  g.position.set(job.x,0,job.z);
  g.name='Worksite '+job.id;root3.add(g);
- return {g,stage,worker,hammer,shell,bar,fill,a};
+ return {g,stage,crew240,shell,bar,fill,a};
 }
 const reducedSiteMotion16=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')||{matches:false};
 function animateSites16(t,editing){
@@ -457,18 +454,12 @@ function animateSites16(t,editing){
  for(const job of queue||[]){
   if(job.kind==='study'||!Number.isFinite(job.x+job.z)||!(job.total>0))continue;
   if(!sites16.has(job.id))sites16.set(job.id,frameSite16(job));
-  const {stage,worker,hammer,shell,fill,bar,a}=sites16.get(job.id);
+  const {stage,shell,fill,bar}=sites16.get(job.id);
   const f=clamp(1-job.work/job.total,0,1),working=job.hands>0&&!editing;
   shell.scale.y=.09+.91*f;stage.scale.y=.66+.62*f;
   bar.quaternion.copy(cam.quaternion);bar.visible=!editing;
   fill.scale.x=Math.max(.022,f);
-  worker.visible=working;
-  if(working){
-   const phase=moving?t*3:0;
-   worker.position.z=a*.62*Math.sin(phase*.36);worker.position.y=1.69*stage.scale.y;
-   hammer.rotation.x=-.76+.89*Math.sin(phase*3);
-   worker.rotation.x=.115*(1+Math.sin(phase*3));
-  }
+  animateBuilders240(sites16.get(job.id),job,t,moving,working);
  }
  if(!sites16.size)sites16=null;
 }

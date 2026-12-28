@@ -241,11 +241,16 @@ function workPanel16(confirm=''){
  const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No projects</strong><small>Build or research · 1 worker joins automatically</small></section>')+
   (q.length?'<small>2 sites + 1 study · '+q.length+'/6 orders<br>Wins speed up active projects</small>':'')+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
+ const selected=modal.querySelector('.work16 > .selected240')?.dataset.task16;
  const people=modal.querySelector('.roster239')?.open,open=modal.querySelector('.crew17')?.open,supplies=modal.querySelector('.supply174')?.open;
  const services=modal.querySelector('.labor229')?.open;
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+
    census161(s,action)+(q.length?work:'')+crewPanel17(s,open)+councilControls229(s,services)+supplies174(s,supplies,confirm)+(!q.length?work:'')+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
+ if(selected){
+  const row=modal.querySelector('[data-task16="'+selected+'"]');
+  if(row)focusSite240(row);
+ }
  if(people)modal.querySelector('.roster239').open=true;
  modal.firstChild.scrollTop=scroll;
 }
@@ -262,7 +267,8 @@ function jobsAction16(cmd=''){
  }
  if(op==='recall')recall161(s);
  const delta=op==='crewAdd'?1:op==='crewSub'?-1:0;
- const old=roster239(s),assigned=delta&&postWorker17(s,id,delta);
+ const old=beforeWork240(s),assigned=delta&&postWorker17(s,id,delta);
+ if(assigned&&delta>0)namePost240(s,'p'+id,s.town[stationIndex(posts17[id][0])],-1,old);
  let project;
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
@@ -296,10 +302,14 @@ function pollJobs16(){
  }
  const label=hud.querySelector('.jobsToggle16 small'),clock=queueClock16(s);
  if(label&&label.textContent!==clock)label.textContent=clock;
- const pin=pins.querySelector('.siteClock239 time');
- if(pin){
-  const build=s.jobs16.queue.find(j=>j.kind==='build');
-  if(build&&pin.textContent!==etaJob16(build))pin.textContent=etaJob16(build);
+ for(const pin of pins.querySelectorAll('.siteClock239')){
+  const job=s.jobs16.queue.find(j=>j.id===+pin.dataset.job240);
+  if(!job)continue;
+  const eta=etaJob16(job),label=pin.querySelector('time');
+  if(label.textContent!==eta){
+   label.textContent=eta;
+   pin.setAttribute('aria-label','Manage crew at '+structures[job.t][0]+' · '+job.hands+' workers · '+eta);
+  }
  }
  for(const el of modal.querySelectorAll('[data-clock16]')){
   const j=s.jobs16.queue.find(row=>row.id===+el.dataset.clock16);

@@ -1,0 +1,33 @@
+
+BEGIN guard240 2026-12-28T09:50:51.799Z
+PASS persistent tower staffing, gate watch, recalled posts, direct worker repair and save validation
+
+PASS guard240 2026-12-28T09:50:56.841Z
+
+BEGIN opening17 2026-12-28T09:50:56.842Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-28T09:51:00.612Z
+
+BEGIN fieldguide4 2026-12-28T09:51:00.613Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-28T09:51:04.575Z
+
+BEGIN menus25 2026-12-28T09:51:04.576Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2026-12-28T09:51:12.183Z
+
+BEGIN bonds13 2026-12-28T09:51:12.184Z
+PASS 24 histories, 144 milestones, 18 challenge variants, save validation, shared skills, all three powers
+PASS Kingdom, 4 layouts, Wild lands, map hint, two partial returns, pact, undo, mid-board reload, finish, rest
+
+PASS bonds13 2026-12-28T09:51:17.378Z
+
+BEGIN atlas175 2026-12-28T09:51:17.379Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-28T09:51:22.711Z

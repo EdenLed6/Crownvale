@@ -118,22 +118,23 @@ function guildCard219(s,i,msg=''){
   const stock=guildStock219(s,k);
   return btn('citizen190:g-'+k+'-tab',goodsArt219(k,2)+(stock?'<b>'+stock+'</b>':''),k===i?'lit':'',t.good+(stock?', '+stock+' in store':''));
  }).join('');
- const button=(key,label,active=true,cls='')=>btn('citizen190:g-'+i+'-'+key,label,cls,'',!active);
+ const names={send:'Pack '+def.raw+' · '+def.units+' '+materialName10(def.input),buy:'Import '+def.mid+' · '+p.ask+' gold',sell:'Sell '+def.good+' · +'+p.sale+' gold'};
+ const button=(key,label,active=true,cls='')=>btn('citizen190:g-'+i+'-'+key,label,cls,names[key]||'',!active);
  const flow=['raw','mid','stock'].map((key,k)=>'<span class="'+(r[key]?'loaded':'')+'">'+goodsArt219(i,k)+'<b>'+[def.raw,def.mid,def.good][k]+'</b>×'+r[key]+'</span>').join('<em>›</em>');
  const status=!p.finish?'Build '+structures[def.finish][0]:!p.space?'Storage full':!p.source?'Import or build '+structures[def.source][0]:
   !p.market?'Build Bazaar for trade':r.career===2?'School · 1 win per batch':'One step per win';
- const need=!p.finish?'Pack '+def.raw:!p.source?'Supply paused':p.balance<def.units?'Short '+(def.units-p.balance):'Pack '+def.raw;
+ const need=p.finish&&p.source&&p.balance<def.units?'Short '+(def.units-p.balance):'Pack';
  const train=r.career===0?button('train',portrait190(s,mentor.site)+'Train '+def.name,p.teach):'';
  const future=r.career===1?'<span class="future219"><small>'+def.name+' · Choose a career · 1 '+def.good+'</small><span>'+
   button('school',def.school+'<small>1 win / batch</small>',p.teach)+button('shop',def.shop+'<small>Export +2 '+icon('gold')+'</small>',p.teach)+'</span></span>':'';
- return '<summary>'+icon('chest')+'Guild orders <b>'+p.total+'/'+p.cap+'</b><span>⌄</span></summary>'+
+ return '<summary>'+icon('chest')+'Guild orders <b>'+p.total+'/'+p.cap+'</b><span aria-hidden="true">'+iconLine('<path d="M6 11l10 10 10-10"/>')+'</span></summary>'+
   '<section class="work219"><div class="tabs219">'+tabs+'</div>'+
   '<div class="flow219">'+flow+'</div>'+
   '<small class="status219" role="status">'+(msg||status)+'</small>'+
   '<div class="deals219">'+button('send','<strong>'+need+'</strong>'+glyph(def.input)+' '+def.units,p.send)+
-   button('buy','<strong>Import '+def.mid+'</strong>'+icon('gold')+' '+p.ask,p.buy)+
-   button('sell','<strong>Sell '+def.good+'</strong>'+icon('gold')+' +'+p.sale,p.sell,'sell219')+'</div>'+
-  '<small>'+(p.wanted?'In demand · +3 gold':p.roads?'Roads · +1 trade':'Link 2 buildings · +1 trade')+'</small>'+
+   button('buy','<strong>Import</strong>'+icon('gold')+' '+p.ask,p.buy)+
+   button('sell','<strong>Sell</strong>'+icon('gold')+' +'+p.sale,p.sell,'sell219')+'</div>'+
+  forecast240(s,i,r,p)+'<small>'+(p.wanted?'In demand · +3 gold':p.roads?'Roads · +1 trade':'Link 2 buildings · +1 trade')+'</small>'+
   '<div class="pupil219">'+(r.career>=2?portrait190(s,mentor.site)+def.name+' · '+(r.career===2?def.school+' · 1 win / batch':def.shop+' · +2 gold'):
    !partner?'Mentor needs '+structures[mentor.site][0]:
    !r.career?'<small class="guildNeed239">'+goodsArt219(i,2)+def.aim+' · '+r.stock+'/1 '+def.good+'</small>'+train:future)+'</div></section>';
@@ -156,6 +157,8 @@ function guildAction219(arg){
   save();rebuild();screen();soundCue('gear');
  }
  panel.dataset.trade=id;panel.innerHTML=guildCard219(state,i,msg);
+ const active=panel.querySelector('[data-do="citizen190:'+arg+'"]:enabled')||panel.querySelector('.tabs219 .lit');
+ active.focus({preventScroll:true});
  panel.scrollIntoView({block:'nearest'});
 }
 document.addEventListener('toggle',e=>{

@@ -114,6 +114,17 @@ function validRoster161(s){
  if(!validPosts17(s))return false;
  const names=s.hands239;
  if(names!==undefined&&(!Array.isArray(names)||names.length>110||!names.every(v=>v===null||typeof v==='string'&&/^(?:[pc][012]|j[1-9]\d{0,15})$/.test(v))))return false;
+ const assigned=new Set();
+ for(const site of s.town)if(site?.employees240!==undefined){
+  const ids=site.employees240;
+  if(!Array.isArray(ids)||ids.length>110||!(site.t==='council'||posts17.some(row=>row[0]===site.t)))return false;
+  for(const id of ids){
+   if(!Number.isInteger(id)||id<0||id>=110||assigned.has(id))return false;
+   const key=names?.[id];
+   if(!key||(site.t==='council'?key[0]!=='c':key!=='p'+posts17.findIndex(row=>row[0]===site.t)))return false;
+   assigned.add(id);
+  }
+ }
  const base=s.settlers161??founders161(s);
  return Number.isSafeInteger(base)&&base>=2&&base<=149*36+12&&s.settlers161!==null&&
   commitments161(s)<=roster161(s);

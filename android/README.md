@@ -1,4 +1,4 @@
-# Crownvale 23.9 for Android
+# Crownvale 24.0 for Android
 
 The installable APK uses the project's local debug signer. The Android App Bundle is an **unsigned staging artifact**. Nothing has been uploaded to Google Play.
 
@@ -20,7 +20,7 @@ The project targets **Android 16, API 36** and supports Android 8, API 26 or lat
 
 ## Verification evidence
 
-See [23.9 QA](../qa/Review-23.9.md) for application version 23.9, code 47. The project preserves the test signing identity, asset origin and save key. A v1 backup is retained during migration and Settings > Your save can export or restore a kingdom locally. No keystore is shipped in the source ZIP.
+See [24.0 QA](../qa/Review-24.0.md) for application version 24.0, code 48. The project preserves the test signing identity, asset origin and save key. A v1 backup is retained during migration and Settings > Your save can export or restore a kingdom locally. No keystore is shipped in the source ZIP.
 
 Offline error dialogs display an error code, Android API and WebView version. CV01 indicates an unavailable WebView. CV02 and CV03 identify main page load errors. CV04 means the startup hook is missing. CV05 and CV06 identify renderer crashes and process eviction. Retry recreates the activity without clearing storage. See `RealmActivity.java:109-165`.
 

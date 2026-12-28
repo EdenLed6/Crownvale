@@ -1,0 +1,26 @@
+
+BEGIN city240 2026-12-28T09:50:51.790Z
+PASS real assignment, delivery, individual site clocks, crew sizes, edit, reduced motion, reload and four viewports
+
+PASS city240 2026-12-28T09:50:55.872Z
+
+BEGIN work239 2026-12-28T09:50:55.873Z
+PASS staffed output, partial clock, duplicate sites, cap, offline, roster identity, touch drag, recall, walk, upgrade and four widths
+
+PASS work239 2026-12-28T09:50:59.821Z
+
+BEGIN guide31 2026-12-28T09:50:59.822Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-28T09:51:05.592Z
+
+BEGIN city27 2026-12-28T09:51:05.593Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 85 []
+
+PASS city27 2026-12-28T09:51:12.176Z
+
+BEGIN guild219 2026-12-28T09:51:12.176Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2026-12-28T09:51:17.384Z

@@ -8,7 +8,8 @@ function roster239(s){
  for(const [i,n] of s.domain.workers.entries())if(n)need.set('c'+i,n);
  for(const j of s.jobs16?.queue||[])if(j.hands)need.set('j'+j.id,j.hands);
  const released=release239?.owner===s&&need.get(release239.key)<release239.previous?release239.id:-1;
- const list=Array.from({length:Math.max(workforce(s),commitments161(s))},(_,id)=>{
+ const capacity=Math.max(workforce(s),commitments161(s));
+ const list=Array.from({length:Math.max(capacity,(s.hands239?.findLastIndex(Boolean)??-1)+1)},(_,id)=>{
   const key=s.hands239?.[id];
   if(!need.get(key)||id===released)return null;
   need.set(key,need.get(key)-1);return key;
@@ -18,11 +19,18 @@ function roster239(s){
   while(list[i])i++;
   list[i++]=key;
  }
- return list;
+ while(list.length>capacity&&!list.at(-1))list.pop();
+ let idle=freeHands(s);
+ return list.map(v=>{
+  if(v)return v;
+  if(idle>0){idle--;return null}
+  return undefined;
+ });
 }
 function remember239(s){
  if(!s.hands239&&!commitments161(s))return;
- const next=roster239(s);
+ const next=roster239(s).map(v=>v??null);
+ if(typeof reconcile240==='function')reconcile240(s,next);
  if(next.every((v,i)=>v===s.hands239?.[i])&&next.length===s.hands239?.length)return;
  s.hands239=next;
 }
@@ -46,9 +54,10 @@ function crewStep239(s,key,cap,ctrl,slotAction='',slotLabel=''){
   ctrl(true,send,idle>=0&&n<cap?name239(idle):'')+'</div>';
 }
 function staffTrip239(index,delta,key,old,site){
- const prior=old.indexOf(null),now=roster239(state);
+ const now=roster239(state),prior=now.findIndex((v,i)=>v===key&&old[i]===null);
  const id=delta===1?prior:old.findLastIndex((v,i)=>v===key&&now[i]!==v);
  if(id<0)return;
+ if(delta<0&&!site&&old.where?.[id])index=state.town.indexOf(old.where[id]);
  if(typeof workerTrip229==='function')workerTrip229(index,delta,id,site);
  const target=modal.querySelector('[data-person239="'+id+'"]');
  if(target&&!state.motion6&&delta>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -111,18 +120,12 @@ if(typeof document!=='undefined'&&document.addEventListener){
 function rosterView239(s){
  const team=roster239(s),groups=new Map(),active=[0,1,2].map(i=>service161(s,i));
  for(const [id,role] of team.entries()){
+  if(role===undefined)continue;
   const k=role?.[0]==='c'&&active[+role[1]]--<=0?'reserve':role;
-  if(!groups.has(k))groups.set(k,[]);
-  groups.get(k).push(id);
+  const group=k?.[0]==='p'?k+':'+s.town.indexOf(place240(s,k,id)):k;
+  if(!groups.has(group))groups.set(group,{key:k,ids:[]});
+  groups.get(group).ids.push(id);
  }
- const place=k=>{
-  if(!k)return 'Idle';
-  if(k==='reserve')return 'Council reserve';
-  const n=+k.slice(1);
-  if(k[0]==='p')return structures[posts17[n][0]][0];
-  if(k[0]==='c')return ['Foresters','Scribes','Guards'][n];
-  return titleJob16(s.jobs16.queue.find(j=>j.id===n));
- };
- const entries=Array.from(groups,([key,ids])=>'<div><b>'+place(key)+'</b><span>'+ids.map(id=>'<span>'+workerFace229(id,true)+name239(id)+'</span>').join('')+'</span></div>').join('');
+ const entries=Array.from(groups.values(),({key,ids})=>rosterRow240(s,key,ids)).join('');
  return '<details class="roster239"><summary>Who works where</summary>'+entries+'</details>';
 }

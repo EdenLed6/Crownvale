@@ -1,0 +1,25 @@
+
+BEGIN late240 2026-12-28T09:50:51.802Z
+PASS Great works, court affordability and cancellation, companion selection and guild projections in four layouts
+PASS 320 60 work states
+PASS 390 60 work states
+PASS 568 60 work states
+PASS 412 60 work states
+PASS keyboard, hover, Back and cancellation
+
+PASS late240 2026-12-28T09:51:00.492Z
+
+BEGIN trail161 2026-12-28T09:51:00.492Z
+PASS tracked route, current step, completion, wrong trip, unfinished hunt, paid order, partial counts, reload and four viewports
+
+PASS trail161 2026-12-28T09:51:08.688Z
+
+BEGIN roundtrip10 2026-12-28T09:51:08.689Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-28T09:51:12.592Z
+
+BEGIN works13 2026-12-28T09:51:12.593Z
+PASS Great works { passes: 60, resumes: 60, modes: 10 } reachability, constraints, build, save, 4 widths
+
+PASS works13 2026-12-28T09:51:17.983Z

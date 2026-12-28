@@ -16,16 +16,23 @@ function town239(){
  if(!quiet239())cue.animate([{outlineStyle:'solid',outlineWidth:'2px',outlineOffset:'0px',outlineColor:'#ffeaba'},{outlineOffset:'4px',outlineColor:'transparent'}],{duration:820,iterations:2});
 }
 function project239(){
- const job=state.jobs16?.queue.find(j=>j.kind==='build');
- if(!job)return;
- const el=document.createElement('button');
- el.type='button';el.dataset.do='jobs16';el.className='siteClock239';
- el.setAttribute('aria-label','Manage crew at '+structures[job.t][0]);
- el.innerHTML=crewIcon229()+'<b>'+job.hands+'</b><time>'+etaJob16(job)+'</time>';
- pins.append(el);pinList.push({el,n:job,y:3.15,banner:true,project239:true});
+ for(const job of state.jobs16?.queue||[]){
+  if(job.kind==='study')continue;
+  const el=document.createElement('button');
+  el.type='button';el.dataset.do='site240:'+job.id;el.className='siteClock239';el.dataset.job240=job.id;
+  el.setAttribute('aria-label','Manage crew at '+structures[job.t][0]+' · '+job.hands+' workers · '+etaJob16(job));
+  el.innerHTML=crewIcon229()+'<b>'+job.hands+'</b><time>'+etaJob16(job)+'</time>';
+  pins.append(el);pinList.push({el,n:job,y:job.t==='keep'?5:3.55,banner:true,project239:true});
+ }
 }
-function hideProject239(x,y){
- return y>innerHeight-194||pinList.some(p=>!p.project239&&!p.el.hidden&&Math.abs(x-p.el._px42)<(p.banner?121:78)&&Math.abs(y-p.el._py42)<49);
+function hideProject239(x,y,el){
+ if(y>innerHeight-180||x>innerWidth-107&&y<300)return true;
+ for(const p of pinList){
+  if(p.el===el)break;
+  if(p.el.hidden)continue;
+  if(Math.abs(x-p.el._px42)<(p.project239?108:p.banner?121:78)&&Math.abs(y-p.el._py42)<49)return true;
+ }
+ return false;
 }
 
 function source239(b){
@@ -58,7 +65,8 @@ function impact239(q,known,effectText){
 function fly239(items,b){
  document.querySelectorAll('.flight239').forEach(e=>e.remove());
  pulse9();
- if(quiet239()||!modal.hidden||state.journey||townEditor)return;
+ if(quiet239()||items.length===0||!modal.hidden||state.journey||townEditor)return;
+ delivery240(b||state.town.find(n=>yields[n.t]===items[0][0]));
  for(const [key] of items){
   const site=b||state.town.find(n=>yields[n.t]===key);
   const end=hud.querySelector('[data-stock="'+key+'"]');

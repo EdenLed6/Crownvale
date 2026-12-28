@@ -24,7 +24,7 @@ function buildingStats(t,l){
  if(yields[t])return [line(yields[t],supplyNames[yields[t]]+' / '+rate239(state,t),l),...(t==='house'?[line('heart','Health',4*l),line('helm','Beds',beds161(t,l))]:[])];
  return ({
   keep:[line('crown','Level cap',l),line('heart','Health',5*l),line('helm','Worker cap',keepCaps161[l])],
-  tower:[line('sword','Attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
+  tower:[line('sword','Hero attack',2*l)],forge:[line('fire','Gear level cap',l)],barracks:[line('sword','Attack',2*l)],
   abbey:[line('potion','Tonic healing',5*l)],stable:[line('wolf','Field speed',4*l+'%')],
   granary:[line('food','Food / harvest',l)],guild:[line('wood','Wood / win',2*l),line('stone','Stone / win',2*l)],
   garden:[line('food','Tonic cost',Math.max(1,8-l)),line('heart','Health',2*Math.max(0,l-7))]
@@ -78,7 +78,7 @@ function management(i,paid=false){
  '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / '+rate239(state,t)+'<small class="auto229">Level '+l+'</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
   (upgrading?upgradeCrew229(state,upgrading):'')+
   production229(state,i)+
-  (typeof stationGuard229==='function'?stationGuard229(state,t):'')+
+  (typeof stationGuard229==='function'?stationGuard229(state,t,i):'')+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
   (shared?'<small>Best level counts · '+best+'</small>':'')+stats+
  (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c,true)+help+upgradeOffer229(state,b,i,req):'')+
@@ -121,6 +121,7 @@ function upgrades(filter='all'){
  if(typeof worksNav13==='function')worksNav13(state,modal);
  layoutHall14(modal);
  if(typeof peopleStrip209==='function')peopleStrip209();
+ townLedger240();
 }
 function makePlayClock(){
  let previous,owner;
@@ -380,6 +381,7 @@ function craftCatalog(arg){
   const r=items.find(item=>item.id===value);
   if(!r||book.selected!==value||book.receipt===value||list.querySelector('details[open]'))return;
   if(!buyQuote10(state,r,book.qty,book.stamp))return craftCatalog('pick-'+value);
+  smithStrike240(r.site);
   finishProject10(state,r.id,book.qty);
   book.receipt=r.id;
   save();screen();soundCue('gear');made={...r,qty:book.qty};

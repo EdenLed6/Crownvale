@@ -225,13 +225,14 @@ function townsfolkModel(job){
 
 function cityWorkers(){
  const {paths,alleys,tile}=townRoutes();
+ const register=o=>{root3.add(o);cityScenery.push(o);return o};
+ if(typeof townWatch240==='function')townWatch240(register);
  if(!paths.length&&!alleys.length)return null;
  const yards=typeof yardScenes179==="function"?yardScenes179(tile,alleys):null;
  const growth=state.town.reduce((sum,b)=>sum+1+(b.l-1)*.46,0);
  const settlers=state.realms5?borough5(state,state.realms5).households:0;
  const count=Math.min(state.quality?36:14,3+Math.floor(growth*.55)+settlers);
  const crews=Math.min(8,count),citizens=[],wagons=[];
- const register=o=>{root3.add(o);cityScenery.push(o);return o};
  const stalls=typeof wardMarket7==='function'&&wardMarket7(state,register);
  const courtFlags=typeof realmCourtFlags5==='function'?realmCourtFlags5(state,register):null;
  const riverTraffic=typeof ferryTraffic42==='function'&&ferryTraffic42(state,register);
