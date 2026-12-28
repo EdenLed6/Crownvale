@@ -1,0 +1,30 @@
+
+BEGIN work229 2026-12-28T00:22:03.773Z
+PASS building hire and release, job speed, council, disabled slots, storage, classic, reload and four touch layouts
+
+PASS work229 2026-12-28T00:22:09.999Z
+
+BEGIN kingdom9 2026-12-28T00:22:10.001Z
+PASS district layout, blockers, 360 voyages, custody, legacy, malformed, restore { generations: 43 }
+
+PASS kingdom9 2026-12-28T00:22:18.795Z
+
+BEGIN craft31 2026-12-28T00:22:18.798Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-28T00:22:23.967Z
+
+BEGIN phone8 2026-12-28T00:22:23.969Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-28T00:22:28.238Z
+
+BEGIN journal161 2026-12-28T00:22:28.239Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-28T00:22:33.220Z
+
+BEGIN atelier12 2026-12-28T00:22:33.221Z
+PASS 150 distinct item and worn geometries, fitted preview rotation, 5 layouts, safe craft, inventory [ 150, 150, 13, 462 ]
+
+PASS atelier12 2026-12-28T00:22:38.413Z

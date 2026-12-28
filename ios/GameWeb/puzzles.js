@@ -12,7 +12,7 @@ const puzzleUI=(()=>{
  const glyph=(name,color)=>'<svg aria-hidden="true" class="pzIcon" viewBox="0 0 48 48" stroke="#24192a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+
   (color?'<path fill="'+color+'" d="M24 1L44 11V35L24 47L4 35V11Z"/><g transform="translate(6 6) scale(.75)" color="#fff7d4">'+symbols[name]+'</g>':symbols[name])+'</svg>';
  const marked=(yes,txt)=>'<span class="pzFlag '+(yes===null?'':yes?'pzGood':'pzBad')+'" aria-label="'+txt+'">'+(yes===null?'·':yes?'✓':'×')+'</span>';
- function open(id,title,pic,left,right,note,hint,status,ready,next){
+ function open(id,title,pic,left,right,note,hint,status,ready,next,progress,total){
   const last=modal.querySelector('.pz[data-board="'+id+'"]'),pos=last?.parentElement.scrollTop||0;
   const prev=last&&document.activeElement.dataset.do;
   const show=hint?!last?.querySelector('.pzHint'):false;
@@ -22,6 +22,7 @@ const puzzleUI=(()=>{
    right+(show?'<div class="pzHint" id="pzTip" role="status">'+note+'</div>':'')+'</div></div>',false);
   const card=modal.querySelector('.card');
   card.classList.add('pzCard');
+  if(typeof boardMeter229==='function')boardMeter229(card,progress,total);
   card.scrollTop=pos;
   const buttons=[...card.querySelectorAll('[data-do]:not(:disabled)')];
   card.setAttribute('aria-describedby','pzResult');
@@ -79,7 +80,7 @@ const puzzleUI=(()=>{
    'Moon and Stag stay together. Oak must come before the pair. What goes first?';
   const status=correct?'All clues match':!items.length?'Tap in order, left to right':right+' / '+rules.length+' match'+(verdicts.includes(false)?' · Check ×':'');
   open(sky?'sky':'choir',sky?'The stolen noon':'The stone choir',sky?'crown':'brassKey',left,board,tip,hint,status,correct,
-    full?(sky?'solveSky':'solve'):(sky?'selectSky:':'seal:')+names.findIndex((_,i)=>!items.includes(i)));
+    full?(sky?'solveSky':'solve'):(sky?'selectSky:':'seal:')+names.findIndex((_,i)=>!items.includes(i)),right,rules.length);
  }
  const bowl='<svg class="pzBowl" viewBox="0 0 60 32" aria-hidden="true" stroke="#17142b" stroke-linejoin="round" stroke-width="3">'+
   '<path fill="#99674e" d="M22 13H38L36 24L44 30H16L24 24Z"/><path fill="#bd6531" d="M3 5H57L43 19H17Z"/>'+
@@ -106,7 +107,7 @@ const puzzleUI=(()=>{
   const board='<div class="pzPips" aria-hidden="true">'+v.map(on=>'<span class="'+(on?'pzBurn':'')+'"></span>').join('')+'</div>'+
    tools('hint','clear',null,false,'solve','Ring the bell',!done);
   const tip=done?'The bell is ready.':plan?'Try brazier '+plan[0]+'. '+plan.length+' tap'+(plan.length===1?'':'s')+' to go.':'Reset the watch and try again.';
-  open('fire','The frozen watch','fire',left,board,tip,hint,done?'All five flames are burning':total+' / '+v.length+' burning',done,'light:0');
+  open('fire','The frozen watch','fire',left,board,tip,hint,done?'All five flames are burning':total+' / '+v.length+' burning',done,'light:0',total,v.length);
  }
  function nine(hint=false){
   const s=state;
@@ -131,7 +132,7 @@ const puzzleUI=(()=>{
    '</div><div class="pzCaption">Gold stays fixed. Tap a loose number to lift it.</div>'+
    tools('nineHint','nineReset','undoNine15',nineOwner15!==s||!undoNine15.length,'checkNine','Test the square',!!available.length);
   open('nine','The ninth stone','heart',left,right,'8 + 3 + 4 = 15. The center is 5. Opposite corners total 10.',hint,
-   count===8?'All eight lines match':count+' / 8 lines complete',count===8,available.length?'digit:'+available[0]:'checkNine');
+   count===8?'All eight lines match':count+' / 8 lines complete',count===8,available.length?'digit:'+available[0]:'checkNine',count,8);
  }
  return {shrine:(j,hint=false)=>j.id===1?sequence(j,hint,false):fire(j,hint),sky:(j,hint=false)=>sequence(j,hint,true),nine};
 })();

@@ -710,6 +710,7 @@ function updateActorWorld1810(force){
  if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);
 }
 function rebuild(){
+ if(typeof clearCrew229==='function')clearCrew229();
  if(typeof finishCross42==='function')finishCross42();
  clearConstruction();discardVacantModels();
  if(typeof frontView16!=='undefined'){frontView16=null;sites16=null}
@@ -886,6 +887,7 @@ function animateWorld(t){
   paintFront16(t);drawWorld();return;
  }
  const editing=syncCityEditor();
+ if(typeof animateCrew229==='function')animateCrew229(t,editing);
  if(zone<0&&typeof animateSites16==='function')animateSites16(t,editing);
  if(typeof moveLight13==='function')moveLight13(state,t);
  if(typeof animateStory10==='function')animateStory10(t,editing);

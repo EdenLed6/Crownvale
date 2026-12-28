@@ -111,7 +111,7 @@ function siegeEntry14(s,i){
  if(!s.council13)return '';
  const v=s.siege14,r=v?.run,active=r&&!siegeState14(r).over;
  const n=active?r.id:i+((v?.wins&(1<<i))?6:0),k=n%6,blocks=reserves15(s,k);
- return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Formation training · ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
+ return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Turn-based · ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
  (blocks?'<small class="reserve14">'+blocks+' raid block'+(blocks===1?'':'s')+(s.council13.owner[k]===3?' active':' stored until claimed')+'</small>':'');
 }
 function diagram15(s,id){
@@ -137,17 +137,18 @@ function wave15(id,run,a,preview){
  const units=[...orders14[formation]].map((u,i)=>{
   const hit=impact.hit[i],changed=orders14[order][i]!==u;
   const mark=hit?'Wall -'+hit:impact.losses[i]?'Shield -1':w[i]==='.'?'Empty':'✓ Block';
-  return '<span class="'+(changed?'changed15 ':'')+(hit?'hit15':'')+'">'+unit15(u)+ranks14[u][1]+'<b>'+mark+'</b></span>';
+  const move=[1,0,2][i],label=move&&preview===move?'Undo swap':['Swap left with center','Hold positions','Swap right with center'][i];
+  return btn('siege14:wing'+move+'-'+id+'-'+step,'<span class="'+(changed?'changed15 ':'')+(hit?'hit15':'')+'">'+unit15(u)+ranks14[u][1]+'<b>'+mark+'</b></span>','unit229',ranks14[u][1]+' · '+label+' · '+mark);
  }).join('');
  const lanes=guard.map((n,i)=>'<span>'+(i+1)+' '+['Left','Center','Right'][i]+(n?' ◈ +1':'')+'</span>').join('');
  const controls=[1,0,2].map(m=>{
   const f=formation14(order,m),c=clash14(w,f,guard);
-  return '<button type="button" data-do="siege14:'+m+'-'+id+'-'+step+'" aria-pressed="'+(preview===m)+'" class="'+(c.damage?'hurt14':'safe14')+'">'+['Hold','1 ↔ 2','2 ↔ 3'][m]+'<b>'+(c.damage?'Wall -'+c.damage:c.losses.some(Boolean)?'Use cover':'No hit')+'</b></button>';
+  return '<button type="button" data-do="siege14:'+m+'-'+id+'-'+step+'" aria-pressed="'+(preview===m)+'" class="'+(c.damage?'hurt14':'safe14')+'">'+['Hold','Swap left','Swap right'][m]+'<b>'+(c.damage?'Wall -'+c.damage:c.losses.some(Boolean)?'Use cover':'No hit')+'</b></button>';
  }).join('');
  return '<div class="battle15" data-preview="'+(preview??'')+'"><div class="lane15"><div class="wave14">Wave '+(step+1)+' / '+waves.length+'<span class="wall15">Wall '+hp+'/'+run.hp+' '+wall+'</span></div>'+
  (next?'<div class="lineNext14">Next wave</div><div class="wings14 later14">'+rankRow14(next)+'</div>':'')+
  '<div class="lineNext14 now15">Attacking now</div><div class="wings14 threat14">'+rankRow14(w,true)+'</div><div class="floors15">'+lanes+'</div>'+
- '<div class="wings14 force14">'+units+'</div></div><div class="resolveBox15"><small>'+(preview==null?'Preview a move · Formation stays':impact.damage>=hp?'Wall will fall':blocked?'Cover spent this wave':'Formation stays for next wave')+'</small>'+
+ '<div class="wings14 force14">'+units+'</div></div><div class="resolveBox15"><small>'+(preview==null?'Swap a side with center or hold':impact.damage>=hp?'Wall will fall':blocked?'Cover spent this wave':'Keep this line for next wave')+'</small>'+
  '<div class="moves14">'+controls+'</div>'+cta('siege14:commit-'+id+'-'+step,'Resolve wave'+(preview==null?'':' · Wall '+Math.max(0,hp-impact.damage)),'green resolve15',preview==null)+
  '<details><summary>Unit counters</summary><div class="lessons151">'+gestureDemo151('swap')+'</div><div class="rule14">'+ranks14.map(([,n,k])=>'<span>'+n+' › '+k+'</span>').join('')+'</div></details></div></div>';
 }
@@ -197,6 +198,11 @@ function lastHit15(run){
 }
 function siegeAction14(cmd){
  if(state.journey||!state.council13)return;
+ const wing=/^wing([012])-(\d{1,2})-(\d)$/.exec(cmd);
+ if(wing){
+  const pending=modal.querySelector('.battle15')?.dataset.preview;
+  cmd=(pending===wing[1]?'0':wing[1])+'-'+wing[2]+'-'+wing[3];
+ }
  const m=/^(open|start|withdraw|commit|[012])-(\d{1,2})(?:-(\d))?$/.exec(cmd);
  if(!m)return;
  const id=+m[2],op=m[1];

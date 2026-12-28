@@ -93,6 +93,26 @@ const assault16=(()=>{
    if(q)r.next.push({...q,t:threats[pattern[i]]});
   }
  }
+ // Read the same flow field the assault uses. Defenders, repairs and breaches can change the approach.
+ function forecast(r){
+  const g=grid(r),lanes=[];
+  for(const unit of r.next){
+   const flow=route(r,g,unit.t==='sapper'?'sap':'foe',r.keep);
+   let cell=idx(g,unit);
+   const line=[];
+   while(cell>=0&&line.length<C){
+    const p=spot(g,cell);line.push(p);
+    if(g.block[cell])break;
+    cell=flow.parent[cell];
+   }
+   lanes.push(line);
+  }
+  const lane=lanes[0]||[];
+  const post=lane.length?groundSpot(r,lane.reduce((a,p)=>Math.abs(d2(p,r.keep)-49)<Math.abs(d2(a,r.keep)-49)?p:a)):null;
+  return {lanes,post};
+ }
+ const radius=b=>5.8+.16*b.l;
+ const lastHit=new WeakMap();
  const stats={
   raider:[59,.91,11,1.19,1.25],sapper:[67,.86,8,1.25,1.38],rider:[68,1.65,15,1.28,1.46],archer:[45,.86,9,5.05,1.72],
   pike:[94,1.77,12,1.61,1.03],bow:[68,1.56,10,5.15,1.26],horse:[106,2.44,15,1.48,1.15],worker:[1,0,0,0,1]
@@ -235,6 +255,7 @@ const assault16=(()=>{
   if(u.range>3)shot(r,u,b,ally?'ally':'enemy');
   const bonus=u.t==='sapper'&&b.l?3.5:u.t==='pike'&&b.t==='rider'||u.t==='horse'&&b.t==='archer'?1.8:1;
   hurt(r,b,Math.round(u.force*bonus*(!ally&&active(r,'rush')?2.15:1)));
+  if(!ally&&b===r.keep)lastHit.set(r,u.t);
  }
  function walk(g,u,p,stop){
   const d=Math.sqrt(d2(u,p)),ahead=Math.min(u.speed*dt*(g.roads[idx(g,u)]?1.18:1),d-stop);
@@ -316,7 +337,7 @@ const assault16=(()=>{
    if(e.clock>=3.99){
     e.clock=0;
     shot(r,r.enemies[0],r.keep,'enemy');
-    hurt(r,r.keep,46);
+    hurt(r,r.keep,46);lastHit.set(r,'fire');
    }
   }
   for(let i=r.shots.length-1;i>=0;i--){
@@ -330,7 +351,7 @@ const assault16=(()=>{
   for(const b of g.ranged){
    if(b.dead)continue;
    if(b.cd>0){b.cd=Math.max(0,b.cd-dt);continue}
-   const target=nearest(r.enemies,b,5.8+.16*b.l);
+   const target=nearest(r.enemies,b,radius(b));
    if(target){
     shot(r,b,target,'ally');hurt(r,target,(b.t==='tower'?8:12)+b.l);
     b.cd=1.55;
@@ -392,7 +413,7 @@ const assault16=(()=>{
   if(r.phase==='prepare'&&(r.time!==0||r.wave!==1||r.allies.length!==r.roster.length||!r.next.length))return false;
   return (r.phase==='lost')===r.keep.dead&&(r.phase!=='won'||r.wave===r.waves&&!r.next.length&&!r.enemies.length);
  }
- return {create,tick,order,valid,threat};
+ return {create,tick,order,valid,threat,forecast,radius,lastBlow:r=>lastHit.get(r)};
 })();
 function createAssault16(s,id=0,elite=false){return assault16.create(s,id,elite)}
 function tickAssault16(r,dt){assault16.tick(r,dt)}

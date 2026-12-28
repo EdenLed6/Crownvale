@@ -1,0 +1,20 @@
+
+BEGIN guard229 2026-12-28T00:22:03.783Z
+PASS Highkeep, 4 touch profiles, path preview, rally post, volley, repair, reload, cause of defeat and projected tower range
+
+PASS guard229 2026-12-28T00:22:13.866Z
+
+BEGIN front16 2026-12-28T00:22:13.868Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-28T00:22:26.676Z
+
+BEGIN gear4 2026-12-28T00:22:26.677Z
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+
+PASS gear4 2026-12-28T00:22:32.718Z
+
+BEGIN regalia13 2026-12-28T00:22:32.719Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2026-12-28T00:22:37.407Z

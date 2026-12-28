@@ -35,6 +35,7 @@ function frontCam16(projectOnly=false){
  cam.lookAt(x,.7,z);
  cam.updateProjectionMatrix();cam.updateMatrixWorld();
  if(!projectOnly)cullValley();
+ if(typeof paintGuard229==='function')paintGuard229(v.run);
 }
 function panFront16(dx,dy){
  const v=frontView16;

@@ -1,5 +1,15 @@
 # Crownvale | Design memory and critique
 
+## The first-play standard, 22.9
+
+A player should understand what can be touched, what it costs, how to reverse it, and what changed by playing. Keep deliberate uncertainty in adventure clues and puzzle solutions. Teach the controls, stakes, timing and consequences even there. Preserve choices, challenge and existing saves.
+
+- Put assignment on the workplace itself. Show an empty place, the effect of filling it and the effect of another worker. Distinguish an automatic harvest from expedition rewards and labor on a timed project.
+- Show threats on the actual ground. Preview where defenders will stand and how to issue orders. Explain a defeat with the actual attacker and a useful response.
+- Attach costs, time, capacity, missing prerequisites and source to the current object. A preview must leave the player's place intact. Keep advanced detail optional.
+- Test an uncoached first session. Aim for recognizing purpose in three seconds, staffing from the building in at most three taps, and recognizing threat direction and puzzle controls within five seconds. Observe failed attempts and mistaps. A scripted pass alone cannot establish comprehension.
+- All current playtime goals refer to 200 meaningful active hours. Keep existing content. Exclude timers and unattended runs from evidence.
+
 ## How to decide
 
 The player owns a town, reads the land and makes a choice. When a feature is unclear, first try changing what the player can see, touch or compare. Reserve text for a clue, a consequence or a number the picture cannot carry.
@@ -8,7 +18,7 @@ The player owns a town, reads the land and makes a choice. When a feature is unc
 - **Ownership.** In normal play show people working, movement, trade and growth. Clear away scenery when placing, painting or styling. Preserve the player's roofs, river crossing and drawn work as spatial references. Never seed fake streets where a player should be free to build.
 - **Exploration.** Maps own travel. Show walking time and risk before commitment. Chart a place on arrival. A repeat traveler can decide whether to walk or ride. Give progress in town a visible effect beyond the gates.
 - **Quest journal.** A goal, clue, progress, reward and optional lore belong in a book. No route button, construction shortcut, gear link or shopping list. A reward and a judgment happen in the book itself. Upgrade tracking stays with management and travel.
-- **Long arc.** A self-directed 45 to 60 minute offline session should end with evidence of change in the town or its people. Preserve unfinished journeys. No attendance streaks, deadline losses or paid accelerators. The 320 hour goal needs playtest diaries, choices and repeat-session evidence.
+- **Long arc.** A self-directed 45 to 60 minute offline session should end with evidence of change in the town or its people. Preserve unfinished journeys. No attendance streaks, deadline losses or paid accelerators. The 200 hour goal needs playtest diaries, choices and repeat-session evidence.
 
 ## References turned into tests
 

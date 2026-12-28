@@ -101,7 +101,7 @@ function worksNav13(s,root){
  const block=root.querySelector('.buildingList9');
  if(!block)return;
  const row=document.createElement('div');row.className='realmRoad13';
- row.innerHTML=btn('council13:open',glyph('shield')+'Border towns<small>'+(s.chapter<2?'Defense drill':'Defend')+'</small>')+
+ row.innerHTML=btn('council13:open',glyph('shield')+(s.chapter<2?'Defense drill':'Defend')+'<small>Border towns</small>')+
   (typeof bondsEntry13==='function'?bondsEntry13(s):'')+
   btn('works13:open',glyph('build')+'Great works'+(s.works13?.proof?'<small>Plan held</small>':''));
  block.after(row);

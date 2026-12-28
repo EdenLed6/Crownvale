@@ -423,7 +423,7 @@ function riverControl7(op,id,n,body,attrs=''){
 function riverBoard7(a,r,v){
  const id=a.open,tiles=r.tiles(v),count=r.n,c=r.clues?.(v);
  const label=(k)=>'<span class="pitch7 '+(c[k].match?'met7':'')+'">'+c[k].text+'</span>';
- let out='<p>'+r.hint+'</p>'+(r.read?'<output aria-live="polite">'+r.read(v)+'</output>':'')+'<div class="board7 rule7-'+r.kind+'">';
+ let out='<p>'+r.hint+'</p>'+turns229(a.moves.length,64,!!a.moves.length&&a.moves.length<64&&!tiles.some((_,k)=>r.step(v,k)!==undefined))+(r.read?'<output aria-live="polite">'+r.read(v)+'</output>':'')+'<div class="board7 rule7-'+r.kind+'">';
  if(c)out+='<span></span>'+[4,5,6,7].map(label).join('');
  for(const [k,t] of tiles.entries()){
   if(c&&k%4===0)out+=label(k/4);

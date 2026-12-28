@@ -1,0 +1,35 @@
+
+BEGIN work229 2026-12-28T00:32:53.178Z
+PASS building assignment and release, job speed, council, disabled slots, storage, classic, reload and four touch layouts
+
+PASS work229 2026-12-28T00:32:59.189Z
+
+BEGIN field229 2026-12-28T00:32:59.190Z
+PASS story and dungeon routing, quest credit, four viewports, auto controls, puzzle and lock rehearsal
+
+PASS field229 2026-12-28T00:33:05.703Z
+
+BEGIN front16 2026-12-28T00:33:05.706Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-28T00:33:19.384Z
+
+BEGIN gear4 2026-12-28T00:33:19.385Z
+PASS [ 150, 150, 150, true ] distinct effects, portraits, 3D models, save, drag equip, wrong slot, cancel, spin, kits, 15 live combat properties, reload and 6 phone layouts
+
+PASS gear4 2026-12-28T00:33:25.275Z
+
+BEGIN regalia13 2026-12-28T00:33:25.276Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2026-12-28T00:33:30.567Z
+
+BEGIN touch-city 2026-12-28T00:33:30.572Z
+PASS single tap on garden roof, canopy and base opens only its own panel
+
+PASS touch-city 2026-12-28T00:33:34.523Z
+
+BEGIN focus17 2026-12-28T00:33:34.524Z
+PASS Journal primary first, first placement hint, hunter route, one-trip goal, independent tabs and single delivery on three phone sizes, siege placement and repair recovery
+
+PASS focus17 2026-12-28T00:33:38.977Z

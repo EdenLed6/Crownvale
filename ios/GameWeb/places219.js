@@ -561,10 +561,10 @@ function framePlaces219(dt,t){
  const exit=road219.ready(v)&&road219.dist(v,road219.find(v.i,'X'))<=.86;
  const k=near?near.k:exit?3:-1;
  view.active=k;
- const label=k===3?(v.i===9?'Finish':'Enter'):(near?d.acts[k][1]:'Explore');
+ const label=k===3?(v.i===9?'Finish':'Enter'):(near?d.acts[k][1]:'Walk closer');
  const tool=view.box.querySelector('.tool219');
  if(tool.textContent!==label)tool.textContent=label;
- tool.disabled=k<0;
+ if(tool.disabled!==(k<0))tool.disabled=k<0;
  const hud=view.box.querySelector('.objective219');
  const objective=road219.goal(v),status='♥'.repeat(v.h)+(v.i===6&&!road219.ready(v)?' · '+Math.ceil(14-v.t)+'s':'');
  if(hud.firstChild.textContent!==objective)hud.firstChild.textContent=objective;
@@ -573,7 +573,7 @@ function framePlaces219(dt,t){
  const prompt=view.box.querySelector('.hands219>div');
  const goal=road219.ready(v)?road219.find(v.i,'X'):set.props.filter(p=>road219.available(v,p.k)).sort((a,b)=>road219.dist(v,a)-road219.dist(v,b))[0];
  const direction=goal?['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(Math.atan2(goal.z-v.z,goal.x-v.x)*4/PI)+8)%8]:'';
- const clue=view.note&&view.life?view.note:near?d.goal:exit?'Next · '+(scenes219[v.i+1]?.title||'Highkeep'):road219.ready(v)?'Green arch '+direction:'Tap or drag · Gold '+direction;
+ const clue=view.note&&view.life?view.note:near?nearby229(v.i,k,d.goal):exit?'Next · '+(scenes219[v.i+1]?.title||'Highkeep'):road219.ready(v)?'Green arch '+direction:'Tap to walk · Gold '+direction;
  if(prompt.textContent!==clue)prompt.textContent=clue;
  view.saveIn-=dt;
  if(view.saveIn<=0&&(moving||v.i===6||set.guards.length)){save();view.saveIn=3}

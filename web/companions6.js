@@ -256,7 +256,7 @@ function houseBoard6(i,p){
  }).join('');
  const steer=i===1?'<div class="grid6">'+['↑','←','→','↓'].map((g,k)=>houseButton6('turn',i,k,g,false,!next(k),['North','West','East','South'][k])).join('')+'</div>':'';
  return done?'<p class="won6">✓ '+['Families safe','Evacuation complete','Watchtowers linked'][i]+'</p>':
-  '<p>'+r.hint+'</p><div class="grid6 sceneGame6">'+cells+'</div>'+steer+
+  '<p>'+r.hint+'</p>'+turns229(p.moves.length,40,!!p.moves.length&&p.moves.length<40&&!Array.from({length:r.n},(_,k)=>k).some(next))+'<div class="grid6 sceneGame6">'+cells+'</div>'+steer+
   '<div class="tools6">'+houseButton6('undo',i,0,'Undo',false,!p.moves.length)+houseButton6('reset',i,0,'Reset',false,!p.moves.length)+'</div>';
 }
 function houseSeat6(s,c,i){

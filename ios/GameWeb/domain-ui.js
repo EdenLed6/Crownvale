@@ -148,7 +148,7 @@ function studyCard(q){
   '<div class="studyEffect">'+glyph(q.kind==='health'?'heart':q.kind==='power'?'sword':'crown')+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id)||posts17.some(a=>a[3]===q.id))?'<small>'+perk+'</small>':'')+
   ([1,2].includes(q.n%5)?forkCompare15(q):typeof branchCard10==='function'?branchCard10(q):'')+
   (known?'':running?'<div class="studyNeed">'+glyph('helm')+'Research · <time data-clock16="'+running.id+'">'+etaJob16(running)+'</time></div>':'<div class="studyCost">'+cost('ink',q.ink,'Insight')+cost('gold',q.gold,'Coins')+'</div>'+
-  (block?'<div class="studyNeed">'+glyph('lock')+block+(block==='Academy required'?' · Build › Lore':'')+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';
+  (block?'<div class="studyNeed">'+(block==='Academy required'?'<button type="button" class="how229" data-guide229="academy" aria-expanded="false">'+glyph('lock')+block+' · Build › Lore <b>›</b></button>':glyph('lock')+block)+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';
 }
 const recipeSites=['farm','quarry','market','alchemist','carpenter','alchemist'];
 const recipeBooks=['Trail bread','Kiln packs','Trade wagons','Field medicine','Pioneer tools','Moon vials'];

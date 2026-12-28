@@ -1,0 +1,36 @@
+
+BEGIN fieldguide4 2026-12-28T00:32:53.172Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2026-12-28T00:32:58.802Z
+
+BEGIN guard229 2026-12-28T00:32:58.802Z
+PASS Highkeep, 4 touch profiles, path preview, rally post, volley, repair, reload, cause of defeat and projected tower range
+
+PASS guard229 2026-12-28T00:33:08.891Z
+
+BEGIN research31-ui 2026-12-28T00:33:08.893Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-28T00:33:15.659Z
+
+BEGIN economy10 2026-12-28T00:33:15.660Z
+PASS catalog relaunch, exact favorites, project, bounded batch, stale and repeated payment, stores, seven-unit placement, supply, capped trade forecast
+
+PASS economy10 2026-12-28T00:33:24.188Z
+
+BEGIN trips17 2026-12-28T00:33:24.188Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-28T00:33:29.513Z
+
+BEGIN city25 2026-12-28T00:33:29.514Z
+PASS move cancellation by 3 controls, paint, immediate picks, graphics switching, gate traffic, road turns, 6 viewports at 3 zooms across 5 tools
+
+PASS city25 2026-12-28T00:33:35.873Z
+
+BEGIN jobs16 2026-12-28T00:33:35.874Z
+PASS queues, costs, import, workers, time, storage, quest boosts
+PASS touch build, undo, assign, recruit, cancel, upgrade, study, offline restart, legacy save conversion
+
+PASS jobs16 2026-12-28T00:33:40.677Z

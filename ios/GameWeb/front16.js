@@ -51,7 +51,7 @@ function frontDoor16(s,i){
  const clear=!!(s.badges16&1<<i),expert=!!(s.badges16&1<<(i+6)),req=clear?frontierGoal16(s,i):'';
  const hard=clear&&!req,id=i+(hard?6:0),gift=border13[i][1];
  const title=intro?'Defend Highkeep':(hard?'Veteran · ':'Defend ')+border13[i][0];
- const sub=intro?(s.drill16?'Practice · No losses':'First drill · +15 XP'):clear&&req?'Veteran needs '+req:expert?'Mastered · Practice':sorties14[id][1]+' attack · +'+(hard?18:10)+' '+supplyNames[gift];
+ const sub=intro?(s.drill16?'Practice · No losses':'Live drill · +15 XP'):clear&&req?'Veteran needs '+req:expert?'Mastered · Practice':sorties14[id][1]+' attack · +'+(hard?18:10)+' '+supplyNames[gift];
  return '<div class="frontDoor16">'+btn('front16:enter-'+id,icon('shield')+'<span>'+title+'<small>'+sub+'</small></span><b>›</b>','march16')+
  (hard?btn('front16:enter-'+i,'Normal','plain16'):'')+'</div>'+
  (expert&&!intro?btn('front16:elite-'+(i+6),badge15('pennant')+'Expert siege · '+(s.banners1810&1<<i?'Banner won':'4 steel + 90 XP'),'elite1810'):'')+
@@ -104,7 +104,7 @@ function concludeFront16(r,abandon=false){
  if(abandon)return;
  soundtrack.result(won?'triumph':'lament');
  const broken=state.scars16?'<small>Next defense starts at 90% integrity. Win a trip or repair now.</small>'+cta('front16:mend',icon('stone')+'3 · Repair Highkeep','',state.stone<3):'';
- const lost='<p>'+r.bearing+' breach · Wave '+r.wave+'</p>'+broken;
+ const lost='<p>'+r.bearing+' breach · Wave '+r.wave+'</p>'+(typeof breach229==='function'?breach229(r):'')+broken;
  panel(won?'Highkeep held':'Keep breached',won?'crown':'shield','<div class="report16">'+icon(won?'shield':'build')+
   '<h3>'+sorties14[r.id][0]+'</h3><b>'+r.kills+' defeated · '+r.wave+' / '+r.waves+' waves</b>'+
   (won?receipt||'<p>Practice complete</p>':lost)+
@@ -122,6 +122,8 @@ function concludeFront16(r,abandon=false){
 function frontAction16(op){
  const r=liveAssault16();
  if(!r){
+  if(op==='continue'&&state.scars16&&modal.querySelector('.report16'))return state.council13?council13():enterFront16(0);
+  if(op==='watch'&&typeof watchGuard229==='function')return watchGuard229();
   if(/^elite-\d+$/.test(op))return enterFront16(+op.slice(6),true);
   if(/^enter-\d+$/.test(op))return enterFront16(+op.slice(6));
   if(op==='mend'&&state.scars16&&state.stone>=3&&modal.querySelector('.report16')){
@@ -138,6 +140,7 @@ function frontAction16(op){
    '<details><summary>Leave defense</summary>'+cta('front16:quit','Abandon · No reward','red')+'</details></section>',false);return;
  }
  if(pausedFront16||!modal.hidden)return;
+ if(op==='post'&&r.phase==='prepare'&&typeof postGuard229==='function')return postGuard229(r);
  if(op==='reset'){resetFront16();return}
  if(op==='start'&&r.phase==='prepare'&&orderAssault16(r,'start')){
   command16='rally';save();soundCue('gear');drawFront16();return;
@@ -150,6 +153,7 @@ function targetFront16(p){
  const op=command16;
  if(!orderAssault16(r,op,p.x,p.z))return toast(op==='repair'?(r.repairs?'Tap a damaged building':'Repairs spent'):op==='volley'?(r.volley>0?'Arrows reloading':'Aim at a red squad'):'Choose open ground');
  if(r.phase==='prepare')hud.querySelector('.front16').classList.add('deployed17');
+ else if(typeof markOrder229==='function')markOrder229(r,op);
  command16='rally';soundCue('gear');updateFront16(r,true);
 }
 function drawFront16(){
@@ -162,6 +166,7 @@ function drawFront16(){
  '<div class="belt16"><div class="call16" role="status"></div><div class="orders16">'+cmd('rally','sword',r.phase==='prepare'?'Move guards':'Rally')+
  (r.phase==='prepare'?btn('front16:start',icon('shield')+'Start defense','begin16'):cmd('volley','bow','Volley')+cmd('repair','build','Repair'))+
  '</div></div></section>';
+ if(typeof mountGuard229==='function')mountGuard229(r);
  updateFront16(r,true);
 }
 function updateFront16(r,force=false){
@@ -178,7 +183,8 @@ function updateFront16(r,force=false){
  label('.next16',prep?bearing+' · '+incoming+' · '+r.waves+' waves':'Wave '+r.wave+' / '+r.waves+' · '+(r.eta>0?incoming+' in '+Math.ceil(r.eta)+'s':r.kills+' defeated'));
  const repairable=b=>b.hp>0&&b.hp<b.max&&!b.repair;
  const keepHit=repairable(r.keep),damaged=keepHit||r.forts.some(repairable);
- // A target can fall while the player is aiming a repair.
+ // Targets can disappear between selecting an order and placing it.
+ if(command16==='volley'&&(!r.enemies.length||left))command16='rally';
  if(command16==='repair'&&(!damaged||!r.repairs))command16='rally';
  const teach=!state.drill16&&!state.badges16&&!prep&&command16==='rally';
  const hint=teach&&!left&&r.enemies.length;
@@ -191,20 +197,21 @@ function updateFront16(r,force=false){
  const cue=warning?({shield:r.enemies.length===1?'Shield · Volley last foe':'Shields · Volley 2+ foes',rush:'Rush · Rally on foes',fire:'Fire'+fireClock+(r.repairs?' · Repair Highkeep':' · No repairs')})[threat]:'';
  const counter=warning&&r.enemies.length&&({shield:'volley',rush:'rally',fire:'repair'})[threat];
  box.classList.toggle('warning1810',!!warning);
- label('.call16',prep&&warning?cue:prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap ground to move your guards'):
+ label('.call16',prep&&warning?cue:prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap a post or open ground'):
   hint?'Tap Volley, then a red squad':mend?(keepHit?'Tap Repair, then Highkeep':'Repair a damaged building'):
   command16==='repair'?(keepHit?'Tap Highkeep to repair':'Tap a damaged wall or building'):command16==='volley'?(counter==='volley'?cue:'Tap enemies to rain arrows'):
   cue||(!threat?'':'✓ Countered · Rally guards')||(r.time<9?'Protect Highkeep · Tap to move guards':'Tap ground to rally'));
  for(const b of box.querySelectorAll('.order16')){
   const k=b.dataset.do.split(':')[1];
-  const pressed=String(k===command16),disabled=k==='volley'?left>0:k==='repair'?!r.repairs||!damaged:false;
+  const pressed=String(k===command16),disabled=k==='volley'?!r.enemies.length||left>0:k==='repair'?!r.repairs||!damaged:false;
   if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
   b.classList.toggle('counter1810',k===counter&&!disabled);
   if(b.disabled!==disabled)b.disabled=disabled;
-  const name=k==='volley'?(left?'Volley in '+left+' seconds':'Volley'):k==='repair'?'Repair · '+r.repairs+' left':null;
+  const name=k==='volley'?(left?'Volley in '+left+' seconds':r.enemies.length?'Volley':'Volley when attackers arrive'):k==='repair'?'Repair · '+r.repairs+' left':null;
   if(name&&b.getAttribute('aria-label')!==name)b.setAttribute('aria-label',name);
   if(k!=='rally')label('[data-do="front16:'+k+'"] span',k==='volley'?(left?'Volley '+left+'s':'Volley'):'Repair ×'+r.repairs);
  }
+ if(typeof paintGuard229==='function')paintGuard229(r);
 }
 function runFront16(dt){
  const r=liveAssault16();

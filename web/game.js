@@ -123,7 +123,7 @@ function screen(){
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
    hud.querySelector('.nav').classList.add('dock189');
    if(typeof townSkin190==='function')townSkin190();
-   lead17();
+   lead17();cityBar229();
   }
  }
  if(j&&!j.road){
@@ -197,17 +197,17 @@ function makePins(){
   const y=j?.wild&&wildProps[n.t]?wildProps[n.t][3]:j?(hit?n.beast?(n.elite?3.5:2.35):n.legend?2.42:n.t==='boss'?3:typeof bossKind41==='function'&&bossKind41(j,n)?2.4:1.48:{wood:2.64,stone:1.02,rune:1.62,camp:1.32,shrine:2.45,track:.24}[n.t]||.92):({farm:3.28,house:2.88,market:2.5}[n.t]||2.35);
   pins.append(el);pinList.push({el,n,y:source?.height??y,hit,i});
  });
- if(!j)townFocus();
+ if(!j){townFocus();firstWork229()}
  positionPins();
 }
 function positionPins(){
  const blocked=state.journey?.rooms?roomObstacles():null;
- for(const {el,n,y,hit,i,door,banner} of pinList){
+ for(const {el,n,y,hit,i,door,banner,work229} of pinList){
   if(n.done||n.legend&&!state.journey?.tracked||state.journey?.wild&&!wildCanTap(state.journey,n)){if(!el.hidden)el.hidden=true;continue}
   const [x,z]=screenAt(n.x,y+(state.journey?.wild&&typeof landRise42==='function'?landRise42(state.journey,n):0),n.z);
   // A transparent doorway target must stay on the arch. Never slide it onto unrelated floor.
   const obscured=door&&(!blocked||x<0||x>innerWidth||z<0||z>innerHeight||hudBounds.some(r=>x>=r.left&&x<=r.right&&z>=r.top&&z<=r.bottom));
-  const hide=!!(obscured||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
+  const hide=!!(obscured||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
   if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
@@ -395,6 +395,8 @@ function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
  if(!j&&op==='legend219')return legendAction219(arg);
+ if(!j&&op==='baker229'&&modal.hidden&&!townEditor&&s.town[i]?.t==='farm')return inspect(i);
+ if(!j&&op==='work229')return workAction229(arg);
  if(!j&&op==='court219')return courtAction219(arg);
  if(!j&&op==='meet209')return meet209(i);
  if(!j&&op==='treaty209')return sign209(arg);
@@ -685,6 +687,7 @@ function fieldHUD(){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
+ if(b?.dataset.guide229){guide229(b);return}
  if(graphicsLost&&modal.hidden)return;
  if(b?.dataset.do==='act'&&e.detail&&consumedStrike){consumedStrike=false;return}
  if(b?.dataset.do&&!b.disabled){
@@ -695,9 +698,10 @@ document.addEventListener('click',e=>{
    if(entry){entry.classList.add('focus9');entry.parentElement.prepend(entry)}
   }
  }
- else if(e.target===modal)dismissPanel();
+ else if(e.target===modal&&!closeGuide229())dismissPanel();
 });
 window.gameBack=()=>{
+ if(closeGuide229())return true;
  if(frontActive16()){frontAction16(modal.hidden?'pause':'resume');return true}
  if(townEditor){workshopBack();return true}
  if(!modal.hidden&&modal.querySelector('.worldSheet')){dismissWorldSheet();return true}

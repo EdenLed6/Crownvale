@@ -1,0 +1,40 @@
+/* Travel choices share symbols with the atlas pin and the adventure itself. */
+#modal .worldSheet.itinerary190 .enter219{background:linear-gradient(122deg,#633b39,#372438 72%);min-height:48px;margin:0 0 6px;padding:4px 9px;gap:9px}
+#modal .worldSheet.itinerary190 .enter219 .storyPin229{width:26px;height:31px;flex:none}
+#modal .worldSheet.itinerary190 .enter219>span b{font:800 15px/1.1 Nunito}
+#modal .worldSheet.itinerary190 .enter219>span small{font:750 12px/1.1 Nunito;text-transform:none;margin-top:1px}
+#modal .cvPin .cvRibbon .storyPin229{width:14px;height:17px;display:inline-block;vertical-align:middle;margin-inline-end:2px}
+#modal .worldSheet.itinerary190>.split .cta.go229{display:flex;align-items:center;justify-content:center;text-transform:none;padding:2px 4px;gap:5px;min-height:46px;line-height:1.05}
+#modal .worldSheet.itinerary190 .go229>span{display:flex;flex-direction:column;text-align:left}
+#modal .worldSheet.itinerary190 .go229>span>b{font:850 clamp(13px,3.8vw,15px)/1.15 Nunito}
+#modal .worldSheet.itinerary190 .go229>span>small{margin:0;font:900 11px/1.14 Nunito;text-align:left;color:#ffdf98;letter-spacing:.4px;text-transform:uppercase}
+#modal .worldSheet.itinerary190 .go229[data-credit229=yes]{border-color:#f9d887}
+#modal .worldSheet.itinerary190 .go229>i{width:22px;height:22px;flex:none}
+#hud .autoRun41:not(.active) b svg{width:43px;height:17px;stroke-width:2.3}
+#hud .autoRun41[aria-disabled=true],#hud .autoGather[aria-disabled=true]{filter:grayscale(.65);opacity:.66}
+#hud span.routeReason10 small.routeCue229{display:block;color:#bcf4d8;font:800 12px/1.2 Nunito}
+#modal .pzStatus{position:relative}
+#modal .pzStatus progress{display:block;position:absolute;bottom:-4px;left:0;height:3px;accent-color:#86f7cc;width:100%;border:0;border-radius:6px;pointer-events:none}
+#modal .pzStatus progress::-webkit-progress-bar{background:#0e1824;border-radius:6px}
+#modal .pzStatus progress::-webkit-progress-value{background:#82e8c3;border-radius:6px}
+#modal .lockOffer .stakes229{display:flex;align-items:center;justify-content:center;gap:7px;font:800 12px/1.12 Nunito}
+#modal .lockOffer .stakes229 span{display:flex;gap:4px;align-items:center;border-radius:9px;padding:6px;color:#b2f3d2;background:#173537}
+#modal .lockOffer .stakes229 span:nth-child(2){color:#ffd0bd;background:#57252c}
+#modal .lockOffer .stakes229 i{width:20px;height:20px;flex:none}
+#modal .pickBench.binding #turnLock{background:#812d26;color:#fff0d8;border-color:#ffac7f}
+#modal .pickBench #pinHint{color:#c2f5e0}
+#modal .pickBench.binding #pinHint{color:#ffd5ac}
+#modal .inside219 .hands219 .tool219:disabled{background:#111e27;border-color:#7a918f;color:#ccdbd0}
+@media(max-height:440px){#modal .worldSheet.itinerary190 .enter219{min-height:44px;margin-bottom:3px}#modal .pzStatus progress{height:2px;bottom:-3px}}
+
+#modal .turns229{display:block;margin:3px auto;padding:4px 8px;border-radius:6px;background:#613324;color:#fff3be;font:900 13px/1.22 Nunito}
+#modal .bondPuzzle13 section button:not(:disabled),#modal .sceneGame6 button:not(:disabled){box-shadow:inset 0 0 0 2px #f9d57d}
+#hud .autoGather.active>span,#hud .autoRun41.active>span{color:#fff4dc}
+#hud .autoGather.active>i{display:none}
+#hud .autoGather.active::before{content:'Items';color:#b4fde5;font:800 11px/1.25 Nunito}
+#hud .autoRun41.active>b{font:800 11px/1.2 Nunito;color:#ffdb94}
+#hud .autoRun41.active>b::after{content:' Auto'}
+#hud .dodge.counter{outline:3px solid #ffe79b;outline-offset:1px}
+#modal .worldSheet .lockOffer .stakes229{margin-block:5px}
+#modal .worldSheet.itinerary190>.split .cta.counts229{border-color:#fff0aa;box-shadow:inset 0 0 0 2px #d7b965}
+#modal .worldSheet.itinerary190>.split .cta.counts229 i:first-child{filter:drop-shadow(0 0 4px #ffdb8f)}

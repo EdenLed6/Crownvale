@@ -46,6 +46,7 @@ function routeNote10(reason){
   if(area)el.textContent=reason+' · '+area;
  }
  if(!el.textContent)el.textContent=reason;
+ if(typeof note229==='function')note229(reason,el);
  hud.appendChild(el);
  // Keep the transient toast channel free for a subsequent hit or loot notice.
  $('toast').textContent=reason;$('toast').className='';

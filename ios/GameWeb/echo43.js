@@ -232,7 +232,7 @@ function renderBoard43(c){
   body=cells(i=>press(i,'↶ '+(i+2),'Reverse first '+(i+2)+' books'));
  }
  if(kind===5)body=cells(i=>press(i,v[0]===i?'♞':v[1]&(1<<i)?'✓':i===4?'×':'○','Square '+(i+1),v[0]===i,!p.step(v,i)));
- return '<p>'+p.hint+'</p><div class="measure43">'+top+'</div><div class="tiles43 pattern'+kind+'">'+body+'</div><div class="echoTools">'+
+ return '<p>'+p.hint+'</p>'+turns229(e.moves.length,64,!!e.moves.length&&e.moves.length<64&&!Array.from({length:p.count},(_,i)=>i).some(i=>p.step(v,i)!==undefined))+'<div class="measure43">'+top+'</div><div class="tiles43 pattern'+kind+'">'+body+'</div><div class="echoTools">'+
   echoButton43('echo43:undo:'+id,'↶ Undo','','Undo',!e.moves.length)+echoButton43('echo43:reset:'+id,'Reset','','Reset',!e.moves.length)+'</div>';
 }
 function echoTitle43(id){return witnesses43[Math.floor(id/3)][2]+' · Scene '+(1+id%3)+' of 3'}

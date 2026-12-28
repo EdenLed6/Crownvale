@@ -125,7 +125,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
   panel(title,'chest','<section class="lockOffer"><div class="lockGrade">'+icon('brassKey')+name[tier]+' <b>'+('◆'.repeat(tier+1))+'</b></div>'+
    (j.fieldFind?'':findBadge(site))+reserve+
    cta('pickLock',(n.pins?'Resume':'Pick lock')+' · +'+icon('gold')+gold)+
-   '<small>Clean +2 tonics · Broken +1 gold</small>'+cta('safeGold','Take +3 gold','')+'</section>',false);
+   lockReward229(n)+cta('safeGold','Skip lock · +3 gold','')+'</section>',false);
   active={view:modal.querySelector('.lockOffer'),j,n,tier,gold};
  }
  function releaseLock(dismiss=false){if(active?.release)active.release();if(dismiss||active&&!active.view.isConnected)active=null}
@@ -139,9 +139,9 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
      <div class="pickReadout"><span id="pinTool"></span><span>${icon('gold')}${a.gold}</span></div>
      <div class="pinStrain" role="progressbar" aria-label="Pick wear" aria-valuemin="0" aria-valuemax="100"><div></div></div>
      <input type="range" id="pickAngle10" aria-label="Aim without covering the dial" min="-80" max="80" step="1">
-     <div id="pinHint" role="status">Slide to aim · Hold to turn</div>
+     <div id="pinHint" role="status">Slide to aim · Release if bent</div>
      <div class="pickKeys"><button aria-label="Move pick left">‹</button><button id="turnLock" class="cta primary">Hold to turn</button><button aria-label="Move pick right">›</button></div>
-     <div class="pickExtra151"><button type="button" class="cta" id="tryPick151">Try safely</button>${cta('safeGold','Take +3 gold','')}</div>
+     <div class="pickExtra151"><button type="button" class="cta" id="tryPick151">Practice</button>${cta('safeGold','Skip · +3 gold','')}</div>
     </div></section>`,false);
   const bench=a.view=modal.querySelector('.pickBench'),dial=bench.firstElementChild;
   const turn=$('turnLock'),core=$('tumblerCore'),pick=$('tumblerPick'),arc=$('pinTravel'),hint=$('pinHint');
@@ -153,7 +153,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    if(held==='demo'){release();return}
    if(held!=null)return;
    held='demo';rotation=.4;rail.disabled=true;turn.textContent='Release';
-   hint.textContent='Practice · Bent? Release';
+   hint.textContent='Practice · Tap Release';
    bench.classList.add('turning','binding');paint();
   };
   function paint(){
@@ -179,6 +179,8 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    if(held==null)return;
    rail.disabled=false;
    if(held==='demo')hint.textContent='No wear · Slide to aim';
+   else if(bent)hint.textContent=rotation>.67?'Close · Shift a little':'Set a different angle';
+   else hint.textContent='Hold while turning';
    cancelAnimationFrame(frame);held=null;rotation=0;
    turn.textContent='Hold to turn';bench.classList.remove('turning','binding','aligned');
    paint();if(live(a))save();

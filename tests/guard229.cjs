@@ -1,0 +1,90 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+  const p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:360,height:780}});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5500);
+  const ev=s=>p.evaluate(s),tap=k=>p.locator('[data-do="front16:'+k+'"]:visible').first().tap();
+  const shot=async k=>{if(process.env.GUARD_SHOTS)await p.screenshot({path:path.join(process.env.GUARD_SHOTS,'guard-'+k+'.png'),animations:'disabled'})};
+  await p.goto(require('node:url').pathToFileURL(path.resolve('web/index.html')).href);
+  await ev("state.sound=false;refresh();management(0)");
+  assert.equal(await p.locator('.station .guardDoor229').count(),1,'Highkeep needs a direct drill');
+  await shot('keep');await tap('watch');
+  assert.equal(await ev('state.front16.phase'),'prepare');
+  assert(await ev('!offerGuard229(state)'));
+  for(const [width,height] of [[320,480],[568,320],[512,256],[360,780]]){
+   await p.setViewportSize({width,height});
+   await ev("resize();animateWorld(1);updateFront16(state.front16,true)");
+   assert.equal(await p.locator('.routes229 path').count(),3,'All three assault paths');
+   assert(await ev(`[...hud.querySelectorAll('.front16 button:not([hidden])')].every(b=>{
+    const r=b.getBoundingClientRect();
+    return r.width>=44&&r.height>=44&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   })`),'Touchable orders at '+width);
+   assert(await ev("!hud.querySelector('.post229').hidden"),'first deployment visible at '+width);
+   await shot('approach'+width);
+  }
+  const from=await ev("JSON.stringify(state.front16.rally)");
+  await tap('post');assert.notEqual(await ev("JSON.stringify(state.front16.rally)"),from);
+  assert.match(await p.locator('.call16').innerText(),/Guards set/);
+  await shot('posted');await tap('start');
+  await p.waitForFunction(()=>state.front16.enemies.length>0);
+  await tap('volley');assert((await p.locator('.aim229 ellipse').count())>0);
+  await shot('aim');
+  const xy=await ev('(()=>{const e=state.front16.enemies[0];return screenAt(e.x,0,e.z)})()');
+  await p.touchscreen.tap(...xy);
+  assert(await ev("state.front16.volley>0&&command16==='rally'"));
+  await ev("state.front16.keep.hp-=25;updateFront16(state.front16,true)");
+  await ev("state.front16.volley=0;updateFront16(state.front16,true)");
+  await tap('volley');
+  assert(await ev("(()=>{const r=state.front16,foes=r.enemies;r.enemies=[];updateFront16(r,true);const ok=command16==='rally';r.enemies=foes;updateFront16(r,true);return ok})()"),'Losing the last volley target should release aim');
+  await tap('repair');assert(await ev("!!hud.querySelector('.aim229 ellipse')"));
+  await shot('repair');
+  await p.touchscreen.tap(...await ev('screenAt(state.front16.keep.x,0,state.front16.keep.z)'));
+  assert(await ev("state.front16.keep.repair>0&&state.front16.repairs<state.front16.maxRepairs&&checkSave(state)"));
+  assert(await ev("(()=>{const r=state.front16,allies=r.allies,repairs=r.repairs,left=r.volley;r.volley=8;r.repairs=0;r.allies=[];hud.querySelector('.field229').mark=null;updateFront16(r,true);const ok=!hud.querySelector('.call16').innerText.includes('Repair');r.repairs=repairs;r.allies=allies;r.volley=left;return ok})()"),'Never suggest spent repairs');
+  await tap('pause');await p.reload();
+  assert(await ev("state.front16&&pausedFront16&&checkSave(state)"));
+  await tap('resume');
+  await ev(`(()=>{
+   let r=state.front16;
+   for(let i=0;i<2000&&r.phase==='fight';i++)tickAssault16(r,.2);
+   if(r.phase!=='lost')throw Error(r.phase);
+   concludeFront16(r)
+  })()`);
+  assert.match(await p.locator('.reason229').innerText(),/Highkeep/);await shot('breach');
+  await tap('enter-0');await ev("frontAction16('pause');frontAction16('quit');state.town.push({t:'tower',x:4,z:-5,l:2});enterFront16(0);animateWorld(1)");
+  assert.equal(await p.locator('.range229 ellipse').count(),1);
+  assert(await ev("Math.abs(+hud.querySelector('.range229 ellipse').getAttribute('rx')-(5.8+.16*2)*frontView16.px)<1"));
+  await shot('range');await ev("zoomFront16(1.2);animateWorld(2)");
+  assert(await ev("Math.abs(+hud.querySelector('.range229 ellipse').getAttribute('rx')-(5.8+.16*2)*frontView16.px)<1"));
+  await ev("frontAction16('pause');frontAction16('quit');state=fresh();state.sound=false;state.chapter=2;refresh();openPane('realm');action('council13:open');action('council13:join');action('siege14:open-0');action('siege14:start-0-0')");
+  const troops=p.locator('.force14 .unit229');
+  assert.equal(await troops.count(),3,'Preview directly on the units');
+  assert(await ev("[...modal.querySelectorAll('.unit229')].every(b=>b.firstChild.offsetWidth>=b.offsetWidth-1)"),'Unit artwork must fill its touch target');
+  await troops.last().tap();
+  assert.equal(await p.locator('.battle15').getAttribute('data-preview'),'2');
+  assert.equal(await ev('state.siege14.run.moves.length'),0);
+  await troops.last().tap();
+  assert.equal(await p.locator('.battle15').getAttribute('data-preview'),'0','Undo preview');
+  await troops.first().tap();
+  assert.equal(await p.locator('.battle15').getAttribute('data-preview'),'1');
+  await troops.nth(1).tap();
+  assert.equal(await p.locator('.battle15').getAttribute('data-preview'),'0','Hold restores line');
+  await troops.last().tap();await shot('formation');
+  await p.locator('.resolve15').tap();
+  assert.equal(await ev('state.siege14.run.moves'),'2');
+  await ev("action('siege14:wing0-0-0')");
+  assert.equal(await p.locator('.battle15').getAttribute('data-preview'),'','Stale unit input ignored');
+  await ev("state.siege14.run=null;state.scars16=true;state.stone=2;refresh()");
+  assert(await ev("offerGuard229(state)"));
+  await p.locator('.drill229').tap();
+  assert(await p.locator('[data-do="front16:mend"]').isDisabled());
+  assert.match(await p.locator('.report16').innerText(),/Need 1 stone/);
+  await ev("closePanel();state.stone=3;refresh()");
+  await p.locator('.drill229').tap();await tap('mend');
+  assert(await ev("!state.scars16&&state.stone===0&&checkSave(state)"));
+  assert.deepEqual(errors,[]);
+  console.log('PASS Highkeep, 4 touch profiles, path preview, rally post, volley, repair, reload, cause of defeat and projected tower range');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

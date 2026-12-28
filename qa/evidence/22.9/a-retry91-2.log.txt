@@ -1,0 +1,22 @@
+
+BEGIN town229 2026-12-28T00:22:03.789Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-28T00:22:11.043Z
+
+BEGIN menus25 2026-12-28T00:22:11.044Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2026-12-28T00:22:21.071Z
+
+BEGIN bench14 2026-12-28T00:22:21.072Z
+PASS missing workshop and study, multi-term search, research to craft touch purchase, 24 matched recipes, 96 mobile recipe layouts
+
+PASS bench14 2026-12-28T00:22:25.958Z
+
+BEGIN hero-ui 2026-12-28T00:22:25.959Z
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+
+PASS hero-ui 2026-12-28T00:22:35.277Z

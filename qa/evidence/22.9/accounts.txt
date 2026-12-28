@@ -1,0 +1,20 @@
+✔ Opt-in enrollment, duplicate setup and two distinct guest kingdoms (6.9728ms)
+✔ Parallel devices, one head, explicit compare again, both retained, replayed decisions and restoration (4.6013ms)
+✔ Choose the cloud, keep the archived fork, reject stale restore and stale decision after approval (2.9234ms)
+✔ Lost acknowledgement followed by another commit and process restart (43.3871ms)
+✔ Account isolation, stale authorization, export, deletion, and delayed writes after new enrollment (56.8897ms)
+✔ Two connections race while the client validates a snapshot (38.6929ms)
+✔ Deleting the account while preflight is pending prevents re-creation (1.2353ms)
+✔ Reject malformed data, unsupported bodies, invalid bases and invalid request IDs (1.0122ms)
+✔ A receipt write failure also rolls back the revision and account pointer (38.9625ms)
+✔ A revoked session cannot commit a delayed upload after preflight (0.9272ms)
+✔ Equal save text from a stale device creates no extra reward or conflict (0.6456ms)
+✔ Envelope can carry a well-formed multilingual string at the game size ceiling (41.1601ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 331.7781

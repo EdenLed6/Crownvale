@@ -1,0 +1,53 @@
+/* Town controls use the same enamel, brass edge and light source. */
+#hud:has(.dock189) .nav.dock189,#hud:has(.dock189) .resources,#hud:has(.dock189) .profile{
+ background:linear-gradient(160deg,#24414a,#112634 55%,#111e2d);
+ border-color:#efc57c;box-shadow:0 3px 7px #110d17a6,inset 0 1px #ffedbc42
+}
+#hud .nav.dock189 button:not(.hero,.guide17){color:#ffeec7}
+#hud .nav.dock189 button:active,#hud .cityServices button:active{background:#246156;box-shadow:inset 0 1px 8px #04181a}
+#hud .cityServices>button:not(.guide17){background:linear-gradient(#214954,#102a38);border-color:#dcb26d;color:#fff1ca;box-shadow:0 2px 4px #10101d7d,inset 0 1px #c4fff328}
+#hud .cityServices>button.jobsToggle16:not(.guide17){background:linear-gradient(#6b402d,#40231f)}
+#hud .cityServices button .crew229{height:29px;width:29px;grid-row:1/3;align-self:center;justify-self:center;pointer-events:none}
+#hud .tools .drill229{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:0;background:linear-gradient(#6b3532,#351b27);border-color:#f2bb67}
+#hud .tools .drill229 i{height:23px;width:23px}
+#hud .tools .drill229 small{font:900 10px/1 Nunito;color:#ffecb7}
+@media(max-height:490px){#hud .tools .drill229{position:absolute;right:calc(100% + 5px);top:0}}
+#modal .where229,#modal .how229{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:1px 4px;background:#1a4147;color:#ffe6ac;border:1px solid #dfa95d;border-radius:10px}
+#modal .craftResult .where229{flex-direction:column;gap:0;position:relative;min-width:58px;max-width:86px;font:800 12px/1 Nunito;overflow-wrap:anywhere;padding-right:10px}
+#modal .where229 canvas{display:block;width:29px;height:29px;pointer-events:none}
+#modal .where229 b{position:absolute;right:3px;font-size:19px}
+#modal .studyNeed:has(.how229){padding:0;background:none}
+#modal .how229{width:100%;font:800 14px/1.15 Nunito}
+#modal .how229 b{font-size:20px}
+#modal .route229{
+ position:fixed;z-index:75;box-sizing:border-box;width:min(360px,94vw);left:50%;top:50%;transform:translate(-50%,-50%);
+ max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+ background:linear-gradient(145deg,#263d40,#132630 60%);box-shadow:0 0 0 120vmax #05111ac4,0 12px 40px #050d16aa;
+ border:2px solid #efc581;border-radius:18px;padding:10px;color:#fff2d7;text-align:left;isolation:isolate
+}
+#modal .route229>header{display:flex;position:static;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 0 8px;background:none}
+#modal .route229 .modelTile{width:67px;height:67px;flex:none}
+#modal .route229 strong{font:800 18px/1.2 Cinzel}
+#modal .route229 small{display:block;font:750 13px/1.3 Nunito;color:#bde5dd;text-align:left}
+#modal .route229 .planCost229{padding:10px;background:#0d1f29;border-radius:10px}
+#modal .planCost229>div,#modal .foot229{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #66959940;font-weight:800}
+#modal .planCost229>div:last-child{border:0}
+#modal .planCost229 b{margin-left:auto;white-space:nowrap;color:#99efd2;font-size:15px}
+#modal .planCost229 .need229 b{color:#ffac8d}
+#modal .route229 i{width:26px;height:26px;flex:none}
+#modal .foot229{justify-content:center;color:#ffdb9a;border:0;padding-top:10px}
+#modal .role229{display:flex;align-items:center;justify-content:center;font:750 13px/1.2 Nunito;color:#ffe1a1;gap:6px;margin:3px 0 7px}
+#modal .role229 span{color:#acf1da;margin-left:auto}
+#modal .role229 i{width:21px;height:21px;flex:none}
+#modal .role229 strong{max-width:53%}
+#modal .craftCosts span:not(.short) b{color:#b1efd7}
+@media(max-height:460px){#modal .role229{display:none}#modal .route229 .modelTile{width:49px;height:49px}#modal .planCost229>div{padding:3px 0}}
+#hud .cityServices button.jobsToggle16{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:18px 16px;align-content:center;justify-content:center;column-gap:1px;row-gap:0;padding:2px 5px}
+#hud .cityServices .jobsToggle16 .crew229{grid-column:1;grid-row:1/3;width:26px;height:26px}
+#hud .cityServices .jobsToggle16 b,#hud .cityServices .jobsToggle16 small{grid-column:2;line-height:1.05;white-space:nowrap;align-self:center}
+#hud .cityServices .jobsToggle16 small{font-size:11px}
+@media(max-height:500px),(max-width:335px){#hud .cityServices button.jobsToggle16{grid-template-columns:1fr}#hud .cityServices button .crew229{display:none}#hud .cityServices .jobsToggle16 b,#hud .cityServices .jobsToggle16 small{grid-column:1}}
+#pins button.startWork229:not([hidden]){position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;gap:3px;align-items:center;justify-content:center;min-width:88px;height:44px;pointer-events:auto;touch-action:none;padding:0 5px;border:1px solid #ffd586;background:linear-gradient(#20645b,#10333a);border-radius:14px;box-shadow:0 3px 6px #17212a7a;color:#ffedc2;font:850 13px Nunito}
+#pins .startWork229 .crew229{width:25px;height:26px}
+#pins .startWork229:after{content:"";position:absolute;left:calc(50% - 5px);top:-6px;width:10px;height:10px;transform:rotate(45deg);background:#20645b;border:solid #ffd586;border-width:1px 0 0 1px}
+#pins .startWork229[hidden]{display:none}

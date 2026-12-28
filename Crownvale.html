@@ -5045,6 +5045,215 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 #modal .kind219{color:#f8ce89}
 @media(max-width:360px){#modal .hall14 .headrow .courtOpen219{padding:0 6px;font-size:12px}.court219 .crest219{width:26px}}
 @media(max-height:425px) and (min-width:530px){.court219 .houses219{grid-template-columns:110px auto}.court219 .houses219>div{display:flex;justify-content:space-between}.court219 .houses219>div>div{flex-direction:column}.court219 .houses219 em{margin:auto}}
+
+/* Gold bins fill on the clock. Teal crews earn a separate reward. */
+#modal .bin229,#modal .post229,#modal .active229,.work16 .labor229,.work16 .counts229,.work16 .speed229{
+ font:800 15px/1.2 Nunito,sans-serif;letter-spacing:normal;font-variant-numeric:tabular-nums;text-align:start;
+}
+#modal .bin229{display:grid;grid-template-columns:minmax(84px,.8fr) minmax(0,1.55fr);align-items:center;gap:10px;margin:5px 0 8px;padding:5px 5px 5px 10px;border-radius:12px;background:#282733;border:1px solid #ac8955;color:#fee5ad}
+.bin229>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:5px;row-gap:2px}
+#modal .bin229 small{font:800 12px/1.1 Nunito;color:#ebdabc}
+#modal .bin229 progress,#modal .active229 progress{appearance:none;display:block;flex:none;border:0;width:100%;height:8px;margin:4px 0;border-radius:8px;overflow:hidden;accent-color:#ffc76c}
+#modal :is(.bin229,.active229) progress::-webkit-progress-bar{background:#081821}
+#modal .bin229 progress::-webkit-progress-value{background:linear-gradient(90deg,#e29839,#ffe59a)}
+#modal .active229 progress::-webkit-progress-value{background:linear-gradient(90deg,#34a89a,#99eed9)}
+#modal .station .bin229 button{min-height:46px;min-width:0;margin:0;font:800 14px/1.15 Nunito;white-space:normal;padding:5px 3px;color:#fff0c4}
+#modal .station .bin229 button:disabled{opacity:1;background:#342d39;color:#e4c9a7}
+#modal .station .bin229 button:not(:disabled){background:linear-gradient(#237868,#17463e);border-color:#71ddba}
+#modal .station .bin229 button i{width:20px;height:20px;flex:none}
+#modal .post229,#modal .active229,.work16 .civic229{display:grid;gap:4px;margin:7px 0;padding:8px 10px;background:linear-gradient(110deg,#1b4749,#143040);border:1px solid #478781;border-radius:12px;min-width:0;color:#fff1c3}
+#modal .active229{background:linear-gradient(110deg,#393047,#242535);border-color:#9a7954}
+#modal .title229,#modal .line229,.work16 .counts229{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px}
+#modal .title229>i{width:22px;height:22px;display:block}
+#modal .title229>:last-child{margin-left:auto}
+#modal .title229 small,#modal .line229 small,.work16 .civic229 small{font:800 13px/1.18 Nunito;color:#a9eada;display:inline;text-align:start;padding:0}
+#modal .title229 time{color:#ffda87}
+#modal .line229{color:#fff2cf;font:800 13px/1.2 Nunito}
+#modal .line229 small{color:#b8d4db}
+#modal .step229{display:grid;gap:6px;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center}
+#modal .step229 button{touch-action:manipulation;padding:0;margin:0;min-height:44px;min-width:44px;font:800 24px/1 Nunito;color:#fff7da;border-radius:11px;border:1px solid #e1b76d;background:linear-gradient(#765045,#452d30);box-shadow:inset 0 -3px #0003}
+#modal .step229 button.add229{background:linear-gradient(#278476,#135450);border-color:#91efcf}
+#modal .step229 button:disabled{opacity:.64;color:#abbfc7;border-color:#60767f;background:#1b3040;box-shadow:none}
+#modal .step229 button:not(:disabled):active{transform:translateY(1px);box-shadow:inset 0 3px #0005}
+#modal .step229>div{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px;min-width:0}
+#modal .step229 b{font:900 16px/1 Nunito;color:#fff0c8;white-space:nowrap}
+#modal .slots229{display:flex;align-items:center;justify-content:center;min-width:0}
+#modal .slots229 svg{width:27px;min-width:0;height:29px}
+#modal .slots229 svg+svg{margin-left:-2px}
+.work16 .counts229{justify-content:flex-start}
+.work16 .counts229 span{padding:3px 6px;border-radius:6px;background:#14252e;color:#bbd6da;font-size:13px}
+.work16 .counts229 b{color:#ffdb8b;margin-inline-start:4px}
+.work16 .labor229{padding:0 9px 5px;border-radius:12px;border:1px solid #907449;background:#10202c}
+.work16 :is(.crew17,.labor229) summary{cursor:pointer;padding:12px 0 8px;min-height:44px;color:#ffdc94}
+.work16 :is(.crew17,.labor229) summary i{vertical-align:middle;margin-inline-end:5px}
+.work16 .crewBar16{display:grid;grid-template-columns:1fr;gap:6px}
+.work16 .crewBar16 .cancel16{justify-self:end;padding-inline:18px}
+.work16 .pending229{color:#ffd89a}
+.work16 .crewBar16 .jobRefund16{display:flex;gap:7px}
+#modal .work16 .post229,#modal .work16 .civic229{padding:6px 8px}
+#modal .work16 .jobEmpty16{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:8px 12px}
+#modal .work16 .jobEmpty16 i{width:20px;height:20px}
+@media(max-width:350px){
+ #modal .line229 small,#modal .title229 small,#modal .line229{font-size:12px}
+ #modal .station .bin229 button{font-size:13px}
+ #modal .slots229 svg{width:23px}
+ #modal .step229>div{padding:0;gap:4px}
+}
+@media(max-height:420px) and (min-width:520px){
+ #modal .station:has(.post229)>.stationArt{margin:0}
+ #modal .station:has(.post229)>.stationArt .modelTile{width:40px;height:40px}
+ #modal .station:has(.post229)>.bin229{margin-top:0}
+}
+#modal .step229 .slot229{display:flex;justify-content:center;align-items:center;gap:6px;background:#122e38;border:1px dashed #80b8aa;box-shadow:none}
+#modal .cost229,#modal .auto229{display:block;color:#c1e1da;font:800 13px/1.2 Nunito;text-align:center;margin-top:3px}
+#modal .auto229{font-size:12px;text-align:start}
+#modal .work16 .crew17 summary{list-style:none}
+#modal .work16 .crew17 summary::-webkit-details-marker{display:none}
+#modal .employ229{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px 5px}
+#modal .employ229 small{text-align:start;padding:0}
+#modal .employ229>span{grid-column:2;grid-row:1/3;display:flex}
+#modal .employ229 .modelTile{width:34px;height:34px}
+#modal .employ229 .modelTile+.modelTile{margin-inline-start:-10px}
+#modal .employ229 small i{width:17px;height:17px;margin:0}
+#modal .employ229::after{content:"⌄";font-size:25px;grid-column:3;grid-row:1/3}
+#modal .crew17[open] .employ229::after{transform:rotate(180deg)}
+#modal .work16 .crew17:not([open]){border-color:#74cdb8;background:linear-gradient(112deg,#1d5a51,#16373f)}
+@media(max-width:350px){
+ #modal .employ229 .modelTile{width:28px;height:28px}
+ #modal .post229 strong{font-size:14px}
+}
+#modal .work16 .crew17 summary{background:transparent;text-align:start}
+#modal .work16 .crew17 .employ229 small{padding:0;text-align:start}
+#modal .work16 .crew17 .employ229>span{align-items:center}
+#modal .work16 .crew17 summary:focus-visible{outline:2px solid #f9d99b}
+#modal .post229 button:focus-visible,#modal .speed229 button:focus-visible{outline:2px solid #f9d99b}
+
+/* Keep the actual city tappable under the forecast. */
+.station .guardDoor229{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:7px 11px;background:linear-gradient(110deg,#235366,#15323d);border:1px solid #dfbd80;color:#fff4d1;border-radius:12px;min-height:48px;font:800 15px/1.2 Nunito;margin:4px 0}
+.guardDoor229 i{width:28px;height:28px;flex:none}
+.guardDoor229 small{display:block;font:700 13px/1.2 Nunito;color:#afe9ed}
+.guardDoor229 strong{margin-left:auto;font-size:22px}
+.front16 .field229{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.front16 .hints229{width:100%;height:100%;pointer-events:none;fill:none}
+.front16 .watch16,.front16 .belt16,.front16 .next16{z-index:1}
+.routes229 path{stroke:#b62c1d;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:3 10;filter:drop-shadow(0 1px 1px #ffedba)}
+.range229 ellipse{fill:#0a77c32b;stroke:#9beaff;stroke-width:2;stroke-dasharray:8 4}
+.aim229 ellipse{stroke-width:3;filter:drop-shadow(0 1px 1px #10202f)}
+.aim229 .mend229{stroke:#adfff1;fill:#20ffe227;stroke-dasharray:6 2}
+.aim229 .shot229{stroke:#ffedab;fill:#ef31231f;stroke-dasharray:6 3}
+.aim229 .rally229{stroke:#abecff;fill:#2650cf25}
+#hud .front16 .post229:not([hidden]){position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:4px;padding:6px;font:800 13px/1 Nunito;min-height:44px;width:100px;color:#fff6ca;background:linear-gradient(#1b5c72,#103f55);border:2px solid #ffdf94;border-radius:14px;box-shadow:0 2px 4px #25152088,inset 0 2px #fdffed22}
+.front16 .post229[hidden]{display:none!important}
+.front16 .post229 i{height:22px;width:22px}
+.reason229{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:#622f36;color:#ffdead;font:800 16px/1.2 Nunito}
+.reason229 span{font-size:14px;color:#fff0db}
+@media(prefers-reduced-motion:no-preference){
+ .routes229 path{animation:guardMarch229 1.2s linear infinite}
+ #hud .post229:active{filter:brightness(1.3)}
+}
+@keyframes guardMarch229{to{stroke-dashoffset:-26}}
+@media(max-height:420px){.report16>i{display:none}.report16{gap:5px}}
+.siege14 .force14 .unit229{padding:0;border:0;border-radius:9px;font:inherit;color:inherit;background:transparent;width:100%;display:grid;grid-template-columns:100%;justify-items:stretch;min-width:0;min-height:44px}
+.siege14 .unit229>span{min-height:44px;width:100%}
+.siege14 .unit229:active{filter:brightness(1.3)}
+.siege14 .unit229 .changed15{outline:2px solid #ffe6aa;outline-offset:-2px}
+.siege14 .moves14 button{font-size:clamp(12px,3.65vw,14px);line-height:1.15}
+.still6 .routes229 path{animation:none}
+
+/* Travel choices share symbols with the atlas pin and the adventure itself. */
+#modal .worldSheet.itinerary190 .enter219{background:linear-gradient(122deg,#633b39,#372438 72%);min-height:48px;margin:0 0 6px;padding:4px 9px;gap:9px}
+#modal .worldSheet.itinerary190 .enter219 .storyPin229{width:26px;height:31px;flex:none}
+#modal .worldSheet.itinerary190 .enter219>span b{font:800 15px/1.1 Nunito}
+#modal .worldSheet.itinerary190 .enter219>span small{font:750 12px/1.1 Nunito;text-transform:none;margin-top:1px}
+#modal .cvPin .cvRibbon .storyPin229{width:14px;height:17px;display:inline-block;vertical-align:middle;margin-inline-end:2px}
+#modal .worldSheet.itinerary190>.split .cta.go229{display:flex;align-items:center;justify-content:center;text-transform:none;padding:2px 4px;gap:5px;min-height:46px;line-height:1.05}
+#modal .worldSheet.itinerary190 .go229>span{display:flex;flex-direction:column;text-align:left}
+#modal .worldSheet.itinerary190 .go229>span>b{font:850 clamp(13px,3.8vw,15px)/1.15 Nunito}
+#modal .worldSheet.itinerary190 .go229>span>small{margin:0;font:900 11px/1.14 Nunito;text-align:left;color:#ffdf98;letter-spacing:.4px;text-transform:uppercase}
+#modal .worldSheet.itinerary190 .go229[data-credit229=yes]{border-color:#f9d887}
+#modal .worldSheet.itinerary190 .go229>i{width:22px;height:22px;flex:none}
+#hud .autoRun41:not(.active) b svg{width:43px;height:17px;stroke-width:2.3}
+#hud .autoRun41[aria-disabled=true],#hud .autoGather[aria-disabled=true]{filter:grayscale(.65);opacity:.66}
+#hud span.routeReason10 small.routeCue229{display:block;color:#bcf4d8;font:800 12px/1.2 Nunito}
+#modal .pzStatus{position:relative}
+#modal .pzStatus progress{display:block;position:absolute;bottom:-4px;left:0;height:3px;accent-color:#86f7cc;width:100%;border:0;border-radius:6px;pointer-events:none}
+#modal .pzStatus progress::-webkit-progress-bar{background:#0e1824;border-radius:6px}
+#modal .pzStatus progress::-webkit-progress-value{background:#82e8c3;border-radius:6px}
+#modal .lockOffer .stakes229{display:flex;align-items:center;justify-content:center;gap:7px;font:800 12px/1.12 Nunito}
+#modal .lockOffer .stakes229 span{display:flex;gap:4px;align-items:center;border-radius:9px;padding:6px;color:#b2f3d2;background:#173537}
+#modal .lockOffer .stakes229 span:nth-child(2){color:#ffd0bd;background:#57252c}
+#modal .lockOffer .stakes229 i{width:20px;height:20px;flex:none}
+#modal .pickBench.binding #turnLock{background:#812d26;color:#fff0d8;border-color:#ffac7f}
+#modal .pickBench #pinHint{color:#c2f5e0}
+#modal .pickBench.binding #pinHint{color:#ffd5ac}
+#modal .inside219 .hands219 .tool219:disabled{background:#111e27;border-color:#7a918f;color:#ccdbd0}
+@media(max-height:440px){#modal .worldSheet.itinerary190 .enter219{min-height:44px;margin-bottom:3px}#modal .pzStatus progress{height:2px;bottom:-3px}}
+
+#modal .turns229{display:block;margin:3px auto;padding:4px 8px;border-radius:6px;background:#613324;color:#fff3be;font:900 13px/1.22 Nunito}
+#modal .bondPuzzle13 section button:not(:disabled),#modal .sceneGame6 button:not(:disabled){box-shadow:inset 0 0 0 2px #f9d57d}
+#hud .autoGather.active>span,#hud .autoRun41.active>span{color:#fff4dc}
+#hud .autoGather.active>i{display:none}
+#hud .autoGather.active::before{content:'Items';color:#b4fde5;font:800 11px/1.25 Nunito}
+#hud .autoRun41.active>b{font:800 11px/1.2 Nunito;color:#ffdb94}
+#hud .autoRun41.active>b::after{content:' Auto'}
+#hud .dodge.counter{outline:3px solid #ffe79b;outline-offset:1px}
+#modal .worldSheet .lockOffer .stakes229{margin-block:5px}
+#modal .worldSheet.itinerary190>.split .cta.counts229{border-color:#fff0aa;box-shadow:inset 0 0 0 2px #d7b965}
+#modal .worldSheet.itinerary190>.split .cta.counts229 i:first-child{filter:drop-shadow(0 0 4px #ffdb8f)}
+
+/* Town controls use the same enamel, brass edge and light source. */
+#hud:has(.dock189) .nav.dock189,#hud:has(.dock189) .resources,#hud:has(.dock189) .profile{
+ background:linear-gradient(160deg,#24414a,#112634 55%,#111e2d);
+ border-color:#efc57c;box-shadow:0 3px 7px #110d17a6,inset 0 1px #ffedbc42
+}
+#hud .nav.dock189 button:not(.hero,.guide17){color:#ffeec7}
+#hud .nav.dock189 button:active,#hud .cityServices button:active{background:#246156;box-shadow:inset 0 1px 8px #04181a}
+#hud .cityServices>button:not(.guide17){background:linear-gradient(#214954,#102a38);border-color:#dcb26d;color:#fff1ca;box-shadow:0 2px 4px #10101d7d,inset 0 1px #c4fff328}
+#hud .cityServices>button.jobsToggle16:not(.guide17){background:linear-gradient(#6b402d,#40231f)}
+#hud .cityServices button .crew229{height:29px;width:29px;grid-row:1/3;align-self:center;justify-self:center;pointer-events:none}
+#hud .tools .drill229{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:0;background:linear-gradient(#6b3532,#351b27);border-color:#f2bb67}
+#hud .tools .drill229 i{height:23px;width:23px}
+#hud .tools .drill229 small{font:900 10px/1 Nunito;color:#ffecb7}
+@media(max-height:490px){#hud .tools .drill229{position:absolute;right:calc(100% + 5px);top:0}}
+#modal .where229,#modal .how229{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:1px 4px;background:#1a4147;color:#ffe6ac;border:1px solid #dfa95d;border-radius:10px}
+#modal .craftResult .where229{flex-direction:column;gap:0;position:relative;min-width:58px;max-width:86px;font:800 12px/1 Nunito;overflow-wrap:anywhere;padding-right:10px}
+#modal .where229 canvas{display:block;width:29px;height:29px;pointer-events:none}
+#modal .where229 b{position:absolute;right:3px;font-size:19px}
+#modal .studyNeed:has(.how229){padding:0;background:none}
+#modal .how229{width:100%;font:800 14px/1.15 Nunito}
+#modal .how229 b{font-size:20px}
+#modal .route229{
+ position:fixed;z-index:75;box-sizing:border-box;width:min(360px,94vw);left:50%;top:50%;transform:translate(-50%,-50%);
+ max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+ background:linear-gradient(145deg,#263d40,#132630 60%);box-shadow:0 0 0 120vmax #05111ac4,0 12px 40px #050d16aa;
+ border:2px solid #efc581;border-radius:18px;padding:10px;color:#fff2d7;text-align:left;isolation:isolate
+}
+#modal .route229>header{display:flex;position:static;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 0 8px;background:none}
+#modal .route229 .modelTile{width:67px;height:67px;flex:none}
+#modal .route229 strong{font:800 18px/1.2 Cinzel}
+#modal .route229 small{display:block;font:750 13px/1.3 Nunito;color:#bde5dd;text-align:left}
+#modal .route229 .planCost229{padding:10px;background:#0d1f29;border-radius:10px}
+#modal .planCost229>div,#modal .foot229{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #66959940;font-weight:800}
+#modal .planCost229>div:last-child{border:0}
+#modal .planCost229 b{margin-left:auto;white-space:nowrap;color:#99efd2;font-size:15px}
+#modal .planCost229 .need229 b{color:#ffac8d}
+#modal .route229 i{width:26px;height:26px;flex:none}
+#modal .foot229{justify-content:center;color:#ffdb9a;border:0;padding-top:10px}
+#modal .role229{display:flex;align-items:center;justify-content:center;font:750 13px/1.2 Nunito;color:#ffe1a1;gap:6px;margin:3px 0 7px}
+#modal .role229 span{color:#acf1da;margin-left:auto}
+#modal .role229 i{width:21px;height:21px;flex:none}
+#modal .role229 strong{max-width:53%}
+#modal .craftCosts span:not(.short) b{color:#b1efd7}
+@media(max-height:460px){#modal .role229{display:none}#modal .route229 .modelTile{width:49px;height:49px}#modal .planCost229>div{padding:3px 0}}
+#hud .cityServices button.jobsToggle16{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:18px 16px;align-content:center;justify-content:center;column-gap:1px;row-gap:0;padding:2px 5px}
+#hud .cityServices .jobsToggle16 .crew229{grid-column:1;grid-row:1/3;width:26px;height:26px}
+#hud .cityServices .jobsToggle16 b,#hud .cityServices .jobsToggle16 small{grid-column:2;line-height:1.05;white-space:nowrap;align-self:center}
+#hud .cityServices .jobsToggle16 small{font-size:11px}
+@media(max-height:500px),(max-width:335px){#hud .cityServices button.jobsToggle16{grid-template-columns:1fr}#hud .cityServices button .crew229{display:none}#hud .cityServices .jobsToggle16 b,#hud .cityServices .jobsToggle16 small{grid-column:1}}
+#pins button.startWork229:not([hidden]){position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;gap:3px;align-items:center;justify-content:center;min-width:88px;height:44px;pointer-events:auto;touch-action:none;padding:0 5px;border:1px solid #ffd586;background:linear-gradient(#20645b,#10333a);border-radius:14px;box-shadow:0 3px 6px #17212a7a;color:#ffedc2;font:850 13px Nunito}
+#pins .startWork229 .crew229{width:25px;height:26px}
+#pins .startWork229:after{content:"";position:absolute;left:calc(50% - 5px);top:-6px;width:10px;height:10px;transform:rotate(45deg);background:#20645b;border:solid #ffd586;border-width:1px 0 0 1px}
+#pins .startWork229[hidden]{display:none}
 </style></head>
 <body style="margin:0">
 <canvas aria-label="Crownvale 3D world" style="width:100vw;height:100dvh;display:block"></canvas>
@@ -7448,7 +7657,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
   panel(title,'chest','<section class="lockOffer"><div class="lockGrade">'+icon('brassKey')+name[tier]+' <b>'+('◆'.repeat(tier+1))+'</b></div>'+
    (j.fieldFind?'':findBadge(site))+reserve+
    cta('pickLock',(n.pins?'Resume':'Pick lock')+' · +'+icon('gold')+gold)+
-   '<small>Clean +2 tonics · Broken +1 gold</small>'+cta('safeGold','Take +3 gold','')+'</section>',false);
+   lockReward229(n)+cta('safeGold','Skip lock · +3 gold','')+'</section>',false);
   active={view:modal.querySelector('.lockOffer'),j,n,tier,gold};
  }
  function releaseLock(dismiss=false){if(active?.release)active.release();if(dismiss||active&&!active.view.isConnected)active=null}
@@ -7462,9 +7671,9 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
      <div class="pickReadout"><span id="pinTool"></span><span>${icon('gold')}${a.gold}</span></div>
      <div class="pinStrain" role="progressbar" aria-label="Pick wear" aria-valuemin="0" aria-valuemax="100"><div></div></div>
      <input type="range" id="pickAngle10" aria-label="Aim without covering the dial" min="-80" max="80" step="1">
-     <div id="pinHint" role="status">Slide to aim · Hold to turn</div>
+     <div id="pinHint" role="status">Slide to aim · Release if bent</div>
      <div class="pickKeys"><button aria-label="Move pick left">‹</button><button id="turnLock" class="cta primary">Hold to turn</button><button aria-label="Move pick right">›</button></div>
-     <div class="pickExtra151"><button type="button" class="cta" id="tryPick151">Try safely</button>${cta('safeGold','Take +3 gold','')}</div>
+     <div class="pickExtra151"><button type="button" class="cta" id="tryPick151">Practice</button>${cta('safeGold','Skip · +3 gold','')}</div>
     </div></section>`,false);
   const bench=a.view=modal.querySelector('.pickBench'),dial=bench.firstElementChild;
   const turn=$('turnLock'),core=$('tumblerCore'),pick=$('tumblerPick'),arc=$('pinTravel'),hint=$('pinHint');
@@ -7476,7 +7685,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    if(held==='demo'){release();return}
    if(held!=null)return;
    held='demo';rotation=.4;rail.disabled=true;turn.textContent='Release';
-   hint.textContent='Practice · Bent? Release';
+   hint.textContent='Practice · Tap Release';
    bench.classList.add('turning','binding');paint();
   };
   function paint(){
@@ -7502,6 +7711,8 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    if(held==null)return;
    rail.disabled=false;
    if(held==='demo')hint.textContent='No wear · Slide to aim';
+   else if(bent)hint.textContent=rotation>.67?'Close · Shift a little':'Set a different angle';
+   else hint.textContent='Hold while turning';
    cancelAnimationFrame(frame);held=null;rotation=0;
    turn.textContent='Hold to turn';bench.classList.remove('turning','binding','aligned');
    paint();if(live(a))save();
@@ -9995,6 +10206,7 @@ function updateActorWorld1810(force){
  if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);
 }
 function rebuild(){
+ if(typeof clearCrew229==='function')clearCrew229();
  if(typeof finishCross42==='function')finishCross42();
  clearConstruction();discardVacantModels();
  if(typeof frontView16!=='undefined'){frontView16=null;sites16=null}
@@ -10171,6 +10383,7 @@ function animateWorld(t){
   paintFront16(t);drawWorld();return;
  }
  const editing=syncCityEditor();
+ if(typeof animateCrew229==='function')animateCrew229(t,editing);
  if(zone<0&&typeof animateSites16==='function')animateSites16(t,editing);
  if(typeof moveLight13==='function')moveLight13(state,t);
  if(typeof animateStory10==='function')animateStory10(t,editing);
@@ -12353,7 +12566,7 @@ const puzzleUI=(()=>{
  const glyph=(name,color)=>'<svg aria-hidden="true" class="pzIcon" viewBox="0 0 48 48" stroke="#24192a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+
   (color?'<path fill="'+color+'" d="M24 1L44 11V35L24 47L4 35V11Z"/><g transform="translate(6 6) scale(.75)" color="#fff7d4">'+symbols[name]+'</g>':symbols[name])+'</svg>';
  const marked=(yes,txt)=>'<span class="pzFlag '+(yes===null?'':yes?'pzGood':'pzBad')+'" aria-label="'+txt+'">'+(yes===null?'·':yes?'✓':'×')+'</span>';
- function open(id,title,pic,left,right,note,hint,status,ready,next){
+ function open(id,title,pic,left,right,note,hint,status,ready,next,progress,total){
   const last=modal.querySelector('.pz[data-board="'+id+'"]'),pos=last?.parentElement.scrollTop||0;
   const prev=last&&document.activeElement.dataset.do;
   const show=hint?!last?.querySelector('.pzHint'):false;
@@ -12363,6 +12576,7 @@ const puzzleUI=(()=>{
    right+(show?'<div class="pzHint" id="pzTip" role="status">'+note+'</div>':'')+'</div></div>',false);
   const card=modal.querySelector('.card');
   card.classList.add('pzCard');
+  if(typeof boardMeter229==='function')boardMeter229(card,progress,total);
   card.scrollTop=pos;
   const buttons=[...card.querySelectorAll('[data-do]:not(:disabled)')];
   card.setAttribute('aria-describedby','pzResult');
@@ -12420,7 +12634,7 @@ const puzzleUI=(()=>{
    'Moon and Stag stay together. Oak must come before the pair. What goes first?';
   const status=correct?'All clues match':!items.length?'Tap in order, left to right':right+' / '+rules.length+' match'+(verdicts.includes(false)?' · Check ×':'');
   open(sky?'sky':'choir',sky?'The stolen noon':'The stone choir',sky?'crown':'brassKey',left,board,tip,hint,status,correct,
-    full?(sky?'solveSky':'solve'):(sky?'selectSky:':'seal:')+names.findIndex((_,i)=>!items.includes(i)));
+    full?(sky?'solveSky':'solve'):(sky?'selectSky:':'seal:')+names.findIndex((_,i)=>!items.includes(i)),right,rules.length);
  }
  const bowl='<svg class="pzBowl" viewBox="0 0 60 32" aria-hidden="true" stroke="#17142b" stroke-linejoin="round" stroke-width="3">'+
   '<path fill="#99674e" d="M22 13H38L36 24L44 30H16L24 24Z"/><path fill="#bd6531" d="M3 5H57L43 19H17Z"/>'+
@@ -12447,7 +12661,7 @@ const puzzleUI=(()=>{
   const board='<div class="pzPips" aria-hidden="true">'+v.map(on=>'<span class="'+(on?'pzBurn':'')+'"></span>').join('')+'</div>'+
    tools('hint','clear',null,false,'solve','Ring the bell',!done);
   const tip=done?'The bell is ready.':plan?'Try brazier '+plan[0]+'. '+plan.length+' tap'+(plan.length===1?'':'s')+' to go.':'Reset the watch and try again.';
-  open('fire','The frozen watch','fire',left,board,tip,hint,done?'All five flames are burning':total+' / '+v.length+' burning',done,'light:0');
+  open('fire','The frozen watch','fire',left,board,tip,hint,done?'All five flames are burning':total+' / '+v.length+' burning',done,'light:0',total,v.length);
  }
  function nine(hint=false){
   const s=state;
@@ -12472,7 +12686,7 @@ const puzzleUI=(()=>{
    '</div><div class="pzCaption">Gold stays fixed. Tap a loose number to lift it.</div>'+
    tools('nineHint','nineReset','undoNine15',nineOwner15!==s||!undoNine15.length,'checkNine','Test the square',!!available.length);
   open('nine','The ninth stone','heart',left,right,'8 + 3 + 4 = 15. The center is 5. Opposite corners total 10.',hint,
-   count===8?'All eight lines match':count+' / 8 lines complete',count===8,available.length?'digit:'+available[0]:'checkNine');
+   count===8?'All eight lines match':count+' / 8 lines complete',count===8,available.length?'digit:'+available[0]:'checkNine',count,8);
  }
  return {shrine:(j,hint=false)=>j.id===1?sequence(j,hint,false):fire(j,hint),sky:(j,hint=false)=>sequence(j,hint,true),nine};
 })();
@@ -13138,7 +13352,7 @@ function studyCard(q){
   '<div class="studyEffect">'+glyph(q.kind==='health'?'heart':q.kind==='power'?'sword':'crown')+'+'+studyValue(q)+' '+effect+'</div>'+(perk&&(!known||recipe||pickStudies.includes(q.id)||posts17.some(a=>a[3]===q.id))?'<small>'+perk+'</small>':'')+
   ([1,2].includes(q.n%5)?forkCompare15(q):typeof branchCard10==='function'?branchCard10(q):'')+
   (known?'':running?'<div class="studyNeed">'+glyph('helm')+'Research · <time data-clock16="'+running.id+'">'+etaJob16(running)+'</time></div>':'<div class="studyCost">'+cost('ink',q.ink,'Insight')+cost('gold',q.gold,'Coins')+'</div>'+
-  (block?'<div class="studyNeed">'+glyph('lock')+block+(block==='Academy required'?' · Build › Lore':'')+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';
+  (block?'<div class="studyNeed">'+(block==='Academy required'?'<button type="button" class="how229" data-guide229="academy" aria-expanded="false">'+glyph('lock')+block+' · Build › Lore <b>›</b></button>':glyph('lock')+block)+'</div>':cta('studyPay:'+q.id,state.jobs16&&!state.jobs16.classic?'Research · '+workText16(studyTime16(q)):'Discover')))+'</section>';
 }
 const recipeSites=['farm','quarry','market','alchemist','carpenter','alchemist'];
 const recipeBooks=['Trail bread','Kiln packs','Trade wagons','Field medicine','Pioneer tools','Moon vials'];
@@ -15236,7 +15450,7 @@ function heroPanel(){
  if(typeof regaliaBadge13==='function')cue+=regaliaBadge13(state,heroCatalog[kit.wear[0]]);
  const active=stats.sets.map((n,i)=>n?'<div class="hrWorn">'+heroSets[i][0]+' ×'+n+' · '+heroSets[i][2]+' / pair</div>':'').join('');
  const supplies='<details class="fold"><summary>Supplies · '+state.potion+' tonics</summary>'+inventory()+keepsakes()+(state.moon?'<p>Moonstone · +15 HP</p>':'')+(state.hunts?'<p>Pale Fang · +4 attack</p>':'')+'</details>';
- heroBook('Bag','bag','home',heroStrip()+kitTabs+gearWardrobe(worn,h,kit)+cue+supplies+(typeof stylePanel9==='function'&&(h.bag.length||state.shell9?.stars.some(Boolean))?stylePanel9(state):'')+(typeof relicDoor42==='function'?relicDoor42(state)+showArt42(state):'')+(h.bag.length?cta('hr:catalog',icon('bag')+'All gear · '+h.bag.length,''):'')+active);
+ heroBook('Bag','bag','home',heroStrip()+kitTabs+heroRole229()+gearWardrobe(worn,h,kit)+cue+supplies+(typeof stylePanel9==='function'&&(h.bag.length||state.shell9?.stars.some(Boolean))?stylePanel9(state):'')+(typeof relicDoor42==='function'?relicDoor42(state)+showArt42(state):'')+(h.bag.length?cta('hr:catalog',icon('bag')+'All gear · '+h.bag.length,''):'')+active);
  mountGear();
  if(typeof vocationEntry5==='function')vocationEntry5();
 }
@@ -16462,6 +16676,12 @@ function hallClock(){
  for(const el of modal.querySelectorAll('.batch')){
   const i=+el.dataset.do.split(':')[1],b=state.town[i];
   el.innerHTML=outputClock(i);el.disabled=!ready(b);
+  const bin=el.closest('.bin229');
+  if(bin){
+   const amount=ready(b),cap=cap16(state,b);
+   bin.querySelector('progress').value=amount;
+   bin.querySelector('[data-qty229]').textContent=amount+'/'+cap;
+  }
  }
 }
 function roleGain(b){
@@ -16490,12 +16710,15 @@ function management(i,paid=false){
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+(state.jobs16?cap16(state,b):3*l):now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min<small class="auto229">No crew needed</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+  (upgrading?upgradeCrew229(state,upgrading):'')+
+  production229(state,i)+
+  (typeof stationGuard229==='function'?stationGuard229(state,t):'')+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
-  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+roleGain(b)+site174(state,t)+
-  (typeof townPower179==='function'?townPower179(state,t):'')+
- (upgrading?cta('jobs16',glyph('helm')+'Upgrading · <time data-clock16="'+upgrading.id+'">'+etaJob16(upgrading)+'</time>'):!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade to '+(l+1)+(state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,t,l+1):''),'primary',!!req):'')+
- (yields[t]?cta('get:'+i,outputClock(i),'batch',!ready(b)):'')+
+  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+
+ (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c)+help+upgradeOffer229(state,b,i,req):'')+
+ roleGain(b)+site174(state,t)+
+ (typeof townPower179==='function'?townPower179(state,t):'')+
  '</div>');
  if(paid){
   const again=modal.querySelector('.station [data-do^="up:"]');
@@ -16735,7 +16958,7 @@ function craftPreview(r){
  const legacy=piece&&typeof regalia13!=='undefined'&&regalia13[piece.id];
  const role=piece&&typeof explain189==='function'?explain189(piece,state):'';
  return '<div class="craftBody10">'+(piece?bench12(piece)+(legacy?'':role):'')+'<div class="craftResult">'+(typeof favor9==='function'?favor9(r):'')+(piece?'':craftPortrait(r))+'<div><b>'+r.name+'</b><small>'+summary+'</small></div>'+
- '<span>'+icon(structures[r.site][1])+r.station+'</span></div>'+(r.bonus?'<small class="craftBonus">'+r.bonus+'</small>':'')+
+ (guideButton229(r.site)||'<span>'+icon(structures[r.site][1])+r.station+'</span>')+'</div>'+(r.bonus?'<small class="craftBonus">'+r.bonus+'</small>':'')+
  r.secondNeed+cost+(legacy?role:'')+(hint&&!r.done?'<small class="from10">'+materialName10(missing)+' · '+hint+'</small>':'')+
  '<div class="craftExtras10">'+projectCompare10(state,r)+projectControls10(r)+'</div></div>'+
  craftBlockers15(r)+cta('catalog:make-'+r.id,r.block?(r.done?glyph('check'):glyph('lock'))+r.block:r.verb+(r.output?.potion?' · +'+(r.output.potion*r.qty)+' '+(r.output.potion*r.qty===1?'tonic':'tonics'):(output||' · '+r.name)),'primary',!!r.block);
@@ -18549,8 +18772,9 @@ function atlasPin(entry,id){
  const risk=info?'<span class="cvRisk">'+Array.from({length:5},(_,i)=>'<b class="'+(i<info.risk?'hot':'')+'"></b>').join('')+'</span>':'';
  const badge=locked?'Ch. '+gate:info?info.seconds+'s '+risk:key==='outdoors'?'12 lands':'City map';
  const mark=state.lostPacks?.[key]?'<span class="roamOffer lostMarker">'+icon('bag')+'</span>':hunt?'<span class="roamOffer">'+pawIcon()+'</span>':info?.known?'<em aria-label="Charted">⌖</em>':'';
- const aria=(info?.name||label)+(state.lostPacks?.[key]?', dropped supplies':'')+(locked?', finish chapter '+gate:info?', '+info.seconds+' seconds, danger '+info.risk+' of 5':'');
- return '<button type="button" data-do="'+op+'" class="cvPin'+(kind==='land'&&info.risk===1?' calm15':'')+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'data-gate15="'+gate+'"':'')+'><span class="cvRibbon"><span>'+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
+ const lamp=!locked&&typeof storyPin229==='function'?storyPin229(state,key):'';
+ const aria=(info?.name||label)+(lamp?', Lantern Road story':'')+(state.lostPacks?.[key]?', dropped supplies':'')+(locked?', finish chapter '+gate:info?', '+info.seconds+' seconds, danger '+info.risk+' of 5':'');
+ return '<button type="button" data-do="'+op+'" class="cvPin'+(kind==='land'&&info.risk===1?' calm15':'')+(wild?' contract':'')+(locked?' shut':'')+(info?.known?' known':'')+'" aria-label="'+aria+'" data-index="'+id+'" '+(locked?'data-gate15="'+gate+'"':'')+'><span class="cvRibbon"><span>'+lamp+label+'</span><small>'+badge+'</small>'+mark+(locked?'':pinGlyph11(key))+'</span>'+glyph(locked?'lock':regions23[idx].pic)+'</button>';
 }
 function worldAtlas(mode='royal',filter='active',focus=''){
  const a=atlas23;a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=1;a.offset=[0,0];a.drag.clear();
@@ -18696,6 +18920,7 @@ function atlasPreview(key){
   const tag=entrance?.querySelector(':scope>.pay11')||entrance?.firstElementChild;
   if(tag)tag.insertAdjacentHTML('afterend',placeOffer219(state,key));
  }
+ if(typeof activity229==='function')activity229(parent,key,data,destination);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -19341,6 +19566,7 @@ function gatherIndicator(active){
  button.setAttribute('aria-label',active?'Stop auto gather':'Auto gather resources');
  button.setAttribute('aria-disabled',String(running));
  button.lastChild.textContent=active?'Stop':'Gather';
+ if(typeof autoControl229==='function')autoControl229(run,button,running,active);
  if(active||running)clearRouteNote10();
  if(run){
   run.title=running?'Explore and fight':'Explore and fight · Bosses are manual';
@@ -23450,7 +23676,7 @@ function renderBoard43(c){
   body=cells(i=>press(i,'↶ '+(i+2),'Reverse first '+(i+2)+' books'));
  }
  if(kind===5)body=cells(i=>press(i,v[0]===i?'♞':v[1]&(1<<i)?'✓':i===4?'×':'○','Square '+(i+1),v[0]===i,!p.step(v,i)));
- return '<p>'+p.hint+'</p><div class="measure43">'+top+'</div><div class="tiles43 pattern'+kind+'">'+body+'</div><div class="echoTools">'+
+ return '<p>'+p.hint+'</p>'+turns229(e.moves.length,64,!!e.moves.length&&e.moves.length<64&&!Array.from({length:p.count},(_,i)=>i).some(i=>p.step(v,i)!==undefined))+'<div class="measure43">'+top+'</div><div class="tiles43 pattern'+kind+'">'+body+'</div><div class="echoTools">'+
   echoButton43('echo43:undo:'+id,'↶ Undo','','Undo',!e.moves.length)+echoButton43('echo43:reset:'+id,'Reset','','Reset',!e.moves.length)+'</div>';
 }
 function echoTitle43(id){return witnesses43[Math.floor(id/3)][2]+' · Scene '+(1+id%3)+' of 3'}
@@ -25557,7 +25783,7 @@ function houseBoard6(i,p){
  }).join('');
  const steer=i===1?'<div class="grid6">'+['↑','←','→','↓'].map((g,k)=>houseButton6('turn',i,k,g,false,!next(k),['North','West','East','South'][k])).join('')+'</div>':'';
  return done?'<p class="won6">✓ '+['Families safe','Evacuation complete','Watchtowers linked'][i]+'</p>':
-  '<p>'+r.hint+'</p><div class="grid6 sceneGame6">'+cells+'</div>'+steer+
+  '<p>'+r.hint+'</p>'+turns229(p.moves.length,40,!!p.moves.length&&p.moves.length<40&&!Array.from({length:r.n},(_,k)=>k).some(next))+'<div class="grid6 sceneGame6">'+cells+'</div>'+steer+
   '<div class="tools6">'+houseButton6('undo',i,0,'Undo',false,!p.moves.length)+houseButton6('reset',i,0,'Reset',false,!p.moves.length)+'</div>';
 }
 function houseSeat6(s,c,i){
@@ -27273,7 +27499,7 @@ function riverControl7(op,id,n,body,attrs=''){
 function riverBoard7(a,r,v){
  const id=a.open,tiles=r.tiles(v),count=r.n,c=r.clues?.(v);
  const label=(k)=>'<span class="pitch7 '+(c[k].match?'met7':'')+'">'+c[k].text+'</span>';
- let out='<p>'+r.hint+'</p>'+(r.read?'<output aria-live="polite">'+r.read(v)+'</output>':'')+'<div class="board7 rule7-'+r.kind+'">';
+ let out='<p>'+r.hint+'</p>'+turns229(a.moves.length,64,!!a.moves.length&&a.moves.length<64&&!tiles.some((_,k)=>r.step(v,k)!==undefined))+(r.read?'<output aria-live="polite">'+r.read(v)+'</output>':'')+'<div class="board7 rule7-'+r.kind+'">';
  if(c)out+='<span></span>'+[4,5,6,7].map(label).join('');
  for(const [k,t] of tiles.entries()){
   if(c&&k%4===0)out+=label(k/4);
@@ -30175,6 +30401,7 @@ function routeNote10(reason){
   if(area)el.textContent=reason+' · '+area;
  }
  if(!el.textContent)el.textContent=reason;
+ if(typeof note229==='function')note229(reason,el);
  hud.appendChild(el);
  // Keep the transient toast channel free for a subsequent hit or loot notice.
  $('toast').textContent=reason;$('toast').className='';
@@ -32414,7 +32641,7 @@ function bondGrid13(i,p){
   return btn('bonds13:move-'+i+'-'+p.step+'-'+k,val,cls,label,!can(k));
  }).join('');
  const points=path.map(k=>[12.5+25*(k%4),12.5+25*(k>>2)].join(',')).join(' ');
- return '<div class="bondPuzzle13"><b>'+title+'</b><small>'+hint+' Finish on ⚑ · '+(cells.length-path.length)+' left.</small>'+
+ return '<div class="bondPuzzle13"><b>'+title+'</b>'+turns229(0,16,from!==end&&!cells.some(can))+'<small>'+hint+' Finish on ⚑ · '+(cells.length-path.length)+' left.</small>'+
   '<section>'+dots+'<svg viewBox="0 0 100 100">'+(i===0&&!p.path.length?cells.filter(can).map(k=>'<line class="bondSample15" x1="'+(12.5+start%4*25)+'" y1="'+(12.5+(start>>2)*25)+'" x2="'+(12.5+k%4*25)+'" y2="'+(12.5+(k>>2)*25)+'" stroke="#ffe4a1" stroke-width="2"/>').join(''):'')+'<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></section>'+
   '<div class="bondReset13">'+btn('bonds13:undo-'+i+'-'+p.step,'↶ Undo','','',!p.path.length)+'<b>'+(cells.some(can)?path.length+'/'+cells.length:'Blocked')+'</b>'+
   btn('bonds13:reset-'+i+'-'+p.step,'Reset','','',!p.path.length)+'</div></div>';
@@ -32795,7 +33022,7 @@ function worksNav13(s,root){
  const block=root.querySelector('.buildingList9');
  if(!block)return;
  const row=document.createElement('div');row.className='realmRoad13';
- row.innerHTML=btn('council13:open',glyph('shield')+'Border towns<small>'+(s.chapter<2?'Defense drill':'Defend')+'</small>')+
+ row.innerHTML=btn('council13:open',glyph('shield')+(s.chapter<2?'Defense drill':'Defend')+'<small>Border towns</small>')+
   (typeof bondsEntry13==='function'?bondsEntry13(s):'')+
   btn('works13:open',glyph('build')+'Great works'+(s.works13?.proof?'<small>Plan held</small>':''));
  block.after(row);
@@ -34124,7 +34351,7 @@ function siegeEntry14(s,i){
  if(!s.council13)return '';
  const v=s.siege14,r=v?.run,active=r&&!siegeState14(r).over;
  const n=active?r.id:i+((v?.wins&(1<<i))?6:0),k=n%6,blocks=reserves15(s,k);
- return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Formation training · ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
+ return btn('siege14:open-'+n,glyph('shield')+(active?'Resume '+border13[k][0]+' · '+(r.moves.length+1)+'/'+sorties14[n][2].split(' ').length:((v?.wins&(1<<n))?'Practice · ':'Turn-based · ')+border13[k][0]+' · '+sorties14[n][1]),'lineEntry14')+
  (blocks?'<small class="reserve14">'+blocks+' raid block'+(blocks===1?'':'s')+(s.council13.owner[k]===3?' active':' stored until claimed')+'</small>':'');
 }
 function diagram15(s,id){
@@ -34150,17 +34377,18 @@ function wave15(id,run,a,preview){
  const units=[...orders14[formation]].map((u,i)=>{
   const hit=impact.hit[i],changed=orders14[order][i]!==u;
   const mark=hit?'Wall -'+hit:impact.losses[i]?'Shield -1':w[i]==='.'?'Empty':'✓ Block';
-  return '<span class="'+(changed?'changed15 ':'')+(hit?'hit15':'')+'">'+unit15(u)+ranks14[u][1]+'<b>'+mark+'</b></span>';
+  const move=[1,0,2][i],label=move&&preview===move?'Undo swap':['Swap left with center','Hold positions','Swap right with center'][i];
+  return btn('siege14:wing'+move+'-'+id+'-'+step,'<span class="'+(changed?'changed15 ':'')+(hit?'hit15':'')+'">'+unit15(u)+ranks14[u][1]+'<b>'+mark+'</b></span>','unit229',ranks14[u][1]+' · '+label+' · '+mark);
  }).join('');
  const lanes=guard.map((n,i)=>'<span>'+(i+1)+' '+['Left','Center','Right'][i]+(n?' ◈ +1':'')+'</span>').join('');
  const controls=[1,0,2].map(m=>{
   const f=formation14(order,m),c=clash14(w,f,guard);
-  return '<button type="button" data-do="siege14:'+m+'-'+id+'-'+step+'" aria-pressed="'+(preview===m)+'" class="'+(c.damage?'hurt14':'safe14')+'">'+['Hold','1 ↔ 2','2 ↔ 3'][m]+'<b>'+(c.damage?'Wall -'+c.damage:c.losses.some(Boolean)?'Use cover':'No hit')+'</b></button>';
+  return '<button type="button" data-do="siege14:'+m+'-'+id+'-'+step+'" aria-pressed="'+(preview===m)+'" class="'+(c.damage?'hurt14':'safe14')+'">'+['Hold','Swap left','Swap right'][m]+'<b>'+(c.damage?'Wall -'+c.damage:c.losses.some(Boolean)?'Use cover':'No hit')+'</b></button>';
  }).join('');
  return '<div class="battle15" data-preview="'+(preview??'')+'"><div class="lane15"><div class="wave14">Wave '+(step+1)+' / '+waves.length+'<span class="wall15">Wall '+hp+'/'+run.hp+' '+wall+'</span></div>'+
  (next?'<div class="lineNext14">Next wave</div><div class="wings14 later14">'+rankRow14(next)+'</div>':'')+
  '<div class="lineNext14 now15">Attacking now</div><div class="wings14 threat14">'+rankRow14(w,true)+'</div><div class="floors15">'+lanes+'</div>'+
- '<div class="wings14 force14">'+units+'</div></div><div class="resolveBox15"><small>'+(preview==null?'Preview a move · Formation stays':impact.damage>=hp?'Wall will fall':blocked?'Cover spent this wave':'Formation stays for next wave')+'</small>'+
+ '<div class="wings14 force14">'+units+'</div></div><div class="resolveBox15"><small>'+(preview==null?'Swap a side with center or hold':impact.damage>=hp?'Wall will fall':blocked?'Cover spent this wave':'Keep this line for next wave')+'</small>'+
  '<div class="moves14">'+controls+'</div>'+cta('siege14:commit-'+id+'-'+step,'Resolve wave'+(preview==null?'':' · Wall '+Math.max(0,hp-impact.damage)),'green resolve15',preview==null)+
  '<details><summary>Unit counters</summary><div class="lessons151">'+gestureDemo151('swap')+'</div><div class="rule14">'+ranks14.map(([,n,k])=>'<span>'+n+' › '+k+'</span>').join('')+'</div></details></div></div>';
 }
@@ -34210,6 +34438,11 @@ function lastHit15(run){
 }
 function siegeAction14(cmd){
  if(state.journey||!state.council13)return;
+ const wing=/^wing([012])-(\d{1,2})-(\d)$/.exec(cmd);
+ if(wing){
+  const pending=modal.querySelector('.battle15')?.dataset.preview;
+  cmd=(pending===wing[1]?'0':wing[1])+'-'+wing[2]+'-'+wing[3];
+ }
  const m=/^(open|start|withdraw|commit|[012])-(\d{1,2})(?:-(\d))?$/.exec(cmd);
  if(!m)return;
  const id=+m[2],op=m[1];
@@ -34858,7 +35091,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 21.9 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 22.9 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -34922,7 +35155,7 @@ function probeText1810(){
   const ms=percentile1810(r,.95);
   return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
  });
- return ['Crownvale 21.9 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+ return ['Crownvale 22.9 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
 }
 function report1810(){
  const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
@@ -35299,43 +35532,39 @@ function census161(s,action){
  const stat=(pic,k,n)=>'<span class="'+(n===workers?'limit161':'')+'">'+building(pic)+k+'<b>'+workers+'/'+n+'</b></span>';
  const recall=recallCount161(s);
  return '<section class="census161"><div class="crewHead16">'+glyph('helm')+'<strong>Workers '+workers+'/'+limit+'</strong><b>'+freeHands(s)+' idle</b></div>'+
-  '<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
+  summaryCrew229(s)+'<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
   (reserve?'<small>'+reserve+' in reserve · Return as capacity grows</small>':'')+
   action('hire',blocked?glyph('lock')+blocked:(s.gold<cost?'Need ':'Hire +1 · ')+glyph('gold')+cost,!!blocked||s.gold<cost)+
   (recall?action('recall','Recall '+recall+(staffTotal17(s)?' from production':' from Council')):'')+'</section>';
 }
 function crewPanel17(s,open){
- const rows=posts17.map(([t,k,name,id],i)=>{
-  const cap=postSlots17(s,i),n=s.posts17?.[i]||0;
-  if(!cap)return '';
-  const control=(add)=>btn('jobs16:crew'+(add?'Add':'Sub')+'-'+i,add?'+':'−','',(add?'Assign ':'Release ')+name,add?(!freeHands(s)||n>=cap):!n);
-  const bonus=s.domain.known.includes(id);
-  return '<div>'+glyph(k)+'<strong>'+name+'<small>'+structures[t][0]+' · +'+(n?postYield17(s,i):1+Number(bonus)+(i===1&&s.houses174?.[1]===4?2:0))+' '+k+(n?'':' if staffed')+'</small></strong>'+control(false)+'<b>'+n+'/'+cap+'</b>'+control(true)+'</div>';
- }).join('');
- return rows?'<details class="crew17"'+(open?' open':'')+'><summary>'+glyph('food')+' Production · '+staffTotal17(s)+' assigned</summary><small>Paid on wins · Extra slots at Lv 3 and 5</small>'+rows+'</details>':'';
+ const rows=posts17.map((_,i)=>postSlots17(s,i)?postControls229(s,i):'').join('');
+ const assigned=staffTotal17(s),owners=posts17.filter((_,i)=>postSlots17(s,i));
+ const reward=posts17.map(([t,k],i)=>postYield17(s,i)?glyph(k)+'+'+postYield17(s,i):'').join(' ');
+ const sites=posts17.map(([t],i)=>postSlots17(s,i)?modelTile(t):'').join('');
+ return rows?'<details class="crew17"'+(open?' open':'')+'><summary><span class="employ229"><b>'+(assigned?'Production · '+assigned+' assigned':'Assign workers')+'</b><small>'+(assigned?reward+' / expedition win':(owners.length===1?structures[owners[0][0]][0]+' · ':'')+'Expedition bonus')+'</small><span>'+sites+'</span></span></summary>'+rows+'</details>':'';
 }
 function workPanel16(confirm=''){
- const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s);
+ const s=state,w=s.jobs16,q=w?.queue||[];
  const action=(cmd,text,off=false,cls='')=>btn('jobs16:'+cmd,text,cls,'',off);
  const card=j=>{
-  const queued=!j.hands;
-  const crew=queued?'<small>Starts when a crew is free</small>':
-    '<div class="jobHands16">'+action('sub-'+j.id,'−',j.hands<=1)+'<b>'+glyph('helm')+j.hands+' · ×'+jobsSpeeds16[j.hands]/10+'</b>'+action('add-'+j.id,'+',!idle||j.hands===4)+'</div>';
+  const crew=speed229(s,j,false);
   const end=confirm==='cancel-'+j.id?
     '<div class="jobRefund16">'+action('keep','Keep')+action('refund-'+j.id,'Refund all',false,'red')+'</div>':crew+action('cancel-'+j.id,'Cancel',false,'cancel16');
-  return '<section data-task16="'+j.id+'"><header>'+glyph(j.kind==='study'?'quest':structures[j.t][1])+'<b>'+titleJob16(j)+'</b><time>'+etaJob16(j)+'</time></header>'+
+  return '<section data-task16="'+j.id+'"><header>'+glyph(j.kind==='study'?'quest':structures[j.t][1])+'<b>'+(j.kind==='study'?'Study':j.kind==='build'?'Build':'Upgrade')+' · '+titleJob16(j)+'</b><time>'+etaJob16(j)+'</time></header>'+
     '<progress max="'+j.total+'" value="'+(j.total-j.work)+'"></progress><div class="crewBar16">'+end+'</div></section>';
  };
  const active=timed16(s);
- const mode=active?(confirm==='classic'?'<small>Instant work · Smaller stores</small>'+action('keep','Keep timers')+action('confirm','Use classic'):action('classic','Classic mode',!!q.length)):
-   '<small>Build offline · Larger stores</small>'+action('timed','Enable timed work',false,'primary');
- const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
-  '<small>2 sites · 1 study · '+q.length+'/6 orders<br>Quest wins advance active work</small>'+
+ const mode=active?(confirm==='classic'?'<small>Instant work · Smaller stores</small>'+action('keep','Keep timers')+action('confirm','Use classic'):action('classic',q.length?'Finish orders to switch modes':'Classic mode · Instant work',!!q.length)):
+   '<small>Classic · Instant work &amp; smaller stores</small>'+action('timed','Use timers · Larger stores',false,'primary');
+ const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No projects</strong><small>Build or research · 1 worker joins automatically</small></section>')+
+  (q.length?'<small>2 sites + 1 study · '+q.length+'/6 orders<br>Wins speed up active projects</small>':'')+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
  const open=modal.querySelector('.crew17')?.open,supplies=modal.querySelector('.supply174')?.open;
+ const services=modal.querySelector('.labor229')?.open;
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+
-   census161(s,action)+crewPanel17(s,open)+supplies174(s,supplies,confirm)+work+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
+   census161(s,action)+(q.length?work:'')+crewPanel17(s,open)+councilControls229(s,services)+supplies174(s,supplies,confirm)+(!q.length?work:'')+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
  modal.firstChild.scrollTop=scroll;
 }
 function jobsAction16(cmd=''){
@@ -35350,7 +35579,8 @@ function jobsAction16(cmd=''){
   const r=chains174[id];toast('+'+amount174(s,id)+' '+r.name);soundCue('gear');
  }
  if(op==='recall')recall161(s);
- if(op==='crewAdd'||op==='crewSub')postWorker17(s,id,op==='crewAdd'?1:-1);
+ const delta=op==='crewAdd'?1:op==='crewSub'?-1:0;
+ const assigned=delta&&postWorker17(s,id,delta);
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
    for(const b of s.town)if(yields[b.t])collect(s,s.town.indexOf(b));
@@ -35361,6 +35591,7 @@ function jobsAction16(cmd=''){
  }
  if(done||cmd){save();if(done||op==='refund'||(!walkCity&&['crewAdd','crewSub','recall'].includes(op)))rebuild();screen()}
  workPanel16(cmd);
+ if(assigned&&typeof workerTrip229==='function')workerTrip229(stationIndex(posts17[id][0]),delta);
 }
 let nextPoll16=0;
 function pollJobs16(){
@@ -35385,6 +35616,7 @@ function pollJobs16(){
   const j=s.jobs16.queue.find(row=>row.id===+el.dataset.clock16);
   if(j)el.textContent=etaJob16(j);
  }
+ updateCrew229(s);
  if(work)for(const j of s.jobs16.queue){
   const row=work.querySelector('[data-task16="'+j.id+'"]');
   if(!row)continue;
@@ -35488,6 +35720,26 @@ const assault16=(()=>{
    if(q)r.next.push({...q,t:threats[pattern[i]]});
   }
  }
+ // Read the same flow field the assault uses. Defenders, repairs and breaches can change the approach.
+ function forecast(r){
+  const g=grid(r),lanes=[];
+  for(const unit of r.next){
+   const flow=route(r,g,unit.t==='sapper'?'sap':'foe',r.keep);
+   let cell=idx(g,unit);
+   const line=[];
+   while(cell>=0&&line.length<C){
+    const p=spot(g,cell);line.push(p);
+    if(g.block[cell])break;
+    cell=flow.parent[cell];
+   }
+   lanes.push(line);
+  }
+  const lane=lanes[0]||[];
+  const post=lane.length?groundSpot(r,lane.reduce((a,p)=>Math.abs(d2(p,r.keep)-49)<Math.abs(d2(a,r.keep)-49)?p:a)):null;
+  return {lanes,post};
+ }
+ const radius=b=>5.8+.16*b.l;
+ const lastHit=new WeakMap();
  const stats={
   raider:[59,.91,11,1.19,1.25],sapper:[67,.86,8,1.25,1.38],rider:[68,1.65,15,1.28,1.46],archer:[45,.86,9,5.05,1.72],
   pike:[94,1.77,12,1.61,1.03],bow:[68,1.56,10,5.15,1.26],horse:[106,2.44,15,1.48,1.15],worker:[1,0,0,0,1]
@@ -35630,6 +35882,7 @@ const assault16=(()=>{
   if(u.range>3)shot(r,u,b,ally?'ally':'enemy');
   const bonus=u.t==='sapper'&&b.l?3.5:u.t==='pike'&&b.t==='rider'||u.t==='horse'&&b.t==='archer'?1.8:1;
   hurt(r,b,Math.round(u.force*bonus*(!ally&&active(r,'rush')?2.15:1)));
+  if(!ally&&b===r.keep)lastHit.set(r,u.t);
  }
  function walk(g,u,p,stop){
   const d=Math.sqrt(d2(u,p)),ahead=Math.min(u.speed*dt*(g.roads[idx(g,u)]?1.18:1),d-stop);
@@ -35711,7 +35964,7 @@ const assault16=(()=>{
    if(e.clock>=3.99){
     e.clock=0;
     shot(r,r.enemies[0],r.keep,'enemy');
-    hurt(r,r.keep,46);
+    hurt(r,r.keep,46);lastHit.set(r,'fire');
    }
   }
   for(let i=r.shots.length-1;i>=0;i--){
@@ -35725,7 +35978,7 @@ const assault16=(()=>{
   for(const b of g.ranged){
    if(b.dead)continue;
    if(b.cd>0){b.cd=Math.max(0,b.cd-dt);continue}
-   const target=nearest(r.enemies,b,5.8+.16*b.l);
+   const target=nearest(r.enemies,b,radius(b));
    if(target){
     shot(r,b,target,'ally');hurt(r,target,(b.t==='tower'?8:12)+b.l);
     b.cd=1.55;
@@ -35787,7 +36040,7 @@ const assault16=(()=>{
   if(r.phase==='prepare'&&(r.time!==0||r.wave!==1||r.allies.length!==r.roster.length||!r.next.length))return false;
   return (r.phase==='lost')===r.keep.dead&&(r.phase!=='won'||r.wave===r.waves&&!r.next.length&&!r.enemies.length);
  }
- return {create,tick,order,valid,threat};
+ return {create,tick,order,valid,threat,forecast,radius,lastBlow:r=>lastHit.get(r)};
 })();
 function createAssault16(s,id=0,elite=false){return assault16.create(s,id,elite)}
 function tickAssault16(r,dt){assault16.tick(r,dt)}
@@ -35831,6 +36084,7 @@ function frontCam16(projectOnly=false){
  cam.lookAt(x,.7,z);
  cam.updateProjectionMatrix();cam.updateMatrixWorld();
  if(!projectOnly)cullValley();
+ if(typeof paintGuard229==='function')paintGuard229(v.run);
 }
 function panFront16(dx,dy){
  const v=frontView16;
@@ -36317,7 +36571,7 @@ function frontDoor16(s,i){
  const clear=!!(s.badges16&1<<i),expert=!!(s.badges16&1<<(i+6)),req=clear?frontierGoal16(s,i):'';
  const hard=clear&&!req,id=i+(hard?6:0),gift=border13[i][1];
  const title=intro?'Defend Highkeep':(hard?'Veteran · ':'Defend ')+border13[i][0];
- const sub=intro?(s.drill16?'Practice · No losses':'First drill · +15 XP'):clear&&req?'Veteran needs '+req:expert?'Mastered · Practice':sorties14[id][1]+' attack · +'+(hard?18:10)+' '+supplyNames[gift];
+ const sub=intro?(s.drill16?'Practice · No losses':'Live drill · +15 XP'):clear&&req?'Veteran needs '+req:expert?'Mastered · Practice':sorties14[id][1]+' attack · +'+(hard?18:10)+' '+supplyNames[gift];
  return '<div class="frontDoor16">'+btn('front16:enter-'+id,icon('shield')+'<span>'+title+'<small>'+sub+'</small></span><b>›</b>','march16')+
  (hard?btn('front16:enter-'+i,'Normal','plain16'):'')+'</div>'+
  (expert&&!intro?btn('front16:elite-'+(i+6),badge15('pennant')+'Expert siege · '+(s.banners1810&1<<i?'Banner won':'4 steel + 90 XP'),'elite1810'):'')+
@@ -36370,7 +36624,7 @@ function concludeFront16(r,abandon=false){
  if(abandon)return;
  soundtrack.result(won?'triumph':'lament');
  const broken=state.scars16?'<small>Next defense starts at 90% integrity. Win a trip or repair now.</small>'+cta('front16:mend',icon('stone')+'3 · Repair Highkeep','',state.stone<3):'';
- const lost='<p>'+r.bearing+' breach · Wave '+r.wave+'</p>'+broken;
+ const lost='<p>'+r.bearing+' breach · Wave '+r.wave+'</p>'+(typeof breach229==='function'?breach229(r):'')+broken;
  panel(won?'Highkeep held':'Keep breached',won?'crown':'shield','<div class="report16">'+icon(won?'shield':'build')+
   '<h3>'+sorties14[r.id][0]+'</h3><b>'+r.kills+' defeated · '+r.wave+' / '+r.waves+' waves</b>'+
   (won?receipt||'<p>Practice complete</p>':lost)+
@@ -36388,6 +36642,8 @@ function concludeFront16(r,abandon=false){
 function frontAction16(op){
  const r=liveAssault16();
  if(!r){
+  if(op==='continue'&&state.scars16&&modal.querySelector('.report16'))return state.council13?council13():enterFront16(0);
+  if(op==='watch'&&typeof watchGuard229==='function')return watchGuard229();
   if(/^elite-\d+$/.test(op))return enterFront16(+op.slice(6),true);
   if(/^enter-\d+$/.test(op))return enterFront16(+op.slice(6));
   if(op==='mend'&&state.scars16&&state.stone>=3&&modal.querySelector('.report16')){
@@ -36404,6 +36660,7 @@ function frontAction16(op){
    '<details><summary>Leave defense</summary>'+cta('front16:quit','Abandon · No reward','red')+'</details></section>',false);return;
  }
  if(pausedFront16||!modal.hidden)return;
+ if(op==='post'&&r.phase==='prepare'&&typeof postGuard229==='function')return postGuard229(r);
  if(op==='reset'){resetFront16();return}
  if(op==='start'&&r.phase==='prepare'&&orderAssault16(r,'start')){
   command16='rally';save();soundCue('gear');drawFront16();return;
@@ -36416,6 +36673,7 @@ function targetFront16(p){
  const op=command16;
  if(!orderAssault16(r,op,p.x,p.z))return toast(op==='repair'?(r.repairs?'Tap a damaged building':'Repairs spent'):op==='volley'?(r.volley>0?'Arrows reloading':'Aim at a red squad'):'Choose open ground');
  if(r.phase==='prepare')hud.querySelector('.front16').classList.add('deployed17');
+ else if(typeof markOrder229==='function')markOrder229(r,op);
  command16='rally';soundCue('gear');updateFront16(r,true);
 }
 function drawFront16(){
@@ -36428,6 +36686,7 @@ function drawFront16(){
  '<div class="belt16"><div class="call16" role="status"></div><div class="orders16">'+cmd('rally','sword',r.phase==='prepare'?'Move guards':'Rally')+
  (r.phase==='prepare'?btn('front16:start',icon('shield')+'Start defense','begin16'):cmd('volley','bow','Volley')+cmd('repair','build','Repair'))+
  '</div></div></section>';
+ if(typeof mountGuard229==='function')mountGuard229(r);
  updateFront16(r,true);
 }
 function updateFront16(r,force=false){
@@ -36444,7 +36703,8 @@ function updateFront16(r,force=false){
  label('.next16',prep?bearing+' · '+incoming+' · '+r.waves+' waves':'Wave '+r.wave+' / '+r.waves+' · '+(r.eta>0?incoming+' in '+Math.ceil(r.eta)+'s':r.kills+' defeated'));
  const repairable=b=>b.hp>0&&b.hp<b.max&&!b.repair;
  const keepHit=repairable(r.keep),damaged=keepHit||r.forts.some(repairable);
- // A target can fall while the player is aiming a repair.
+ // Targets can disappear between selecting an order and placing it.
+ if(command16==='volley'&&(!r.enemies.length||left))command16='rally';
  if(command16==='repair'&&(!damaged||!r.repairs))command16='rally';
  const teach=!state.drill16&&!state.badges16&&!prep&&command16==='rally';
  const hint=teach&&!left&&r.enemies.length;
@@ -36457,20 +36717,21 @@ function updateFront16(r,force=false){
  const cue=warning?({shield:r.enemies.length===1?'Shield · Volley last foe':'Shields · Volley 2+ foes',rush:'Rush · Rally on foes',fire:'Fire'+fireClock+(r.repairs?' · Repair Highkeep':' · No repairs')})[threat]:'';
  const counter=warning&&r.enemies.length&&({shield:'volley',rush:'rally',fire:'repair'})[threat];
  box.classList.toggle('warning1810',!!warning);
- label('.call16',prep&&warning?cue:prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap ground to move your guards'):
+ label('.call16',prep&&warning?cue:prep?(box.classList.contains('deployed17')?'✓ Guards set · Start defense':'Tap a post or open ground'):
   hint?'Tap Volley, then a red squad':mend?(keepHit?'Tap Repair, then Highkeep':'Repair a damaged building'):
   command16==='repair'?(keepHit?'Tap Highkeep to repair':'Tap a damaged wall or building'):command16==='volley'?(counter==='volley'?cue:'Tap enemies to rain arrows'):
   cue||(!threat?'':'✓ Countered · Rally guards')||(r.time<9?'Protect Highkeep · Tap to move guards':'Tap ground to rally'));
  for(const b of box.querySelectorAll('.order16')){
   const k=b.dataset.do.split(':')[1];
-  const pressed=String(k===command16),disabled=k==='volley'?left>0:k==='repair'?!r.repairs||!damaged:false;
+  const pressed=String(k===command16),disabled=k==='volley'?!r.enemies.length||left>0:k==='repair'?!r.repairs||!damaged:false;
   if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
   b.classList.toggle('counter1810',k===counter&&!disabled);
   if(b.disabled!==disabled)b.disabled=disabled;
-  const name=k==='volley'?(left?'Volley in '+left+' seconds':'Volley'):k==='repair'?'Repair · '+r.repairs+' left':null;
+  const name=k==='volley'?(left?'Volley in '+left+' seconds':r.enemies.length?'Volley':'Volley when attackers arrive'):k==='repair'?'Repair · '+r.repairs+' left':null;
   if(name&&b.getAttribute('aria-label')!==name)b.setAttribute('aria-label',name);
   if(k!=='rally')label('[data-do="front16:'+k+'"] span',k==='volley'?(left?'Volley '+left+'s':'Volley'):'Repair ×'+r.repairs);
  }
+ if(typeof paintGuard229==='function')paintGuard229(r);
 }
 function runFront16(dt){
  const r=liveAssault16();
@@ -41428,10 +41689,10 @@ function framePlaces219(dt,t){
  const exit=road219.ready(v)&&road219.dist(v,road219.find(v.i,'X'))<=.86;
  const k=near?near.k:exit?3:-1;
  view.active=k;
- const label=k===3?(v.i===9?'Finish':'Enter'):(near?d.acts[k][1]:'Explore');
+ const label=k===3?(v.i===9?'Finish':'Enter'):(near?d.acts[k][1]:'Walk closer');
  const tool=view.box.querySelector('.tool219');
  if(tool.textContent!==label)tool.textContent=label;
- tool.disabled=k<0;
+ if(tool.disabled!==(k<0))tool.disabled=k<0;
  const hud=view.box.querySelector('.objective219');
  const objective=road219.goal(v),status='♥'.repeat(v.h)+(v.i===6&&!road219.ready(v)?' · '+Math.ceil(14-v.t)+'s':'');
  if(hud.firstChild.textContent!==objective)hud.firstChild.textContent=objective;
@@ -41440,7 +41701,7 @@ function framePlaces219(dt,t){
  const prompt=view.box.querySelector('.hands219>div');
  const goal=road219.ready(v)?road219.find(v.i,'X'):set.props.filter(p=>road219.available(v,p.k)).sort((a,b)=>road219.dist(v,a)-road219.dist(v,b))[0];
  const direction=goal?['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(Math.atan2(goal.z-v.z,goal.x-v.x)*4/PI)+8)%8]:'';
- const clue=view.note&&view.life?view.note:near?d.goal:exit?'Next · '+(scenes219[v.i+1]?.title||'Highkeep'):road219.ready(v)?'Green arch '+direction:'Tap or drag · Gold '+direction;
+ const clue=view.note&&view.life?view.note:near?nearby229(v.i,k,d.goal):exit?'Next · '+(scenes219[v.i+1]?.title||'Highkeep'):road219.ready(v)?'Green arch '+direction:'Tap to walk · Gold '+direction;
  if(prompt.textContent!==clue)prompt.textContent=clue;
  view.saveIn-=dt;
  if(view.saveIn<=0&&(moving||v.i===6||set.guards.length)){save();view.saveIn=3}
@@ -41878,6 +42139,487 @@ function tripLabel219(sheet,j){
 }
 </script>
 <script>'use strict';
+// The post belongs to the profession. Duplicate buildings share it and keep separate bins.
+function workerFace229(n,on){
+ const skin=['#efbb86','#b9765c','#e49a66','#a86245'][n%4],cloth=['#4bbba8','#d68b58','#487fab','#b3679a'][n%4];
+ const path='M2 29Q2 21 9 20Q5 17 6 12L4 11L7 8Q9 1 15 2Q22 2 23 8L26 11L24 12Q24 17 20 20Q28 21 28 29Z';
+ return '<svg class="face229" viewBox="0 0 30 31" aria-hidden="true">'+(on?
+  '<path d="'+path+'" fill="#311c26"/><path d="M3 29Q5 19 15 21Q25 19 27 29Z" fill="'+cloth+'"/><path d="M9 22L15 26L21 22M9 24V29M21 24V29" fill="none" stroke="#f6ce81" stroke-width="2"/><path d="M8 11H22V15Q20 24 15 22Q8 22 8 15Z" fill="'+skin+'"/><path d="M11 14V16M18 14V16M14 19H16" stroke="#281826" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10Q8 3 15 3Q22 3 23 10L25 11H5Z" fill="#f5bc62"/><path d="M9 8L20 8" stroke="#9a482d" stroke-width="2"/>':
+  '<path d="'+path+'" stroke="#a7bbb7" stroke-width="1.4" stroke-dasharray="3 2" fill="#172d38"/>')+'</svg>';
+}
+function slots229(n,cap){
+ return '<span class="slots229" aria-hidden="true">'+Array.from({length:cap},(_,i)=>workerFace229(i,i<n)).join('')+'</span>';
+}
+function bin229(s,i){
+ const b=s.town[i],n=ready(b,Date.now(),s),cap=cap16(s,b);
+ return '<div class="bin229"><div><b data-qty229>'+n+'/'+cap+'</b><small>Stored</small><progress aria-label="Stored '+supplyNames[yields[b.t]]+'" max="'+cap+'" value="'+n+'"></progress></div>'+
+  cta('get:'+i,outputClock(i),'batch',!n)+'</div>';
+}
+function extra229(s,i,n){
+ const posts17=s.posts17?.slice()||[0,0,0];posts17[i]=n;
+ return postYield17({...s,posts17},i);
+}
+function postControls229(s,i,site){
+ const [t,k,name]=posts17[i],cap=postSlots17(s,i),n=s.posts17?.[i]||0,idle=freeHands(s),v=postYield17(s,i);
+ const local=Number.isInteger(site),full=n>=cap,shared=sumCount(s,t)>1;
+ const ctrl=add=>btn(local?'work229:'+(add?'give':'take')+'-'+site:'jobs16:'+(add?'crewAdd':'crewSub')+'-'+i,add?'+':'−',add?'add229':'sub229',(add?'Assign ':'Release ')+name,add?(!idle||full):!n);
+ const output=local?'+'+v+' '+supplyNames[k]:structures[t][0]+' · +'+v+' '+k;
+ const status=full?(cap===3?'Full':'Next slot · Lv '+(cap*2+1)):!idle?'Free a worker in Work':'+1 worker → +'+extra229(s,i,n+1)+' '+supplyNames[k];
+ const slot=slots229(n,cap)+'<b>'+n+'/'+cap+'</b>';
+ const assign=local&&!full&&idle?btn('work229:slot-'+site,slot,'slot229','Fill one '+name+' slot'):'<div>'+slot+'</div>';
+ return '<section class="post229" aria-label="'+name+'">'+
+  '<div class="title229">'+glyph(k)+'<strong>'+(local&&!n?'Assign ':'')+name+(shared?' · Shared':'')+'</strong><small>'+idle+' idle</small></div>'+
+  '<div class="step229">'+ctrl(false)+assign+ctrl(true)+'</div>'+
+  '<div class="line229"><span aria-live="polite">'+(local?(n?output+' / expedition win':'Expedition bonus'):output+' / win')+'</span><small>'+status+'</small></div></section>';
+}
+function production229(s,i){
+ const b=s.town[i],p=posts17.findIndex(row=>row[0]===b.t);
+ if(!yields[b.t])return '';
+ return bin229(s,i)+(p<0?'':postControls229(s,p,i));
+}
+function eta229(j,delta){
+ const hands=j.hands+delta;
+ return hands>0&&hands<=4?workText16(j.work*10/jobsSpeeds16[hands]):'';
+}
+function upgradeOffer229(s,b,i,reason){
+ const timed=timed16(s),q=s.jobs16?.queue||[],idle=freeHands(s);
+ const busy=timed&&(q.length>=6||!q.length&&!idle);
+ const queue=timed&&(!idle||q.filter(j=>j.kind!=='study'&&j.hands).length>=2);
+ const caption=busy?jobBlocked16(s):(queue?'Queue upgrade':'Upgrade to '+(b.l+1))+(timed?' · '+jobHint16(s,b.t,b.l+1):'');
+ const help=timed&&!busy&&!reason?'<small class="cost229">'+(queue?'Starts when a crew is free':'1 worker starts automatically')+'</small>':'';
+ return cta('up:'+i,glyph('rise')+caption,'primary',busy||!!reason)+help;
+}
+function speed229(s,j,local){
+ const idle=freeHands(s),n=j.hands;
+ if(!n){
+  const slots=j.kind==='study'?1:2;
+  const wait=s.jobs16.queue.filter(q=>q.hands&&(q.kind==='study')===(j.kind==='study')).length>=slots;
+  return '<small class="pending229">'+(wait?'Waiting for '+(j.kind==='study'?'research':'building')+' slot':'Starts with next idle worker')+'</small>';
+ }
+ const ctrl=add=>btn((local?'work229:'+(add?'faster':'slower'):'jobs16:'+(add?'add':'sub'))+'-'+j.id,add?'+':'−',add?'add229':'sub229',(add?'Add worker':'Release worker')+' · '+titleJob16(j),add?(!idle||n===4):n<=1);
+ const preview=n===4?'Full':!idle?'No idle workers':'+1 worker → '+eta229(j,1);
+ return '<div class="speed229" data-speed229="'+j.id+'"><div class="step229 jobHands16">'+ctrl(false)+'<div>'+slots229(n,4)+'<b>'+n+'/4</b></div>'+ctrl(true)+'</div>'+
+  '<div class="line229"><b>×'+jobsSpeeds16[n]/10+' speed</b><small data-faster229>'+preview+'</small></div></div>';
+}
+function upgradeCrew229(s,j){
+ return '<section class="active229" data-project229="'+j.id+'"><div class="title229">'+glyph('rise')+'<b>Upgrade · Lv '+j.level+'</b><time data-clock16="'+j.id+'">'+etaJob16(j)+'</time></div>'+
+  '<progress aria-label="Upgrade progress" value="'+(j.total-j.work)+'" max="'+j.total+'"></progress>'+speed229(s,j,true)+'</section>';
+}
+function updateCrew229(s){
+ for(const box of modal.querySelectorAll('[data-speed229]')){
+  const j=s.jobs16.queue.find(row=>row.id===+box.dataset.speed229);if(!j)continue;
+  if(j.hands<4&&freeHands(s))box.querySelector('[data-faster229]').textContent='+1 worker → '+eta229(j,1);
+  const meter=box.closest('.active229')?.querySelector('progress');if(meter)meter.value=j.total-j.work;
+ }
+}
+function councilControls229(s,open){
+ const d=s.domain,total=d.workers.reduce((a,b)=>a+b,0);
+ if(!lvl(s,'council')&&!total)return '';
+ const titles=['Foresters','Scribes','Guards'],pics=['wood','ink','shield'],units=['timber & stone / saga win','insight / saga win','hero HP · always'];
+ const rows=titles.map((name,i)=>{
+  const n=d.workers[i],bonus=i===2?3:1,active=service161(s,i),per=bonus*active;
+  const step=add=>btn('work229:'+(add?'join':'leave')+'-'+i,add?'+':'−',add?'add229':'sub229',(add?'Assign ':'Release ')+name,add?!freeHands(s)||n>=30||!lvl(s,'council'):!n||!lvl(s,'council'));
+  return '<div class="civic229"><div class="title229">'+glyph(pics[i])+'<b>'+name+'</b><small>+'+bonus+' each</small></div>'+
+   '<div class="step229">'+step(false)+'<b>'+n+' workers</b>'+step(true)+'</div><small>+'+per+' '+units[i]+(active<n?' · '+(n-active)+' reserve':'')+'</small></div>';
+ }).join('');
+ return '<details class="labor229"'+(open?' open':'')+'><summary>'+glyph('shield')+' Council · '+total+' assigned</summary>'+rows+'</details>';
+}
+function summaryCrew229(s){
+ const count=s.domain.workers.reduce((a,b)=>a+b,0),q=s.jobs16?.queue||[];
+ const slots=[['Building',q.filter(j=>j.kind!=='study').reduce((a,b)=>a+b.hands,0)],['Study',q.filter(j=>j.kind==='study').reduce((a,b)=>a+b.hands,0)],['Production',staffTotal17(s)],['Council',count]].filter(v=>v[1]);
+ return slots.length?'<div class="counts229">'+slots.map(([k,n])=>'<span>'+k+' <b>'+n+'</b></span>').join('')+'</div>':'';
+}
+function workAction229(arg){
+ const s=state;
+ if(s.journey||s.front16||townEditor||modal.hidden||!/^(give|slot|take|join|leave|slower|faster)-\d+$/.test(arg))return;
+ const [cmd,key]=arg.split('-'),n=Number(key);
+ const box=modal.querySelector('.sitePanel[data-mode="upgrade"]'),site=box&&+box.dataset.site;
+ const button=modal.querySelector('button[data-do="work229:'+arg+'"]:not(:disabled)');
+ if(!button)return;
+ const scroll=modal.firstChild.scrollTop,done=settleJobs16(s);
+ const service=cmd==='join'||cmd==='leave';
+ const post=cmd==='give'||cmd==='slot'||cmd==='take';
+ const delta=['give','slot','join','faster'].includes(cmd)?1:-1;
+ let changed=false;
+ if(service&&button.closest('.labor229[open]'))changed=assignHands(s,n,delta);
+ if(box&&button.closest('.sitePanel')===box){
+  const b=s.town[site];
+  if(post&&n===site&&b)changed=postWorker17(s,posts17.findIndex(row=>row[0]===b.t),delta);
+  if((cmd==='faster'||cmd==='slower')&&jobsHere16(s,b)?.id===n)changed=adjustJob16(s,n,delta,s.jobs16.at);
+ }
+ if(!changed&&!done)return;
+ save();
+ if(done||post&&!walkCity)rebuild();
+ screen();
+ if(service)workPanel16();else management(site);
+ modal.firstChild.scrollTop=scroll;
+ if(changed){
+  soundCue('gear');
+  if(post&&typeof workerTrip229==='function')workerTrip229(site,delta);
+ }
+}
+</script>
+<script>'use strict';
+// The cards link directly to the local defense drill. Training never advances on its own.
+function offerGuard229(s){
+ return !s.front16&&!s.journey&&!!(s.scars16||(!s.drill16&&!s.badges16&&(s.chapter>0||lvl(s,'mill'))));
+}
+function stationGuard229(s,t){
+ if(!['keep','tower','fortress','stable','barracks'].includes(t))return '';
+ const perk={tower:'Arrows fire in the blue ring',fortress:'Arrows fire in the blue ring',stable:'Adds a rider',barracks:'Adds a pikeman'}[t];
+ const line=s.scars16?'Highkeep damaged · 3 stone':perk||(!s.council13?(s.drill16?'Practice · No losses':'First drill · +15 XP'):'Choose a border town');
+ return btn('front16:watch',icon('shield')+'<span><b>'+(s.scars16?'Repair Highkeep':'Defend Highkeep')+'</b><small>'+line+'</small></span><strong>›</strong>','guardDoor229');
+}
+function watchGuard229(){
+ if(state.journey||townEditor||placement||brush||state.front16)return;
+ if(state.scars16){
+  panel('Repair Highkeep','shield','<section class="report16"><b>Next defense · 90% health</b>'+
+   cta('front16:mend',icon('stone')+'3 · Repair now','green',state.stone<3)+
+   '<small>'+(state.stone<3?'Need '+(3-state.stone)+' stone · Win a trip instead':'Or win an expedition')+'</small>'+cta('front16:continue','Defend at 90%','')+'</section>',false);
+  return;
+ }
+ return state.council13?council13():enterFront16(0);
+}
+function breach229(r){
+ const lesson={
+  raider:['Raiders','Rally between the red path and your keep.'],
+  archer:['Archers','Volley the archers before they reach bow range.'],
+  sapper:['Sappers','Volley the bomb carriers before they reach the walls.'],
+  rider:['Riders','Rally pikemen in front of the charge.'],
+  fire:['Fire','Repair Highkeep after the first fire hit.']
+ }[assault16.lastBlow(r)]||['Attackers','Rally on the red path.'];
+ const danger=assault16.threat(r);
+ const advice=danger&&!r.elite1810.broken?{shield:'Volley two close enemies to break shields.',rush:'Rally on the charging squad to stop the rush.',fire:'Repair Highkeep after the first fire hit.'}[danger]:lesson[1];
+ return '<div class="reason229"><strong>'+lesson[0]+' struck Highkeep</strong><span>'+advice+'</span></div>';
+}
+// Map cues are disposable projections. Never store UI state or routes in the save.
+function mountGuard229(r){
+ const box=hud.querySelector('.front16');
+ box.insertAdjacentHTML('afterbegin','<div class="field229" aria-hidden="true"><svg class="hints229"><g class="range229"></g><g class="routes229"></g><g class="aim229"></g></svg></div>'+
+ btn('front16:post',icon('shield')+'Post here','post229','Post guards on the first attack route'));
+ const map=box.querySelector('.field229');
+ map.run=r;
+ map.project=box.querySelector('.hints229');
+ map.pin=box.querySelector('.post229');
+ map.pin.hidden=true;
+ map.ranges=box.querySelector('.range229');
+ map.routes=box.querySelector('.routes229');
+ map.aim=box.querySelector('.aim229');
+ map.towers=r.forts.filter(b=>b.t==='tower'||b.t==='fortress');
+}
+function postGuard229(r){
+ const map=hud.querySelector('.field229');
+ if(map?.run===r&&!map.pin.hidden&&map.preview?.post)targetFront16(map.preview.post);
+}
+function markOrder229(r,op){
+ const map=hud.querySelector('.field229');if(map?.run!==r)return;
+ map.mark={until:performance.now()+1150,op};
+}
+function paintGuard229(r){
+ const box=hud.querySelector('.front16');
+ if(!box||!frontView16||frontView16.run!==r)return;
+ const map=box.querySelector('.field229');if(!map||map.run!==r)return;
+ const prep=r.phase==='prepare',v=frontView16;
+ if(map.wave!==r.wave||map.count!==r.next.length){
+  map.wave=r.wave;map.count=r.next.length;
+  map.preview=r.next.length?assault16.forecast(r):null;
+  map.camera=null;
+ }
+ const camKey=[v.w,v.h,v.px,v.u,v.v,prep].join('/');
+ const point=n=>screenAt(n.x,0,n.z).map(Math.round);
+ const circle=(n,rad,cls='')=>{
+  const [x,y]=point(n),rx=rad*v.px;
+  return '<ellipse class="'+cls+'" cx="'+x+'" cy="'+y+'" rx="'+rx.toFixed(2)+'" ry="'+(rx*.873).toFixed(2)+'"></ellipse>';
+ };
+ if(camKey!==map.camera){
+  map.camera=camKey;
+  map.ranges.innerHTML=prep?map.towers.filter(b=>!b.dead).map(b=>circle(b,assault16.radius(b))).join(''):'';
+  map.routes.innerHTML=map.preview?map.preview.lanes.map(path=>{
+   if(path.length<2)return '';
+   return '<path d="M'+path.map(n=>point(n).join(' ')).join('L')+'"></path>';
+  }).join(''):'';
+  if(prep&&map.preview?.post){
+   const [x,y]=point(map.preview.post),wide=innerWidth>innerHeight;
+   map.x=x-v.safe.l;map.y=y-v.safe.t;
+   map.pin.style.left=map.x+'px';map.pin.style.top=map.y+'px';
+   map.inPlay=map.x>=55&&map.x<=v.w-v.safe.l-v.safe.r-55&&map.y>=(wide?80:117)&&map.y<=v.h-v.safe.t-v.safe.b-(wide?92:142);
+  }
+ }
+ const deployed=box.classList.contains('deployed17');
+ map.pin.hidden=!prep||deployed||!map.inPlay;
+ const repairable=b=>b.hp>0&&b.hp<b.max&&!b.repair;
+ const alert=assault16.threat(r)&&!r.elite1810.broken;
+ const hint=box.querySelector('.call16');
+ const tell=msg=>{if(hint.textContent!==msg)hint.textContent=msg};
+ if(prep&&!alert&&!deployed)tell(map.pin.hidden?'Tap ground to post guards':'Post guards on the red paths');
+ if(!prep&&!alert&&command16==='rally'){
+  const last=map.mark;
+  if(last&&performance.now()<last.until)tell({repair:'✓ Builder sent',volley:'✓ Arrows fired',rally:'✓ Guards moving'}[last.op]);
+  else if(r.eta>0)tell('Tap ground to rally your guards');
+  else if(!r.allies.some(n=>n.t!=='worker')){
+   const mend=r.repairs&&(repairable(r.keep)||r.forts.some(repairable));
+   tell('Guards down · '+(!r.volley?'Use Volley':mend?'Repair damage':'Volley in '+Math.ceil(r.volley)+'s'));
+  }
+  else if(!r.volley&&r.enemies.length)tell('Volley · Tap a red squad');
+ }
+ const art=command16==='repair'?[r.keep,...r.forts].filter(repairable).map(b=>circle(b,b===r.keep?2.2:1.15,'mend229')).join(''):
+  command16==='volley'?r.enemies.map(b=>circle(b,Math.max(.8,13/v.px),'shot229')).join(''):
+  prep&&deployed?circle(r.rally,1.52,'rally229'):'';
+ if(map.last!==art){map.aim.innerHTML=art;map.last=art}
+}
+</script>
+<script>'use strict';
+// A region is a place. Only one action on its sheet starts the selected trip.
+function storyPin229(s,key){
+ if(key!=='zone:0'||s.places219?.i===10)return '';
+ return '<svg class="storyPin229" viewBox="0 0 20 24" aria-hidden="true"><path d="M7 7V5a3 3 0 0 1 6 0v2m-8 2-1 10m11-10 1 10" fill="none" stroke="#ffd77d" stroke-width="2"/><path d="M2 9 6 5h8l4 4zm0 9h16l-2 3H4z" fill="#ffd77d"/><path d="M6 10h8l1 7H5Z" fill="#f99439"/><path fill="#fff4bd" d="m10 10 2 5-2 2-2-2z"/></svg>';
+}
+function activity229(parent,key,guides,destination){
+ const sheet=parent.querySelector('.worldSheet'),scroll=sheet?.querySelector('.atlasScroll91');
+ if(!scroll)return;
+ if(state.places219?.i===10){
+  const lamp=parent.querySelector('.cvRibbon .storyPin229'),pin=lamp?.closest('.cvPin');
+  if(pin){lamp.remove();pin.setAttribute('aria-label',pin.getAttribute('aria-label').replace(', Lantern Road story',''))}
+ }
+ const primary=guides.tracked[0],match=questMatches161(state,primary,destination);
+ const story=scroll.querySelector('.enter219');
+ if(story){
+  const q=placeGuide219(state),i=state.places219?.i||0;
+  story.innerHTML=storyPin229(state,'zone:0')+'<span><b>'+escapeVale(q.title)+'</b><small>'+(state.places219?'Resume':'Enter')+' story · '+(i+1)+'/10 · +'+(35+10*i)+' XP</small></span><b aria-hidden="true">›</b>';
+  story.setAttribute('aria-label',(state.places219?'Resume':'Enter')+' Lantern Road story · '+q.title+' · '+q.clue);
+  story.dataset.credit229='no';
+  scroll.prepend(story);
+ }
+ const pair=sheet.querySelector('.pair17');
+ for(const go of sheet.querySelectorAll(':scope>.split .cta')){
+  const hunt=go.dataset.do==='wolf11',zone=key.startsWith('zone:');
+  if(!zone){
+   const wildHunt=go.id==='roamHunt';
+   const credit=wildHunt?questMatches161(state,primary,{...destination,hunt:true}):match;
+   const mode=wildHunt?'Hunt':destination.wild?'Wilderness':destination.under43?'Cavern':'Frontier';
+   go.dataset.credit229=credit?'yes':'no';
+   go.setAttribute('aria-label',mode+' · '+go.textContent+(credit?' · Tracked quest':!primary.ready&&!primary.done?' · No primary quest credit':''));
+   if(credit)go.classList.add('counts229');
+   continue;
+  }
+  const credit=hunt?questMatches161(state,primary,{id:0,legend:true}):match;
+  const kind=hunt?'Hunt':'Dungeon';
+  const label=hunt?'Pale King':key==='zone:0'?'Pack Leader':'Prepare trip';
+  const shown=credit?'◆ '+kind:kind;
+  go.classList.add('go229');
+  go.dataset.credit229=credit?'yes':'no';
+  go.innerHTML=icon(hunt?'wolf':'brassKey')+'<span><small>'+shown+'</small><b>'+label+'</b></span>';
+  go.setAttribute('aria-label',kind+' · '+label+(credit?' · Tracked quest':!primary.ready&&!primary.done?' · No primary quest credit':''));
+ }
+ if(pair){
+  const summary=sheet.querySelector('.offer161>summary');
+  if(summary)summary.textContent=summary.textContent.replace('quests here','dungeon quests');
+ }
+}
+function autoControl229(run,button,running,active){
+ if(!run||!button)return;
+ run.setAttribute('aria-description','Moves, fights and gathers. You take over for bosses.');
+ button.setAttribute('aria-description','Nearby materials only. Stops at danger.');
+ const crest='<svg viewBox="0 0 54 20" aria-hidden="true"><path d="M3 18 17 3l1-1-1 5L6 18M3 11l6 6M24 10h7m-3.5-3.5v7M42 18l7-14M39 3q8-3 13 7"/></svg>';
+ if(!running)run.firstChild.innerHTML=crest;
+ if(active||running){
+  const label=running?'Fight + loot':'Loot only';
+  const flag=running?run:button;
+  flag.setAttribute('aria-description',label+' · Tap to stop');
+ }
+}
+function note229(reason,el){
+ const cue={
+  'Danger nearby':'Fight or back away',
+  'No safe route':'Move closer',
+  'No known supplies here':'Scout first',
+  'No safe approach':'Move around the wall',
+  'Route complete':'Explore or return',
+  'Path blocked':'Move around the wall'
+ }[reason];
+ if(cue){
+  const tip=document.createElement('small');tip.className='routeCue229';tip.textContent=cue;el.append(tip);
+ }
+}
+function boardMeter229(card,progress,total){
+ const target=card.querySelector('.pzStatus');
+ if(!target)return;
+ const meter=document.createElement('progress');
+ meter.max=total;meter.value=progress;meter.setAttribute('aria-hidden','true');target.appendChild(meter);
+}
+function lockReward229(n){
+ return '<div class="stakes229"><span>'+icon('potion')+(n.pins?.wear||n.pins?.reinforced?'No clean bonus':'No wear · +2')+'</span><span>'+icon('gold')+'Broken · +1</span></div>';
+}
+
+// Warn only near the actual input limit. Scoring and solutions stay on the board.
+function turns229(used,limit,stuck=false){
+ const left=limit-used;
+ if(left>5&&!stuck)return '';
+ const text=stuck?'No moves · Undo':!left?'Limit reached · Undo':left+' move'+(left===1?'':'s')+' left';
+ return '<span role="status" class="turns229">'+text+'</span>';
+}
+function nearby229(i,k,goal){
+ if(i===9&&k<2)return k?'Fund refuge · +12 gold':'Protect witnesses · +3 starsteel';
+ if(i===4&&k===2)return state.gold>=3?'Gold '+state.gold+' → '+(state.gold-3):'Need 3 gold · Barter instead';
+ if(i===8&&k===0)return 'Block one hit';
+ return goal;
+}
+</script>
+<script>'use strict';
+
+// Keep the route to a missing workshop next to the selected item, without opening Build.
+const groups229={Homes:'house manor tavern baths infirmary garden abbey',Trade:'market harbor caravan treasury guild embassy court council',Industry:'quarry mill farm forge mine carpenter tannery alchemist granary',Defense:'tower barracks stable armory range siege fortress',Lore:'academy archive cartographer lodge'};
+function guideButton229(t){
+ if(!structures[t]||lvl(state,t))return '';
+ return '<button type="button" class="where229" data-guide229="'+t+'" aria-label="How to build '+structures[t][0]+'" aria-expanded="false">'+modelTile(t)+'<span>'+structures[t][0]+'</span><b>›</b></button>';
+}
+function closeGuide229(restore=true){
+ const el=modal.querySelector('.route229');
+ if(!el)return false;
+ const origin=el.source;
+ if(el.originCard)el.originCard.inert=false;
+ el.remove();
+ if(origin?.isConnected){
+  origin.setAttribute('aria-expanded','false');
+  if(restore)origin.focus({preventScroll:true});
+ }
+ return true;
+}
+function guide229(b){
+ const t=b.dataset.guide229;
+ if(!structures[t]||lvl(state,t)||state.journey)return;
+ const active=b.getAttribute('aria-expanded')==='true';
+ closeGuide229();
+ if(active)return;
+ const wrap=b.closest('.card');
+ if(!wrap)return;
+ const panel=document.createElement('aside');
+ panel.className='route229';panel.source=b;
+ panel.setAttribute('role','dialog');panel.setAttribute('aria-label',structures[t][0]);
+ const category=Object.keys(groups229).find(k=>groups229[k].split(' ').includes(t))||'All',delay=jobHint16(state,t,1);
+ const items=Object.entries(price(t,0)).filter(([,n])=>n>0).map(([k,n])=>{
+  const have=stockCount(k),missing=Math.max(0,n-have);
+  return '<div class="'+(missing?'need229':'')+'">'+glyph(k)+'<span>'+materialName10(k)+'<small>'+(missing?(ledger4[k]?.[1]||materialSource11(k)||''):'')+'</small></span><b>'+short(have)+' / '+n+'</b></div>';
+ }).join('');
+ const lock=lockReason(state,t,0),name=structures[t][0];
+ const booked=booked16(state,t);
+ const place=booked?'Work · Under construction':lock||(!canPay(state,price(t,0))?'Gather missing supplies':'Choose an empty plot');
+ panel.innerHTML='<header>'+modelTile(t)+'<div><strong>'+name+'</strong><small>Build › '+category+'</small></div><button aria-label="Close building preview" class="round" type="button">×</button></header>'+
+ '<div class="planCost229"><small>In store / Cost'+(delay?' · '+delay+' solo':'')+'</small>'+items+'</div><div class="foot229">'+glyph(lock?'lock':'map')+' '+place+'</div>';
+ wrap.inert=true;panel.originCard=wrap;modal.append(panel);b.setAttribute('aria-expanded','true');
+ panel.querySelector('button').onclick=()=>closeGuide229();
+ panel.querySelector('button').focus({preventScroll:true});
+}
+function crewIcon229(){
+ return '<svg class="crew229" viewBox="0 0 44 44" aria-hidden="true"><path fill="#22636a" stroke="#f8cf79" stroke-width="2" d="M3 40Q4 26 22 26T41 40Z"/><path fill="#ffdc81" d="M15 27L23 33L29 27L25 41H20Z"/><path fill="#9f5127" d="M9 12H35V27L26 29H12Z"/><path fill="#f8bf87" d="M12 16H32V21Q30 29 22 29T12 21Z"/><path fill="#efaf41" stroke="#502f20" stroke-width="2" d="M9 14Q14 3 22 3T35 14Q49 20 22 19T9 14Z"/><path d="M12 12Q22 15 32 12" stroke="#864528" fill="none" stroke-width="3"/><path d="M18 21V23M26 21V23" stroke="#441f20" stroke-width="2.6" stroke-linecap="round"/></svg>';
+}
+function cityBar229(){
+ const work=hud.querySelector('.cityServices [data-do="jobs16"]');
+ if(!work)return;
+ work.querySelector('i,svg')?.remove();
+ work.insertAdjacentHTML('afterbegin',crewIcon229());
+ const free=freeHands(state);
+ work.title=free+' free workers · Tap a Windmill, Sawmill or Quarry to assign';
+ const tools=hud.querySelector('.tools');
+ if(typeof offerGuard229==='function'&&offerGuard229(state)){
+  tools.insertAdjacentHTML('beforeend',btn('front16:watch',icon('shield')+'<small>Defend</small>','round drill229','Defend Highkeep'));
+ }
+ const ready=tools.querySelector('[data-do=all]');
+ if(ready)ready.title='Collect ready stores';
+ for(const el of hud.querySelectorAll('.nav button,.cityServices button'))el.setAttribute('aria-current',el.classList.contains('guide17')?'step':'false');
+}
+function heroRole229(){
+ const item=activeArm189(state);
+ const role=item?.name||'Starter blade';
+ const mark=heroKit(state)?.wear[0];
+ const own=heroInit(state).bag.length;
+ return '<div class="role229">'+icon('sword')+'<strong>'+escapeVale(mark>=0?role:gearBase(state,0)?.name||role)+'</strong><span>'+(own?'Tap a slot to compare':'Tap a gear slot')+'</span></div>';
+}
+let trip229=null;
+function clearCrew229(){
+ if(!trip229)return;
+ trip229.body.removeFromParent();
+ trip229=null;
+}
+// Walk only between reachable doorsteps, using the city's gate and bridge rules.
+function workerTrip229(index,delta){
+ clearCrew229();
+ if(!delta||!state.town[index]||state.journey||state.front16||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const {tile}=townRoutes(),keep=state.town[0],b=state.town[index];
+ const from=delta>0?keep:b,to=delta>0?b:keep;
+ function doors(site){
+  const list=[],r=site.t==='keep'?3:2;
+  for(let i=0;i<4;i++){
+   const a=((site.turn||0)+i)*PI/2,n=tile(Math.round(site.x+r*Math.sin(a)),Math.round(site.z+r*Math.cos(a)));
+   if(n)list.push(n);
+  }
+  return list;
+ }
+ const targets=doors(to);
+ if(!targets.length)return;
+ let path=[];
+ for(const first of doors(from)){
+  const prev=new Map([[first,null]]),q=[first];
+  for(let i=0;i<q.length&&i<1800;i++){
+   const n=q[i];
+   if(n!==first&&targets.includes(n)){
+    const line=[];
+    for(let v=n;v;v=prev.get(v))line.unshift(v);
+    if(!path.length||line.length<path.length)path=line;
+    break;
+   }
+   for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+    if(Math.abs(n.x+dx)>42||Math.abs(n.z+dz)>42)continue;
+    const v=tile(n.x+dx,n.z+dz);
+    if(v&&!prev.has(v)&&roadLinked(n,v)){prev.set(v,n);q.push(v)}
+   }
+  }
+ }
+ if(!path.length)return;
+ const body=townsfolkModel(b.t==='farm'?0:1),feet=[];
+ for(const side of [-1,1])feet.push(box3(body,0x452421,side*.105,.125,0,.135,.235,.18));
+ cone(body,0xffcc48,0,1.65,0,.19,.29).rotation.x=PI;
+ body.name='Assigned worker';body.scale.setScalar(1.21);body.visible=false;
+ trip229={body,path,feet,b,keep,start:null};
+}
+function animateCrew229(t,editing){
+ const w=trip229;
+ if(!w)return;
+ if(editing||state.journey||state.front16||state.town[0]!==w.keep||!state.town.includes(w.b))return clearCrew229();
+ if(w.start===null){w.start=t;root3.add(w.body);w.body.visible=true}
+ const s=(t-w.start)*Math.max(1.65,(w.path.length-1)/4),k=Math.floor(s),a=w.path[k],b=w.path[k+1];
+ if(!b)return clearCrew229();
+ const f=s-k;
+ w.body.position.set(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f+.04*Math.abs(Math.sin(s*5)),a.z+(b.z-a.z)*f);
+ w.body.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+ w.feet.forEach((foot,i)=>foot.position.z=(i?-1:1)*.12*Math.sin(s*5));
+}
+
+function firstWork229(){
+ if(state.chapter>1||state.posts17||!freeHands(state)||state.front16)return;
+ const i=state.town.findIndex(b=>b.t==='farm');
+ if(i<0||ready(state.town[i]))return;
+ const n=state.town[i],el=document.createElement('button');
+ el.type='button';el.className='startWork229';el.dataset.do='baker229:'+i;
+ el.setAttribute('aria-label','Assign a baker at the Windmill');
+ el.innerHTML=crewIcon229()+'<b>+ Baker</b>';
+ pins.append(el);pinList.push({el,n,y:-1.35,banner:true,work229:true});
+}
+function roomForJob229(x,y){
+ if(Math.abs(cityYaw)>.01||Math.abs(zoom-1)>.01||innerWidth<330||innerHeight<595||y<185||y>innerHeight-185||x<51||x>innerWidth-60)return false;
+ for(const b of state.town){
+  if(b.t==='farm')continue;
+  const [u,v]=screenAt(b.x,1,b.z);
+  if(Math.abs(u-x)<69&&Math.abs(v-y)<45)return false;
+ }
+ for(const pin of pinList){
+  if(pin.work229||pin.el.hidden)continue;
+  if(Math.abs(x-pin.el._px42)<(pin.banner?124:73)&&Math.abs(y-pin.el._py42)<49)return false;
+ }
+ return true;
+}
+</script>
+<script>'use strict';
 const $=id=>document.getElementById(id),hud=$('hud'),pins=$('pins'),modal=$('modal'),canvas=renderer.domElement;
 const key='crownvale-v1';
 let storageOK=true,readFailed=false;
@@ -42002,7 +42744,7 @@ function screen(){
     '<nav class="nav">'+nav('build','build','Build')+nav('quest','quest','Journal')+nav('travel','map','World','hero')+nav('bag','helm','Hero')+nav('realm','crown','Kingdom')+'</nav>';
    hud.querySelector('.nav').classList.add('dock189');
    if(typeof townSkin190==='function')townSkin190();
-   lead17();
+   lead17();cityBar229();
   }
  }
  if(j&&!j.road){
@@ -42076,17 +42818,17 @@ function makePins(){
   const y=j?.wild&&wildProps[n.t]?wildProps[n.t][3]:j?(hit?n.beast?(n.elite?3.5:2.35):n.legend?2.42:n.t==='boss'?3:typeof bossKind41==='function'&&bossKind41(j,n)?2.4:1.48:{wood:2.64,stone:1.02,rune:1.62,camp:1.32,shrine:2.45,track:.24}[n.t]||.92):({farm:3.28,house:2.88,market:2.5}[n.t]||2.35);
   pins.append(el);pinList.push({el,n,y:source?.height??y,hit,i});
  });
- if(!j)townFocus();
+ if(!j){townFocus();firstWork229()}
  positionPins();
 }
 function positionPins(){
  const blocked=state.journey?.rooms?roomObstacles():null;
- for(const {el,n,y,hit,i,door,banner} of pinList){
+ for(const {el,n,y,hit,i,door,banner,work229} of pinList){
   if(n.done||n.legend&&!state.journey?.tracked||state.journey?.wild&&!wildCanTap(state.journey,n)){if(!el.hidden)el.hidden=true;continue}
   const [x,z]=screenAt(n.x,y+(state.journey?.wild&&typeof landRise42==='function'?landRise42(state.journey,n):0),n.z);
   // A transparent doorway target must stay on the arch. Never slide it onto unrelated floor.
   const obscured=door&&(!blocked||x<0||x>innerWidth||z<0||z>innerHeight||hudBounds.some(r=>x>=r.left&&x<=r.right&&z>=r.top&&z<=r.bottom));
-  const hide=!!(obscured||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
+  const hide=!!(obscured||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
   if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
@@ -42274,6 +43016,8 @@ function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
  if(!j&&op==='legend219')return legendAction219(arg);
+ if(!j&&op==='baker229'&&modal.hidden&&!townEditor&&s.town[i]?.t==='farm')return inspect(i);
+ if(!j&&op==='work229')return workAction229(arg);
  if(!j&&op==='court219')return courtAction219(arg);
  if(!j&&op==='meet209')return meet209(i);
  if(!j&&op==='treaty209')return sign209(arg);
@@ -42564,6 +43308,7 @@ function fieldHUD(){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
+ if(b?.dataset.guide229){guide229(b);return}
  if(graphicsLost&&modal.hidden)return;
  if(b?.dataset.do==='act'&&e.detail&&consumedStrike){consumedStrike=false;return}
  if(b?.dataset.do&&!b.disabled){
@@ -42574,9 +43319,10 @@ document.addEventListener('click',e=>{
    if(entry){entry.classList.add('focus9');entry.parentElement.prepend(entry)}
   }
  }
- else if(e.target===modal)dismissPanel();
+ else if(e.target===modal&&!closeGuide229())dismissPanel();
 });
 window.gameBack=()=>{
+ if(closeGuide229())return true;
  if(frontActive16()){frontAction16(modal.hidden?'pause':'resume');return true}
  if(townEditor){workshopBack();return true}
  if(!modal.hidden&&modal.querySelector('.worldSheet')){dismissWorldSheet();return true}

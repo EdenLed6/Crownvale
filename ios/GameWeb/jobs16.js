@@ -208,43 +208,39 @@ function census161(s,action){
  const stat=(pic,k,n)=>'<span class="'+(n===workers?'limit161':'')+'">'+building(pic)+k+'<b>'+workers+'/'+n+'</b></span>';
  const recall=recallCount161(s);
  return '<section class="census161"><div class="crewHead16">'+glyph('helm')+'<strong>Workers '+workers+'/'+limit+'</strong><b>'+freeHands(s)+' idle</b></div>'+
-  '<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
+  summaryCrew229(s)+'<div class="limits161">'+stat('house','Housing',beds)+stat('keep','Highkeep',keep)+'</div>'+
   (reserve?'<small>'+reserve+' in reserve · Return as capacity grows</small>':'')+
   action('hire',blocked?glyph('lock')+blocked:(s.gold<cost?'Need ':'Hire +1 · ')+glyph('gold')+cost,!!blocked||s.gold<cost)+
   (recall?action('recall','Recall '+recall+(staffTotal17(s)?' from production':' from Council')):'')+'</section>';
 }
 function crewPanel17(s,open){
- const rows=posts17.map(([t,k,name,id],i)=>{
-  const cap=postSlots17(s,i),n=s.posts17?.[i]||0;
-  if(!cap)return '';
-  const control=(add)=>btn('jobs16:crew'+(add?'Add':'Sub')+'-'+i,add?'+':'−','',(add?'Assign ':'Release ')+name,add?(!freeHands(s)||n>=cap):!n);
-  const bonus=s.domain.known.includes(id);
-  return '<div>'+glyph(k)+'<strong>'+name+'<small>'+structures[t][0]+' · +'+(n?postYield17(s,i):1+Number(bonus)+(i===1&&s.houses174?.[1]===4?2:0))+' '+k+(n?'':' if staffed')+'</small></strong>'+control(false)+'<b>'+n+'/'+cap+'</b>'+control(true)+'</div>';
- }).join('');
- return rows?'<details class="crew17"'+(open?' open':'')+'><summary>'+glyph('food')+' Production · '+staffTotal17(s)+' assigned</summary><small>Paid on wins · Extra slots at Lv 3 and 5</small>'+rows+'</details>':'';
+ const rows=posts17.map((_,i)=>postSlots17(s,i)?postControls229(s,i):'').join('');
+ const assigned=staffTotal17(s),owners=posts17.filter((_,i)=>postSlots17(s,i));
+ const reward=posts17.map(([t,k],i)=>postYield17(s,i)?glyph(k)+'+'+postYield17(s,i):'').join(' ');
+ const sites=posts17.map(([t],i)=>postSlots17(s,i)?modelTile(t):'').join('');
+ return rows?'<details class="crew17"'+(open?' open':'')+'><summary><span class="employ229"><b>'+(assigned?'Production · '+assigned+' assigned':'Assign workers')+'</b><small>'+(assigned?reward+' / expedition win':(owners.length===1?structures[owners[0][0]][0]+' · ':'')+'Expedition bonus')+'</small><span>'+sites+'</span></span></summary>'+rows+'</details>':'';
 }
 function workPanel16(confirm=''){
- const s=state,w=s.jobs16,q=w?.queue||[],idle=freeHands(s);
+ const s=state,w=s.jobs16,q=w?.queue||[];
  const action=(cmd,text,off=false,cls='')=>btn('jobs16:'+cmd,text,cls,'',off);
  const card=j=>{
-  const queued=!j.hands;
-  const crew=queued?'<small>Starts when a crew is free</small>':
-    '<div class="jobHands16">'+action('sub-'+j.id,'−',j.hands<=1)+'<b>'+glyph('helm')+j.hands+' · ×'+jobsSpeeds16[j.hands]/10+'</b>'+action('add-'+j.id,'+',!idle||j.hands===4)+'</div>';
+  const crew=speed229(s,j,false);
   const end=confirm==='cancel-'+j.id?
     '<div class="jobRefund16">'+action('keep','Keep')+action('refund-'+j.id,'Refund all',false,'red')+'</div>':crew+action('cancel-'+j.id,'Cancel',false,'cancel16');
-  return '<section data-task16="'+j.id+'"><header>'+glyph(j.kind==='study'?'quest':structures[j.t][1])+'<b>'+titleJob16(j)+'</b><time>'+etaJob16(j)+'</time></header>'+
+  return '<section data-task16="'+j.id+'"><header>'+glyph(j.kind==='study'?'quest':structures[j.t][1])+'<b>'+(j.kind==='study'?'Study':j.kind==='build'?'Build':'Upgrade')+' · '+titleJob16(j)+'</b><time>'+etaJob16(j)+'</time></header>'+
     '<progress max="'+j.total+'" value="'+(j.total-j.work)+'"></progress><div class="crewBar16">'+end+'</div></section>';
  };
  const active=timed16(s);
- const mode=active?(confirm==='classic'?'<small>Instant work · Smaller stores</small>'+action('keep','Keep timers')+action('confirm','Use classic'):action('classic','Classic mode',!!q.length)):
-   '<small>Build offline · Larger stores</small>'+action('timed','Enable timed work',false,'primary');
- const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No active work</strong><small>Place a building, upgrade or research</small></section>')+
-  '<small>2 sites · 1 study · '+q.length+'/6 orders<br>Quest wins advance active work</small>'+
+ const mode=active?(confirm==='classic'?'<small>Instant work · Smaller stores</small>'+action('keep','Keep timers')+action('confirm','Use classic'):action('classic',q.length?'Finish orders to switch modes':'Classic mode · Instant work',!!q.length)):
+   '<small>Classic · Instant work &amp; smaller stores</small>'+action('timed','Use timers · Larger stores',false,'primary');
+ const work=active?(q.length?q.map(card).join(''):'<section class="jobEmpty16">'+glyph('rise')+'<strong>No projects</strong><small>Build or research · 1 worker joins automatically</small></section>')+
+  (q.length?'<small>2 sites + 1 study · '+q.length+'/6 orders<br>Wins speed up active projects</small>':'')+
   (w.history.length?'<div class="jobLog16">'+w.history.map(x=>'<span>✓ '+escapeVale(x)+'</span>').join('')+'</div>':''):'';
  const open=modal.querySelector('.crew17')?.open,supplies=modal.querySelector('.supply174')?.open;
+ const services=modal.querySelector('.labor229')?.open;
  const scroll=modal.querySelector('.work16')?.closest('.card').scrollTop||0;
  panel('Work','helm','<div class="work16">'+
-   census161(s,action)+crewPanel17(s,open)+supplies174(s,supplies,confirm)+work+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
+   census161(s,action)+(q.length?work:'')+crewPanel17(s,open)+councilControls229(s,services)+supplies174(s,supplies,confirm)+(!q.length?work:'')+(typeof dividend16==='function'?dividend16(s):'')+'<div class="mode16">'+mode+'</div></div>',false);
  modal.firstChild.scrollTop=scroll;
 }
 function jobsAction16(cmd=''){
@@ -259,7 +255,8 @@ function jobsAction16(cmd=''){
   const r=chains174[id];toast('+'+amount174(s,id)+' '+r.name);soundCue('gear');
  }
  if(op==='recall')recall161(s);
- if(op==='crewAdd'||op==='crewSub')postWorker17(s,id,op==='crewAdd'?1:-1);
+ const delta=op==='crewAdd'?1:op==='crewSub'?-1:0;
+ const assigned=delta&&postWorker17(s,id,delta);
  if(timed16(s)&&w){
   if(op==='confirm'&&!w.queue.length){
    for(const b of s.town)if(yields[b.t])collect(s,s.town.indexOf(b));
@@ -270,6 +267,7 @@ function jobsAction16(cmd=''){
  }
  if(done||cmd){save();if(done||op==='refund'||(!walkCity&&['crewAdd','crewSub','recall'].includes(op)))rebuild();screen()}
  workPanel16(cmd);
+ if(assigned&&typeof workerTrip229==='function')workerTrip229(stationIndex(posts17[id][0]),delta);
 }
 let nextPoll16=0;
 function pollJobs16(){
@@ -294,6 +292,7 @@ function pollJobs16(){
   const j=s.jobs16.queue.find(row=>row.id===+el.dataset.clock16);
   if(j)el.textContent=etaJob16(j);
  }
+ updateCrew229(s);
  if(work)for(const j of s.jobs16.queue){
   const row=work.querySelector('[data-task16="'+j.id+'"]');
   if(!row)continue;

@@ -1,0 +1,35 @@
+
+BEGIN city151 2026-12-28T00:32:53.155Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2026-12-28T00:33:00.966Z
+
+BEGIN kingdom9 2026-12-28T00:33:00.967Z
+PASS district layout, blockers, 360 voyages, custody, legacy, malformed, restore { generations: 43 }
+
+PASS kingdom9 2026-12-28T00:33:09.043Z
+
+BEGIN craft31 2026-12-28T00:33:09.044Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-28T00:33:16.074Z
+
+BEGIN phone8 2026-12-28T00:33:16.076Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-28T00:33:21.221Z
+
+BEGIN journal161 2026-12-28T00:33:21.221Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-28T00:33:25.666Z
+
+BEGIN atelier12 2026-12-28T00:33:25.667Z
+PASS 150 distinct item and worn geometries, fitted preview rotation, 5 layouts, safe craft, inventory [ 150, 150, 13, 462 ]
+
+PASS atelier12 2026-12-28T00:33:31.899Z
+
+BEGIN gestures27 2026-12-28T00:33:31.901Z
+Gesture faults []
+
+PASS gestures27 2026-12-28T00:33:36.642Z

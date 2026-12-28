@@ -1,0 +1,29 @@
+
+BEGIN town229 2026-12-28T00:32:53.167Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-28T00:33:00.001Z
+
+BEGIN hall21 2026-12-28T00:33:00.002Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-28T00:33:08.745Z
+
+BEGIN hero15-ui 2026-12-28T00:33:08.746Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-28T00:33:19.445Z
+
+BEGIN atlas175 2026-12-28T00:33:19.445Z
+PASS map opening, paired missions, marker accuracy, independent filters and town, case and reward states
+
+PASS atlas175 2026-12-28T00:33:26.733Z
+
+BEGIN layout 2026-12-28T00:33:26.734Z
+PASS standalone HTML, 9 screen profiles, HUD and dialog bounds
+Software-rendered sample at 1280x800 [fps, calls, triangles] [ 160, 60, 59200 ]
+PASS side quest in standalone HTML
+PASS touch stick, dodge, hardware back callback
+PASS lethal strike has no second action
+
+PASS layout 2026-12-28T00:33:35.941Z

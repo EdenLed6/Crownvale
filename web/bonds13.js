@@ -175,7 +175,7 @@ function bondGrid13(i,p){
   return btn('bonds13:move-'+i+'-'+p.step+'-'+k,val,cls,label,!can(k));
  }).join('');
  const points=path.map(k=>[12.5+25*(k%4),12.5+25*(k>>2)].join(',')).join(' ');
- return '<div class="bondPuzzle13"><b>'+title+'</b><small>'+hint+' Finish on ⚑ · '+(cells.length-path.length)+' left.</small>'+
+ return '<div class="bondPuzzle13"><b>'+title+'</b>'+turns229(0,16,from!==end&&!cells.some(can))+'<small>'+hint+' Finish on ⚑ · '+(cells.length-path.length)+' left.</small>'+
   '<section>'+dots+'<svg viewBox="0 0 100 100">'+(i===0&&!p.path.length?cells.filter(can).map(k=>'<line class="bondSample15" x1="'+(12.5+start%4*25)+'" y1="'+(12.5+(start>>2)*25)+'" x2="'+(12.5+k%4*25)+'" y2="'+(12.5+(k>>2)*25)+'" stroke="#ffe4a1" stroke-width="2"/>').join(''):'')+'<polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></section>'+
   '<div class="bondReset13">'+btn('bonds13:undo-'+i+'-'+p.step,'↶ Undo','','',!p.path.length)+'<b>'+(cells.some(can)?path.length+'/'+cells.length:'Blocked')+'</b>'+
   btn('bonds13:reset-'+i+'-'+p.step,'Reset','','',!p.path.length)+'</div></div>';

@@ -18,6 +18,7 @@ function gatherIndicator(active){
  button.setAttribute('aria-label',active?'Stop auto gather':'Auto gather resources');
  button.setAttribute('aria-disabled',String(running));
  button.lastChild.textContent=active?'Stop':'Gather';
+ if(typeof autoControl229==='function')autoControl229(run,button,running,active);
  if(active||running)clearRouteNote10();
  if(run){
   run.title=running?'Explore and fight':'Explore and fight · Bosses are manual';

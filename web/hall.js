@@ -40,6 +40,12 @@ function hallClock(){
  for(const el of modal.querySelectorAll('.batch')){
   const i=+el.dataset.do.split(':')[1],b=state.town[i];
   el.innerHTML=outputClock(i);el.disabled=!ready(b);
+  const bin=el.closest('.bin229');
+  if(bin){
+   const amount=ready(b),cap=cap16(state,b);
+   bin.querySelector('progress').value=amount;
+   bin.querySelector('[data-qty229]').textContent=amount+'/'+cap;
+  }
  }
 }
 function roleGain(b){
@@ -68,12 +74,15 @@ function management(i,paid=false){
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min · cap '+(state.jobs16?cap16(state,b):3*l):now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / 5 min<small class="auto229">No crew needed</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+  (upgrading?upgradeCrew229(state,upgrading):'')+
+  production229(state,i)+
+  (typeof stationGuard229==='function'?stationGuard229(state,t):'')+
   '<div class="tierLine"><b>Level '+l+'</b>'+(!max?pinButton('b',i):'')+'<span>'+(max?'Mastered':'Level '+(l+1))+'</span></div>'+rail+
-  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+roleGain(b)+site174(state,t)+
-  (typeof townPower179==='function'?townPower179(state,t):'')+
- (upgrading?cta('jobs16',glyph('helm')+'Upgrading · <time data-clock16="'+upgrading.id+'">'+etaJob16(upgrading)+'</time>'):!max?'<h3>Stock / cost</h3>'+materials(c)+help+cta('up:'+i,glyph('rise')+'Upgrade to '+(l+1)+(state.jobs16&&!state.jobs16.classic?' · '+jobHint16(state,t,l+1):''),'primary',!!req):'')+
- (yields[t]?cta('get:'+i,outputClock(i),'batch',!ready(b)):'')+
+  (shared?'<small>Best level counts · '+best+'</small>':'')+stats+
+ (upgrading?'':!max?'<h3>Stock / cost</h3>'+materials(c)+help+upgradeOffer229(state,b,i,req):'')+
+ roleGain(b)+site174(state,t)+
+ (typeof townPower179==='function'?townPower179(state,t):'')+
  '</div>');
  if(paid){
   const again=modal.querySelector('.station [data-do^="up:"]');
@@ -313,7 +322,7 @@ function craftPreview(r){
  const legacy=piece&&typeof regalia13!=='undefined'&&regalia13[piece.id];
  const role=piece&&typeof explain189==='function'?explain189(piece,state):'';
  return '<div class="craftBody10">'+(piece?bench12(piece)+(legacy?'':role):'')+'<div class="craftResult">'+(typeof favor9==='function'?favor9(r):'')+(piece?'':craftPortrait(r))+'<div><b>'+r.name+'</b><small>'+summary+'</small></div>'+
- '<span>'+icon(structures[r.site][1])+r.station+'</span></div>'+(r.bonus?'<small class="craftBonus">'+r.bonus+'</small>':'')+
+ (guideButton229(r.site)||'<span>'+icon(structures[r.site][1])+r.station+'</span>')+'</div>'+(r.bonus?'<small class="craftBonus">'+r.bonus+'</small>':'')+
  r.secondNeed+cost+(legacy?role:'')+(hint&&!r.done?'<small class="from10">'+materialName10(missing)+' · '+hint+'</small>':'')+
  '<div class="craftExtras10">'+projectCompare10(state,r)+projectControls10(r)+'</div></div>'+
  craftBlockers15(r)+cta('catalog:make-'+r.id,r.block?(r.done?glyph('check'):glyph('lock'))+r.block:r.verb+(r.output?.potion?' · +'+(r.output.potion*r.qty)+' '+(r.output.potion*r.qty===1?'tonic':'tonics'):(output||' · '+r.name)),'primary',!!r.block);
