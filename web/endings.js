@@ -18,6 +18,7 @@ function packReceipt(amounts){
  hud.append(receipt);setTimeout(()=>receipt.remove(),4200);
 }
 function victoryKind(j){
+ if(j?.stepWon270)return 'triumph';
  if(!j||j.trial&&!j.medal||!(j.cleared||j.trophy||j.medal))return '';
  return j.trophy||j.id===3&&!j.wild||j.expanse!=null||j.medal||j.saga?.kind==='story'?'coronation':'triumph';
 }

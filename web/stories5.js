@@ -1,5 +1,5 @@
 'use strict';
-// The original investigations remain playable in Tales. Their two resolutions seed these sequels.
+// The original investigations remain playable in Side quests. Their two resolutions seed these sequels.
 const threads5=[
  ['Three short notes','Kit','heart',[
   ['The cellar key','The millers pull three families out of the chute.','In Mara’s notes, Kit finds three families living beneath the mill.','Give them shelter','Open a school'],
@@ -201,7 +201,7 @@ function storyBook5(s){
   let h=prefix+'<div>'+(typeof houseEntry6==='function'?houseEntry6(s):'');
   for(const [i,[title,who,pic,list]] of threads5.entries()){
    const line=history5(a,i),k=line.length,known=s.inquiries?.[i]?.choice;
-   const hint=!known?'World › Tales · '+caseNames[i]:k===7?'Complete':age<=k?epochs5[k+1][1]:list[k][0];
+   const hint=!known?'World › Quests › Side quests · '+caseNames[i]:k===7?'Complete':age<=k?epochs5[k+1][1]:list[k][0];
    h+=leafButton5('begin',i,k,0,icon(pic)+'<span>'+who+' · '+title+'<small>'+hint+'</small></span><b>'+k+'/7</b>',!known||k>=age);
    if(k)h+='<p>✓ '+list[k-1][2+line[k-1]]+'</p>';
   }

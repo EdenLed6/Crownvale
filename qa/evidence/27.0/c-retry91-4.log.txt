@@ -1,0 +1,15 @@
+
+BEGIN map31 2026-12-29T10:59:04.990Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-29T10:59:12.301Z
+
+BEGIN regional270 2026-12-29T10:59:12.302Z
+PASS regional rescue, failure, retry, reload, award once, 45 mobile layouts
+
+PASS regional270 2026-12-29T10:59:17.324Z
+
+BEGIN sagas-ui 2026-12-29T10:59:17.325Z
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+
+PASS sagas-ui 2026-12-29T10:59:42.136Z

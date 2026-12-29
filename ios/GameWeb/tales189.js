@@ -207,7 +207,7 @@ function allLeads1810(s){
 function taleGuide189(s,f=focusCase189(s)){
  if(!f)return null;
  const field=f.route&&!f.proof?test189(s,f):null;
- return {key:'mystery189'+(focusCase189(s)===f?'':'_'+f.id),task:field?field.title:f.proof?'Verdict':'Choose a lead',title:cases189[f.id][0],areas:field?[field.key]:[],where:field?field.region+' · Risk '+field.risk+'+':'World › Tales › Witnesses',tool:field?'':'tales',progress:f.proof?'2/3':f.route?'1/3':'0/3',pic:'quest',minRisk:field?.risk||0};
+ return {key:'mystery189'+(focusCase189(s)===f?'':'_'+f.id),task:field?field.title:f.proof?'Verdict':'Choose a lead',title:cases189[f.id][0],areas:field?[field.key]:[],where:field?field.region+' · Risk '+field.risk+'+':'World › Quests › Side quests › Witnesses',tool:field?'':'tales',progress:f.proof?'2/3':f.route?'1/3':'0/3',pic:'quest',minRisk:field?.risk||0};
 }
 function leads189(s,key){
  return (s.cases189?.files||[]).filter(f=>f.route&&!f.proof&&test189(s,f).key===key);
@@ -239,7 +239,7 @@ function returnTales189(s,j,fell){
   const h=test189(s,f,j);
   if(!h.met)return '<p>'+cases189[f.id][0]+' · '+(h.tierOK?h.title:'Surface risk '+h.risk+'+')+'</p>';
   f.proof=true;s.cases189.focus=f.id;
-  return '<p>✓ '+cases189[f.id][0]+' · 2/3 · Verdict in Tales › Witnesses</p>';
+  return '<p>✓ '+cases189[f.id][0]+' · 2/3 · Verdict in Side quests › Witnesses</p>';
  }).join('');
 }
 function file189(s,id){
@@ -357,7 +357,7 @@ function viewTale189(id,pick=0,miss=false,confirm=0){
  }else if(f.route){
   const h=test189(s,f);
   body+='<p>'+opening+'</p>'+faces189(id,f.route-1,s)+'<div class="route189"><strong>'+icon('map')+'Frontiers · '+h.region+'</strong><small>Surface · Risk '+h.risk+'+</small><p>'+h.title+'</p>'+icon('keep')+'Return alive</div>'+memory+
-   '<small>Verdict in World › Tales › Witnesses</small>';
+   '<small>Verdict in World › Quests › Side quests › Witnesses</small>';
  }else if(pick){
   const [, ,clue,answers]=cases189[id][1+pick];
   body+=faces189(id,pick-1,s)+'<p>'+clue+'</p>';

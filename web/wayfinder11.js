@@ -86,7 +86,7 @@ function travelLedger11(s){
 }
 function specialTrip11(s,filter){
  const g=activeQuest(s);
- if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · Realm → Tales<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
+ if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Quests → Side quests<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
  if(filter!=='best')return '';
  if(guides41(s).some(q=>q.key==='pale')){
   const t=routeInfo('zone:0',s);
@@ -126,7 +126,7 @@ function questPay11(s,g){
  if(g.guard)return g.xp+' XP';
  if(g.order)return g.xp+' XP · 1 seal';
  const id=g.key;
- return ({pale:'65 XP · +4 attack',moon:'85 XP · +15 health',bells:'Stars · 6 steel on clear'})[id]||(/^case[0-2]$/.test(id)?(75+25*Number(id.slice(4)))+' XP':'');
+ return ({pale:'65 XP · +4 attack',moon:'85 XP · +15 health',bells:'Stars · 6 steel on clear'})[id]||(/^case[0-2]$/.test(id)?((typeof caseXP270==='function'?caseXP270(s,Number(id.slice(4))):75+25*Number(id.slice(4))))+' XP':'');
 }
 function travelAim11(j){
  if(j.tale11?.follow)return tales11[j.expanse][0]+' · Silver pennant';

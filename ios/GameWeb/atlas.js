@@ -37,7 +37,6 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
  a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
- const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Saga party'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -46,7 +45,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
   '<header><div class="atlasTabs">'+controls(nav)+'</div>'+btn('find11',icon('search')+'Find','find11','Find a trip by reward')+btn('close',icon('citadel')+'City','atlasExit','Return to city')+'</header>'+
   '<div class="cvTerrain">'+places.map(atlasPin).join('')+'</div>'+
   '<footer><button type="button" data-do="quests175" class="atlasTask'+(traceMode?' case9':'')+'">'+legend+'</button><div class="atlasScale">'+btn('atlasOut','-','','Zoom out')+btn('atlasCenter','<span class="north15">⌖</span>','','Center map on home')+btn('atlasIn','+','','Zoom in')+'</div>'+
-  '<div class="atlasTools">'+controls(tools)+'</div></footer></section>';
+  '</footer></section>';
  const mark=(button,cls)=>{
   if(!button||button.classList.contains(cls))return;
   button.classList.add(cls);
@@ -182,12 +181,14 @@ function atlasPreview(key){
  if(typeof chooseTrip239==='function')chooseTrip239(parent.querySelector('.worldSheet'),g,paired,leadWolf);
  if(typeof focusTrip250==='function')focusTrip250(parent.querySelector('.worldSheet'),key,data,destination);
  if(typeof arrangeTrip260==='function')arrangeTrip260(parent.querySelector('.worldSheet'),data,destination);
+ if(typeof decorateTrip270==='function')decorateTrip270(parent.querySelector('.worldSheet'),key,g);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
 }
 function worldAction(op,arg,i,input){
  if(state.journey)return false;
+ if(typeof actionMap270==='function'&&actionMap270(op,arg,i))return true;
  if(op==='previewTrial15'){trialPreview15(i);return true}
  const a=atlas23;
  const chart=modal.querySelector('.cvChart');
@@ -608,7 +609,7 @@ function drawAtlas(t){
   }
   if(field.classList.contains('overview15')!==(a.scale<1.2))field.classList.toggle('overview15',a.scale<1.2);
   for(const el of field.querySelectorAll('.cvPin,.hamlet179')){
-   const seat=seats179[wide?1:0][el.dataset.site179];
+   const seat=trailSeats270[wide?1:0][el.dataset.stop270]||seats179[wide?1:0][el.dataset.site179];
    const p=seat?{x:(seat[0]-.5)*width,z:(seat[1]-.5)*height}:v.points[+el.dataset.index],left=W/2+p.x*sx/width+a.offset[0],top=H/2+(p.z+Math.min(1.8,Math.max(0,6.25-22*height/sy)))*sy/height+a.offset[1];
    el.style.left=left+'px';el.style.top=top+'px';
   }

@@ -15,7 +15,7 @@ function winNine(s){
 }
 function sidePanel(){
  const s=state;
- panel('Tales of the Vale','quest','<h3>Side quests</h3>'+ 
+ panel('Side quests','quest',
  row('nine','heart','The ninth stone',s.moon?'Solved · Moonstone equipped':'Solve the mason’s square for a permanent +15 health.')+
  row('legend','wolf','Hunt the pale king',s.chapter<2?'Complete chapter 2 to unlock.':s.hunts?'Wins · '+s.hunts+' · Pale Fang +4 damage':'65 XP · +4 attack on first victory',s.chapter<2)+caseList(s),false);
  guideTales();

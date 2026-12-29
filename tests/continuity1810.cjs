@@ -18,7 +18,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    return [touched.size,choices.length];
   });
   await ev("state.sound=false;worldAtlas('royal','available')");
-  for(const k of ['tales','tales189:board','tales189:read-0','tales189:pick-0-1','tales189:solve-0-1-1'])await tap('[data-do="'+k+'"]');
+  for(const k of ['quests175','tales','tales189:board','tales189:read-0','tales189:pick-0-1','tales189:solve-0-1-1'])await tap('[data-do="'+k+'"]');
   await tap('#modal .headrow [data-do=close]');
   const result=await ev('[atlas23.mode,atlas23.filter175,atlas23.focus175,state.trackedQuest||"main"]');
   console.log({data,result});

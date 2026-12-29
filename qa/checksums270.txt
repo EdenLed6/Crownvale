@@ -1,0 +1,4 @@
+a79b58d1d00e37c2a21261c07373b72877a08cc316e9837bb225316fd9f8f05d  Crownvale-27.0.apk
+ba20addf9f9b85edfeba6ec1e20c7364ff698629230f9d55534e67cda4838557  Crownvale-27.0-Android.zip
+7549dedae68a891d6c51518585192f0346b4e6a6498347fdb7a0591fef65e145  release/android/Crownvale-unsigned.aab
+d7542cbfd91aee4dae980f95b87f43832eb86cd62c742fd4b1fe3d0ec32b2688  Crownvale.html

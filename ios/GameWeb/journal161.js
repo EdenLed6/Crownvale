@@ -97,6 +97,11 @@ function selectTab161(tab){
   anchor.after(letters);
  }
  if(typeof skillJournal250==='function')skillJournal250(root,tab);
+ root.querySelector('.doors270')?.remove();
+ if(!done&&typeof resume270==='function'){
+  const doors=available?btn('tales',icon('quest')+'Side quests')+btn('sagas',icon('map')+'Regional quests'):resume270(state);
+  if(doors)root.querySelector('.tabs161').insertAdjacentHTML('afterend','<div class="doors270">'+doors+'</div>');
+ }
  root.dataset.view161=tab;
  const card=root.closest('.card');card.scrollTop=0;
 }
@@ -127,10 +132,12 @@ function objective260(s,g=activeQuest(s)){
   }
  }else if(/^case[0-2]$/.test(key)){
   const i=Number(key.slice(4));
-  where='Tales › '+casePlaces[i];
+  where='Side quests › '+casePlaces[i];
   action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
+  const c=caseRecord(s,i);
+  if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c);progress=trailCount270(c)}
  }else if(key==='pale'){
-  where='Briarwood · Tales › Pale King';
+  where='Briarwood · Side quests › Pale King';
   if(reward)reward='65 XP · Pale Fang · +4 attack';
  }else if(key==='moon'){
   action='Solve the ninth stone';

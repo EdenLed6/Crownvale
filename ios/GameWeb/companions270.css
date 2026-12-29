@@ -1,0 +1,30 @@
+.hrBook .crewDoor270,.companionPanel270 .crewSwap270,.companionPanel270 .crewCancel270 {
+ display:flex;align-items:center;gap:8px;width:100%;min-height:48px;
+ padding:6px 10px;background:#251d2a;color:#ffdfa6;
+ border:1px solid #967459;border-radius:8px;font-size:14px;
+}
+.hrBook .crewDoor270 span,.crewSwap270 small{margin-left:auto}
+.hrBook .crewDoor270 .portrait15{width:24px;height:28px}
+.hrBook .crewDoor270 .portrait15+.portrait15{margin-left:-10px}
+.sagaSheet .companionPanel270{font-size:14px;color:#fff0d5;line-height:1.42}
+.sagaSheet .companionPanel270 h3{margin:11px 0 3px}
+.sagaSheet .companionPanel270 h3:first-child{margin-top:0}
+.crewPerks270{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;color:#aeefd8;text-align:center;margin:6px 0}
+.crewPerks270 small{display:block;color:#f5e5c3;font-size:13px}
+.crewPerks270 i,.crewMember270 i:not(.portrait15),.crewSwap270 small i{vertical-align:middle;width:19px;height:19px}
+.crewMember270{border-bottom:1px solid #856b55;padding:10px 0}
+.crewMember270 small,.crewSwap270 small{display:block;font-size:13px;color:#ead0b3}
+.crewName270{display:flex;align-items:center;gap:8px;color:#ffe1a4;margin-bottom:4px}
+.crewName270 b{font-size:17px}
+.crewName270 .portrait15,.crewSwap270 .portrait15{width:34px;height:38px;flex:none}
+.crewButtons270{display:flex;gap:8px;align-items:center}
+.crewPlace270,.crewErrand270{
+ min-height:44px;font-size:14px;font-weight:700;margin-top:7px;
+ color:#ffdfa6;border:1px solid #987c58;border-radius:8px;background:#251d2a;
+ padding:6px;flex:1;
+}
+.crewPlace270,.crewMember270>.crewErrand270{background:#205147;color:#d9ffec;border-color:#70a89a}
+.crewMember270>.crewErrand270{width:100%}
+.companionPanel270 .crewSwap270{margin:8px 0;text-align:left}
+.companionPanel270 .crewCancel270{justify-content:center}
+.companionPanel270 button:active,.crewDoor270:active{filter:brightness(1.25)}

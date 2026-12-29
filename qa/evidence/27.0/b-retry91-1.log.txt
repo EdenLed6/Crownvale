@@ -1,0 +1,5 @@
+
+BEGIN orderpaths270 2026-12-29T10:53:33.811Z
+PASS 768 regional jobs across 15 mechanics, valid paths, bounded input and recent-history rotation
+
+PASS orderpaths270 2026-12-29T10:53:34.312Z

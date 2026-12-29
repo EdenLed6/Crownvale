@@ -227,6 +227,8 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(s&&typeof validRegional270==='function'&&!validRegional270(s))return false;
+ if(s&&typeof validSteps270==='function'&&!validSteps270(s))return false;
  if(s&&typeof validSkills250==='function'&&!validSkills250(s))return false;
  if(s&&typeof validGuard240==='function'&&!validGuard240(s))return false;
  if(s&&typeof validChronicle190==='function'&&!validChronicle190(s))return false;

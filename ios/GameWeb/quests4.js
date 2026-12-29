@@ -33,7 +33,7 @@ function questNote(s){
  if(g.order)return '<section class="questNote"><b>★ '+g.title+'</b><span>'+g.where+'</span><small>'+sagaBooks[g.r].name+' · +1 seal · +'+g.xp+' XP</small></section>';
  if(g.key==='main')return '';
  if(g.guard)return '<section class="questNote"><b>★ '+g.title+' · '+g.progress+'</b><span>'+g.where+'</span><small>+'+g.xp+' XP</small></section>';
- const tip={pale:'World › Tales › Wolf. Regular Briarwood gives no credit.',moon:'Tales › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
+ const tip={pale:'World › Quests › Side quests › Wolf. Regular Briarwood gives no credit.',moon:'Side quests › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
  const quest=g.key==='main'?story[s.chapter]?.[0]||g.title:g.title;
  const goal=g.key.startsWith('case')?caseHint(s,+g.key.slice(4)):tip||g.where+' · '+g.title;
  const reward={pale:'65 XP · Pale Fang · +4 attack',moon:'85 XP · Moonstone · +15 HP',bells:'6 starsteel per trial victory'}[g.key]||'';
@@ -68,7 +68,7 @@ function journeyMark(s,j){
   if(t.focus===j.expanse||t.relay===j.expanse)return '<div class="questTrip credited">★ '+(t.focus===j.expanse?'Case · '+chronicles9[j.expanse][0]:'Courier')+'</div>';
  }
  if(!match&&g.key==='main'&&!(g.areas.length||g.tool))return '';
- const aim=g.key==='pale'?'Tales › Pale King':g.key==='moon'?'Tales › Ninth stone':g.key.startsWith('case')?'Tales › '+g.title:g.where;
+ const aim=g.key==='pale'?'Side quests › Pale King':g.key==='moon'?'Side quests › Ninth stone':g.key.startsWith('case')?'Side quests › '+g.title:g.where;
  return '<div class="questTrip '+(match?'credited':'')+'">'+(match?'★ Tracked · '+goals.map(goal=>goal.title+(goal.order?' '+goal.progress:'')).join(' · '):'Different trip · '+aim)+'</div>';
 }
 function missionSteps(j){
@@ -92,23 +92,28 @@ const caseNames=['The empty bed','A bell under water','The ash courier'];
 const casePlaces=['Hearth Inn','Ferry house','West watch'];
 function caseRecord(s,i){return s.inquiries?.[i]||{mask:0,room:0,choice:0}}
 const clueCount=c=>c.mask.toString(2).split('1').length-1;
+function caseXP270(s,i){
+ return 75+i*25+(typeof companionInsight270==='function'?companionInsight270(s):0);
+}
 function caseGuide(s,i){
  const c=caseRecord(s,i);
- return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
+ if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',progress:trailCount270(c),done:false};
+ return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Quests › Side quests › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
 }
 function caseList(s){
  return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
   const g=caseGuide(s,i);
-  const choice=row('inquiry:'+i,g.pic,title,casePlaces[i]+' · '+g.progress+(g.done?'':' · '+(75+25*i)+' XP'));
+  const choice=row('inquiry:'+i,g.pic,title,(g.landmark||casePlaces[i])+' · '+g.progress+(g.done?'':' · '+caseXP270(s,i)+' XP'));
   return i===0?choice.replace(icon(g.pic),badge15('quilt')):choice;
  }).join('');
 }
 function caseHint(s,i){
  const c=caseRecord(s,i);
- return 'Tales › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+(75+25*i)+' XP');
+ if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailAction270(c);
+ return 'Side quests › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
 }
 function validCases(records){
- return Array.isArray(records)&&records.length===3&&records.every(c=>c&&Number.isInteger(c.mask)&&c.mask>=0&&c.mask<=63&&
+ return Array.isArray(records)&&records.length===3&&records.every((c,i)=>c&&(c.award270===undefined||c.choice&&[75+i*25,80+i*25,85+i*25].includes(c.award270))&&(c.trail270===undefined||!i&&c.mask===63&&typeof validTrail270==='function'&&validTrail270(c.trail270))&&Number.isInteger(c.mask)&&c.mask>=0&&c.mask<=63&&
   [0,1].includes(c.room)&&[0,1,2].includes(c.choice)&&(!c.choice||c.mask===63));
 }
 
@@ -172,11 +177,16 @@ function caseFiles(s){
 function resolveCase(s,i,choice){
  if(s.journey||!Number.isInteger(i)||!investigations[i]||![1,2].includes(choice))return false;
  const c=caseRecord(s,i);
- if(c.mask!==63||c.choice)return false;
+ if(c.mask!==63||c.choice||c.trail270&&c.trail270.step!==4)return false;
  const [name,,k,n]=investigations[i].endings[choice-1];
  c.choice=choice;
  const wallet=Object.hasOwn(s.domain,k)?s.domain:s;
- wallet[k]+=n;s.xp+=75+i*25;
+ const xp=caseXP270(s,i);
+ wallet[k]+=n;s.xp+=xp;c.award270=xp;
+ if(c.trail270){
+  const [stock,amount]=rescueBonus270(c.trail270.way);
+  s[stock]+=amount;
+ }
  if(s.trackedQuest==='case'+i)s.trackedQuest='main';
  if(typeof updateJobs41==='function')updateJobs41(s);
  recordDeed(s,caseNames[i]+' · '+name);
@@ -233,13 +243,23 @@ function casePanel(i){
  const s=state,story=investigations[i],c=caseFiles(s)[i];
  const prize=([,,k,n])=>ledgerIcon(k)+'+'+n+' '+ledger4[k][0];
  const card=(body)=>{
-  panel(caseNames[i],caseGuide(s,i).pic,'<section class="dossier"><div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(caseGuide(s,i).pic))+casePlaces[i]+'</div>'+body+'</section>',false);
+  panel(caseNames[i],caseGuide(s,i).pic,'<section class="dossier"><div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(caseGuide(s,i).pic))+(i===0&&c.trail270?trailPlace270(c):casePlaces[i])+'</div>'+body+'</section>',false);
   return modal.querySelector('.dossier');
  };
+ if(!i&&c.trail270&&c.trail270.step<4){trailScenePanel270(s,c,card,finish);return}
  if(c.choice){
   const ending=story.endings[c.choice-1];
-  card('<h3>✓ Case solved</h3><p>'+ending[1]+'</p><div class="resolution">'+prize(ending)+' · '+(75+25*i)+' XP</div>'+(typeof threads5!=='undefined'?'<p>'+icon(threads5[i][2])+'Journal › Personal stories · '+threads5[i][1]+'</p>':'')+cta('close','Done'));return;
+  const recap=!i&&c.trail270?'<p>'+(c.award270?rescueBonus270(c.trail270.way)[2]+' · ':'')+'Kit is home. The toll keeper sold the smugglers a list of names.</p>':'';
+  const oldCase=!i&&!c.trail270;
+  const root=card('<h3>✓ Case solved</h3><p>'+ending[1]+'</p><div class="resolution">'+prize(ending)+' · '+ (c.award270||75+25*i)+' XP</div>'+recap+(typeof threads5!=='undefined'?'<p>'+icon(threads5[i][2])+'Journal › Personal stories · '+threads5[i][1]+'</p>':'')+(oldCase?'<button class="cta" data-recall270>Recall the rescue</button>':'')+cta('close','Done'));
+  if(oldCase)root.querySelector('[data-recall270]').onclick=()=>{
+   if(state===s&&root.isConnected&&trailStart270(s)){
+    save();casePanel(0);
+   }
+  };
+  return;
  }
+ if(!i&&c.trail270){trailScenePanel270(s,c,card,finish);return}
  const root=card('<div class="caseLocations">'+story.sites.map((site,n)=>'<button data-room="'+n+'" aria-pressed="'+(n===c.room)+'">'+site+' <b>'+clueCount({mask:(c.mask>>(n*3))&7})+'/3</b></button>').join('')+'</div>'+
   dossierArt(i,c.room,c)+'<div class="finding" role="status">'+story.opener+'</div><div class="notes4"></div><button class="cta primary" data-solve>Compare clues</button>');
  const notes=root.querySelector('.notes4'),lead=root.querySelector('.finding'),solve=root.querySelector('[data-solve]');
@@ -262,8 +282,14 @@ function casePanel(i){
    const b=e.target.closest('[data-answer]');if(!b||!d.isConnected)return;
    const n=+b.dataset.answer;
    if(n!==story.answer){d.querySelector('[role=status]').textContent=story.doubts[n];b.disabled=true;return}
+   if(!i&&trailStart270(s)){save();screen();trailScenePanel270(s,c,card,finish);return}
+   finish();
+  };
+ }
+ function finish(){
    let chosen=0;
-   const final=card('<p>'+story.reveal+'</p><strong>Choose once · +'+(75+25*i)+' XP</strong>'+story.endings.map(([name],k)=>'<button data-fate="'+(k+1)+'" class="cta">'+name+'<small>'+prize(story.endings[k])+'</small></button>').join('')+'<p class="fate15" role="status"></p><button disabled data-seal15 class="cta primary">Seal decision</button>');
+   const reveal=c.trail270?'Kit slips out. The camp ledger bears the toll keeper’s seal. At the mill, a boat blocks the way.':story.reveal;
+   const final=card((c.trail270?'<div class="trail270">'+trailScene270(c.trail270)+'</div>':'')+'<p>'+reveal+'</p>'+(!i&&c.trail270?'<p>'+rescueBonus270(c.trail270.way)[2]+'</p>':'')+'<strong>Choose once · +'+caseXP270(s,i)+' XP</strong>'+story.endings.map(([name],k)=>'<button data-fate="'+(k+1)+'" class="cta">'+name+'<small>'+prize(story.endings[k])+'</small></button>').join('')+'<p class="fate15" role="status"></p><button disabled data-seal15 class="cta primary">Seal decision</button>');
    final.onclick=event=>{
     const fate=event.target.closest('[data-fate]');
     if(!final.isConnected||state!==s)return;
@@ -271,13 +297,14 @@ function casePanel(i){
      chosen=+fate.dataset.fate;
      for(const choice of final.querySelectorAll('[data-fate]'))choice.setAttribute('aria-pressed',choice===fate);
      final.querySelector('.fate15').textContent=story.endings[chosen-1][1];
-     final.querySelector('[data-seal15]').disabled=false;
+     const seal=final.querySelector('[data-seal15]');
+     seal.disabled=false;
+     seal.scrollIntoView({block:'nearest'});
      return;
     }
     if(!event.target.closest('[data-seal15]')||!chosen||!resolveCase(s,i,chosen))return;
     save();screen();fanfare();casePanel(i);
    };
-  };
  }
  root.onclick=e=>{
   const b=e.target.closest('button');if(!root.isConnected||!b||state!==s)return;

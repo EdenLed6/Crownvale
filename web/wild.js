@@ -206,7 +206,8 @@ function validHunt(j){
  if(n&&(!enemy(n)||n.heroName!==huntName(j)||!Number.isFinite(n.hp)||n.hp<0||n.hp>n.max||!!n.done!==(n.hp===0)))return false;
  return !j.cleared||!!n?.done&&j.steelEarned===(h.rushed?5:3);
 }
-const sight=j=>baseSight250(j)+(j.skill250==='known'||j.skill250==='earned'?1.5:0);
+const sight=j=>baseSight250(j)+(j.skill250==='known'||j.skill250==='earned'?1.5:0)
+ +(typeof travelling270==='function'&&typeof state!=='undefined'&&state.journey===j ? .75*travelling270(state):0);
 const baseSight250=j=>{
  if(j.expanse!=null)return fieldVision(j);
  if(frontierKeys.includes(j.wild))return frontierSight(j);

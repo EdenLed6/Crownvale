@@ -127,6 +127,7 @@ function pathTo(j,dest){
  return '';
 }
 function directionHint(j){
+ if(j.step270&&(j.stepWon270||!threat(j)))return stepHint270(j);
  if(j.saga)return sagaHint(j);
  const special=trialHint(j);if(special)return special;
  if(j.cleared)return {text:'Sanctum cleared. Return for your reward.',op:'leave',label:'Return home'};

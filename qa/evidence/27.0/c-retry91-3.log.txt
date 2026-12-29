@@ -1,0 +1,11 @@
+
+BEGIN briefs25 2026-12-29T10:59:04.987Z
+320 {"count":768,"buttons":6077,"failures":0,"examples":[]}
+568 {"count":768,"buttons":6077,"failures":0,"examples":[]}
+
+PASS briefs25 2026-12-29T10:59:30.412Z
+
+BEGIN provisions17 2026-12-29T10:59:30.413Z
+PASS worker assignments, reload, recall, reserve, research, automatic queue protection, retreat, defeat and victory
+
+PASS provisions17 2026-12-29T10:59:34.112Z

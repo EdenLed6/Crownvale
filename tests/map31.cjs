@@ -18,7 +18,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await ev('window.renderedMap=false;const mapRender=renderer.render.bind(renderer);renderer.render=(root,...args)=>{window.renderedMap=root===atlas23.view?.root;return mapRender(root,...args)}');
   assert.equal(old[4],'zone:0');
   let checks=0;
-  for(const op of ['sagas','tales','oaths','steel','trials','cityMap']){
+  for(const op of ['sagas','tales','oathBrief:0','sagaCrew','previewTrial15:0','cityMap']){
    for(const exit of ['close','back','outside','goBack']){
     await ev('openPane("'+op+'")');
     assert(await ev('!!modal.querySelector(".headrow")'),op);
@@ -35,7 +35,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    }
   }
   await tap('dismissWorld');
-  await tap('tales');await tap('close');
+  await tap('quests175');await tap('tales');await tap('close');
   assert.equal((await read())[4],null);
   await tap('expeditions');await tap('country:0');await tap('risk:4');await tap('atlasIn');
   const frontier=await read();
@@ -49,10 +49,18 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    await p.setViewportSize({width,height});
    await p.locator('#hud [data-do=travel]').tap();
    await tap('brief:0');
-   for(const op of ['tales','sagas','oaths','steel','trials']){
+   assert.match(await p.locator('.worldSheet .pay11').textContent(),/starsteel/i);
+   for(const op of ['oathBrief:0','previewTrial15:0']){
+    await tap('levels270');
     await tap(op);await tap('close');
     assert.equal((await read())[4],'zone:0',op+' lost selected pin on '+width);
    }
+   await tap('dismissWorld');
+   for(const op of ['tales','sagas']){
+    await tap('quests175');await tap(op);await tap('close');
+    assert.equal((await read())[4],null,op+' lost World navigation on '+width);
+   }
+   await tap('brief:0');
    assert.equal(await p.locator('.atlasExit').innerText(),'City');
    if(process.argv.includes('--captures'))await p.screenshot({path:'qa/map31-'+width+'.png'});
    await tap('dismissWorld');await tap('close');

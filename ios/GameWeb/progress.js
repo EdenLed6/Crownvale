@@ -24,17 +24,12 @@ function trainingPanel(){
 }
 const medals=s=>s.medals||[0,0,0,0];
 function trialsPanel(){
- const s=state;
- panel('Bell trials','crown','<div class="trialRun15">'+icon('map')+' All 7 rooms · '+icon('sword')+' Clear sanctum · One trip</div>'+
- zones.map(([name,,,req],id)=>{
-  const n=medals(s)[id];
-  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':routeInfo('zone:'+id).seconds+'s · Tier '+(n+1)+' · +'+35*(n+1)+'% HP · +'+4*(n+1)+' damage',n>=3||s.chapter<10);
- }).join(''));
+ showLevels270(Math.max(0,medals(state).findIndex(n=>n<3)));
 }
 function trialPreview15(id){
  const n=medals(state)[id]+1;
  if(state.chapter<10||state.journey||!zones[id]||n>3)return;
- panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><div class="rooms15">'+Array.from({length:7},(_,i)=>'<b>'+(i+1)+'</b>').join('')+'</div><p>Visit every room and clear the sanctum in one trip.</p>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
+ panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><div class="rooms15">'+Array.from({length:7},(_,i)=>'<b>'+(i+1)+'</b>').join('')+'</div><p>Visit every room and clear the sanctum in one trip.</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
 }
 function trialStart(s,id){
  if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
@@ -89,10 +84,9 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- panel('Royal oaths','shield','<div class="rank">'+(state.food>=18?'Supplied ':'Available ')+state.food+'/18 food'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
- oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
+ showLevels270(Math.max(0,oaths.findIndex((q,i)=>!state.writs?.[i]&&state.chapter>=q[4])));
 }
 function oathBrief(id){
  const [name,info,prompt,pic]=oaths[id];
- panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p><h3>Bonus</h3>'+prices(oathPay(id))+'<small>Extra on victory. Full food refund until the first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18)+cta('oaths','Other oaths',''));
+ panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p><h3>Bonus · 60 XP</h3>'+prices(oathPay(id))+'<small>Extra on victory. Full food refund until the first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18));
 }

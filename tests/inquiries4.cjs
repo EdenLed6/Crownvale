@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const photo=async tag=>{if(process.argv.includes('--shots'))await p.screenshot({path:'qa/v4-'+tag+'.png'})};
 
  const inspect=async k=>p.locator('[data-proof="'+k+'"]').tap(),select=async k=>p.locator('[data-answer="'+k+'"]').tap();
- await tap('travel');await tap('tales');assert.equal(await p.locator('[data-do^="inquiry:"]').count(),3);
+ await tap('travel');await tap('quests175');await tap('tales');assert.equal(await p.locator('[data-do^="inquiry:"]').count(),3);
  for(let i=0;i<3;i++){
   const answer=[1,2,0][i];
   await ev('state=fresh();state.trackedQuest="case'+i+'";refresh();action("tales")');
@@ -37,7 +37,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    }
   }
   await p.locator('[data-solve]').tap();await select((answer+1)%3);assert.equal(await ev('state.xp'),0);
-  await select(answer);await p.locator('[data-fate="1"]').tap();
+  await select(answer);if(!i)await require('./mystery270.cjs')(p,'talk');await p.locator('[data-fate="1"]').tap();
   assert.equal(await ev('state.xp'),0);assert.equal(await ev('caseRecord(state,'+i+').choice'),0);
   await p.locator('[data-seal15]').tap();
   assert.deepEqual(await ev('[state.xp,caseRecord(state,'+i+').choice,checkSave(state),activeQuest(state).key,resolveCase(state,'+i+',1)]'),[75+25*i,1,true,'main',false]);

@@ -1,0 +1,35 @@
+.doors270,.route270{display:flex;align-items:center;gap:6px;margin:7px 0}
+.doors270 button,.route270{flex:1;min-height:48px;background:#164744;color:#ffedbd;border:1px solid #c29a54;border-radius:9px;line-height:1.2}
+.doors270 button{font-size:14px;padding:6px}
+.doors270 svg,.route270 svg{width:26px;height:26px;vertical-align:middle}
+.route270{width:100%;padding:9px;text-align:left;font-size:16px}
+.route270 span{flex:1;min-width:0}
+.route270 b{font-size:13px;white-space:nowrap}
+.route270 small,.brief270 small{display:block;color:#d3efdf;font-size:13px;margin:3px 0;line-height:1.24}
+.local270{padding:4px 8px}
+.local270 summary{line-height:44px;color:#ffdf9e}
+.mission270,.brief270{display:grid;text-align:center;gap:6px;justify-items:center}
+.brief270{color:#ffe2a6;align-self:center;line-height:1.22;font-size:15px}
+.brief270 strong{font-size:19px}
+.brief270 span{color:#fff4e4}
+.mission270>.cta{width:100%;margin:2px 0}
+.land270{position:relative;width:min(100%,390px);aspect-ratio:300/264;border-radius:16px;overflow:hidden;border:1px solid #b18a57;isolation:isolate}
+.land270>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.land270>div{position:absolute;transform:translate(-50%,-50%);width:29%}
+.land270 button{display:grid;justify-items:center;align-content:center;width:100%;height:auto;min-height:49px;font-size:13px;line-height:1.1;color:#fff1c7;background:#392532;border:2px solid #ffd780;border-radius:13px;padding:2px;box-shadow:0 2px 4px #150f1466;overflow-wrap:anywhere}
+.land270 button svg{height:26px;width:26px}
+.land270 button:disabled{background:#1d292bc2;border-color:transparent;opacity:1;color:#e0dfcd;box-shadow:none;filter:none}
+.land270 .here270.here270{background:#125b57;border-color:#b4ffe9;color:white}
+.here270:before{content:'You';position:absolute;top:-12px;background:#a6f8de;color:#133e39;border-radius:6px;padding:1px 5px;font-size:12px}
+.won270{text-align:center}
+.won270 .prices,.local270 .prices{justify-content:center;flex-wrap:wrap}
+@media(max-height:500px) and (min-width:560px){
+ .card:has(.mission270){width:min(95vw,680px)}
+ .mission270{grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto;align-items:center}
+ .land270{grid-column:2;grid-row:1/3;width:min(100%,80vh)}
+}
+.sagaSheet .sagaBar button{min-width:0;flex-direction:column;padding:3px 1px;gap:2px;font-size:13px;overflow-wrap:anywhere}
+.sagaSheet .pin41{min-width:44px;font-size:13px;line-height:1.1;padding:2px;overflow-wrap:anywhere}
+.land270>.cart270{left:50%;top:26%;width:90%;display:grid;justify-items:center;background:#202230da;padding:6px;color:#ffda95;font-size:15px;border-radius:20px}
+.cart270 i{display:block;width:35px;height:35px}
+.land270 .cart270 svg{width:100%;height:100%}

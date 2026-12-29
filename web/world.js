@@ -712,6 +712,7 @@ function updateActorWorld1810(force){
  if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);
 }
 function rebuild(){
+ if(typeof resetCompanions270==='function')resetCompanions270();
  if(typeof clearTown240==='function')clearTown240();
  if(typeof clearCrew229==='function')clearCrew229();
  if(typeof finishCross42==='function')finishCross42();
@@ -786,6 +787,7 @@ function rebuild(){
  if(typeof mountInn14==='function')mountInn14(state);
  if(typeof mountMarch13==='function')mountMarch13(state);
  if(typeof mountWorks13==='function')mountWorks13(state);
+ if(typeof mountCompanions270==='function')mountCompanions270(state);
  if(typeof mountLamps11==='function')mountLamps11(state);
  prepareSurface();renderer.shadowMap.needsUpdate=true;updateCam();
 }
@@ -990,5 +992,6 @@ function animateWorld(t){
    }
   }
  }
+ if(typeof animateCompanions270==='function')animateCompanions270(t);
  animateConstruction(t);drawWorld();
 }

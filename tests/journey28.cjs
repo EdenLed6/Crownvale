@@ -50,7 +50,7 @@ assert(/^[a-z0-9-]+$/i.test(tag)&&Number(length)>0);
   throw Error('Puzzle exceeded hint budget');
  }
  async function expedition(){
-  await tap('travel');await tap('sagas');
+  await tap('travel');await tap('quests175');await tap('sagas');
   const r=[11,0,7,4,8,3,6,2,10,5,1,9][wins%12],f=(wins+Math.floor(wins/12))%4;
   if(watch){
    if(r!==11){await tap('sagaAtlas');await tap('sagaBook:'+r)}

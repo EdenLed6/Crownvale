@@ -163,6 +163,7 @@ function runTick41(a,dt){
 }
 
 function missionTitle41(j){
+ if(j.step270)return stepTitle270(j);
  if(j.saga)return j.saga.goal;
  if(j.expanse!=null)return regions23[j.expanse].title;
  if(j.wild)return j.hunt?huntName(j):wildRegions[j.wild].name;
@@ -207,7 +208,7 @@ function expeditionHUD41(j){
   status.won=true;
   const slain=j.nodes.find(n=>n.done&&enemy(n)&&n.duel?.first);
   const prize=slain?bossReceipt41(j,slain):'';
-  jobVictory41(j.trial?'Trial complete':j.trail161?.some(t=>t.match&&trailOutcome161(state,j,t).finished)?'Quest complete':'Expedition complete',missionTitle41(j)+' ✓'+prize);
+  jobVictory41(j.stepWon270?'Level complete':j.trial?'Trial complete':j.trail161?.some(t=>t.match&&trailOutcome161(state,j,t).finished)?'Quest complete':'Expedition complete',missionTitle41(j)+' ✓'+prize);
   document.getElementById('banner41').dataset.mission='true';
  }
  const exit=hud.querySelector('.exitRun');

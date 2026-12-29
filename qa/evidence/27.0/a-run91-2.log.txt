@@ -1,0 +1,958 @@
+
+BEGIN flows 2026-12-29T10:42:22.464Z
+PASS independent journal, fog, camp, exit warning, pause and restore, training, upgrades, license text and 1.0 field migration
+
+PASS flows 2026-12-29T10:42:35.551Z
+
+BEGIN realm-ui 2026-12-29T10:42:35.552Z
+PASS real touch vault to research, resume, workers, navigation, import rejection, restore, road camp and 4 screen profiles
+
+PASS realm-ui 2026-12-29T10:42:44.648Z
+
+BEGIN sound21 2026-12-29T10:42:44.649Z
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.037965212306472707, 0 ],
+  [ 1, true, 0.02652292610832682, 0 ],
+  [ 2, true, 0.028897048035578392, 0 ],
+  [ 3, true, 0.038906550284182904, 0 ]
+]
+PASS embedded {
+  metal: 12,
+  valley: 36,
+  ferry: 48,
+  festival: 50,
+  triumph: 8,
+  coronation: 14,
+  lament: 9,
+  seasonair: 36,
+  glade: 38,
+  crypt: 34,
+  peril: 21,
+  tide: 32,
+  skirmish: 32,
+  warden: 36,
+  harbor: 48,
+  timber: 37
+} signal, 3 bus mute, effects, save, scene and lifecycle
+Season loops [season, loop, RMS, seam] [
+  [ 0, true, 0.037965212306472707, 0 ],
+  [ 1, true, 0.02652292610832682, 0 ],
+  [ 2, true, 0.028897048035578392, 0 ],
+  [ 3, true, 0.038906550284182904, 0 ]
+]
+PASS offline cache {
+  triumph: 8,
+  metal: 12,
+  lament: 9,
+  coronation: 14,
+  peril: 21,
+  valley: 36,
+  skirmish: 32,
+  tide: 32,
+  harbor: 48,
+  crypt: 34,
+  warden: 36,
+  ferry: 48,
+  seasonair: 36,
+  glade: 38,
+  festival: 50,
+  timber: 37
+} signal, 3 bus mute, effects, save, scene and lifecycle
+
+PASS sound21 2026-12-29T10:42:57.854Z
+
+BEGIN hall21 2026-12-29T10:42:57.856Z
+PASS persistent purchases, receipt, back, scroll, collection, worker, save, locks and 36 building layouts
+
+PASS hall21 2026-12-29T10:43:04.057Z
+
+BEGIN performance 2026-12-29T10:43:04.058Z
+GPU, multisampling [
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  true
+]
+town {"p50":27.5,"p95":29.5,"draw":28,"tris":5747,"w":457,"h":989,"resources":74,"growth":0}
+capital {"p50":66.4,"p95":81.3,"draw":30,"tris":14308,"w":457,"h":989,"resources":102,"growth":0}
+forest {"p50":27.2,"p95":47.1,"draw":25,"tris":12770,"w":390,"h":844,"resources":63,"growth":0}
+dungeon {"p50":27.8,"p95":30.6,"draw":21,"tris":3202,"w":390,"h":844,"resources":22,"growth":0}
+saver {"p50":49.3,"p95":62.6,"draw":27,"tris":5747,"w":287,"h":622,"resources":70,"growth":0}
+PASS depth and color parity, camera moves, construction, resize, wilderness eviction and picking {"town":{"base":57192,"tris":5747,"cached":true,"light":125,"delta":3.51},"hall":{"base":16315,"tris":3202,"cached":true,"light":44,"delta":8.38},"pan":true,"resumed":true,"evicted":true,"building":true,"roaming":true,"restored":true}
+PASS mobile rendering budget, nonblank geometry, bounded GPU ownership
+
+PASS performance 2026-12-29T10:43:15.896Z
+
+BEGIN editor22 2026-12-29T10:43:15.896Z
+PASS model pixels, benefits, snap, blocked routes, walls, erase, undo, bridge, cancel, back, reload, 4 layouts
+
+PASS editor22 2026-12-29T10:43:20.762Z
+
+BEGIN targets23 2026-12-29T10:43:20.764Z
+PASS 192 room and screen combinations, all item and door centers tappable
+
+PASS targets23 2026-12-29T10:43:23.599Z
+
+BEGIN bestiary23 2026-12-29T10:43:23.599Z
+Bestiary {
+  names: 140,
+  bodies: 23,
+  moves: 21,
+  skilled: 80,
+  hold: 15,
+  rolls: 397,
+  seconds: 920
+}
+PASS 100 base encounters, 40 bosses across two tiers, 5000 stats, dormant lords, sight, patrols, telegraphs, delayed shots, rewards and region saves
+PASS 140 WebGL rigs, live warden warning, suspension, restore and touch strike on actual terrain
+
+PASS bestiary23 2026-12-29T10:43:26.455Z
+
+BEGIN editor23 2026-12-29T10:43:26.455Z
+PASS one build drawer, color, move, rotate, purchases, undo/redo, cancellation, roof selection, wall flags, working gates both axes and river crossing {
+  alive: true,
+  ends: [ -10, -1 ],
+  flags: [ [ 7, 12, false ], [ 7, 12, true ] ],
+  span: 10
+}
+
+PASS editor23 2026-12-29T10:43:31.217Z
+
+BEGIN management24 2026-12-29T10:43:31.218Z
+PASS management navigation, specialties, quest prerequisites, workshop output, import guards and journey isolation
+
+PASS management24 2026-12-29T10:43:36.578Z
+
+BEGIN year 2026-12-29T10:43:36.579Z
+[arc,keep,tech,steel left,wins] [[1,3,35,130,58],[2,3,36,372,116],[3,3,36,546,174],[4,4,48,811,232],[5,5,60,1028,290],[6,6,72,1035,348],[7,7,84,1113,406],[8,8,96,1214,464],[9,9,108,1065,522],[10,10,120,894,580],[11,11,120,779,638],[12,12,120,468,696]]
+casual 200 profiles 696 wins 1078 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.2
+builder 200 profiles 720 wins 1102 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.9
+explorer 200 profiles 768 wins 1150 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.4
+fighter 200 profiles 744 wins 1126 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 13.6
+optimizer 200 profiles 672 wins 1054 stages 0 funding replays. Required minutes per stage for 320h with 20% in town: 14.6
+PASS 1000 economic profiles to chapter 96, all research, 12th keep. Uses saga payouts, civic bonuses and market buys and assumes expedition success. No human duration claims.
+
+PASS year 2026-12-29T10:43:41.859Z
+
+BEGIN reward25 2026-12-29T10:43:41.859Z
+Frontier payout messages []
+
+PASS reward25 2026-12-29T10:43:43.848Z
+
+BEGIN scene25 2026-12-29T10:43:43.849Z
+Scene ownership []
+
+PASS scene25 2026-12-29T10:43:47.167Z
+
+BEGIN maps25 2026-12-29T10:43:47.169Z
+[]
+
+PASS maps25 2026-12-29T10:43:54.712Z
+
+BEGIN pins25 2026-12-29T10:43:54.713Z
+1792 room views 6900 buttons checked []
+
+PASS pins25 2026-12-29T10:44:02.740Z
+
+BEGIN combat26 2026-12-29T10:44:02.742Z
+Combat checks 74 []
+
+PASS combat26 2026-12-29T10:44:05.200Z
+
+BEGIN cache26 2026-12-29T10:44:05.201Z
+PASS install, activation, old-cache cleanup, asset & navigation hits, network miss and POST bypass
+
+PASS cache26 2026-12-29T10:44:05.316Z
+
+BEGIN audio26 2026-12-29T10:44:05.317Z
+PASS worker denial, transient missing audio retry, decoded clip end, no duplicated theme
+
+PASS audio26 2026-12-29T10:44:08.390Z
+
+BEGIN render26 2026-12-29T10:44:08.390Z
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+
+PASS render26 2026-12-29T10:44:10.798Z
+
+BEGIN city27 2026-12-29T10:44:10.799Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 85 []
+
+PASS city27 2026-12-29T10:44:18.695Z
+
+BEGIN gestures27 2026-12-29T10:44:18.696Z
+Gesture faults []
+
+PASS gestures27 2026-12-29T10:44:22.523Z
+
+BEGIN hud28 2026-12-29T10:44:22.524Z
+PASS map message, objective, gate, next floor and victory HUD
+
+PASS hud28 2026-12-29T10:44:25.384Z
+
+BEGIN routes28 2026-12-29T10:44:25.385Z
+PASS 480 alternate field contracts, 20 maps, 5 danger levels, credit, validation, touch launch, reload and retreat
+
+PASS routes28 2026-12-29T10:44:32.627Z
+
+BEGIN hunt29 2026-12-29T10:44:32.628Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.3122000000000016,
+    mesh: 1.3122000000000016,
+    ring: 1.3122000000000016,
+    shadow: 1.3122000000000016,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.2806999999999977,
+    mesh: 1.2806999999999977,
+    ring: 1.2806999999999977,
+    shadow: 1.2806999999999977,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-29T10:44:46.094Z
+
+BEGIN guide31 2026-12-29T10:44:46.095Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-29T10:44:53.081Z
+
+BEGIN craft31 2026-12-29T10:44:53.082Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-29T10:44:58.900Z
+
+BEGIN tools32 2026-12-29T10:44:58.901Z
+PASS station and catalog pick, exact costs, persistence, tiers and invalid saves
+
+PASS tools32 2026-12-29T10:45:02.766Z
+
+BEGIN gather32 2026-12-29T10:45:02.767Z
+PASS auto gather { checks: 248, steps: 301, routes: 688, blocked: 0 }
+
+PASS gather32 2026-12-29T10:45:07.116Z
+
+BEGIN depth4 2026-12-29T10:45:07.117Z
+Path checks { count: 5544, steps: 160, shapes: 55, sites: 4093 }
+PASS physical doors, offset chambers, raised paths, hidden stair puzzle by touch, save and reward
+
+PASS depth4 2026-12-29T10:45:18.045Z
+
+BEGIN jobs41 2026-12-29T10:45:18.046Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     0,
++     'HuntDefeat 2 foesWorld › Briarwood · 0/218 XP · 1 seal☆ Track'
++   ],
++   [
++     0,
++     'Also track'
++   ],
++   [
++     0,
++     'ExploreChart 25%World › Wild lands › Gloamwood · 0% of 25%18 XP · 1 seal☆ Track'
++   ],
++   [
++     0,
++     'Also track'
++   ],
++   [
++     0,
++     'InvestigationRead paw printsWorld › Briarwood · 0/118 XP · 1 seal☆ Track'
++   ],
++   [
++     0,
++     'Also track'
++   ],
++   [
++     0,
++     'KingdomRepair the pierSend 12 wood · 12/1218 XP · 1 seal☆ Track'
++   ],
++   [
++     0,
++     'Also track'
++   ],
++   [
++     0,
++     'Send 12 wood · 54 → 42 held · +18 XP'
++   ],
++   [
++     1,
++     'HuntDefeat 3 foesWorld › Frontiers › Deepmark · 0/320 XP · 1 seal☆ Track'
++   ],
++   [
++     1,
++     'Also track'
++   ],
++   [
++     1,
++     'ExploreChart 25%World › Wild lands › Windward Reach · 0% of 25%20 XP · 1 seal☆ Track'
++   ],
++   [
++     1,
++     'Also track'
++   ],
++   [
++     1,
++     'InvestigationFind the keyWorld › Amber Pass · 0/120 XP · 1 seal☆ Track'
++   ],
++   [
++     1,
++     'Also track'
++   ],
++   [
++     1,
++     'KingdomMend the roadSend 15 stone · 15/1520 XP · 1 seal☆ Track'
++   ],
++   [
++     1,
++     'Also track'
++   ],
++   [
++     1,
++     'Send 15 stone · 36 → 21 held · +20 XP'
++   ],
++   [
++     2,
++     'HuntDefeat 4 foesWorld › Frontiers › Stillwater · 0/422 XP · 1 seal☆ Track'
++   ],
++   [
++     2,
++     'Also track'
++   ],
++   [
++     2,
++     'ExploreChart 25%World › Wild lands › Saffron Wastes · 0% of 25%22 XP · 1 seal☆ Track'
++   ],
++   [
++     2,
++     'Also track'
++   ],
++   [
++     2,
++     'InvestigationFind the keyWorld › Frostmere · 0/122 XP · 1 seal☆ Track'
++   ],
++   [
++     2,
++     'Also track'
++   ],
++   [
++     2,
++     'KingdomStock the fortSend 18 food · 18/1822 XP · 1 seal☆ Track'
++   ],
++   [
++     2,
++     'Also track'
++   ],
++   [
++     2,
++     'Send 18 food · 24 → 6 held · +22 XP'
++   ],
++   [
++     3,
++     'HuntDefeat 5 foesWorld › Frontiers › Witchlight · 0/524 XP · 1 seal☆ Track'
++   ],
++   [
++     3,
++     'Also track'
++   ],
++   [
++     3,
++     'ExploreChart 25%World › Wild lands › Frostmere · 0% of 25%24 XP · 1 seal☆ Track'
++   ],
++   [
++     3,
++     'Also track'
++   ],
++   [
++     3,
++     'InvestigationFind the keyWorld › The Cinder Gate · 0/124 XP · 1 seal☆ Track'
++   ],
++   [
++     3,
++     'Also track'
++   ],
++   [
++     3,
++     'KingdomPay the ferrymanSend 14 gold · 14/1424 XP · 1 seal☆ Track'
++   ],
++   [
++     3,
++     'Also track'
++   ],
++   [
++     3,
++     'Send 14 gold · 16 → 2 held · +24 XP'
++   ],
++   [
++     4,
++     'HuntDefeat 2 foesWorld › Frontiers › Prism Deep · 0/226 XP · 1 seal☆ Track'
++   ],
++   [
++     4,
++     'Also track'
++   ],
++   [
++     4,
++     'ExploreChart 25%World › Wild lands › Emberfall · 0% of 25%26 XP · 1 seal☆ Track'
++   ],
++   [
++     4,
++     'Also track'
++   ],
++   [
++     4,
++     'InvestigationRead paw printsWorld › Briarwood · 0/126 XP · 1 seal☆ Track'
++   ],
++   [
++     4,
++     'Also track'
++   ],
++   [
++     4,
++     'KingdomRepair the pierSend 24 wood · 24/2426 XP · 1 seal☆ Track'
++   ],
++   [
++     4,
++     'Also track'
++   ],
++   [
++     4,
++     'Send 24 wood · 54 → 30 held · +26 XP'
++   ],
++   [
++     5,
++     'HuntDefeat 3 foesWorld › Frontiers › Skyreach · 0/328 XP · 1 seal☆ Track'
++   ],
++   [
++     5,
++     'Also track'
++   ],
++   [
++     5,
++     'ExploreChart 25%World › Wild lands › The Sunken March · 0% of 25%28 XP · 1 seal☆ Track'
++   ],
++   [
++     5,
++     'Also track'
++   ],
++   [
++     5,
++     'InvestigationFind the keyWorld › Amber Pass · 0/128 XP · 1 seal☆ Track'
++   ],
++   [
++     5,
++     'Also track'
++   ],
++   [
++     5,
++     'KingdomMend the roadSend 27 stone · 27/2728 XP · 1 seal☆ Track'
++   ],
++   [
++     5,
++     'Also track'
++   ],
++   [
++     5,
++     'Send 27 stone · 36 → 9 held · +28 XP'
++   ],
++   [
++     6,
++     'HuntDefeat 4 foesWorld › Frontiers › High Rime · 0/430 XP · 1 seal☆ Track'
++   ],
++   [
++     6,
++     'Also track'
++   ],
++   [
++     6,
++     'ExploreChart 25%World › Wild lands › Whispering Peaks · 0% of 25%30 XP · 1 seal☆ Track'
++   ],
++   [
++     6,
++     'Also track'
++   ],
++   [
++     6,
++     'InvestigationFind the keyWorld › Frostmere · 0/130 XP · 1 seal☆ Track'
++   ],
++   [
++     6,
++     'Also track'
++   ],
++   [
++     6,
++     'KingdomStock the fortSend 30 food · 24/3030 XP · 1 seal☆ Track'
++   ],
++   [
++     6,
++     'Also track'
++   ],
++   [
++     7,
++     'HuntDefeat 5 foesWorld › Frontiers › Old Vey · 0/532 XP · 1 seal☆ Track'
++   ],
++   [
++     7,
++     'Also track'
++   ],
++   [
++     7,
++     'ExploreChart 25%World › Wild lands › The Hollow Kingdom · 0% of 25%32 XP · 1 seal☆ Track'
++   ],
++   [
++     7,
++     'Also track'
++   ],
++   [
++     7,
++     'InvestigationFind the keyWorld › The Cinder Gate · 0/132 XP · 1 seal☆ Track'
++   ],
++   [
++     7,
++     'Also track'
++   ],
++   [
++     7,
++     'KingdomPay the ferrymanSend 26 gold · 16/2632 XP · 1 seal☆ Track'
++   ],
++   [
++     7,
++     'Also track'
++   ],
++   [
++     8,
++     'HuntDefeat 2 foesWorld › Frontiers › Briar Rose · 0/234 XP · 1 seal☆ Track'
++   ],
++   [
++     8,
++     'Also track'
++   ],
++   [
++     8,
++     'ExploreChart 25%World › Wild lands › Thornwild · 0% of 25%34 XP · 1 seal☆ Track'
++   ],
++   [
++     8,
++     'Also track'
++   ],
++   [
++     8,
++     'InvestigationRead paw printsWorld › Briarwood · 0/134 XP · 1 seal☆ Track'
++   ],
++   [
++     8,
++     'Also track'
++   ],
++   [
++     8,
++     'KingdomRepair the pierSend 36 wood · 36/3634 XP · 1 seal☆ Track'
++   ],
++   [
++     8,
++     'Also track'
++   ],
++   [
++     8,
++     'Send 36 wood · 54 → 18 held · +34 XP'
++   ],
++   [
++     9,
++     'HuntDefeat 3 foesWorld › Frontiers › Kilnheart · 0/336 XP · 1 seal☆ Track'
++   ],
++   [
++     9,
++     'Also track'
++   ],
++   [
++     9,
++     'ExploreChart 25%World › Wild lands › The Shattered Isles · 0% of 25%36 XP · 1 seal☆ Track'
++   ],
++   [
++     9,
++     'Also track'
++   ],
++   [
++     9,
++     'InvestigationFind the keyWorld › Amber Pass · 0/136 XP · 1 seal☆ Track'
++   ],
++   [
++     9,
++     'Also track'
++   ],
++   [
++     9,
++     'KingdomMend the roadSend 39 stone · 36/3936 XP · 1 seal☆ Track'
++   ],
++   [
++     9,
++     'Also track'
++   ],
++   [
++     10,
++     'HuntDefeat 4 foesWorld › Frontiers › Rook Camp · 0/438 XP · 1 seal☆ Track'
++   ],
++   [
++     10,
++     'Also track'
++   ],
++   [
++     10,
++     'ExploreChart 25%World › Wild lands › Ashen Dominion · 0% of 25%38 XP · 1 seal☆ Track'
++   ],
++   [
++     10,
++     'Also track'
++   ],
++   [
++     10,
++     'InvestigationFind the keyWorld › Frostmere · 0/138 XP · 1 seal☆ Track'
++   ],
++   [
++     10,
++     'Also track'
++   ],
++   [
++     10,
++     'KingdomStock the fortSend 42 food · 24/4238 XP · 1 seal☆ Track'
++   ],
++   [
++     10,
++     'Also track'
++   ],
++   [
++     11,
++     'HuntDefeat 5 foesWorld › Frontiers › Broken Host · 0/540 XP · 1 seal☆ Track'
++   ],
++   [
++     11,
++     'Also track'
++   ],
++   [
++     11,
++     'ExploreChart 25%World › Wild lands › The Veiled Crown · 0% of 25%40 XP · 1 seal☆ Track'
++   ],
++   [
++     11,
++     'Also track'
++   ],
++   [
++     11,
++     'InvestigationFind the keyWorld › The Cinder Gate · 0/140 XP · 1 seal☆ Track'
++   ],
++   [
++     11,
++     'Also track'
++   ],
++   [
++     11,
++     'KingdomPay the ferrymanSend 38 gold · 16/3840 XP · 1 seal☆ Track'
++   ],
++   [
++     11,
++     'Also track'
++   ]
++ ]
+- []
+
+    at .\tests\jobs41.cjs:192:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL jobs41 2026-12-29T10:45:22.984Z
+
+BEGIN combat42 2026-12-29T10:45:22.985Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2026-12-29T10:45:28.998Z
+
+BEGIN duels43 2026-12-29T10:45:28.999Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2026-12-29T10:45:35.040Z
+
+BEGIN access43 2026-12-29T10:45:35.041Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2026-12-29T10:45:38.313Z
+
+BEGIN under43 2026-12-29T10:45:38.313Z
+PASS continuous routes, touch launch and reload, all nodes reached, varied layouts, single payout [
+  [ 7, 80, 1760 ],
+  [ 8, 80, 1760 ],
+  [ 9, 80, 1920 ],
+  [ 11, 80, 1760 ],
+  [ 12, 80, 1840 ]
+]
+
+PASS under43 2026-12-29T10:45:44.547Z
+
+BEGIN battle5 2026-12-29T10:45:44.548Z
+PASS 31 combat and state assertions
+PASS tactical pause, touch orders, mounted movement, save resume, 10 layouts
+
+PASS battle5 2026-12-29T10:45:50.002Z
+
+BEGIN bonds8 2026-12-29T10:45:50.004Z
+PASS 36 settlements and divergent rehearsals, paths 14,13,3,3,4,6,13,18,3,3,8,5,3,4,6,10,13,26,4,3,12,8,22,13,9,10,13,34,5,4,12,11,30,13,4,5
+PASS six puzzle interfaces, five mobile layouts, 44px controls, saved moves and practice
+
+PASS bonds8 2026-12-29T10:45:58.299Z
+
+BEGIN field9 2026-12-29T10:45:58.300Z
+PASS field contracts, escape, touch, handedness, trials { posts: 600, pacts: 320 }
+
+PASS field9 2026-12-29T10:46:04.747Z
+
+BEGIN world91 2026-12-29T10:46:04.748Z
+Frontier evidence { credit: 20, dupe: 0, invalid: 0, weak: 0 }
+Map previews 216
+PASS unpinned clues, map guidance, four layouts, underground, ride, ready case
+
+PASS world91 2026-12-29T10:46:12.043Z
+
+BEGIN engage91 2026-12-29T10:46:12.044Z
+[{"w":4,"mode":"engage","engaged":true,"hit":true,"stopped":true},{"w":0,"mode":"engage","engaged":true,"hit":true,"stopped":true},{"w":1,"mode":"engage","engaged":true,"hit":true,"stopped":true},{"w":2,"mode":"engage","engaged":true,"hit":true,"stopped":true},{"w":3,"mode":"engage","engaged":true,"hit":true,"stopped":true},{"w":5,"mode":"engage","engaged":true,"hit":true,"stopped":true}]
+PASS all six melee and ranged kit boundaries, hold and single release
+
+PASS engage91 2026-12-29T10:46:13.951Z
+
+BEGIN atlas7 2026-12-29T10:46:13.951Z
+PASS 45 Android map positions with zero WebGL submits, three sizes, pin alignment and exits
+
+PASS atlas7 2026-12-29T10:46:17.519Z
+
+BEGIN dominions7 2026-12-29T10:46:17.520Z
+{
+  paths: 25568,
+  policies: [
+    { strategy: 0, states: 88, wars: 5, diplomacy: 57, trades: 5 },
+    { strategy: 1, states: 243, wars: 6, diplomacy: 188, trades: 2 },
+    { strategy: 2, states: 43, wars: 6, diplomacy: 118, trades: 5 }
+  ]
+}
+PASS sea controls, reload, 12 phone layouts, 3600 turns, late strategies and endings
+
+PASS dominions7 2026-12-29T10:46:21.670Z
+
+BEGIN atlas6 2026-12-29T10:46:21.671Z
+PASS bounded Android map reuse, city invalidation and touch sequence [["royal",44],["wild",37],["lands",92],["royal",13],["wild",25],["lands",27],["royal",11],["wild",16],["lands",29]]
+
+PASS atlas6 2026-12-29T10:46:25.275Z
+
+BEGIN expeditions6 2026-12-29T10:46:25.276Z
+PASS cave routes, persistence, storm counterplay, once-only awards { runs: 360, cells: 25313, moves: 8941, modes: 4, storms: 3 }
+PASS three phone layouts, door, cargo, mid-cave reload, rope and return
+
+PASS expeditions6 2026-12-29T10:46:33.450Z
+
+BEGIN story10-ui 2026-12-29T10:46:33.451Z
+PASS town edit visibility, field actions and reload across 2 verdicts, 2 touch layouts
+
+PASS story10-ui 2026-12-29T10:46:39.236Z
+
+BEGIN battle10-wall 2026-12-29T10:46:39.237Z
+{
+  through: 0,
+  incoming: 0,
+  runs: [
+    { mode: 'held', leaked: false, around: true, hit: true, steps: 4 },
+    { mode: 'auto', leaked: false, around: true, hit: true, steps: 5 }
+  ]
+}
+
+PASS battle10-wall 2026-12-29T10:46:40.982Z
+
+BEGIN work11-ui 2026-12-29T10:46:40.983Z
+PASS 4 sizes, exact favorite tier, project materials, research, physical shortcuts, reload and Orrek
+
+PASS work11-ui 2026-12-29T10:46:48.739Z
+
+BEGIN focus11 2026-12-29T10:46:48.740Z
+PASS selected tale stays primary through road, arrival, reload, clues and settled return
+
+PASS focus11 2026-12-29T10:46:52.800Z
+
+BEGIN regalia13 2026-12-29T10:46:52.802Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2026-12-29T10:46:56.911Z
+
+BEGIN watch13 2026-12-29T10:46:56.912Z
+Watches [unique region/duty/rule, regions, goals, rules, pairs, adjacent same land, longest duty run] {
+  rows: [
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      349, 20, 6, 5,
+       30,  0, 2
+    ]
+  ],
+  checks: 365
+}
+PASS 365 simulated returns, save gates, field rules, touch selection
+
+PASS watch13 2026-12-29T10:47:04.017Z
+
+BEGIN foes14 2026-12-29T10:47:04.018Z
+Regional foes {
+  models: 1000,
+  casts: 4500,
+  openings: 3600,
+  rays: 13500,
+  restores: 20,
+  revisits: 340
+}
+
+PASS foes14 2026-12-29T10:47:08.645Z
+
+BEGIN world15-stories 2026-12-29T10:47:08.646Z
+PASS illustrated keepsakes, alternative hunt, reward groups, three story identities, Journal shortcuts
+
+PASS world15-stories 2026-12-29T10:47:12.669Z
+
+BEGIN hero15-ui 2026-12-29T10:47:12.670Z
+PASS hero15 touch: 10 runes, 10 masterwork choices, protected gear, starter, kits, craft filters, batch, preview, replacement, art swap, retrain and compact research
+
+PASS hero15-ui 2026-12-29T10:47:23.683Z
+
+BEGIN workforce161 2026-12-29T10:47:23.684Z
+PASS worker caps, hiring, Classic, beds, reserves, migration, active work and offline settlement
+
+PASS workforce161 2026-12-29T10:47:27.893Z
+
+BEGIN sound189 2026-12-29T10:47:27.894Z
+{"seq":["ferry","festival","ferry","glade","ferry","ferry","ferry"],"muted":true,"loops":1,"peak":0.09489999711513519,"rms":0.005675549906370473,"seconds":37}
+PASS instrumental rotation, return, victory, city work layer, independent sliders
+
+PASS sound189 2026-12-29T10:47:30.975Z
+
+BEGIN probe1810 2026-12-29T10:47:30.976Z
+PASS local timing controls, real town frames, P95, auto split, pauses, menu exclusion, no persistence
+
+PASS probe1810 2026-12-29T10:47:34.340Z
+
+BEGIN mix209 2026-12-29T10:47:34.341Z
+PASS skirmish and warden music duck under warnings and recover without changing master settings
+
+PASS mix209 2026-12-29T10:47:37.395Z
+
+BEGIN town239 2026-12-29T10:47:37.395Z
+PASS town239 goal, project, production, accessible source previews and research at four sizes
+
+PASS town239 2026-12-29T10:47:44.867Z
+
+BEGIN field250 2026-12-29T10:47:44.869Z
+PASS secondary quest route, split credit, location activity and wild challenge
+
+PASS field250 2026-12-29T10:47:50.405Z
+
+BEGIN guard239 2026-12-29T10:47:50.406Z
+PASS distinct archers, two taps, reload, council troops, regroup, recorded breach playback
+
+PASS guard239 2026-12-29T10:47:56.979Z
+
+BEGIN legend219 2026-12-29T10:47:56.980Z
+{
+  arcs: 32,
+  duels: 6,
+  abilities: [
+    30,  1, 5, 106,
+     2, 47, 3, 153
+  ],
+  which: 1,
+  touchWidths: 4,
+  errors: []
+}
+
+PASS legend219 2026-12-29T10:48:01.399Z
+
+BEGIN arms209 2026-12-29T10:48:01.400Z
+PASS mobile charm selection, reloaded spell interrupt, animated familiar and enemy maneuvers {
+  pairs: 675,
+  orders: 480,
+  paid: 240,
+  dodged: 240,
+  autoLoss: 103642,
+  manualLoss: 0,
+  saved: 60,
+  linked: 36
+}
+
+PASS arms209 2026-12-29T10:48:06.076Z
+
+BEGIN chronicle190 2026-12-29T10:48:06.077Z
+PASS combined markers { tested: 400, overlap: 0, dig: 0 }
+PASS {
+  maps: 80,
+  wins: 80,
+  counters: 20,
+  endings: 4,
+  regions: 20,
+  titles: 20,
+  jobs: 8
+} four layouts, cipher controls, reload, influence across 80 regional starts
+
+PASS chronicle190 2026-12-29T10:48:18.395Z
+
+BEGIN roads179 2026-12-29T10:48:18.396Z
+100 region/risk combinations, 8 touch expeditions, save/reload, legacy travel, failure and payout checks
+
+PASS roads179 2026-12-29T10:48:27.276Z
+
+BEGIN living174 2026-12-29T10:48:27.277Z
+PASS five districts, ten paths, first-use controls, commitments, eligibility, death, reload, regional effects and three layouts
+
+PASS living174 2026-12-29T10:48:32.749Z
+
+BEGIN quest260 2026-12-29T10:48:32.750Z
+PASS primary objective, case, hunt, pins, save, deduction, campaign claim and phone layouts
+
+PASS quest260 2026-12-29T10:48:37.256Z
+
+BEGIN map270 2026-12-29T10:48:37.257Z
+Map 27.0: touch journey, level victory, 12 goals, 4 trials, 4 oaths, save compatibility and duplicate rewards passed
+
+PASS map270 2026-12-29T10:48:46.242Z

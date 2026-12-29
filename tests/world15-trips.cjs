@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const ev=s=>p.evaluate(s),tap=op=>p.locator('[data-do="'+op+'"]:visible').last().tap(),body=()=>p.locator('#modal').innerText();
   const shot=async k=>{if(process.env.WORLD15_DIR)await p.screenshot({path:path.join(process.env.WORLD15_DIR,'world15-'+k+'.png')})};
   await tap('travel');await tap('outdoors');
-  assert.equal(await p.locator('.atlasTools [data-do=sagaCrew]').count(),1);
+  await tap('quests175');await tap('sagas');assert.equal(await p.locator('.sagaSheet [data-do=sagaCrew]').count(),1);await tap('close');
   await tap('wildBrief:frost');assert.match(await body(),/Finish royal chapter 2/i);assert.equal(await ev('state.journey'),null);
   await tap('dismissWorld');await tap('expeditions');await shot('map');await tap('country:0');await shot('land');
   assert.match(await body(),/boss attack/i);

@@ -42,7 +42,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   });
   assert.deepEqual(result,[20,5]);
   await ev('state=fresh();state.chapter=2;refresh()');
-  await tap('travel');await tap('sagas');await tap('sagaList:0:contract');await tap('sagaShow:0:contract:0');
+  await tap('travel');await tap('quests175');await tap('sagas');await tap('sagaList:0:contract');await tap('sagaShow:0:contract:0');
   await tap('sagaPreview:0:contract:0:outdoor');assert(await ev('!state.journey'));
   await tap('sagaField:0:contract:0');assert(await ev('state.journey.road&&state.journey.commission.index===0'));
   await p.reload();assert(await ev('!!state.journey?.commission'));

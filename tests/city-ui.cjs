@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert(await ev('hud.innerText.includes("Highkeep 2")&&modal.hidden'));
   await tap('cancel');await tap('doneBuild');
   await tap('realm');await tap('inspect:0');assert.equal(await p.locator('#modal [data-do="steel"]').count(),0);await tap('close');
-  await tap('travel');await tap('steel');assert(await ev('modal.innerText.includes("steel")'));
+  await tap('travel');await tap('brief:0');assert.match(await p.locator('.worldSheet .pay11').innerText(),/starsteel/i);await tap('levels270');assert.match(await p.locator('#steps270').innerText(),/ore/i);
   await tap('close');await tap('travel');await tap('brief:0');
   assert(await ev('modal.innerText.includes("steel")'));
   await tap('close');

@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6000);
   const ev=s=>p.evaluate(s),tap=a=>p.locator('[data-do="'+a+'"]:visible').last().tap();
   await p.goto(require('url').pathToFileURL(require('path').resolve(process.argv.includes('--before')?'backup-v2.3/web/index.html':'web/index.html')).href);
-  await tap('travel');await tap('brief:0');await tap('dismissWorld');await tap('sagas');await ev('gameBack()');
+  await tap('travel');await tap('brief:0');await tap('dismissWorld');await tap('quests175');await tap('sagas');await ev('gameBack()');
   if(!await ev('!!modal.querySelector(".cvChart")'))errors.push('Hardware Back resurrects dismissed destination');
   await ev("closePanel();state.chapter=10;action('wild:ash');action('walkRoad');tickRoad(10)");
   const journey=await p.evaluate(()=>{

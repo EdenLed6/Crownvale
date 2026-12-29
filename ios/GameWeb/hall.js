@@ -71,7 +71,7 @@ function management(i,paid=false){
  const now=buildingStats(t,best,b),after=max?now:buildingStats(t,Math.max(best,l+1),b);
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
- const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
+ const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Local challenges':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Regional quests':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
  const [benefit,nameLine,amount]=now[0],parts=nameLine.split(' / ');
  const trigger=yields[t]?'Every '+rate239(state,b):parts.length===1?'Permanent':expansions[t]?'Each saga win':t==='guild'?'Each dungeon win':'Each harvest';
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+(lock.startsWith('Highkeep')?'Requires ':'')+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
@@ -150,7 +150,7 @@ function compactGuide(){
  return [['map','City view','Drag to pan. Pinch to zoom. Twist two fingers to rotate.'],['build','Build','Choose a plan. Tap clear land, then Place.'],['crown','Upgrade','Tap a roof. Green arrows mean ready.'],
   ['anvil','Craft','Search by item or building. Locks show what you need.'],
   ['codex','Research','Build an Academy. Follow a path to unlock recipes.'],
-  ['quest','Journal','Follow the star. For investigations, open World › Tales.'],
+  ['quest','Journal','Follow the star. For investigations, open World › Quests › Side quests.'],
   ['bag','Hero','Drag gear onto your hero. Tap to compare.'],
   ['shield','Defend','Kingdom › Border towns. Match defenders to attackers before resolving the wave.'],['map','Explore','Drag to walk. Search beyond the mist.'],['axe','Auto Run','Fights guards, takes basic chest loot and explores rooms. Bosses are yours.'],['chest','Gather','Supplies only. Open locks yourself for extra gold.'],['sword','Strike','Hold to attack. Dodge when red flashes.'],['chest','Claim','Claim chapters in Journal. Side rewards arrive automatically.']].map(([pic,name,msg])=>'<div class="benefit">'+icon(pic)+'<div><b>'+name+'</b><small>'+msg+'</small></div></div>').join('');
 }

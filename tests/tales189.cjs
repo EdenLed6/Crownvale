@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const ev=x=>p.evaluate(x),tap=k=>p.locator('[data-do="'+k+'"]:visible').last().tap();
   await p.goto(require('node:url').pathToFileURL(path.resolve('web/index.html')).href);
   await ev('document.fonts.ready');
-  await ev('state.sound=false;worldAtlas()');await tap('tales');
+  await ev('state.sound=false;worldAtlas()');await tap('quests175');await tap('tales');
   assert.equal(await p.locator('[data-do="tales189:board"]').count(),1,'Missing illustrated series');
   await tap('tales189:board');
   await tap('tales189:read-0');

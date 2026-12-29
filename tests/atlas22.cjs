@@ -13,7 +13,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   for(const [chapter,required] of [[0,1],[1,1],[2,2],[4,2],[5,3],[7,3],[8,4],[10,4]]){
    await ev("state.chapter="+chapter+";action('travel')");
    assert.equal(await p.locator('.cvChart [data-do^="brief:"]:enabled:not([data-gate15])').count(),required);
-   assert.equal(await p.locator('.cvChart [data-do="trials"]').count(),Number(chapter===10));
+   await tap('brief:0');await tap('levels270');
+   assert.equal(await button('previewTrial15:0').isEnabled(),chapter===10);
+   await tap('dismissWorld');
    const locked=p.locator('.cvChart [data-do^="brief:"][data-gate15]');
    assert.equal(await locked.count(),4-required);
    for(const pin of await locked.all()){
@@ -63,9 +65,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await tap('wildBrief:wood');assert.equal(await p.locator('#roamHunt').count(),1);
   await ev("state.targetPlan='b:0';action('travel')");
   assert.equal(await p.locator('#modal .pinned').count(),0,'Tracking belongs to town management');
-  for(const op of ['tales','sagas','oaths','trials','steel','cityMap','outdoors'])assert.equal(await button(op).count(),1,op+' missing');
+  for(const op of ['quests175','cityMap','outdoors'])assert.equal(await button(op).count(),1,op+' missing');
+  await tap('quests175');for(const op of ['tales','sagas'])assert.equal(await button(op).count(),1);
+  await tap('dismissWorld');
   assert.equal(await p.locator('.cvChart .known').count(),4);
   await tap('brief:0');assert.equal(await button('zone:0').count(),1);
+  await tap('levels270');for(const op of ['oathBrief:0','previewTrial15:0'])assert(await button(op).isEnabled());
+  assert.match(await p.locator('.worldSheet .pay11').textContent(),/Starsteel/i);
   const routes=await ev("Object.keys(trailTable).filter(k=>/^(wild|zone):/.test(k))");
   assert.equal(routes.length,16);
   for(const key of routes){

@@ -1,0 +1,27 @@
+#modal .routes270,#modal .bars270{display:flex;gap:6px;flex:none}
+#modal .routes270 button,#modal .levels270 button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;color:#f9e4ba;min-height:46px;padding:6px 5px;font:800 14px/1.2 Nunito;white-space:normal}
+#modal .routes270 button{flex:1;min-width:0;background:#281e26;border:1px solid #96704c;border-radius:8px}
+#modal .levels270{margin:6px 0;background:#261e23;border:1px solid #98724d;border-radius:9px;overflow:hidden}
+#modal .levels270 button{padding:7px 10px;gap:9px;text-align:left;justify-content:flex-start;width:100%;touch-action:pan-y}
+#modal .levels270 button span{flex:1}
+#modal .levels270 button i{font:800 20px Nunito}
+#modal .levels270 button[aria-expanded=true]>i:last-child{transform:rotate(180deg)}
+#modal .levels270 button small{display:block;margin:3px 0 0;color:#f8daa3;font:700 13px/1.22 Nunito;text-align:left}
+#modal .levels270 button.launch270{border-top:1px solid #715744}
+#modal .levels270 button:disabled{color:#cfb89c;opacity:1}
+#modal .levels270 button:disabled small{color:#dbc7af}
+#modal .levels270 button[data-do^="step270"]{background:#13514b;color:#fff2bd}
+#modal .levels270 button:active,#modal .routes270 button:active{background:#745032}
+#modal .levels270 .metal270{border-top:1px solid #715744;color:#f8daa3;padding:7px;font:700 13px/1.3 Nunito}
+#modal .bars270{margin:0 8px 7px}
+#modal .bars270 b{flex:1;border-bottom:3px solid #8a7056;color:#e6c999;font:800 14px Nunito;text-align:center}
+#modal .bars270 b.earned{border-color:#5fe1bb;color:#93f4c9}
+#modal .levels270 .ico,#modal .routes270 .ico{width:21px;height:21px;flex:none}
+@media(max-height:365px){#modal .cvChart .book175{overflow:auto}#modal .book175 .questRows175{flex:none}}
+#modal .cvChart .worldSheet.isLevels270{display:flex;flex-direction:column}
+#modal .cvChart .worldSheet.isLevels270>:is(.split,small),#modal .cvChart .worldSheet.isLevels270>.atlasScroll91>:not(.levels270){display:none}
+#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{font-size:0}
+#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child:after{content:"Back";font:800 13px Nunito}
+#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{transform:none}
+#modal .cvChart .cvPin.site175[data-stop270] .mark175{right:-11px;top:-9px}
+#modal .cvChart .cvPin.site175[data-stop270] .etch179{left:0;bottom:68%;width:28px;height:28px;z-index:2}

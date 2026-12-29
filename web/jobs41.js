@@ -175,7 +175,7 @@ function jobButton41(s,g){
  const what=g.order?'data-order41':'data-track';
  const main='<button type="button" class="trackChoice" '+what+'="'+g.key+'" aria-pressed="'+first+'" '+(locked?'disabled':'')+'>'+
   (g.key==='case0'?badge15('quilt'):icon(g.pic))+'<span>'+(typeof category161==='function'&&g.key!=='main'?'<small class="category161">'+category161(g)+'</small>':'')+'<strong>'+g.title+'</strong><span>'+caption+' · '+count15+'</span>'+(shift15?'<small class="replace161">'+escapeVale(shift15)+'</small>':'')+(pay11?'<small class="questPay11">'+pay11+'</small>':'')+'</span><b>'+(locked?'':first?'★ Tracked':pinned?'★ Focus':'☆ Track')+'</b></button>';
- const pin=first||locked||overlap?'':'<button type="button" class="pin41" data-pin41="'+g.key+'" aria-label="'+(pinned?'Unpin ':full?'Unpin another quest first · ':'Also track ')+g.title+'" aria-pressed="'+!!pinned+'" '+(full&&!pinned?'disabled':'')+'>'+(pinned?'✓':full?'Full':'Also track')+'</button>';
+ const pin=first||locked||overlap?'':'<button type="button" class="pin41" data-pin41="'+g.key+'" aria-label="'+(pinned?'Unpin ':full?'Unpin another quest first · ':'Also track ')+g.title+'" aria-pressed="'+!!pinned+'" '+(full&&!pinned?'disabled':'')+'>'+(pinned?'✓':full?'Full':'+ Pin')+'</button>';
  const stock15=g.price?Object.keys(g.price)[0]:'';
  const send=g.price&&g.met?'<button type="button" class="send41" data-deliver41="'+g.key+'">'+g.where+' · '+s[stock15]+' → '+(s[stock15]-g.price[stock15])+' held · +'+g.xp+' XP</button>':'';
  return '<div class="jobRow41" data-entry161="'+g.key+'">'+main+pin+send+'</div>';
@@ -204,7 +204,7 @@ function jobsBoard41(s,r){
  return '<details class="board41" '+(active.some(g=>g.r===r)||n<b.story&&b.story<8?'open':'')+'><summary>Field orders · '+unlocked+'</summary>'+
   '<div class="rule41">'+sagaBooks[r].name+' · '+n+(n===1?' seal':' seals')+(r===0?' · Cases count too':'')+'</div>'+
   (last?'<div class="receipt41">✓ Last seal · '+last.title+' · +'+last.xp+' XP</div>':'')+
-  '<div class="rule41">★ Primary · Also track ('+active.length+'/4).</div>'+offers+'</details>';
+  '<div class="rule41">★ Main · Pinned ('+active.length+'/4).</div>'+offers+'</details>';
 }
 function bindJobs41(card,r){
  if(!card)return;

@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await ev('document.fonts.ready');
   // Start a chapter-two fixture in veteran equipment. Route movement, combat and awards use game controls.
   await ev('state.chapter=2;state.xp=90000;state.blade=5;state.coat=5;refresh()');
-  await tap('travel');await tap('sagas');await fits();
+  await tap('travel');await tap('quests175');await tap('sagas');await fits();
   await tap('sagaList:0:contract');await tap('sagaList:0:contract:2');await fits();
   await tap('sagaShow:0:contract:2');await fits();
   await tap('sagaList:0:contract:2');await tap('sagaBook:0');await tap('sagaCrew');await fits();
@@ -45,7 +45,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    else throw Error(h.op);
   }
   assert(await ev('state.journey.saga.awarded && state.saga.books[0].story===1 && state.steel>0 && storageOK'));
-  await tap('status');await tap('leave');assert.equal(await p.locator('#modal [data-do=sagas]').count(),0);await tap('close');await tap('travel');await tap('sagas');
+  await tap('status');await tap('leave');assert.equal(await p.locator('#modal [data-do=sagas]').count(),0);await tap('close');await tap('travel');await tap('quests175');await tap('sagas');
   assert(await ev('modal.innerText.includes("1 seal needed")&&modal.innerText.includes("errand, ordeal or new contract")'));await fits();
   await p.reload();assert(await ev('!state.journey && state.saga.books[0].story===1'));
   await ev(`state.chapter=10;state.town[0].l=12;

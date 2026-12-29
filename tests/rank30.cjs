@@ -67,8 +67,12 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await shot('wolf');
   await ev('state.hunts=99;legendPanel()');
   assert.match(await p.locator('.huntPreview').innerText(),/1134/);
-  await ev('state.medals=[0,1,2,3];trialsPanel()');
-  for(const row of await p.locator('.row').allInnerTexts())assert.equal(row.match(/[★☆]/g).length,3);
+  await ev('state.chapter=10;state.medals=[0,1,2,3];trialsPanel()');
+  for(let id=0;id<4;id++){
+   await ev('showLevels270('+id+')');
+   assert.equal(await p.locator('.bars270 b:nth-last-child(-n+3)').count(),3);
+   assert.equal(await p.locator('.bars270 b:nth-last-child(-n+3).earned').count(),id);
+  }
   for(const [width,height] of [[320,568],[390,844],[640,360]]){
    await p.setViewportSize({width,height});
    const issues=await ev(`(()=>{

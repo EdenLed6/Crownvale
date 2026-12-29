@@ -13,15 +13,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const photo=async name=>{if(shots)await p.screenshot({path:'qa/atlas4-'+name+'.png'})};
   await photo('quest');
   assert(await ev('!!atlas23.view.ground?.material.map?.image'),'Missing continuous painted terrain');
-  assert(await ev('modal.querySelector(".questRoute")?.dataset.do==="tales"'));
+  assert(await ev('modal.querySelector(".cvPin[data-rank175=primary]")?.dataset.do==="brief:0"'));
   assert.match(await p.locator('.atlasTask').innerText(),/Pale King/i);
-  assert.match(await p.locator('.atlasTools [data-do=steel]').innerText(),/reward/i);
-  assert.match(await p.locator('.atlasTools [data-do=sagaCrew]').innerText(),/party/i);
+  await tap('quests175');await tap('sagas');assert.match(await p.locator('[data-do=sagaCrew]').innerText(),/companions/i);await tap('close');
   await tap('brief:0');
-  assert.match(await p.locator('.worldSheet').innerText(),/Different trip.*Tales.*Pale King/);
+  assert.match(await p.locator('.worldSheet').innerText(),/Tracked · Special hunt\s+Hunt the Pale King/i);
+  assert.match(await p.locator('.worldSheet .pay11').textContent(),/Starsteel/i);
   await photo('other');
   await tap('dismissWorld');
-  for(const key of ['sagaCrew','steel']){
+  for(const key of ['sagas','tales']){
+   await tap('quests175');
    await tap(key);
    assert(await ev('!!modal.querySelector(".headrow")'));
    await tap('close');

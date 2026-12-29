@@ -38,7 +38,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  console.log('Software-rendered sample at 1280x800 [fps, calls, triangles]',perf);
  await p.setViewportSize({width:390,height:844});
  const tap=async a=>{await p.locator('[data-do="'+a+'"]:visible').last().tap();await followRoad(p,a)};
- await tap('travel');await tap('tales');await tap('nine');
+ await tap('travel');await tap('quests175');await tap('tales');await tap('nine');
  for(const i of [1,6,5,7,4,2])await tap('digit:'+i);
  await tap('checkNine');assert(await p.evaluate('state.moon'));await tap('close');
  await p.reload();assert(await p.evaluate('state.moon'));console.log('PASS side quest in standalone HTML');

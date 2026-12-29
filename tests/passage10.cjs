@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await ev("state=fresh();state.sound=false;state.chapter=10;state.domain.known=[20,21,22,80,81,82];refresh()");
  await photo('town');await tap('learn');await tap('learn:1');await ev('researchHall(1,"",21)');await photo('research');
  await tap('close');await tap('catalog');await photo('catalog');await tap('close');
- await tap('travel');await tap('sagaCrew');assert.equal(await p.locator('.sagaSheet [data-do="sagas"]').count(),0);await photo('party');await tap('close');await tap('brief:2');await photo('frost');
+ await tap('bag');await tap('hr:companions');assert.equal(await p.locator('.companionPanel270').count(),1);assert.equal(await p.locator('.sagaSheet [data-do="sagas"]').count(),0);await photo('party');await tap('close');await tap('travel');await tap('brief:2');await photo('frost');
  await ev("closePanel();depart(state,2);refresh()");
  const direction=await ev("Object.keys(current(state.journey).exits).find(k=>current(state.journey).exits[k]==='cache')");
  await ev(`Object.assign(state.journey,gateAt('${direction}'));enterRoom('${direction}');finishCross42();`);

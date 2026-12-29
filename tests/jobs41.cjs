@@ -180,6 +180,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
      show();if(modal.querySelector('.folio'))selectTab161('available');
      const card=modal.querySelector('.card');
      if(card.scrollWidth>card.clientWidth+1)bad.push(['width',r]);
+     for(const board of card.querySelectorAll('details.board41:not([open])'))board.querySelector('summary').click();
      for(const a of card.querySelectorAll('.board41 button')){
       a.scrollIntoView({block:'center'});
       const b=a.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);

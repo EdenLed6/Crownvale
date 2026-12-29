@@ -409,6 +409,7 @@ function heroDamage(s,n,base){
   if(counter)force*=1+.13*rankLegend219(s,7);
  }
  if(typeof regaliaStrike13==='function')force=regaliaStrike13(s,n,force,stat);
+ if(typeof travelling270==='function')force+=travelling270(s);
  return Math.max(1,Math.round(force));
 }
 const healingArt=id=>id===5||id===10||id===11;
@@ -584,7 +585,7 @@ function heroPanel(){
  if(typeof regaliaBadge13==='function')cue+=regaliaBadge13(state,heroCatalog[kit.wear[0]]);
  const active=stats.sets.map((n,i)=>n?'<div class="hrWorn">'+heroSets[i][0]+' ×'+n+' · '+heroSets[i][2]+' / pair</div>':'').join('');
  const supplies='<details class="fold"><summary>Supplies · '+state.potion+' tonics</summary>'+inventory()+keepsakes()+(state.moon?'<p>Moonstone · +15 HP</p>':'')+(state.hunts?'<p>Pale Fang · +4 attack</p>':'')+'</details>';
- heroBook('Bag','bag','home',heroStrip()+kitTabs+heroRole229()+gearWardrobe(worn,h,kit)+cue+supplies+(typeof stylePanel9==='function'&&(h.bag.length||state.shell9?.stars.some(Boolean))?stylePanel9(state):'')+(typeof relicDoor42==='function'?relicDoor42(state)+showArt42(state):'')+(h.bag.length?cta('hr:catalog',icon('bag')+'All gear · '+h.bag.length,''):'')+active);
+ heroBook('Bag','bag','home',heroStrip()+kitTabs+heroRole229()+gearWardrobe(worn,h,kit)+(typeof companionDoor270==='function'?companionDoor270(state):'')+cue+supplies+(typeof stylePanel9==='function'&&(h.bag.length||state.shell9?.stars.some(Boolean))?stylePanel9(state):'')+(typeof relicDoor42==='function'?relicDoor42(state)+showArt42(state):'')+(h.bag.length?cta('hr:catalog',icon('bag')+'All gear · '+h.bag.length,''):'')+active);
  mountGear();
  if(typeof vocationEntry5==='function')vocationEntry5();
 }

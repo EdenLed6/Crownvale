@@ -132,7 +132,7 @@ function screen(){
   const task=hud.querySelector('.area');
   if(task){task.dataset.do='objective151';task.setAttribute('aria-label','Current objective')}
  }
- watchControls();makePins();if(!j&&typeof cityCollect15==='function')cityCollect15();if(placement)ghost();if(j){gatherIndicator(!!autoGather);fieldHUD()}
+ watchControls();makePins();if(!j&&typeof cityCollect15==='function')cityCollect15();if(placement)ghost();if(j){gatherIndicator(!!autoGather);fieldHUD();if(typeof renderStep270==='function')renderStep270(j)}
 }
 let pinList=[],hudBounds;
 const hudSize=new ResizeObserver(()=>{hudBounds=null});
@@ -338,11 +338,13 @@ function homecoming(fell=false){
  const shifts17=[];
  const rescue174=houseReturn174(state,j,won);
  const haul174=won?award174(state,trailKey(j)):'';
+ const crewPay270=won&&typeof companionReturn270==='function'?companionReturn270(state):[];
  if(won&&staffTotal17(state))posts17.forEach(([,k],i)=>{
   const n=postYield17(state,i);
   if(n){state[k]+=n;shifts17.push(icon(k)+'+'+n)}
  });
- const paid17=shifts17.length?'<div class="paid17">Workers '+shifts17.join(' ')+'</div>':'';
+ const paid17=(shifts17.length?'<div class="paid17">Workers '+shifts17.join(' ')+'</div>':'')+
+  (crewPay270.length?'<div class="paid17">Companions '+crewPay270.join(' ')+'</div>':'');
  const march13=typeof councilReturn13==='function'?councilReturn13(state,j,won):'';
  const echoes13=typeof bondsReturn13==='function'?bondsReturn13(state,j,won,fell):'';
  const watchPay13=!fell&&typeof settleWatch13==='function'?settleWatch13(state,j):'';
@@ -470,6 +472,8 @@ function action(a){
  if(typeof bossAction41==='function'&&bossAction41(a))return;
  if(!j&&typeof workshopAction==='function'&&workshopAction(op,arg,i))return;
  if(typeof worldAction==='function'&&worldAction(op,arg,i,a))return;
+ if(typeof companionAction270==='function'&&companionAction270(a))return;
+ if(!j&&op==='regional270')return regionalAction270(a);
  if(domainAction(a)||archiveAction(op)||heroAction(a)||sagaAction(a)||townAction(op,arg,i))return;
  switch(op){
   case 'skyHint':return puzzleUI.sky(j,true);
@@ -544,6 +548,7 @@ function action(a){
   case 'status':return status();
   case 'objective151':if(j&&!j.road)return objective151(j);return;
   case 'leave':
+   if(j?.stepWon270)return homecoming();
    if(j?.wild&&!j.cleared)return panel('End the journey?','map',leaveField14(state,j)+prices(j.loot)+cta('close','Keep exploring')+cta('confirmLeave','Return to Crownvale',''),false);
    if(j?.rooms&&(!j.cleared||j.trial&&!j.medal))return panel('Leave the dungeon?','map','<b>Pending · '+escapeVale(missionTitle41(j))+'</b><p>Keep supplies + XP · Reset map, key and blessing</p>'+prices(j.loot)+cta('close','Stay in the dungeon')+cta('confirmLeave','Return to Crownvale',''),false);
    return homecoming();
@@ -992,6 +997,7 @@ function frame(t){
   sample1810(t,area,!!(j&&autoGather));
  }
  if(!frontActive16())pollJobs16();
+ if(state.journey?.step270&&typeof tickSteps270==='function'&&tickSteps270(state,state.journey)){save();screen()}
  if(!modal.hidden&&typeof framePlaces219==='function'&&framePlaces219(dt,t*.001))return;
  if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
  if(!modal.hidden){if(endingScene)return drawEnding(t);if(modal.querySelector('.cvTerrain')&&t*.001-atlas23.rendered>.12)drawAtlas(t*.001);return}

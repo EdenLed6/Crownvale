@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await ev('document.fonts.ready');await ev('state.sound=false');
  const photo=async tag=>{if(process.argv.includes('--shots'))await p.screenshot({path:'qa/city42-'+tag+'.png'})};
  await ev('state.chapter=2;state.victories=1;refresh()');
- await tap('travel');await tap('tales');
+ await tap('travel');await tap('quests175');await tap('tales');
  assert.equal(await p.locator('[data-do="wake42"]').count(),1,'New linked campaign missing');
  await tap('wake42');
  const piece=async n=>p.locator('[data-piece="'+n+'"]').tap();

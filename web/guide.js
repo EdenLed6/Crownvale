@@ -58,17 +58,17 @@ function questGuide(s,key=s.trackedQuest){
  if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
- const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:'World › '+tool,tool:tool.toLowerCase(),lock,done});
- if(key==='moon')return side('heart','The ninth stone',s.tiles.includes(0)||s.moon?s.tiles.filter(Boolean).length+'/9':'Check','Tales','',s.moon);
- if(key==='pale')return side('wolf','Hunt the Pale King',Math.min(s.hunts,1)+'/1','Tales',n<2?'Finish ch. 2':'',s.hunts>0);
- if(key==='bells')return side('crown','Win trial stars',stars+'/12','Trials',n<10?'Finish ch. 10':'',stars>=12);
+ const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Quests › Side quests':'World › Local challenges',tool,lock,done});
+ if(key==='moon')return side('heart','The ninth stone',s.tiles.includes(0)||s.moon?s.tiles.filter(Boolean).length+'/9':'Check','tales','',s.moon);
+ if(key==='pale')return side('wolf','Hunt the Pale King',Math.min(s.hunts,1)+'/1','tales',n<2?'Finish ch. 2':'',s.hunts>0);
+ if(key==='bells')return side('crown','Win trial stars',stars+'/12','trials',n<10?'Finish ch. 10':'',stars>=12);
  const guide={key:'main',pic:'map',tool:'',areas:[],lock:'',done:false};
  if(!q){
   const a=sagaNext(s),r=sagaRegion(s),book=s.saga.books[r];
   const gate=r>=4&&lvl(s,'keep')<r;
   const target=book.story<8?sagaLock(s,r,'story',book.story):'';
   return {...guide,pic:gate?'crown':'quest',title:gate?'Raise Highkeep to '+r:target||a.text,progress:a.chapter===96?'96/96':book.story+'/8',
-   where:gate?'City › Highkeep':'World › Sagas',tool:gate?'':'sagas',done:a.chapter===96};
+   where:gate?'City › Highkeep':'World › Quests › Regional quests',tool:gate?'':'sagas',done:a.chapter===96};
  }
  const goals=journalGoals(s),ready=!!q[4](s),count=goals.filter(g=>g[2]).length;
  const [pic,title]=goals.find(g=>!g[2])||['chest','Claim reward'];
@@ -165,6 +165,7 @@ function briefing(id){
 }
 function routeMap(j){return adventureChart(j)}
 function roomObjective(j){
+ if(j.step270)return stepHint270(j).text;
  if(j.cleared)return j.trial&&!j.medal?'Explore all seven rooms':'Secured';
  const foe=threat(j),boss=foe&&bossName41(j,foe);
  return boss?'Defeat '+boss:j.legend&&!j.tracked?'Follow the tracks':!j.rune?'Find the brass key':missionTitle41(j);
@@ -174,7 +175,7 @@ function mapPanel(){
  const j=state.journey;
  const bonus=j.oath?(j.broken?'Oath broken · Base reward only':oaths[j.id][1]):{guard:'Ward · 30% less enemy damage',steel:'Keen edge · +7 damage',forage:'Forager · +3 per harvest'}[j.boon]||'Visit a camp to choose a blessing.';
  panel(j.legend?'Pale King':zones[j.id][0],'map','<div class="rank">'+(j.trial?'Trial '+j.trial:zones[j.id][0])+' · '+visited(j)+'/7 rooms · '+(j.rune?'Key found':'No key')+'</div>'+ 
- routeMap(j)+trailList161(state,j)+(j.branch10?'<p class="small">'+branchResult10(j)+'</p>':branchOptions10(state,j).length?cta('approach10',icon('map')+'Inspect crossing',''):'')+missionSteps(j)+lootMark41(j)+'<p class="small">'+bonus+'</p><h3>Quest</h3><p>'+roomObjective(j)+'</p>'+
+ routeMap(j)+trailList161(state,j)+(j.branch10?'<p class="small">'+branchResult10(j)+'</p>':branchOptions10(state,j).length?cta('approach10',icon('map')+'Inspect crossing',''):'')+(j.step270?'<h3>'+stepTitle270(j)+'</h3>':missionSteps(j))+lootMark41(j)+'<p class="small">'+bonus+'</p><h3>Quest</h3><p>'+roomObjective(j)+'</p>'+
  findBadge(j.fieldFind)+'<div class="kit">'+icon('sword')+(power(state)+(j.tracked?5:0)+(j.boon==='steel'?7:0)+(j.fieldFind==='armory'?3:0))+icon('potion')+state.potion+' · '+j.xp+' XP</div>'+prices(j.loot)+cta('close','Resume')+cta('leave','Return to town',''),false);
  bindAdventureChart(j);
 }
@@ -217,10 +218,10 @@ function updateRoomHUD(j){
  const a=directionHint(j),bar=document.querySelector('.area'),msg=bar.querySelector('span');
  const cue=j.oath?(j.broken?'Oath broken':j.counter>0?'Counter!':oaths[j.id][0]):'';
  const title=bar.querySelector('strong');
- const caption=trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
+ const caption=j.step270?(j.stepWon270?stepTitle270(j):zones[j.id][0]+' · Level '+j.step270):trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
  if(title.textContent!==caption){title.textContent=caption;hudBounds=null}
  if(j.saga)sagaCircuitHUD(j);
- const task=combatCue(j)||(j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
+ const task=combatCue(j)||(j.step270?a.text:j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
   j.cleared&&j.trial&&!j.medal?a.text:j.cleared?secured41(j):j.saga?(a.d?a.text.split(' · ').slice(1).join(' · '):a.op==='sagaCross'?'Choose next road':a.text):
   roomObjective(j));
  if(msg.textContent!==task){msg.textContent=task;hudBounds=null}

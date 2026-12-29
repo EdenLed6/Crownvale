@@ -4,20 +4,22 @@ const mapTabs175={active:'Active',available:'Available',completed:'Completed'};
 const mapMarks175={primary:'◆',secondary:'◇',offer:'!',done:'✓',ready:'✓',locked:'▣'};
 const mapNames175={royal:'Realm',wild:'Wild lands',lands:'Frontiers'};
 function landmark175(g){
+ if(g.key==='case0'&&g.landmark)return g.landmark;
  if(/^case[0-2]$/.test(g.key))return casePlaces[+g.key.slice(4)];
  return g.key==='moon'?'Ninth stone':'';
 }
-function mapAreas175(g){
+function mapAreas175(g,s=state){
+ if(g.key==='bells'&&!g.ready){const zone=medals(s).findIndex(n=>n<3);return zone<0?[]:['zone:'+zone]}
  if(g.key==='pale')return ['zone:0'];
  if(g.ready)return [];
  return g.areas||[];
 }
 function opening175(s){
- const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g)[0];
+ const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g,s)[0];
  return atlasMode(key||'')||'royal';
 }
 function questRows175(s,data,filter){
- const rows=[],add=(g,kind,keys=mapAreas175(g))=>{
+ const rows=[],add=(g,kind,keys=mapAreas175(g,s))=>{
   if(rows.some(r=>r.key===g.key))return;
   const areas=keys.filter(k=>['royal','wild','lands'].includes(atlasMode(k)));
   const where=areas.length?areas.map(k=>routeInfo(k,s).name).join(' / '):targetName161(g);
@@ -35,7 +37,7 @@ function questRows175(s,data,filter){
    const g=guardGuide161(s,'guard'+i);
    if(g.done)add(g,'done');
   }
-  for(const [i,b] of s.saga.books.entries())if(b.story===8)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Sagas',tool:'sagas'},'done');
+  for(const [i,b] of s.saga.books.entries())if(b.story===8)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Regional quests',tool:'sagas'},'done');
  }else if(filter==='available'){
   for(const g of data.available)add(g,'offer');
   for(let i=0;i<13;i++){
@@ -183,7 +185,7 @@ function mapBook175(){
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
  chart.querySelector('.worldSheet')?.remove();
- chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame book175"><div class="worldHead">'+glyph('quest')+'<h2>Map quests</h2>'+btn('dismissWorld','×','round','Show map')+'</div><nav>'+tabs+'</nav><div class="questRows175">'+(rows||'<p>No '+a.filter175+' quests yet</p>')+'</div></section>');
+ chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame book175"><div class="worldHead">'+glyph('quest')+'<h2>Map quests</h2>'+btn('dismissWorld','×','round','Show map')+'</div><nav>'+tabs+'</nav><div class="routes270">'+btn('tales',icon('quest')+'Side quests')+btn('sagas',icon('map')+'Regional quests')+'</div><div class="questRows175">'+(rows||'<p>No '+a.filter175+' quests yet</p>')+'</div></section>');
  if(typeof bookFilters189==='function')bookFilters189(chart,a.rows175);
 }
 function mapAction175(op,arg){
@@ -244,7 +246,7 @@ function fitCaption175(field,w,h){
  caption.style.setProperty('--tail','calc(50% - '+dx+'px)');
 }
 
-// A place keeps its coordinates even when the player changes the tracked case.
+// Rescue stops move with the clues. Other settlements stay fixed.
 const siteArt179=[
  '<path fill="#ffe3ac" d="M6 20h28v14H6z"/><path fill="#ba4b2e" d="M2 21 9 9h21l8 12z"/><path fill="#62412e" d="M17 34V24h6v10M9 23h4v5H9zm18 0h4v5h-4z"/><path fill="#f5c86d" d="M14 19l6-10 6 10z"/>',
  '<path stroke="#f2eee0" stroke-width="4" d="M3 34q6-4 12 0t12 0 10 0"/><path fill="#79442f" d="M3 23h34l-5 8H9z"/><path fill="#fff4d5" d="M19 23V3l-13 17h13m3-13 11 12H22z"/><path fill="#aa4825" d="M19 3h12l-4 3 4 2H19z"/>',
@@ -256,10 +258,13 @@ function sites179(s,order){
  return keys.map((key,i)=>{
   const g=questGuide(s,key),name=landmark175(g),chosen=key===important?.key;
   if(g.lock)return '';
-  const art='<svg class="etch179" viewBox="0 0 40 40" stroke="#4b2c22" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'+siteArt179[i]+'</svg>';
-  return '<button data-place179="'+key+'" data-index="4" data-site179="'+i+'" class="'+(chosen?'cvPin site175':'hamlet179')+'" data-do="'+(i===3?'nine':'inquiry:'+i)+'" aria-label="'+name+'">'+art+(chosen?'<span class="cvRibbon"><span>'+name+'</span><small>Tales</small></span>':'')+'</button>';
+  const art270=key==='case0'&&typeof trailArt270==='function'?trailArt270(s):'';
+  const art='<svg class="etch179" viewBox="0 0 40 40" stroke="#4b2c22" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'+(art270||siteArt179[i])+'</svg>';
+  const trail=art270?' data-stop270="'+caseRecord(s,0).trail270.step+'"':'';
+  return '<button'+trail+' data-place179="'+key+'" data-index="4" data-site179="'+i+'" class="'+(chosen?'cvPin site175':'hamlet179')+'" data-do="'+(i===3?'nine':'inquiry:'+i)+'" aria-label="'+name+'">'+art+(chosen?'<span class="cvRibbon"><span>'+name+'</span><small>'+(art270?'Rescue':'Side quest')+'</small></span>':'')+'</button>';
  }).join('');
 }
+const trailSeats270=[[[.23,.815],[.235,.665],[.53,.35],[.61,.435],[.3,.575]],[[.49,.692],[.345,.72],[.365,.49],[.475,.58],[.62,.755]]];
 const seats179=[[[.23,.815],[.465,.645],[.154,.325],[.494,.14]],[[.49,.692],[.646,.48],[.27,.47],[.662,.13]]];
 function takeButton179(s,g,offer){
  if(orderConflict41(s,g,false))return '<small>Same order active</small>';

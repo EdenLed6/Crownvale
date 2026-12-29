@@ -1,0 +1,548 @@
+
+BEGIN city-ui 2026-12-29T10:42:22.472Z
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+
+PASS city-ui 2026-12-29T10:42:30.691Z
+
+BEGIN hero-ui 2026-12-29T10:42:30.692Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
++   'companions270'
+  ]
+
+    at bounds (.\tests\hero-ui.cjs:17:10)
+    at async launch (.\tests\hero-ui.cjs:23:20) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+FAIL hero-ui 2026-12-29T10:42:33.301Z
+
+BEGIN sagas-ui 2026-12-29T10:42:33.302Z
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+
+PASS sagas-ui 2026-12-29T10:42:58.071Z
+
+BEGIN roaming21 2026-12-29T10:42:58.073Z
+PASS 36 hunts, variant routes, moving prey, early summons, double claim, joint objective, save validation
+PASS mobile hunt launch, clue, save, atlas ambush and live target
+
+PASS roaming21 2026-12-29T10:43:02.010Z
+
+BEGIN frontiers 2026-12-29T10:43:02.010Z
+PASS 18 new wilderness runs, 9 climates, first/repeat rewards, alternate routes, gated exits, checkpoint saves, migration and legacy keys
+PASS 12 route cards, touch launch, map, 9 regional WebGL palettes and first-frame visibility, reload after the first lantern
+
+PASS frontiers 2026-12-29T10:43:06.260Z
+
+BEGIN resume22 2026-12-29T10:43:06.261Z
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+
+PASS resume22 2026-12-29T10:43:10.808Z
+
+BEGIN atlas22 2026-12-29T10:43:10.809Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-29T10:43:18.825Z
+
+BEGIN expanse23 2026-12-29T10:43:18.825Z
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+
+PASS expanse23 2026-12-29T10:43:29.401Z
+
+BEGIN session24 2026-12-29T10:43:29.402Z
+PASS history, interrupted input, detours, route saves, danger, construction restoration and 14 field layouts
+
+PASS session24 2026-12-29T10:43:34.016Z
+
+BEGIN architecture 2026-12-29T10:43:34.017Z
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 432 district models, 144 styles/rotations, finite bounds, distinct rank geometry, maximum triangles 11136
+PASS 108 plots, 36 cached models, road cart, LOD, corner cameras, 12 region palettes, 36 enemy variants, 6 weapons, impacts and cleanup { calls: 82, triangles: 117456, textures: 2, geometries: 82 }
+
+PASS architecture 2026-12-29T10:43:37.210Z
+
+BEGIN hero 2026-12-29T10:43:37.211Z
+PASS 150 patterns, eight slots, six weapon families, delayed hits, three kits, 90 talents, 14 arts, 36 foe types, 18 elites, 12 lords, reward and save checks
+
+PASS hero 2026-12-29T10:43:37.289Z
+
+BEGIN sagas 2026-12-29T10:43:37.290Z
+PASS 10000 reachable expeditions 10000 layouts, 8..24 rooms, 10 goals
+PASS 672 first clears, 1054 wings, 96 chapters, ending, migration, hero loot, 4 endings, optional wagers, stage restore, repeat safeguards. Navigation simulation substitutes combat wins and puzzle solutions.
+
+PASS sagas 2026-12-29T10:43:38.735Z
+
+BEGIN dominion 2026-12-29T10:43:38.737Z
+Save recovery test Unrecognized kingdom
+PASS 396 paid upgrades across 36 plans, explicit prices, 120 discoveries, 8 districts, 100 legally placed buildings, v1 migration and corrupted primary recovery
+
+PASS dominion 2026-12-29T10:43:38.820Z
+
+BEGIN empire 2026-12-29T10:43:38.821Z
+PASS price floor, saves, research prerequisites and transaction validation
+
+PASS empire 2026-12-29T10:43:38.869Z
+
+BEGIN wild 2026-12-29T10:43:38.870Z
+PASS 12 field runs, fog, landmark gating, coast rescue, stag guide, unique sky orders, duplicate reward prevention, bounds, save shape
+
+PASS wild 2026-12-29T10:43:38.937Z
+
+BEGIN dungeon 2026-12-29T10:43:38.938Z
+PASS 32 dungeon routes, key and fight locks, fog, traps, camp, persistence, clear rewards and malformed maps
+PASS training costs, rank caps and trial prerequisites, all rooms and single star payout
+
+PASS dungeon 2026-12-29T10:43:39.011Z
+
+BEGIN oaths 2026-12-29T10:43:39.012Z
+PASS four elite oaths, food cost, vault gate, damage failure, no healing, counter armor, single payouts
+
+PASS oaths 2026-12-29T10:43:39.068Z
+
+BEGIN combat 2026-12-29T10:43:39.068Z
+Opening pack leader {"auto":{"hp":0,"win":false,"rolls":0,"strikes":9,"seconds":4.4,"follow":true,"enraged":false},"skilled":{"hp":108,"win":true,"rolls":7,"strikes":22,"seconds":9.6,"follow":true,"enraged":true}}
+PASS timed dodges in 30 fights across three frame intervals
+PASS phase timing, follow-up persistence, delayed frames, leaving range, Abbey healing, defeat lockout
+
+PASS combat 2026-12-29T10:43:39.143Z
+
+BEGIN city 2026-12-29T10:43:39.144Z
+PASS 20 charter seals, council policies and once-only convoy bonus
+PASS 14 buildings, five tiers, four annexes, ornament validation, legacy migration, steel gates and 600s passive cap
+
+PASS city 2026-12-29T10:43:39.199Z
+
+BEGIN field25 2026-12-29T10:43:39.200Z
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+
+PASS field25 2026-12-29T10:43:42.761Z
+
+BEGIN briefs25 2026-12-29T10:43:42.762Z
+320 {"count":768,"buttons":6131,"failures":45,"examples":[["oaths","brief:2","levels270"],["oaths","brief:3","levels270"],["oaths","brief:0","step270:0"],["oaths","brief:1","previewTrial15:0"],["oaths","inquiry:0",null],["oaths","inquiry:1","oathBrief:0"],["oaths","inquiry:2",null],["oaths","nine","levels270"]]}
+568 {"count":768,"buttons":6131,"failures":45,"examples":[["oaths","brief:2",null],["oaths","brief:3","levels270"],["oaths","brief:0",null],["oaths","brief:1","step270:0"],["oaths","inquiry:0","step270:0"],["oaths","inquiry:1",null],["oaths","inquiry:2","levels270"],["oaths","nine",null]]}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Journal targets 320',
++   'Journal targets 568'
++ ]
+- []
+
+    at .\tests\briefs25.cjs:59:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Journal targets 320', 'Journal targets 568' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+FAIL briefs25 2026-12-29T10:44:06.735Z
+
+BEGIN control26 2026-12-29T10:44:06.737Z
+Control and renderer faults []
+
+PASS control26 2026-12-29T10:44:12.667Z
+
+BEGIN world27 2026-12-29T10:44:12.668Z
+World checks 537 []
+
+PASS world27 2026-12-29T10:44:18.584Z
+
+BEGIN pointer27 2026-12-29T10:44:18.585Z
+Pointer faults []
+
+PASS pointer27 2026-12-29T10:44:21.937Z
+
+BEGIN audio28 2026-12-29T10:44:21.938Z
+Fault injection ferry { bed: 1, music: 0 }
+Fault injection valley { bed: 0, music: 1 }
+Audio profile {"scenes":[["town","town"],["dungeon","cave"],["wood","woods"],["coast","surf"],["isles","surf"],["Alderfall","woods"],["Witchlight","woods"],["High Rime","woods"],["Kilnheart","woods"],["Red Salt","woods"],["Mirewatch","woods"],["Gullscar","surf"],["Deepmark","cave"],["Prism Deep","cave"],["Old Vey","woods"],["Rook Camp","woods"],["Quiet Halls","cave"],["Lion Rampart","woods"],["Golden Run","woods"],["Stillwater","woods"],["Skyreach","woods"],["Briar Rose","woods"],["Broken Host","woods"],["Colossus","woods"],["Hollow Crown","woods"]],"seams":{"town":{"seconds":8.52,"samples":[{"peak":0.014841392636299133,"rms":0.0019324868829471405,"seam":0}]},"cave":{"seconds":13.82,"samples":[{"peak":0.049072474241256714,"rms":0.0020930042126180107,"seam":0}]},"woods":{"seconds":10.02,"samples":[{"peak":0.014841392636299133,"rms":0.0019654790019018892,"seam":0}]},"surf":{"seconds":11.22,"samples":[{"peak":0.029238659888505936,"rms":0.0028828084988273034,"seam":0}]}},"interruptions":[{"deferred":false,"afterSuspend":"suspended","resumeRequests":1,"running":"running"},{"deferred":true,"afterSuspend":"suspended","resumeRequests":1,"running":"running"}],"levels":{"music":{"dB":-35.67,"peak":0.1867855501174927},"strike":{"dB":-38.74,"peak":0.18735561072826387},"step":{"dB":-49.2,"peak":0.03146829237230122},"roll":{"dB":-43.99,"peak":0.08303155330941081},"cache":{"dB":-44.01,"peak":0.20256481468677523},"hurt":{"dB":-37.45,"peak":0.2557448774576187},"victory":{"dB":-36.51,"peak":0.3266846090555191},"town":{"dB":-54,"peak":0.03190899416804314},"cave":{"dB":-55.05,"peak":0.08636755466461182},"woods":{"dB":-52.04,"peak":0.039329690486192705},"surf":{"dB":-52.57,"peak":0.04970572181046009}}}
+Audio failures []
+PASS two failed-asset cases, four loop boundaries, 25 scene selections, pause and mute recovery
+
+PASS audio28 2026-12-29T10:44:25.956Z
+
+BEGIN interrupt28 2026-12-29T10:44:25.957Z
+PASS 50 pause-resume-pause races, exactly one resume after each final foreground event. Offline saves valid.
+
+PASS interrupt28 2026-12-29T10:44:29.904Z
+
+BEGIN ride29 2026-12-29T10:44:29.905Z
+360 [{"key":"zone:0","total":18506,"average":20138,"draws":15,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":70209,"average":18675,"draws":22,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":44427,"average":19165,"draws":25,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45620,"average":17490,"draws":25,"peak":1,"height":0.06,"drift":0}]
+780 [{"key":"zone:0","total":18382,"average":20002,"draws":14,"peak":1,"height":0.06,"drift":0},{"key":"land:19","total":69929,"average":15096,"draws":23,"peak":1,"height":0.06,"drift":0},{"key":"saga:1","total":44251,"average":15621,"draws":22,"peak":1,"height":0.06,"drift":0},{"key":"wild:peaks","total":45237,"average":15855,"draws":22,"peak":1,"height":0.06,"drift":0}]
+PASS four atlas modes, two orientations, camera velocity, marker height, frustum clipping and route alignment
+
+PASS ride29 2026-12-29T10:44:33.313Z
+
+BEGIN camera-edge30 2026-12-29T10:44:33.314Z
+360 { sky: 0, clipped: 0, samples: 256 }
+800 { sky: 0, clipped: 0, samples: 256 }
+320 { sky: 0, clipped: 0, samples: 256 }
+876 { sky: 0, clipped: 0, samples: 256 }
+PASS touch from production pin, single collection, 1024 rotated projections and 35 toolbar targets
+
+PASS camera-edge30 2026-12-29T10:44:36.062Z
+
+BEGIN rank30 2026-12-29T10:44:36.063Z
+PASS roles, milestone benefits, supply limits, switch price, reload, gear, training, hunt, trials and touch layouts
+
+PASS rank30 2026-12-29T10:44:39.927Z
+
+BEGIN music30 2026-12-29T10:44:39.927Z
+[
+  [ 'glade', 0 ],
+  [ 'crypt', 0 ],
+  [ 'tide', 0 ],
+  [ 'peril', 0 ],
+  [ 'skirmish', 0 ],
+  [ 'warden', 0 ]
+]
+PASS music scenes, hidden enemies, three result cues, pause, loop seams
+
+PASS music30 2026-12-29T10:44:42.836Z
+
+BEGIN ceremony30 2026-12-29T10:44:42.837Z
+Geometries [
+  69, 69, 69, 69, 69, 69, 69, 69,
+  69, 69, 69, 69, 69, 69, 69, 69,
+  69, 69, 69, 69, 69, 69, 69, 69
+]
+{
+  color: 'rgb(255, 240, 203)',
+  banner: 'Timber for the Crown\nChapter 1 complete · +45 XP\n7\n6\n4\n3\n×',
+  crowned: false,
+  overflow: 0
+}
+{
+  color: 'rgb(255, 240, 203)',
+  banner: 'A Crown Reforged\nThe crown restored · +45 XP\n12\n12\n6\n6\n×',
+  crowned: true,
+  overflow: 0
+}
+{
+  color: 'rgb(255, 240, 203)',
+  banner: 'Gloamwood\nBell 1 of 12',
+  crowned: false,
+  overflow: 0
+}
+{
+  color: 'rgb(255, 240, 203)',
+  banner: 'The Veiled Crown\nBell 12 of 12',
+  crowned: true,
+  overflow: 0
+}
+PASS 24 outcomes and Back, reduced motion, GPU geometry release, early/final chapter and bell ceremonies
+
+PASS ceremony30 2026-12-29T10:44:47.481Z
+
+BEGIN research31-ui 2026-12-29T10:44:47.481Z
+PASS mobile research preview, pin, alternate route, save reload, 6 maps, pinch, drag and 4 layouts
+
+PASS research31-ui 2026-12-29T10:44:53.333Z
+
+BEGIN map31 2026-12-29T10:44:53.334Z
+PASS World child returns 24 plus sheet, risk, camera and clean exit
+
+PASS map31 2026-12-29T10:45:01.157Z
+
+BEGIN charts32 2026-12-29T10:45:01.157Z
+PASS 12 saga maps with 24 rooms each { doors: 31, variants: 20 }
+PASS adventure charts, fog, discovery, minimap, touch navigation, pan/pinch and 4 layouts
+
+PASS charts32 2026-12-29T10:45:07.080Z
+
+BEGIN controls32 2026-12-29T10:45:07.081Z
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+
+PASS controls32 2026-12-29T10:45:11.581Z
+
+BEGIN inquiries4 2026-12-29T10:45:11.582Z
+PASS 3 cases, 6 crime scenes, 18 clues, 6 choices, wrong answers, replay, quest credit, 3 layouts, mid-case reload and save validation
+
+PASS inquiries4 2026-12-29T10:45:19.821Z
+
+BEGIN nav41 2026-12-29T10:45:19.822Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-29T10:45:21.763Z
+
+BEGIN city42 2026-12-29T10:45:21.763Z
+PASS 32 choices, 9 invalid saves, all cargo and merchant recipes, anti-replay and location checks
+PASS lantern and lock puzzle touch, mid-puzzle reload, district assignment
+PASS 12 layouts, campaign and trade touch, mid-case and mid-shipment reload
+
+PASS city42 2026-12-29T10:45:28.200Z
+
+BEGIN path42 2026-12-29T10:45:28.201Z
+PASS held input, traversal, route priorities, untouched locks, persistence
+
+PASS path42 2026-12-29T10:45:37.203Z
+
+BEGIN routes43 2026-12-29T10:45:37.204Z
+PASS 1,920 simulated frontier choices, all regions and objective types represented [ [ 20, 8 ], [ 20, 8 ], [ 20, 8 ], [ 20, 8 ] ]
+
+PASS routes43 2026-12-29T10:45:39.945Z
+
+BEGIN fieldbook5 2026-12-29T10:45:39.946Z
+PASS 1460 offer cycles, all 21 activities and death/grade limits [{"policy":0,"counts":[0,0,0,0,0,231,134,0,0],"stars":[3,3,3,3,3,3,3,3]},{"policy":1,"counts":[0,0,0,0,20,228,117,0,0],"stars":[3,3,3,3,3,3,3,3]},{"policy":2,"counts":[0,0,0,0,11,192,162,0,0],"stars":[3,3,3,3,3,3,3,3]},{"policy":3,"counts":[0,0,0,0,11,240,114,0,0],"stars":[3,3,3,3,3,3,3,3]}]
+
+PASS fieldbook5 2026-12-29T10:45:42.296Z
+
+BEGIN stories5 2026-12-29T10:45:42.297Z
+PASS 42 prior-outcome puzzles, votes, epilogues, 42 calling alternatives, touch, interrupted play and reload
+
+PASS stories5 2026-12-29T10:45:46.250Z
+
+BEGIN realms5 2026-12-29T10:45:46.251Z
+{ turns: 1200, territoryPatterns: 16, wins: 83 }
+PASS border council touch, trust, intelligence, battle, citizen appeals, reload and four mobile layouts
+
+PASS realms5 2026-12-29T10:45:50.113Z
+
+BEGIN missions8 2026-12-29T10:45:50.114Z
+missions8 OK 400
+
+PASS missions8 2026-12-29T10:46:03.739Z
+
+BEGIN shell9 2026-12-29T10:46:03.740Z
+PASS shell [ 84, 84, 84, 84, 84, 84 ]
+
+PASS shell9 2026-12-29T10:46:08.958Z
+
+BEGIN combat91 2026-12-29T10:46:08.960Z
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 92, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 66, evade: 0 }
+  ],
+  death: true
+}
+One-tap Briarwood {
+  start: 108,
+  low: 80,
+  hits: 2,
+  evades: 0,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+PASS automatic and manual incoming damage, optional assistance, manual dodge, fatal blow, one-tap navigation, healing and boss handoff
+
+PASS combat91 2026-12-29T10:46:12.869Z
+
+BEGIN linked-year7 2026-12-29T10:46:12.870Z
+PASS three linked 365-win histories, weekly serialization, 72 cases, 123 deaths, 1095 save validations [{"plan":0,"combined":false,"cases":24,"orders":365,"events":365,"territories":35,"last100":9,"incomeBands":4,"laws":[1,1,1,1,1,1],"bytes":5121},{"plan":1,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":9,"incomeBands":3,"laws":[2,2,2,2,2,2],"bytes":5056},{"plan":2,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":14,"incomeBands":4,"laws":[1,2,1,2,1,2],"bytes":5119}]
+
+PASS linked-year7 2026-12-29T10:46:15.219Z
+
+BEGIN mysteries7 2026-12-29T10:46:15.220Z
+PASS 48 solutions, 192 verdicts, 64 councils, 5 distinct epilogues, journey credit and 248 corrupt saves
+PASS five phone layouts, touch, resume and outcomes
+
+PASS mysteries7 2026-12-29T10:46:22.930Z
+
+BEGIN controls6 2026-12-29T10:46:22.931Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2026-12-29T10:46:26.764Z
+
+BEGIN living6 2026-12-29T10:46:26.765Z
+{"history":[{"style":0,"territory":13,"events":7,"alignments":4,"rulers":16},{"style":1,"territory":27,"events":7,"alignments":4,"rulers":61},{"style":2,"territory":38,"events":7,"alignments":4,"rulers":16},{"style":3,"territory":22,"events":7,"alignments":3,"rulers":57}],"incidents":15,"mixedOrders":1800}
+PASS 7800 active turns, invalid states, peace and war, interrupted decision, four touch layouts, workshop equipment
+
+PASS living6 2026-12-29T10:46:30.368Z
+
+BEGIN branches10 2026-12-29T10:46:30.372Z
+PASS 128 route choices, four fork states, persistence, conditional ore, varied lead
+
+PASS branches10 2026-12-29T10:46:32.065Z
+
+BEGIN economy10 2026-12-29T10:46:32.066Z
+PASS catalog relaunch, exact favorites, project, bounded batch, stale and repeated payment, stores, seven-unit placement, supply, capped trade forecast
+
+PASS economy10 2026-12-29T10:46:39.623Z
+
+BEGIN returns10 2026-12-29T10:46:39.624Z
+PASS saved trip before return, audit privacy, 100 changing route recommendations
+
+PASS returns10 2026-12-29T10:46:42.532Z
+
+BEGIN combat11-ui 2026-12-29T10:46:42.533Z
+PASS two-hit audio, 4 boss handoffs and counters, 240 cancel, slip and committed counter groups
+
+PASS combat11-ui 2026-12-29T10:46:48.697Z
+
+BEGIN wayfinder11 2026-12-29T10:46:48.698Z
+PASS purpose, costs, zone changes, tracking, map camera restoration, 6 layouts
+
+PASS wayfinder11 2026-12-29T10:46:52.741Z
+
+BEGIN atelier12 2026-12-29T10:46:52.742Z
+PASS 150 distinct item and worn geometries, fitted preview rotation, 5 layouts, safe craft, inventory [ 150, 150, 13, 462 ]
+
+PASS atelier12 2026-12-29T10:46:57.612Z
+
+BEGIN tales14-ui 2026-12-29T10:46:57.613Z
+PASS 5 road chapters by touch, field props, close, undo, wrong deduction, reload, poured amount retained, rewards and town colors
+
+PASS tales14-ui 2026-12-29T10:47:03.840Z
+
+BEGIN foes14-ui 2026-12-29T10:47:03.841Z
+PASS 4 mobile handoffs, real tap to intercept boss, counterattack, Auto damage and Stop
+
+PASS foes14-ui 2026-12-29T10:47:09.983Z
+
+BEGIN world15-oath 2026-12-29T10:47:09.984Z
+PASS WU20 food refund before walking, save and reload, paid cancellation after walking, regular trip
+
+PASS world15-oath 2026-12-29T10:47:15.248Z
+
+BEGIN city15-ui 2026-12-29T10:47:15.249Z
+01-arrive
+02-ready
+03-paid
+04-stock
+05-plans
+06-place
+07-placed
+08-stroke
+09-erase
+10-expand
+11-hall
+12-empty
+13-upgrade
+14-pin
+15-market
+16-smith
+17-smelt
+18-brew
+19-roles
+20-workers
+21-charter
+22-diplomacy
+23-war
+24-preview
+25-people
+26-review
+27-heir
+28-zoom
+29-sea
+PASS city interactions and previews
+
+PASS city15-ui 2026-12-29T10:47:22.332Z
+
+BEGIN front16 2026-12-29T10:47:22.332Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-29T10:47:35.640Z
+
+BEGIN town229 2026-12-29T10:47:35.640Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-29T10:47:41.119Z
+
+BEGIN late240 2026-12-29T10:47:41.120Z
+PASS Great works, court affordability and cancellation, companion selection and guild projections in four layouts
+PASS 320 60 work states
+PASS 390 60 work states
+PASS 568 60 work states
+PASS 412 60 work states
+PASS keyboard, hover, Back and cancellation
+
+PASS late240 2026-12-29T10:47:50.791Z
+
+BEGIN work239 2026-12-29T10:47:50.792Z
+PASS staffed output, partial clock, duplicate sites, cap, offline, roster identity, touch drag, recall, walk, upgrade and four widths
+
+PASS work239 2026-12-29T10:47:55.322Z
+
+BEGIN court219 2026-12-29T10:47:55.323Z
+{ treaties: 48, turns: 360, endings: 4 }
+PASS four political histories, mobile layouts, filtering, decisions and reload
+
+PASS court219 2026-12-29T10:48:01.426Z
+
+BEGIN voyages209 2026-12-29T10:48:01.427Z
+PASS 20 optional treasures, routes, intermediate saves, payouts, replay protection [
+  20, 17, 19, 20, 28, 19, 23,
+  18, 19, 19, 29, 24, 18, 24,
+  16, 22, 19, 21, 22, 26
+]
+PASS mobile touch, reset, four layouts, reload, recovery and map return
+
+PASS voyages209 2026-12-29T10:48:06.490Z
+
+BEGIN citizens190 2026-12-29T10:48:06.493Z
+PASS { branches: 192, checks: 576, places: 25 }
+
+PASS citizens190 2026-12-29T10:48:10.407Z
+
+BEGIN hero189 2026-12-29T10:48:10.408Z
+PASS 45 weapons, eight paths and 16 effects, 120 counter encounters, charged shot, restored and missed bolt, distinct returns, invalid saves, four layouts and touch tuning
+
+PASS hero189 2026-12-29T10:48:15.695Z
+
+BEGIN arms179 2026-12-29T10:48:15.696Z
+Arms 17.9 passed { bodies: 23, weak: 6, ground: 4 } samples [ 3600, 2041, 5760, 4320, 4081, 6240 ]
+
+PASS arms179 2026-12-29T10:48:19.402Z
+
+BEGIN journal161 2026-12-29T10:48:19.403Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2026-12-29T10:48:24.006Z
+
+BEGIN render17 2026-12-29T10:48:24.006Z
+{"vertices":391395,"layers":129,"entry":{"calls":1,"hidden":0,"actors":16},"nearby":{"calls":2,"hidden":0,"actors":16}}
+Pickup, dodge, elite and common warning gains [ 0.19, 6.9, 0.3648, 3.312 ]
+PASS baked geometry parity and hidden, revealed, defeated actor transitions
+
+PASS render17 2026-12-29T10:48:27.569Z
+
+BEGIN combat174 2026-12-29T10:48:27.570Z
+PASS 80 regional warden phases, ten terrain tells and six counter arts
+
+PASS combat174 2026-12-29T10:48:32.631Z
+
+BEGIN settings151 2026-12-29T10:48:32.632Z
+PASS settings groups, active state, support and licenses, three illustrated gestures, HUD sample and reload
+
+PASS settings151 2026-12-29T10:48:36.909Z
+
+BEGIN sites260 2026-12-29T10:48:36.910Z
+PASS stable city taps, assignment, readiness and editor isolation
+
+PASS sites260 2026-12-29T10:48:39.797Z
+
+BEGIN orderpaths270 2026-12-29T10:48:39.798Z
+PASS 768 regional jobs across 15 mechanics, valid paths, bounded input and recent-history rotation
+
+PASS orderpaths270 2026-12-29T10:48:40.149Z
