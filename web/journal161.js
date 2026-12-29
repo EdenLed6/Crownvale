@@ -91,6 +91,11 @@ function selectTab161(tab){
  if(projects)projects.hidden=done||!Array.from(projects.children).some(el=>el.tagName!=='SUMMARY'&&!el.hidden);
  if(typeof journalFilters189==='function')journalFilters189(root,available);
  if(typeof journalCourt219==='function')journalCourt219(root,tab);
+ const letters=root.querySelector('.letters219');
+ if(letters&&letters.parentElement!==root){
+  const anchor=active?root.querySelector('.chapterDetails260'):root.querySelector('.tabs161');
+  anchor.after(letters);
+ }
  if(typeof skillJournal250==='function')skillJournal250(root,tab);
  root.dataset.view161=tab;
  const card=root.closest('.card');card.scrollTop=0;
@@ -106,14 +111,107 @@ function syncJournal161(){
  for(const d of sections(next))if(expanded.has(key(d)))d.open=expanded.get(key(d));
  next.closest('.card').scrollTop=scroll;
 }
+// Keep one truthful next action across the city, journal and map.
+function objective260(s,g=activeQuest(s)){
+ const key=g.key;
+ let action=g.title,where=g.where,progress=progress17(g);
+ let reward=typeof questPay11==='function'?questPay11(s,g):'';
+ if(key==='main'){
+  if(story[s.chapter]){
+   reward='+45 XP';
+   if(g.ready)where='Journal';
+   else if(where.startsWith('Work')){
+    const plan=nextStep(s).op.startsWith('plan:');
+    action=(plan?'Building ':'Upgrading ')+g.title.split(' · ')[0];
+   }
+  }
+ }else if(/^case[0-2]$/.test(key)){
+  const i=Number(key.slice(4));
+  where='Tales › '+casePlaces[i];
+  action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
+ }else if(key==='pale'){
+  where='Briarwood · Tales › Pale King';
+  if(reward)reward='65 XP · Pale Fang · +4 attack';
+ }else if(key==='moon'){
+  action='Solve the ninth stone';
+  if(reward)reward='85 XP · Moonstone · +15 HP';
+ }else if(key==='bells'){
+  if(reward)reward='6 starsteel per trial victory';
+ }else if(g.price){
+  const stock=Object.keys(g.price)[0];
+  action=g.met?g.where:'Gather '+(g.price[stock]-s[stock])+' '+stock;
+  where=g.met?'Journal':'Journal · '+g.where;
+ }else if(g.order){
+  where=g.where+' · One trip';
+ }
+ return {...g,action,where,progress,reward};
+}
+function focusObjective260(root,g){
+ const obj=objective260(state,g);
+ const main=root.querySelector('[data-entry161="main"]');
+ const note=root.querySelector('.questNote'),current=note||main.querySelector('.trackChoice');
+ current.setAttribute('aria-current','step');
+ current.dataset.objective260=obj.key;
+ if(note){
+  const marker=document.createElement('div');
+  marker.className='marker17';
+  marker.innerHTML=icon(g.pic)+'<span></span>';
+  const badge=marker.querySelector('span');
+  note.querySelector('b').before(marker);
+  badge.textContent=(obj.action!==g.title?g.title:category161(g))+' · '+obj.progress;
+  note.querySelector('b').textContent=obj.action;
+  const route=note.querySelector(':scope > span');
+  if(route)route.textContent=obj.where;
+  const hint={moon:'Each line totals 15',bells:'Win and visit all seven rooms'}[g.key];
+  if(hint)note.querySelector('b').insertAdjacentText('afterend',hint);
+  const gift=note.querySelector('small')||document.createElement('small');
+  gift.textContent=obj.reward;
+  if(obj.reward)note.append(gift);
+  if(g.price&&g.met){
+   const send=root.querySelector('[data-deliver41="'+g.key+'"]');
+   if(send){
+    const stock=Object.keys(g.price)[0],held=state[stock];
+    send.textContent=g.where+' · '+held+' → '+(held-g.price[stock]);
+    route.remove();note.append(send);
+    badge.textContent='Delivery · '+obj.progress;
+    note.querySelector('b').textContent=g.title;
+   }
+  }
+  const chapter=root.querySelector('.chapter161');
+  root.classList.add('sideFocus260');
+  if(chapter)chapter.prepend('Campaign · ');
+  const art=root.querySelector('.chronicle');
+  const lore=root.querySelector('.chapterDetails260');
+  if(art&&lore){
+   const summary=lore.querySelector('summary');
+   summary.textContent='Chapter details';
+   summary.after(art);
+   const gifts=root.querySelector('.chapterGifts15');
+   if(gifts)art.after(gifts);
+   for(const step of root.querySelectorAll('.journalGoal'))lore.append(step);
+   main.after(lore);
+  }
+  main.querySelector('.replace161')?.remove();
+  const track=main.querySelector('.trackChoice');
+  if(!track.disabled)track.querySelector('b').textContent='Track campaign';
+ }else{
+  current.querySelector('strong').textContent=obj.action;
+  current.querySelector('strong + span').textContent=obj.where+' · '+obj.progress;
+  const badge=current.querySelector('b');
+  if(obj.reward&&!g.ready){
+   badge.textContent=obj.reward;
+   root.querySelector('.chapterGifts15 > b')?.remove();
+  }else badge.remove();
+  current.classList.add('current260');
+  current.setAttribute('aria-disabled','true');
+ }
+}
 function arrangeFocus17(root,g){
  const pins=root.querySelector('.pinStrip41'),note=root.querySelector('.questNote');
  const main=root.querySelector('[data-entry161="main"]');
  if(!note){
   const end=root.querySelector('.chapterGifts15,[data-do=claim]')||root.querySelector(':scope > p')||main;
   if(pins)end.after(pins);
-  const badge=main.querySelector('.trackChoice b');
-  if(!g.done)badge.textContent='★ Primary';
   if(state.chapter===0&&!g.ready&&g.where.startsWith('Build')){
    const hint=document.createElement('small');hint.className='place17';
    hint.textContent='Choose land, then tap Place';
@@ -121,25 +219,11 @@ function arrangeFocus17(root,g){
   }
   return;
  }
- const label=document.createElement('div');label.className='marker17';
- label.innerHTML=icon(g.pic)+'<span>Primary · '+category161(g)+'</span>';
- note.prepend(label);
- const route=note.querySelector(':scope > span');
- if(g.key==='pale')route.textContent='Briarwood · Tales › Pale King';
- note.querySelector('b').textContent=g.title+' · '+progress17(g);
- if(g.order){
-  if(!g.price)route.textContent=g.where+' · One trip';
-  const send=root.querySelector('[data-deliver41="'+g.key+'"]');
-  if(send){
-   const stock=Object.keys(g.price)[0],held=state[stock];
-   send.textContent=g.where+' · '+held+' → '+(held-g.price[stock]);
-   route.remove();note.append(send);
-  }
- }
 }
 function bindJournal161(root){
  arrangeFocus17(root,activeQuest(state));
  if(typeof journalArt189==='function')journalArt189(root);
+ focusObjective260(root,activeQuest(state));
  if(typeof caseJournal189==='function')root.querySelector('.sideQuests')?.insertAdjacentHTML('beforebegin',caseJournal189(state));
  if(typeof course190==='function')course190(root);
  if(typeof chronicleNote190==='function')root.insertAdjacentHTML('beforeend',chronicleNote190(state));

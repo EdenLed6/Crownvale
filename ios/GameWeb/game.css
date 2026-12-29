@@ -262,3 +262,6 @@ h3{margin:15px 0 6px;color:var(--gold)}
  .cityServices button{flex-direction:column;height:54px;gap:0;font-size:11px}
  .cityServices i{width:29px}
 }
+.siteAction260{position:absolute;left:0;top:0;transform:translate(-50%,-100%);gap:3px;width:84px;height:44px;background:#145146;color:#ffedc5;border:1.5px solid #f1c578;border-radius:14px;font:13px Nunito,sans-serif;box-shadow:0 2px 3px #20172866}
+.siteAction260 :is(i,svg),.questSite260>i{width:23px;height:23px}
+.banner.questSite260{border:2px solid #ffcc62;min-height:44px}

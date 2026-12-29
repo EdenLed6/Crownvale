@@ -8,7 +8,7 @@ function startTrail161(s,j){
  for(const g of all){
   const match=questMatches161(s,g,j),rank=visible.findIndex(t=>t.key===g.key);
   if(rank!==0&&!match)continue;
-  j.trail161.push({key:g.key,rank,match,title:g.title.slice(0,96),before:String(g.progress).slice(0,24),ready:!!g.ready});
+  j.trail161.push({key:g.key,rank,match,title:(match?objective260(s,g).action:g.title).slice(0,96),before:String(g.progress).slice(0,24),ready:!!g.ready});
  }
 }
 function validTrail161(a){

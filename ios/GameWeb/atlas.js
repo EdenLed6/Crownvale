@@ -181,6 +181,7 @@ function atlasPreview(key){
  if(typeof activity229==='function')activity229(parent,key,data,destination);
  if(typeof chooseTrip239==='function')chooseTrip239(parent.querySelector('.worldSheet'),g,paired,leadWolf);
  if(typeof focusTrip250==='function')focusTrip250(parent.querySelector('.worldSheet'),key,data,destination);
+ if(typeof arrangeTrip260==='function')arrangeTrip260(parent.querySelector('.worldSheet'),data,destination);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;

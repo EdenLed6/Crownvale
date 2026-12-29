@@ -273,6 +273,9 @@ h3{margin:15px 0 6px;color:var(--gold)}
  .cityServices button{flex-direction:column;height:54px;gap:0;font-size:11px}
  .cityServices i{width:29px}
 }
+.siteAction260{position:absolute;left:0;top:0;transform:translate(-50%,-100%);gap:3px;width:84px;height:44px;background:#145146;color:#ffedc5;border:1.5px solid #f1c578;border-radius:14px;font:13px Nunito,sans-serif;box-shadow:0 2px 3px #20172866}
+.siteAction260 :is(i,svg),.questSite260>i{width:23px;height:23px}
+.banner.questSite260{border:2px solid #ffcc62;min-height:44px}
 
 .townbar,.tiers,.compare,.brushes>div,.streetTop{display:flex;align-items:stretch;gap:5px}
 .townbar{margin-bottom:10px}
@@ -4113,6 +4116,19 @@ html.still6 #hud :is(.answer151,.guard151){animation:none}
 #modal .folio .questNote .send41{margin:3px 0 0;background:#ffdc96;color:#492b19;text-shadow:none}
 #modal .folio .place17{display:block;color:#ffdf9a;letter-spacing:0;text-transform:none;font:800 13px/1.35 Nunito;margin-top:3px}
 #modal .folio .pinStrip41{margin:10px 0 14px}
+#modal .journalPage .folio [aria-current=step]{background:#154942;color:#fff1ce;box-shadow:none}
+#modal .journalPage .folio .current260{cursor:default;padding:11px;gap:9px}
+#modal .journalPage .folio .current260 strong{display:block;font:900 17px/1.15 Nunito;margin-bottom:4px}
+#modal .journalPage .folio .current260 i{width:32px;height:32px;flex:none}
+#modal .journalPage .folio .current260 b{color:#ffdf9a}
+#modal .journalPage .folio .questNote .marker17{margin-bottom:2px}
+#modal .journalPage .folio .chapterDetails260 summary{min-height:44px;align-content:center}
+#modal .journalPage .folio.sideFocus260 .chapter161{font-size:14px}
+#modal .journalPage .folio.sideFocus260>.sealTrack{display:none}
+@media(max-height:440px) and (orientation:landscape){
+ #modal .journalPage .folio .questNote .scene189{float:right;width:33%;margin:0 0 0 8px}
+ #modal .journalPage .folio>.chronicle{max-height:60px;overflow:hidden}
+}
 
 /* A single badge identifies the strongest reason to travel. Never changes the pin hit box. */
 #modal .cvChart [data-quest161]{--quest-ink:#ffdb70;--quest-bg:#69351a}
@@ -4265,6 +4281,19 @@ html.still6 #hud :is(.answer151,.guard151){animation:none}
  #modal .cvChart .atlasTask :is(strong,small){display:block}
 }
 #modal .cvChart:has(.worldSheet) .lead175{visibility:hidden!important}
+
+/* One gold destination. A side quest preview keeps its own emblem. */
+#modal .cvChart .cvPin.tracked260 .cvRibbon,
+#modal .cvChart .cvPin.home260 .cvRibbon{background:#492f1d;outline:2px solid #ffd56d;outline-offset:1px}
+#modal .cvChart .cvPin.tracked260 .lead175{background:#ffdc84;color:#352318;border-color:#352318}
+#modal .cvChart .cvPin.tracked260 .lead175 em{color:#493012}
+#modal .cvChart .cvPin.home260 small{display:block;white-space:normal;text-align:center;max-width:95px;color:#ffe19a;line-height:1.12}
+#modal .cvChart .worldSheet.itinerary190>.split .preferred260{background:#156455;border:2px solid #ffe395}
+#modal .cvChart .worldSheet.itinerary190>.split:has(.preferred260) .cta:not(.preferred260),
+#modal .cvChart .worldSheet.itinerary190 .enter219.alternative260{background:#142937;border-color:#708b90;box-shadow:none}
+#modal .cvChart .worldSheet.itinerary190 .go229.preferred260 small{font-size:10px;letter-spacing:0;text-transform:none}
+#modal .questRows175 [aria-current=step]{background:#154745;border-color:#f1c77c}
+#modal .questRows175 [aria-current=step] strong{color:#ffde92}
 
 .road179{background:linear-gradient(115deg,#16332f,#192827);border:1px solid #5b8375;border-radius:12px;color:#eedeba;padding:9px 12px;margin:8px 0;line-height:1.35;font-size:14px;text-align:left}
 .road179 summary,.road179 strong{color:#a5ecd4;cursor:pointer;font-weight:700;font-size:15px;line-height:26px}
@@ -5683,6 +5712,31 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 #modal .technique250 .technique42{border:0;margin:0;padding:4px 12px 12px}
 #modal .station .blocker{display:flex;align-items:center;justify-content:center;gap:8px;margin-block:6px;background:#3c2729;color:#ffe3b7;border:1px solid #915a46;border-radius:9px;padding:7px}
 #modal .station .blocker small{display:inline-block;margin-left:8px;color:#edd7c2}
+#modal .find250 .purpose260{border:1px solid #8ba5a7;border-radius:10px;min-height:44px;width:94px;padding:0 4px;font:700 13px Nunito,sans-serif;background:#183642;color:#ffedce;color-scheme:dark}
+#modal .find250 input{min-width:0}
+#modal .find250 input:placeholder-shown + button{display:none}
+#modal .sites .site .use260,#modal .sites .site .task260{display:block;font:600 13px/1.22 Nunito,sans-serif;color:#d1dddf;overflow-wrap:anywhere}
+#modal .sites .site .task260{display:flex;align-items:center;gap:3px;color:#ffda8c;font-weight:800}
+#modal .sites .site .task260 i{width:16px;height:16px}
+#modal .sites .site .yield14 span{min-width:0;overflow-wrap:anywhere}
+#modal .hall14 .sites .site>b{overflow-wrap:anywhere}
+@media(max-width:325px){
+ #modal .find250 .purpose260{width:82px;padding:0 1px}
+ #modal .find250 input{padding-inline:6px}
+}
+#modal .find250{position:relative}
+#modal .find250 input:not(:placeholder-shown){padding-right:43px}
+#modal .find250 button{position:absolute;right:98px;background:none;box-shadow:none;border:0}
+#modal .hint260{display:flex;align-items:center;gap:10px;margin-top:6px;background:#213d46;color:#fff0d4;font-size:14px;text-align:left;padding:10px;border-radius:10px}
+#modal .hint260 i{width:28px;height:28px}
+#modal .hint260 small,#modal .useDetail260{display:block;font:700 13px/1.25 Nunito,sans-serif;color:#a3e3d5}
+#modal .stationArt .useDetail260{overflow-wrap:anywhere}
+@media(max-width:325px){#modal .find250 button{right:86px}}
+@media(max-width:310px){
+ #modal .hall14 .headrow>i{display:none}
+ #modal .hall14 .headrow{column-gap:4px}
+ #modal .hall14 .headrow:not(:has(.dvBack))>h2{grid-column:1/3}
+}
 </style></head>
 <body style="margin:0">
 <canvas aria-label="Crownvale 3D world" style="width:100vw;height:100dvh;display:block"></canvas>
@@ -12286,9 +12340,9 @@ function activeQuest(s){
  return g.key!=='main'&&(g.done||g.lock)?questGuide(s,'main'):g;
 }
 function questRibbon(s){
- const g=activeQuest(s),extra=guides41(s).length-1;
- const label=(g.key==='main'?(story[s.chapter]?'Chapter '+(s.chapter+1):'Saga'):category161(g))+(extra?' +'+extra:'');
- return btn('quest',icon(g.pic)+'<span><small class="tracking">'+label+' · '+g.progress+(g.key==='main'&&story[s.chapter]?' goals':'')+'</small><strong>'+g.title+'</strong>'+g.where+'</span><b><em>'+g.progress+'</em><svg aria-hidden="true" width="13" height="19" viewBox="0 0 12 18"><path fill="currentColor" d="M1 1h10v16l-5-4-5 4Z"/></svg></b>','frame quest '+(g.ready?'ready':''));
+ const g=objective260(s);
+ const label=g.key==='main'?(story[s.chapter]?'Chapter '+(s.chapter+1):'Saga'):category161(g);
+ return btn('quest',icon(g.pic)+'<span><small class="tracking">'+label+' · '+g.progress+(g.key==='main'&&story[s.chapter]?' goals':'')+'</small><strong>'+escapeVale(g.action)+'</strong>'+escapeVale(g.where)+'</span><b><em>'+g.progress+'</em><svg aria-hidden="true" width="13" height="19" viewBox="0 0 12 18"><path fill="currentColor" d="M1 1h10v16l-5-4-5 4Z"/></svg></b>','frame quest '+(g.ready?'ready':''));
 }
 function bindQuestTracker(){
  const journal=modal.querySelector('.folio');
@@ -12345,7 +12399,7 @@ function questDetail(){
  (goals.length>1?goals.map(([pic,label,done],i)=>i===current&&pic!=='map'&&!complete()?'':'<div class="journalGoal">'+icon(pic)+label+'<b>'+(done||complete()?'✓':'0/1')+'</b></div>').join(''):'')+
  (complete()?cta('claim',icon('chest')+'Claim reward · +45 XP'):'<div class="spoils chapterGifts15">'+icon('chest')+'<span>On completion</span>'+prices(q[5])+'<b>+45 XP</b></div>')+index+side+board+
  (n===9&&pendingRestoration(s).wood?'<details><summary>Restoration grant</summary>'+prices(pendingRestoration(s))+'</details>':'')+
- '<details><summary>Story</summary><p class="inscription">'+clues[n]+'</p><p>'+q[2]+'</p></details></div>';
+ '<details class="chapterDetails260"><summary>Story</summary><p class="inscription">'+clues[n]+'</p><p>'+q[2]+'</p></details></div>';
 }
 function briefing(id){
  const [name,lore,pic,req]=zones[id];if(state.chapter<req)return;
@@ -12425,15 +12479,15 @@ function privacyPanel(){
 
 function showLicenses(){document.querySelector('.legal').textContent="The MIT License\n\nCopyright © 2010-2023 three.js authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n\nCopyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\nCopyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito) Nunito-Italic[wght].ttf: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n"}
 function townFocus(){
- const a=nextStep(state),isUpgrade=a.op.startsWith('inspect:');
- const b=state.town[isUpgrade?Number(a.op.split(':')[1]):a.op==='smith'?state.town.findIndex(b=>b.t==='forge'):0];
+ const target=siteTarget260(state);
+ const b=target||state.town[0];
  const tag=document.createElement('button');
  const cap=lockReason(state,b.t,b.l);
  const ready=!cap&&state.domain.bars>=refineNeeded(b)&&canPay(state,price(b.t,b.l));
- tag.className='banner'+(isUpgrade||a.op==='smith'?' active':'');
+ tag.className='banner'+(target?' active questSite260':'');
  tag.dataset.do='inspect:'+state.town.indexOf(b);
  tag.setAttribute('aria-label','Manage '+structures[b.t][0]+' level '+b.l);
- tag.innerHTML='<em class="nameplate151"><span>'+b.l+'</span>'+structures[b.t][0]+(ready?'<b>↑</b>':'')+'</em>';
+ tag.innerHTML=(target?glyph('crown'):'')+'<em class="nameplate151"><span>'+b.l+'</span>'+structures[b.t][0]+(ready?'<b>↑</b>':'')+'</em>';
  if(typeof portrait190==='function')tag.querySelector('.nameplate151').insertAdjacentHTML('beforeend',portrait190(state,b.t));
  pins.append(tag);pinList.push({el:tag,n:b,y:b.t==='keep'?5.92:3.17,banner:true});
 }
@@ -17290,10 +17344,12 @@ function management(i,paid=false){
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
  const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
- const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
+ const [benefit,nameLine,amount]=now[0],parts=nameLine.split(' / ');
+ const trigger=yields[t]?'Every '+rate239(state,b):parts.length===1?'Permanent':expansions[t]?'Each saga win':t==='guild'?'Each dungeon win':'Each harvest';
+ const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+(lock.startsWith('Highkeep')?'Requires ':'')+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / '+rate239(state,b)+'<small class="auto229">Level '+l+'</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+glyph(benefit)+amount+' '+parts[0]+'<small class="useDetail260">'+trigger+'</small></span></div>'+
   (upgrading?upgradeCrew229(state,upgrading):'')+
   production229(state,i)+
   (typeof stationGuard229==='function'?stationGuard229(state,t,i):'')+
@@ -17313,17 +17369,17 @@ function management(i,paid=false){
  }
 }
 function upgrades(filter='all'){
- const a=nextStep(state),counts={},sites=state.town.map((b,i)=>{
+ const target=typeof siteTarget260==='function'?siteTarget260(state):null,counts={},sites=state.town.map((b,i)=>{
   const {t,l}=b,[name,pic]=structures[t],lock=lockReason(state,t,l);
   const active=state.jobs16&&jobsHere16(state,b);
   const rank=active?'working':l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
-  const marker={working:'helm',ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
+  const marker={working:'helm',ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=target===b;
   const id=sumCount(state,t)>1?' '+(counts[t]=(counts[t]||0)+1):'';
   const title=name+id,desc={working:'Upgrading',ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
   const role=b.school?icon(buildingRoles[b.school][0]):l>=4?icon('helm'):'';
   const flow=siteYield14(b);
   const gap=rank==='cost'&&Object.entries({...price(t,l),bars:refineNeeded(b)}).find(([k,n])=>stockCount(k)<n);
-  const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
+  const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.startsWith('Highkeep ')?glyph('crown')+lock.slice(9):lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Upgrade':'Max';
   const roleName=b.school?buildingRoles[b.school][1]:role?'Free role':'';
   return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every '+rate239(state,b):'')+', '+desc+(role?', '+roleName:''))};
  });
@@ -19511,6 +19567,7 @@ function atlasPreview(key){
  if(typeof activity229==='function')activity229(parent,key,data,destination);
  if(typeof chooseTrip239==='function')chooseTrip239(parent.querySelector('.worldSheet'),g,paired,leadWolf);
  if(typeof focusTrip250==='function')focusTrip250(parent.querySelector('.worldSheet'),key,data,destination);
+ if(typeof arrangeTrip260==='function')arrangeTrip260(parent.querySelector('.worldSheet'),data,destination);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -21997,7 +22054,7 @@ function jobButton41(s,g){
  const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=3;
  const conflict=orderConflict41(s,g,false),overlap=orderConflict41(s,g,true);
  const locked=conflict||g.lock||g.done&&g.key!=='main';
- const count15=g.key==='main'&&story[s.chapter]&&!g.ready&&g.pic!=='map'?'0/1':progress17(g);
+ const count15=progress17(g);
  const shift15=!first&&!pinned&&!locked&&activeQuest(s).key!=='main'?'Replace '+activeQuest(s).title:'';
  const caption=conflict?'Finish the matching order first':locked?g.done?'✓ Complete':g.lock:g.where;
  const pay11=typeof questPay11==='function'?questPay11(s,g):'';
@@ -35069,11 +35126,10 @@ function siegeAction14(cmd){
 <script>'use strict';
 function siteYield14(b){
  const {t,l}=b,shared=['forge','garden','granary'].includes(t),best=shared?lvl(state,t):l;
- const [key,name,val]=buildingStats(t,best)[0],after=buildingStats(t,Math.max(best,Math.min(12,l+1)))[0][2];
- const unit=yields[t]?'/'+batch239(state,b)/60000+'m':name.includes(' / ')?'/ '+name.split(' / ')[1]:name;
- const amount=val+(val!==after?'→'+after:'');
+ const [key,name,val]=buildingStats(t,best,b)[0];
+ const output=yields[t]?val+'/'+batch239(state,b)/60000+'min':t==='keep'?'Max Lv.'+val:val+' '+name.replace('/ saga','/ saga win');
  const info=yields[t]?'Max '+(typeof cap16==='function'?cap16(state,b):3*l):name.includes(' / ')?name:'Permanent · '+name;
- return '<small class="yield14" title="'+info+'">'+glyph(key)+amount+(yields[t]?'':' ')+unit+'</small>';
+ return '<small class="yield14" title="'+info+'">'+glyph(key)+'<span>'+output+'</span></small>';
 }
 function layoutHall14(root){
  const card=root.querySelector('.card'),row=card.querySelector('.realmRoad13');
@@ -35095,11 +35151,15 @@ function layoutHall14(root){
  nav.forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
 }
 function readHall14(root){
- return {search250:root.querySelector('.find250 input')?.value,tab:root.querySelector('.wards7[open]')?'wards7':root.querySelector('.paths8[open]')?'paths8':''};
+ return {purpose260:root.querySelector('.purpose260')?.value,search250:root.querySelector('.find250 input')?.value,tab:root.querySelector('.wards7[open]')?'wards7':root.querySelector('.paths8[open]')?'paths8':''};
 }
 function restoreHall14(root,memo){
  const input=root.querySelector('.find250 input');
- if(input&&memo.search250){input.value=memo.search250;input.dispatchEvent(new Event('input'))}
+ if(input&&(memo.search250||memo.purpose260)){
+  const purpose=root.querySelector('.purpose260');
+  if(purpose&&memo.purpose260)purpose.value=memo.purpose260;
+  input.value=memo.search250||'';input.dispatchEvent(new Event('input'));
+ }
  if(memo.tab)root.querySelector('.'+memo.tab+' > summary').click();
 }
 // Mirror the actual conditions at return. Looking at the exit must never award progress.
@@ -35691,7 +35751,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 25.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 26.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -35755,7 +35815,7 @@ function probeText1810(){
   const ms=percentile1810(r,.95);
   return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
  });
- return ['Crownvale 25.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+ return ['Crownvale 26.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
 }
 function report1810(){
  const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
@@ -37507,6 +37567,11 @@ function selectTab161(tab){
  if(projects)projects.hidden=done||!Array.from(projects.children).some(el=>el.tagName!=='SUMMARY'&&!el.hidden);
  if(typeof journalFilters189==='function')journalFilters189(root,available);
  if(typeof journalCourt219==='function')journalCourt219(root,tab);
+ const letters=root.querySelector('.letters219');
+ if(letters&&letters.parentElement!==root){
+  const anchor=active?root.querySelector('.chapterDetails260'):root.querySelector('.tabs161');
+  anchor.after(letters);
+ }
  if(typeof skillJournal250==='function')skillJournal250(root,tab);
  root.dataset.view161=tab;
  const card=root.closest('.card');card.scrollTop=0;
@@ -37522,14 +37587,107 @@ function syncJournal161(){
  for(const d of sections(next))if(expanded.has(key(d)))d.open=expanded.get(key(d));
  next.closest('.card').scrollTop=scroll;
 }
+// Keep one truthful next action across the city, journal and map.
+function objective260(s,g=activeQuest(s)){
+ const key=g.key;
+ let action=g.title,where=g.where,progress=progress17(g);
+ let reward=typeof questPay11==='function'?questPay11(s,g):'';
+ if(key==='main'){
+  if(story[s.chapter]){
+   reward='+45 XP';
+   if(g.ready)where='Journal';
+   else if(where.startsWith('Work')){
+    const plan=nextStep(s).op.startsWith('plan:');
+    action=(plan?'Building ':'Upgrading ')+g.title.split(' · ')[0];
+   }
+  }
+ }else if(/^case[0-2]$/.test(key)){
+  const i=Number(key.slice(4));
+  where='Tales › '+casePlaces[i];
+  action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
+ }else if(key==='pale'){
+  where='Briarwood · Tales › Pale King';
+  if(reward)reward='65 XP · Pale Fang · +4 attack';
+ }else if(key==='moon'){
+  action='Solve the ninth stone';
+  if(reward)reward='85 XP · Moonstone · +15 HP';
+ }else if(key==='bells'){
+  if(reward)reward='6 starsteel per trial victory';
+ }else if(g.price){
+  const stock=Object.keys(g.price)[0];
+  action=g.met?g.where:'Gather '+(g.price[stock]-s[stock])+' '+stock;
+  where=g.met?'Journal':'Journal · '+g.where;
+ }else if(g.order){
+  where=g.where+' · One trip';
+ }
+ return {...g,action,where,progress,reward};
+}
+function focusObjective260(root,g){
+ const obj=objective260(state,g);
+ const main=root.querySelector('[data-entry161="main"]');
+ const note=root.querySelector('.questNote'),current=note||main.querySelector('.trackChoice');
+ current.setAttribute('aria-current','step');
+ current.dataset.objective260=obj.key;
+ if(note){
+  const marker=document.createElement('div');
+  marker.className='marker17';
+  marker.innerHTML=icon(g.pic)+'<span></span>';
+  const badge=marker.querySelector('span');
+  note.querySelector('b').before(marker);
+  badge.textContent=(obj.action!==g.title?g.title:category161(g))+' · '+obj.progress;
+  note.querySelector('b').textContent=obj.action;
+  const route=note.querySelector(':scope > span');
+  if(route)route.textContent=obj.where;
+  const hint={moon:'Each line totals 15',bells:'Win and visit all seven rooms'}[g.key];
+  if(hint)note.querySelector('b').insertAdjacentText('afterend',hint);
+  const gift=note.querySelector('small')||document.createElement('small');
+  gift.textContent=obj.reward;
+  if(obj.reward)note.append(gift);
+  if(g.price&&g.met){
+   const send=root.querySelector('[data-deliver41="'+g.key+'"]');
+   if(send){
+    const stock=Object.keys(g.price)[0],held=state[stock];
+    send.textContent=g.where+' · '+held+' → '+(held-g.price[stock]);
+    route.remove();note.append(send);
+    badge.textContent='Delivery · '+obj.progress;
+    note.querySelector('b').textContent=g.title;
+   }
+  }
+  const chapter=root.querySelector('.chapter161');
+  root.classList.add('sideFocus260');
+  if(chapter)chapter.prepend('Campaign · ');
+  const art=root.querySelector('.chronicle');
+  const lore=root.querySelector('.chapterDetails260');
+  if(art&&lore){
+   const summary=lore.querySelector('summary');
+   summary.textContent='Chapter details';
+   summary.after(art);
+   const gifts=root.querySelector('.chapterGifts15');
+   if(gifts)art.after(gifts);
+   for(const step of root.querySelectorAll('.journalGoal'))lore.append(step);
+   main.after(lore);
+  }
+  main.querySelector('.replace161')?.remove();
+  const track=main.querySelector('.trackChoice');
+  if(!track.disabled)track.querySelector('b').textContent='Track campaign';
+ }else{
+  current.querySelector('strong').textContent=obj.action;
+  current.querySelector('strong + span').textContent=obj.where+' · '+obj.progress;
+  const badge=current.querySelector('b');
+  if(obj.reward&&!g.ready){
+   badge.textContent=obj.reward;
+   root.querySelector('.chapterGifts15 > b')?.remove();
+  }else badge.remove();
+  current.classList.add('current260');
+  current.setAttribute('aria-disabled','true');
+ }
+}
 function arrangeFocus17(root,g){
  const pins=root.querySelector('.pinStrip41'),note=root.querySelector('.questNote');
  const main=root.querySelector('[data-entry161="main"]');
  if(!note){
   const end=root.querySelector('.chapterGifts15,[data-do=claim]')||root.querySelector(':scope > p')||main;
   if(pins)end.after(pins);
-  const badge=main.querySelector('.trackChoice b');
-  if(!g.done)badge.textContent='★ Primary';
   if(state.chapter===0&&!g.ready&&g.where.startsWith('Build')){
    const hint=document.createElement('small');hint.className='place17';
    hint.textContent='Choose land, then tap Place';
@@ -37537,25 +37695,11 @@ function arrangeFocus17(root,g){
   }
   return;
  }
- const label=document.createElement('div');label.className='marker17';
- label.innerHTML=icon(g.pic)+'<span>Primary · '+category161(g)+'</span>';
- note.prepend(label);
- const route=note.querySelector(':scope > span');
- if(g.key==='pale')route.textContent='Briarwood · Tales › Pale King';
- note.querySelector('b').textContent=g.title+' · '+progress17(g);
- if(g.order){
-  if(!g.price)route.textContent=g.where+' · One trip';
-  const send=root.querySelector('[data-deliver41="'+g.key+'"]');
-  if(send){
-   const stock=Object.keys(g.price)[0],held=state[stock];
-   send.textContent=g.where+' · '+held+' → '+(held-g.price[stock]);
-   route.remove();note.append(send);
-  }
- }
 }
 function bindJournal161(root){
  arrangeFocus17(root,activeQuest(state));
  if(typeof journalArt189==='function')journalArt189(root);
+ focusObjective260(root,activeQuest(state));
  if(typeof caseJournal189==='function')root.querySelector('.sideQuests')?.insertAdjacentHTML('beforebegin',caseJournal189(state));
  if(typeof course190==='function')course190(root);
  if(typeof chronicleNote190==='function')root.insertAdjacentHTML('beforeend',chronicleNote190(state));
@@ -37756,6 +37900,11 @@ function paintMap175(s,places,data,filter,focus){
  const a=atlas23,chart=modal.querySelector('.cvChart');
  a.filter175=filter;a.focus175=focus;
  const rows=a.rows175=questRows175(s,data,filter);
+ // An accepted side quest must never outrank the tracked chapter by insertion order.
+ if(filter==='active'){
+  const rank=g=>g.key===data.tracked[0].key?-1:g.kind==='ready'?0:g.key==='main'?1:2;
+  rows.sort((a,b)=>rank(a)-rank(b));
+ }
  const viewed=rows.find(g=>g.key===focus);
  const order=viewed?[viewed,...rows.filter(g=>g!==viewed)]:rows;
  const dock=chart.querySelector('.atlasTask');
@@ -37781,8 +37930,9 @@ function paintMap175(s,places,data,filter,focus){
    }else link(pinAt(places.findIndex(p=>p[0]===key)),g);
   }
  }
- const prominent=viewed||order.find(g=>g.kind==='primary'||g.kind==='ready')||order[0];
- const named=prominent?.areas.length||prominent?.tool?prominent:order.find(g=>g.areas.length||landmark175(g));
+ const tracked=filter==='active'&&order.find(g=>g.key===data.tracked[0].key);
+ const prominent=viewed||tracked||order.find(g=>g.kind==='primary'||g.kind==='ready')||order[0];
+ const named=prominent;
  let label=false;
  for(const [el,group] of targets){
   const g=group[0],pin=el.classList.contains('cvPin'),kind=el.dataset.gate15?'locked':g.kind;
@@ -37794,17 +37944,33 @@ function paintMap175(s,places,data,filter,focus){
   el.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="mark175">'+mark+'</span>');
   if(selected){
    label=true;el.classList.add('focus175');
-   const info=g.ready?'':g.progress;
+   if(g===tracked&&kind==='primary'){
+    el.classList.add('tracked260');
+    el.setAttribute('aria-label','Tracked quest, '+el.getAttribute('aria-label'));
+   }
+   const info=g.ready?'':g===tracked?progress17(g):g.progress;
    el.insertAdjacentHTML('beforeend','<span class="lead175" aria-hidden="true"><b>'+escapeVale(g.title)+'</b>'+(info?'<em>'+escapeVale(info)+'</em>':'')+'</span>');
   }
  }
- const g=label?named:prominent,world=g&&(g.areas.length||g.tool||g.kind==='ready');
+ const g=label?named:prominent,world=!!g&&(g.areas.length||g.tool||g.kind==='ready');
+ const town=g&&g===tracked&&!world&&!g.done;
+ const objective=g&&g===tracked&&typeof objective260==='function'?objective260(s,data.tracked[0]):null;
+ if(town){
+  const home=chart.querySelector('.cvPin[data-do="cityMap"]');
+  if(home){
+   home.classList.add('home260');
+   home.querySelector('.cvRibbon small').textContent=objective?.action||g.title;
+   home.setAttribute('aria-label','Crownvale, '+g.title+', '+g.where);
+  }
+ }
  const title=filter==='active'?'Quests':mapTabs175[filter];
- const line=world?(g.ready?'Claim in Journal':g.key==='pale'?'Briarwood':g.where):'Town · Check Journal';
+ const line=world?(g.ready?'Claim in Journal':g.key==='pale'?'Briarwood':g.where):town?g.where:'Town · Check Journal';
  const hint=world?(label?line:g.title):filter==='active'&&g?'Town objective':rows.length+' quests';
- const text=world&&!label?line:g?.ready?'Reward ready':g&&landmark175(g)?g.progress+' · '+category161(g):filter==='active'?'Active · '+rows.length:rows.length+' quests';
+ const text=town?line:world&&!label?line:g?.ready?'Reward ready':
+  g&&landmark175(g)?objective?.action||g.progress+' · '+category161(g):
+  label&&g===tracked?tripKind260(g,a.mode):filter==='active'?'Active · '+rows.length:rows.length+' quests';
  const tag='<span class="tab175">'+title+' <b>⌃</b></span>';
- const detail=world&&g.key==='pale'?'Pale King · Briarwood':hint;
+ const detail=town?'In the city':world&&g.key==='pale'?'Pale King · Briarwood':hint;
  if(filter==='active'&&dock.classList.contains('case9')&&!world&&!viewed){
   dock.insertAdjacentHTML('afterbegin',tag);
  }else{
@@ -37814,17 +37980,25 @@ function paintMap175(s,places,data,filter,focus){
  if(filter==='active'&&a.mode!=='royal'&&g?.areas.some(k=>atlasMode(k)===a.mode))
   chart.querySelector('.atlasTabs .chosen')?.classList.add('questRoute');
 }
+function tripKind260(g,mode){
+ if(g.key==='pale')return 'Special hunt';
+ if(landmark175(g))return 'Investigation';
+ return mode==='royal'?'Dungeon':mode==='wild'?'Explore':'Frontier';
+}
 function mapBook175(){
  const a=atlas23,chart=modal.querySelector('.cvChart');
  const tabs=Object.entries(mapTabs175).map(([k,name])=>'<button data-do="filter175:'+k+'" aria-pressed="'+(a.filter175===k)+'">'+name+'</button>').join('');
  const choices=new Set([...mapGuides161(state).accepted,questGuide(state,'main')].map(g=>g.key));
+ const active=a.filter175==='active'?objective260(state):null;
  const rows=a.rows175.map(g=>{
   const mode=landmark175(g)?'royal':atlasMode(g.areas[0]||''),kind=g.kind;
   const info=g.ready?'Claim in Journal':g.key==='pale'?'Briarwood · Special hunt':(mode&&!landmark175(g)?mapNames175[mode]+' › ':'')+g.where;
   const tag=mode?'button':'div';
   const select=!g.local&&(kind==='offer'||kind==='secondary'&&choices.has(g.key));
-  const label=(kind==='primary'?'Primary · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
-  const row='<'+tag+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(g.progress||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
+  const current=g.key===active?.key;
+  const next=current&&active.action!==g.title&&!g.ready?active.action+' · ':'';
+  const label=(current?'Tracked · '+next:g.key==='main'?'Campaign · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
+  const row='<'+tag+(current?' aria-current="step"':'')+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(progress17(g)||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
  chart.querySelector('.worldSheet')?.remove();
@@ -37938,6 +38112,60 @@ function correctRisk179(stakes){
  const required=Math.max(0,...stakes.map(r=>Number(/^Risk ([1-5])\+ required$/.exec(r.reason)?.[1]||0)));
  return required?'<button class="take179" data-do="min179:'+required+'">Preview risk '+required+'</button>':'';
 }
+
+// Use the actual activity's credit check. A preview never changes quest tracking.
+function arrangeTrip260(sheet,data,destination){
+ const scroll=sheet.querySelector('.atlasScroll91');
+ const selected=sheet.querySelector('.selected250');
+ const wanted=selected||sheet.querySelector('.split [data-credit229="yes"]');
+ const tracked=data.tracked[0];
+ if(!scroll||!wanted)return;
+ const op=wanted.dataset.do;
+ wanted.classList.add('preferred260');
+ if(!wanted.closest('.split'))return;
+ const hunt=op==='wolf11',zone=op.startsWith('zone:');
+ const current=selected?atlas23.rows175.find(g=>g.key===atlas23.focus175):tracked;
+ const title=zone?'Dungeon':hunt?'Hunt':destination.wild?'Explore':destination.under43?'Cavern':'Frontier';
+ const label=wanted.querySelector('small');
+ if(label)label.textContent=(wanted.dataset.credit229==='yes'?'Tracked':'Selected')+' · '+title;
+ if(destination.wild&&op.startsWith('wild:')){
+  wanted.innerHTML=icon('map')+'Explore';
+  wanted.setAttribute('aria-label','Explore · '+(current?.title||'Wilderness'));
+  wanted.parentElement.prepend(wanted);
+ }
+ const list=scroll.querySelector('.questList161');
+ const focus=hunt?scroll.querySelector('.hunt17'):list;
+ if(!focus||!current)return;
+ if(!hunt){
+  const row=[...focus.querySelectorAll('[data-matches161]')].find(el=>el.dataset.matches161===current.key);
+  if(!row)return;
+  const meter=row.querySelector('b');
+  if(meter&&current.order)meter.textContent=progress17(current);
+  focus.prepend(row);
+  const offers=focus.querySelector('.offer161');
+  if(offers&&!selected?.closest('.offer161'))offers.open=false;
+ }
+ const story=scroll.querySelector('.enter219');
+ if(story){
+  // Both activities must stay reachable on short screens.
+  if(scroll.clientHeight>=192)scroll.prepend(focus);
+  story.classList.add('alternative260');
+ }
+ if(hunt&&list){
+  const offers=list.querySelector('.offer161');
+  const details=scroll.querySelector('.other17');
+  if(offers&&details){
+   details.append(...offers.querySelectorAll('.offer179'));
+   offers.remove();
+   details.querySelector('summary').textContent='Rewards & quests';
+  }
+  const label=list.querySelector('.regular17 strong');
+  if(label)label.textContent='Dungeon · Pack Leader';
+  for(const status of list.querySelectorAll('[data-matches161] small')){
+   if(data.tracked.some(g=>g.key===status.closest('[data-matches161]').dataset.matches161))status.remove();
+  }
+ }
+}
 </script>
 <script>'use strict';
 // Snapshot identity at departure. A completed order can disappear from the pins during a fight.
@@ -37949,7 +38177,7 @@ function startTrail161(s,j){
  for(const g of all){
   const match=questMatches161(s,g,j),rank=visible.findIndex(t=>t.key===g.key);
   if(rank!==0&&!match)continue;
-  j.trail161.push({key:g.key,rank,match,title:g.title.slice(0,96),before:String(g.progress).slice(0,24),ready:!!g.ready});
+  j.trail161.push({key:g.key,rank,match,title:(match?objective260(s,g).action:g.title).slice(0,96),before:String(g.progress).slice(0,24),ready:!!g.ready});
  }
 }
 function validTrail161(a){
@@ -44436,14 +44664,10 @@ function moveCargo240(t,stop){
 function focusTown240(){
  const ribbon=hud.querySelector('.quest.ribbon190'),next=hud.querySelector('.guide17');
  if(!ribbon)return;
- const quest=activeQuest(state),step=nextStep(state);
+ const quest=activeQuest(state);
  if(quest.key==='main'&&story[state.chapter]){
   const label=ribbon.querySelector('.tracking');
   if(label)label.textContent='Chapter '+(state.chapter+1)+(quest.progress.endsWith('/1')?'':' · '+quest.progress);
-  if(quest.where.startsWith('Work')){
-   const title=ribbon.querySelector('strong');
-   if(title)title.textContent=(step.op.startsWith('plan:')?'Building ':'Upgrading ')+quest.title.split(' · ')[0];
-  }
  }
  if(next){
   const target=next.dataset.do;
@@ -44903,6 +45127,52 @@ function cullMills250(){
   part.visible=millFrame250.intersectsSphere(millBall250);
  }
 }
+// The same target and available actions drive the city markers and the building list.
+function siteTarget260(s){
+ if(s.journey||s.front16)return null;
+ const quest=activeQuest(s);
+ if(quest.key!=='main'||quest.ready||quest.done||quest.areas?.length||quest.tool)return null;
+ if(!story[s.chapter])return quest.pic==='crown'?s.town.find(b=>b.t==='keep')||null:null;
+ const {op}=nextStep(s);
+ if(op.startsWith('inspect:')){
+  const b=s.town[+op.split(':')[1]];
+  return jobsHere16(s,b)?null:b||null;
+ }
+ if(op==='smith')return s.town.find(b=>b.t==='forge'&&b.l===lvl(s,'forge'));
+ return null;
+}
+function siteAction260(s,b,target=siteTarget260(s)){
+ if(!b||s.journey||s.front16)return null;
+ if(b===target&&!jobsHere16(s,b))return {icon:'crown',label:'Quest'};
+ const n=ready(b,Date.now(),s);
+ if(n)return {icon:yields[b.t],label:'Collect '+n};
+ if(posts17.some(([t])=>t===b.t)&&!postCount250(s,b)&&freeHands(s))return {icon:'helm',label:'Assign'};
+ return null;
+}
+const siteUses260={
+ keep:'Charters',mill:'Cut timber',farm:'Bake',quarry:'Kiln',house:'Housing',
+ forge:'Forge gear · Ingots',market:'Trade',tower:'Hero attack',barracks:'Train hero',abbey:'Tonic healing',
+ stable:'Travel speed',granary:'Field harvest',guild:'Dungeon loot',garden:'Cheaper tonics',
+ council:'Workers',academy:'Research',manor:'Housing',carpenter:'Make tools',alchemist:'Brew tonics',
+ mine:'Stone · Iron ore'
+};
+function siteUse260(t){
+ return siteUses260[t]||expansions[t][3];
+}
+function siteGroup260(t){
+ const groups=[];
+ if(yields[t]||expansions[t]&&!['hands','health','power'].includes(expansions[t][4])||['guild','granary'].includes(t))groups.push('goods');
+ if(stationInfo[t])groups.push('services');
+ if(['house','manor','keep','council'].includes(t)||posts17.some(([type])=>type===t))groups.push('workers');
+ if(['tower','barracks','keep','fortress','range','siege','armory','forge'].includes(t))groups.push('combat');
+ return groups;
+}
+// Match what a player wants to make, including equipment and recipes discovered later.
+function siteTerms260(){
+ const names={forge:'craft weapon sword bow armor armour helmet smelt lockpick steel',alchemist:'craft potion healing',market:'buy sell exchange',farm:'bread baker flour bakery',house:'beds tax workers coins',keep:'level limit workers cap defense',academy:'study science technology',garden:'herb potion',barracks:'training talents',mill:'wood lumber'};
+ for(const r of artisanRecipes(true))names[r.site]=(names[r.site]||'')+' '+r.name;
+ return names;
+}
 function ledger250(list){
  for(const b of list.querySelectorAll('.people209 button')){
   const title=b.getAttribute('aria-label')||b.title||'';
@@ -44912,32 +45182,57 @@ function ledger250(list){
  }
  const workplaces=workplaces240(state),sites=list.querySelector('.sites'),rows=[];
  if(!sites)return;
+ const target=siteTarget260(state),terms=siteTerms260();
+ const equipment=heroCatalog.map(p=>p.name.toLowerCase());
+ const indexFor=t=>[structures[t][0],siteUse260(t),yields[t],terms[t],stationInfo[t]?.[1]].join(' ').toLowerCase();
+ const plans=Object.keys(structures).filter(t=>!lvl(state,t)).map(t=>({t,index:indexFor(t),groups:siteGroup260(t)}));
  for(const row of sites.querySelectorAll('.site[data-do^="inspect:"]')){
   const b=state.town[+row.dataset.do.split(':')[1]];
   if(!b)continue;
-  const crew=workplaces.get(b)||[],names=crew.map(name239);
+  const names=(workplaces.get(b)||[]).map(name239),task=siteAction260(state,b,target);
+  const title=row.querySelector('b:not(.siteMark b)'),use=siteUse260(b.t);
+  const note=document.createElement('small');
+  note.className='use260';note.textContent=use;title.querySelector('.yield14').before(note);
+  if(task){
+   const action=document.createElement('small');
+   action.className='task260';action.innerHTML=glyph(task.icon)+task.label;
+   title.append(action);
+  }
   if(names.length){
    const text=document.createElement('small');
    text.className='workerSite250';text.textContent=names[0]+(names.length>1?' +'+(names.length-1):'');
-   row.querySelector('b:not(.siteMark b)').append(text);
-   row.setAttribute('aria-label',row.getAttribute('aria-label')+', '+names.join(', '));
+   title.append(text);
   }
-  rows.push([row,[structures[b.t][0],yields[b.t]||'',...names,row.innerText].join(' ').toLowerCase()]);
+  row.setAttribute('aria-label',[row.getAttribute('aria-label'),use,...names,task?.label].filter(Boolean).join(', '));
+  const groups=siteGroup260(b.t);
+  if(task||row.classList.contains('ready'))groups.push('tasks');
+  rows.push({row,t:b.t,groups,index:[indexFor(b.t),...names,row.textContent].join(' ').toLowerCase()});
  }
- if(rows.length<9)return;
  const box=document.createElement('div');
  box.className='find250';
- box.innerHTML='<input type="search" aria-label="Find a building, resource or worker" placeholder="Building, resource or worker" autocomplete="off">'+btn('','×','round','Clear search');
- const input=box.firstChild,clear=box.lastChild,miss=document.createElement('p');
- clear.removeAttribute('data-do');miss.className='miss250';miss.textContent='No match in this list';miss.hidden=true;
+ const options=[['all','All uses'],['tasks','To do'],['goods','Supplies'],['services','Services'],['workers','Workers'],['combat','Combat']];
+ box.innerHTML='<input type="search" aria-label="Find a building, product, service or worker" placeholder="Find by use or name" autocomplete="off">'+btn('','×','round','Clear search')+
+ '<select class="purpose260" aria-label="Filter buildings by purpose">'+options.map(([id,label])=>'<option value="'+id+'" label="'+label+'"></option>').join('')+'</select>';
+ const input=box.firstChild,clear=box.querySelector('button'),filter=box.lastChild,miss=document.createElement('p');
+ clear.removeAttribute('data-do');miss.className='miss250';miss.setAttribute('role','status');miss.textContent='No match in this list';miss.hidden=true;
  sites.before(box,miss);
- input.oninput=()=>{
+ input.oninput=filter.onchange=()=>{
   const q=input.value.trim().toLowerCase();let matches=0;
-  for(const [row,index] of rows){
-   const match=index.includes(q);row.hidden=!match;
+  const byName=q.length>2&&equipment.some(name=>name.startsWith(q)||name.includes(' '+q));
+  const relevant=({t,index,groups})=>(filter.value==='all'||groups.includes(filter.value))&&(index.includes(q)||t==='forge'&&byName);
+  for(const item of rows){
+   const match=relevant(item);item.row.hidden=!match;
    if(match)matches++;
   }
   miss.hidden=matches!==0;clear.disabled=!input.value;
+  if(!matches){
+   const suggested=q.length>1?plans.filter(relevant).slice(0,3):[];
+   miss.innerHTML=suggested.length?suggested.map(({t})=>{
+    const category=Object.keys(groups229).find(k=>groups229[k].split(' ').includes(t))||'All';
+    const place=booked16(state,t)?'Work · Under construction':'Build › '+category;
+    return '<span class="hint260">'+glyph(structures[t][1])+'<span>'+structures[t][0]+' · '+siteUse260(t)+'<small>'+place+'</small></span></span>';
+   }).join(''):filter.value==='tasks'&&!q?'No tasks here':'No match in this list';
+  }
  };
  clear.onclick=()=>{input.value='';input.oninput();input.focus()};
  input.oninput();
@@ -45124,6 +45419,40 @@ function roomPin(blocked,x,y,door,plate){
  blocked.push({left:bx-w,right:bx+w,top:by-h,bottom:by+h});
  return [bx,by+dy];
 }
+// Keep a stable tap target across clock ticks, including while a finger is down.
+function stockChanged260(){
+ if(state.journey||townEditor||placement||brush||styling>=0)return false;
+ let k=0;
+ for(const b of state.town){
+  if(!ready(b))continue;
+  const p=pinList[k++];
+  if(p?.n!==b||!p.el.dataset.do.startsWith('get:'))return true;
+ }
+ return !!pinList[k]?.el.dataset.do?.startsWith('get:');
+}
+function staffPins260(){
+ let count=0;
+ for(const [i,n] of state.town.entries()){
+  if(!posts17.some(([type])=>type===n.t)||pinList.some(p=>p.n===n))continue;
+  const task=siteAction260(state,n,null);
+  if(task?.icon!=='helm')continue;
+  const el=document.createElement('button');
+  el.type='button';el.className='siteAction260';el.dataset.do='inspect:'+i;
+  el.setAttribute('aria-label','Assign a worker at '+structures[n.t][0]);
+  el.innerHTML=crewIcon229()+'<b>Assign</b>';
+  pins.append(el);pinList.push({el,n,y:3.05,staff260:true});
+  if(++count===2)break;
+ }
+}
+function staffHidden260(el,x,y){
+ if(x<49||x>innerWidth-49||y<182||y>innerHeight-190||x>innerWidth-100&&y<300||zoom<.85)return true;
+ for(const p of pinList){
+  if(p.el===el)break;
+  if(p.el.hidden||p.el.classList.contains('stacked15'))continue;
+  if(Math.abs(p.el._px42-x)<(p.banner?125:90)&&Math.abs(p.el._py42-y)<56)return true;
+ }
+ return false;
+}
 function makePins(){
  pins.innerHTML='';pinList=[];
  if(frontActive16())return;
@@ -45144,17 +45473,17 @@ function makePins(){
   const y=j?.wild&&wildProps[n.t]?wildProps[n.t][3]:j?(hit?n.beast?(n.elite?3.5:2.35):n.legend?2.42:n.t==='boss'?3:typeof bossKind41==='function'&&bossKind41(j,n)?2.4:1.48:{wood:2.64,stone:1.02,rune:1.62,camp:1.32,shrine:2.45,track:.24}[n.t]||.92):({farm:3.28,house:2.88,market:2.5}[n.t]||2.35);
   pins.append(el);pinList.push({el,n,y:source?.height??y,hit,i});
  });
- if(!j){townFocus();firstWork229();project239()}
+ if(!j){townFocus();firstWork229();project239();staffPins260()}
  positionPins();
 }
 function positionPins(){
  const blocked=state.journey?.rooms?roomObstacles():null;
- for(const {el,n,y,hit,i,door,banner,work229,project239} of pinList){
+ for(const {el,n,y,hit,i,door,banner,work229,project239,staff260} of pinList){
   if(n.done||n.legend&&!state.journey?.tracked||state.journey?.wild&&!wildCanTap(state.journey,n)){if(!el.hidden)el.hidden=true;continue}
   const [x,z]=screenAt(n.x,y+(state.journey?.wild&&typeof landRise42==='function'?landRise42(state.journey,n):0),n.z);
   // A transparent doorway target must stay on the arch. Never slide it onto unrelated floor.
   const obscured=door&&(!blocked||x<0||x>innerWidth||z<0||z>innerHeight||hudBounds.some(r=>x>=r.left&&x<=r.right&&z>=r.top&&z<=r.bottom));
-  const hide=!!(obscured||project239&&hideProject239(x,z,el)||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
+  const hide=!!(obscured||staff260&&staffHidden260(el,x,z)||project239&&hideProject239(x,z,el)||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
   if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
@@ -45945,7 +46274,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)window.crownPause();else window.crownResume()
 });
 window.addEventListener('blur',cancelControls);
-setInterval(()=>{if(frontActive16())return;hud.querySelector('.jobsToggle16')?.classList.toggle('gift16',giftStatus16(state).available);hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
+setInterval(()=>{if(frontActive16())return;hud.querySelector('.jobsToggle16')?.classList.toggle('gift16',giftStatus16(state).available);hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(stockChanged260())makePins()},1000);
 if(state.journey&&!state.journey.rooms)focus={x:state.journey.x,z:state.journey.z};
 if(!frontActive16())settleJobs16(state);
 resize();rebuild();screen();redrawScene();if(frontActive16())frontAction16('pause');$('boot').remove();requestAnimationFrame(frame);

@@ -71,3 +71,16 @@
  #modal .cvChart .atlasTask :is(strong,small){display:block}
 }
 #modal .cvChart:has(.worldSheet) .lead175{visibility:hidden!important}
+
+/* One gold destination. A side quest preview keeps its own emblem. */
+#modal .cvChart .cvPin.tracked260 .cvRibbon,
+#modal .cvChart .cvPin.home260 .cvRibbon{background:#492f1d;outline:2px solid #ffd56d;outline-offset:1px}
+#modal .cvChart .cvPin.tracked260 .lead175{background:#ffdc84;color:#352318;border-color:#352318}
+#modal .cvChart .cvPin.tracked260 .lead175 em{color:#493012}
+#modal .cvChart .cvPin.home260 small{display:block;white-space:normal;text-align:center;max-width:95px;color:#ffe19a;line-height:1.12}
+#modal .cvChart .worldSheet.itinerary190>.split .preferred260{background:#156455;border:2px solid #ffe395}
+#modal .cvChart .worldSheet.itinerary190>.split:has(.preferred260) .cta:not(.preferred260),
+#modal .cvChart .worldSheet.itinerary190 .enter219.alternative260{background:#142937;border-color:#708b90;box-shadow:none}
+#modal .cvChart .worldSheet.itinerary190 .go229.preferred260 small{font-size:10px;letter-spacing:0;text-transform:none}
+#modal .questRows175 [aria-current=step]{background:#154745;border-color:#f1c77c}
+#modal .questRows175 [aria-current=step] strong{color:#ffde92}

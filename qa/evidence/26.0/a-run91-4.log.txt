@@ -1,0 +1,518 @@
+
+BEGIN city-ui 2026-12-29T03:51:17.418Z
+PASS city touch, level up, annex, construct, paint, turn, council, decor, undo, reload, 4 viewports
+
+PASS city-ui 2026-12-29T03:51:26.562Z
+
+BEGIN hero-ui 2026-12-29T03:51:26.563Z
+PASS armory touch, pattern search, forge, enchants, talents, 3-kit selector, reload, art casting and HUD sizes
+
+PASS hero-ui 2026-12-29T03:51:35.452Z
+
+BEGIN pacing21 2026-12-29T03:51:35.453Z
+{"policy":"skip","wins":672,"stages":1054,"doors":10529,"units":86226,"puzzles":287,"foes":4386,"interactions":2267,"events":0,"sameEnd":4,"sameEvent":1,"sameRoomGoal":2,"goalFinishPairs":39,"minPairsIn20":10}
+{"policy":"first","wins":672,"stages":1054,"doors":10140,"units":83167,"puzzles":400,"foes":4094,"interactions":2290,"events":1054,"sameEnd":3,"sameEvent":1,"sameRoomGoal":2,"goalFinishPairs":39,"minPairsIn20":10}
+{"policy":"second","wins":672,"stages":1054,"doors":10547,"units":85414,"puzzles":332,"foes":4447,"interactions":2138,"events":1054,"sameEnd":3,"sameEvent":1,"sameRoomGoal":2,"goalFinishPairs":39,"minPairsIn20":10}
+{"policy":"mix","wins":672,"stages":1054,"doors":10362,"units":84367,"puzzles":364,"foes":4253,"interactions":2212,"events":1054,"sameEnd":3,"sameEvent":1,"sameRoomGoal":2,"goalFinishPairs":39,"minPairsIn20":10}
+PASS four complete ideal routes. Uses instant wins and puzzle answers. Units are straight-line distances between target and door nodes, excluding combat.
+
+PASS pacing21 2026-12-29T03:51:36.641Z
+
+BEGIN variety 2026-12-29T03:51:36.642Z
+PASS 192 spatial circuit checks and resets; 24 distinct paths
+PASS assignment recommendations + field choices {
+  wins: 672,
+  stages: 1054,
+  worst: 2,
+  goalsAndEnds: 38,
+  ends: { fight: 434, rune: 168, camp: 188, chest: 182, track: 82 },
+  encounters: {
+    '0': 163,
+    '1': 144,
+    '2': 104,
+    '3': 155,
+    '4': 45,
+    '5': 152,
+    '6': 146,
+    '7': 145
+  },
+  branches: 16
+}
+Navigation simulation substitutes combat victory and puzzle solutions.
+PASS all 16 tactical choices by touch with save validation
+PASS six in-world pressure plates, incorrect star, reload mid-route, full chain by touch
+
+PASS variety 2026-12-29T03:51:46.525Z
+
+BEGIN kit21 2026-12-29T03:51:46.525Z
+PASS compact slots, selection and query restoration, compare, equip, talent focus and narrow layouts
+PASS tactical mix, parry, flank and warning spacing
+
+PASS kit21 2026-12-29T03:51:51.423Z
+
+BEGIN target21 2026-12-29T03:51:51.424Z
+PASS pin, reload, supplies, expedition return, upgrade, study, unpin, completed levels, deletion and invalid imports
+
+PASS target21 2026-12-29T03:51:57.365Z
+
+BEGIN return21 2026-12-29T03:51:57.366Z
+PASS short start, locked gear, both Orrek outcomes, reload, validation, active time excluding idle and suspend
+
+PASS return21 2026-12-29T03:52:02.946Z
+
+BEGIN facades 2026-12-29T03:52:02.948Z
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS 4 cottages at 5 milestone ranks and distinct silhouettes for trade, guard and neutral schools of 36 buildings at 4, 8, 12
+PASS persistent facades and malformed or legacy save fallback
+
+PASS facades 2026-12-29T03:52:03.344Z
+
+BEGIN resume22 2026-12-29T03:52:03.345Z
+PASS 4 imported trail stages, 11 journal states, 8 encounters, no-funds gate, city model pixels and version at four sizes
+
+PASS resume22 2026-12-29T03:52:07.754Z
+
+BEGIN atlas22 2026-12-29T03:52:07.755Z
+PASS atlas touch, chapter gates, 16 route previews, hunts, 12 lands, 12 sizes without pin collisions
+
+PASS atlas22 2026-12-29T03:52:15.056Z
+
+BEGIN expanse23 2026-12-29T03:52:15.057Z
+PASS field connectivity, saves, objectives, escort and payouts { regions: 20, layouts: 1000, minCells: 305, bosses: 40, relics: 20 }
+
+PASS expanse23 2026-12-29T03:52:26.357Z
+
+BEGIN lantern24 2026-12-29T03:52:26.358Z
+PASS lit beacon remains visible after reload, spent, hidden outside fog
+
+PASS lantern24 2026-12-29T03:52:29.243Z
+
+BEGIN combat24 2026-12-29T03:52:29.244Z
+PASS frontier combat and traversal {
+  dormant: true,
+  rejectEarlyEscort: true,
+  rejectFalseProgress: true,
+  rejectNaNLoot: true,
+  reach: true,
+  oneCache: true,
+  noPeek: true,
+  noLootThroughWalls: true,
+  fixtureGrounded: true,
+  validEscort: true,
+  noRescueThroughWalls: true,
+  detour: true,
+  landing: true,
+  safeVictory: true,
+  treeFootprint: true,
+  footClearance: true,
+  legacyEscape: true,
+  edgeTap: true,
+  routes: true,
+  escorts: true
+}
+
+PASS combat24 2026-12-29T03:52:31.398Z
+
+BEGIN build24 2026-12-29T03:52:31.399Z
+PASS touch masking, pending tools, street routing, camera, resource and reload safety
+
+PASS build24 2026-12-29T03:52:36.103Z
+
+BEGIN roads 2026-12-29T03:52:36.103Z
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+
+PASS roads 2026-12-29T03:52:36.187Z
+
+BEGIN vaults 2026-12-29T03:52:36.188Z
+PASS 10000 boards in 12 families, legal hints, solved replay, invalid inputs and completion locks
+
+PASS vaults 2026-12-29T03:52:36.657Z
+
+BEGIN city 2026-12-29T03:52:36.657Z
+PASS 20 charter seals, council policies and once-only convoy bonus
+PASS 14 buildings, five tiers, four annexes, ornament validation, legacy migration, steel gates and 600s passive cap
+
+PASS city 2026-12-29T03:52:36.712Z
+
+BEGIN field25 2026-12-29T03:52:36.713Z
+{
+  zones: 32,
+  steps: 256,
+  saves: 133,
+  escorts: 2,
+  paths: 6,
+  failures: []
+}
+
+PASS field25 2026-12-29T03:52:40.167Z
+
+BEGIN briefs25 2026-12-29T03:52:40.168Z
+320 {"count":768,"buttons":5287,"failures":0,"examples":[]}
+568 {"count":768,"buttons":5287,"failures":0,"examples":[]}
+
+PASS briefs25 2026-12-29T03:53:00.612Z
+
+BEGIN control26 2026-12-29T03:53:00.613Z
+Control and renderer faults []
+
+PASS control26 2026-12-29T03:53:05.858Z
+
+BEGIN world27 2026-12-29T03:53:05.858Z
+World checks 537 []
+
+PASS world27 2026-12-29T03:53:10.589Z
+
+BEGIN restore27 2026-12-29T03:53:10.590Z
+Recovery faults []
+
+PASS restore27 2026-12-29T03:53:13.187Z
+
+BEGIN progress28 2026-12-29T03:53:13.188Z
+{"contracts":480,"briefs":480,"titles":480,"chapter2Available":40}
+{"profile":"direct","fields":0,"unique":672,"losses":0,"retriesWon":0,"lostStages":0,"tonics":0,"marketOrders":0,"upgrades":19,"reloads":108,"largestSave":11689,"plates":816,"floors":1054,"puzzles":288,"doors":10518,"foes":4369,"elite":535,"armored":171,"repeated":24,"finishRepeats":193,"contractRepeats":0,"extra":0,"maxSupplyReplays":0,"missing":{},"snapshots":[{"arc":1,"keep":3,"research":35,"gear":19,"level":16,"hp":313,"power":75,"replays":0,"stock":[6879,5118,3028,2952,126],"medianHits":45,"p95Hits":108},{"arc":2,"keep":3,"research":36,"gear":30,"level":22,"hp":343,"power":87,"replays":0,"stock":[12303,9512,5799,7015,386],"medianHits":85,"p95Hits":187},{"arc":3,"keep":3,"research":36,"gear":48,"level":27,"hp":382,"power":100,"replays":0,"stock":[18601,14639,9077,12082,646],"medianHits":109,"p95Hits":280},{"arc":4,"keep":4,"research":48,"gear":60,"level":30,"hp":414,"power":107,"replays":0,"stock":[26278,20857,13043,17829,1055],"medianHits":95,"p95Hits":327},{"arc":5,"keep":5,"research":60,"gear":79,"level":34,"hp":491,"power":127,"replays":0,"stock":[34599,28101,17916,24951,1534],"medianHits":117,"p95Hits":315},{"arc":6,"keep":6,"research":60,"gear":90,"level":37,"hp":511,"power":135,"replays":0,"stock":[45709,37498,24411,33237,1967],"medianHits":127,"p95Hits":334},{"arc":7,"keep":7,"research":60,"gear":90,"level":40,"hp":540,"power":141,"replays":0,"stock":[59180,49551,32378,43981,2665],"medianHits":113,"p95Hits":308},{"arc":8,"keep":8,"research":60,"gear":109,"level":43,"hp":582,"power":152,"replays":0,"stock":[75776,64420,42089,56698,3567],"medianHits":118,"p95Hits":377},{"arc":9,"keep":9,"research":60,"gear":120,"level":45,"hp":597,"power":156,"replays":0,"stock":[95505,82223,53607,70418,4471],"medianHits":135,"p95Hits":307},{"arc":10,"keep":10,"research":60,"gear":120,"level":47,"hp":612,"power":160,"replays":0,"stock":[119026,103693,67199,87037,5633],"medianHits":164,"p95Hits":450},{"arc":11,"keep":11,"research":60,"gear":139,"level":50,"hp":668,"power":175,"replays":0,"stock":[146607,129161,83287,106916,7161],"medianHits":167,"p95Hits":365},{"arc":12,"keep":11,"research":60,"gear":150,"level":52,"hp":678,"power":179,"replays":0,"stock":[180423,160547,102469,129787,9045],"medianHits":160,"p95Hits":438}],"shapeCount":186,"stageMinutesNeeded":14.57,"projectedHours":[22,66,132,264]}
+{"profile":"builder","fields":0,"unique":696,"losses":114,"retriesWon":94,"lostStages":33,"tonics":104,"marketOrders":35,"upgrades":404,"reloads":108,"largestSave":11975,"plates":906,"floors":1111,"puzzles":307,"doors":11142,"foes":4607,"elite":553,"armored":180,"repeated":56,"finishRepeats":210,"contractRepeats":0,"extra":0,"maxSupplyReplays":0,"missing":{},"snapshots":[{"arc":1,"keep":3,"research":35,"gear":20,"level":18,"hp":393,"power":95,"replays":0,"stock":[394,9,204,916,8],"medianHits":45,"p95Hits":98},{"arc":2,"keep":3,"research":36,"gear":30,"level":23,"hp":418,"power":105,"replays":0,"stock":[6593,5122,3719,6163,276],"medianHits":66,"p95Hits":203},{"arc":3,"keep":3,"research":36,"gear":49,"level":28,"hp":457,"power":118,"replays":0,"stock":[13659,11176,7629,12235,544],"medianHits":83,"p95Hits":227},{"arc":4,"keep":4,"research":48,"gear":60,"level":32,"hp":538,"power":138,"replays":0,"stock":[16047,13147,9627,17391,806],"medianHits":84,"p95Hits":290},{"arc":5,"keep":5,"research":60,"gear":79,"level":36,"hp":641,"power":163,"replays":0,"stock":[14764,12577,10564,23012,1018],"medianHits":96,"p95Hits":271},{"arc":6,"keep":6,"research":72,"gear":90,"level":39,"hp":717,"power":193,"replays":0,"stock":[13802,12416,13506,29602,1020],"medianHits":95,"p95Hits":230},{"arc":7,"keep":7,"research":84,"gear":90,"level":42,"hp":856,"power":213,"replays":0,"stock":[11769,11891,16902,38547,1091],"medianHits":80,"p95Hits":202},{"arc":8,"keep":8,"research":96,"gear":109,"level":45,"hp":965,"power":238,"replays":0,"stock":[12295,14071,22646,50327,1185],"medianHits":83,"p95Hits":218},{"arc":9,"keep":9,"research":108,"gear":120,"level":48,"hp":1052,"power":258,"replays":0,"stock":[13279,17136,29562,63120,1027],"medianHits":86,"p95Hits":226},{"arc":10,"keep":10,"research":120,"gear":120,"level":51,"hp":1139,"power":278,"replays":0,"stock":[15396,21770,38125,78586,847],"medianHits":87,"p95Hits":241},{"arc":11,"keep":11,"research":120,"gear":139,"level":53,"hp":1245,"power":308,"replays":0,"stock":[18948,28454,48531,98664,721],"medianHits":103,"p95Hits":258},{"arc":12,"keep":12,"research":120,"gear":150,"level":55,"hp":1315,"power":325,"replays":0,"stock":[22727,36068,60391,120746,397],"medianHits":94,"p95Hits":250}],"shapeCount":195,"stageMinutesNeeded":13.15,"projectedHours":[24,73,146,292]}
+{"profile":"collector","fields":0,"unique":768,"losses":339,"retriesWon":232,"lostStages":82,"tonics":300,"marketOrders":2,"upgrades":404,"reloads":108,"largestSave":12177,"plates":966,"floors":1232,"puzzles":342,"doors":12440,"foes":5179,"elite":615,"armored":205,"repeated":89,"finishRepeats":259,"contractRepeats":0,"extra":0,"maxSupplyReplays":0,"missing":{},"snapshots":[{"arc":1,"keep":3,"research":36,"gear":22,"level":18,"hp":393,"power":95,"replays":0,"stock":[850,9,426,1310,20],"medianHits":43,"p95Hits":117},{"arc":2,"keep":3,"research":36,"gear":30,"level":24,"hp":423,"power":107,"replays":0,"stock":[7640,5695,4186,7137,312],"medianHits":70,"p95Hits":189},{"arc":3,"keep":3,"research":36,"gear":51,"level":29,"hp":462,"power":120,"replays":0,"stock":[15453,12277,8430,14144,604],"medianHits":94,"p95Hits":230},{"arc":4,"keep":4,"research":48,"gear":60,"level":34,"hp":548,"power":142,"replays":0,"stock":[18687,15136,10819,19844,908],"medianHits":89,"p95Hits":267},{"arc":5,"keep":5,"research":60,"gear":81,"level":38,"hp":651,"power":167,"replays":0,"stock":[18469,15598,12367,26414,1174],"medianHits":96,"p95Hits":240},{"arc":6,"keep":6,"research":72,"gear":90,"level":41,"hp":727,"power":197,"replays":0,"stock":[18752,16697,16293,34370,1224],"medianHits":106,"p95Hits":241},{"arc":7,"keep":7,"research":84,"gear":90,"level":45,"hp":871,"power":219,"replays":0,"stock":[18324,17768,20950,44925,1373],"medianHits":79,"p95Hits":190},{"arc":8,"keep":8,"research":96,"gear":111,"level":48,"hp":980,"power":244,"replays":0,"stock":[20986,21910,28012,58800,1569],"medianHits":78,"p95Hits":223},{"arc":9,"keep":9,"research":108,"gear":120,"level":50,"hp":1062,"power":262,"replays":0,"stock":[24409,27300,36644,73578,1513],"medianHits":81,"p95Hits":223},{"arc":10,"keep":10,"research":120,"gear":120,"level":53,"hp":1149,"power":282,"replays":0,"stock":[29499,34712,47231,91534,1465],"medianHits":91,"p95Hits":257},{"arc":11,"keep":11,"research":120,"gear":141,"level":56,"hp":1274,"power":310,"replays":0,"stock":[36552,44684,60016,114402,1513],"medianHits":108,"p95Hits":245},{"arc":12,"keep":12,"research":120,"gear":150,"level":58,"hp":1344,"power":327,"replays":0,"stock":[44309,56069,74593,139642,1387],"medianHits":93,"p95Hits":239}],"shapeCount":203,"stageMinutesNeeded":10.96,"projectedHours":[29,88,175,350]}
+PASS projected outcomes only. Fights and gate puzzles resolved by fixture. Losses and timing are assumptions.
+
+PASS progress28 2026-12-29T03:53:14.681Z
+
+BEGIN bells28 2026-12-29T03:53:14.682Z
+PASS paid once, save, locks, effects, 320px touch { raised: 12, cost: 65000, bonus: 2.25, models: 13 }
+
+PASS bells28 2026-12-29T03:53:18.108Z
+
+BEGIN drops28 2026-12-29T03:53:18.109Z
+{ briefs: 480, missingGoal: 0, loot: [] }
+PASS all 150 gear patterns in 672 first clears, duplicate dust, missing item, tier and claim guards
+
+PASS drops28 2026-12-29T03:53:18.202Z
+
+BEGIN interrupt28 2026-12-29T03:53:18.203Z
+PASS 50 pause-resume-pause races, exactly one resume after each final foreground event. Offline saves valid.
+
+PASS interrupt28 2026-12-29T03:53:22.605Z
+
+BEGIN flicker29 2026-12-29T03:53:22.606Z
+[{"mode":"royal","unstable":0,"all":0,"checked":789655},{"mode":"lands","unstable":0,"all":1,"checked":789655},{"mode":"saga","unstable":0,"all":0,"checked":789655},{"mode":"wild","unstable":0,"all":3,"checked":789655}]
+
+PASS flicker29 2026-12-29T03:53:25.741Z
+
+BEGIN hunt29 2026-12-29T03:53:25.742Z
+{
+  high: true,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.31175,
+    mesh: 1.31175,
+    ring: 1.31175,
+    shadow: 1.31175,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+{
+  high: false,
+  a: {
+    x: 0,
+    mesh: 0,
+    ring: 0,
+    shadow: 0,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  },
+  v: {
+    x: 1.373850000000001,
+    mesh: 1.373850000000001,
+    ring: 1.373850000000001,
+    shadow: 1.373850000000001,
+    visible: true,
+    scale: 1.34,
+    tracked: undefined
+  }
+}
+PASS actual joystick, dark hunt before tracks, restart, boss reveal, both graphics modes
+
+PASS hunt29 2026-12-29T03:53:38.856Z
+
+BEGIN guide31 2026-12-29T03:53:38.856Z
+PASS guide31 tracking, reload, marker routing, 33 journal layouts
+
+PASS guide31 2026-12-29T03:53:44.356Z
+
+BEGIN craft31 2026-12-29T03:53:44.356Z
+PASS 179 recipes, locked and missing stations, levels, owned gear, artisan, ingot, brew, filters, 5 phone sizes
+
+PASS craft31 2026-12-29T03:53:49.161Z
+
+BEGIN tools32 2026-12-29T03:53:49.161Z
+PASS station and catalog pick, exact costs, persistence, tiers and invalid saves
+
+PASS tools32 2026-12-29T03:53:52.429Z
+
+BEGIN gather32 2026-12-29T03:53:52.429Z
+PASS auto gather { checks: 248, steps: 301, routes: 688, blocked: 0 }
+
+PASS gather32 2026-12-29T03:53:56.076Z
+
+BEGIN hud32 2026-12-29T03:53:56.077Z
+HUD layouts 60 []
+
+PASS hud32 2026-12-29T03:54:01.657Z
+
+BEGIN inquiries4 2026-12-29T03:54:01.658Z
+PASS 3 cases, 6 crime scenes, 18 clues, 6 choices, wrong answers, replay, quest credit, 3 layouts, mid-case reload and save validation
+
+PASS inquiries4 2026-12-29T03:54:10.256Z
+
+BEGIN nav41 2026-12-29T03:54:10.257Z
+Navigation {"routes":736,"stuck":0,"examples":[]}
+
+PASS nav41 2026-12-29T03:54:12.412Z
+
+BEGIN lands42 2026-12-29T03:54:12.413Z
+PASS geography [ 1200, 3600, 5, 3 ] mobile render [
+  { i: 14, draw: 16, tris: 24961, offset: 0 },
+  { i: 7, draw: 16, tris: 22642, offset: 0 },
+  { i: 3, draw: 15, tris: 19510, offset: 0 },
+  { i: 12, draw: 16, tris: 17295, offset: 0 },
+  { i: 2, draw: 16, tris: 20302, offset: 0 },
+  { i: 0, draw: 18, tris: 31006, offset: 0 }
+]
+
+PASS lands42 2026-12-29T03:54:16.489Z
+
+BEGIN sound42 2026-12-29T03:54:16.490Z
+PASS sustained saver recovery and spatial output, mute and background 1 [ 2, 2, [ -0.7147499918937683, 0.7147499918937683 ] ]
+
+PASS sound42 2026-12-29T03:54:19.661Z
+
+BEGIN people43 2026-12-29T03:54:19.662Z
+PASS town pair services, mobile controls, persistence, active rewards { pairs: 6, invalid: 9 }
+
+PASS people43 2026-12-29T03:54:23.309Z
+
+BEGIN frontier43 2026-12-29T03:54:23.310Z
+PASS continuous scout movement, walls, hazards and handoff { tiles: 13168, walks: 27532, runs: 23 }
+PASS frontier objectives, manual steps, persistence and once-only payout { modes: [ 250, 250, 250, 250 ], total: 1000, challenged: 80 }
+PASS 4 touch station interactions, 4 field trades, no graphics or runtime errors
+
+PASS frontier43 2026-12-29T03:54:40.227Z
+
+BEGIN politics8 2026-12-29T03:54:40.228Z
+{
+  routes: 74798,
+  policies: [
+    { mode: 0, stories: 20, coasts: 23, last100: 11 },
+    { mode: 1, stories: 20, coasts: 23, last100: 22 },
+    { mode: 2, stories: 20, coasts: 24, last100: 33 }
+  ]
+}
+PASS 8.0 political branches, old saves, routes, reload and phone controls
+
+PASS politics8 2026-12-29T03:54:45.307Z
+
+BEGIN phone8 2026-12-29T03:54:45.308Z
+PASS 33 phone layouts without outer overflow
+
+PASS phone8 2026-12-29T03:54:49.023Z
+
+BEGIN paths8 2026-12-29T03:54:49.023Z
+PASS paths, payment, repeat prevention, diary, music, suspend/resume { paid: 300, points: [ 0, 0, 750, 608 ], freight: 64, builder: 3 }
+
+PASS paths8 2026-12-29T03:54:53.148Z
+
+BEGIN campaign9 2026-12-29T03:54:53.149Z
+Campaign spread { checked: 60, regions: 20, tasks: 8, pairs: 159 }
+PASS 60 verdicts, 1000 couriers, 4 layouts, interview, ruling, reload
+
+PASS campaign9 2026-12-29T03:54:58.997Z
+
+BEGIN route91 2026-12-29T03:54:58.998Z
+Route audit {"runs":162,"ticks":196706,"transitions":195,"hits":348,"fallen":84,"why":{"handoff":23,"Scouted · Your turn":51,"death":84,"No safe trail":4},"notes":[],"faults":[]}
+PASS alternate weapons through four dungeons, three wildlands and twenty frontiers
+
+PASS route91 2026-12-29T03:55:24.133Z
+
+BEGIN battle10 2026-12-29T03:55:24.134Z
+PASS Auto intent lock, stationary resume, 3 handoff layouts, manual rehearsal, safety boundaries, 2 counter windows, one result across reload
+
+PASS battle10 2026-12-29T03:55:30.126Z
+
+BEGIN story10 2026-12-29T03:55:30.127Z
+PASS field clues, both origins and verdicts, saved jobs, 48 working shortcuts and defense returns
+
+PASS story10 2026-12-29T03:55:33.146Z
+
+BEGIN roundtrip10 2026-12-29T03:55:33.146Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2026-12-29T03:55:37.697Z
+
+BEGIN work11 2026-12-29T03:55:37.698Z
+PASS 128 new field decisions, simultaneous imports and stale workshop quotes
+
+PASS work11 2026-12-29T03:55:39.926Z
+
+BEGIN combat11 2026-12-29T03:55:39.927Z
+PASS bow and staff impact occlusion, counterplay and missed opportunities [
+  [ false, 'brew', false ],
+  [ false, 'rock', false ],
+  [ false, 'fire', false ],
+  [ false, 'axe', false ],
+  [ true, 'brew', true ],
+  [ true, 'rock', true ],
+  [ true, 'fire', true ],
+  [ true, 'axe', true ]
+]
+
+PASS combat11 2026-12-29T03:55:42.386Z
+
+BEGIN story11 2026-12-29T03:55:42.387Z
+PASS 300 investigation routes, five mechanics, two lasting verdicts, save safety, malformed data and duplicate protection
+
+PASS story11 2026-12-29T03:55:51.723Z
+
+BEGIN bonds13 2026-12-29T03:55:51.724Z
+PASS 24 histories, 144 milestones, 18 challenge variants, save validation, shared skills, all three powers
+PASS Kingdom, 4 layouts, Wild lands, map hint, two partial returns, pact, undo, mid-board reload, finish, rest
+
+PASS bonds13 2026-12-29T03:55:58.564Z
+
+BEGIN way14-extra 2026-12-29T03:55:58.565Z
+PASS secondary hunt, two order projections, courier surface vs underground, five front-loaded tale mechanics and 250 actual clear goods checks
+
+PASS way14-extra 2026-12-29T03:56:04.946Z
+
+BEGIN siege14 2026-12-29T03:56:04.948Z
+PASS 12 solvable and losable battles, guarded lanes, raid, resume, stale turn, rewards, layouts and Back [
+  '0101',     '00201',
+  '00011',    '002101',
+  '002202',   '0001021',
+  '2111202',  '1220101',
+  '10202121', '01111100',
+  '01202100', '222112102'
+]
+
+PASS siege14 2026-12-29T03:56:09.679Z
+
+BEGIN bench14 2026-12-29T03:56:09.680Z
+PASS missing workshop and study, multi-term search, research to craft touch purchase, 24 matched recipes, 96 mobile recipe layouts
+
+PASS bench14 2026-12-29T03:56:17.710Z
+
+BEGIN city15-ui 2026-12-29T03:56:17.711Z
+01-arrive
+02-ready
+03-paid
+04-stock
+05-plans
+06-place
+07-placed
+08-stroke
+09-erase
+10-expand
+11-hall
+12-empty
+13-upgrade
+14-pin
+15-market
+16-smith
+17-smelt
+18-brew
+19-roles
+20-workers
+21-charter
+22-diplomacy
+23-war
+24-preview
+25-people
+26-review
+27-heir
+28-zoom
+29-sea
+PASS city interactions and previews
+
+PASS city15-ui 2026-12-29T03:56:24.621Z
+
+BEGIN front16 2026-12-29T03:56:24.622Z
+PASS phone controls, day rollover, save during attack, pinch, drag, volley, defeat, repair, repeat win and veteran payout
+
+PASS front16 2026-12-29T03:56:37.546Z
+
+BEGIN town229 2026-12-29T03:56:37.547Z
+PASS in-place station guide, no spending, Back, hero and worker walk at four layouts [ 3, true, true, true ]
+
+PASS town229 2026-12-29T03:56:42.732Z
+
+BEGIN work240 2026-12-29T03:56:42.733Z
+PASS worker portrait selection, quick send, dual sites, walk, reload, named recall, jobs, Council, capacity, legacy, malformed placements and four touch layouts
+
+PASS work240 2026-12-29T03:56:49.431Z
+
+BEGIN guard239 2026-12-29T03:56:49.432Z
+PASS distinct archers, two taps, reload, council troops, regroup, recorded breach playback
+
+PASS guard239 2026-12-29T03:56:57.573Z
+
+BEGIN work229 2026-12-29T03:56:57.583Z
+PASS building assignment and release, job speed, council, disabled slots, storage, classic, reload and four touch layouts
+
+PASS work229 2026-12-29T03:57:07.172Z
+
+BEGIN crown209 2026-12-29T03:57:07.173Z
+PASS 20 rebuilt towns, rejected duplicate and corrupt state, 4 layouts, resident and diplomacy touch, saved treaty
+
+PASS crown209 2026-12-29T03:57:12.793Z
+
+BEGIN city209 2026-12-29T03:57:12.794Z
+PASS Street fairs, distinct shipments, partnerships, touch, reload, four layouts and celebration 72 { actors: 3, celebration: 'Feast' }
+
+PASS city209 2026-12-29T03:57:17.514Z
+
+BEGIN combat190 2026-12-29T03:57:17.515Z
+PASS saved counter and touch interrupt {
+  pulses: 120,
+  patterns: 40,
+  rays: 9720,
+  totalAuto: 45472,
+  totalManual: 0
+}
+
+PASS combat190 2026-12-29T03:57:21.215Z
+
+BEGIN realm189 2026-12-29T03:57:21.217Z
+PASS branches and geography { regions: 187, checks: 200, crises: 20, missions: 10, alliances: 35 }
+PASS parley costs, stale response, four touch layouts and cancellation
+Balance {"farm":{"gold":324,"wood":0,"stone":0,"food":0,"ore":0,"xp":576},"rush":{"gold":324,"wood":0,"stone":0,"food":0,"ore":0,"xp":576},"raid":{"gold":612,"wood":0,"stone":0,"food":0,"ore":72,"xp":1200},"roam":{"gold":288,"wood":180,"stone":252,"food":180,"ore":120,"xp":2400},"fresh":{"wins":6,"repairs":48,"spent":23,"hp":142,"volleys":81,"training":1},"linked":{"wins":10,"repairs":48,"spent":13,"hp":273,"volleys":108,"training":1.27},"treaty":{"wins":12,"repairs":60,"spent":6,"hp":319,"volleys":118,"training":1.27},"noOrders":{"wins":2,"repairs":60,"spent":0,"hp":90,"volleys":0,"training":1.27}}
+
+PASS realm189 2026-12-29T03:57:30.526Z
+
+BEGIN trips17 2026-12-29T03:57:30.527Z
+PASS primary and secondary Briarwood choices, ordinary and legend roads, preview return, locked chapter and three phone sizes
+
+PASS trips17 2026-12-29T03:57:36.801Z
+
+BEGIN opening17 2026-12-29T03:57:36.803Z
+PASS Build, plan, place, save, Work, claim, World and research prompts
+
+PASS opening17 2026-12-29T03:57:42.517Z
+
+BEGIN industry174 2026-12-29T03:57:42.518Z
+PASS 48 sources, 3 supply chains, research, adjacency, caps, save validation, duplicate payment and 3 phone sizes
+
+PASS industry174 2026-12-29T03:57:51.840Z
+
+BEGIN buildings260 2026-12-29T03:57:51.841Z
+PASS starter search, intent, tasks, collect, Back, research and four screen sizes
+
+PASS buildings260 2026-12-29T03:57:56.081Z

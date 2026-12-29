@@ -81,6 +81,11 @@ function paintMap175(s,places,data,filter,focus){
  const a=atlas23,chart=modal.querySelector('.cvChart');
  a.filter175=filter;a.focus175=focus;
  const rows=a.rows175=questRows175(s,data,filter);
+ // An accepted side quest must never outrank the tracked chapter by insertion order.
+ if(filter==='active'){
+  const rank=g=>g.key===data.tracked[0].key?-1:g.kind==='ready'?0:g.key==='main'?1:2;
+  rows.sort((a,b)=>rank(a)-rank(b));
+ }
  const viewed=rows.find(g=>g.key===focus);
  const order=viewed?[viewed,...rows.filter(g=>g!==viewed)]:rows;
  const dock=chart.querySelector('.atlasTask');
@@ -106,8 +111,9 @@ function paintMap175(s,places,data,filter,focus){
    }else link(pinAt(places.findIndex(p=>p[0]===key)),g);
   }
  }
- const prominent=viewed||order.find(g=>g.kind==='primary'||g.kind==='ready')||order[0];
- const named=prominent?.areas.length||prominent?.tool?prominent:order.find(g=>g.areas.length||landmark175(g));
+ const tracked=filter==='active'&&order.find(g=>g.key===data.tracked[0].key);
+ const prominent=viewed||tracked||order.find(g=>g.kind==='primary'||g.kind==='ready')||order[0];
+ const named=prominent;
  let label=false;
  for(const [el,group] of targets){
   const g=group[0],pin=el.classList.contains('cvPin'),kind=el.dataset.gate15?'locked':g.kind;
@@ -119,17 +125,33 @@ function paintMap175(s,places,data,filter,focus){
   el.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="mark175">'+mark+'</span>');
   if(selected){
    label=true;el.classList.add('focus175');
-   const info=g.ready?'':g.progress;
+   if(g===tracked&&kind==='primary'){
+    el.classList.add('tracked260');
+    el.setAttribute('aria-label','Tracked quest, '+el.getAttribute('aria-label'));
+   }
+   const info=g.ready?'':g===tracked?progress17(g):g.progress;
    el.insertAdjacentHTML('beforeend','<span class="lead175" aria-hidden="true"><b>'+escapeVale(g.title)+'</b>'+(info?'<em>'+escapeVale(info)+'</em>':'')+'</span>');
   }
  }
- const g=label?named:prominent,world=g&&(g.areas.length||g.tool||g.kind==='ready');
+ const g=label?named:prominent,world=!!g&&(g.areas.length||g.tool||g.kind==='ready');
+ const town=g&&g===tracked&&!world&&!g.done;
+ const objective=g&&g===tracked&&typeof objective260==='function'?objective260(s,data.tracked[0]):null;
+ if(town){
+  const home=chart.querySelector('.cvPin[data-do="cityMap"]');
+  if(home){
+   home.classList.add('home260');
+   home.querySelector('.cvRibbon small').textContent=objective?.action||g.title;
+   home.setAttribute('aria-label','Crownvale, '+g.title+', '+g.where);
+  }
+ }
  const title=filter==='active'?'Quests':mapTabs175[filter];
- const line=world?(g.ready?'Claim in Journal':g.key==='pale'?'Briarwood':g.where):'Town · Check Journal';
+ const line=world?(g.ready?'Claim in Journal':g.key==='pale'?'Briarwood':g.where):town?g.where:'Town · Check Journal';
  const hint=world?(label?line:g.title):filter==='active'&&g?'Town objective':rows.length+' quests';
- const text=world&&!label?line:g?.ready?'Reward ready':g&&landmark175(g)?g.progress+' · '+category161(g):filter==='active'?'Active · '+rows.length:rows.length+' quests';
+ const text=town?line:world&&!label?line:g?.ready?'Reward ready':
+  g&&landmark175(g)?objective?.action||g.progress+' · '+category161(g):
+  label&&g===tracked?tripKind260(g,a.mode):filter==='active'?'Active · '+rows.length:rows.length+' quests';
  const tag='<span class="tab175">'+title+' <b>⌃</b></span>';
- const detail=world&&g.key==='pale'?'Pale King · Briarwood':hint;
+ const detail=town?'In the city':world&&g.key==='pale'?'Pale King · Briarwood':hint;
  if(filter==='active'&&dock.classList.contains('case9')&&!world&&!viewed){
   dock.insertAdjacentHTML('afterbegin',tag);
  }else{
@@ -139,17 +161,25 @@ function paintMap175(s,places,data,filter,focus){
  if(filter==='active'&&a.mode!=='royal'&&g?.areas.some(k=>atlasMode(k)===a.mode))
   chart.querySelector('.atlasTabs .chosen')?.classList.add('questRoute');
 }
+function tripKind260(g,mode){
+ if(g.key==='pale')return 'Special hunt';
+ if(landmark175(g))return 'Investigation';
+ return mode==='royal'?'Dungeon':mode==='wild'?'Explore':'Frontier';
+}
 function mapBook175(){
  const a=atlas23,chart=modal.querySelector('.cvChart');
  const tabs=Object.entries(mapTabs175).map(([k,name])=>'<button data-do="filter175:'+k+'" aria-pressed="'+(a.filter175===k)+'">'+name+'</button>').join('');
  const choices=new Set([...mapGuides161(state).accepted,questGuide(state,'main')].map(g=>g.key));
+ const active=a.filter175==='active'?objective260(state):null;
  const rows=a.rows175.map(g=>{
   const mode=landmark175(g)?'royal':atlasMode(g.areas[0]||''),kind=g.kind;
   const info=g.ready?'Claim in Journal':g.key==='pale'?'Briarwood · Special hunt':(mode&&!landmark175(g)?mapNames175[mode]+' › ':'')+g.where;
   const tag=mode?'button':'div';
   const select=!g.local&&(kind==='offer'||kind==='secondary'&&choices.has(g.key));
-  const label=(kind==='primary'?'Primary · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
-  const row='<'+tag+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(g.progress||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
+  const current=g.key===active?.key;
+  const next=current&&active.action!==g.title&&!g.ready?active.action+' · ':'';
+  const label=(current?'Tracked · '+next:g.key==='main'?'Campaign · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
+  const row='<'+tag+(current?' aria-current="step"':'')+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(progress17(g)||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
  chart.querySelector('.worldSheet')?.remove();
@@ -262,4 +292,58 @@ function minRisk179(s,j,r){
 function correctRisk179(stakes){
  const required=Math.max(0,...stakes.map(r=>Number(/^Risk ([1-5])\+ required$/.exec(r.reason)?.[1]||0)));
  return required?'<button class="take179" data-do="min179:'+required+'">Preview risk '+required+'</button>':'';
+}
+
+// Use the actual activity's credit check. A preview never changes quest tracking.
+function arrangeTrip260(sheet,data,destination){
+ const scroll=sheet.querySelector('.atlasScroll91');
+ const selected=sheet.querySelector('.selected250');
+ const wanted=selected||sheet.querySelector('.split [data-credit229="yes"]');
+ const tracked=data.tracked[0];
+ if(!scroll||!wanted)return;
+ const op=wanted.dataset.do;
+ wanted.classList.add('preferred260');
+ if(!wanted.closest('.split'))return;
+ const hunt=op==='wolf11',zone=op.startsWith('zone:');
+ const current=selected?atlas23.rows175.find(g=>g.key===atlas23.focus175):tracked;
+ const title=zone?'Dungeon':hunt?'Hunt':destination.wild?'Explore':destination.under43?'Cavern':'Frontier';
+ const label=wanted.querySelector('small');
+ if(label)label.textContent=(wanted.dataset.credit229==='yes'?'Tracked':'Selected')+' · '+title;
+ if(destination.wild&&op.startsWith('wild:')){
+  wanted.innerHTML=icon('map')+'Explore';
+  wanted.setAttribute('aria-label','Explore · '+(current?.title||'Wilderness'));
+  wanted.parentElement.prepend(wanted);
+ }
+ const list=scroll.querySelector('.questList161');
+ const focus=hunt?scroll.querySelector('.hunt17'):list;
+ if(!focus||!current)return;
+ if(!hunt){
+  const row=[...focus.querySelectorAll('[data-matches161]')].find(el=>el.dataset.matches161===current.key);
+  if(!row)return;
+  const meter=row.querySelector('b');
+  if(meter&&current.order)meter.textContent=progress17(current);
+  focus.prepend(row);
+  const offers=focus.querySelector('.offer161');
+  if(offers&&!selected?.closest('.offer161'))offers.open=false;
+ }
+ const story=scroll.querySelector('.enter219');
+ if(story){
+  // Both activities must stay reachable on short screens.
+  if(scroll.clientHeight>=192)scroll.prepend(focus);
+  story.classList.add('alternative260');
+ }
+ if(hunt&&list){
+  const offers=list.querySelector('.offer161');
+  const details=scroll.querySelector('.other17');
+  if(offers&&details){
+   details.append(...offers.querySelectorAll('.offer179'));
+   offers.remove();
+   details.querySelector('summary').textContent='Rewards & quests';
+  }
+  const label=list.querySelector('.regular17 strong');
+  if(label)label.textContent='Dungeon · Pack Leader';
+  for(const status of list.querySelectorAll('[data-matches161] small')){
+   if(data.tracked.some(g=>g.key===status.closest('[data-matches161]').dataset.matches161))status.remove();
+  }
+ }
 }

@@ -72,10 +72,12 @@ function management(i,paid=false){
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
  const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
- const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
+ const [benefit,nameLine,amount]=now[0],parts=nameLine.split(' / ');
+ const trigger=yields[t]?'Every '+rate239(state,b):parts.length===1?'Permanent':expansions[t]?'Each saga win':t==='guild'?'Each dungeon win':'Each harvest';
+ const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+(lock.startsWith('Highkeep')?'Requires ':'')+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
  stationView(i,'upgrade','<div class="station">'+
  (paid?'<div class="receipt" role="status">'+glyph('check')+'Level '+(l-1)+' → '+l+' · +30 XP</div>':'')+
- '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+(yields[t]?icon(yields[t])+' +'+l+' / '+rate239(state,b)+'<small class="auto229">Level '+l+'</small>':now.some(x=>x[1].includes(' / '))?'On '+(expansions[t]?'saga win':t==='guild'?'dungeon win':'harvest'):'Permanent')+'</span></div>'+
+ '<div class="stationArt">'+modelTile(t,b,i)+(!max?'<div class="rankPreview91" data-level="'+(l+1)+'">→'+modelTile(t,{...b,l:l+1},i)+'</div>':'')+'<span>'+glyph(benefit)+amount+' '+parts[0]+'<small class="useDetail260">'+trigger+'</small></span></div>'+
   (upgrading?upgradeCrew229(state,upgrading):'')+
   production229(state,i)+
   (typeof stationGuard229==='function'?stationGuard229(state,t,i):'')+
@@ -95,17 +97,17 @@ function management(i,paid=false){
  }
 }
 function upgrades(filter='all'){
- const a=nextStep(state),counts={},sites=state.town.map((b,i)=>{
+ const target=typeof siteTarget260==='function'?siteTarget260(state):null,counts={},sites=state.town.map((b,i)=>{
   const {t,l}=b,[name,pic]=structures[t],lock=lockReason(state,t,l);
   const active=state.jobs16&&jobsHere16(state,b);
   const rank=active?'working':l===12?'done':lock?'locked':refineNeeded(b)<=state.domain.bars&&canPay(state,price(t,l))?'ready':'cost';
-  const marker={working:'helm',ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=a.op==='inspect:'+i;
+  const marker={working:'helm',ready:'rise',locked:'lock',done:'check',cost:'bag'}[rank],goal=target===b;
   const id=sumCount(state,t)>1?' '+(counts[t]=(counts[t]||0)+1):'';
   const title=name+id,desc={working:'Upgrading',ready:'Ready',locked:lock,cost:'Supplies needed',done:'Mastered'}[rank];
   const role=b.school?icon(buildingRoles[b.school][0]):l>=4?icon('helm'):'';
   const flow=siteYield14(b);
   const gap=rank==='cost'&&Object.entries({...price(t,l),bars:refineNeeded(b)}).find(([k,n])=>stockCount(k)<n);
-  const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Ready':'Max';
+  const reason=active?'<time data-clock16="'+active.id+'">'+etaJob16(active)+'</time>':rank==='locked'?lock.startsWith('Highkeep ')?glyph('crown')+lock.slice(9):lock.replace('Finish chapter ','Ch.'):gap?'Need '+glyph(gap[0])+(gap[1]-stockCount(gap[0])):rank==='ready'?'Upgrade':'Max';
   const roleName=b.school?buildingRoles[b.school][1]:role?'Free role':'';
   return {rank,html:btn('inspect:'+i,'<span class="siteMark">'+modelTile(t,b,i)+'<b>'+l+'</b></span><b>'+title+flow+'</b><small class="reason9">'+glyph(marker)+reason+'</small>'+(role?'<em class="siteRole">'+role+'</em>':''),'site '+rank+(goal?' tracked':''),title+', level '+l+(yields[t]?', produces '+l+' '+yields[t]+' every '+rate239(state,b):'')+', '+desc+(role?', '+roleName:''))};
  });

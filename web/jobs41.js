@@ -168,7 +168,7 @@ function jobButton41(s,g){
  const first=activeQuest(s).key===g.key,pinned=s.jobs41?.pins.includes(g.key),full=s.jobs41?.pins.length>=3;
  const conflict=orderConflict41(s,g,false),overlap=orderConflict41(s,g,true);
  const locked=conflict||g.lock||g.done&&g.key!=='main';
- const count15=g.key==='main'&&story[s.chapter]&&!g.ready&&g.pic!=='map'?'0/1':progress17(g);
+ const count15=progress17(g);
  const shift15=!first&&!pinned&&!locked&&activeQuest(s).key!=='main'?'Replace '+activeQuest(s).title:'';
  const caption=conflict?'Finish the matching order first':locked?g.done?'✓ Complete':g.lock:g.where;
  const pay11=typeof questPay11==='function'?questPay11(s,g):'';

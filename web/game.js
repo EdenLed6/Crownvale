@@ -179,6 +179,40 @@ function roomPin(blocked,x,y,door,plate){
  blocked.push({left:bx-w,right:bx+w,top:by-h,bottom:by+h});
  return [bx,by+dy];
 }
+// Keep a stable tap target across clock ticks, including while a finger is down.
+function stockChanged260(){
+ if(state.journey||townEditor||placement||brush||styling>=0)return false;
+ let k=0;
+ for(const b of state.town){
+  if(!ready(b))continue;
+  const p=pinList[k++];
+  if(p?.n!==b||!p.el.dataset.do.startsWith('get:'))return true;
+ }
+ return !!pinList[k]?.el.dataset.do?.startsWith('get:');
+}
+function staffPins260(){
+ let count=0;
+ for(const [i,n] of state.town.entries()){
+  if(!posts17.some(([type])=>type===n.t)||pinList.some(p=>p.n===n))continue;
+  const task=siteAction260(state,n,null);
+  if(task?.icon!=='helm')continue;
+  const el=document.createElement('button');
+  el.type='button';el.className='siteAction260';el.dataset.do='inspect:'+i;
+  el.setAttribute('aria-label','Assign a worker at '+structures[n.t][0]);
+  el.innerHTML=crewIcon229()+'<b>Assign</b>';
+  pins.append(el);pinList.push({el,n,y:3.05,staff260:true});
+  if(++count===2)break;
+ }
+}
+function staffHidden260(el,x,y){
+ if(x<49||x>innerWidth-49||y<182||y>innerHeight-190||x>innerWidth-100&&y<300||zoom<.85)return true;
+ for(const p of pinList){
+  if(p.el===el)break;
+  if(p.el.hidden||p.el.classList.contains('stacked15'))continue;
+  if(Math.abs(p.el._px42-x)<(p.banner?125:90)&&Math.abs(p.el._py42-y)<56)return true;
+ }
+ return false;
+}
 function makePins(){
  pins.innerHTML='';pinList=[];
  if(frontActive16())return;
@@ -199,17 +233,17 @@ function makePins(){
   const y=j?.wild&&wildProps[n.t]?wildProps[n.t][3]:j?(hit?n.beast?(n.elite?3.5:2.35):n.legend?2.42:n.t==='boss'?3:typeof bossKind41==='function'&&bossKind41(j,n)?2.4:1.48:{wood:2.64,stone:1.02,rune:1.62,camp:1.32,shrine:2.45,track:.24}[n.t]||.92):({farm:3.28,house:2.88,market:2.5}[n.t]||2.35);
   pins.append(el);pinList.push({el,n,y:source?.height??y,hit,i});
  });
- if(!j){townFocus();firstWork229();project239()}
+ if(!j){townFocus();firstWork229();project239();staffPins260()}
  positionPins();
 }
 function positionPins(){
  const blocked=state.journey?.rooms?roomObstacles():null;
- for(const {el,n,y,hit,i,door,banner,work229,project239} of pinList){
+ for(const {el,n,y,hit,i,door,banner,work229,project239,staff260} of pinList){
   if(n.done||n.legend&&!state.journey?.tracked||state.journey?.wild&&!wildCanTap(state.journey,n)){if(!el.hidden)el.hidden=true;continue}
   const [x,z]=screenAt(n.x,y+(state.journey?.wild&&typeof landRise42==='function'?landRise42(state.journey,n):0),n.z);
   // A transparent doorway target must stay on the arch. Never slide it onto unrelated floor.
   const obscured=door&&(!blocked||x<0||x>innerWidth||z<0||z>innerHeight||hudBounds.some(r=>x>=r.left&&x<=r.right&&z>=r.top&&z<=r.bottom));
-  const hide=!!(obscured||project239&&hideProject239(x,z,el)||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
+  const hide=!!(obscured||staff260&&staffHidden260(el,x,z)||project239&&hideProject239(x,z,el)||work229&&!roomForJob229(x,z)||hit&&state.journey?.wild&&z<154&&x>innerWidth-101||banner&&(innerHeight<480||zoom<.85||z<170||x<60||x>innerWidth-60));
   if(el.hidden!==hide)el.hidden=hide;
   if(hide)continue;
   if(door)el.classList.toggle('near151',goal?.door===el.dataset.do.slice(5)||dist(state.journey,n)<2.75);
@@ -1000,7 +1034,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)window.crownPause();else window.crownResume()
 });
 window.addEventListener('blur',cancelControls);
-setInterval(()=>{if(frontActive16())return;hud.querySelector('.jobsToggle16')?.classList.toggle('gift16',giftStatus16(state).available);hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(!state.journey&&!placement&&!brush&&state.town.filter(b=>ready(b)>0).length+1!==pinList.length)makePins()},1000);
+setInterval(()=>{if(frontActive16())return;hud.querySelector('.jobsToggle16')?.classList.toggle('gift16',giftStatus16(state).available);hallClock();if(!state.journey&&typeof cityCollect15==='function')cityCollect15();if(stockChanged260())makePins()},1000);
 if(state.journey&&!state.journey.rooms)focus={x:state.journey.x,z:state.journey.z};
 if(!frontActive16())settleJobs16(state);
 resize();rebuild();screen();redrawScene();if(frontActive16())frontAction16('pause');$('boot').remove();requestAnimationFrame(frame);

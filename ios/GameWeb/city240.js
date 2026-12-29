@@ -171,14 +171,10 @@ function moveCargo240(t,stop){
 function focusTown240(){
  const ribbon=hud.querySelector('.quest.ribbon190'),next=hud.querySelector('.guide17');
  if(!ribbon)return;
- const quest=activeQuest(state),step=nextStep(state);
+ const quest=activeQuest(state);
  if(quest.key==='main'&&story[state.chapter]){
   const label=ribbon.querySelector('.tracking');
   if(label)label.textContent='Chapter '+(state.chapter+1)+(quest.progress.endsWith('/1')?'':' · '+quest.progress);
-  if(quest.where.startsWith('Work')){
-   const title=ribbon.querySelector('strong');
-   if(title)title.textContent=(step.op.startsWith('plan:')?'Building ':'Upgrading ')+quest.title.split(' · ')[0];
-  }
  }
  if(next){
   const target=next.dataset.do;

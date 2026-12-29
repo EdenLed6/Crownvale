@@ -39,3 +39,16 @@
 #modal .folio .questNote .send41{margin:3px 0 0;background:#ffdc96;color:#492b19;text-shadow:none}
 #modal .folio .place17{display:block;color:#ffdf9a;letter-spacing:0;text-transform:none;font:800 13px/1.35 Nunito;margin-top:3px}
 #modal .folio .pinStrip41{margin:10px 0 14px}
+#modal .journalPage .folio [aria-current=step]{background:#154942;color:#fff1ce;box-shadow:none}
+#modal .journalPage .folio .current260{cursor:default;padding:11px;gap:9px}
+#modal .journalPage .folio .current260 strong{display:block;font:900 17px/1.15 Nunito;margin-bottom:4px}
+#modal .journalPage .folio .current260 i{width:32px;height:32px;flex:none}
+#modal .journalPage .folio .current260 b{color:#ffdf9a}
+#modal .journalPage .folio .questNote .marker17{margin-bottom:2px}
+#modal .journalPage .folio .chapterDetails260 summary{min-height:44px;align-content:center}
+#modal .journalPage .folio.sideFocus260 .chapter161{font-size:14px}
+#modal .journalPage .folio.sideFocus260>.sealTrack{display:none}
+@media(max-height:440px) and (orientation:landscape){
+ #modal .journalPage .folio .questNote .scene189{float:right;width:33%;margin:0 0 0 8px}
+ #modal .journalPage .folio>.chronicle{max-height:60px;overflow:hidden}
+}

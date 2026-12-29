@@ -1,0 +1,4 @@
+Android upgrade from 25.1, installed digest ac65ca78026f7ec192f981cb244d1ee7c609fe2596a18faaa3d260b6996695ce
+versionCode=51 minSdk=26 targetSdk=36
+versionName=26.0
+Game crash buffer matches 0, ANRs 0

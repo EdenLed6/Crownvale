@@ -1,11 +1,10 @@
 'use strict';
 function siteYield14(b){
  const {t,l}=b,shared=['forge','garden','granary'].includes(t),best=shared?lvl(state,t):l;
- const [key,name,val]=buildingStats(t,best)[0],after=buildingStats(t,Math.max(best,Math.min(12,l+1)))[0][2];
- const unit=yields[t]?'/'+batch239(state,b)/60000+'m':name.includes(' / ')?'/ '+name.split(' / ')[1]:name;
- const amount=val+(val!==after?'→'+after:'');
+ const [key,name,val]=buildingStats(t,best,b)[0];
+ const output=yields[t]?val+'/'+batch239(state,b)/60000+'min':t==='keep'?'Max Lv.'+val:val+' '+name.replace('/ saga','/ saga win');
  const info=yields[t]?'Max '+(typeof cap16==='function'?cap16(state,b):3*l):name.includes(' / ')?name:'Permanent · '+name;
- return '<small class="yield14" title="'+info+'">'+glyph(key)+amount+(yields[t]?'':' ')+unit+'</small>';
+ return '<small class="yield14" title="'+info+'">'+glyph(key)+'<span>'+output+'</span></small>';
 }
 function layoutHall14(root){
  const card=root.querySelector('.card'),row=card.querySelector('.realmRoad13');
@@ -27,11 +26,15 @@ function layoutHall14(root){
  nav.forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
 }
 function readHall14(root){
- return {search250:root.querySelector('.find250 input')?.value,tab:root.querySelector('.wards7[open]')?'wards7':root.querySelector('.paths8[open]')?'paths8':''};
+ return {purpose260:root.querySelector('.purpose260')?.value,search250:root.querySelector('.find250 input')?.value,tab:root.querySelector('.wards7[open]')?'wards7':root.querySelector('.paths8[open]')?'paths8':''};
 }
 function restoreHall14(root,memo){
  const input=root.querySelector('.find250 input');
- if(input&&memo.search250){input.value=memo.search250;input.dispatchEvent(new Event('input'))}
+ if(input&&(memo.search250||memo.purpose260)){
+  const purpose=root.querySelector('.purpose260');
+  if(purpose&&memo.purpose260)purpose.value=memo.purpose260;
+  input.value=memo.search250||'';input.dispatchEvent(new Event('input'));
+ }
  if(memo.tab)root.querySelector('.'+memo.tab+' > summary').click();
 }
 // Mirror the actual conditions at return. Looking at the exit must never award progress.

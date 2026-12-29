@@ -1,0 +1,1 @@
+PASS 108 buildings, off-camera machinery paused, 300 frame intervals {"frames":300,"p50":27.7,"p95":28.9,"over50ms":3,"resizes":1,"onResizeOrTwoFollowing":2,"widths":[457,510],"mechanisms":24,"offCamera":13}

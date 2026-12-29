@@ -72,6 +72,52 @@ function cullMills250(){
   part.visible=millFrame250.intersectsSphere(millBall250);
  }
 }
+// The same target and available actions drive the city markers and the building list.
+function siteTarget260(s){
+ if(s.journey||s.front16)return null;
+ const quest=activeQuest(s);
+ if(quest.key!=='main'||quest.ready||quest.done||quest.areas?.length||quest.tool)return null;
+ if(!story[s.chapter])return quest.pic==='crown'?s.town.find(b=>b.t==='keep')||null:null;
+ const {op}=nextStep(s);
+ if(op.startsWith('inspect:')){
+  const b=s.town[+op.split(':')[1]];
+  return jobsHere16(s,b)?null:b||null;
+ }
+ if(op==='smith')return s.town.find(b=>b.t==='forge'&&b.l===lvl(s,'forge'));
+ return null;
+}
+function siteAction260(s,b,target=siteTarget260(s)){
+ if(!b||s.journey||s.front16)return null;
+ if(b===target&&!jobsHere16(s,b))return {icon:'crown',label:'Quest'};
+ const n=ready(b,Date.now(),s);
+ if(n)return {icon:yields[b.t],label:'Collect '+n};
+ if(posts17.some(([t])=>t===b.t)&&!postCount250(s,b)&&freeHands(s))return {icon:'helm',label:'Assign'};
+ return null;
+}
+const siteUses260={
+ keep:'Charters',mill:'Cut timber',farm:'Bake',quarry:'Kiln',house:'Housing',
+ forge:'Forge gear · Ingots',market:'Trade',tower:'Hero attack',barracks:'Train hero',abbey:'Tonic healing',
+ stable:'Travel speed',granary:'Field harvest',guild:'Dungeon loot',garden:'Cheaper tonics',
+ council:'Workers',academy:'Research',manor:'Housing',carpenter:'Make tools',alchemist:'Brew tonics',
+ mine:'Stone · Iron ore'
+};
+function siteUse260(t){
+ return siteUses260[t]||expansions[t][3];
+}
+function siteGroup260(t){
+ const groups=[];
+ if(yields[t]||expansions[t]&&!['hands','health','power'].includes(expansions[t][4])||['guild','granary'].includes(t))groups.push('goods');
+ if(stationInfo[t])groups.push('services');
+ if(['house','manor','keep','council'].includes(t)||posts17.some(([type])=>type===t))groups.push('workers');
+ if(['tower','barracks','keep','fortress','range','siege','armory','forge'].includes(t))groups.push('combat');
+ return groups;
+}
+// Match what a player wants to make, including equipment and recipes discovered later.
+function siteTerms260(){
+ const names={forge:'craft weapon sword bow armor armour helmet smelt lockpick steel',alchemist:'craft potion healing',market:'buy sell exchange',farm:'bread baker flour bakery',house:'beds tax workers coins',keep:'level limit workers cap defense',academy:'study science technology',garden:'herb potion',barracks:'training talents',mill:'wood lumber'};
+ for(const r of artisanRecipes(true))names[r.site]=(names[r.site]||'')+' '+r.name;
+ return names;
+}
 function ledger250(list){
  for(const b of list.querySelectorAll('.people209 button')){
   const title=b.getAttribute('aria-label')||b.title||'';
@@ -81,32 +127,57 @@ function ledger250(list){
  }
  const workplaces=workplaces240(state),sites=list.querySelector('.sites'),rows=[];
  if(!sites)return;
+ const target=siteTarget260(state),terms=siteTerms260();
+ const equipment=heroCatalog.map(p=>p.name.toLowerCase());
+ const indexFor=t=>[structures[t][0],siteUse260(t),yields[t],terms[t],stationInfo[t]?.[1]].join(' ').toLowerCase();
+ const plans=Object.keys(structures).filter(t=>!lvl(state,t)).map(t=>({t,index:indexFor(t),groups:siteGroup260(t)}));
  for(const row of sites.querySelectorAll('.site[data-do^="inspect:"]')){
   const b=state.town[+row.dataset.do.split(':')[1]];
   if(!b)continue;
-  const crew=workplaces.get(b)||[],names=crew.map(name239);
+  const names=(workplaces.get(b)||[]).map(name239),task=siteAction260(state,b,target);
+  const title=row.querySelector('b:not(.siteMark b)'),use=siteUse260(b.t);
+  const note=document.createElement('small');
+  note.className='use260';note.textContent=use;title.querySelector('.yield14').before(note);
+  if(task){
+   const action=document.createElement('small');
+   action.className='task260';action.innerHTML=glyph(task.icon)+task.label;
+   title.append(action);
+  }
   if(names.length){
    const text=document.createElement('small');
    text.className='workerSite250';text.textContent=names[0]+(names.length>1?' +'+(names.length-1):'');
-   row.querySelector('b:not(.siteMark b)').append(text);
-   row.setAttribute('aria-label',row.getAttribute('aria-label')+', '+names.join(', '));
+   title.append(text);
   }
-  rows.push([row,[structures[b.t][0],yields[b.t]||'',...names,row.innerText].join(' ').toLowerCase()]);
+  row.setAttribute('aria-label',[row.getAttribute('aria-label'),use,...names,task?.label].filter(Boolean).join(', '));
+  const groups=siteGroup260(b.t);
+  if(task||row.classList.contains('ready'))groups.push('tasks');
+  rows.push({row,t:b.t,groups,index:[indexFor(b.t),...names,row.textContent].join(' ').toLowerCase()});
  }
- if(rows.length<9)return;
  const box=document.createElement('div');
  box.className='find250';
- box.innerHTML='<input type="search" aria-label="Find a building, resource or worker" placeholder="Building, resource or worker" autocomplete="off">'+btn('','×','round','Clear search');
- const input=box.firstChild,clear=box.lastChild,miss=document.createElement('p');
- clear.removeAttribute('data-do');miss.className='miss250';miss.textContent='No match in this list';miss.hidden=true;
+ const options=[['all','All uses'],['tasks','To do'],['goods','Supplies'],['services','Services'],['workers','Workers'],['combat','Combat']];
+ box.innerHTML='<input type="search" aria-label="Find a building, product, service or worker" placeholder="Find by use or name" autocomplete="off">'+btn('','×','round','Clear search')+
+ '<select class="purpose260" aria-label="Filter buildings by purpose">'+options.map(([id,label])=>'<option value="'+id+'" label="'+label+'"></option>').join('')+'</select>';
+ const input=box.firstChild,clear=box.querySelector('button'),filter=box.lastChild,miss=document.createElement('p');
+ clear.removeAttribute('data-do');miss.className='miss250';miss.setAttribute('role','status');miss.textContent='No match in this list';miss.hidden=true;
  sites.before(box,miss);
- input.oninput=()=>{
+ input.oninput=filter.onchange=()=>{
   const q=input.value.trim().toLowerCase();let matches=0;
-  for(const [row,index] of rows){
-   const match=index.includes(q);row.hidden=!match;
+  const byName=q.length>2&&equipment.some(name=>name.startsWith(q)||name.includes(' '+q));
+  const relevant=({t,index,groups})=>(filter.value==='all'||groups.includes(filter.value))&&(index.includes(q)||t==='forge'&&byName);
+  for(const item of rows){
+   const match=relevant(item);item.row.hidden=!match;
    if(match)matches++;
   }
   miss.hidden=matches!==0;clear.disabled=!input.value;
+  if(!matches){
+   const suggested=q.length>1?plans.filter(relevant).slice(0,3):[];
+   miss.innerHTML=suggested.length?suggested.map(({t})=>{
+    const category=Object.keys(groups229).find(k=>groups229[k].split(' ').includes(t))||'All';
+    const place=booked16(state,t)?'Work · Under construction':'Build › '+category;
+    return '<span class="hint260">'+glyph(structures[t][1])+'<span>'+structures[t][0]+' · '+siteUse260(t)+'<small>'+place+'</small></span></span>';
+   }).join(''):filter.value==='tasks'&&!q?'No tasks here':'No match in this list';
+  }
  };
  clear.onclick=()=>{input.value='';input.oninput();input.focus()};
  input.oninput();
