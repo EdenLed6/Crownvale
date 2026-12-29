@@ -1,0 +1,24 @@
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 534
+WaitTime: 535
+Complete
+Activity PID 2931
+Tap 0 at 2 ms, ADB round trip 73 ms
+Tap 1 at 77 ms, ADB round trip 75 ms
+Tap 2 at 152 ms, ADB round trip 71 ms
+Tap 3 at 224 ms, ADB round trip 72 ms
+Tap 4 at 296 ms, ADB round trip 71 ms
+Tap 5 at 367 ms, ADB round trip 65 ms
+Tap 6 at 432 ms, ADB round trip 69 ms
+Tap 7 at 501 ms, ADB round trip 320 ms
+Tap 8 at 821 ms, ADB round trip 56 ms
+Tap 9 at 877 ms, ADB round trip 47 ms
+Tap 10 at 924 ms, ADB round trip 46 ms
+Tap 11 at 970 ms, ADB round trip 41 ms
+--------- beginning of main
+12-29 03:04:19.364  2931  2931 I Crownvale: Early gesture ignored
+12-29 03:04:27.620  2931  2931 I Crownvale: Startup frame ready
+New ANRs 0

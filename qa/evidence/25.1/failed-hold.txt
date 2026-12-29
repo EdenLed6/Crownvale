@@ -1,0 +1,5 @@
+Hold start 03:05:06.835
+--------- beginning of main
+12-29 03:05:06.880  3747  3747 I Crownvale: Early gesture ignored
+12-29 03:05:13.268  3747  3747 I Crownvale: Startup frame ready
+Hold end 03:05:15.823

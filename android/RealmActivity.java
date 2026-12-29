@@ -87,12 +87,17 @@ public final class RealmActivity extends Activity {
 
     private FrameLayout bounds;
     private WebView game;
+    private long pageGeneration;
+    private long blockThrough = Long.MAX_VALUE;
+    private boolean reportedEarly;
     private AlertDialog dialog;
     private boolean backPending, resumed;
     private String renderer = "Unavailable";
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // A slow graphics sync can block dispatchTouchEvent itself during startup.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
         } else if (Build.VERSION.SDK_INT >= 28) {
@@ -186,12 +191,24 @@ public final class RealmActivity extends Activity {
                 }
             }
 
+            @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+                if (view != game) return;
+                pageGeneration++;
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+                blockThrough = Long.MAX_VALUE;
+                reportedEarly = false;
+            }
+
             @Override public void onPageFinished(WebView view, String url) {
                 if (game != view || !START.equals(url)) return;
-                view.evaluateJavascript("typeof window.gameBack === 'function'", value -> {
-                    if (view == game && !"true".equals(value)) {
+                final long generation = pageGeneration;
+                view.evaluateJavascript("typeof window.gameBack === 'function' && !document.getElementById('boot')", value -> {
+                    if (view != game || generation != pageGeneration || dialog != null) return;
+                    if (!"true".equals(value)) {
                         showFailure("CV04", "The game could not start. Update WebView and check WebGL support.");
+                        return;
                     }
+                    waitForScene(view, generation, true);
                 });
             }
 
@@ -217,6 +234,63 @@ public final class RealmActivity extends Activity {
             }
         }, "CrownHaptics");
         game.loadUrl(START);
+    }
+
+    // Page completion can precede the GPU by several seconds on software renderers.
+    // Poll the WebGL2 fence without blocking either the UI thread or the game loop.
+    private void waitForScene(WebView view, long generation, boolean first) {
+        if (view != game || generation != pageGeneration || isFinishing() || isDestroyed()) return;
+        String probe = "(() => { const gl = renderer.getContext();"
+            + "if (gl.isContextLost()) return -1;"
+            + "if (!gl.fenceSync) { gl.finish(); return 1; }"
+            + (first ? "window.cvStartupFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();" : "")
+            + "const fence = window.cvStartupFence; if (!fence) return -1;"
+            + "const state = gl.clientWaitSync(fence, 0, 0);"
+            + "if (state === gl.TIMEOUT_EXPIRED) return 0;"
+            + "gl.deleteSync(fence); delete window.cvStartupFence;"
+            + "return state === gl.WAIT_FAILED ? -1 : 1; })()";
+        view.evaluateJavascript(probe, value -> {
+            if (view != game || generation != pageGeneration || dialog != null) return;
+            if ("0".equals(value)) {
+                view.postOnAnimation(() -> waitForScene(view, generation, false));
+            } else if ("1".equals(value)) {
+                Log.i("Crownvale", "Startup GPU work complete");
+                view.postVisualStateCallback(generation, new WebView.VisualStateCallback() {
+                    @Override public void onComplete(long id) {
+                        if (game == view && id == pageGeneration) enableAfterDraw(view, id);
+                    }
+                });
+            } else {
+                showFailure("CV04", "The game could not draw the scene. Update WebView and check WebGL support.");
+            }
+        });
+    }
+
+    private void enableAfterDraw(WebView view, long generation) {
+        Runnable ready = () -> {
+            if (game != view || generation != pageGeneration || blockThrough != Long.MAX_VALUE) return;
+            blockThrough = android.os.SystemClock.uptimeMillis();
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+            Log.i("Crownvale", "Startup frame ready");
+        };
+        if (Build.VERSION.SDK_INT >= 29 && view.isHardwareAccelerated()) {
+            view.getViewTreeObserver().registerFrameCommitCallback(ready);
+        } else {
+            view.postOnAnimation(() -> view.postOnAnimation(ready));
+        }
+        view.invalidate();
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        // Match the first down even for queued events or a drag spanning startup.
+        if (game != null && event.getDownTime() <= blockThrough) {
+            if (!reportedEarly && event.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+                reportedEarly = true;
+                Log.i("Crownvale", "Early gesture ignored");
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(event);
     }
 
     private void showFailure(String code, String suggestion) {
@@ -284,6 +358,10 @@ public final class RealmActivity extends Activity {
 
     private void handleBack() {
         if (backPending || game == null || dialog != null || !resumed) return;
+        if (blockThrough == Long.MAX_VALUE) {
+            finish();
+            return;
+        }
         backPending = true;
         game.evaluateJavascript("typeof window.gameBack === 'function' && window.gameBack()", value -> {
             backPending = false;

@@ -1,0 +1,16 @@
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 464
+WaitTime: 487
+Complete
+Activity PID 6811
+Loading fl=NOT_TOUCHABLE LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+Hold start 03:11:26.018
+Hold end 03:11:34.996
+--------- beginning of main
+12-29 03:11:32.793  6811  6811 I Crownvale: Startup GPU work complete
+12-29 03:11:32.926  6811  6811 I Crownvale: Startup frame ready
+Ready fl=LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+New ANRs 0

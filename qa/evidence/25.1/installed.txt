@@ -1,0 +1,5 @@
+Final Android installed digest 0013f033bbbf29e3580e34234ed9f04dd41126b1dce2809d4e5b27401b3d8560
+Earlier rejected candidate ANRs 2
+Other ANRs 0, game crash buffer matches 0
+versionCode=50 minSdk=26 targetSdk=36
+versionName=25.1

@@ -1,0 +1,24 @@
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 340
+WaitTime: 343
+Complete
+Activity PID 7010
+Loading fl=NOT_TOUCHABLE LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+Tap 0 at 2 ms, ADB round trip 52 ms
+Tap 1 at 55 ms, ADB round trip 41 ms
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.crownvale.realm/.RealmActivity
+WaitTime: 51
+Complete
+--------- beginning of main
+12-29 03:11:58.831  7010  7010 I Crownvale: Startup GPU work complete
+12-29 03:11:59.098  7010  7010 I Crownvale: Startup frame ready
+Ready fl=LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+New ANRs 0
+Work visible True. New ANRs including post-ready tap 0

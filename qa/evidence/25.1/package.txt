@@ -1,0 +1,9 @@
+Matching APKs 62DE35D86F1999D11EB3D4FF054635B43FBCBDF09592BBC8E49E01504ED22F39
+Matching bundles B64A9F44DA30116EC10FA3C55D5F3BE7AA531F088D137ED6F05049EE27E6963B
+Verified signature, launcher and zip alignment.
+Verified version 25.1 (50), target 36, no permissions, DEX, 285 matching assets.
+Verified signature, launcher and zip alignment.
+Verified version 25.1 (50), target 36, no permissions, DEX, 285 matching assets.
+Both APKs have the same signer. Signer #1 certificate SHA-256 digest: 6fe2baf6b1243724cad22d113263cc520c60375fce3d44375751fdbe37f6d4f8
+285 game assets checked against 25.0 by path and SHA-256. No differences.
+ZIP contains exactly the verified APK.

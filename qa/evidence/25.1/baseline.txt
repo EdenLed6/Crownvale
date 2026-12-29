@@ -1,0 +1,21 @@
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 694
+WaitTime: 716
+Complete
+Activity PID 2677
+Tap 0 at 1 ms, ADB round trip 77 ms
+Tap 1 at 80 ms, ADB round trip 67 ms
+Tap 2 at 147 ms, ADB round trip 66 ms
+Tap 3 at 213 ms, ADB round trip 62 ms
+Tap 4 at 275 ms, ADB round trip 52 ms
+Tap 5 at 328 ms, ADB round trip 41 ms
+Tap 6 at 369 ms, ADB round trip 41 ms
+Tap 7 at 410 ms, ADB round trip 41 ms
+Tap 8 at 451 ms, ADB round trip 39 ms
+Tap 9 at 490 ms, ADB round trip 39 ms
+Tap 10 at 529 ms, ADB round trip 37 ms
+Tap 11 at 566 ms, ADB round trip 40 ms
+New ANRs 0

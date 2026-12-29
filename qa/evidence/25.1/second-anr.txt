@@ -1,0 +1,9 @@
+Process: games.crownvale.realm
+PID: 4607
+Subject: Input dispatching timed out (34c2536 games.crownvale.realm/games.crownvale.realm.RealmActivity is not responding. Waited 5001ms for MotionEvent(deviceId=-1, eventTime=578080000000, source=TOUCHSCREEN, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (542.0, 2062.0)]), policyFlags=0x6b000000).
+"main" prio=5 tid=1 Native
+  native: #03 pc 002e2aeb  /system/lib64/libhwui.so (android::uirenderer::renderthread::DrawFrameTask::drawFrame+379) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  at android.graphics.HardwareRenderer.nSyncAndDrawFrame(Native method)
+  at android.graphics.HardwareRenderer.syncAndDrawFrame(HardwareRenderer.java:487)
+  at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:816)
+  at android.view.ViewRootImpl.draw(ViewRootImpl.java:5837)

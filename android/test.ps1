@@ -3,9 +3,9 @@ $ErrorActionPreference = 'Stop'
 if (($manifest.manifest.application.activity.configChanges -split '\|') -contains 'density') {
     throw 'Density changes must recreate the WebView to keep the HUD within the display'
 }
-if ($manifest.manifest.'uses-sdk'.targetSdkVersion -ne '36' -or $manifest.manifest.versionCode -ne '49' -or
-    $manifest.manifest.versionName -ne '25.0' -or $manifest.manifest.application.enableOnBackInvokedCallback -ne 'true') {
-    throw 'Version 25.0 must target API 36, carry code 49 and support predictive Back'
+if ($manifest.manifest.'uses-sdk'.targetSdkVersion -ne '36' -or $manifest.manifest.versionCode -ne '50' -or
+    $manifest.manifest.versionName -ne '25.1' -or $manifest.manifest.application.enableOnBackInvokedCallback -ne 'true') {
+    throw 'Version 25.1 must target API 36, carry code 50 and support predictive Back'
 }
 $apk = "$PSScriptRoot\.build\smoke.apk"
 $hashes = foreach ($run in 1, 2) {
@@ -19,7 +19,8 @@ $hashes = foreach ($run in 1, 2) {
         $reader = [IO.StreamReader]::new($dex.Open(),[Text.Encoding]::ASCII)
         try { $constants = $reader.ReadToEnd() } finally { $reader.Dispose() }
         foreach ($expected in 'https://appassets.androidplatform.net/index.html','window.crownPause()','window.crownResume()',
-            'window.gameBack()','registerOnBackInvokedCallback','onRenderProcessGone','setDomStorageEnabled','CrownStorage','kingdom.json') {
+            'window.gameBack()','registerOnBackInvokedCallback','onRenderProcessGone','setDomStorageEnabled','CrownStorage','kingdom.json',
+            'dispatchTouchEvent','getDownTime','postVisualStateCallback','clientWaitSync','registerFrameCommitCallback','Early gesture ignored','Startup frame ready') {
             if (!$constants.Contains($expected)) { throw "DEX missing contract $expected" }
         }
         $assets = @($archive.Entries | Where-Object { $_.FullName.StartsWith('assets/') })
