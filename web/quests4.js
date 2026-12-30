@@ -33,13 +33,14 @@ function questNote(s){
  if(g.order)return '<section class="questNote"><b>★ '+g.title+'</b><span>'+g.where+'</span><small>'+sagaBooks[g.r].name+' · +1 seal · +'+g.xp+' XP</small></section>';
  if(g.key==='main')return '';
  if(g.guard)return '<section class="questNote"><b>★ '+g.title+' · '+g.progress+'</b><span>'+g.where+'</span><small>+'+g.xp+' XP</small></section>';
- const tip={pale:'World › Quests › Side quests › Wolf. Regular Briarwood gives no credit.',moon:'Side quests › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
+ const tip={pale:'World › Tales › Pale King. Regular Briarwood gives no credit.',moon:'Tales › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Complete the marked goal to earn a star.'}[g.key];
  const quest=g.key==='main'?story[s.chapter]?.[0]||g.title:g.title;
  const goal=g.key.startsWith('case')?caseHint(s,+g.key.slice(4)):tip||g.where+' · '+g.title;
  const reward={pale:'65 XP · Pale Fang · +4 attack',moon:'85 XP · Moonstone · +15 HP',bells:'6 starsteel per trial victory'}[g.key]||'';
  return '<section class="questNote"><b>★ '+quest+' · '+g.progress+'</b><span>'+goal+'</span>'+(reward?'<small>'+reward+'</small>':'')+'</section>';
 }
 function matchingGoals41(s,j){
+ if(j?.vale280)return [];
  const tracked=typeof guides41==='function'?guides41(s):[activeQuest(s)];
  return tracked.filter(g=>typeof questMatches161==='function'?questMatches161(s,g,j):goalCounts41(s,j,g));
 }
@@ -68,10 +69,11 @@ function journeyMark(s,j){
   if(t.focus===j.expanse||t.relay===j.expanse)return '<div class="questTrip credited">★ '+(t.focus===j.expanse?'Case · '+chronicles9[j.expanse][0]:'Courier')+'</div>';
  }
  if(!match&&g.key==='main'&&!(g.areas.length||g.tool))return '';
- const aim=g.key==='pale'?'Side quests › Pale King':g.key==='moon'?'Side quests › Ninth stone':g.key.startsWith('case')?'Side quests › '+g.title:g.where;
+ const aim=g.key==='pale'?'Tales › Pale King':g.key==='moon'?'Tales › Ninth stone':g.key.startsWith('case')?'Tales › '+g.title:g.where;
  return '<div class="questTrip '+(match?'credited':'')+'">'+(match?'★ Tracked · '+goals.map(goal=>goal.title+(goal.order?' '+goal.progress:'')).join(' · '):'Different trip · '+aim)+'</div>';
 }
 function missionSteps(j){
+ if(j.rule280)return '<div class="questSteps"><span class="'+(j.medal?'met':'')+'">'+starHint280(j).text+'</span></div>';
  const end=j.legend?'Pale King':['Pack leader','Seals','Braziers','Orrek'][j.id];
  const steps=[...(j.legend?[['Tracks',j.tracked]]:[]),['Key',j.rune],[end,j.cleared||j.trophy],...(j.trial?[['7 rooms',visited(j)===7]]:[])];
  return '<div class="questSteps">'+steps.map(([name,ok])=>'<span class="'+(ok?'met':'')+'">'+(ok?'✓ ':'○ ')+name+'</span>').join('')+'</div>';
@@ -98,7 +100,7 @@ function caseXP270(s,i){
 function caseGuide(s,i){
  const c=caseRecord(s,i);
  if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',progress:trailCount270(c),done:false};
- return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Quests › Side quests › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
+ return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
 }
 function caseList(s){
  return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
@@ -110,7 +112,7 @@ function caseList(s){
 function caseHint(s,i){
  const c=caseRecord(s,i);
  if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailAction270(c);
- return 'Side quests › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
+ return 'Tales › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
 }
 function validCases(records){
  return Array.isArray(records)&&records.length===3&&records.every((c,i)=>c&&(c.award270===undefined||c.choice&&[75+i*25,80+i*25,85+i*25].includes(c.award270))&&(c.trail270===undefined||!i&&c.mask===63&&typeof validTrail270==='function'&&validTrail270(c.trail270))&&Number.isInteger(c.mask)&&c.mask>=0&&c.mask<=63&&

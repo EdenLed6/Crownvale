@@ -58,7 +58,7 @@ function questGuide(s,key=s.trackedQuest){
  if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
- const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Quests › Side quests':'World › Local challenges',tool,lock,done});
+ const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Tales':'World › Local challenges',tool,lock,done});
  if(key==='moon')return side('heart','The ninth stone',s.tiles.includes(0)||s.moon?s.tiles.filter(Boolean).length+'/9':'Check','tales','',s.moon);
  if(key==='pale')return side('wolf','Hunt the Pale King',Math.min(s.hunts,1)+'/1','tales',n<2?'Finish ch. 2':'',s.hunts>0);
  if(key==='bells')return side('crown','Win trial stars',stars+'/12','trials',n<10?'Finish ch. 10':'',stars>=12);
@@ -68,7 +68,7 @@ function questGuide(s,key=s.trackedQuest){
   const gate=r>=4&&lvl(s,'keep')<r;
   const target=book.story<8?sagaLock(s,r,'story',book.story):'';
   return {...guide,pic:gate?'crown':'quest',title:gate?'Raise Highkeep to '+r:target||a.text,progress:a.chapter===96?'96/96':book.story+'/8',
-   where:gate?'City › Highkeep':'World › Quests › Regional quests',tool:gate?'':'sagas',done:a.chapter===96};
+   where:gate?'City › Highkeep':'World › Sagas',tool:gate?'':'sagas',done:a.chapter===96};
  }
  const goals=journalGoals(s),ready=!!q[4](s),count=goals.filter(g=>g[2]).length;
  const [pic,title]=goals.find(g=>!g[2])||['chest','Claim reward'];
@@ -165,6 +165,7 @@ function briefing(id){
 }
 function routeMap(j){return adventureChart(j)}
 function roomObjective(j){
+ if(j.rule280)return starHint280(j).text;
  if(j.step270)return stepHint270(j).text;
  if(j.cleared)return j.trial&&!j.medal?'Explore all seven rooms':'Secured';
  const foe=threat(j),boss=foe&&bossName41(j,foe);
@@ -197,11 +198,11 @@ function enterRoom(d){
  if(moving){stopGather();goal=null;buttonHeld=false;attackId=null;secondary.clear()}
  else cancelControls();
  focus={x:0,z:0};
- convoy(state);const medal=awardTrial(state);save();rebuild();
+ convoy(state);const medal=j.rule280?tickTrial280(state):awardTrial(state);save();rebuild();
  if(moving){watchControls();makePins();fieldHUD()}else screen();
  showCross42(crossing);
  if(!automated10&&modal.hidden&&typeof firstDuel10==='function')firstDuel10(j);
- if(medal){fanfare();toast('All seven rooms · Trial star earned')}tone(220,.24,'triangle');tone(330,.27,'sine',.09);
+ if(medal){fanfare();toast(j.rule280?'Trial star earned':'All seven rooms · Trial star earned')}tone(220,.24,'triangle');tone(330,.27,'sine',.09);
 
 }
 function doorMarkers(j){
@@ -218,10 +219,10 @@ function updateRoomHUD(j){
  const a=directionHint(j),bar=document.querySelector('.area'),msg=bar.querySelector('span');
  const cue=j.oath?(j.broken?'Oath broken':j.counter>0?'Counter!':oaths[j.id][0]):'';
  const title=bar.querySelector('strong');
- const caption=j.step270?(j.stepWon270?stepTitle270(j):zones[j.id][0]+' · Level '+j.step270):trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
+ const caption=j.rule280?'★ '+j.trial+' · '+starRoute280(j)[0]:j.step270?(j.stepWon270?stepTitle270(j):zones[j.id][0]+' · Level '+j.step270):trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
  if(title.textContent!==caption){title.textContent=caption;hudBounds=null}
  if(j.saga)sagaCircuitHUD(j);
- const task=combatCue(j)||(j.step270?a.text:j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
+ const task=combatCue(j)||(j.rule280||j.step270?a.text:j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
   j.cleared&&j.trial&&!j.medal?a.text:j.cleared?secured41(j):j.saga?(a.d?a.text.split(' · ').slice(1).join(' · '):a.op==='sagaCross'?'Choose next road':a.text):
   roomObjective(j));
  if(msg.textContent!==task){msg.textContent=task;hudBounds=null}

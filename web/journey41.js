@@ -7,7 +7,7 @@ function manualFoe41(j,n){
   (typeof bossKind41==='function'&&bossKind41(j,n));
 }
 function runStart41(j,prior){
- autoGather={j,room:j.room,nodes:j.nodes,run:true,skip:prior?.skip||new Set(),hops:(prior?.hops||0)+1,...gatherGround(j)};
+ autoGather={j,room:j.room,nodes:j.nodes,run:true,bonus280:prior?.bonus280??(j.saga&&earlyReady280(j)),skip:prior?.skip||new Set(),hops:(prior?.hops||0)+1,...gatherGround(j)};
  gatherIndicator(true);
 }
 function toggleRun41(){
@@ -87,6 +87,7 @@ function runTick41(a,dt){
   if(!walkGather41(a,dt)){a.escape=null;a.target=null}
   return;
  }
+ if(j.saga&&!a.bonus280&&earlyReady280(j))return stopGather('Goal complete · Finish or explore');
  if(j.saga?.stageWon)return stopGather('Choose your next road');
  if(j.rooms&&current(j).circuit&&sagaCircuitProgress(current(j))<6)return stopGather('Your turn · Follow the stones');
  let foe=null;
@@ -163,6 +164,8 @@ function runTick41(a,dt){
 }
 
 function missionTitle41(j){
+ if(j.rule280)return starRoute280(j)[0];
+ if(j?.vale280)return valeStories280[j.vale280.id].title;
  if(j.step270)return stepTitle270(j);
  if(j.saga)return j.saga.goal;
  if(j.expanse!=null)return regions23[j.expanse].title;
@@ -215,12 +218,15 @@ function expeditionHUD41(j){
  if(!exit||exit===status.exit&&status.stamp===lastSave&&performance.now()<status.next&&status.complete===won)return;
  status.next=performance.now()+220;status.stamp=lastSave;status.exit=exit;status.complete=won;
  const q=status.sweep=won?sweep41(j):null,ready=!!q?.ready;
- exit.classList.toggle('won15',won);
- if(exit.classList.contains('ready41')!==ready||exit.dataset.bank15!==String(won)){
+ const early=j.saga&&earlyOffer280(j);
+ exit.classList.toggle('won15',won||!!early);
+ const op=early?'sagaEarly280':'leave';
+ if(exit.dataset.do!==op||exit.classList.contains('ready41')!==ready||exit.dataset.bank15!==String(won)){
+  exit.dataset.do=op;
   exit.dataset.bank15=String(won);
   exit.classList.toggle('ready41',ready);
-  exit.innerHTML=ready?'Return<br>Home':won?'Victory<br>Return':'Return';
-  exit.setAttribute('aria-label',ready?'Return Home · Fully explored, all loot collected':won?'Return with victory':'Return to kingdom');
+  exit.innerHTML=early||(ready?'Return<br>Home':won?'Victory<br>Return':'Return');
+  exit.setAttribute('aria-label',early?'Finish & return':ready?'Return Home · Fully explored, all loot collected':won?'Return with victory':'Return to kingdom');
   hudBounds=null;
  }
 }

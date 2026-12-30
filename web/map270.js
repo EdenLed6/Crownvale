@@ -43,6 +43,7 @@ function validSteps270(s){
  const a=s.steps270;
  if(a!==undefined&&(!Array.isArray(a)||a.length!==4||!steps270.every((_,i)=>Number.isInteger(a[i])&&a[i]>=0&&a[i]<=3)))return false;
  const j=s.journey;
+ if(!validTrial280(s,j))return false;
  if(j?.step270===undefined)return j?.stepWon270===undefined;
  const n=j.step270;
  if(!Number.isInteger(n)||n<1||n>3||!Number.isInteger(j.id)||!steps270[j.id]||!j.rooms||j.legend||j.saga||j.wild||j.trial||j.oath||j.expanse!=null)return false;
@@ -78,7 +79,7 @@ function levelPane270(s,id){
  const bar=Array.from({length:6},(_,k)=>'<b class="'+(k<3?k<done?'earned':'':k<3+stars?'earned':'')+'">'+(k<3?k+1:'★')+'</b>').join('');
  const entry=(op,pic,main,cost,off)=>btn(op,icon(pic)+'<span>'+main+'<small>'+cost+'</small></span>'+(off?icon('lock'):'›'),'launch270','',off);
  const quest=done<3?entry('step270:'+id,'map','Start level '+rank,'+'+stepXp270(rank)+' XP · Return after the goal',false):'';
- const after=stars===3?'All 3 stars earned':s.chapter<story.length?'Finish chapter '+story.length:'All 7 rooms + sanctum · 80 XP';
+ const after=stars===3?'All 3 stars earned':s.chapter<story.length?'Finish chapter '+story.length:starRoutes280[id][stars][0]+' · 80 XP';
  const challenge=entry('previewTrial15:'+id,'crown','Bell trial · '+(stars===3?'★★★':'Level '+(3+tier)),after,stars===3||s.chapter<story.length);
  const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food',false):'';
  const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · Optional',s.chapter<chapter?'Finish chapter '+chapter:goal+' · 18 food',s.chapter<chapter);

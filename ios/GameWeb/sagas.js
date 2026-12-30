@@ -475,17 +475,48 @@ function completeCommission(s,j){
  return true;
 }
 function sagaClear(s,j){
+ return settleSaga280(s,j,false);
+}
+function earlyRoute280(m){
+ return !!m&&!m.watch&&!m.risk&&!m.replay&&['contract','bond','city'].includes(m.kind);
+}
+function earlyReady280(j){
  const m=j?.saga;
- if(!m||j!==s.journey||!j.cleared||m.awarded||m.floor!==m.floors-1||j.room!=='lair'||j.nodes.some(n=>enemy(n)&&!n.done))return false;
- const {kind:k,index:i,region:r}=m,a=sagaInit(s),b=a.books[r];
+ return earlyRoute280(m)&&!m.awarded&&!m.stageWon&&m.floor===m.floors-1&&m.targets?.length>0&&
+  j.hp>0&&!j.road&&!j.cleared&&j.room!=='lair'&&!(j.shot>0)&&!threat(j)&&!sagaBarrier(j,'lair');
+}
+function earlyOffer280(j){
+ return earlyReady280(j)?'Finish<br>&amp; return':'';
+}
+function earlyAction280(s,j){
+ if(!settleSaga280(s,j,true))return false;
+ if(typeof state!=='undefined'&&s===state)homecoming();
+ return true;
+}
+// The optional last room pays its own steel, supplies and XP via finishRoom.
+function settleSaga280(s,j,early){
+ const m=j?.saga;
+ if(!m||j!==s.journey||m.awarded||m.floor!==m.floors-1)return false;
+ const {kind:k,index:i,region:r}=m;
+ if(early){
+  if(!earlyReady280(j)||sagaDone(s,r,k,i))return false;
+ }else if(!j.cleared||j.room!=='lair'||j.nodes.some(n=>enemy(n)&&!n.done))return false;
+ const a=sagaInit(s),b=a.books[r];
  if(sagaLock(s,r,k,i)||k==='story'&&i===7&&![0,1].includes(m.choice))return false;
  if(!watchValid(s,j))return false;
  const pay=sagaPay(s,m);m.awarded=true;
  if(m.watch)b.watch=(b.watch||0)|1<<m.variant;
- rememberFinish(s,m);
+ if(early){
+  m.early280=true;j.cleared=true;
+  recallSaga189(s,m);
+ }else rememberFinish(s,m);
  a.recent=[m.objective,...(a.recent||[])].slice(0,4);
- s.steel+=pay.steel;j.steelEarned+=pay.steel;
+ s.steel+=pay.steel;j.steelEarned=(j.steelEarned||0)+pay.steel;
  loot(s,pay,m.replay?18:60);
+ if(early){
+  if(typeof civicVictory==='function')civicVictory(s,j);
+  if(typeof heroVictory==='function')heroVictory(s,j);
+ }
  finishBook270(s,m);
  return true;
 }
@@ -752,7 +783,7 @@ function sagaHint(j){
   return {text:sagaObjective(j,k),op:'sagaTarget:'+n,label:sagaObjective(j,k)};
  }
  const d=pathTo(j,k||'lair');
- const goal=k?sagaObjective(j,k):sagaFinish[m.end]||sagaFinish.fight;
+ const goal=k?sagaObjective(j,k):earlyReady280(j)?'Optional · +'+steelYield(j)+' steel':sagaFinish[m.end]||sagaFinish.fight;
  return {text:compass[d]+' · '+goal,op:'door:'+d,label:'Go '+compass[d].toLowerCase(),d};
 }
 function sagaRoomsValid(j){
@@ -858,7 +889,7 @@ function sagaPanel(r=sagaRegion(state)){
   if(typeof jobsBoard41==='function')body+=jobsBoard41(s,r).replace('<details class="board41" open','<details class="board41"');
  }
  body+=sagaBar([['sagaAtlas','map','Regions'],['sagaCrew','helm','Companions'],...(!gate?[['sagaList:'+r+':story','quest','Episodes']]:[])]);
- sagaSheet('Regional quests','map',body);
+ sagaSheet('Sagas','map',body);
  if(typeof bindJobs41==='function')bindJobs41(modal.querySelector('.sagaSheet'),r);
 }
 function sagaAtlas(){
@@ -932,6 +963,7 @@ function sagaBrief(r,k,i,selection='standard'){
   }
   if(mode)body+='<small>'+icon('heart')+(risk&&m.variant===0?Math.floor(health(s)*.55):health(s))+'/'+health(s)+' HP · +1 vote · '+sagaFactions[m.variant]+'</small>';
   body+='<div class="sagaLead">On victory · '+(m.replay?'Replay ¼ · 18 XP':'60 XP')+(outdoor?' + Field loot':'')+'</div>'+prices(price);
+  if(!outdoor&&!risk&&earlyRoute280(m))body+='<small class="sagaLead">Finish at the goal · Optional last room +'+steelYield({id:a.zone})+' steel +25 XP</small>';
   if(!r&&k!=='contract')body+=s.chapter<10?sagaNote('Later · Restoration grant','Finish the royal story to collect this grant.'+prices(restorationGoods(k==='city'||k==='trial'?2:1))):'<small class="sagaLead">Restoration grant included</small>';
   if(policy){
    const chosen=['0','1'].includes(selection);
@@ -989,7 +1021,7 @@ function sagaFieldOffer(j){
 function sagaMap(j){
  const m=j.saga,a=sagaBooks[m.region],h=sagaHint(j);
  const mapped=Object.entries(j.rooms).some(([k,q])=>q.charted&&!q.seen&&(k!=='hollow'||j.tracked));
- let body='<div class="sagaStatus"><b>Stage '+(m.floor+1)+'/'+m.floors+'</b><span>▥ Rooms '+visited(j)+'/'+Object.keys(j.rooms).length+'</span></div><div class="brief15">'+h.text+'<small>'+a.rule+'</small></div>'+(h.d?'':cta(h.op,h.label))+
+ let body='<div class="sagaStatus"><b>Stage '+(m.floor+1)+'/'+m.floors+'</b><span>▥ Rooms '+visited(j)+'/'+Object.keys(j.rooms).length+'</span></div><div class="brief15">'+h.text+'<small>'+a.rule+'</small></div>'+(earlyReady280(j)?cta('sagaEarly280','Finish &amp; return · 60 XP'):h.d?'':cta(h.op,h.label))+
  findBadge(j.fieldFind)+adventureChart(j)+
  (sagaCanDecide(j)?'<details class="detour91"><summary>'+icon('map')+'Optional detour</summary>'+sagaFieldOffer(j)+'</details>':sagaFieldOffer(j));
  if(m.watch)body+='<small class="sagaLead">'+watchRules[m.variant]+'</small>';
@@ -1003,6 +1035,7 @@ function sagaMap(j){
 }
 function sagaAction(a){
  const route=state.journey;
+ if(a==='sagaEarly280'||a==='leave'&&earlyReady280(route))return earlyAction280(state,route);
  if(route?.saga&&current(route).circuit&&(a.startsWith('target:')||a.startsWith('sagaTarget:'))){
   const n=route.nodes[Number(a.split(':')[1])];
   if(n?.plate&&!n.done){

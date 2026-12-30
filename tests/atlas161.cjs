@@ -32,7 +32,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.equal(await mark('brief:0'),'ready');
   await tap('brief:0');assert.match(await p.locator('.questList161').innerText(),/Claim/i);
   await ev(`state=fresh();Object.assign(state,{chapter:2,trackedQuest:'pale',jobs41:{done:[],pins:['job0-0-0','job0-1-0']}});worldAtlas()`);
-  assert.equal(await mark('quests175'),'primary');await tap('quests175');assert(await pin('tales').isVisible());await tap('dismissWorld');
+  assert.equal(await mark('tales'),'primary');assert.equal(await mark('quests175'),'primary');await tap('quests175');assert(await pin('tales').isVisible());await tap('dismissWorld');
   assert.equal(await mark('brief:0'),'secondary');
   assert.equal(await mark('outdoors'),'secondary');
   await shot('mixed');await tap('brief:0');
@@ -58,7 +58,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await ev(`state=fresh();state.chapter=2;state.trackedQuest='pale';worldAtlas()`);
   assert.equal(await mark('brief:0'),'offer');
   assert.equal(await p.locator('.cvPin.questArea').count(),0);
-  await tap('brief:0');assert.match(await p.locator('.questList161').innerText(),/Different trip.*Side quests.*Pale King/);
+  await tap('brief:0');assert.match(await p.locator('.questList161').innerText(),/Different trip.*Tales.*Pale King/);
   await shot('pale');
   await ev('state=fresh();state.chapter=4;state.town.push({t:"quarry",x:6,z:4,l:1,at:1});state.explorations={wood:1};worldAtlas("wild")');
   assert.equal(await mark('wildBrief:coast'),'primary');assert.notEqual(await mark('wildBrief:wood'),'primary');

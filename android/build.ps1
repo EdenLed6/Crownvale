@@ -41,7 +41,7 @@ function Test-CrownvaleApk([string]$path) {
         throw 'Unexpected package or launcher activity'
     }
     if ($info -match '^uses-permission') { throw 'Unexpected permissions' }
-    if (!($info -match "versionCode='52' versionName='27\.0'") -or !($info -match "^targetSdkVersion:'36'") -or !($info -match "^sdkVersion:'26'")) {
+    if (!($info -match "versionCode='53' versionName='28\.0'") -or !($info -match "^targetSdkVersion:'36'") -or !($info -match "^sdkVersion:'26'")) {
         throw 'Unexpected APK version or SDK range'
     }
     if (!$Smoke -and (Test-Path "$root\Crownvale.apk")) {
@@ -114,7 +114,7 @@ if ($Bundle) {
     Invoke-BundleTool validate "--bundle=$artifact"
     [xml]$manifestXml = (Invoke-BundleTool dump manifest "--bundle=$artifact" --module=base) -join [Environment]::NewLine
     $app = $manifestXml.manifest
-    if ($app.package -ne 'games.crownvale.realm' -or $app.versionCode -ne '52' -or $app.versionName -ne '27.0' -or
+    if ($app.package -ne 'games.crownvale.realm' -or $app.versionCode -ne '53' -or $app.versionName -ne '28.0' -or
         $app.'uses-sdk'.targetSdkVersion -ne '36' -or $app.'uses-sdk'.minSdkVersion -ne '26' -or
         $app.application.activity.name -ne 'games.crownvale.realm.RealmActivity' -or
         $app.SelectNodes('uses-permission').Count -gt 0) { throw "Unexpected bundle manifest $($app.OuterXml)" }
@@ -164,5 +164,5 @@ try {
     $archive.Dispose()
 }
 Copy-Item -LiteralPath $artifact -Destination $out -Force
-Write-Output "Verified version 27.0 (52), target 36, no permissions, DEX, $($files.Count) matching assets."
+Write-Output "Verified version 28.0 (53), target 36, no permissions, DEX, $($files.Count) matching assets."
 Write-Output "$out ($((Get-Item $out).Length) bytes)"

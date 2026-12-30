@@ -585,7 +585,12 @@ function catalog(filter='all'){workshopPage('build');townEditor.filter=filter;sc
 function estates(){workshopPage('districts')}
 function buildingOffer(t){workshopPage('build');townEditor.offer=t;screen()}
 function steelBoard(){
- worldAtlas('royal');atlasPreview('zone:0');openLevels270();
+ const s=state;
+ const line=(pic,name,n,req)=>'<div class="benefit">'+icon(pic)+'<span>'+name+(s.chapter<req?'<small>Chapter '+req+'</small>':'')+'</span><b>+'+n+' steel</b></div>';
+ panel('Victory rewards','steel','<h3>Starsteel · Equipment</h3><p>Earned on victory. Each destination shows its reward.</p><div class="tierLine">In storage<b>'+icon('steel')+s.steel+'</b></div>'+
+ zones.map(([name,,pic,req],id)=>line(pic,name,id+1,req)).join('')+
+ line('wolf','The pale king',4,2)+line('crown','Bell trials',6,10)+
+ '<small>Royal oaths add a bonus.</small><h3>Iron ore · Building upgrades</h3><div class="tierLine">'+ledgerIcon('ore')+' Ore '+s.domain.ore+ledgerIcon('bars')+' Ingots '+s.domain.bars+'</div><p>Trials and oaths give 3 ore. Saga victories also yield ore. Smelt 3 ore into 1 ingot at the Smithy.</p>',false);
 }
 function charterLink(){
  const n=state.charters?.length||0,ready=charterRows.some((_,i)=>charterDone(state,i)&&!state.charters?.includes(i));

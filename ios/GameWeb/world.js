@@ -317,6 +317,7 @@ function updateCam(projectOnly=false){
   aimShadows(!state.journey);if(!state.journey){updateModelDetail();syncCityEditor()}
  }
  const a=innerWidth/innerHeight,j=state.journey;
+ if(j?.vale280)return valeCamera280(j,a);
  if(j?.wild)return wildCamera(j,a);
  viewH=(j?.rooms?Math.max(14.6,12.9/a):Math.max(zone<0?14.9:11, (zone<0?14.4:10.8)/a))/zoom;viewW=viewH*a;
  Object.assign(cam,{left:-viewW/2,right:viewW/2,top:viewH/2,bottom:-viewH/2});
@@ -726,7 +727,8 @@ function rebuild(){
  const region=state.journey?.saga?.region;
  sky.color.set(region==null?0xfff6ed:[0xc2e9ff,0xf6fff2,0xffdb8a,0xb7e8ff,0xff9b63,0xc5ebae,0xe1d9ff,0xd59bff,0xffca98,0xe7e6ff,0xff9684,0xf7c7fc][region]);
  sun.color.set(region!=null?[0xc3efe2,0xffeabe,0xffd492,0xc2eaff,0xffaf79,0xe5deaf,0xf2deff,0xffd3ff,0xffe597,0xabcbff,0xffb893,0xffdfa0][region]:zone===3?0xffbd9d:zone===2?0xe2efff:0xffefcc);
- if(state.journey?.wild)roomTick=openLandscape(state.journey);
+ if(state.journey?.vale280)roomTick=valeLandscape280(state.journey);
+ else if(state.journey?.wild)roomTick=openLandscape(state.journey);
  else if(state.journey?.rooms)roomTick=createChamber(state.journey);
  else terrain();
  if(zone<0){
@@ -740,6 +742,7 @@ function rebuild(){
    stageFront16(frontView16);prepareSurface();renderer.shadowMap.needsUpdate=true;
    return;
   }
+  if(typeof mountValeLandmarks280==='function')mountValeLandmarks280(state);
   walkCity=cityWorkers();
   if(state.quality)roomTick=chimneySmoke();
   streetScene();
@@ -837,7 +840,7 @@ function retireSurface(){
 function prepareSurface(){
  const c=surfaceCache;
  c.ready=false;c.stable=0;c.objects.length=0;
- if(state.journey?.wild){retireSurface();return}
+ if(state.journey?.wild||state.journey?.vale280){retireSurface();return}
  // A building's last child is its static hull. Its flags, sails and smoke stay live.
  for(const root of root3.children){
   if(root.userData.build!=null){

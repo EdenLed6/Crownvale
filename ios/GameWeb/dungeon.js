@@ -287,6 +287,7 @@ function pledge(s,boon){
 }
 function convoy(s){
  const j=s.journey;
+ if(j?.rule280&&j.rooms.lair.nodes.some(n=>!n.done))return false;
  if(!j?.rooms||j.saga||!j.cleared||j.convoy||visited(j)!==7||['hunt','vault'].some(k=>j.rooms[k].nodes.some(n=>enemy(n)&&!n.done)))return false;
  if(s.policy===3){s.steel+=2;j.steelEarned+=2}
  j.convoy=true;s.convoys=(s.convoys||0)+1;
@@ -296,6 +297,7 @@ function finishRoom(s){
  const j=s.journey;
  if(j?.saga&&current(j).circuit)sagaCircuitCheck(current(j));
  if(j?.cleared)return convoy(s);
+ if(j?.rule280)return tickTrial280(s);
  if(!j?.rooms||j.room!=='lair'||j.nodes.some(n=>!n.done))return;
  if(j.saga&&j.saga.floor+1<j.saga.floors){j.saga.stageWon=true;return}
  j.cleared=true;awardSteel(s,j);s.victories=(s.victories||0)+1;

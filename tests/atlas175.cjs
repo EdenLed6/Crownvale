@@ -43,7 +43,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await setup('state.chapter=2;state.houses174=[1,0,0]');
   assert.equal(await ev('modal.querySelector("[data-do=\\"brief:1\\"]").dataset.rank175'),'secondary');
   await setup("state.chapter=2;state.trackedQuest='case0'");
-  assert.match(await p.locator('.atlasTask').innerText(),/Side quests/);
+  assert.match(await p.locator('.atlasTask').innerText(),/Tales/);
   assert.equal(await lead(),'inquiry:0','Investigation must display its landmark');
   await shot('hearth');await tap('inquiry:0');
   assert.match(await p.locator('.dossier').innerText(),/Hearth Inn/);

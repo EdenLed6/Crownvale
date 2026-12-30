@@ -60,6 +60,7 @@ function companionsPanel270(compare=-1){
   if(place!==last)h+='<h3>'+(place===1?'Working in town':'Recruit companions')+'</h3>';
   last=place;
   h+='<article class="crewMember270"><div class="crewName270">'+heading(r)+'</div>';
+  if(typeof allyCard280==='function')h+=allyCard280(state,r);
   if(place===2){
    h+='<div>'+sagaBooks[r].name+' · '+n+'/2 errands to recruit</div>';
   }else{
@@ -110,8 +111,17 @@ function mountCompanions270(s){
    post(body,0x9a6233,.296,.573,.041,.03,1.116);
    blob(body,0xf0bb58,.296,1.14,.041,.064);
   }
+  if(r%4===2){
+   box3(body,0xf9eed4,-.09,.61,.19,.144,.043,.019);
+   box3(body,0xf9eed4,-.09,.61,.19,.043,.154,.019);
+  }else if(r%4===3){
+   for(const x of [-.18,-.105])box3(body,0xeec587,x,.39,.154,.034,.14,.032);
+  }else if(r%4===0){
+   box3(body,0xe4f6ac,.145,1.15,.071,.055,.205,.062).rotation.z=-.59;
+  }
   model.add(bake(body,false));model.visible=false;root3.add(model);
-  companionModels270.push({model,legs,sign:slot?1:-1,still,point:{x:0,z:0}});
+  const aid=typeof ally280==='function'?ally280(s,r):null;
+  companionModels270.push({model,legs,sign:slot?1:-1,still,r,aid,journey:s.journey,reported:new WeakSet(),watch:0,point:{x:0,z:0}});
  }
 }
 function siteForCompanion270(j,p){
@@ -153,7 +163,7 @@ function animateCompanions270(t){
   const y=j.rooms?hallRise(j,p):typeof landRise42==='function'?landRise42(j,p):0;
   const step=!still&&dist>.055?Math.sin(t*13+sign):0;
   model.position.set(p.x,y+.027*Math.abs(step),p.z);
-  model.rotation.y=j.face||0;
+  model.rotation.y=entry.signal?Math.atan2(entry.signal.x-p.x,entry.signal.z-p.z):j.face||0;
   legs[0].rotation.x=step*.59;legs[1].rotation.x=-step*.59;
   entry.x=j.x;entry.z=j.z;entry.face=j.face;entry.settled=dist<.02;
   model.visible=true;entry.time=t;previous=p;

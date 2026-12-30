@@ -28,7 +28,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await tap('[data-focus161=pale]');
   assert.equal(await ev('activeQuest(state).key'),'pale');
   assert(await inOrder());
-  assert.match(await p.locator('.questNote').innerText(),/Side quests › Pale King/);
+  assert.match(await p.locator('.questNote').innerText(),/Tales › Pale King/);
   assert.equal(await p.locator('[data-entry161=pale]:visible').count(),0,'Primary objective repeated in side list');
   await shot('hunt');
   await tap('[data-focus161=job0-0-0]');

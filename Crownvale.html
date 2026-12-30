@@ -5804,6 +5804,8 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 .companionPanel270 .crewSwap270{margin:8px 0;text-align:left}
 .companionPanel270 .crewCancel270{justify-content:center}
 .companionPanel270 button:active,.crewDoor270:active{filter:brightness(1.25)}
+.crewMember270 .crewTalent280{display:flex;align-items:center;gap:5px;font-size:14px;color:#b8eddc;line-height:1.3;margin:5px 0}
+.crewMember270 .crewVoice280{font-style:italic;margin:4px 0;color:#f8dda2}
 
 #modal .trail270{padding-top:5px}
 #modal .trail270 h3{font:800 17px/1.2 Nunito,sans-serif;margin:7px 0;color:#ffdf96}
@@ -5854,6 +5856,23 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 #modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{transform:none}
 #modal .cvChart .cvPin.site175[data-stop270] .mark175{right:-11px;top:-9px}
 #modal .cvChart .cvPin.site175[data-stop270] .etch179{left:0;bottom:68%;width:28px;height:28px;z-index:2}
+
+.valeDoor280,.valeGoal280,.valeLife280,.valePay280{display:flex;align-items:center;gap:8px}
+#modal .valeDoor280{width:100%;min-height:48px;font:800 16px Nunito;text-align:left;padding:6px 9px;color:#ffdf9d;background:#472c2b;border:1px solid #b98b58;border-radius:8px;margin:4px 0}
+.valeDoor280 i,.valeGoal280 i,.valeLife280 i{width:24px;height:24px;flex:none}
+.valeDoor280 span,.valeGoal280 span{flex:1}
+.valeDoor280 small,.valeGoal280 small,.valeEnding280 small{display:block;color:#fff4dc;font:700 13px/1.3 Nunito}
+.valePay280{justify-content:space-between;border-bottom:1px solid #876247;min-height:48px}
+#modal .valeEnding280{display:grid;gap:4px;width:100%;min-height:56px;color:#ffe6a1;background:#15514a;padding:10px 12px;text-align:left;border:1px solid #c69854;border-radius:9px;margin:8px 0;font-size:17px}
+#hud .valeGoal280{position:absolute;left:var(--left);top:var(--top);right:var(--right);min-height:55px;text-align:left;padding:6px 10px;background:#261b25ef;color:#ffde95;font:800 15px/1.16 Nunito}
+.valeLife280{position:absolute;left:var(--left);top:calc(var(--top) + 71px);background:#251f23dc;color:#fff0cc;padding:4px 9px;border-radius:18px;font:800 15px Nunito}
+.valeArrow280{position:absolute;left:-14px;top:-15px;width:28px;height:30px;color:#ffe29c;line-height:30px;font-size:28px;pointer-events:none;text-shadow:0 2px 2px #3e190e,0 -1px 2px #472611}
+#hud .valeHit280{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#hud .valeReturn280{position:absolute;bottom:var(--bottom);left:10%;width:80%}
+#hud:has(.valeGoal280) .action:disabled{opacity:.55}
+#hud:has(.valeGoal280) .action.tonic:enabled{background:#15574d;color:white;border-color:#ffdf91}
+#hud:has(.valeGoal280) .action.tonic[hidden]{display:none}
+@media(max-height:430px){#hud .valeGoal280{left:calc(var(--left) + 75px);min-height:48px;gap:5px;font-size:14px}.valeLife280{top:var(--top)}}
 </style></head>
 <body style="margin:0">
 <canvas aria-label="Crownvale 3D world" style="width:100vw;height:100dvh;display:block"></canvas>
@@ -8092,6 +8111,8 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(s&&typeof validAllies280==='function'&&!validAllies280(s))return false;
+ if(s&&typeof validValeQuest280==='function'&&!validValeQuest280(s))return false;
  if(s&&typeof validRegional270==='function'&&!validRegional270(s))return false;
  if(s&&typeof validSteps270==='function'&&!validSteps270(s))return false;
  if(s&&typeof validSkills250==='function'&&!validSkills250(s))return false;
@@ -8239,7 +8260,7 @@ function winNine(s){
 }
 function sidePanel(){
  const s=state;
- panel('Side quests','quest',
+ panel('Tales of the Vale','quest',(typeof valleyOffer280==='function'?valleyOffer280(s):'')+
  row('nine','heart','The ninth stone',s.moon?'Solved · Moonstone equipped':'Solve the mason’s square for a permanent +15 health.')+
  row('legend','wolf','Hunt the pale king',s.chapter<2?'Complete chapter 2 to unlock.':s.hunts?'Wins · '+s.hunts+' · Pale Fang +4 damage':'65 XP · +4 attack on first victory',s.chapter<2)+caseList(s),false);
  guideTales();
@@ -8345,12 +8366,13 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
   if(!n||n.t!=='chest'||!j.nodes.includes(n)||n.done||dist(n,j)>2.15)return;
   const site=chestSite(j),tier=lockGrade(j),gold=7+tier*2;
   const reserve=goods.includes(n.reserve)?'<div class="kit">'+icon(n.reserve)+'+'+(2+j.id)+' secured</div>':'';
+  const expert=typeof allyLock280==='function'?allyLock280(state):null;
   const title=site==='archive'?'Archivist’s chest':site==='armory'?'Weapon locker':'Supply chest';
   panel(title,'chest','<section class="lockOffer"><div class="lockGrade">'+icon('brassKey')+name[tier]+' <b>'+('◆'.repeat(tier+1))+'</b></div>'+
-   (j.fieldFind?'':findBadge(site))+reserve+
+   (j.fieldFind?'':findBadge(site))+reserve+(expert?'<div class="kit">'+expert.name+' · +'+expert.margin+'° tolerance</div>':'')+
    cta('pickLock',(n.pins?'Resume':'Pick lock')+' · +'+icon('gold')+gold)+
    lockReward229(n)+cta('safeGold','Skip lock · +3 gold','')+'</section>',false);
-  active={view:modal.querySelector('.lockOffer'),j,n,tier,gold};
+  active={view:modal.querySelector('.lockOffer'),j,n,tier,gold,margin:expert?.margin||0};
  }
  function releaseLock(dismiss=false){if(active?.release)active.release();if(dismiss||active&&!active.view.isConnected)active=null}
  function startLock(){
@@ -8449,7 +8471,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    if(held==='demo'){release();return}
    if(!live(a)||held!=null||aim!=null)return;
    held=id;last=performance.now();rail.disabled=true;
-   const gap=Math.abs(p.angle-p.target),margin=[20,15,11,7,4][a.tier]+skill*2+(p.reinforced?3:0);
+   const gap=Math.abs(p.angle-p.target),margin=[20,15,11,7,4][a.tier]+skill*2+a.margin+(p.reinforced?3:0);
    const aligned=gap<=margin,limit=aligned?1:Math.max(.08,.91-(gap-margin)/84);
    bench.classList.add('turning');
    let bound=false;
@@ -8518,18 +8540,79 @@ function trainingPanel(){
  }).join('')+'</div>');
 }
 const medals=s=>s.medals||[0,0,0,0];
+// Existing seven-room attempts keep their original contract. New stars use the same medal ledger.
+const starRoutes280=[
+ [['Warn the hunters','paw','camp'],['Recover the stolen stores','vault','chest','exit'],['Hunt the pack leader','paw','key','lord']],
+ [['Recover the abbey charter','key','chest'],['Relight the abbey','hearth','key','seals'],['Reunite the archives','chest','vault','key','seals']],
+ [['Stock the refuge','food','camp'],['Raise the beacon','fuel','key','fire'],['Bring the flame home','vaultGuard','key','fire','exit']],
+ [['Turn back the vanguard','guard','exit'],['Strip the armouries','vaultGuard','vault','chest','camp'],['Break the siege','guard','vaultGuard','key','king']]
+];
+const starTargets280={
+ paw:['entry','track','Read the tracks'],camp:['camp','','Reach camp'],exit:['entry','return','Return to the entrance'],
+ chest:['cache','chest','Open the store chest'],vault:['vault','chest','Open the vault coffer'],
+ key:['trial','rune','Take the brass key'],guard:['hunt','enemy','Defeat the sentry'],vaultGuard:['vault','enemy','Defeat the vault guard'],
+ fuel:['camp','wood','Take firewood from camp'],food:['entry','food','Gather provisions'],hearth:['camp','camp','Choose a blessing'],
+ lord:['lair','enemy','Defeat the pack leader'],king:['lair','enemy','Defeat Orrek'],
+ seals:['lair','shrine','Break the four seals'],fire:['lair','shrine','Light all braziers']
+};
+function starRoute280(j){return starRoutes280[j.id][j.trial-1]}
+function starGoal280(j){
+ if(j.medal)return null;
+ const route=starRoute280(j);
+ for(let i=1;i<route.length;i++){
+  const [room,type,text]=starTargets280[route[i]],r=j.rooms[room];
+  if(!type){if(!r.seen)return {room,text};continue}
+  if(type==='return'){if(j.room!==room)return {room,text};continue}
+  const nodes=j.room===room?j.nodes:r.nodes;
+  const index=nodes.findIndex(n=>type==='enemy'?enemy(n):n.t===type);
+  if(index<0||!nodes[index].done)return {room,index,text};
+ }
+ return null;
+}
+function starHint280(j){
+ const target=starGoal280(j);
+ if(!target)return {text:'Star earned · Return home',op:'leave',label:'Return home'};
+ const d=pathTo(j,target.room);
+ if(d)return {text:compass[d]+' · '+target.text,op:'door:'+d,label:'Go '+compass[d].toLowerCase(),d};
+ return {text:target.text,op:'target:'+target.index,label:target.text};
+}
+function validTrial280(s,j){
+ if(j?.rule280===undefined)return true;
+ return j.rule280===1&&Number.isInteger(j.id)&&!!starRoutes280[j.id]&&Number.isInteger(j.trial)&&j.trial>0&&j.trial<=3&&
+  Array.isArray(s.medals||[])&&(s.medals?.[j.id]||0)===j.trial-(j.medal?0:1)&&s.chapter===story.length&&
+  !!j.rooms&&!j.step270&&!j.legend&&!j.saga&&!j.oath&&!j.wild&&j.expanse==null&&
+  (j.medal===undefined||typeof j.medal==='boolean')&&!!j.cleared===!!j.medal&&!(j.medal&&j.road);
+}
+function tickTrial280(s){
+ const j=s.journey;
+ if(!j?.rule280||j.medal||j.road||j.hp<=0||!validTrial280(s,j)||starGoal280(j))return false;
+ j.cleared=true;
+ if(!awardTrial(s)){j.cleared=false;return false}
+ awardSteel(s,j);s.victories=(s.victories||0)+1;
+ if(!j.id&&j.rooms.lair.nodes.some(n=>enemy(n)&&n.done))s.alpha=true;
+ convoy(s);
+ if(typeof state!=='undefined'&&s===state&&typeof stopGather==='function')stopGather('');
+ return true;
+}
 function trialsPanel(){
- showLevels270(Math.max(0,medals(state).findIndex(n=>n<3)));
+ const s=state;
+ panel('Bell trials','crown','<div class="trialRun15">'+icon('crown')+' Earn one star per objective</div>'+
+ zones.map(([name],id)=>{
+  const n=medals(s)[id];
+  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':s.chapter<10?'Finish chapter 10':starRoutes280[id][n][0],n>=3||s.chapter<10);
+ }).join(''));
 }
 function trialPreview15(id){
  const n=medals(state)[id]+1;
  if(state.chapter<10||state.journey||!zones[id]||n>3)return;
- panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><div class="rooms15">'+Array.from({length:7},(_,i)=>'<b>'+(i+1)+'</b>').join('')+'</div><p>Visit every room and clear the sanctum in one trip.</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
+ const route=starRoutes280[id][n-1],steps=route.slice(1).map(k=>starTargets280[k][2]).join(' · ');
+ panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><h3>'+route[0]+'</h3><p>'+steps+'</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
 }
-function trialStart(s,id){
+function trialStart(s,id,local=false){
  if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
  const j=s.journey,rank=medals(s)[id]+1;
  j.trial=rank;
+ if(local)j.rule280=1;
  for(const r of Object.values(j.rooms))for(const n of r.nodes)if(enemy(n)){
   n.hp=n.max=Math.ceil(n.max*(1+.35*rank));n.damage+=rank*4;
  }
@@ -8537,11 +8620,12 @@ function trialStart(s,id){
 }
 function awardTrial(s){
  const j=s.journey;
- if(!j?.trial||j.medal||!j.cleared||visited(j)!==7)return false;
+ if(!j?.trial||j.medal||!j.cleared||(j.rule280?j.road||j.hp<=0||medals(s)[j.id]!==j.trial-1||starGoal280(j):visited(j)!==7))return false;
  s.medals??=[0,0,0,0];s.medals[j.id]=j.trial;j.medal=true;
  loot(s,cost(20,20,10,25),80);return true;
 }
 function trialHint(j){
+ if(j.rule280)return threat(j)&&!j.medal?null:starHint280(j);
  // A revealed frontier keeps the player from needing to memorize the whole map.
  if(!j.trial||j.medal||!j.cleared||visited(j)===7)return null;
  const next=Object.keys(j.rooms).find(k=>!j.rooms[k].seen);
@@ -8579,7 +8663,8 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- showLevels270(Math.max(0,oaths.findIndex((q,i)=>!state.writs?.[i]&&state.chapter>=q[4])));
+ panel('Royal oaths','shield','<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
+ oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:zones[id][0]+' · '+prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
 }
 function oathBrief(id){
  const [name,info,prompt,pic]=oaths[id];
@@ -8874,6 +8959,7 @@ function pledge(s,boon){
 }
 function convoy(s){
  const j=s.journey;
+ if(j?.rule280&&j.rooms.lair.nodes.some(n=>!n.done))return false;
  if(!j?.rooms||j.saga||!j.cleared||j.convoy||visited(j)!==7||['hunt','vault'].some(k=>j.rooms[k].nodes.some(n=>enemy(n)&&!n.done)))return false;
  if(s.policy===3){s.steel+=2;j.steelEarned+=2}
  j.convoy=true;s.convoys=(s.convoys||0)+1;
@@ -8883,6 +8969,7 @@ function finishRoom(s){
  const j=s.journey;
  if(j?.saga&&current(j).circuit)sagaCircuitCheck(current(j));
  if(j?.cleared)return convoy(s);
+ if(j?.rule280)return tickTrial280(s);
  if(!j?.rooms||j.room!=='lair'||j.nodes.some(n=>!n.done))return;
  if(j.saga&&j.saga.floor+1<j.saga.floors){j.saga.stageWon=true;return}
  j.cleared=true;awardSteel(s,j);s.victories=(s.victories||0)+1;
@@ -10515,6 +10602,7 @@ function updateCam(projectOnly=false){
   aimShadows(!state.journey);if(!state.journey){updateModelDetail();syncCityEditor()}
  }
  const a=innerWidth/innerHeight,j=state.journey;
+ if(j?.vale280)return valeCamera280(j,a);
  if(j?.wild)return wildCamera(j,a);
  viewH=(j?.rooms?Math.max(14.6,12.9/a):Math.max(zone<0?14.9:11, (zone<0?14.4:10.8)/a))/zoom;viewW=viewH*a;
  Object.assign(cam,{left:-viewW/2,right:viewW/2,top:viewH/2,bottom:-viewH/2});
@@ -10924,7 +11012,8 @@ function rebuild(){
  const region=state.journey?.saga?.region;
  sky.color.set(region==null?0xfff6ed:[0xc2e9ff,0xf6fff2,0xffdb8a,0xb7e8ff,0xff9b63,0xc5ebae,0xe1d9ff,0xd59bff,0xffca98,0xe7e6ff,0xff9684,0xf7c7fc][region]);
  sun.color.set(region!=null?[0xc3efe2,0xffeabe,0xffd492,0xc2eaff,0xffaf79,0xe5deaf,0xf2deff,0xffd3ff,0xffe597,0xabcbff,0xffb893,0xffdfa0][region]:zone===3?0xffbd9d:zone===2?0xe2efff:0xffefcc);
- if(state.journey?.wild)roomTick=openLandscape(state.journey);
+ if(state.journey?.vale280)roomTick=valeLandscape280(state.journey);
+ else if(state.journey?.wild)roomTick=openLandscape(state.journey);
  else if(state.journey?.rooms)roomTick=createChamber(state.journey);
  else terrain();
  if(zone<0){
@@ -10938,6 +11027,7 @@ function rebuild(){
    stageFront16(frontView16);prepareSurface();renderer.shadowMap.needsUpdate=true;
    return;
   }
+  if(typeof mountValeLandmarks280==='function')mountValeLandmarks280(state);
   walkCity=cityWorkers();
   if(state.quality)roomTick=chimneySmoke();
   streetScene();
@@ -11035,7 +11125,7 @@ function retireSurface(){
 function prepareSurface(){
  const c=surfaceCache;
  c.ready=false;c.stable=0;c.objects.length=0;
- if(state.journey?.wild){retireSurface();return}
+ if(state.journey?.wild||state.journey?.vale280){retireSurface();return}
  // A building's last child is its static hull. Its flags, sails and smoke stay live.
  for(const root of root3.children){
   if(root.userData.build!=null){
@@ -12422,7 +12512,7 @@ function questGuide(s,key=s.trackedQuest){
  if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
- const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Quests › Side quests':'World › Local challenges',tool,lock,done});
+ const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Tales':'World › Local challenges',tool,lock,done});
  if(key==='moon')return side('heart','The ninth stone',s.tiles.includes(0)||s.moon?s.tiles.filter(Boolean).length+'/9':'Check','tales','',s.moon);
  if(key==='pale')return side('wolf','Hunt the Pale King',Math.min(s.hunts,1)+'/1','tales',n<2?'Finish ch. 2':'',s.hunts>0);
  if(key==='bells')return side('crown','Win trial stars',stars+'/12','trials',n<10?'Finish ch. 10':'',stars>=12);
@@ -12432,7 +12522,7 @@ function questGuide(s,key=s.trackedQuest){
   const gate=r>=4&&lvl(s,'keep')<r;
   const target=book.story<8?sagaLock(s,r,'story',book.story):'';
   return {...guide,pic:gate?'crown':'quest',title:gate?'Raise Highkeep to '+r:target||a.text,progress:a.chapter===96?'96/96':book.story+'/8',
-   where:gate?'City › Highkeep':'World › Quests › Regional quests',tool:gate?'':'sagas',done:a.chapter===96};
+   where:gate?'City › Highkeep':'World › Sagas',tool:gate?'':'sagas',done:a.chapter===96};
  }
  const goals=journalGoals(s),ready=!!q[4](s),count=goals.filter(g=>g[2]).length;
  const [pic,title]=goals.find(g=>!g[2])||['chest','Claim reward'];
@@ -12529,6 +12619,7 @@ function briefing(id){
 }
 function routeMap(j){return adventureChart(j)}
 function roomObjective(j){
+ if(j.rule280)return starHint280(j).text;
  if(j.step270)return stepHint270(j).text;
  if(j.cleared)return j.trial&&!j.medal?'Explore all seven rooms':'Secured';
  const foe=threat(j),boss=foe&&bossName41(j,foe);
@@ -12561,11 +12652,11 @@ function enterRoom(d){
  if(moving){stopGather();goal=null;buttonHeld=false;attackId=null;secondary.clear()}
  else cancelControls();
  focus={x:0,z:0};
- convoy(state);const medal=awardTrial(state);save();rebuild();
+ convoy(state);const medal=j.rule280?tickTrial280(state):awardTrial(state);save();rebuild();
  if(moving){watchControls();makePins();fieldHUD()}else screen();
  showCross42(crossing);
  if(!automated10&&modal.hidden&&typeof firstDuel10==='function')firstDuel10(j);
- if(medal){fanfare();toast('All seven rooms · Trial star earned')}tone(220,.24,'triangle');tone(330,.27,'sine',.09);
+ if(medal){fanfare();toast(j.rule280?'Trial star earned':'All seven rooms · Trial star earned')}tone(220,.24,'triangle');tone(330,.27,'sine',.09);
 
 }
 function doorMarkers(j){
@@ -12582,10 +12673,10 @@ function updateRoomHUD(j){
  const a=directionHint(j),bar=document.querySelector('.area'),msg=bar.querySelector('span');
  const cue=j.oath?(j.broken?'Oath broken':j.counter>0?'Counter!':oaths[j.id][0]):'';
  const title=bar.querySelector('strong');
- const caption=j.step270?(j.stepWon270?stepTitle270(j):zones[j.id][0]+' · Level '+j.step270):trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
+ const caption=j.rule280?'★ '+j.trial+' · '+starRoute280(j)[0]:j.step270?(j.stepWon270?stepTitle270(j):zones[j.id][0]+' · Level '+j.step270):trailCaption161(j,cue||(j.legend?'Pale King':j.saga?sagaBooks[j.saga.region].name:zones[j.id][0])+' · '+visited(j)+'/'+Object.keys(j.rooms).length);
  if(title.textContent!==caption){title.textContent=caption;hudBounds=null}
  if(j.saga)sagaCircuitHUD(j);
- const task=combatCue(j)||(j.step270?a.text:j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
+ const task=combatCue(j)||(j.rule280||j.step270?a.text:j.saga&&current(j).circuit&&sagaCircuitProgress(current(j))<6?'Gate · Gold → ★ · '+sagaCircuitProgress(current(j))+'/6':
   j.cleared&&j.trial&&!j.medal?a.text:j.cleared?secured41(j):j.saga?(a.d?a.text.split(' · ').slice(1).join(' · '):a.op==='sagaCross'?'Choose next road':a.text):
   roomObjective(j));
  if(msg.textContent!==task){msg.textContent=task;hudBounds=null}
@@ -13231,7 +13322,12 @@ function catalog(filter='all'){workshopPage('build');townEditor.filter=filter;sc
 function estates(){workshopPage('districts')}
 function buildingOffer(t){workshopPage('build');townEditor.offer=t;screen()}
 function steelBoard(){
- worldAtlas('royal');atlasPreview('zone:0');openLevels270();
+ const s=state;
+ const line=(pic,name,n,req)=>'<div class="benefit">'+icon(pic)+'<span>'+name+(s.chapter<req?'<small>Chapter '+req+'</small>':'')+'</span><b>+'+n+' steel</b></div>';
+ panel('Victory rewards','steel','<h3>Starsteel · Equipment</h3><p>Earned on victory. Each destination shows its reward.</p><div class="tierLine">In storage<b>'+icon('steel')+s.steel+'</b></div>'+
+ zones.map(([name,,pic,req],id)=>line(pic,name,id+1,req)).join('')+
+ line('wolf','The pale king',4,2)+line('crown','Bell trials',6,10)+
+ '<small>Royal oaths add a bonus.</small><h3>Iron ore · Building upgrades</h3><div class="tierLine">'+ledgerIcon('ore')+' Ore '+s.domain.ore+ledgerIcon('bars')+' Ingots '+s.domain.bars+'</div><p>Trials and oaths give 3 ore. Saga victories also yield ore. Smelt 3 ore into 1 ingot at the Smithy.</p>',false);
 }
 function charterLink(){
  const n=state.charters?.length||0,ready=charterRows.some((_,i)=>charterDone(state,i)&&!state.charters?.includes(i));
@@ -14218,7 +14314,7 @@ function domainAction(a){
 
 const paneHistory=[];
 const canNavigate=a=>isPage(a)&&!(modal.querySelector('.cvChart')&&/^(brief|wildBrief):/.test(a))&&(!modal.querySelector('.sitePanel')||a.startsWith('inspect:'));
-const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
+const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
 function openPane(a,back=false){
  if(a?.startsWith('hr:call:'))return modal.querySelector('.calling5[open]')?.pickCalling(a.slice(8));
  if(a==='goBack'){
@@ -14760,17 +14856,48 @@ function completeCommission(s,j){
  return true;
 }
 function sagaClear(s,j){
+ return settleSaga280(s,j,false);
+}
+function earlyRoute280(m){
+ return !!m&&!m.watch&&!m.risk&&!m.replay&&['contract','bond','city'].includes(m.kind);
+}
+function earlyReady280(j){
  const m=j?.saga;
- if(!m||j!==s.journey||!j.cleared||m.awarded||m.floor!==m.floors-1||j.room!=='lair'||j.nodes.some(n=>enemy(n)&&!n.done))return false;
- const {kind:k,index:i,region:r}=m,a=sagaInit(s),b=a.books[r];
+ return earlyRoute280(m)&&!m.awarded&&!m.stageWon&&m.floor===m.floors-1&&m.targets?.length>0&&
+  j.hp>0&&!j.road&&!j.cleared&&j.room!=='lair'&&!(j.shot>0)&&!threat(j)&&!sagaBarrier(j,'lair');
+}
+function earlyOffer280(j){
+ return earlyReady280(j)?'Finish<br>&amp; return':'';
+}
+function earlyAction280(s,j){
+ if(!settleSaga280(s,j,true))return false;
+ if(typeof state!=='undefined'&&s===state)homecoming();
+ return true;
+}
+// The optional last room pays its own steel, supplies and XP via finishRoom.
+function settleSaga280(s,j,early){
+ const m=j?.saga;
+ if(!m||j!==s.journey||m.awarded||m.floor!==m.floors-1)return false;
+ const {kind:k,index:i,region:r}=m;
+ if(early){
+  if(!earlyReady280(j)||sagaDone(s,r,k,i))return false;
+ }else if(!j.cleared||j.room!=='lair'||j.nodes.some(n=>enemy(n)&&!n.done))return false;
+ const a=sagaInit(s),b=a.books[r];
  if(sagaLock(s,r,k,i)||k==='story'&&i===7&&![0,1].includes(m.choice))return false;
  if(!watchValid(s,j))return false;
  const pay=sagaPay(s,m);m.awarded=true;
  if(m.watch)b.watch=(b.watch||0)|1<<m.variant;
- rememberFinish(s,m);
+ if(early){
+  m.early280=true;j.cleared=true;
+  recallSaga189(s,m);
+ }else rememberFinish(s,m);
  a.recent=[m.objective,...(a.recent||[])].slice(0,4);
- s.steel+=pay.steel;j.steelEarned+=pay.steel;
+ s.steel+=pay.steel;j.steelEarned=(j.steelEarned||0)+pay.steel;
  loot(s,pay,m.replay?18:60);
+ if(early){
+  if(typeof civicVictory==='function')civicVictory(s,j);
+  if(typeof heroVictory==='function')heroVictory(s,j);
+ }
  finishBook270(s,m);
  return true;
 }
@@ -15037,7 +15164,7 @@ function sagaHint(j){
   return {text:sagaObjective(j,k),op:'sagaTarget:'+n,label:sagaObjective(j,k)};
  }
  const d=pathTo(j,k||'lair');
- const goal=k?sagaObjective(j,k):sagaFinish[m.end]||sagaFinish.fight;
+ const goal=k?sagaObjective(j,k):earlyReady280(j)?'Optional · +'+steelYield(j)+' steel':sagaFinish[m.end]||sagaFinish.fight;
  return {text:compass[d]+' · '+goal,op:'door:'+d,label:'Go '+compass[d].toLowerCase(),d};
 }
 function sagaRoomsValid(j){
@@ -15143,7 +15270,7 @@ function sagaPanel(r=sagaRegion(state)){
   if(typeof jobsBoard41==='function')body+=jobsBoard41(s,r).replace('<details class="board41" open','<details class="board41"');
  }
  body+=sagaBar([['sagaAtlas','map','Regions'],['sagaCrew','helm','Companions'],...(!gate?[['sagaList:'+r+':story','quest','Episodes']]:[])]);
- sagaSheet('Regional quests','map',body);
+ sagaSheet('Sagas','map',body);
  if(typeof bindJobs41==='function')bindJobs41(modal.querySelector('.sagaSheet'),r);
 }
 function sagaAtlas(){
@@ -15217,6 +15344,7 @@ function sagaBrief(r,k,i,selection='standard'){
   }
   if(mode)body+='<small>'+icon('heart')+(risk&&m.variant===0?Math.floor(health(s)*.55):health(s))+'/'+health(s)+' HP · +1 vote · '+sagaFactions[m.variant]+'</small>';
   body+='<div class="sagaLead">On victory · '+(m.replay?'Replay ¼ · 18 XP':'60 XP')+(outdoor?' + Field loot':'')+'</div>'+prices(price);
+  if(!outdoor&&!risk&&earlyRoute280(m))body+='<small class="sagaLead">Finish at the goal · Optional last room +'+steelYield({id:a.zone})+' steel +25 XP</small>';
   if(!r&&k!=='contract')body+=s.chapter<10?sagaNote('Later · Restoration grant','Finish the royal story to collect this grant.'+prices(restorationGoods(k==='city'||k==='trial'?2:1))):'<small class="sagaLead">Restoration grant included</small>';
   if(policy){
    const chosen=['0','1'].includes(selection);
@@ -15274,7 +15402,7 @@ function sagaFieldOffer(j){
 function sagaMap(j){
  const m=j.saga,a=sagaBooks[m.region],h=sagaHint(j);
  const mapped=Object.entries(j.rooms).some(([k,q])=>q.charted&&!q.seen&&(k!=='hollow'||j.tracked));
- let body='<div class="sagaStatus"><b>Stage '+(m.floor+1)+'/'+m.floors+'</b><span>▥ Rooms '+visited(j)+'/'+Object.keys(j.rooms).length+'</span></div><div class="brief15">'+h.text+'<small>'+a.rule+'</small></div>'+(h.d?'':cta(h.op,h.label))+
+ let body='<div class="sagaStatus"><b>Stage '+(m.floor+1)+'/'+m.floors+'</b><span>▥ Rooms '+visited(j)+'/'+Object.keys(j.rooms).length+'</span></div><div class="brief15">'+h.text+'<small>'+a.rule+'</small></div>'+(earlyReady280(j)?cta('sagaEarly280','Finish &amp; return · 60 XP'):h.d?'':cta(h.op,h.label))+
  findBadge(j.fieldFind)+adventureChart(j)+
  (sagaCanDecide(j)?'<details class="detour91"><summary>'+icon('map')+'Optional detour</summary>'+sagaFieldOffer(j)+'</details>':sagaFieldOffer(j));
  if(m.watch)body+='<small class="sagaLead">'+watchRules[m.variant]+'</small>';
@@ -15288,6 +15416,7 @@ function sagaMap(j){
 }
 function sagaAction(a){
  const route=state.journey;
+ if(a==='sagaEarly280'||a==='leave'&&earlyReady280(route))return earlyAction280(state,route);
  if(route?.saga&&current(route).circuit&&(a.startsWith('target:')||a.startsWith('sagaTarget:'))){
   const n=route.nodes[Number(a.split(':')[1])];
   if(n?.plate&&!n.done){
@@ -17469,7 +17598,7 @@ function management(i,paid=false){
  const now=buildingStats(t,best,b),after=max?now:buildingStats(t,Math.max(best,l+1),b);
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
- const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Local challenges':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Regional quests':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
+ const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Local challenges':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
  const [benefit,nameLine,amount]=now[0],parts=nameLine.split(' / ');
  const trigger=yields[t]?'Every '+rate239(state,b):parts.length===1?'Permanent':expansions[t]?'Each saga win':t==='guild'?'Each dungeon win':'Each harvest';
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+(lock.startsWith('Highkeep')?'Requires ':'')+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
@@ -17548,7 +17677,7 @@ function compactGuide(){
  return [['map','City view','Drag to pan. Pinch to zoom. Twist two fingers to rotate.'],['build','Build','Choose a plan. Tap clear land, then Place.'],['crown','Upgrade','Tap a roof. Green arrows mean ready.'],
   ['anvil','Craft','Search by item or building. Locks show what you need.'],
   ['codex','Research','Build an Academy. Follow a path to unlock recipes.'],
-  ['quest','Journal','Follow the star. For investigations, open World › Quests › Side quests.'],
+  ['quest','Journal','Follow the star. For investigations, open World › Tales.'],
   ['bag','Hero','Drag gear onto your hero. Tap to compare.'],
   ['shield','Defend','Kingdom › Border towns. Match defenders to attackers before resolving the wave.'],['map','Explore','Drag to walk. Search beyond the mist.'],['axe','Auto Run','Fights guards, takes basic chest loot and explores rooms. Bosses are yours.'],['chest','Gather','Supplies only. Open locks yourself for extra gold.'],['sword','Strike','Hold to attack. Dodge when red flashes.'],['chest','Claim','Claim chapters in Journal. Side rewards arrive automatically.']].map(([pic,name,msg])=>'<div class="benefit">'+icon(pic)+'<div><b>'+name+'</b><small>'+msg+'</small></div></div>').join('');
 }
@@ -19387,7 +19516,7 @@ function tickRoad(dt){
   soundCue('gear');
   if(j.saga?.encounter)toast(sagaEvents[j.saga.encounter.id][0]);
   else if(j.oath)toast(oaths[j.id][2]);
-  else if(j.trial)toast('Trial · All rooms + sanctum');
+  else if(j.trial)toast(j.rule280?'Trial · '+starRoute280(j)[0]:'Trial · All rooms + sanctum');
   else if(j.legend)toast('Find the pale king’s tracks');
   return;
  }
@@ -19549,6 +19678,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
  a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
+ const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Allies'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -19557,7 +19687,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
   '<header><div class="atlasTabs">'+controls(nav)+'</div>'+btn('find11',icon('search')+'Find','find11','Find a trip by reward')+btn('close',icon('citadel')+'City','atlasExit','Return to city')+'</header>'+
   '<div class="cvTerrain">'+places.map(atlasPin).join('')+'</div>'+
   '<footer><button type="button" data-do="quests175" class="atlasTask'+(traceMode?' case9':'')+'">'+legend+'</button><div class="atlasScale">'+btn('atlasOut','-','','Zoom out')+btn('atlasCenter','<span class="north15">⌖</span>','','Center map on home')+btn('atlasIn','+','','Zoom in')+'</div>'+
-  '</footer></section>';
+  '<div class="atlasTools">'+controls(tools)+'</div></footer></section>';
  const mark=(button,cls)=>{
   if(!button||button.classList.contains(cls))return;
   button.classList.add(cls);
@@ -19694,6 +19824,12 @@ function atlasPreview(key){
  if(typeof focusTrip250==='function')focusTrip250(parent.querySelector('.worldSheet'),key,data,destination);
  if(typeof arrangeTrip260==='function')arrangeTrip260(parent.querySelector('.worldSheet'),data,destination);
  if(typeof decorateTrip270==='function')decorateTrip270(parent.querySelector('.worldSheet'),key,g);
+ if(key==='zone:0'&&typeof valleyOffer280==='function'){
+  const list=parent.querySelector('.worldSheet .atlasScroll91'),lantern=list.querySelector('.enter219');
+  (lantern||list).insertAdjacentHTML(lantern?'afterend':'afterbegin',valleyOffer280(state));
+ }
+ const pennant=parent.querySelector('.worldSheet .conditional15');
+ if(pennant)parent.querySelector('.worldSheet .pay11')?.after(pennant);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -20946,13 +21082,14 @@ function questNote(s){
  if(g.order)return '<section class="questNote"><b>★ '+g.title+'</b><span>'+g.where+'</span><small>'+sagaBooks[g.r].name+' · +1 seal · +'+g.xp+' XP</small></section>';
  if(g.key==='main')return '';
  if(g.guard)return '<section class="questNote"><b>★ '+g.title+' · '+g.progress+'</b><span>'+g.where+'</span><small>+'+g.xp+' XP</small></section>';
- const tip={pale:'World › Quests › Side quests › Wolf. Regular Briarwood gives no credit.',moon:'Side quests › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Win and visit all seven rooms for a star.'}[g.key];
+ const tip={pale:'World › Tales › Pale King. Regular Briarwood gives no credit.',moon:'Tales › The ninth stone. Fill all nine slots so every line totals 15.',bells:'Trials › Complete the marked goal to earn a star.'}[g.key];
  const quest=g.key==='main'?story[s.chapter]?.[0]||g.title:g.title;
  const goal=g.key.startsWith('case')?caseHint(s,+g.key.slice(4)):tip||g.where+' · '+g.title;
  const reward={pale:'65 XP · Pale Fang · +4 attack',moon:'85 XP · Moonstone · +15 HP',bells:'6 starsteel per trial victory'}[g.key]||'';
  return '<section class="questNote"><b>★ '+quest+' · '+g.progress+'</b><span>'+goal+'</span>'+(reward?'<small>'+reward+'</small>':'')+'</section>';
 }
 function matchingGoals41(s,j){
+ if(j?.vale280)return [];
  const tracked=typeof guides41==='function'?guides41(s):[activeQuest(s)];
  return tracked.filter(g=>typeof questMatches161==='function'?questMatches161(s,g,j):goalCounts41(s,j,g));
 }
@@ -20981,10 +21118,11 @@ function journeyMark(s,j){
   if(t.focus===j.expanse||t.relay===j.expanse)return '<div class="questTrip credited">★ '+(t.focus===j.expanse?'Case · '+chronicles9[j.expanse][0]:'Courier')+'</div>';
  }
  if(!match&&g.key==='main'&&!(g.areas.length||g.tool))return '';
- const aim=g.key==='pale'?'Side quests › Pale King':g.key==='moon'?'Side quests › Ninth stone':g.key.startsWith('case')?'Side quests › '+g.title:g.where;
+ const aim=g.key==='pale'?'Tales › Pale King':g.key==='moon'?'Tales › Ninth stone':g.key.startsWith('case')?'Tales › '+g.title:g.where;
  return '<div class="questTrip '+(match?'credited':'')+'">'+(match?'★ Tracked · '+goals.map(goal=>goal.title+(goal.order?' '+goal.progress:'')).join(' · '):'Different trip · '+aim)+'</div>';
 }
 function missionSteps(j){
+ if(j.rule280)return '<div class="questSteps"><span class="'+(j.medal?'met':'')+'">'+starHint280(j).text+'</span></div>';
  const end=j.legend?'Pale King':['Pack leader','Seals','Braziers','Orrek'][j.id];
  const steps=[...(j.legend?[['Tracks',j.tracked]]:[]),['Key',j.rune],[end,j.cleared||j.trophy],...(j.trial?[['7 rooms',visited(j)===7]]:[])];
  return '<div class="questSteps">'+steps.map(([name,ok])=>'<span class="'+(ok?'met':'')+'">'+(ok?'✓ ':'○ ')+name+'</span>').join('')+'</div>';
@@ -21011,7 +21149,7 @@ function caseXP270(s,i){
 function caseGuide(s,i){
  const c=caseRecord(s,i);
  if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',progress:trailCount270(c),done:false};
- return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Quests › Side quests › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
+ return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
 }
 function caseList(s){
  return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
@@ -21023,7 +21161,7 @@ function caseList(s){
 function caseHint(s,i){
  const c=caseRecord(s,i);
  if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailAction270(c);
- return 'Side quests › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
+ return 'Tales › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
 }
 function validCases(records){
  return Array.isArray(records)&&records.length===3&&records.every((c,i)=>c&&(c.award270===undefined||c.choice&&[75+i*25,80+i*25,85+i*25].includes(c.award270))&&(c.trail270===undefined||!i&&c.mask===63&&typeof validTrail270==='function'&&validTrail270(c.trail270))&&Number.isInteger(c.mask)&&c.mask>=0&&c.mask<=63&&
@@ -22274,7 +22412,7 @@ function manualFoe41(j,n){
   (typeof bossKind41==='function'&&bossKind41(j,n));
 }
 function runStart41(j,prior){
- autoGather={j,room:j.room,nodes:j.nodes,run:true,skip:prior?.skip||new Set(),hops:(prior?.hops||0)+1,...gatherGround(j)};
+ autoGather={j,room:j.room,nodes:j.nodes,run:true,bonus280:prior?.bonus280??(j.saga&&earlyReady280(j)),skip:prior?.skip||new Set(),hops:(prior?.hops||0)+1,...gatherGround(j)};
  gatherIndicator(true);
 }
 function toggleRun41(){
@@ -22354,6 +22492,7 @@ function runTick41(a,dt){
   if(!walkGather41(a,dt)){a.escape=null;a.target=null}
   return;
  }
+ if(j.saga&&!a.bonus280&&earlyReady280(j))return stopGather('Goal complete · Finish or explore');
  if(j.saga?.stageWon)return stopGather('Choose your next road');
  if(j.rooms&&current(j).circuit&&sagaCircuitProgress(current(j))<6)return stopGather('Your turn · Follow the stones');
  let foe=null;
@@ -22430,6 +22569,8 @@ function runTick41(a,dt){
 }
 
 function missionTitle41(j){
+ if(j.rule280)return starRoute280(j)[0];
+ if(j?.vale280)return valeStories280[j.vale280.id].title;
  if(j.step270)return stepTitle270(j);
  if(j.saga)return j.saga.goal;
  if(j.expanse!=null)return regions23[j.expanse].title;
@@ -22482,12 +22623,15 @@ function expeditionHUD41(j){
  if(!exit||exit===status.exit&&status.stamp===lastSave&&performance.now()<status.next&&status.complete===won)return;
  status.next=performance.now()+220;status.stamp=lastSave;status.exit=exit;status.complete=won;
  const q=status.sweep=won?sweep41(j):null,ready=!!q?.ready;
- exit.classList.toggle('won15',won);
- if(exit.classList.contains('ready41')!==ready||exit.dataset.bank15!==String(won)){
+ const early=j.saga&&earlyOffer280(j);
+ exit.classList.toggle('won15',won||!!early);
+ const op=early?'sagaEarly280':'leave';
+ if(exit.dataset.do!==op||exit.classList.contains('ready41')!==ready||exit.dataset.bank15!==String(won)){
+  exit.dataset.do=op;
   exit.dataset.bank15=String(won);
   exit.classList.toggle('ready41',ready);
-  exit.innerHTML=ready?'Return<br>Home':won?'Victory<br>Return':'Return';
-  exit.setAttribute('aria-label',ready?'Return Home · Fully explored, all loot collected':won?'Return with victory':'Return to kingdom');
+  exit.innerHTML=early||(ready?'Return<br>Home':won?'Victory<br>Return':'Return');
+  exit.setAttribute('aria-label',early?'Finish & return':ready?'Return Home · Fully explored, all loot collected':won?'Return with victory':'Return to kingdom');
   hudBounds=null;
  }
 }
@@ -24880,7 +25024,7 @@ function vocationEntry5(){
 }
 </script>
 <script>'use strict';
-// The original investigations remain playable in Side quests. Their two resolutions seed these sequels.
+// The original investigations remain playable in Tales. Their two resolutions seed these sequels.
 const threads5=[
  ['Three short notes','Kit','heart',[
   ['The cellar key','The millers pull three families out of the chute.','In Mara’s notes, Kit finds three families living beneath the mill.','Give them shelter','Open a school'],
@@ -25082,7 +25226,7 @@ function storyBook5(s){
   let h=prefix+'<div>'+(typeof houseEntry6==='function'?houseEntry6(s):'');
   for(const [i,[title,who,pic,list]] of threads5.entries()){
    const line=history5(a,i),k=line.length,known=s.inquiries?.[i]?.choice;
-   const hint=!known?'World › Quests › Side quests · '+caseNames[i]:k===7?'Complete':age<=k?epochs5[k+1][1]:list[k][0];
+   const hint=!known?'World › Tales · '+caseNames[i]:k===7?'Complete':age<=k?epochs5[k+1][1]:list[k][0];
    h+=leafButton5('begin',i,k,0,icon(pic)+'<span>'+who+' · '+title+'<small>'+hint+'</small></span><b>'+k+'/7</b>',!known||k>=age);
    if(k)h+='<p>✓ '+list[k-1][2+line[k-1]]+'</p>';
   }
@@ -32529,7 +32673,7 @@ function recordTrip10(s,j,fell){
  if(typeof endItinerary11==='function')endItinerary11(s,j,fell);
  const was=j.intent10,g=was?questGuide(s,was.key):activeQuest(s);
  const actual=!!victoryKind(j),delta=was&&was.key===g.key&&g.progress!==was.progress;
- const objective=j.trial&&!j.medal?'Trial · Clear and explore all rooms':missionTitle41(j);
+ const objective=j.trial&&!j.rule280&&!j.medal?'Trial · Clear and explore all rooms':missionTitle41(j);
  const rows=[];
  if(typeof caseReceipt11==='function'){
   const receipt=caseReceipt11(s,j);
@@ -32799,7 +32943,7 @@ function travelLedger11(s){
 }
 function specialTrip11(s,filter){
  const g=activeQuest(s);
- if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Quests → Side quests<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
+ if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Tales<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
  if(filter!=='best')return '';
  if(guides41(s).some(q=>q.key==='pale')){
   const t=routeInfo('zone:0',s);
@@ -32842,6 +32986,7 @@ function questPay11(s,g){
  return ({pale:'65 XP · +4 attack',moon:'85 XP · +15 health',bells:'Stars · 6 steel on clear'})[id]||(/^case[0-2]$/.test(id)?((typeof caseXP270==='function'?caseXP270(s,Number(id.slice(4))):75+25*Number(id.slice(4))))+' XP':'');
 }
 function travelAim11(j){
+ if(j?.vale280)return valeStories280[j.vale280.id].goal;
  if(j.tale11?.follow)return tales11[j.expanse][0]+' · Silver pennant';
  if(j.saga||j.trial||j.legend||j.oath||j.hunt)return missionTitle41(j);
  if(typeof roadLead14==='function'){
@@ -35907,7 +36052,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 27.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 28.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -35971,7 +36116,7 @@ function probeText1810(){
   const ms=percentile1810(r,.95);
   return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
  });
- return ['Crownvale 27.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+ return ['Crownvale 28.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
 }
 function report1810(){
  const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
@@ -37689,7 +37834,7 @@ function history161(s){
  const group=(title,items,open)=>items.length?'<details class="ledger161" '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+items.join('')+'</details>':'';
  const legacies=typeof houses174==='undefined'?[]:houses174.flatMap((h,i)=>s.houses174?.[i]>=3?[mark(chains174[i].pic,h[0],h[s.houses174[i]+2].join(' · '))]:[]);
  const witnesses=(s.cases189?.files||[]).filter(f=>f.verdict).map(f=>mark('quest',cases189[f.id][0],cases189[f.id][4+f.verdict]));
- const html=(typeof museum190==='function'?museum190(s):'')+group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
+ const html=(typeof valeImpact280==='function'?valeImpact280(s):'')+(typeof museum190==='function'?museum190(s):'')+group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
  return html||s.log11?.length?html:'<p class="empty161">Finish a quest to earn your first seal.</p>';
 }
 function selectTab161(tab){
@@ -37731,7 +37876,7 @@ function selectTab161(tab){
  if(typeof skillJournal250==='function')skillJournal250(root,tab);
  root.querySelector('.doors270')?.remove();
  if(!done&&typeof resume270==='function'){
-  const doors=available?btn('tales',icon('quest')+'Side quests')+btn('sagas',icon('map')+'Regional quests'):resume270(state);
+  const doors=available?btn('tales',icon('quest')+'Tales')+btn('sagas',icon('map')+'Sagas'):resume270(state);
   if(doors)root.querySelector('.tabs161').insertAdjacentHTML('afterend','<div class="doors270">'+doors+'</div>');
  }
  root.dataset.view161=tab;
@@ -37764,12 +37909,12 @@ function objective260(s,g=activeQuest(s)){
   }
  }else if(/^case[0-2]$/.test(key)){
   const i=Number(key.slice(4));
-  where='Side quests › '+casePlaces[i];
+  where='Tales › '+casePlaces[i];
   action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
   const c=caseRecord(s,i);
   if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c);progress=trailCount270(c)}
  }else if(key==='pale'){
-  where='Briarwood · Side quests › Pale King';
+  where='Briarwood · Tales › Pale King';
   if(reward)reward='65 XP · Pale Fang · +4 attack';
  }else if(key==='moon'){
   action='Solve the ninth stone';
@@ -37801,7 +37946,7 @@ function focusObjective260(root,g){
   note.querySelector('b').textContent=obj.action;
   const route=note.querySelector(':scope > span');
   if(route)route.textContent=obj.where;
-  const hint={moon:'Each line totals 15',bells:'Win and visit all seven rooms'}[g.key];
+  const hint={moon:'Each line totals 15',bells:'Complete the local star objective'}[g.key];
   if(hint)note.querySelector('b').insertAdjacentText('afterend',hint);
   const gift=note.querySelector('small')||document.createElement('small');
   gift.textContent=obj.reward;
@@ -37890,8 +38035,8 @@ function mapGuides161(s){
  return {tracked:guides41(s),available,accepted:acceptedGuides161(s),reward:rewardRoute161(s)};
 }
 function targetName161(g){
- if(g.key==='pale')return 'Side quests › Pale King';
- if(g.key==='moon')return 'Side quests › Ninth stone';
+ if(g.key==='pale')return 'Tales › Pale King';
+ if(g.key==='moon')return 'Tales › Ninth stone';
  if(g.price)return 'Journal › '+g.where;
  return g.where.replace(/^World › /,'');
 }
@@ -37908,7 +38053,8 @@ function stampQuestMap161(s,places,data){
  const badge=(el,g)=>mapBadge161(el,g===tracked[0]?'primary':'secondary',(g===tracked[0]?'Primary':'Secondary')+' quest, '+g.title);
  for(const g of tracked){
   if(g.done||g.lock||g.ready)continue;
-  if(g.tool)badge(select(['tales','sagas'].includes(g.tool)?'quests175':g.tool),g);
+  if(g.tool)badge(select(g.tool),g);
+  if(g.tool==='tales'||g.tool==='sagas')badge(select('quests175'),g);
   for(const area of g.areas||[]){
    const section=atlasMode(area);
    if(section!==mode)badge(select(({royal:'travel',lands:'expeditions',wild:'outdoors'})[section]),g);
@@ -37954,7 +38100,7 @@ function tripQuests161(s,key,j,data,alongside=false){
   const prefix=world?(alternative?'Primary elsewhere':'Different trip'):'Town goal';
   const place=world?targetName161(main):main.where;
   if(main.key==='pale'&&key==='zone:0'&&s.chapter>=2){
-   lines.push('<div class="regular17"><strong>Pack Leader</strong><small>Different trip from Side quests › Pale King</small></div>');
+   lines.push('<div class="regular17"><strong>Pack Leader</strong><small>Different trip from Tales › Pale King</small></div>');
   }else lines.push('<div class="else161">'+prefix+' · '+escapeVale(place)+'<small>'+(world?'No primary quest credit':escapeVale(main.title)+' · Travel optional')+'</small></div>');
  }
  for(const g of [...active,...background]){
@@ -38019,7 +38165,7 @@ function questRows175(s,data,filter){
    const g=guardGuide161(s,'guard'+i);
    if(g.done)add(g,'done');
   }
-  for(const [i,b] of s.saga.books.entries())if(b.story===8)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Regional quests',tool:'sagas'},'done');
+  for(const [i,b] of s.saga.books.entries())if(b.story===8)add({key:'book'+i,title:sagaBooks[i].name,progress:b.story+'/8',where:'Sagas',tool:'sagas'},'done');
  }else if(filter==='available'){
   for(const g of data.available)add(g,'offer');
   for(let i=0;i<13;i++){
@@ -38167,7 +38313,7 @@ function mapBook175(){
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
  chart.querySelector('.worldSheet')?.remove();
- chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame book175"><div class="worldHead">'+glyph('quest')+'<h2>Map quests</h2>'+btn('dismissWorld','×','round','Show map')+'</div><nav>'+tabs+'</nav><div class="routes270">'+btn('tales',icon('quest')+'Side quests')+btn('sagas',icon('map')+'Regional quests')+'</div><div class="questRows175">'+(rows||'<p>No '+a.filter175+' quests yet</p>')+'</div></section>');
+ chart.insertAdjacentHTML('beforeend','<section class="worldSheet frame book175"><div class="worldHead">'+glyph('quest')+'<h2>Map quests</h2>'+btn('dismissWorld','×','round','Show map')+'</div><nav>'+tabs+'</nav><div class="questRows175">'+(rows||'<p>No '+a.filter175+' quests yet</p>')+'</div></section>');
  if(typeof bookFilters189==='function')bookFilters189(chart,a.rows175);
 }
 function mapAction175(op,arg){
@@ -39721,7 +39867,7 @@ function allLeads1810(s){
 function taleGuide189(s,f=focusCase189(s)){
  if(!f)return null;
  const field=f.route&&!f.proof?test189(s,f):null;
- return {key:'mystery189'+(focusCase189(s)===f?'':'_'+f.id),task:field?field.title:f.proof?'Verdict':'Choose a lead',title:cases189[f.id][0],areas:field?[field.key]:[],where:field?field.region+' · Risk '+field.risk+'+':'World › Quests › Side quests › Witnesses',tool:field?'':'tales',progress:f.proof?'2/3':f.route?'1/3':'0/3',pic:'quest',minRisk:field?.risk||0};
+ return {key:'mystery189'+(focusCase189(s)===f?'':'_'+f.id),task:field?field.title:f.proof?'Verdict':'Choose a lead',title:cases189[f.id][0],areas:field?[field.key]:[],where:field?field.region+' · Risk '+field.risk+'+':'World › Tales › Witnesses',tool:field?'':'tales',progress:f.proof?'2/3':f.route?'1/3':'0/3',pic:'quest',minRisk:field?.risk||0};
 }
 function leads189(s,key){
  return (s.cases189?.files||[]).filter(f=>f.route&&!f.proof&&test189(s,f).key===key);
@@ -39753,7 +39899,7 @@ function returnTales189(s,j,fell){
   const h=test189(s,f,j);
   if(!h.met)return '<p>'+cases189[f.id][0]+' · '+(h.tierOK?h.title:'Surface risk '+h.risk+'+')+'</p>';
   f.proof=true;s.cases189.focus=f.id;
-  return '<p>✓ '+cases189[f.id][0]+' · 2/3 · Verdict in Side quests › Witnesses</p>';
+  return '<p>✓ '+cases189[f.id][0]+' · 2/3 · Verdict in Tales › Witnesses</p>';
  }).join('');
 }
 function file189(s,id){
@@ -39871,7 +40017,7 @@ function viewTale189(id,pick=0,miss=false,confirm=0){
  }else if(f.route){
   const h=test189(s,f);
   body+='<p>'+opening+'</p>'+faces189(id,f.route-1,s)+'<div class="route189"><strong>'+icon('map')+'Frontiers · '+h.region+'</strong><small>Surface · Risk '+h.risk+'+</small><p>'+h.title+'</p>'+icon('keep')+'Return alive</div>'+memory+
-   '<small>Verdict in World › Quests › Side quests › Witnesses</small>';
+   '<small>Verdict in World › Tales › Witnesses</small>';
  }else if(pick){
   const [, ,clue,answers]=cases189[id][1+pick];
   body+=faces189(id,pick-1,s)+'<p>'+clue+'</p>';
@@ -45789,6 +45935,7 @@ function companionsPanel270(compare=-1){
   if(place!==last)h+='<h3>'+(place===1?'Working in town':'Recruit companions')+'</h3>';
   last=place;
   h+='<article class="crewMember270"><div class="crewName270">'+heading(r)+'</div>';
+  if(typeof allyCard280==='function')h+=allyCard280(state,r);
   if(place===2){
    h+='<div>'+sagaBooks[r].name+' · '+n+'/2 errands to recruit</div>';
   }else{
@@ -45839,8 +45986,17 @@ function mountCompanions270(s){
    post(body,0x9a6233,.296,.573,.041,.03,1.116);
    blob(body,0xf0bb58,.296,1.14,.041,.064);
   }
+  if(r%4===2){
+   box3(body,0xf9eed4,-.09,.61,.19,.144,.043,.019);
+   box3(body,0xf9eed4,-.09,.61,.19,.043,.154,.019);
+  }else if(r%4===3){
+   for(const x of [-.18,-.105])box3(body,0xeec587,x,.39,.154,.034,.14,.032);
+  }else if(r%4===0){
+   box3(body,0xe4f6ac,.145,1.15,.071,.055,.205,.062).rotation.z=-.59;
+  }
   model.add(bake(body,false));model.visible=false;root3.add(model);
-  companionModels270.push({model,legs,sign:slot?1:-1,still,point:{x:0,z:0}});
+  const aid=typeof ally280==='function'?ally280(s,r):null;
+  companionModels270.push({model,legs,sign:slot?1:-1,still,r,aid,journey:s.journey,reported:new WeakSet(),watch:0,point:{x:0,z:0}});
  }
 }
 function siteForCompanion270(j,p){
@@ -45882,7 +46038,7 @@ function animateCompanions270(t){
   const y=j.rooms?hallRise(j,p):typeof landRise42==='function'?landRise42(j,p):0;
   const step=!still&&dist>.055?Math.sin(t*13+sign):0;
   model.position.set(p.x,y+.027*Math.abs(step),p.z);
-  model.rotation.y=j.face||0;
+  model.rotation.y=entry.signal?Math.atan2(entry.signal.x-p.x,entry.signal.z-p.z):j.face||0;
   legs[0].rotation.x=step*.59;legs[1].rotation.x=-step*.59;
   entry.x=j.x;entry.z=j.z;entry.face=j.face;entry.settled=dist<.02;
   model.visible=true;entry.time=t;previous=p;
@@ -46077,6 +46233,7 @@ function validSteps270(s){
  const a=s.steps270;
  if(a!==undefined&&(!Array.isArray(a)||a.length!==4||!steps270.every((_,i)=>Number.isInteger(a[i])&&a[i]>=0&&a[i]<=3)))return false;
  const j=s.journey;
+ if(!validTrial280(s,j))return false;
  if(j?.step270===undefined)return j?.stepWon270===undefined;
  const n=j.step270;
  if(!Number.isInteger(n)||n<1||n>3||!Number.isInteger(j.id)||!steps270[j.id]||!j.rooms||j.legend||j.saga||j.wild||j.trial||j.oath||j.expanse!=null)return false;
@@ -46112,7 +46269,7 @@ function levelPane270(s,id){
  const bar=Array.from({length:6},(_,k)=>'<b class="'+(k<3?k<done?'earned':'':k<3+stars?'earned':'')+'">'+(k<3?k+1:'★')+'</b>').join('');
  const entry=(op,pic,main,cost,off)=>btn(op,icon(pic)+'<span>'+main+'<small>'+cost+'</small></span>'+(off?icon('lock'):'›'),'launch270','',off);
  const quest=done<3?entry('step270:'+id,'map','Start level '+rank,'+'+stepXp270(rank)+' XP · Return after the goal',false):'';
- const after=stars===3?'All 3 stars earned':s.chapter<story.length?'Finish chapter '+story.length:'All 7 rooms + sanctum · 80 XP';
+ const after=stars===3?'All 3 stars earned':s.chapter<story.length?'Finish chapter '+story.length:starRoutes280[id][stars][0]+' · 80 XP';
  const challenge=entry('previewTrial15:'+id,'crown','Bell trial · '+(stars===3?'★★★':'Level '+(3+tier)),after,stars===3||s.chapter<story.length);
  const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food',false):'';
  const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · Optional',s.chapter<chapter?'Finish chapter '+chapter:goal+' · 18 food',s.chapter<chapter);
@@ -46151,6 +46308,861 @@ function actionMap270(op,arg,i){
   return true;
  }
  return false;
+}
+</script>
+<script>'use strict';
+// One regional decision affects the ally native to that region. Bonds still come from errands.
+const voices280=[
+ [1,'Your timber road cuts across the fawns’ path.','The stags have a nursery again.'],
+ [0,'That ferry takes anyone. I’ll defend it.','I once ran cargo from those privateers.'],
+ [0,'Even at midnight, our well is open.','My neighbours pay the guild for water.'],
+ [0,'I hear children at the spring again.','My sister lives beyond the closed pass.'],
+ [0,'The foundry hands can afford coal again.','They melted my father’s tools for coins.'],
+ [1,'A dozen speakers. Who will keep their promises?','Every sentence now bears a seal.'],
+ [0,'No one reads our letters on the ridge now.','Three checkpoints just to bring a letter.'],
+ [0,'The pumps have dried the lower streets.','I light the furnaces for war now.'],
+ [0,'My bees have come home to the wildflowers.','Venom in the hives, silence in the fields.'],
+ [1,'Every captain keeps a separate tide book.','One fleet. Even the little boats are covered.'],
+ [0,'Other deserters can come home now.','My old patrol is back at the border.'],
+ [1,'Who will remember all the different oaths?','One guardian, one record. I can keep it safe.']
+];
+function ally280(s,r){
+ const b=s.saga.books[r],voice=voices280[r],choice=b.choice;
+ const bond=Math.max(1,Math.floor(b.bond.length/2)),favoured=choice===voice[0];
+ return {r,name:sagaBooks[r].friend,role:r%4,strength:bond+Number(favoured),
+  reaction:choice===0||choice===1?voice[choice+1]:'',favoured};
+}
+function allyCard280(s,r){
+ const a=ally280(s,r),n=a.strength;
+ const skill=['Tracks · +'+(4+n)+' m on hunts','Guard · '+(2+n)+' damage','Below 45% HP · +'+(12+4*n)+' once','Locks +'+(3+n)+'° · Diverts patrols'][a.role];
+ return '<div class="crewTalent280">'+icon(['wolf','shield','heart','brassKey'][a.role])+skill+'</div>'+
+  (a.reaction?'<small class="crewVoice280">'+(a.favoured?'♥ ':'')+'“'+a.reaction+'”</small>':'');
+}
+function validAllies280(s){
+ const j=s.journey;
+ if(!j)return true;
+ const v=j.vale280;
+ const used=(r,role)=>Number.isInteger(r)&&r>=0&&r<12&&r%4===role;
+ if(v?.diversion280!==undefined&&(!used(v.diversion280,3)||v.id!==1))return false;
+ if(Array.isArray(v?.foes)&&v.foes.some(n=>n?.cover280!==undefined&&(!used(n.cover280,1)||!['wolf','raider','sentry'].includes(n.kind))))return false;
+ const id=j.healer280;
+ if(id!==undefined&&(!used(id,2)||j.oath&&j.id===3))return false;
+ const valid=n=>n?.cover280===undefined||used(n.cover280,1)&&enemy(n);
+ return (!Array.isArray(j.nodes)||j.nodes.every(valid))&&(!j.rooms||Object.values(j.rooms).every(r=>!Array.isArray(r?.nodes)||r.nodes.every(valid)));
+}
+function allyLock280(s){
+ if(!s.journey||s.journey.hp<=0||s.journey.road)return null;
+ let best=null;
+ for(const r of s.saga?.followers||[]){
+  if(r<0||r%4!==3)continue;
+  const a=ally280(s,r),margin=3+a.strength;
+  if(!best||best.margin<margin)best={name:a.name,margin};
+ }
+ return best;
+}
+function allyView280(j,p,n){
+ if(!n||n.done||!Number.isFinite(n.x)||!Number.isFinite(n.z))return false;
+ if(j.rooms)return clearRoom10(j,n)&&clearRoom10(j,n,p);
+ if(j.wild||j.expanse!=null){
+  if(!inSight(j,n))return false;
+  if(j.grid){
+   const grid=j.deep6?.below?caves6(j).grid:j.grid;
+   const steps=Math.ceil(dist(p,n)*4);
+   for(let k=1;k<steps;k++)if(!grid[fieldCell(p.x+(n.x-p.x)*k/steps,p.z+(n.z-p.z)*k/steps)])return false;
+  }
+ }
+ return true;
+}
+function allyTrail280(j,p,radius){
+ let pick=null,limit=radius;
+ for(const n of j.nodes){
+  if(n.t!=='track'&&n.trail==null&&n.t!=='trap')continue;
+  const d=dist(j,n);
+  if(j.hunt&&n.trail!=null&&wildActive(j,n)&&d<=sight(j)+radius&&d>=.9)return n;
+  if(d<.9||d>limit||!allyView280(j,p,n))continue;
+  pick=n;limit=d;
+ }
+ return pick;
+}
+function allyMark280(entry,target,text){
+ entry.signal=target;entry.until=1.05;
+ pop(entry.point,entry.aid.name+' · '+text);
+}
+// Pulse over the ally then travel toward the target. The linked actor stays outside the hit-test list.
+function allyPulse280(entry,j,dt){
+ const to=entry.signal;
+ if(!to)return;
+ const p=entry.model.position;
+ if(!entry.flare){
+  const role=entry.aid.role;
+  entry.flare=blob(root3,[0xffdb65,0xf6aa51,0x69fdb4,0x8adaff][role],0,0,0,.105);
+ }
+ const v=entry.flare;
+ entry.until-=dt;
+ const live=entry.model.visible&&!to.done&&to.hp!==0&&(to===j||j.nodes.includes(to)||j.vale280&&(to.name||j.vale280.foes.includes(to)));
+ if(!live||entry.until<=0){entry.signal=null;v.visible=false;return}
+ const u=entry.still?1:Math.min(1,1-entry.until/1.05),arc=Math.sin(Math.PI*u);
+ // Give a bearing in the fog. Never expose the next trail or mark it found.
+ const hidden=j.hunt&&to.trail!=null&&!inSight(j,to);
+ const reach=hidden?Math.min(1,2.5/Math.max(.1,dist(p,to))):1;
+ const y=hidden||j.vale280?p.y:j.rooms?hallRise(j,to):typeof landRise42==='function'?landRise42(j,to):0;
+ v.visible=true;v.position.set(p.x+(to.x-p.x)*u*reach,p.y+(y-p.y)*u+1.1+.5*arc,p.z+(to.z-p.z)*u*reach);
+ v.scale.setScalar(.105+.055*arc);
+ entry.model.rotation.y=Math.atan2(to.x-p.x,to.z-p.z);
+ entry.settled=false;
+}
+function valeAid280(j,e){
+ const v=j.vale280,a=e.aid;
+ if(a.role===0){
+  const clue=(v.id===0&&[1,2].includes(v.phase)||v.id===3&&v.bits!==3)?nextVale280(j):null;
+  if(clue&&e.lastClue!==clue.name&&dist(j,clue)<4+a.strength){
+   e.lastClue=clue.name;allyMark280(e,clue,clue.name);return;
+  }
+  const n=v.foes.find(t=>t.kind==='sentry'&&t.hp>0&&!t.alert&&dist(j,t)<4+a.strength&&!e.reported.has(t));
+  if(n){e.reported.add(n);allyMark280(e,n,'Patrol')}
+ }else if(a.role===1){
+  const target=v.foes.find(n=>['wolf','sentry','raider'].includes(n.kind)&&!n.cover280&&n.hp>1&&n.hp<n.max&&n.alert>0&&dist(j,n)<3.35);
+  if(!target)return;
+  const damage=Math.min(target.hp-1,2+a.strength);
+  target.hp-=damage;target.cover280=a.r;e.watch=2.4;
+  allyMark280(e,target,'-'+damage);save();
+ }else if(a.role===3&&v.id===1&&v.alarm>=35&&v.alarm<100&&v.diversion280===undefined){
+  v.diversion280=a.r;v.alarm=Math.max(0,v.alarm-20-3*a.strength);
+  allyMark280(e,j,'Decoy');save();
+ }
+}
+function tickAllies280(s,j,dt){
+ if(!j||j!==s.journey||!companionModels270.length||!modal.hidden||lesson10?.j===j)return;
+ if(j.hp<=0||j.road||j.cleared||j.stepWon270||j.vale280&&(j.vale280.ready||j.vale280.failed)){
+  for(const e of companionModels270){
+   if(e.flare)e.flare.visible=false;
+   e.signal=null;
+  }
+  return;
+ }
+ for(const e of companionModels270){
+  if(e.journey!==j||!s.saga.followers.includes(e.r))continue;
+  const a=e.aid;
+  if(a.role===3&&!j.vale280)continue;
+  allyPulse280(e,j,dt);
+  e.watch-=dt;
+  if(e.watch>0||!e.model.visible)continue;
+  e.watch=.20;
+  if(j.vale280&&a.role!==2){valeAid280(j,e);continue;}
+  if(a.role===0){
+   const n=allyTrail280(j,e.point,4+a.strength);
+   if(n&&!e.reported.has(n)){
+    e.reported.add(n);
+    allyMark280(e,n,n.t==='trap'?'Trap!':'Tracks');
+   }
+  }else if(a.role===1&&!j.vale280){
+   // A single supporting strike per engaged foe. Preserve boss timing, stealth and player finishers.
+   const n=j.nodes.find(t=>enemy(t)&&!t.done&&!t.legend&&!t.elite&&!t.armored&&t.t!=='boss'&&!t.duel&&t.cover280===undefined&&
+    t.hp<t.max&&t.hp>(2+a.strength)*(t.beast?2:1)&&dist(j,t)<3.35&&dist(e.point,t)<4.5&&!(t.beast?.boss>=0)&&!t.beast?.omen219&&allyView280(j,e.point,t));
+   if(!n)continue;
+   const damage=hitEnemy(s,n,2+a.strength);
+   if(!damage)continue;
+   n.cover280=a.r;e.watch=2.4;
+   allyMark280(e,n,'-'+damage);
+   save();
+  }else if(a.role===2&&j.healer280===undefined&&!(j.oath&&j.id===3)){
+   const hp=health(s);
+   if(j.hp>=hp*.45)continue;
+   const gain=Math.min(hp-j.hp,tonicAmount15(s),12+4*a.strength);
+   if(gain<=0)continue;
+   j.healer280=a.r;j.hp+=gain;
+   allyMark280(e,j,'+'+gain+' HP');
+   save();
+  }
+ }
+}
+</script>
+<script>'use strict';
+// The outcome index is shared by the adventure, its history entry and the model at Highkeep.
+const valeStories280=[
+ {title:'The lost bellringer',goal:'Ask at the inn. Bring Nell home.',pic:'heart',
+  blurb:'The bell rope lies cut. Nell, the innkeeper’s little girl, is missing.',
+  ends:[
+   {label:'Ring the bell',result:'Nell rings a new bell at Highkeep for stragglers.',pay:{stone:14,food:4}},
+   {label:'Light the path',result:'Nell tends a lantern for travellers after dark.',pay:{wood:12,gold:4}}
+  ]},
+ {title:'The king’s shadow',goal:'Stop the captain and escape.',pic:'sword',
+  blurb:'Your name is on a death warrant. The captain’s own seal could hang him.',
+  ends:[
+   {label:'Ambush captain',result:'The mutiny ends. His broken blade hangs at the gate.',pay:{gold:15}},
+   {label:'Expose plot',result:'The signed order is nailed up for every guard to read.',pay:{gold:9,stone:11}}
+  ]},
+ {title:'Last caravan',goal:'Guard the grain and timber carts.',pic:'house',
+  blurb:'Two carts left the valley before the snows. The guild owes you a share.',
+  ends:[
+   {label:'Keep grain',result:'The bakers hang a sheaf for the winter bread fund.',pay:{food:24}},
+   {label:'Keep timber',result:'A rack of spare beams marks the road repair fund.',pay:{wood:24}}
+  ]},
+ {title:'Bitter water',goal:'Trace two spills. Stop the poison.',pic:'potion',
+  blurb:'The trout have turned belly up. One alchemist knows the antidote.',
+  ends:[
+   {label:'Spare alchemist',result:'The alchemist stocks antidotes at the gate.',pay:{food:14,gold:6}},
+   {label:'Defeat alchemist',result:'The masons fit a copper grate over the intake.',pay:{stone:18,gold:4}}
+  ]},
+ {title:'The winter watch',goal:'Build defences. Hold the line.',pic:'shield',
+  blurb:'A snowstorm has buried the road. The last defenders need shelter.',
+  ends:[
+   {label:'Light beacon',result:'A watchfire above the gate guides the relief patrol.',pay:{wood:12,food:10}},
+   {label:'Fortify gate',result:'Iron stakes crown the gate against a second attack.',pay:{stone:16,gold:5}}
+  ]}
+];
+function valeImpact280(s){
+ const rows=valeStories280.map(({title,pic,ends},i)=>{
+  const ending=ends[s.vale280?.ends?.[i]];
+  if(!ending)return '';
+  return '<div class="receipt161">'+icon(pic)+'<span><b>'+escapeVale(title)+'</b><small>'+escapeVale(ending.result)+'</small></span>✓</div>';
+ }).join('');
+ return rows?'<details class="ledger161 legacy280" open><summary>Briarwood · Highkeep</summary>'+rows+'</details>':'';
+}
+function valeLandmarks280(s,group){
+ const keep=s.town[0],ends=s.vale280?.ends;
+ if(!keep||!ends)return;
+ const brass=0xffb434,ash=0x45393f,oak=0x94502a,star=0xfff0ae;
+ const slots=[[-1.33,1.42,2.08],[1.33,1.42,2.08],[-1.32,.54,2.08],[1.32,.54,2.08],[0,2.77,1.95]];
+ for(let i=0;i<slots.length;i++){
+  const choice=ends[i];
+  if(choice!==0&&choice!==1)continue;
+  const g=new T.Group();
+  g.position.set(...slots[i]);
+  g.rotation.y=(keep.turn||0)*PI/2;
+  g.position.applyAxisAngle(new V(0,1,0),g.rotation.y);
+  g.position.x+=keep.x;g.position.z+=keep.z;
+  group.add(g);
+  const bar=(c,x,y,z,w,h,d,r=0)=>{box3(g,c,x,y,z,w,h,d).rotation.z=r};
+  const pole=(c,x,y,z,r,h)=>post(g,c,x,y,z,r,h);
+  if(i<4){
+   bar(ash,0,0,-.26,.62,.72,.62);
+   bar(i%2?0x31556d:0x803042,0,0,.06,.54,.64,.05);
+  }else{
+   for(const x of [-.24,.24])bar(ash,x,-.53,0,.075,1.11,.075);
+   bar(brass,0,-.09,0,.76,.09,.38);
+  }
+  switch(i*2+choice){
+   case 0:
+    pole(brass,0,.05,.17,.147,.26);
+    pole(star,0,-.087,.17,.212,.078);
+    blob(g,brass,0,-.17,.17,.068);
+    break;
+   case 1:
+    bar(star,0,0,.16,.25,.28,.17);
+    cone(g,0x47b6ac,0,.225,.16,.237,.19);
+    pole(brass,0,-.165,.16,.164,.07);
+    break;
+   case 2:
+    bar(0xc4d8e2,.05,.05,.16,.109,.31,.07,-.45);
+    bar(brass,-.04,-.1,.16,.358,.062,.083,-.45);
+    bar(oak,-.1,-.2,.16,.076,.182,.074,-.45);
+    bar(star,.19,.23,.16,.087,.132,.072,.44);
+    break;
+   case 3:
+    bar(star,0,.02,.14,.4,.49,.07);
+    for(const y of [.14,.042])bar(oak,0,y,.185,.31,.027,.025);
+    blob(g,0xb41f30,.09,-.14,.21,.082);
+    break;
+   case 4:
+    for(const x of [-1,0,1])bar(brass,x*.052,.029,.15,.091,.48,.086,-x*.51);
+    bar(0x9e3631,0,-.053,.2,.255,.074,.065);
+    break;
+   case 5:
+    for(const y of [-.17,.014,.198])bar(oak,0,y,.154,.451,.14,.14);
+    bar(brass,0,0,.233,.088,.48,.049);
+    break;
+   case 6:
+    blob(g,0x65e4c6,0,-.066,.18,.192,.176,.147);
+    pole(0x83ffde,0,.115,.18,.073,.216);
+    pole(brass,0,.211,.18,.093,.068);
+    break;
+   case 7:
+    for(const x of [-.158,0,.158])bar(0xf28c4a,x,0,.15,.07,.5,.063);
+    for(const y of [-.161,.161])bar(brass,0,y,.185,.46,.048,.053);
+    break;
+   case 8:
+    pole(ash,0,.028,0,.295,.192);
+    cone(g,0xff592d,0,.35,0,.238,.53);
+    cone(g,star,.04,.24,.131,.129,.346);
+    break;
+   case 9:
+    for(const x of [-.26,0,.26]){
+     const h=x ? .33 : .52;
+     bar(ash,x,h/2,0,.167,h,.18);
+     cone(g,0xdeebef,x,h+.088,0,.143,.204);
+    }
+    break;
+  }
+ }
+}
+function mountValeLandmarks280(s){
+ if(!s.vale280?.ends?.some(n=>n===0||n===1))return;
+ const g=new T.Group();
+ valeLandmarks280(s,g);
+ const model=bake(g,false);
+ model.name='Briarwood legacy';
+ root3.add(model);
+ cityScenery.push(model);
+}
+</script>
+<script>'use strict';
+// One continuous stretch of Briarwood. Position, threats and moving objectives survive a cold start.
+const sites280=[
+ [[-3,6,'Inn','Ask'],[3,2,'Boot print','Examine'],[7,-4,'Shawl','Follow'],[3,-10,'Nell','Rescue'],[0,10,'Village','Return']],
+ [[-7,-6,'Signed orders','Steal'],[6,-7,'Captain','Strike'],[0,10,'Ferry','Escape']],
+ [[0,8,'Wagons','Depart'],[0,-11,'Outpost','Unload']],
+ [[-4,5,'Sick reeds','Sample'],[4,-3,'Flask','Sample'],[-1,-10,'Alchemist','Talk']],
+ [[-4,1,'West pass','Build'],[4,1,'East pass','Build'],[0,5,'Gate','Signal']]
+];
+const rewards280=[65,95,100,80,120];
+const valePoint280=([x,z,name,verb])=>({x,z,name,verb});
+const valeEnemy280=(x,z,kind='sentry',hp=32)=>({x,z,kind,hp,max:hp,wind:0,cool:.6,alert:0,angle:0});
+const valeInside280=p=>p&&Number.isFinite(p.x)&&Math.abs(p.x)<=16&&Number.isFinite(p.z)&&Math.abs(p.z)<=16;
+function validValeQuest280(s){
+ const a=s.vale280,j=s.journey,v=j?.vale280;
+ const int=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
+ if(a!==undefined&&(!a||!Array.isArray(a.ends)||a.ends.length!==5||a.ends.some(e=>![-1,0,1].includes(e))))return false;
+ if(v===undefined)return true;
+ if(!v||!int(v.id,4)||j.id!==0||j.wild||j.rooms||j.trial||j.oath||j.saga||j.legend||j.expanse!=null||!valeInside280(j))return false;
+ const finite=(n,m)=>Number.isFinite(n)&&n>=0&&n<=m;
+ if(!int(v.phase,[4,2,2,3,3][v.id])||!int(v.bits,3)||![-1,0,1].includes(v.choice)||!int(v.wave,3)||!finite(v.time,1e7)||!finite(v.clock,1e7)||
+  !finite(v.gate,100)||!finite(v.alarm,100)||!finite(v.progress,1)||typeof v.ready!=='boolean'||typeof v.failed!=='boolean'||v.ready&&v.failed)return false;
+ if(!Array.isArray(v.carts)||v.carts.length!==2||!v.carts.every(p=>valeInside280(p)&&finite(p.hp,70))||
+    !Array.isArray(v.foes)||v.foes.length>10||!v.foes.every(n=>valeInside280(n)&&['captain','sentry','wolf','raider','mage'].includes(n.kind)&&
+     finite(n.hp,n.max)&&finite(n.max,300)&&finite(n.cool,4)&&finite(n.alert,10)&&finite(n.wind,2)&&Number.isFinite(n.angle)))return false;
+ if(![j.face,j.cool,j.immune,j.swing,j.evade].every(Number.isFinite)||!valeInside280(v.nell))return false;
+ if(!finite(j.hp,1000000)||!j.hp||!Array.isArray(j.nodes)||j.nodes.length!==1||j.nodes[0]?.t!=='camp'||!j.nodes[0].done)return false;
+ if(v.id===1){
+  if(v.foes.length!==4||v.foes[0].kind!=='captain'||v.foes.slice(1).some(n=>n.kind!=='sentry'))return false;
+  if((v.phase>0)!==(v.choice>=0)||v.choice===0&&v.foes[0].hp>0)return false;
+ }else if(v.id===3){
+  const mage=v.foes.find(n=>n.kind==='mage');
+  if(!mage||v.phase>1&&v.bits!==3)return false;
+  if(v.phase<2&&v.phase!==[0,1,1,2][v.bits]||v.ready&&(v.choice<0||!!mage.hp!==(v.choice===0)))return false;
+ }else if(v.choice!==-1)return false;
+ if(v.id===4&&(v.phase>0&&(v.bits!==3||!v.wave)||v.ready&&(!v.gate||v.wave!==3||v.clock<12)))return false;
+ if(v.ready){
+  if(v.phase!==[4,2,2,3,3][v.id]||j.road)return false;
+  if(v.id===0&&(dist(j,v.nell)>2.81||dist(j,valePoint280(sites280[0][4]))>2.46))return false;
+  if(v.id===1&&dist(j,valePoint280(sites280[1][2]))>2.46)return false;
+  if(v.id===2&&(v.wave!==3||v.progress!==1||!v.carts.some(p=>p.hp>0)))return false;
+ }
+ return true;
+}
+function createVale280(s,id){
+ if(s.journey||!Number.isInteger(id)||!sites280[id])return false;
+ const foes=[
+  ()=>[valeEnemy280(-2,-5,'wolf',26),valeEnemy280(6,-8,'wolf',26)],
+  ()=>[valeEnemy280(6,-7,'captain',66),valeEnemy280(-3,0),valeEnemy280(3,-3),valeEnemy280(-6,-8)],
+  ()=>[],
+  ()=>[valeEnemy280(-1,-10,'mage',74),valeEnemy280(2,0,'wolf',32)],
+  ()=>[]
+ ][id]();
+ const v={id,phase:0,bits:0,choice:-1,time:0,clock:0,progress:0,gate:100,wave:0,alarm:0,foes,
+  carts:[{x:-.9,z:8,hp:70},{x:.9,z:9.6,hp:70}],nell:{x:3,z:-10},ready:false,failed:false};
+ s.journey={id:0,vale280:v,x:0,z:id===4?5:10,face:Math.PI,legend:false,hp:health(s),kills:0,xp:0,loot:cost(),cool:0,immune:0,evade:0,swing:0,startLevel:level(s),
+  agility:rankOf(s,'grace'),nodes:[{t:'camp',x:0,z:10,done:true}],order:[],lights:[false,true,false,false,true],boon:'',rune:false,turns:0};
+ return true;
+}
+function valleyOffer280(s){
+ const n=s.vale280?.ends?.filter(e=>e>=0).length||0;
+ return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Adventures on foot</small></span>›','valeDoor280');
+}
+function valeList280(){
+ panel('Briarwood','quest',valeStories280.map((a,i)=>{
+  const won=state.vale280?.ends?.[i]>=0;
+  return row('vale:brief:'+i,a.pic,(won?'✓ ':'')+a.title,a.goal.replace(/\.$/,'')+(won?' · Replay':' · +'+rewards280[i]+' XP'));
+ }).join(''),false);
+}
+function valeBrief280(id){
+ const a=valeStories280[id],won=state.vale280?.ends?.[id]>=0;
+ if(!a)return;
+ const options=won?'<small>Replay · Your first ending and rewards stay saved.</small>':
+  a.ends.map(e=>'<div class="valePay280">'+e.label+prices(e.pay)+'</div>').join('');
+ panel(a.title,a.pic,'<p>'+a.blurb+'</p><h3>'+a.goal+'</h3>'+options+cta('vale:start:'+id,'Set out'+(won?'':' · +'+rewards280[id]+' XP')),false);
+}
+function nextVale280(j){
+ const v=j.vale280,id=v.id,p=v.phase,at=i=>valePoint280(sites280[id][i]);
+ const nearest=items=>items.sort((a,b)=>dist(j,a)-dist(j,b))[0];
+ if(v.ready||v.failed)return null;
+ if(id===0)return at(p);
+ if(id===1)return p?at(2):nearest([at(0),{...at(1),x:v.foes[0].x,z:v.foes[0].z,verb:v.alarm<40?'Ambush':'Focus'}]);
+ if(id===2)return !p?at(0):v.progress===1?at(1):{...nearest(v.carts.filter(c=>c.hp>0)),name:'Wagon',verb:'Mend'};
+ if(id===3||id===4){
+  if(v.bits!==3)return nearest([0,1].filter(i=>!(v.bits&1<<i)).map(at));
+  if(id===3&&p===2||id===4&&!p)return at(2);
+ }
+ return null;
+}
+function valeTask280(j){
+ const v=j.vale280,p=v.phase,id=v.id;
+ if(v.ready)return 'Mission complete';
+ if(v.failed)return 'Defeat';
+ if(id===0)return ['Ask at the inn','Find Nell’s prints','Follow the red wool','Reach Nell’s shelter','Lead Nell home'][p];
+ if(id===1)return p?'Escape to the ferry':'Steal orders or kill the captain';
+ if(id===2)return !p?'Start the caravan':v.progress===1?'Unload at the outpost':'Guard the wagons · '+Math.round(v.progress*100)+'%';
+ if(id===3)return v.bits!==3?'Trace the spills · '+p+'/2':p===2?'Parley or attack':'Defeat the alchemist';
+ return !p?(v.bits===3?'Sound the horn':'Barricade the passes · '+(v.bits?1:0)+'/2'):'Hold the gate · Wave '+v.wave+'/3';
+}
+function valeStrikeTarget280(j){
+ const v=j.vale280;
+ return v.foes.filter(n=>n.hp>0&&!(n.kind==='mage'&&v.phase<2)).filter(n=>dist(j,n)<2.5).sort((a,b)=>dist(a,j)-dist(b,j))[0];
+}
+function endVale280(j,success){
+ const v=j.vale280;
+ if(v.ready||v.failed)return;
+ v.ready=success;v.failed=!success;j.hp=Math.max(1,j.hp);j.walk=false;
+ goal=null;cancelControls();save();screen();
+ if(success)fanfare();else soundCue('hurt');
+ valeResult280(j);
+}
+function valeResult280(j){
+ const v=j.vale280,a=valeStories280[v.id],won=state.vale280?.ends?.[v.id]>=0;
+ if(v.failed)return panel('Defeat','shield','<p>'+(v.id===4&&!v.gate?'The gate fell.':v.id===2&&!v.carts.some(c=>c.hp)?'Both wagons were lost.':'You fell in battle.')+'</p>'+cta('vale:retry','Try again')+cta('vale:home','Return home',''),false);
+ const outcomes=a.ends.map((e,i)=>v.choice>=0&&v.choice!==i?'':btn('vale:win:'+i,'<b>'+e.label+'</b><small>'+e.result+'</small>'+(won?'':prices(e.pay)),'valeEnding280')).join('');
+ panel('Victory','crown','<h3>'+a.title+'</h3>'+(won?'<small>Replay · Original ending kept</small>':'<p>+'+rewards280[v.id]+' XP · '+(v.choice<0?'Choose the outcome':'Return with the news')+'</p>')+outcomes,false);
+}
+function payVale280(s,j,i){
+ if(j!==s.journey||!j?.vale280?.ready||!validValeQuest280(s)||![0,1].includes(i))return false;
+ const v=j.vale280;
+ if(v.choice>=0&&i!==v.choice)return false;
+ s.vale280??={ends:[-1,-1,-1,-1,-1]};
+ if(s.vale280.ends[v.id]<0){
+  s.vale280.ends[v.id]=i;
+  give(s,valeStories280[v.id].ends[i].pay);
+  s.xp+=rewards280[v.id];
+ }
+ s.journey=null;return true;
+}
+function valePause280(){
+ const j=state.journey,v=j.vale280,a=valeStories280[v.id];
+ if(v.ready||v.failed)return valeResult280(j);
+ panel(a.title,a.pic,'<h3>'+valeTask280(j)+'</h3><small>'+a.blurb+'</small>'+cta('close','Continue')+cta('vale:retreat','Abandon trip',''),false);
+}
+function valeAction280(a){
+ const [,op,x]=a.split(':'),s=state,j=s.journey,id=+x;
+ if(!j){
+  if(op==='open')return valeList280();
+  if(op==='brief')return valeBrief280(id);
+  if(op==='start'&&createVale280(s,id))return startRoad();
+  return;
+ }
+ const v=j.vale280;
+ if(!v||j.road)return;
+ if(op==='pause')return valePause280();
+ if(op==='win'&&payVale280(s,j,id)||op==='home'&&v.failed||op==='retreat'&&!v.ready){
+  s.journey=null;cancelControls();recenter();refresh();return;
+ }
+ if(op==='retry'&&v.failed){s.journey=null;createVale280(s,v.id);return refresh()}
+ if(!modal.hidden||v.ready||v.failed)return;
+ if(op==='roll'&&!j.evade){
+  j.evade=2;j.immune=.48;
+  const d=stick||{x:Math.sin(j.face),z:Math.cos(j.face)};
+  for(let k=0;k<8;k++)valeStep280(j,d,.24);
+  goal=null;soundCue('gear');
+ }
+ if(op==='hit')strikeVale280(j);
+ if(op==='use'){
+  const target=nextVale280(j);
+  if(target&&dist(j,target)<=2.45)useVale280(j,target);
+ }
+}
+function sendWave280(j){
+ const v=j.vale280;
+ v.wave++;v.clock=0;
+ const count=v.id===2?2:v.wave+1;
+ v.foes=v.foes.filter(n=>n.hp>0);
+ for(let k=0;k<count;k++){
+  const sign=(k+v.wave)%2?-1:1;
+  v.foes.push(valeEnemy280(sign*(v.id===2?5:3+k%2),v.id===2?v.carts[0].z-3-k:-8-k,'raider',22+v.wave*4));
+ }
+}
+function useVale280(j,target){
+ const v=j.vale280;
+ goal=null;
+ switch(v.id){
+ case 0:
+  if(v.phase===4){
+   if(dist(v.nell,j)>2.8){toast('Wait for Nell');return}
+   return endVale280(j,true);
+  }
+  toast(['Innkeeper · She ran east.','Fresh prints lead upriver.','Red wool by the northern shelter.','Nell · Take me home.'][v.phase++]);break;
+ case 1:
+  if(v.phase){v.phase=2;return endVale280(j,true)}
+  if(target.name==='Captain')return strikeVale280(j,true);
+  v.choice=1;v.phase=1;v.alarm=100;toast('Orders seized · Run for the ferry');break;
+ case 2:
+  if(!v.phase){v.phase=1;sendWave280(j)}
+  else if(v.progress===1){v.phase=2;return endVale280(j,true)}
+  else if(!j.cool&&v.carts.some(c=>c.hp>0&&c.hp<70&&dist(c,j)<2.45)){
+   const cart=v.carts.filter(c=>c.hp>0&&c.hp<70&&dist(c,j)<2.45).sort((a,b)=>a.hp-b.hp)[0];
+   cart.hp=Math.min(70,cart.hp+14);j.cool=1.6;pop(j,'+14');
+  }
+  break;
+ case 3:
+  if(v.bits!==3){v.bits|=target.name==='Flask'?2:1;v.phase++;toast(v.phase===1?'A second spill upstream':'Both samples point to the hut')}
+  else if(v.phase===2){v.phase=3;v.choice=0;return endVale280(j,true)}
+  break;
+ case 4:
+  if(v.bits!==3){v.bits|=target.name==='West pass'?1:2;toast('Barricade raised')}
+  else if(!v.phase){v.phase=1;sendWave280(j)}
+ }
+ soundCue('gear');save();paintValeHUD280(j);
+}
+function strikeVale280(j,captain=false){
+ const v=j.vale280;
+ if(j.cool)return;
+ const n=captain?v.foes.find(n=>n.kind==='captain'):valeStrikeTarget280(j);
+ if(!n||!n.hp||dist(j,n)>2.5)return;
+ j.face=Math.atan2(n.x-j.x,n.z-j.z);j.swing=.26;j.cool=.43;
+ const damage=Math.min(34,14+Math.floor(power(state)*.36))+(n.kind==='captain'&&v.alarm<40?32:0);
+ n.hp=Math.max(0,n.hp-damage);n.alert=6;pop(n,'-'+damage);tone(115,.11,'triangle');
+ if(n.kind==='mage')v.phase=3;
+ if(n.kind==='sentry'||n.kind==='captain')v.alarm=100;
+ if(!n.hp){
+  if(n.kind==='captain'&&!v.phase){v.phase=1;v.choice=0;toast('Captain down · Escape')}
+  if(n.kind==='mage'){v.choice=1;return endVale280(j,true)}
+ }
+ paintValeHUD280(j);
+}
+
+// Actors share a walkable field. The water slows walkers, and they can wade through at any point.
+function valeStep280(n,d,step){
+ const len=Math.hypot(d.x,d.z);
+ if(!len)return;
+ const stride=Math.min(step,len);
+ n.x=clamp(n.x+stride*d.x/len,-13,13);n.z=clamp(n.z+stride*d.z/len,-13,13);
+ n.face=Math.atan2(d.x,d.z);n.walk=true;
+}
+function goVale280(n,p,speed){
+ valeStep280(n,{x:p.x-n.x,z:p.z-n.z},speed);
+}
+const stream280=z=>Math.sin(z*.36)*2.15;
+function moveFoe280(j,n,index,dt){
+ const v=j.vale280;
+ if(!n.hp)return;
+ n.cool=Math.max(0,n.cool-dt);n.alert=Math.max(0,n.alert-dt);
+ const patrol=v.id===1,mage=n.kind==='mage',beast=n.kind==='wolf',siege=v.id===4;
+ if(mage&&v.phase<3)return;
+ let target=j;
+ if(patrol){
+  const visible=dist(j,n)<5.1&&Math.cos(n.angle-Math.atan2(j.x-n.x,j.z-n.z))>.62;
+  if(visible||dist(j,n)<1.7)v.alarm=Math.min(100,v.alarm+dt*83);
+  if(v.alarm>=100)n.alert=5;
+  if(!n.alert){
+   const a=v.time*.7+index*1.83;
+   if(index===0)n.angle=v.time*.7;
+   else{
+    const pos=[null,[-3,0],[4,-3],[-6,-9]][index];
+    goVale280(n,{x:pos[0]+Math.cos(a)*2.1,z:pos[1]+Math.sin(a)*1.8},dt*2);
+    n.angle=n.face;
+   }
+   return;
+  }
+ }else if(beast&&!n.alert&&dist(j,n)>4.4)return;
+ if(n.kind==='raider'&&dist(n,j)>2.8&&!n.alert){
+  target=siege?valePoint280(sites280[4][2]):v.carts.filter(c=>c.hp).sort((a,b)=>dist(a,n)-dist(b,n))[0];
+  if(!target)return;
+ }
+ const radius=mage?4.1:1.65;
+ if(n.wind>0){
+  n.wind=Math.max(0,n.wind-dt);
+  if(!n.wind){
+   if(dist(n,target)<radius+.32){
+    if(target===j){
+     if(!j.immune){
+      const damage=Math.max(5,(mage?20:beast?10:14)-Math.min(8,state.coat));
+      j.hp=Math.max(0,j.hp-damage);j.hit=.18;pop(j,'-'+damage);tone(66,.16,'triangle');
+     }
+    }else if(siege)v.gate=Math.max(0,v.gate-10);
+    else target.hp=Math.max(0,target.hp-12);
+   }
+   n.cool=.97;
+  }
+ }else if(dist(n,target)>radius-.32){
+  const speed=siege&&Math.abs(n.z-1)<1.2?.55:patrol?2.6:beast?3.6:2.15;
+  goVale280(n,target,dt*speed);n.angle=n.face;
+ }else if(!n.cool)n.wind=mage?.9:.62;
+}
+function tickVale280(s,j,dt){
+ const v=j.vale280;
+ if(v.failed||v.ready)return;
+ v.time+=dt;
+ for(const k of ['cool','swing','immune','evade','hit'])j[k]=Math.max(0,(j[k]||0)-dt);
+ const key=k=>Number(keys.has(k)),d=stick||direction(key('d')-key('a')+key('arrowright')-key('arrowleft'),key('s')-key('w')+key('arrowdown')-key('arrowup'));
+ const speed=v.id===3&&Math.abs(j.x-stream280(j.z))<1.12?2.65:5.3;
+ j.walk=false;
+ if(d){goal=null;valeStep280(j,d,speed*dt)}
+ else if(goal){
+  const t=goal.valeActor||goal;
+  if(t.hp===0||dist(j,t)<(goal.valeActor?1.42:.08))goal=null;
+  else goVale280(j,t,dt*speed);
+ }
+ if(v.id===0&&v.phase===4&&dist(j,v.nell)>1.05)goVale280(v.nell,j,dt*5);
+ if(v.id===2&&v.phase===1){
+  v.progress=Math.min(1,v.progress+dt/24);
+  v.carts.forEach((c,i)=>{
+   if(!c.hp)return;
+   c.z=8+i*1.6-19*v.progress;c.x=(i?.9:-.9)+2*Math.sin((c.z-8)*.27);
+  });
+  if(v.wave<3&&v.progress>=v.wave*.34)sendWave280(j);
+ }
+ if(v.id===4&&v.phase>0){
+  v.clock+=dt;
+  if(v.clock>12){
+   if(v.wave===3){v.phase=3;return endVale280(j,true)}
+   sendWave280(j);
+  }
+ }
+ for(let i=0;i<v.foes.length;i++)moveFoe280(j,v.foes[i],i,dt);
+ if(v.id===1&&v.alarm<100)v.alarm=Math.max(0,v.alarm-dt*9);
+ if(!j.hp||!v.gate||!v.carts.some(c=>c.hp))return endVale280(j,false);
+ if(keys.has(' ')&&!j.cool)strikeVale280(j);
+ focus.x=j.x;focus.z=j.z;updateCam();paintValeHUD280(j);
+ if(performance.now()-lastSave>2700)save();
+}
+function tapVale280(j,x,y,p){
+ if(!p||j.vale280.ready||j.vale280.failed)return;
+ const v=j.vale280,t=nextVale280(j);
+ const choices=[...(t?[t]:[]),...v.foes.filter(n=>n.hp)];
+ if(v.id===1&&!v.phase)choices.push(valePoint280(sites280[1][0]),valePoint280(sites280[1][1]));
+ if([3,4].includes(v.id)&&v.bits!==3)for(let i=0;i<2;i++)if(!(v.bits&1<<i))choices.push(valePoint280(sites280[v.id][i]));
+ const measure=n=>{const a=screenAt(n.x,.67,n.z);return Math.hypot(a[0]-x,a[1]-y)};
+ const near=choices.sort((a,b)=>measure(a)-measure(b))[0];
+ goal=near&&measure(near)<32?{valeActor:near}:{x:clamp(p.x,-13,13),z:clamp(p.z,-13,13)};
+}
+</script>
+<script>'use strict';
+function valeHUD280(j){
+ pins.innerHTML='';pinList=[];
+ const control=(act,iconKey,name,css)=>btn('vale:'+act,icon(iconKey)+'<span>'+name+'</span>','action '+css,name);
+ hud.innerHTML=btn('vale:pause',icon('map')+'<span><b></b><small></small></span>Ⅱ','valeGoal280 smallframe')+
+ '<div class="valeLife280">'+icon('heart')+'<b></b></div><div class="valeArrow280" aria-hidden="true">➤</div>'+
+ (j.vale280.ready||j.vale280.failed?btn('vale:pause',j.vale280.ready?'Claim victory':'Defeat · Return','cta primary valeReturn280'):
+ '<div class="stick" aria-label="Move"><div></div></div><div class="actions">'+control('roll','shield','Dodge','mini dodge')+control('hit','sword','Strike','valeHit280')+control('use','quest','Inspect','mini tonic')+'</div>');
+ paintValeHUD280(j);
+}
+function paintValeHUD280(j){
+ const v=j.vale280,host=hud.querySelector('.valeGoal280');
+ if(!host)return;
+ const put=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+ const t=nextVale280(j),hit=valeStrikeTarget280(j);
+ put(host.querySelector('b'),valeTask280(j));
+ put(hud.querySelector('.valeLife280 b'),String(Math.ceil(j.hp)));
+ const dest=t||v.foes.filter(n=>n.hp).sort((a,b)=>dist(j,a)-dist(j,b))[0];
+ const range=dest?dist(j,dest):0;
+ const near=t&&range<=2.45;
+ const arrow=hud.querySelector('.valeArrow280');
+ arrow.hidden=!dest||!!near||v.ready||v.failed;
+ if(!arrow.hidden){
+  const [x,y]=screenAt(dest.x,.2,dest.z),[cx,cy]=screenAt(j.x,.3,j.z),a=Math.atan2(y-cy,x-cx);
+  const r=Math.min(Math.hypot(x-cx,y-cy),innerWidth*.32,innerHeight*.22);
+  arrow.style.transform='translate('+Math.round(cx+Math.cos(a)*r)+'px,'+Math.round(cy+Math.sin(a)*r)+'px) rotate('+a+'rad)';
+ }
+ let text=v.id===1&&!v.phase?(v.alarm>=100?'Spotted · Escape pursuit':'Stay outside torchlight'):
+ v.id===2&&v.phase?'Carts '+v.carts.map(c=>Math.ceil(c.hp)+'/70').join(' · '):
+ v.id===4&&v.phase?'Gate '+v.gate+'% · '+Math.ceil(12-v.clock)+'s':valeStories280[v.id].title;
+ if(v.id===1&&!v.phase&&v.alarm>0)text=v.alarm>=100?'Alarm raised · Guards closing in':'Suspicion '+Math.ceil(v.alarm)+'%';
+ if(v.ready||v.failed)text='Return to Highkeep';
+ else if(near&&t.verb!=='Mend')text=t.name+' · '+t.verb;
+ else if(hit&&v.id!==2&&v.id!==4)text='In reach · Strike or dodge';
+ put(host.querySelector('small'),text);
+ const use=hud.querySelector('[data-do="vale:use"]');
+ if(!use)return;
+ const swing=hud.querySelector('[data-do="vale:hit"]'),roll=hud.querySelector('[data-do="vale:roll"]');
+ const verb=t?t.verb:'Inspect';
+ if(use.getAttribute('aria-label')!==verb){
+  use.setAttribute('aria-label',verb);put(use.querySelector('span'),verb);
+ }
+ use.hidden=!t;
+ use.disabled=!near||t.name==='Captain'&&j.cool>0||t.verb==='Mend'&&(j.cool>0||!v.carts.some(c=>c.hp>0&&c.hp<70&&dist(c,j)<2.45));
+ swing.disabled=!hit||j.cool>0;
+ roll.disabled=j.evade>0;
+ put(roll.querySelector('span'),j.evade?Math.ceil(j.evade)+'s':'Dodge');
+}
+function valeCamera280(j,a){
+ viewH=Math.max(14,11.8/a)/clamp(zoom,.75,1.45);viewW=viewH*a;
+ Object.assign(cam,{left:-viewW/2,right:viewW/2,top:viewH/2,bottom:-viewH/2});
+ cam.position.set(j.x,30,j.z+20);cam.lookAt(j.x,0,j.z);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+}
+function valeHouse280(p,x,z,color,isInn=false){
+ const w=isInn?3.9:2.6,h=isInn?2.35:1.7;
+ box3(p,0x705037,x,h*.5,z,w,h,2.3);
+ box3(p,0xffda9b,x,h*.54,z,w-.18,h*.8,2.34);
+ for(const d of [-1,1]){
+  box3(p,0x674129,x+d*w*.39,h*.5,z+1.2,.15,h,.13);
+  box3(p,0x684330,x+d*w*.27,h*.56,z+1.21,.53,.68,.08);
+  box3(p,0xffc451,x+d*w*.27,h*.56,z+1.26,.37,.51,.08);
+  box3(p,color,x,h+.53,z+d*.74,w+.54,.2,1.97).rotation.x=d*.61;
+  for(let k=0;k<5;k++)box3(p,0x653d2e,x-w*.5+k*w*.25,h+.36,z+d*.54,.084,.28,.17);
+ }
+ box3(p,0x482d29,x,.6,z+1.22,.72,1.2,.11);
+ box3(p,0x5b3733,x,h+1.09,z,w+.64,.21,.21);
+ box3(p,0x8b7869,x+w*.28,h+.94,z-.53,.41,1.48,.42);
+ if(isInn){
+  box3(p,0x9f3f31,x,h*.8,z+1.49,2.4,.13,.65).rotation.x=.32;
+  for(const d of [-1,1])post(p,0x623827,x+d,h*.36,z+1.75,.068,h*.75);
+ }
+}
+function valeWagon280(timber){
+ const g=new T.Group();
+ box3(g,0x613c24,0,.47,0,1.25,.21,1.94);
+ for(const d of [-1,1]){
+  box3(g,0xbd8242,d*.57,.72,0,.12,.4,1.9);
+  for(const e of [-1,1]){
+   post(g,0x43282b,d*.69,.34,e*.61,.37,.14).rotation.z=PI/2;
+   post(g,0xd39945,d*.78,.34,e*.61,.17,.06).rotation.z=PI/2;
+  }
+  if(timber)post(g,0xd59c60,d*.23,1,0,.22,2.18).rotation.x=PI/2;
+  else for(const e of [-1,1])blob(g,0xf6ce84,d*.25,.92,e*.36,.32,.43,.46);
+ }
+ return bake(g,false);
+}
+function valeLandscape280(j){
+ const v=j.vale280,id=v.id,snow=id===4,night=id===1,river=id===3;
+ const field=new T.Group(),palette=[0x85a855,0x395861,0xc19b55,0x71936c,0xc4dce5];
+ const path=night?0x85735a:snow?0xa2b7bf:0xd9b372;
+ box3(field,palette[id],0,-.22,0,90,.4,90);
+ for(let k=-18;k<=18;k++){
+  const bend=id===2?2*Math.sin((k-8)*.27):id===0?3*Math.sin(k*-.41):0;
+  if(river){
+   const x=stream280(k);
+   const water=box3(field,0x378794,x,.003,k,2.6,.013,1.48);
+   water.rotation.y=Math.atan(.78*Math.cos(k*.36));
+   for(let i=0;i<3;i++)box3(field,k<0?0x76be97:0x9bd7cb,x-1+rnd()*2,.023,k+rnd()*.7,.075,.016,.25);
+  }else{
+   const width=id===2?4.45:2.05;
+   post(field,path,bend,-.025,k,width*.68,.062).scale.z=1.54;
+   if(id===2)for(const d of [-1,1])box3(field,0xaa7941,bend+d*.91,.02,k,.083,.015,1.12).rotation.y=Math.atan(.54*Math.cos((k-8)*.27));
+  }
+ }
+ for(let k=0;k<480;k++){
+  const x=rnd()*36-18,z=rnd()*36-18;
+  if(Math.max(Math.abs(x),Math.abs(z))>13.8){
+   if(k%2)tree(field,x,z,.83+rnd()*.65,k%4===1);
+   else blob(field,night?0x434e57:snow?0xe3f4f6:0x6a7859,x,.12,z,1,1.3*rnd(),1);
+  }else if((!river||Math.abs(stream280(z)-x)>1.6)&&Math.abs(x)>2.3){
+   for(let b=0;b<3;b++)cone(field,snow?0xf5fbff:night?0x617976:k%8?0x607f40:0xf6cc58,x+.12*b,.08,z,.072,.14+rnd()*.17);
+  }
+ }
+ // Stagger hedges and roofs beside the walking lines, with shadow pools for the terrain.
+ for(let i=0;i<64;i++){
+  const x=(i%2?1:-1)*(4.8+rnd()*8),z=rnd()*26-13;
+  if(sites280[id].some(([a,b])=>Math.hypot(a-x,b-z)<3.1))continue;
+  const r=.55+rnd()*.76;
+  post(field,night?0x263d46:snow?0x99bacb:id===2?0x987639:0x547742,x,-.035,z,r*1.17,.081);
+  if(Math.abs(x)>8.5||i%4===0){
+   tree(field,x,z,r*.87,i%3===0);
+   if(snow)cone(field,0xeaf6ff,x,1.65*r,z,.42*r,.91*r);
+  }else{
+   blob(field,river?0x567b63:night?0x354555:snow?0xbad1e0:0x739338,x,.11,z,.58,.4,.59);
+   blob(field,snow?0xfafcff:night?0x45535a:0x8cab43,x+.42,.18,z+.2,.39,.4,.36);
+   if(!snow)for(let b=0;b<4;b++)blob(field,night?0xa391ee:b%2?0xffe696:0xe56e53,x+rnd()*.63,.47,z+rnd()*.32,.074);
+  }
+ }
+ for(let i=0;i<130;i++){
+  const z=rnd()*24-12,x=(rnd()-.5)*4.2+(id===2?2*Math.sin((z-8)*.27):id===0?3*Math.sin(z*-.41):0);
+  if(river&&Math.abs(x-stream280(z))<1.55)continue;
+  blob(field,snow?0xebe9e6:night?0x706654:i%2?0xc89f6a:0xb78d54,x,.021,z,.03+rnd()*.11,.026,.048+rnd()*.085);
+ }
+ const buildings=[];
+ const home=(x,z,c,inn=false)=>{
+  const h=new T.Group();valeHouse280(h,0,0,c,inn);const obj=bake(h,false);
+  obj.position.set(x,0,z);root3.add(obj);buildings.push(obj);
+ };
+ if(id===0){
+  home(-3,3.7,0xae4534,true);home(3,-12.3,0x426870);
+  for(let i=0;i<7;i++){const x=3+i*.62;post(field,0x4d4434,x,.035,2-i*.91,.16,.04).scale.z=.25}
+  for(const x of [-2.5,2.5]){
+   for(const k of [0,1,2])post(field,0x6b442a,x+k*(x>0?1:-1),.42,9,.082,.84);
+   for(const y of [.28,.62])box3(field,0xa6723c,x+Math.sign(x),y,9,2.17,.12,.1);
+   post(field,0xffca4a,x,.99,9,.16,.24);
+  }
+  box3(field,0xc5272e,7,.18,-4,1.12,.18,.6).rotation.y=.7;
+ }else if(night){
+  home(-7,-8.2,0x40455d,true);
+  for(const x of [-10,-3,3,10]){
+   post(field,0x827478,x,1,-10,.87,2);cone(field,0x49384b,x,2.61,-10,1.13,1.4);
+   box3(field,0xffa856,x,1.45,-9.13,.14,.49,.12);
+  }
+  box3(field,0xe5c192,-7,.5,-6,1.24,1,.84);
+  box3(field,0xfff3d0,-7,1.02,-6,.55,.05,.68);
+  box3(field,0x3c7b96,0,.003,12.8,34,.028,3.6);
+  for(let z=10;z<15;z+=.5)box3(field,0x955f35,0,.097,z,2,.13,.43);
+ }else if(river){
+  home(-1,-12.1,0x536544,true);
+  for(const [x,z] of sites280[3].slice(0,2)){
+   for(let k=0;k<7;k++)post(field,0x9fbd47,x+rnd()-.5,.23,z+rnd()-.5,.1,.52);
+   post(field,0x76388c,x,.51,z,.24,.6);post(field,0xc89be0,x,.89,z,.13,.24);
+  }
+ }else if(id===2){
+  for(const x of [-3,3]){post(field,0x664031,x,1.4,-11,.19,2.8);box3(field,0xa6412d,x+.48,2.55,-11,1,.64,.09)}
+ }else{
+  for(let x=-11;x<=11;x++)if(Math.abs(x)>1)box3(field,0x865c47,x,.82,6,.92,1.8,.68);
+  for(const x of [-2,2]){post(field,0x78858e,x,1.25,6,1,2.5);cone(field,0x456381,x,3,6,1.3,1.65)}
+ }
+ root3.add(bake(field,false));
+ const details=[];
+ const add=(obj,x,z)=>{root3.add(obj);obj.position.set(x,0,z);details.push(obj);return obj};
+ const marker=new T.Group();
+ post(marker,0xffd55e,0,.064,0,.78,.033);
+ post(marker,0x825735,0,.091,0,.66,.024);
+ for(let i=0;i<4;i++)box3(marker,0xffefaa,.47*Math.sin(i*PI/2),.12,.47*Math.cos(i*PI/2),.15,.05,.15);
+ const ring=add(bake(marker,false),0,0);
+ const child=id===0?add(pawn('man',0xd64138),3,-10):null;
+ if(id===0){
+  const keeper=add(pawn('man',0x558c6b),-4,5.7);keeper.scale.setScalar(1.24);
+ }
+ const flakes=[];
+ if(snow||river||night){
+  const g=new T.Group();
+  for(let i=0;i<90;i++)blob(g,snow?0xffffff:river?0xf4d37b:0xffab50,rnd()*22-11,rnd()*3,rnd()*27-13,.032);
+  const air=add(bake(g,false),0,0);flakes.push(air);
+ }
+ const carts=id===2?v.carts.map((c,i)=>add(valeWagon280(i),c.x,c.z)):null;
+ const walls=id===4?[-4,4].map(x=>{
+  const g=new T.Group();
+  for(let k=-2;k<=2;k++)box3(g,0x784225,k*.65,.57,0,.55,1.4,.24).rotation.x=.33;
+  box3(g,0xb07636,0,.83,.21,3.74,.24,.22);
+  return add(bake(g,false),x,1);
+ }):null;
+ const guardModels=new Map();
+ return t=>{
+  if(flakes.length)flakes[0].position.set(.57*Math.sin(t*.5),snow?1.5-(t*.64)%1.5:.19*Math.cos(t*1.6),.37*Math.sin(t));
+  for(const h of buildings)h.visible=!(Math.abs(j.x-h.position.x)<2.45&&j.z<h.position.z+.6&&j.z>h.position.z-3.5);
+  const next=nextVale280(j);
+  ring.visible=!!next;
+  if(next){ring.position.set(next.x,0,next.z);ring.scale.setScalar(1+Math.sin(t*4)*.09)}
+  if(child){child.scale.setScalar(.82);child.position.set(v.nell.x,v.phase===4?.06*Math.abs(Math.sin(t*10)):0,v.nell.z);child.rotation.y=v.nell.face||0}
+  if(walls)walls.forEach((w,i)=>w.visible=!!(v.bits&1<<i));
+  if(carts)carts.forEach((obj,i)=>{
+   const c=v.carts[i];obj.position.set(c.x,.04*Math.sin(t*8+i),c.z);obj.visible=c.hp>0;
+  });
+  for(const [n,model] of guardModels)if(!v.foes.includes(n))model.visible=false;
+  for(const n of v.foes){
+   let obj=guardModels.get(n);
+   if(!obj){
+    const g=new T.Group();
+    const body=pawn(n.kind==='wolf'?'wolf':n.kind==='captain'?'boss':'foe',n.kind==='mage'?0x962bb3:0xb73223);
+    body.scale.setScalar(n.kind==='captain'?1.62:1.27);g.add(body);
+    const bar=box3(g,0xee5146,0,1.95,0,1,.14,.14);
+    const pulse=post(g,0xc33329,0,.053,0,1.65,.019);
+    if(night)for(let k=1;k<=16;k++){
+     const side=k%2?1:-1,step=Math.ceil(k/2);
+     box3(body,0xf0ad46,side*.303*step/body.scale.x,.045,.496*step/body.scale.x,.12,.031,.12);
+    }
+    g.userData={body,bar,pulse};obj=add(g,n.x,n.z);guardModels.set(n,g);
+   }
+   obj.visible=n.hp>0;
+   if(!n.hp)continue;
+   const {body,bar,pulse}=obj.userData;
+   obj.position.set(n.x,0,n.z);body.rotation.y=n.angle;body.rotation.x=n.wind?-.26:0;
+   bar.scale.x=n.hp/n.max;bar.visible=n.kind!=='mage'||v.phase===3;
+   pulse.visible=n.wind>0;
+   if(pulse.visible){const f=n.kind==='mage'?4.1:1.65;pulse.scale.x=pulse.scale.z=f*(1-.42*n.wind)}
+  }
+ };
 }
 </script>
 <script>'use strict';
@@ -46252,6 +47264,7 @@ function screen(){
  const j=state.journey;
  if(!j&&townEditor){drawWorkshop();lead17();focusPlans240();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
+ if(j?.vale280)return valeHUD280(j);
  if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
  if(j){
@@ -46457,6 +47470,7 @@ function market(){
 }
 function status(){
  if(state.journey.road)return roadView();
+ if(state.journey.vale280)return valePause280();
  if(state.journey.wild)return wildMap();
  if(state.journey.rooms)return mapPanel();
  const j=state.journey;
@@ -46508,7 +47522,7 @@ function homecoming(fell=false){
  state.journey=null;const labor16=won?winJobs16(state):'';if(won)delete state.scars16;if(state.vault?.region)delete state.vault;
  const outcome10=recordTrip10(state,j,fell)+(typeof settleLamp11==='function'?settleLamp11(state,j,fell):'');
  goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();
- const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.cleared?'Sanctum cleared':'Home again';
+ const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.saga?.early280?'Mission complete':j.cleared?'Sanctum cleared':'Home again';
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
  const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
@@ -46587,6 +47601,7 @@ function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
 function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
+ if(op==='vale')return valeAction280(a);
  if(!j&&op==='legend219')return legendAction219(arg);
  if(!j&&op==='baker229'&&modal.hidden&&!townEditor&&s.town[i]?.t==='farm')return inspect(i);
  if(!j&&op==='work229')return workAction229(arg);
@@ -46767,7 +47782,7 @@ function action(a){
    save();screen();trainingPanel();fanfare();return;
   case 'trials':return trialsPanel();
   case 'trial':
-   if(trialStart(s,i))startRoad();
+   if(trialStart(s,i,true))startRoad();
    return;
   case 'door':return roomDoor(arg);
   case 'seek':closePanel();return approach(threat(j));
@@ -46785,6 +47800,7 @@ function action(a){
   case 'solve':{
    const n=j.nodes.find(n=>n.t==='shrine');
    if(!harvest(s,n))return toast('The stones are silent. Try a different order.');
+   if(j.rule280&&!j.medal){closePanel();save();fieldHUD();fanfare();return toast(starHint280(j).text)}
    fanfare();save();fieldHUD();return panel('The bell awakens','brassKey','<p>The bronze sings again. A hidden chamber opens under the stones.</p>'+prices({...cost(5,6,1,4),steel:j.steelEarned})+cta('leave','Return home')+cta('close','Keep exploring',''));
   }
   default:return;
@@ -46930,7 +47946,7 @@ function stalePress10(b,e){
 let pinch=0,stickId,dragged=false,attackId=null,consumedStrike=false;
 function direction(x,z){
  const l=Math.hypot(x,z);if(!l)return null;
- if(state.journey?.rooms||state.journey?.wild)return {x:x/l,z:z/l};
+ if(state.journey?.vale280||state.journey?.rooms||state.journey?.wild)return {x:x/l,z:z/l};
  return {x:(x*.953+z*.301)/l,z:(z*.953-x*.301)/l};
 }
 function steering(e){
@@ -47061,6 +48077,7 @@ canvas.onpointerup=e=>{
  if(!pointers.delete(e.pointerId)||dragged||!modal.hidden||state.journey?.road||Math.hypot(start.ox-e.clientX,start.oz-e.clientY)>6)return;
  const x=e.clientX,y=e.clientY,p=ground(x,y),j=state.journey;
  if(frontActive16())return targetFront16(p);
+ if(j?.vale280&&j===start.j&&stickId==null)return tapVale280(j,x,y,p);
  if(start.j){
   if(j!==start.j||start.room!==j.room||stickId!=null||attackId!=null)return;
   if(start.mark){
@@ -47107,6 +48124,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 function tick(dt){
  const j=state.journey;
+ if(j?.vale280)return tickVale280(state,j,dt);
  if(typeof duelPaused10==='function'&&duelPaused10(j))return;
  j.walk=false;
  const k=key=>keys.has(key)?1:0;
@@ -47152,6 +48170,7 @@ function frame(t){
   sample1810(t,area,!!(j&&autoGather));
  }
  if(!frontActive16())pollJobs16();
+ if(state.journey?.rule280&&tickTrial280(state)){save();screen()}
  if(state.journey?.step270&&typeof tickSteps270==='function'&&tickSteps270(state,state.journey)){save();screen()}
  if(!modal.hidden&&typeof framePlaces219==='function'&&framePlaces219(dt,t*.001))return;
  if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
@@ -47169,6 +48188,7 @@ function frame(t){
   tick(dt);
   if(crossingFrame42(t))return;
   if(endingScene)return;
+  if(typeof tickAllies280==='function'&&state.journey&&modal.hidden)tickAllies280(state,state.journey,dt);
   if(state.journey){soundtrack.follow(state.journey,t);soundtrack.foley(state.journey,t)}
  }
  animateWorld(t*.001);

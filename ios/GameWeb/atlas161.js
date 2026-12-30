@@ -16,8 +16,8 @@ function mapGuides161(s){
  return {tracked:guides41(s),available,accepted:acceptedGuides161(s),reward:rewardRoute161(s)};
 }
 function targetName161(g){
- if(g.key==='pale')return 'Side quests › Pale King';
- if(g.key==='moon')return 'Side quests › Ninth stone';
+ if(g.key==='pale')return 'Tales › Pale King';
+ if(g.key==='moon')return 'Tales › Ninth stone';
  if(g.price)return 'Journal › '+g.where;
  return g.where.replace(/^World › /,'');
 }
@@ -34,7 +34,8 @@ function stampQuestMap161(s,places,data){
  const badge=(el,g)=>mapBadge161(el,g===tracked[0]?'primary':'secondary',(g===tracked[0]?'Primary':'Secondary')+' quest, '+g.title);
  for(const g of tracked){
   if(g.done||g.lock||g.ready)continue;
-  if(g.tool)badge(select(['tales','sagas'].includes(g.tool)?'quests175':g.tool),g);
+  if(g.tool)badge(select(g.tool),g);
+  if(g.tool==='tales'||g.tool==='sagas')badge(select('quests175'),g);
   for(const area of g.areas||[]){
    const section=atlasMode(area);
    if(section!==mode)badge(select(({royal:'travel',lands:'expeditions',wild:'outdoors'})[section]),g);
@@ -80,7 +81,7 @@ function tripQuests161(s,key,j,data,alongside=false){
   const prefix=world?(alternative?'Primary elsewhere':'Different trip'):'Town goal';
   const place=world?targetName161(main):main.where;
   if(main.key==='pale'&&key==='zone:0'&&s.chapter>=2){
-   lines.push('<div class="regular17"><strong>Pack Leader</strong><small>Different trip from Side quests › Pale King</small></div>');
+   lines.push('<div class="regular17"><strong>Pack Leader</strong><small>Different trip from Tales › Pale King</small></div>');
   }else lines.push('<div class="else161">'+prefix+' · '+escapeVale(place)+'<small>'+(world?'No primary quest credit':escapeVale(main.title)+' · Travel optional')+'</small></div>');
  }
  for(const g of [...active,...background]){

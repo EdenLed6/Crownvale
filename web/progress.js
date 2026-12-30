@@ -23,18 +23,79 @@ function trainingPanel(){
  }).join('')+'</div>');
 }
 const medals=s=>s.medals||[0,0,0,0];
+// Existing seven-room attempts keep their original contract. New stars use the same medal ledger.
+const starRoutes280=[
+ [['Warn the hunters','paw','camp'],['Recover the stolen stores','vault','chest','exit'],['Hunt the pack leader','paw','key','lord']],
+ [['Recover the abbey charter','key','chest'],['Relight the abbey','hearth','key','seals'],['Reunite the archives','chest','vault','key','seals']],
+ [['Stock the refuge','food','camp'],['Raise the beacon','fuel','key','fire'],['Bring the flame home','vaultGuard','key','fire','exit']],
+ [['Turn back the vanguard','guard','exit'],['Strip the armouries','vaultGuard','vault','chest','camp'],['Break the siege','guard','vaultGuard','key','king']]
+];
+const starTargets280={
+ paw:['entry','track','Read the tracks'],camp:['camp','','Reach camp'],exit:['entry','return','Return to the entrance'],
+ chest:['cache','chest','Open the store chest'],vault:['vault','chest','Open the vault coffer'],
+ key:['trial','rune','Take the brass key'],guard:['hunt','enemy','Defeat the sentry'],vaultGuard:['vault','enemy','Defeat the vault guard'],
+ fuel:['camp','wood','Take firewood from camp'],food:['entry','food','Gather provisions'],hearth:['camp','camp','Choose a blessing'],
+ lord:['lair','enemy','Defeat the pack leader'],king:['lair','enemy','Defeat Orrek'],
+ seals:['lair','shrine','Break the four seals'],fire:['lair','shrine','Light all braziers']
+};
+function starRoute280(j){return starRoutes280[j.id][j.trial-1]}
+function starGoal280(j){
+ if(j.medal)return null;
+ const route=starRoute280(j);
+ for(let i=1;i<route.length;i++){
+  const [room,type,text]=starTargets280[route[i]],r=j.rooms[room];
+  if(!type){if(!r.seen)return {room,text};continue}
+  if(type==='return'){if(j.room!==room)return {room,text};continue}
+  const nodes=j.room===room?j.nodes:r.nodes;
+  const index=nodes.findIndex(n=>type==='enemy'?enemy(n):n.t===type);
+  if(index<0||!nodes[index].done)return {room,index,text};
+ }
+ return null;
+}
+function starHint280(j){
+ const target=starGoal280(j);
+ if(!target)return {text:'Star earned · Return home',op:'leave',label:'Return home'};
+ const d=pathTo(j,target.room);
+ if(d)return {text:compass[d]+' · '+target.text,op:'door:'+d,label:'Go '+compass[d].toLowerCase(),d};
+ return {text:target.text,op:'target:'+target.index,label:target.text};
+}
+function validTrial280(s,j){
+ if(j?.rule280===undefined)return true;
+ return j.rule280===1&&Number.isInteger(j.id)&&!!starRoutes280[j.id]&&Number.isInteger(j.trial)&&j.trial>0&&j.trial<=3&&
+  Array.isArray(s.medals||[])&&(s.medals?.[j.id]||0)===j.trial-(j.medal?0:1)&&s.chapter===story.length&&
+  !!j.rooms&&!j.step270&&!j.legend&&!j.saga&&!j.oath&&!j.wild&&j.expanse==null&&
+  (j.medal===undefined||typeof j.medal==='boolean')&&!!j.cleared===!!j.medal&&!(j.medal&&j.road);
+}
+function tickTrial280(s){
+ const j=s.journey;
+ if(!j?.rule280||j.medal||j.road||j.hp<=0||!validTrial280(s,j)||starGoal280(j))return false;
+ j.cleared=true;
+ if(!awardTrial(s)){j.cleared=false;return false}
+ awardSteel(s,j);s.victories=(s.victories||0)+1;
+ if(!j.id&&j.rooms.lair.nodes.some(n=>enemy(n)&&n.done))s.alpha=true;
+ convoy(s);
+ if(typeof state!=='undefined'&&s===state&&typeof stopGather==='function')stopGather('');
+ return true;
+}
 function trialsPanel(){
- showLevels270(Math.max(0,medals(state).findIndex(n=>n<3)));
+ const s=state;
+ panel('Bell trials','crown','<div class="trialRun15">'+icon('crown')+' Earn one star per objective</div>'+
+ zones.map(([name],id)=>{
+  const n=medals(s)[id];
+  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':s.chapter<10?'Finish chapter 10':starRoutes280[id][n][0],n>=3||s.chapter<10);
+ }).join(''));
 }
 function trialPreview15(id){
  const n=medals(state)[id]+1;
  if(state.chapter<10||state.journey||!zones[id]||n>3)return;
- panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><div class="rooms15">'+Array.from({length:7},(_,i)=>'<b>'+(i+1)+'</b>').join('')+'</div><p>Visit every room and clear the sanctum in one trip.</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
+ const route=starRoutes280[id][n-1],steps=route.slice(1).map(k=>starTargets280[k][2]).join(' · ');
+ panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><h3>'+route[0]+'</h3><p>'+steps+'</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
 }
-function trialStart(s,id){
+function trialStart(s,id,local=false){
  if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
  const j=s.journey,rank=medals(s)[id]+1;
  j.trial=rank;
+ if(local)j.rule280=1;
  for(const r of Object.values(j.rooms))for(const n of r.nodes)if(enemy(n)){
   n.hp=n.max=Math.ceil(n.max*(1+.35*rank));n.damage+=rank*4;
  }
@@ -42,11 +103,12 @@ function trialStart(s,id){
 }
 function awardTrial(s){
  const j=s.journey;
- if(!j?.trial||j.medal||!j.cleared||visited(j)!==7)return false;
+ if(!j?.trial||j.medal||!j.cleared||(j.rule280?j.road||j.hp<=0||medals(s)[j.id]!==j.trial-1||starGoal280(j):visited(j)!==7))return false;
  s.medals??=[0,0,0,0];s.medals[j.id]=j.trial;j.medal=true;
  loot(s,cost(20,20,10,25),80);return true;
 }
 function trialHint(j){
+ if(j.rule280)return threat(j)&&!j.medal?null:starHint280(j);
  // A revealed frontier keeps the player from needing to memorize the whole map.
  if(!j.trial||j.medal||!j.cleared||visited(j)===7)return null;
  const next=Object.keys(j.rooms).find(k=>!j.rooms[k].seen);
@@ -84,7 +146,8 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- showLevels270(Math.max(0,oaths.findIndex((q,i)=>!state.writs?.[i]&&state.chapter>=q[4])));
+ panel('Royal oaths','shield','<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
+ oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:zones[id][0]+' · '+prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
 }
 function oathBrief(id){
  const [name,info,prompt,pic]=oaths[id];

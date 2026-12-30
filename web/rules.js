@@ -227,6 +227,8 @@ function validPacks(packs){
   Object.keys(bag).length===goods.length&&goods.every(k=>Number.isSafeInteger(bag[k])&&bag[k]>=0)&&goods.some(k=>bag[k]>0));
 }
 function checkSave(s){
+ if(s&&typeof validAllies280==='function'&&!validAllies280(s))return false;
+ if(s&&typeof validValeQuest280==='function'&&!validValeQuest280(s))return false;
  if(s&&typeof validRegional270==='function'&&!validRegional270(s))return false;
  if(s&&typeof validSteps270==='function'&&!validSteps270(s))return false;
  if(s&&typeof validSkills250==='function'&&!validSkills250(s))return false;

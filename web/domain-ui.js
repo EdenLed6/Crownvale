@@ -270,7 +270,7 @@ function domainAction(a){
 
 const paneHistory=[];
 const canNavigate=a=>isPage(a)&&!(modal.querySelector('.cvChart')&&/^(brief|wildBrief):/.test(a))&&(!modal.querySelector('.sitePanel')||a.startsWith('inspect:'));
-const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
+const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
 function openPane(a,back=false){
  if(a?.startsWith('hr:call:'))return modal.querySelector('.calling5[open]')?.pickCalling(a.slice(8));
  if(a==='goBack'){

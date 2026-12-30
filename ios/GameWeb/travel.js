@@ -105,7 +105,7 @@ function tickRoad(dt){
   soundCue('gear');
   if(j.saga?.encounter)toast(sagaEvents[j.saga.encounter.id][0]);
   else if(j.oath)toast(oaths[j.id][2]);
-  else if(j.trial)toast('Trial · All rooms + sanctum');
+  else if(j.trial)toast(j.rule280?'Trial · '+starRoute280(j)[0]:'Trial · All rooms + sanctum');
   else if(j.legend)toast('Find the pale king’s tracks');
   return;
  }

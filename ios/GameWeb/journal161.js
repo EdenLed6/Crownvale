@@ -57,7 +57,7 @@ function history161(s){
  const group=(title,items,open)=>items.length?'<details class="ledger161" '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+items.join('')+'</details>':'';
  const legacies=typeof houses174==='undefined'?[]:houses174.flatMap((h,i)=>s.houses174?.[i]>=3?[mark(chains174[i].pic,h[0],h[s.houses174[i]+2].join(' · '))]:[]);
  const witnesses=(s.cases189?.files||[]).filter(f=>f.verdict).map(f=>mark('quest',cases189[f.id][0],cases189[f.id][4+f.verdict]));
- const html=(typeof museum190==='function'?museum190(s):'')+group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
+ const html=(typeof valeImpact280==='function'?valeImpact280(s):'')+(typeof museum190==='function'?museum190(s):'')+group('Witnesses',witnesses,true)+group('Workshop stories',legacies,true)+group('Campaign',chapters,true)+group('Sagas',sagas)+group('Side quests',side,true)+group('Defense',forts,true)+group('Field orders',orders);
  return html||s.log11?.length?html:'<p class="empty161">Finish a quest to earn your first seal.</p>';
 }
 function selectTab161(tab){
@@ -99,7 +99,7 @@ function selectTab161(tab){
  if(typeof skillJournal250==='function')skillJournal250(root,tab);
  root.querySelector('.doors270')?.remove();
  if(!done&&typeof resume270==='function'){
-  const doors=available?btn('tales',icon('quest')+'Side quests')+btn('sagas',icon('map')+'Regional quests'):resume270(state);
+  const doors=available?btn('tales',icon('quest')+'Tales')+btn('sagas',icon('map')+'Sagas'):resume270(state);
   if(doors)root.querySelector('.tabs161').insertAdjacentHTML('afterend','<div class="doors270">'+doors+'</div>');
  }
  root.dataset.view161=tab;
@@ -132,12 +132,12 @@ function objective260(s,g=activeQuest(s)){
   }
  }else if(/^case[0-2]$/.test(key)){
   const i=Number(key.slice(4));
-  where='Side quests › '+casePlaces[i];
+  where='Tales › '+casePlaces[i];
   action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
   const c=caseRecord(s,i);
   if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c);progress=trailCount270(c)}
  }else if(key==='pale'){
-  where='Briarwood · Side quests › Pale King';
+  where='Briarwood · Tales › Pale King';
   if(reward)reward='65 XP · Pale Fang · +4 attack';
  }else if(key==='moon'){
   action='Solve the ninth stone';
@@ -169,7 +169,7 @@ function focusObjective260(root,g){
   note.querySelector('b').textContent=obj.action;
   const route=note.querySelector(':scope > span');
   if(route)route.textContent=obj.where;
-  const hint={moon:'Each line totals 15',bells:'Win and visit all seven rooms'}[g.key];
+  const hint={moon:'Each line totals 15',bells:'Complete the local star objective'}[g.key];
   if(hint)note.querySelector('b').insertAdjacentText('afterend',hint);
   const gift=note.querySelector('small')||document.createElement('small');
   gift.textContent=obj.reward;

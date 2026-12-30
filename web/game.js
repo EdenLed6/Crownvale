@@ -97,6 +97,7 @@ function screen(){
  const j=state.journey;
  if(!j&&townEditor){drawWorkshop();lead17();focusPlans240();makePins();if(placement)ghost();return}
  if(j?.road)return roadView();
+ if(j?.vale280)return valeHUD280(j);
  if(j){departure10(state,j);startTrail161(state,j)}
  const controls=btn('settings',gear,'round settings','Settings');
  if(j){
@@ -302,6 +303,7 @@ function market(){
 }
 function status(){
  if(state.journey.road)return roadView();
+ if(state.journey.vale280)return valePause280();
  if(state.journey.wild)return wildMap();
  if(state.journey.rooms)return mapPanel();
  const j=state.journey;
@@ -353,7 +355,7 @@ function homecoming(fell=false){
  state.journey=null;const labor16=won?winJobs16(state):'';if(won)delete state.scars16;if(state.vault?.region)delete state.vault;
  const outcome10=recordTrip10(state,j,fell)+(typeof settleLamp11==='function'?settleLamp11(state,j,fell):'');
  goal=null;stick=null;buttonHeld=false;recenter();refresh();redrawScene();
- const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.cleared?'Sanctum cleared':'Home again';
+ const title=fell?'Defeat':j.medal?'Trial star earned':j.trial?'Trial unfinished':j.trophy?'Pale king slain':j.wild&&j.cleared?'Journey complete':j.saga?.early280?'Mission complete':j.cleared?'Sanctum cleared':'Home again';
  const place=routeInfo(trailKey(j)).name;
  const surveyed=j.wild?exploration(j)+'% mapped':j.rooms?visited(j)+' of '+Object.keys(j.rooms).length+' rooms explored':'';
  const loss=fell?fallSummary(j,lost)+(typeof battleLoss10==='function'?battleLoss10(j):''):'';
@@ -432,6 +434,7 @@ function puzzle(j,hint=false){return puzzleUI.shrine(j,hint)}
 function action(a){
  const [op,arg]=a.split(':'),i=Number(arg),s=state,j=s.journey;
 
+ if(op==='vale')return valeAction280(a);
  if(!j&&op==='legend219')return legendAction219(arg);
  if(!j&&op==='baker229'&&modal.hidden&&!townEditor&&s.town[i]?.t==='farm')return inspect(i);
  if(!j&&op==='work229')return workAction229(arg);
@@ -612,7 +615,7 @@ function action(a){
    save();screen();trainingPanel();fanfare();return;
   case 'trials':return trialsPanel();
   case 'trial':
-   if(trialStart(s,i))startRoad();
+   if(trialStart(s,i,true))startRoad();
    return;
   case 'door':return roomDoor(arg);
   case 'seek':closePanel();return approach(threat(j));
@@ -630,6 +633,7 @@ function action(a){
   case 'solve':{
    const n=j.nodes.find(n=>n.t==='shrine');
    if(!harvest(s,n))return toast('The stones are silent. Try a different order.');
+   if(j.rule280&&!j.medal){closePanel();save();fieldHUD();fanfare();return toast(starHint280(j).text)}
    fanfare();save();fieldHUD();return panel('The bell awakens','brassKey','<p>The bronze sings again. A hidden chamber opens under the stones.</p>'+prices({...cost(5,6,1,4),steel:j.steelEarned})+cta('leave','Return home')+cta('close','Keep exploring',''));
   }
   default:return;
@@ -775,7 +779,7 @@ function stalePress10(b,e){
 let pinch=0,stickId,dragged=false,attackId=null,consumedStrike=false;
 function direction(x,z){
  const l=Math.hypot(x,z);if(!l)return null;
- if(state.journey?.rooms||state.journey?.wild)return {x:x/l,z:z/l};
+ if(state.journey?.vale280||state.journey?.rooms||state.journey?.wild)return {x:x/l,z:z/l};
  return {x:(x*.953+z*.301)/l,z:(z*.953-x*.301)/l};
 }
 function steering(e){
@@ -906,6 +910,7 @@ canvas.onpointerup=e=>{
  if(!pointers.delete(e.pointerId)||dragged||!modal.hidden||state.journey?.road||Math.hypot(start.ox-e.clientX,start.oz-e.clientY)>6)return;
  const x=e.clientX,y=e.clientY,p=ground(x,y),j=state.journey;
  if(frontActive16())return targetFront16(p);
+ if(j?.vale280&&j===start.j&&stickId==null)return tapVale280(j,x,y,p);
  if(start.j){
   if(j!==start.j||start.room!==j.room||stickId!=null||attackId!=null)return;
   if(start.mark){
@@ -952,6 +957,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 function tick(dt){
  const j=state.journey;
+ if(j?.vale280)return tickVale280(state,j,dt);
  if(typeof duelPaused10==='function'&&duelPaused10(j))return;
  j.walk=false;
  const k=key=>keys.has(key)?1:0;
@@ -997,6 +1003,7 @@ function frame(t){
   sample1810(t,area,!!(j&&autoGather));
  }
  if(!frontActive16())pollJobs16();
+ if(state.journey?.rule280&&tickTrial280(state)){save();screen()}
  if(state.journey?.step270&&typeof tickSteps270==='function'&&tickSteps270(state,state.journey)){save();screen()}
  if(!modal.hidden&&typeof framePlaces219==='function'&&framePlaces219(dt,t*.001))return;
  if(frontActive16()){if(modal.hidden){runFront16(dt);if(frontActive16())animateWorld(t*.001)}return}
@@ -1014,6 +1021,7 @@ function frame(t){
   tick(dt);
   if(crossingFrame42(t))return;
   if(endingScene)return;
+  if(typeof tickAllies280==='function'&&state.journey&&modal.hidden)tickAllies280(state,state.journey,dt);
   if(state.journey){soundtrack.follow(state.journey,t);soundtrack.foley(state.journey,t)}
  }
  animateWorld(t*.001);

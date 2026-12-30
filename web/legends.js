@@ -15,7 +15,7 @@ function winNine(s){
 }
 function sidePanel(){
  const s=state;
- panel('Side quests','quest',
+ panel('Tales of the Vale','quest',(typeof valleyOffer280==='function'?valleyOffer280(s):'')+
  row('nine','heart','The ninth stone',s.moon?'Solved · Moonstone equipped':'Solve the mason’s square for a permanent +15 health.')+
  row('legend','wolf','Hunt the pale king',s.chapter<2?'Complete chapter 2 to unlock.':s.hunts?'Wins · '+s.hunts+' · Pale Fang +4 damage':'65 XP · +4 attack on first victory',s.chapter<2)+caseList(s),false);
  guideTales();
@@ -121,12 +121,13 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
   if(!n||n.t!=='chest'||!j.nodes.includes(n)||n.done||dist(n,j)>2.15)return;
   const site=chestSite(j),tier=lockGrade(j),gold=7+tier*2;
   const reserve=goods.includes(n.reserve)?'<div class="kit">'+icon(n.reserve)+'+'+(2+j.id)+' secured</div>':'';
+  const expert=typeof allyLock280==='function'?allyLock280(state):null;
   const title=site==='archive'?'Archivist’s chest':site==='armory'?'Weapon locker':'Supply chest';
   panel(title,'chest','<section class="lockOffer"><div class="lockGrade">'+icon('brassKey')+name[tier]+' <b>'+('◆'.repeat(tier+1))+'</b></div>'+
-   (j.fieldFind?'':findBadge(site))+reserve+
+   (j.fieldFind?'':findBadge(site))+reserve+(expert?'<div class="kit">'+expert.name+' · +'+expert.margin+'° tolerance</div>':'')+
    cta('pickLock',(n.pins?'Resume':'Pick lock')+' · +'+icon('gold')+gold)+
    lockReward229(n)+cta('safeGold','Skip lock · +3 gold','')+'</section>',false);
-  active={view:modal.querySelector('.lockOffer'),j,n,tier,gold};
+  active={view:modal.querySelector('.lockOffer'),j,n,tier,gold,margin:expert?.margin||0};
  }
  function releaseLock(dismiss=false){if(active?.release)active.release();if(dismiss||active&&!active.view.isConnected)active=null}
  function startLock(){
@@ -225,7 +226,7 @@ const {lockPanel,startLock,resolveChest,claimTumbler,releaseLock}=(()=>{
    if(held==='demo'){release();return}
    if(!live(a)||held!=null||aim!=null)return;
    held=id;last=performance.now();rail.disabled=true;
-   const gap=Math.abs(p.angle-p.target),margin=[20,15,11,7,4][a.tier]+skill*2+(p.reinforced?3:0);
+   const gap=Math.abs(p.angle-p.target),margin=[20,15,11,7,4][a.tier]+skill*2+a.margin+(p.reinforced?3:0);
    const aligned=gap<=margin,limit=aligned?1:Math.max(.08,.91-(gap-margin)/84);
    bench.classList.add('turning');
    let bound=false;

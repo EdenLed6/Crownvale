@@ -1,0 +1,39 @@
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+Status: ok
+LaunchState: COLD
+Activity: games.crownvale.realm/.RealmActivity
+TotalTime: 930
+WaitTime: 938
+Complete
+Activity PID 6556
+Loading fl=NOT_TOUCHABLE LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+Tap 0 at 4 ms, ADB round trip 94 ms
+Tap 1 at 100 ms, ADB round trip 80 ms
+Tap 2 at 180 ms, ADB round trip 70 ms
+Tap 3 at 250 ms, ADB round trip 83 ms
+Tap 4 at 333 ms, ADB round trip 71 ms
+Tap 5 at 404 ms, ADB round trip 58 ms
+Tap 6 at 462 ms, ADB round trip 68 ms
+Tap 7 at 530 ms, ADB round trip 66 ms
+Tap 8 at 596 ms, ADB round trip 65 ms
+Tap 9 at 661 ms, ADB round trip 77 ms
+Tap 10 at 738 ms, ADB round trip 72 ms
+Tap 11 at 810 ms, ADB round trip 65 ms
+Tap 12 at 875 ms, ADB round trip 60 ms
+Tap 13 at 935 ms, ADB round trip 49 ms
+Tap 14 at 984 ms, ADB round trip 52 ms
+Tap 15 at 1037 ms, ADB round trip 59 ms
+Tap 16 at 1096 ms, ADB round trip 77 ms
+Tap 17 at 1173 ms, ADB round trip 79 ms
+Tap 18 at 1252 ms, ADB round trip 60 ms
+Tap 19 at 1312 ms, ADB round trip 60 ms
+Tap 20 at 1372 ms, ADB round trip 82 ms
+Tap 21 at 1454 ms, ADB round trip 82 ms
+Tap 22 at 1536 ms, ADB round trip 77 ms
+Tap 23 at 1614 ms, ADB round trip 76 ms
+--------- beginning of main
+12-30 03:57:53.832  6556  6556 I Crownvale: Startup GPU work complete
+12-30 03:57:54.166  6556  6556 I Crownvale: Startup frame ready
+Ready fl=LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+New ANRs 0
+Work visible True. New ANRs including post-ready tap 0

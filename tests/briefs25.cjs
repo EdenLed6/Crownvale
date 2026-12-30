@@ -19,7 +19,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
      const card=modal.firstElementChild;
      if(!card||card.scrollWidth>card.clientWidth+1)issues.push([page,'width']);
      const sheet=card.querySelector('.worldSheet.isLevels270');
-     if(['oaths','trials','steel'].includes(page)&&!sheet?.querySelector('[data-do^="step270:"]'))issues.push([page,'local goals missing']);
+     if(page.startsWith('levels:')&&!sheet?.querySelector('[data-do^="step270:"]'))issues.push([page,'local goals missing']);
      // The map sits behind a destination sheet. Hit-test that sheet and its actions, then return to the map.
      for(const b of (sheet||card).querySelectorAll('button[data-do]:enabled')){
       if(sheet){
@@ -36,7 +36,12 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
     }
     for(const page of ['settings','help','records','privacy','bag','quest','realm','sagas','sagaAtlas','sagaCrew','tales','legend','nine','oaths','trials','steel']){
      closePanel();openPane(page);checkPage(page);
+     if(page==='trials'&&modal.querySelectorAll('[data-do^="previewTrial15:"]').length!==4)issues.push([page,'missing routes']);
+     if(page==='oaths'&&modal.querySelectorAll('[data-do^="oathBrief:"]').length!==4)issues.push([page,'missing oaths']);
+     if(page==='steel'&&!modal.textContent.includes('Iron ore'))issues.push([page,'missing ore']);
      if(['oaths','trials','steel'].includes(page)){
+      showLevels270(['oaths','trials','steel'].indexOf(page));
+      checkPage('levels:'+page);
       const sheet=modal.querySelector('.worldSheet');
       if(!sheet.querySelector('[data-do="levels270"]')||!sheet.querySelector('[data-do^="previewTrial15"]')||!sheet.querySelector('[data-do^="oathBrief"]'))issues.push([page,'missing choices']);
       sheet.querySelector('[data-do="dismissWorld"]')?.click();

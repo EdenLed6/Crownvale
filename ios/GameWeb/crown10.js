@@ -36,7 +36,7 @@ function recordTrip10(s,j,fell){
  if(typeof endItinerary11==='function')endItinerary11(s,j,fell);
  const was=j.intent10,g=was?questGuide(s,was.key):activeQuest(s);
  const actual=!!victoryKind(j),delta=was&&was.key===g.key&&g.progress!==was.progress;
- const objective=j.trial&&!j.medal?'Trial · Clear and explore all rooms':missionTitle41(j);
+ const objective=j.trial&&!j.rule280&&!j.medal?'Trial · Clear and explore all rooms':missionTitle41(j);
  const rows=[];
  if(typeof caseReceipt11==='function'){
   const receipt=caseReceipt11(s,j);
