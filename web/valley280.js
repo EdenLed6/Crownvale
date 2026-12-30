@@ -59,13 +59,31 @@ function createVale280(s,id){
 }
 function valleyOffer280(s){
  const n=s.vale280?.ends?.filter(e=>e>=0).length||0;
- return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Adventures on foot</small></span>›','valeDoor280');
+ return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Explore the valley</small></span>›','valeDoor280');
 }
 function valeList280(){
- panel('Briarwood','quest',valeStories280.map((a,i)=>{
+ const sites=[
+  ['Rescue Nell',22,48,'<path fill="#f9da92" d="M-19-7h38v24h-38z"/><path fill="#ae472a" d="M-24-6l9-16h24L23-6z"/><path fill="#60332b" d="M-4 17V6q5-7 10 0v11M-14 1h4v7h-4m22-7h4v7h-4"/><path fill="#ffe18e" d="M8-5v-17l7-7 7 7v17z"/><path d="M13-13v-5h4v5z"/>'],
+  ['Stop the captain',26,17,'<path fill="#af3f2f" d="M-24 14L-6-12 4 14zm18-26l16-3L24 8 4 14z"/><path fill="#331e2a" d="M-12 14l5-15 4 15z"/><path d="M-6-12v-17m0 2 16 3-16 7" fill="#be3726"/>'],
+  ['Guard carts',30,81,'<path fill="#c58444" d="M-19-5h37v15h-37z"/><path fill="#ffe8b8" d="M-22-4q0-16 9-16h22q10 0 10 16zm14-16q8 2 7 16"/><circle r="6" cx="-12" cy="10"/><circle r="6" cx="12" cy="10"/><path d="M-14 10h4m20 0h4" stroke="#f5d58c"/>'],
+  ['Trace poison',76,66,'<path d="M-5-19v13L-17 9q-3 8 5 8h24q8 0 5-8L5-6v-13zm-3 0h16" fill="#e5ecce"/><path d="M-9 3h18l6 9q1 3-4 3h-22q-4 0-4-3z" fill="#a04891"/><circle r="3" cy="-26" cx="5" fill="#874487"/>'],
+  ['Hold the gate',75,23,'<path fill="#9c9780" d="M-22-16h11v13h22v-13h11v32H-22z"/><path fill="#a84a34" d="M-26-15l9-14 10 14zm33 0 10-14 10 14z"/><path fill="#4e332e" d="M-6 16V6q6-9 12 0v10zm-12-25h3v6h-3zm33 0h3v6h-3z"/>']
+ ];
+ const trees=Array.from({length:80},(_,i)=>{
+  const x=5+(i*73)%290,y=9+(i*i*13+i*29)%382;
+  if(sites.some(([,a,b])=>Math.abs(x-3*a)<33&&Math.abs(y-4*b)<37)||Math.abs(x-158)<26)return '';
+  return '<path transform="translate('+x+' '+y+')" fill="'+['#758047','#51693e','#8b863e'][i%3]+'" stroke="#565533" d="M0 4v5M-5 4 0-9 5 4z"/>';
+ }).join('');
+ const road='M84 399Q110 354 90 324T66 192Q122 140 78 68M65 192Q140 203 225 92M90 324Q130 248 228 264';
+ const map='<svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="valePaper"><stop stop-color="#e1d398"/><stop offset="1" stop-color="#bc9b58"/></radialGradient></defs>'+
+  '<rect width="300" height="400" fill="url(#valePaper)"/><path fill="#8e9b5e" d="M0 47Q86 28 106 63T85 184Q38 228 44 263L0 298ZM300 241Q161 308 204 354L300 388Z"/>'+
+  '<path fill="#8b775b" stroke="#5b4734" d="M0 61 37 15 63 43 100 11 146 63 186 13 215 36 258 3 300 59V0H0Z"/><path fill="#ebe1bb" d="M19 36l18-21 16 18-15-6-4 7-5-5zM75 33l25-22 24 27-15-6-5 5-5-13zM232 24l26-21 20 26-18-10-6 7-7-9z"/>'+trees+
+  '<g fill="none"><path d="M136-5C207 119 73 140 192 237S127 335 172 411" stroke="#4d8581" stroke-width="16"/><path d="M136-5C207 119 73 140 192 237S127 335 172 411" stroke="#95c4b2" stroke-width="3"/>'+
+  '<path stroke="#835737" stroke-width="8" d="'+road+'"/><path stroke="#f4db9c" stroke-width="5" d="'+road+'"/><path stroke="#7f5132" stroke-width="14" d="M122 170l26-14M170 267l34-5"/><path stroke="#d9ab68" stroke-width="10" stroke-dasharray="3 1" d="M122 170l26-14M170 267l34-5"/></g></svg>';
+ panel('Briarwood','map','<div class="valeMap281">'+map+sites.map(([label,x,y,art],i)=>{
   const won=state.vale280?.ends?.[i]>=0;
-  return row('vale:brief:'+i,a.pic,(won?'✓ ':'')+a.title,a.goal.replace(/\.$/,'')+(won?' · Replay':' · +'+rewards280[i]+' XP'));
- }).join(''),false);
+  return '<button type="button" style="left:'+x+'%;top:'+y+'%" data-do="vale:brief:'+i+'" aria-label="'+valeStories280[i].title+(won?' · Replay':'')+'"><svg aria-hidden="true" viewBox="-30 -31 60 53" stroke="#432921" stroke-width="2" stroke-linejoin="round" fill="#462a25">'+art+'</svg><span>'+(won?'✓ ':'')+label+'</span></button>';
+ }).join('')+'</div>',false);
 }
 function valeBrief280(id){
  const a=valeStories280[id],won=state.vale280?.ends?.[id]>=0;

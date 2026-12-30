@@ -83,38 +83,39 @@ function levelPane270(s,id){
  const challenge=entry('previewTrial15:'+id,'crown','Bell trial · '+(stars===3?'★★★':'Level '+(3+tier)),after,stars===3||s.chapter<story.length);
  const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food',false):'';
  const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · Optional',s.chapter<chapter?'Finish chapter '+chapter:goal+' · 18 food',s.chapter<chapter);
- return '<div class="levels270"><button type="button" data-do="levels270" aria-expanded="false" aria-controls="steps270">'+icon('crown')+'<span>Local challenges<small>'+name+'</small></span><i>⌄</i></button>'+
-  '<div id="steps270" hidden><div class="bars270" aria-label="'+(done+stars)+' of 6 won">'+bar+'</div>'+quest+challenge+pledge+food+
+ return '<div class="levels270"><div id="steps270" data-zone="'+id+'"><div class="bars270" aria-label="'+(done+stars)+' of 6 won">'+bar+'</div>'+
+  '<h3>'+zones[id][0]+'</h3><small>'+name+'</small>'+quest+challenge+pledge+food+
   '<div class="metal270">'+ledgerIcon('ore')+' Trials &amp; oaths · 3 ore on clear<br>Smithy · 3 ore → 1 ingot</div></div></div>';
 }
-function decorateTrip270(sheet,key,g){
- const scroll=sheet.querySelector('.atlasScroll91');
- if(!scroll)return;
- const local=typeof localContract270==='function'?localContract270(state,key):'';
- const zone=key.startsWith('zone:');
- const html=(zone?levelPane270(state,g.j.id):'')+local;
- if(!html)return;
- const mark=scroll.querySelector(':scope>.pay11')||scroll.firstElementChild;
- if(mark)mark.insertAdjacentHTML('afterend',html);
- else scroll.innerHTML=html;
- if(zone&&atlas23.focus175==='bells')openLevels270();
-}
-function openLevels270(open=true){
- const pane=modal.querySelector('#steps270');
- if(!pane)return;
- pane.hidden=!open;
- pane.closest('.worldSheet').classList.toggle('isLevels270',open);
- const button=pane.previousElementSibling;
- button.setAttribute('aria-expanded',String(open));
- if(open)button.closest('.atlasScroll91').scrollTop=0;
-}
 function showLevels270(id){
- worldAtlas('royal');atlasPreview('zone:'+id);openLevels270();
+ if(!Number.isInteger(id)||!zones[id]||state.chapter<zones[id][3]||state.journey)return;
+ const nav=zones.map(([name,,pic,gate],i)=>{
+  const locked=state.chapter<gate;
+  return '<button type="button" data-do="district281:'+i+'" aria-pressed="'+(id===i)+'"'+(locked?' disabled':'')+'>'+
+   icon(locked?'lock':pic)+'<span>'+name+(locked?' · Ch. '+gate:'')+'</span></button>';
+ }).join('');
+ const body='<nav class="districts281">'+nav+'</nav>'+levelPane270(state,id);
+ const current=modal.querySelector('.board281');
+ if(current)current.innerHTML=body;
+ else panel('Local challenges','crown','<section class="board281">'+body+'</section>',false);
 }
 function actionMap270(op,arg,i){
- if(op==='levels270'){openLevels270(modal.querySelector('#steps270')?.hidden);return true}
+ const board=modal.querySelector('#steps270');
+ if(op==='levels270'){
+  const zone=worldReturn?.selection;
+  showLevels270(arg!==undefined?i:/^zone:[0-3]$/.test(zone)&&state.chapter>=zones[+zone[5]][3]?+zone[5]:0);
+  return true;
+ }
+ if(op==='district281'){
+  if(board){
+   showLevels270(i);
+   const entry=paneHistory.at(-1);
+   if(entry?.page==='levels270')entry.a='levels270:'+modal.querySelector('#steps270').dataset.zone;
+  }
+  return true;
+ }
  if(op==='step270'){
-  if(modal.querySelector('#steps270:not([hidden])')&&atlas23.selection==='zone:'+i&&startStep270(state,i))startRoad();
+  if(board&&board.dataset.zone===arg&&board.querySelector('[data-do^="step270:"]')&&startStep270(state,i))startRoad();
   return true;
  }
  return false;

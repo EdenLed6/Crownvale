@@ -35,7 +35,6 @@ function stampQuestMap161(s,places,data){
  for(const g of tracked){
   if(g.done||g.lock||g.ready)continue;
   if(g.tool)badge(select(g.tool),g);
-  if(g.tool==='tales'||g.tool==='sagas')badge(select('quests175'),g);
   for(const area of g.areas||[]){
    const section=atlasMode(area);
    if(section!==mode)badge(select(({royal:'travel',lands:'expeditions',wild:'outdoors'})[section]),g);

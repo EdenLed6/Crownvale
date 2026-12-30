@@ -19,8 +19,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await tap('dismissWorld');
   await tap('brief:0');
   await shot('brief');
-  await tap('levels270');
-  assert.equal(await ev(`Array.from(modal.querySelectorAll('[data-do=levels270] i')).filter(i=>getComputedStyle(i,':after').content.includes('Back')).length`),1,'Only the toggle may display Back');
+  await tap('oaths');await tap('levels270');
+  assert.equal(await p.locator('.dvBack:visible').count(),1,'One back action for local challenges');
   await shot('levels');
   assert.equal(await p.locator('[data-do="previewTrial15:0"]').isDisabled(),true);
   assert.equal(await p.locator('[data-do="oathBrief:0"]').isDisabled(),true);
@@ -39,9 +39,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await ev('state.chapter=10;state.food=100;worldAtlas()');
   for(let i=0;i<4;i++){
    await tap('brief:'+i);
-   await tap('levels270');
+   await tap('oaths');await tap('levels270');
    assert(await p.locator('[data-do="previewTrial15:'+i+'"]').isEnabled());
    assert(await p.locator('[data-do="oathBrief:'+i+'"]').isEnabled());
+   assert.equal(await ev('modal.querySelector("#steps270").dataset.zone'),String(i));
+   await tap('close');
    assert(await p.locator('.worldSheet .pay11').count());
    await tap('dismissWorld');
   }

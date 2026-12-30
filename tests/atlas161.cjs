@@ -32,7 +32,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.equal(await mark('brief:0'),'ready');
   await tap('brief:0');assert.match(await p.locator('.questList161').innerText(),/Claim/i);
   await ev(`state=fresh();Object.assign(state,{chapter:2,trackedQuest:'pale',jobs41:{done:[],pins:['job0-0-0','job0-1-0']}});worldAtlas()`);
-  assert.equal(await mark('tales'),'primary');assert.equal(await mark('quests175'),'primary');await tap('quests175');assert(await pin('tales').isVisible());await tap('dismissWorld');
+  assert.equal(await mark('tales'),'primary');assert.equal(await mark('quests175'),null,'Only Tales should carry the primary quest badge');await tap('quests175');assert(await pin('tales').isVisible());await tap('dismissWorld');
   assert.equal(await mark('brief:0'),'secondary');
   assert.equal(await mark('outdoors'),'secondary');
   await shot('mixed');await tap('brief:0');

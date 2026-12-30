@@ -57,7 +57,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await tap('brief:0');assert.equal(await p.locator('[data-do="wolf11"]').count(),1);
   assert.doesNotMatch(await p.locator('.hunt17').innerText(),/also tracked/i);
   await setup("state.chapter=10;state.trackedQuest='bells'");
-  assert.equal(await ev("modal.querySelector('[data-do=\"brief:0\"]').dataset.rank175"),'primary');
+  assert.equal(await ev("modal.querySelector('[data-do=trials]').dataset.rank175"),'primary');
+  assert.equal(await p.locator('.cvPin[data-rank175=primary]').count(),0,'Trial stars must not send players into an ordinary dungeon');
   await setup("state.chapter=2;state.trackedQuest='guard12'");
   assert(!await lead());await tap('quests175');assert.match(await p.locator('.book175').innerText(),/Border towns/);
   await setup("state.chapter=2;state.trackedQuest='job0-3-0';state.jobs41={done:[],pins:[]}");

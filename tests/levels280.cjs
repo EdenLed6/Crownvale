@@ -20,7 +20,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    await snap('world'+width);
   }
   await tap('brief:0');await snap('briarwood');
-  assert.equal(await p.locator('.worldSheet [data-do="vale:open"]:visible').count(),1);
+  assert.equal(await p.locator('.worldSheet [data-do="vale:open"]').count(),0);
+  await tap('tales');assert.equal(await p.locator('[data-do="vale:open"]:visible').count(),1);
+  await tap('close');assert.equal(await ev("atlas23.selection"),'zone:0');
   await tap('dismissWorld');
   for(const key of ['steel','oaths','sagaCrew','sagas','tales']){
    await tap(key);await tap('close');assert(await p.locator('.atlasTools').isVisible(),key+' returns to the same map');

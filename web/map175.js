@@ -8,18 +8,17 @@ function landmark175(g){
  if(/^case[0-2]$/.test(g.key))return casePlaces[+g.key.slice(4)];
  return g.key==='moon'?'Ninth stone':'';
 }
-function mapAreas175(g,s=state){
- if(g.key==='bells'&&!g.ready){const zone=medals(s).findIndex(n=>n<3);return zone<0?[]:['zone:'+zone]}
+function mapAreas175(g){
  if(g.key==='pale')return ['zone:0'];
  if(g.ready)return [];
  return g.areas||[];
 }
 function opening175(s){
- const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g,s)[0];
+ const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g)[0];
  return atlasMode(key||'')||'royal';
 }
 function questRows175(s,data,filter){
- const rows=[],add=(g,kind,keys=mapAreas175(g,s))=>{
+ const rows=[],add=(g,kind,keys=mapAreas175(g))=>{
   if(rows.some(r=>r.key===g.key))return;
   const areas=keys.filter(k=>['royal','wild','lands'].includes(atlasMode(k)));
   const where=areas.length?areas.map(k=>routeInfo(k,s).name).join(' / '):targetName161(g);

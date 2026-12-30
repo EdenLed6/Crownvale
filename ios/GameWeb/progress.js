@@ -146,7 +146,7 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- panel('Royal oaths','shield','<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
+ panel('Royal oaths','shield',row('levels270','crown','Local challenges','Short routes · No food cost')+'<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
  oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:zones[id][0]+' · '+prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
 }
 function oathBrief(id){

@@ -37,7 +37,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
  a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
- const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Allies'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
+ const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Saga party'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -182,13 +182,6 @@ function atlasPreview(key){
  if(typeof chooseTrip239==='function')chooseTrip239(parent.querySelector('.worldSheet'),g,paired,leadWolf);
  if(typeof focusTrip250==='function')focusTrip250(parent.querySelector('.worldSheet'),key,data,destination);
  if(typeof arrangeTrip260==='function')arrangeTrip260(parent.querySelector('.worldSheet'),data,destination);
- if(typeof decorateTrip270==='function')decorateTrip270(parent.querySelector('.worldSheet'),key,g);
- if(key==='zone:0'&&typeof valleyOffer280==='function'){
-  const list=parent.querySelector('.worldSheet .atlasScroll91'),lantern=list.querySelector('.enter219');
-  (lantern||list).insertAdjacentHTML(lantern?'afterend':'afterbegin',valleyOffer280(state));
- }
- const pennant=parent.querySelector('.worldSheet .conditional15');
- if(pennant)parent.querySelector('.worldSheet .pay11')?.after(pennant);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;

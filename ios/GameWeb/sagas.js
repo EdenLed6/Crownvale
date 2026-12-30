@@ -863,6 +863,8 @@ function sagaPanel(r=sagaRegion(state)){
  if(!book)return sagaAtlas();
  const gate=sagaGate15(s,r);
  let body=sagaBanner(r,book.arc);
+ const origin=(modal.querySelector('.cvChart')?atlas23:worldReturn)?.selection;
+ if(!gate&&origin&&r===sagaRegion(s)&&typeof localContract270==='function')body+=localContract270(s,origin);
  if(!gate&&b.story===8&&s.routes270?.active?.r===r)body+=resume270(s);
  if(gate)body+='<div class="sagaLead">◇ Locked · '+gate+'</div>'+(r>sagaRegion(s)?'<small>Current region · '+sagaBooks[sagaRegion(s)].name+'</small>':'')+sagaNote('Prologue',book.story[0]);
  else{

@@ -58,7 +58,7 @@ function questGuide(s,key=s.trackedQuest){
  if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
- const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Tales':'World › Local challenges',tool,lock,done});
+ const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Tales':'World › Trials',tool,lock,done});
  if(key==='moon')return side('heart','The ninth stone',s.tiles.includes(0)||s.moon?s.tiles.filter(Boolean).length+'/9':'Check','tales','',s.moon);
  if(key==='pale')return side('wolf','Hunt the Pale King',Math.min(s.hunts,1)+'/1','tales',n<2?'Finish ch. 2':'',s.hunts>0);
  if(key==='bells')return side('crown','Win trial stars',stars+'/12','trials',n<10?'Finish ch. 10':'',stars>=12);

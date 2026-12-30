@@ -51,7 +51,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    await tap('brief:0');
    assert.match(await p.locator('.worldSheet .pay11').textContent(),/starsteel/i);
    for(const op of ['oathBrief:0','previewTrial15:0']){
-    await tap('levels270');
+    await tap('oaths');await tap('levels270');
     await tap(op);await tap('close');
     assert.equal((await read())[4],'zone:0',op+' lost selected pin on '+width);
    }

@@ -5849,14 +5849,22 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 #modal .bars270 b.earned{border-color:#5fe1bb;color:#93f4c9}
 #modal .levels270 .ico,#modal .routes270 .ico{width:21px;height:21px;flex:none}
 @media(max-height:365px){#modal .cvChart .book175{overflow:auto}#modal .book175 .questRows175{flex:none}}
-#modal .cvChart .worldSheet.isLevels270{display:flex;flex-direction:column}
-#modal .cvChart .worldSheet.isLevels270>:is(.split,small),#modal .cvChart .worldSheet.isLevels270>.atlasScroll91>:not(.levels270){display:none}
-#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{font-size:0}
-#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child:after{content:"Back";font:800 13px Nunito}
-#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{transform:none}
+#modal .districts281{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#modal .districts281 button{border:1px solid #876344;background:#261d27;color:#ffecbf;border-radius:8px;display:flex;align-items:center;gap:5px;min-height:48px;padding:5px;font:800 13px Nunito;text-align:left}
+#modal .districts281 .ico{width:20px;height:20px;flex:none}
+#modal .districts281 [aria-pressed=true]{background:#15514a;border-color:#ffdb89}
+#modal .districts281 button:disabled{color:#d6c2a6}
+#modal .board281 .levels270{padding:8px 0 0}
+#modal .board281 h3,#modal .board281 h3+small{display:block;margin:4px 10px}
 #modal .cvChart .cvPin.site175[data-stop270] .mark175{right:-11px;top:-9px}
 #modal .cvChart .cvPin.site175[data-stop270] .etch179{left:0;bottom:68%;width:28px;height:28px;z-index:2}
 
+.valeMap281{position:relative;aspect-ratio:3/4;max-width:360px;margin:auto;border:2px solid #a97c43;border-radius:9px;overflow:hidden;background:#ceb075}
+.valeMap281>svg{width:100%;height:100%;display:block}
+#modal .valeMap281 button{position:absolute;transform:translate(-50%,-46%);display:flex;flex-direction:column;align-items:center;justify-content:center;width:42%;height:24%;min-height:48px;padding:0;border:none;background:transparent;line-height:1.1;filter:drop-shadow(0 2px 1px #43241759)}
+#modal .valeMap281 button svg{height:54%;max-height:56px;max-width:100%;overflow:visible}
+#modal .valeMap281 button span{color:#fff1c5;background:#35221f;border:1px solid #ffdf99;border-radius:5px;padding:3px 5px;font:800 13px/1.1 Nunito}
+#modal .valeMap281 button:active span{background:#14574c}
 .valeDoor280,.valeGoal280,.valeLife280,.valePay280{display:flex;align-items:center;gap:8px}
 #modal .valeDoor280{width:100%;min-height:48px;font:800 16px Nunito;text-align:left;padding:6px 9px;color:#ffdf9d;background:#472c2b;border:1px solid #b98b58;border-radius:8px;margin:4px 0}
 .valeDoor280 i,.valeGoal280 i,.valeLife280 i{width:24px;height:24px;flex:none}
@@ -8663,7 +8671,7 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- panel('Royal oaths','shield','<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
+ panel('Royal oaths','shield',row('levels270','crown','Local challenges','Short routes · No food cost')+'<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
  oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:zones[id][0]+' · '+prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
 }
 function oathBrief(id){
@@ -12512,7 +12520,7 @@ function questGuide(s,key=s.trackedQuest){
  if(typeof guardKey161==='function'&&guardKey161(key))return guardGuide161(s,key);
  if(typeof orderId41==='function'&&orderId41(key))return orderGuide41(s,key);
  if(/^case[0-2]$/.test(key))return caseGuide(s,+key.slice(4));
- const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Tales':'World › Local challenges',tool,lock,done});
+ const side=(pic,title,progress,tool,lock='',done=false)=>({key,pic,title,progress,where:tool==='tales'?'World › Tales':'World › Trials',tool,lock,done});
  if(key==='moon')return side('heart','The ninth stone',s.tiles.includes(0)||s.moon?s.tiles.filter(Boolean).length+'/9':'Check','tales','',s.moon);
  if(key==='pale')return side('wolf','Hunt the Pale King',Math.min(s.hunts,1)+'/1','tales',n<2?'Finish ch. 2':'',s.hunts>0);
  if(key==='bells')return side('crown','Win trial stars',stars+'/12','trials',n<10?'Finish ch. 10':'',stars>=12);
@@ -14314,7 +14322,7 @@ function domainAction(a){
 
 const paneHistory=[];
 const canNavigate=a=>isPage(a)&&!(modal.querySelector('.cvChart')&&/^(brief|wildBrief):/.test(a))&&(!modal.querySelector('.sitePanel')||a.startsWith('inspect:'));
-const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
+const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|levels270|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
 function openPane(a,back=false){
  if(a?.startsWith('hr:call:'))return modal.querySelector('.calling5[open]')?.pickCalling(a.slice(8));
  if(a==='goBack'){
@@ -15244,6 +15252,8 @@ function sagaPanel(r=sagaRegion(state)){
  if(!book)return sagaAtlas();
  const gate=sagaGate15(s,r);
  let body=sagaBanner(r,book.arc);
+ const origin=(modal.querySelector('.cvChart')?atlas23:worldReturn)?.selection;
+ if(!gate&&origin&&r===sagaRegion(s)&&typeof localContract270==='function')body+=localContract270(s,origin);
  if(!gate&&b.story===8&&s.routes270?.active?.r===r)body+=resume270(s);
  if(gate)body+='<div class="sagaLead">◇ Locked · '+gate+'</div>'+(r>sagaRegion(s)?'<small>Current region · '+sagaBooks[sagaRegion(s)].name+'</small>':'')+sagaNote('Prologue',book.story[0]);
  else{
@@ -17598,7 +17608,7 @@ function management(i,paid=false){
  const now=buildingStats(t,best,b),after=max?now:buildingStats(t,Math.max(best,l+1),b);
  const stats=now.map(([k,label,v],n)=>'<div class="benefit">'+glyph(k)+'<span>'+label+'</span><b>'+v+'</b>'+(!max&&v!==after[n][2]?'<em>→</em><strong>'+after[n][2]+'</strong>':'')+'</div>').join('');
  const req=lock||(!missing.length?'':missing.includes('bars')?'Smelt ingots at the Smithy':missing.includes('steel')?'Clear dungeons for starsteel':shortage91(missing[0],c[missing[0]]-stockCount(missing[0])));
- const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Local challenges':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
+ const hint=lock.startsWith('Keepsakes')?'World · Wild lands':lock.startsWith('Highkeep')?'Current level '+lvl(state,'keep'):lock.startsWith('Trial stars')?'World · Trials':lock.startsWith('Districts')?'Build · Expand':lock.startsWith('Reach saga')?'World · Sagas':lock.startsWith('Research')?'Academy':lock.startsWith('Finish chapter')?'Journal':'';
  const [benefit,nameLine,amount]=now[0],parts=nameLine.split(' / ');
  const trigger=yields[t]?'Every '+rate239(state,b):parts.length===1?'Permanent':expansions[t]?'Each saga win':t==='guild'?'Each dungeon win':'Each harvest';
  const help=!max&&req?'<div class="blocker">'+glyph(lock?'lock':'bag')+'<b>'+(lock.startsWith('Highkeep')?'Requires ':'')+req+(hint?'<small>'+hint+'</small>':'')+'</b></div>':'';
@@ -19678,7 +19688,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
  a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
- const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Allies'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
+ const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Saga party'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -19823,13 +19833,6 @@ function atlasPreview(key){
  if(typeof chooseTrip239==='function')chooseTrip239(parent.querySelector('.worldSheet'),g,paired,leadWolf);
  if(typeof focusTrip250==='function')focusTrip250(parent.querySelector('.worldSheet'),key,data,destination);
  if(typeof arrangeTrip260==='function')arrangeTrip260(parent.querySelector('.worldSheet'),data,destination);
- if(typeof decorateTrip270==='function')decorateTrip270(parent.querySelector('.worldSheet'),key,g);
- if(key==='zone:0'&&typeof valleyOffer280==='function'){
-  const list=parent.querySelector('.worldSheet .atlasScroll91'),lantern=list.querySelector('.enter219');
-  (lantern||list).insertAdjacentHTML(lantern?'afterend':'afterbegin',valleyOffer280(state));
- }
- const pennant=parent.querySelector('.worldSheet .conditional15');
- if(pennant)parent.querySelector('.worldSheet .pay11')?.after(pennant);
  const extras=parent.querySelector('.atlasExtra91');
  if(open&&extras)extras.open=true;
  parent.querySelector('.atlasScroll91').scrollTop=scroll;
@@ -36052,7 +36055,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 28.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 28.1 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -36116,7 +36119,7 @@ function probeText1810(){
   const ms=percentile1810(r,.95);
   return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
  });
- return ['Crownvale 28.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+ return ['Crownvale 28.1 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
 }
 function report1810(){
  const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
@@ -38054,7 +38057,6 @@ function stampQuestMap161(s,places,data){
  for(const g of tracked){
   if(g.done||g.lock||g.ready)continue;
   if(g.tool)badge(select(g.tool),g);
-  if(g.tool==='tales'||g.tool==='sagas')badge(select('quests175'),g);
   for(const area of g.areas||[]){
    const section=atlasMode(area);
    if(section!==mode)badge(select(({royal:'travel',lands:'expeditions',wild:'outdoors'})[section]),g);
@@ -38136,18 +38138,17 @@ function landmark175(g){
  if(/^case[0-2]$/.test(g.key))return casePlaces[+g.key.slice(4)];
  return g.key==='moon'?'Ninth stone':'';
 }
-function mapAreas175(g,s=state){
- if(g.key==='bells'&&!g.ready){const zone=medals(s).findIndex(n=>n<3);return zone<0?[]:['zone:'+zone]}
+function mapAreas175(g){
  if(g.key==='pale')return ['zone:0'];
  if(g.ready)return [];
  return g.areas||[];
 }
 function opening175(s){
- const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g,s)[0];
+ const g=activeQuest(s),key=g.ready?rewardRoute161(s):mapAreas175(g)[0];
  return atlasMode(key||'')||'royal';
 }
 function questRows175(s,data,filter){
- const rows=[],add=(g,kind,keys=mapAreas175(g,s))=>{
+ const rows=[],add=(g,kind,keys=mapAreas175(g))=>{
   if(rows.some(r=>r.key===g.key))return;
   const areas=keys.filter(k=>['royal','wild','lands'].includes(atlasMode(k)));
   const where=areas.length?areas.map(k=>routeInfo(k,s).name).join(' / '):targetName161(g);
@@ -45790,7 +45791,7 @@ function localContract270(s,key){
  const r=sagaRegion(s),zone=key.startsWith('zone:'),id=+key.split(':')[1];
  const i=sagaList(s,r,'contract').find(i=>zone?i%4===id:fieldOrder(r,i).land===id);
  if(i===undefined)return '';
- return '<details class="local270"><summary>Side job · '+forms270[style270(s,r,'contract',i)][0]+'</summary>'+routeButton270(s,r,'contract',i)+prices(sagaPay(s,sagaJob(s,r,'contract',i)))+'</details>';
+ return '<details class="local270"><summary>'+routeInfo(key).name+' · '+forms270[style270(s,r,'contract',i)][0]+'</summary>'+routeButton270(s,r,'contract',i)+prices(sagaPay(s,sagaJob(s,r,'contract',i)))+'</details>';
 }
 function routeBackground270(o,q,points){
  const palette=[['#425f48','#223e36','#91af70'],['#85643f','#553d30','#d59043'],['#526e7d','#233b52','#cadaee'],['#744948','#3f2936','#cd7556']][o.r%4];
@@ -46273,38 +46274,39 @@ function levelPane270(s,id){
  const challenge=entry('previewTrial15:'+id,'crown','Bell trial · '+(stars===3?'★★★':'Level '+(3+tier)),after,stars===3||s.chapter<story.length);
  const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food',false):'';
  const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · Optional',s.chapter<chapter?'Finish chapter '+chapter:goal+' · 18 food',s.chapter<chapter);
- return '<div class="levels270"><button type="button" data-do="levels270" aria-expanded="false" aria-controls="steps270">'+icon('crown')+'<span>Local challenges<small>'+name+'</small></span><i>⌄</i></button>'+
-  '<div id="steps270" hidden><div class="bars270" aria-label="'+(done+stars)+' of 6 won">'+bar+'</div>'+quest+challenge+pledge+food+
+ return '<div class="levels270"><div id="steps270" data-zone="'+id+'"><div class="bars270" aria-label="'+(done+stars)+' of 6 won">'+bar+'</div>'+
+  '<h3>'+zones[id][0]+'</h3><small>'+name+'</small>'+quest+challenge+pledge+food+
   '<div class="metal270">'+ledgerIcon('ore')+' Trials &amp; oaths · 3 ore on clear<br>Smithy · 3 ore → 1 ingot</div></div></div>';
 }
-function decorateTrip270(sheet,key,g){
- const scroll=sheet.querySelector('.atlasScroll91');
- if(!scroll)return;
- const local=typeof localContract270==='function'?localContract270(state,key):'';
- const zone=key.startsWith('zone:');
- const html=(zone?levelPane270(state,g.j.id):'')+local;
- if(!html)return;
- const mark=scroll.querySelector(':scope>.pay11')||scroll.firstElementChild;
- if(mark)mark.insertAdjacentHTML('afterend',html);
- else scroll.innerHTML=html;
- if(zone&&atlas23.focus175==='bells')openLevels270();
-}
-function openLevels270(open=true){
- const pane=modal.querySelector('#steps270');
- if(!pane)return;
- pane.hidden=!open;
- pane.closest('.worldSheet').classList.toggle('isLevels270',open);
- const button=pane.previousElementSibling;
- button.setAttribute('aria-expanded',String(open));
- if(open)button.closest('.atlasScroll91').scrollTop=0;
-}
 function showLevels270(id){
- worldAtlas('royal');atlasPreview('zone:'+id);openLevels270();
+ if(!Number.isInteger(id)||!zones[id]||state.chapter<zones[id][3]||state.journey)return;
+ const nav=zones.map(([name,,pic,gate],i)=>{
+  const locked=state.chapter<gate;
+  return '<button type="button" data-do="district281:'+i+'" aria-pressed="'+(id===i)+'"'+(locked?' disabled':'')+'>'+
+   icon(locked?'lock':pic)+'<span>'+name+(locked?' · Ch. '+gate:'')+'</span></button>';
+ }).join('');
+ const body='<nav class="districts281">'+nav+'</nav>'+levelPane270(state,id);
+ const current=modal.querySelector('.board281');
+ if(current)current.innerHTML=body;
+ else panel('Local challenges','crown','<section class="board281">'+body+'</section>',false);
 }
 function actionMap270(op,arg,i){
- if(op==='levels270'){openLevels270(modal.querySelector('#steps270')?.hidden);return true}
+ const board=modal.querySelector('#steps270');
+ if(op==='levels270'){
+  const zone=worldReturn?.selection;
+  showLevels270(arg!==undefined?i:/^zone:[0-3]$/.test(zone)&&state.chapter>=zones[+zone[5]][3]?+zone[5]:0);
+  return true;
+ }
+ if(op==='district281'){
+  if(board){
+   showLevels270(i);
+   const entry=paneHistory.at(-1);
+   if(entry?.page==='levels270')entry.a='levels270:'+modal.querySelector('#steps270').dataset.zone;
+  }
+  return true;
+ }
  if(op==='step270'){
-  if(modal.querySelector('#steps270:not([hidden])')&&atlas23.selection==='zone:'+i&&startStep270(state,i))startRoad();
+  if(board&&board.dataset.zone===arg&&board.querySelector('[data-do^="step270:"]')&&startStep270(state,i))startRoad();
   return true;
  }
  return false;
@@ -46667,13 +46669,31 @@ function createVale280(s,id){
 }
 function valleyOffer280(s){
  const n=s.vale280?.ends?.filter(e=>e>=0).length||0;
- return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Adventures on foot</small></span>›','valeDoor280');
+ return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Explore the valley</small></span>›','valeDoor280');
 }
 function valeList280(){
- panel('Briarwood','quest',valeStories280.map((a,i)=>{
+ const sites=[
+  ['Rescue Nell',22,48,'<path fill="#f9da92" d="M-19-7h38v24h-38z"/><path fill="#ae472a" d="M-24-6l9-16h24L23-6z"/><path fill="#60332b" d="M-4 17V6q5-7 10 0v11M-14 1h4v7h-4m22-7h4v7h-4"/><path fill="#ffe18e" d="M8-5v-17l7-7 7 7v17z"/><path d="M13-13v-5h4v5z"/>'],
+  ['Stop the captain',26,17,'<path fill="#af3f2f" d="M-24 14L-6-12 4 14zm18-26l16-3L24 8 4 14z"/><path fill="#331e2a" d="M-12 14l5-15 4 15z"/><path d="M-6-12v-17m0 2 16 3-16 7" fill="#be3726"/>'],
+  ['Guard carts',30,81,'<path fill="#c58444" d="M-19-5h37v15h-37z"/><path fill="#ffe8b8" d="M-22-4q0-16 9-16h22q10 0 10 16zm14-16q8 2 7 16"/><circle r="6" cx="-12" cy="10"/><circle r="6" cx="12" cy="10"/><path d="M-14 10h4m20 0h4" stroke="#f5d58c"/>'],
+  ['Trace poison',76,66,'<path d="M-5-19v13L-17 9q-3 8 5 8h24q8 0 5-8L5-6v-13zm-3 0h16" fill="#e5ecce"/><path d="M-9 3h18l6 9q1 3-4 3h-22q-4 0-4-3z" fill="#a04891"/><circle r="3" cy="-26" cx="5" fill="#874487"/>'],
+  ['Hold the gate',75,23,'<path fill="#9c9780" d="M-22-16h11v13h22v-13h11v32H-22z"/><path fill="#a84a34" d="M-26-15l9-14 10 14zm33 0 10-14 10 14z"/><path fill="#4e332e" d="M-6 16V6q6-9 12 0v10zm-12-25h3v6h-3zm33 0h3v6h-3z"/>']
+ ];
+ const trees=Array.from({length:80},(_,i)=>{
+  const x=5+(i*73)%290,y=9+(i*i*13+i*29)%382;
+  if(sites.some(([,a,b])=>Math.abs(x-3*a)<33&&Math.abs(y-4*b)<37)||Math.abs(x-158)<26)return '';
+  return '<path transform="translate('+x+' '+y+')" fill="'+['#758047','#51693e','#8b863e'][i%3]+'" stroke="#565533" d="M0 4v5M-5 4 0-9 5 4z"/>';
+ }).join('');
+ const road='M84 399Q110 354 90 324T66 192Q122 140 78 68M65 192Q140 203 225 92M90 324Q130 248 228 264';
+ const map='<svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="valePaper"><stop stop-color="#e1d398"/><stop offset="1" stop-color="#bc9b58"/></radialGradient></defs>'+
+  '<rect width="300" height="400" fill="url(#valePaper)"/><path fill="#8e9b5e" d="M0 47Q86 28 106 63T85 184Q38 228 44 263L0 298ZM300 241Q161 308 204 354L300 388Z"/>'+
+  '<path fill="#8b775b" stroke="#5b4734" d="M0 61 37 15 63 43 100 11 146 63 186 13 215 36 258 3 300 59V0H0Z"/><path fill="#ebe1bb" d="M19 36l18-21 16 18-15-6-4 7-5-5zM75 33l25-22 24 27-15-6-5 5-5-13zM232 24l26-21 20 26-18-10-6 7-7-9z"/>'+trees+
+  '<g fill="none"><path d="M136-5C207 119 73 140 192 237S127 335 172 411" stroke="#4d8581" stroke-width="16"/><path d="M136-5C207 119 73 140 192 237S127 335 172 411" stroke="#95c4b2" stroke-width="3"/>'+
+  '<path stroke="#835737" stroke-width="8" d="'+road+'"/><path stroke="#f4db9c" stroke-width="5" d="'+road+'"/><path stroke="#7f5132" stroke-width="14" d="M122 170l26-14M170 267l34-5"/><path stroke="#d9ab68" stroke-width="10" stroke-dasharray="3 1" d="M122 170l26-14M170 267l34-5"/></g></svg>';
+ panel('Briarwood','map','<div class="valeMap281">'+map+sites.map(([label,x,y,art],i)=>{
   const won=state.vale280?.ends?.[i]>=0;
-  return row('vale:brief:'+i,a.pic,(won?'✓ ':'')+a.title,a.goal.replace(/\.$/,'')+(won?' · Replay':' · +'+rewards280[i]+' XP'));
- }).join(''),false);
+  return '<button type="button" style="left:'+x+'%;top:'+y+'%" data-do="vale:brief:'+i+'" aria-label="'+valeStories280[i].title+(won?' · Replay':'')+'"><svg aria-hidden="true" viewBox="-30 -31 60 53" stroke="#432921" stroke-width="2" stroke-linejoin="round" fill="#462a25">'+art+'</svg><span>'+(won?'✓ ':'')+label+'</span></button>';
+ }).join('')+'</div>',false);
 }
 function valeBrief280(id){
  const a=valeStories280[id],won=state.vale280?.ends?.[id]>=0;

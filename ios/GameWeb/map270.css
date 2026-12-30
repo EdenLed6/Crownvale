@@ -18,10 +18,12 @@
 #modal .bars270 b.earned{border-color:#5fe1bb;color:#93f4c9}
 #modal .levels270 .ico,#modal .routes270 .ico{width:21px;height:21px;flex:none}
 @media(max-height:365px){#modal .cvChart .book175{overflow:auto}#modal .book175 .questRows175{flex:none}}
-#modal .cvChart .worldSheet.isLevels270{display:flex;flex-direction:column}
-#modal .cvChart .worldSheet.isLevels270>:is(.split,small),#modal .cvChart .worldSheet.isLevels270>.atlasScroll91>:not(.levels270){display:none}
-#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{font-size:0}
-#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child:after{content:"Back";font:800 13px Nunito}
-#modal .isLevels270 .levels270 [data-do=levels270]>i:last-child{transform:none}
+#modal .districts281{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#modal .districts281 button{border:1px solid #876344;background:#261d27;color:#ffecbf;border-radius:8px;display:flex;align-items:center;gap:5px;min-height:48px;padding:5px;font:800 13px Nunito;text-align:left}
+#modal .districts281 .ico{width:20px;height:20px;flex:none}
+#modal .districts281 [aria-pressed=true]{background:#15514a;border-color:#ffdb89}
+#modal .districts281 button:disabled{color:#d6c2a6}
+#modal .board281 .levels270{padding:8px 0 0}
+#modal .board281 h3,#modal .board281 h3+small{display:block;margin:4px 10px}
 #modal .cvChart .cvPin.site175[data-stop270] .mark175{right:-11px;top:-9px}
 #modal .cvChart .cvPin.site175[data-stop270] .etch179{left:0;bottom:68%;width:28px;height:28px;z-index:2}

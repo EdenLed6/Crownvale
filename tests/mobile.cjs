@@ -157,7 +157,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),crea
  async function convoy(trial=false){
   const before=await stats();
   await tap('travel');
-  if(trial){await tap('brief:0');await tap('levels270');await tap('previewTrial15:0');await tap('trial:0')}
+  if(trial){await tap('brief:0');await tap('oaths');await tap('levels270');await tap('previewTrial15:0');await tap('trial:0')}
   else{await tap('brief:0');await tap('zone:0')}
   await door('camp');await approach('camp');await tap('pledge:forage');
   await approach('wood');await door('entry');await approach('track');

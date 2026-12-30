@@ -1,6 +1,6 @@
-# Crownvale 28.0 | iPhone and iPad source
+# Crownvale 28.1 | iPhone and iPad source
 
-**Source preview, build 53.** Native compilation, simulator startup, device testing, signing and review remain open. The shared web game, local web assets, AppIcon, a UIKit scene, a WebKit view and a native save mirror are included. No certificate, profile or development team is bundled.
+**Source preview, build 54.** Native compilation, simulator startup, device testing, signing and review remain open. The shared web game, local web assets, AppIcon, a UIKit scene, a WebKit view and a native save mirror are included. No certificate, profile or development team is bundled.
 
 ## Rebuild on a Mac
 
@@ -30,7 +30,7 @@ The deployment target is iOS 16.4. Test a selected simulator and physical device
 
 `node tests/ios43.cjs` rebuilds the offline payload, checks package references and the 1024 px RGB icon, compares all bundled audio bytes, launches an offline touch browser, tests pause, resize and reload, and simulates checkpoint loss and a stale mirror. Requires Playwright and Chrome. This harness uses Chromium and a test message handler.
 
-`python ios/validate.py` separately checks the Swift grammar, OpenStep project graph, target membership, shared scheme, Info.plist and privacy manifest. Its optional dependencies are `openstep-parser==2.0.3`, `tree-sitter==0.28.0` and `tree-sitter-swift==0.7.4`. A Swift compiler, Apple frameworks, simulator and device checks are still required.
+`python ios/validate.py` separately checks the Swift grammar, OpenStep project graph, target membership, shared scheme, Info.plist and privacy manifest. Its optional dependencies are `openstep-parser==2.0.3`, `tree-sitter==0.28.1` and `tree-sitter-swift==0.7.4`. A Swift compiler, Apple frameworks, simulator and device checks are still required.
 
 ## Device acceptance
 

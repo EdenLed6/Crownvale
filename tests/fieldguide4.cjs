@@ -30,7 +30,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.setViewportSize({width:360,height:780});
  await ev('state=fresh();state.chapter=2;state.trackedQuest="pale";screen()');
  await tap('quest');assert.match(await p.locator('.questNote').innerText(),/Pale King/i);await photo('journal');await tap('close');
- await tap('travel');await tap('brief:0');await tap('levels270');await tap('oathBrief:0');
+ await tap('travel');await tap('brief:0');await tap('oaths');await tap('levels270');await tap('oathBrief:0');
  assert.equal(await p.locator('.currentTask').count(),0,'Unrelated city instructions in World');
  await tap('close');await tap('dismissWorld');await tap('quests175');await tap('tales');assert.equal(await ev('modal.querySelector(".questMatch").dataset.do'),'legend');await photo('tales');await tap('close');await tap('close');
  await ev('action("zone:0")');assert.match(await p.locator('.questTrip').innerText(),/Different/);await photo('wrongRoad');

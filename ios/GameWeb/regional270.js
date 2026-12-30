@@ -236,7 +236,7 @@ function localContract270(s,key){
  const r=sagaRegion(s),zone=key.startsWith('zone:'),id=+key.split(':')[1];
  const i=sagaList(s,r,'contract').find(i=>zone?i%4===id:fieldOrder(r,i).land===id);
  if(i===undefined)return '';
- return '<details class="local270"><summary>Side job · '+forms270[style270(s,r,'contract',i)][0]+'</summary>'+routeButton270(s,r,'contract',i)+prices(sagaPay(s,sagaJob(s,r,'contract',i)))+'</details>';
+ return '<details class="local270"><summary>'+routeInfo(key).name+' · '+forms270[style270(s,r,'contract',i)][0]+'</summary>'+routeButton270(s,r,'contract',i)+prices(sagaPay(s,sagaJob(s,r,'contract',i)))+'</details>';
 }
 function routeBackground270(o,q,points){
  const palette=[['#425f48','#223e36','#91af70'],['#85643f','#553d30','#d59043'],['#526e7d','#233b52','#cadaee'],['#744948','#3f2936','#cd7556']][o.r%4];
