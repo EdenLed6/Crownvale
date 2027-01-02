@@ -863,17 +863,18 @@ function sagaPanel(r=sagaRegion(state)){
  if(!book)return sagaAtlas();
  const gate=sagaGate15(s,r);
  let body=sagaBanner(r,book.arc);
- const origin=(modal.querySelector('.cvChart')?atlas23:worldReturn)?.selection;
- if(!gate&&origin&&r===sagaRegion(s)&&typeof localContract270==='function')body+=localContract270(s,origin);
- if(!gate&&b.story===8&&s.routes270?.active?.r===r)body+=resume270(s);
+ const saved=s.routes270?.active?.r===r?s.routes270.active:null;
  if(gate)body+='<div class="sagaLead">◇ Locked · '+gate+'</div>'+(r>sagaRegion(s)?'<small>Current region · '+sagaBooks[sagaRegion(s)].name+'</small>':'')+sagaNote('Prologue',book.story[0]);
  else{
   body+='<div class="sagaChain" aria-label="'+b.story+' of 8 episodes complete">'+book.titles.map((_,i)=>'<b class="'+(i<b.story?'done':i===b.story?'now':'')+'">'+(i<b.story?'✓':i+1)+'</b>').join('')+'</div>';
   if(b.story<8){
    const m=sagaRecommend(s,r,false);
-   if(m?.kind!=='story')body+='<div class="sagaLead">◇ Episode '+(b.story+1)+' · 1 seal needed</div><small>Win an errand, ordeal or new contract'+(r?'':' · Or solve a local case')+'</small>';
-   if(typeof regionalLead270==='function')body+=regionalLead270(s,r);
-   if(m)body+='<section class="sagaNext">'+sagaTile(sagaShowDoor(r,m.kind,m.index),sagaPics[m.kind],m.title,m.kind==='story'?(b.story===7?'Choose your ending':'Full expedition')+' · Episode '+(b.story+1)+' of 8':'Full expedition · +1 seal',true)+'</section>';
+   if(!m)body+='<div class="sagaLead">◇ Episode '+(b.story+1)+' · 1 seal needed</div><small>Win an errand, ordeal or new contract'+(r?'':' · Or solve a local case')+'</small>';
+   if(m){
+    const resume=saved&&same270(saved,r,m.kind,m.index);
+    const tag=m.kind==='story'?'Episode '+(b.story+1)+' of 8':'1 seal needed for episode '+(b.story+1);
+    body+='<section class="sagaNext">'+sagaTile(sagaShowDoor(r,m.kind,m.index),sagaPics[m.kind],m.title,(resume?'Resume · ':'')+tag,true)+(m.kind==='story'?'':'<small class="sealHelp290">Win an errand, ordeal or new contract</small>')+'</section>';
+   }
   }else{
    body+='<div class="sagaLead">✓ Story complete</div><small>'+(b.choice?book.right:book.left)+' · +5 '+['wood','stone','food','coins'][r%2*2+b.choice]+' per Saga win</small>';
    if(typeof taleEnding189==='function'&&r===11)body+=taleEnding189(s);
@@ -883,9 +884,10 @@ function sagaPanel(r=sagaRegion(state)){
    const marks=[0,1,2,3].filter(f=>b.watch&1<<f).length;
    if(b.contract.length)body+=sagaTile('sagaWatch:'+r,'fire','Watchfires',marks+' / 4 · Permanent gifts',marks<4);
   }
-  body+='<h3>Optional quests</h3><div class="sagaGrid">'+['bond','city','trial','contract'].map(k=>{
+  body+='<div class="sagaGrid">'+['bond','city','trial','contract'].map(k=>{
    const have=b[k].length,active=have<sagaCounts[k]&&b.story<8&&sagaSeals(s,r)<b.story;
-   return sagaTile('sagaList:'+r+':'+k,k==='bond'?sagaRoles15[r%4][1]:sagaPics[k],k==='bond'?book.friend:sagaLabels[k],(active?'+1 seal · ':'')+(k==='bond'?sagaRecruit15(r):k==='contract'?have+' finished':have+' / '+sagaCounts[k]+(have===sagaCounts[k]?' ✓':'')),active);
+   const resume=saved?.k===k,progress=k==='bond'?sagaRecruit15(r):have+' / '+sagaCounts[k]+(have===sagaCounts[k]?' ✓':'');
+   return sagaTile('sagaList:'+r+':'+k,k==='bond'?sagaRoles15[r%4][1]:sagaPics[k],k==='bond'?book.friend:sagaLabels[k],(resume?'Resume · ':active?'+1 seal · ':'')+progress,active||resume);
   }).join('')+'</div>';
   if(caseSeals189(s,r))body+='<small>'+icon('quest')+'Witnesses · '+caseSeals189(s,r)+' seals · '+(priorVerdict189(s,r)===1?'Scout route':'Guard route')+'</small>';
   if(typeof jobsBoard41==='function')body+=jobsBoard41(s,r).replace('<details class="board41" open','<details class="board41"');
@@ -907,7 +909,11 @@ function sagaBenefit15(k,r){
 function sagaMenu(r,k,tab=0){
  const a=sagaBooks[r],b=state.saga.books[r],n=sagaBookProgress(b,k);
  let body=sagaBanner(r,sagaLabels[k]+' · '+n+'/'+sagaCounts[k])+'<small class="sagaLead">'+sagaBenefit15(k,r)+'</small>';
+ const saved=state.routes270?.active;
+ if(saved?.r===r&&saved.k===k)body+=resume270(state);
  if(k==='contract'){
+  const origin=worldReturn?.selection;
+  if(origin&&r===sagaRegion(state)&&typeof localContract270==='function')body+=localContract270(state,origin);
   const marks=[0,1,2,3].map(f=>b.contract.filter(i=>i%4===f).length);
   body+='<div class="sagaTabs">'+sagaFactions.map((v,i)=>btn('sagaList:'+r+':'+k+':'+i,v.replace('The ','')+' · '+marks[i]+'/10','sagaTab'+(tab===i?' selected':''))).join('')+'</div>';
  }
@@ -940,7 +946,12 @@ function sagaBrief(r,k,i,selection='standard'){
  const mode=k==='contract'&&!m.replay,policy=k==='story'&&i===7;
  const risk=mode&&selection==='risk',outdoor=mode&&selection==='outdoor',price=sagaPay(s,{...m,risk});
  let body=sagaBanner(r,m.title);
- if(!lock&&!m.replay&&typeof routeButton270==='function'&&selection==='standard'&&!policy)body+=routeButton270(s,r,k,i);
+ const routes=choice=>{
+  const short=typeof routeButton270==='function'?routeButton270(s,r,k,i,choice):'';
+  return short?'<div class="routeChoice290"><small>Same progress · Choose one</small>'+short+'<b>Full expedition</b></div>':'';
+ };
+ const choice=!lock&&!m.replay&&selection==='standard'&&!policy?routes(-1):'';
+ body+=choice;
  if(lock){
   body+='<div class="sagaLead">'+lock.replace('Finish chapter','Finish episode')+'</div>';
   if(k==='city'&&lock.startsWith('Build '))body+='<small>'+sagaBenefit15(k,r)+'</small>'+cta('plan:'+sagaWorkers[r][i],'View building plan');
@@ -964,7 +975,7 @@ function sagaBrief(r,k,i,selection='standard'){
    if(k==='trial'&&i===1||r===4||m.variant===1&&risk)body+='<small class="sagaLead">Armor · Dodge, then counter</small>';
   }
   if(mode)body+='<small>'+icon('heart')+(risk&&m.variant===0?Math.floor(health(s)*.55):health(s))+'/'+health(s)+' HP · +1 vote · '+sagaFactions[m.variant]+'</small>';
-  body+='<div class="sagaLead">On victory · '+(m.replay?'Replay ¼ · 18 XP':'60 XP')+(outdoor?' + Field loot':'')+'</div>'+prices(price);
+  body+='<div class="sagaLead">'+(choice||policy?'Either route':'On victory')+' · '+(m.replay?'Replay ¼ · 18 XP':'60 XP')+(outdoor?' + Field loot':'')+'</div>'+prices(price);
   if(!outdoor&&!risk&&earlyRoute280(m))body+='<small class="sagaLead">Finish at the goal · Optional last room +'+steelYield({id:a.zone})+' steel +25 XP</small>';
   if(!r&&k!=='contract')body+=s.chapter<10?sagaNote('Later · Restoration grant','Finish the royal story to collect this grant.'+prices(restorationGoods(k==='city'||k==='trial'?2:1))):'<small class="sagaLead">Restoration grant included</small>';
   if(policy){
@@ -973,7 +984,7 @@ function sagaBrief(r,k,i,selection='standard'){
     const x=r%2*2+choice;
     return sagaTile(preview+choice,'crown',(String(choice)===selection?'✓ ':'')+v,sagaFactions[x]+' +9 · +5 '+['wood','stone','food','coins'][x]+' per Saga win',String(choice)===selection);
    }).join('')+sagaCourt15(s,chosen?r%2*2+Number(selection):-1);
-   if(chosen)body+=(typeof routeButton270==='function'?routeButton270(s,r,k,i,+selection):'')+cta(start+selection,'Set out · '+(selection==='1'?a.right:a.left));
+   if(chosen)body+=routes(+selection)+cta(start+selection,'Set out · '+(selection==='1'?a.right:a.left));
   }else body+=cta(outdoor?'sagaField:'+r+':contract:'+i:start+'-1'+(risk?':risk':''),outdoor?'Set out · Outdoors':risk?'Set out · Wager':'Set out');
  }
  if(k!=='story'||lock)body+=sagaNote(k==='bond'?a.friend:'Story',m.description+'<p>'+a.rule+'</p>');
@@ -1001,7 +1012,7 @@ function sagaCrew(compare=-1){
  if(governor)h+='<p>Governor · '+governor.name+' · Trust '+governor.loyalty+'/5</p>';
  h+=sagaNote('Court votes',sagaCourt15(state)+(a.ending>=0?'<div>Final verdict · '+sagaFactions[a.ending]+'</div>':'')+f.map((v,i)=>'<div class="sagaFavor">'+sagaFactions[i]+'<b>'+v+'</b></div>').join(''));
  const fromMap=modal.querySelector('.cvChart,.mapParty10');
- sagaSheet('Party','helm',(fromMap?'<div class="mapParty10">'+h+'</div>':cta('sagas','Region','')+h));
+ sagaSheet('Companions','helm',(fromMap?'<div class="mapParty10">'+h+'</div>':cta('sagas','Region','')+h));
 }
 function sagaRecap(j){
  const m=j.saga,a=sagaBooks[m.region];
@@ -1098,7 +1109,10 @@ function sagaAction(a){
   else{toast('Bench an ally to free a seat');return true}
   save();sagaCrew();
  }else if(op==='sagaList'&&sagaAddress(r,k,0))sagaMenu(r,k,i||0);
- else if(op==='sagaShow'&&sagaAddress(r,k,i))sagaBrief(r,k,i);
+ else if(op==='sagaShow'&&sagaAddress(r,k,i)){
+  const saved=state.routes270?.active;
+  sagaBrief(r,k,i,saved&&same270(saved,r,k,i)&&saved.choice>=0?String(saved.choice):'standard');
+ }
  else if(op==='sagaWatch')watchPanel(r);
  else if(op==='sagaVow')watchPanel(r,Number(k));
  else if(op==='sagaLight'&&startWatch(state,r,Number(k)))startRoad();

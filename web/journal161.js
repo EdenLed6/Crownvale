@@ -133,9 +133,9 @@ function objective260(s,g=activeQuest(s)){
  }else if(/^case[0-2]$/.test(key)){
   const i=Number(key.slice(4));
   where='Tales › '+casePlaces[i];
-  action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
   const c=caseRecord(s,i);
-  if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c);progress=trailCount270(c)}
+  action=g.done?g.title:c.mask===63?'Make a deduction':i===0?'Find Kit’s clues':'Find clues';
+  if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c)}
  }else if(key==='pale'){
   where='Briarwood · Tales › Pale King';
   if(reward)reward='65 XP · Pale Fang · +4 attack';
@@ -165,7 +165,7 @@ function focusObjective260(root,g){
   marker.innerHTML=icon(g.pic)+'<span></span>';
   const badge=marker.querySelector('span');
   note.querySelector('b').before(marker);
-  badge.textContent=(obj.action!==g.title?g.title:category161(g))+' · '+obj.progress;
+  badge.textContent=(obj.action!==g.title?g.title:category161(g))+' · '+(g.phase?g.phase+' · ':'')+obj.progress;
   note.querySelector('b').textContent=obj.action;
   const route=note.querySelector(':scope > span');
   if(route)route.textContent=obj.where;

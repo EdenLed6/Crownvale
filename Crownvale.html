@@ -1310,6 +1310,10 @@ body:has(.cvChart,.mapWindow) :is(#hud,#pins){visibility:hidden}
 
 .card.cvChart.paperMode7{background:#352635}
 .cvTerrain canvas.atlasPaper7{pointer-events:none;position:absolute;inset:auto;transform:translate(-50%,-50%);max-width:none;max-height:none;display:block}
+#modal .cvChart .atlasTools button[data-do="sagaCrew"]{flex-basis:21px}
+@media(max-width:339px){
+ #modal .cvChart .atlasTools button[data-do="sagaCrew"]{font-size:10.5px;letter-spacing:-.35px}
+}
 
 .roadScene{--hill:#9fa95f;--pine:#275641;position:absolute;inset:0;pointer-events:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:var(--top) var(--right) var(--bottom) var(--left);gap:10px;justify-items:center;background:radial-gradient(ellipse at 50% 40%,#596d4e,#162626 85%)}
 .roadScene.dry{--hill:#d09b56;--pine:#945432}.roadScene.snow{--hill:#d5e6db;--pine:#507884}
@@ -5748,6 +5752,8 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 .route270 small,.brief270 small{display:block;color:#d3efdf;font-size:13px;margin:3px 0;line-height:1.24}
 .local270{padding:4px 8px}
 .local270 summary{line-height:44px;color:#ffdf9e}
+.routeChoice290{margin:8px 0;text-align:center;color:#ffdf9e}
+.routeChoice290>b{display:block;border-top:1px solid #725047;padding-top:7px}
 .mission270,.brief270{display:grid;text-align:center;gap:6px;justify-items:center}
 .brief270{color:#ffe2a6;align-self:center;line-height:1.22;font-size:15px}
 .brief270 strong{font-size:19px}
@@ -5773,6 +5779,8 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 .land270>.cart270{left:50%;top:26%;width:90%;display:grid;justify-items:center;background:#202230da;padding:6px;color:#ffda95;font-size:15px;border-radius:20px}
 .cart270 i{display:block;width:35px;height:35px}
 .land270 .cart270 svg{width:100%;height:100%}
+.sagaNext:has(.sealHelp290) .sagaTile{margin-block:6px 2px;padding-block:6px}
+.sagaNext .sealHelp290{display:block;text-align:center;font:700 13px/1.2 Nunito;color:#ffedcb}
 
 .hrBook .crewDoor270,.companionPanel270 .crewSwap270,.companionPanel270 .crewCancel270 {
  display:flex;align-items:center;gap:8px;width:100%;min-height:48px;
@@ -5785,6 +5793,9 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 .sagaSheet .companionPanel270{font-size:14px;color:#fff0d5;line-height:1.42}
 .sagaSheet .companionPanel270 h3{margin:11px 0 3px}
 .sagaSheet .companionPanel270 h3:first-child{margin-top:0}
+.companionPanel270 .partySeats span{align-content:center;min-height:52px}
+.companionPanel270 .partySeats .portrait15{width:34px;height:38px}
+.crewMember270 .preview270 .crewTalent280{color:#ead0b3}
 .crewPerks270{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;color:#aeefd8;text-align:center;margin:6px 0}
 .crewPerks270 small{display:block;color:#f5e5c3;font-size:13px}
 .crewPerks270 i,.crewMember270 i:not(.portrait15),.crewSwap270 small i{vertical-align:middle;width:19px;height:19px}
@@ -5807,6 +5818,9 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 .crewMember270 .crewTalent280{display:flex;align-items:center;gap:5px;font-size:14px;color:#b8eddc;line-height:1.3;margin:5px 0}
 .crewMember270 .crewVoice280{font-style:italic;margin:4px 0;color:#f8dda2}
 
+#modal [data-do="inquiry:0"] small{text-wrap:balance}
+#modal .caseTop290{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+#modal .caseTop290>span{font:800 13px/1.25 Nunito,sans-serif;color:#a4ede0}
 #modal .trail270{padding-top:5px}
 #modal .trail270 h3{font:800 17px/1.2 Nunito,sans-serif;margin:7px 0;color:#ffdf96}
 #modal .trail270>svg{display:block;width:100%;border:1px solid #ab8153;border-radius:12px}
@@ -5843,12 +5857,15 @@ html.still6 #modal .cases189 .stamp189 circle:first-of-type{animation:none}
 #modal .levels270 button:disabled small{color:#dbc7af}
 #modal .levels270 button[data-do^="step270"]{background:#13514b;color:#fff2bd}
 #modal .levels270 button:active,#modal .routes270 button:active{background:#745032}
-#modal .levels270 .metal270{border-top:1px solid #715744;color:#f8daa3;padding:7px;font:700 13px/1.3 Nunito}
-#modal .bars270{margin:0 8px 7px}
-#modal .bars270 b{flex:1;border-bottom:3px solid #8a7056;color:#e6c999;font:800 14px Nunito;text-align:center}
-#modal .bars270 b.earned{border-color:#5fe1bb;color:#93f4c9}
+#modal .board281 .levels270 h3{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px}
+#modal .bars270 b{color:#e6c999;font:800 16px Nunito}
+#modal .bars270 b.earned{color:#93f4c9}
 #modal .levels270 .ico,#modal .routes270 .ico{width:21px;height:21px;flex:none}
 @media(max-height:365px){#modal .cvChart .book175{overflow:auto}#modal .book175 .questRows175{flex:none}}
+@media(max-height:620px) and (orientation:portrait){
+ #modal .row[data-do^="oathBrief:"],#modal .row[data-do="levels270"]{padding:5px 0}
+ #modal .row[data-do^="oathBrief:"] .prices{margin:2px 0}
+}
 #modal .districts281{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #modal .districts281 button{border:1px solid #876344;background:#261d27;color:#ffecbf;border-radius:8px;display:flex;align-items:center;gap:5px;min-height:48px;padding:5px;font:800 13px Nunito;text-align:left}
 #modal .districts281 .ico{width:20px;height:20px;flex:none}
@@ -8268,9 +8285,9 @@ function winNine(s){
 }
 function sidePanel(){
  const s=state;
- panel('Tales of the Vale','quest',(typeof valleyOffer280==='function'?valleyOffer280(s):'')+
+ panel('Tales of the Vale','quest','<h3>Side quests</h3>'+
  row('nine','heart','The ninth stone',s.moon?'Solved · Moonstone equipped':'Solve the mason’s square for a permanent +15 health.')+
- row('legend','wolf','Hunt the pale king',s.chapter<2?'Complete chapter 2 to unlock.':s.hunts?'Wins · '+s.hunts+' · Pale Fang +4 damage':'65 XP · +4 attack on first victory',s.chapter<2)+caseList(s),false);
+ row('legend','wolf','Hunt the pale king',s.chapter<2?'Complete chapter 2 to unlock.':s.hunts?'Wins · '+s.hunts+' · Pale Fang +4 damage':'65 XP · +4 attack on first victory',s.chapter<2)+caseList(s)+(typeof valleyOffer280==='function'?valleyOffer280(s):''),false);
  guideTales();
 }
 let selected=-1;
@@ -8602,19 +8619,24 @@ function tickTrial280(s){
  if(typeof state!=='undefined'&&s===state&&typeof stopGather==='function')stopGather('');
  return true;
 }
+function clearPay290(id,trial=false){
+ return '+'+steelYield({id,trial})+' starsteel · 3 ore · '+(trial?80:25)+' XP';
+}
 function trialsPanel(){
  const s=state;
- panel('Bell trials','crown','<div class="trialRun15">'+icon('crown')+' Earn one star per objective</div>'+
+ panel('Bell trials','crown','<div class="trialRun15">'+icon('crown')+' One objective per star</div>'+
  zones.map(([name],id)=>{
-  const n=medals(s)[id];
-  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':s.chapter<10?'Finish chapter 10':starRoutes280[id][n][0],n>=3||s.chapter<10);
+  const n=medals(s)[id],tier=n+1;
+  const status=n===3?'Mastered':s.chapter<story.length?'Finish chapter '+story.length:
+   routeInfo('zone:'+id).seconds+'s · Tier '+tier+' · +'+35*tier+'% HP · +'+4*tier+' damage';
+  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),status,n>=3||s.chapter<story.length);
  }).join(''));
 }
 function trialPreview15(id){
  const n=medals(state)[id]+1;
- if(state.chapter<10||state.journey||!zones[id]||n>3)return;
+ if(state.chapter<story.length||state.journey||!zones[id]||n>3)return;
  const route=starRoutes280[id][n-1],steps=route.slice(1).map(k=>starTargets280[k][2]).join(' · ');
- panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><h3>'+route[0]+'</h3><p>'+steps+'</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
+ panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><h3>'+route[0]+'</h3><p>'+steps+'</p><b>'+clearPay290(id,true)+'</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
 }
 function trialStart(s,id,local=false){
  if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
@@ -8671,12 +8693,17 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- panel('Royal oaths','shield',row('levels270','crown','Local challenges','Short routes · No food cost')+'<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
- oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:zones[id][0]+' · '+prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
+ const pledges=oaths.map(([name,,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),
+  state.chapter<chapter?'Finish chapter '+chapter:prompt+prices(oathPay(id)),state.chapter<chapter)).join('');
+ const buy=state.food<18&&state.chapter>=2?cta('market','Buy provisions',''):'';
+ panel('Royal oaths','shield','<div class="rank">18 food per oath · '+state.food+' stored</div><small>Elite foes · +40% health · +7 damage</small>'+
+  pledges+buy+row('levels270','map','Local challenges','Short levels · Trials · Oaths'));
 }
 function oathBrief(id){
- const [name,info,prompt,pic]=oaths[id];
- panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p><h3>Bonus · 60 XP</h3>'+prices(oathPay(id))+'<small>Extra on victory. Full food refund until the first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18));
+ const [name,info,,pic]=oaths[id];
+ panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p>'+
+  '<h3>Dungeon clear</h3><b>'+clearPay290(id)+'</b><h3>Oath kept · Bonus +60 XP</h3>'+prices(oathPay(id))+
+  '<small>Refund until your first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18));
 }
 </script><script>'use strict';
 const cardinal={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
@@ -13332,10 +13359,10 @@ function buildingOffer(t){workshopPage('build');townEditor.offer=t;screen()}
 function steelBoard(){
  const s=state;
  const line=(pic,name,n,req)=>'<div class="benefit">'+icon(pic)+'<span>'+name+(s.chapter<req?'<small>Chapter '+req+'</small>':'')+'</span><b>+'+n+' steel</b></div>';
- panel('Victory rewards','steel','<h3>Starsteel · Equipment</h3><p>Earned on victory. Each destination shows its reward.</p><div class="tierLine">In storage<b>'+icon('steel')+s.steel+'</b></div>'+
- zones.map(([name,,pic,req],id)=>line(pic,name,id+1,req)).join('')+
- line('wolf','The pale king',4,2)+line('crown','Bell trials',6,10)+
- '<small>Royal oaths add a bonus.</small><h3>Iron ore · Building upgrades</h3><div class="tierLine">'+ledgerIcon('ore')+' Ore '+s.domain.ore+ledgerIcon('bars')+' Ingots '+s.domain.bars+'</div><p>Trials and oaths give 3 ore. Saga victories also yield ore. Smelt 3 ore into 1 ingot at the Smithy.</p>',false);
+ panel('Victory rewards','steel','<h3>Starsteel · Equipment</h3><p>Dungeons · Defeat the boss or solve the shrine.</p><div class="tierLine">In storage<b>'+icon('steel')+s.steel+'</b></div>'+
+ zones.map(([name,,pic,req],id)=>line(pic,name,steelYield({id}),req)).join('')+
+ line('wolf','The pale king',steelYield({legend:true}),2)+line('crown','Trial star',steelYield({trial:true}),story.length)+
+ '<small>Oath bonus only if kept.</small><h3>Iron ore · Building upgrades</h3><div class="tierLine">'+ledgerIcon('ore')+' Ore '+s.domain.ore+ledgerIcon('bars')+' Ingots '+s.domain.bars+'</div><p>Trials &amp; oaths · 3 ore on clear<br>Sagas · Varies by region</p><p>Smithy · 3 ore + 5 timber + 4 stone → 1 ingot</p>',false);
 }
 function charterLink(){
  const n=state.charters?.length||0,ready=charterRows.some((_,i)=>charterDone(state,i)&&!state.charters?.includes(i));
@@ -14322,7 +14349,11 @@ function domainAction(a){
 
 const paneHistory=[];
 const canNavigate=a=>isPage(a)&&!(modal.querySelector('.cvChart')&&/^(brief|wildBrief):/.test(a))&&(!modal.querySelector('.sitePanel')||a.startsWith('inspect:'));
-const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|levels270|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
+const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|levels270|oathBrief|previewTrial15|trials|tales|wake42|tales189:(?:board|read-\d+)|inquiry|plan|legend|nine)(?::|$)/.test(a);
+function installPaneBack(){
+ const head=modal.querySelector('.headrow');
+ if(head&&!head.querySelector('.dvBack'))head.insertAdjacentHTML('afterbegin',btn('goBack','‹','dvBack','Go back'));
+}
 function openPane(a,back=false){
  if(a?.startsWith('hr:call:'))return modal.querySelector('.calling5[open]')?.pickCalling(a.slice(8));
  if(a==='goBack'){
@@ -14350,10 +14381,7 @@ function openPane(a,back=false){
   if(exist!==-1)paneHistory.length=exist;
   paneHistory.push({a,top:0,page});if(paneHistory.length>10)paneHistory.shift();
  }
- if(paneHistory.length>1){
-  const head=modal.querySelector('.headrow');
-  if(head&&!head.querySelector('.dvBack'))head.insertAdjacentHTML('afterbegin',btn('goBack','‹','dvBack','Go back'));
- }
+ if(paneHistory.length>1)installPaneBack();
  if(back||/^(marchCell|marchClaim|marchCamp|marchScout|vaultStep|vaultUndo|vaultHint|vaultReset|craft|bulkBuy|buy|sell|bulkSell|train|forgePick|pinSite|pinStudy|plusCrew|minusCrew|school|smelt|convert|policy|sealCity|get|audio|graphics|up)(:|$)/.test(a)){
   const stored=back?paneHistory.at(-1):{top:pos,folds};
   modal.querySelectorAll('.fold').forEach((f,i)=>f.open=!!stored.folds?.[i]);
@@ -15252,17 +15280,18 @@ function sagaPanel(r=sagaRegion(state)){
  if(!book)return sagaAtlas();
  const gate=sagaGate15(s,r);
  let body=sagaBanner(r,book.arc);
- const origin=(modal.querySelector('.cvChart')?atlas23:worldReturn)?.selection;
- if(!gate&&origin&&r===sagaRegion(s)&&typeof localContract270==='function')body+=localContract270(s,origin);
- if(!gate&&b.story===8&&s.routes270?.active?.r===r)body+=resume270(s);
+ const saved=s.routes270?.active?.r===r?s.routes270.active:null;
  if(gate)body+='<div class="sagaLead">◇ Locked · '+gate+'</div>'+(r>sagaRegion(s)?'<small>Current region · '+sagaBooks[sagaRegion(s)].name+'</small>':'')+sagaNote('Prologue',book.story[0]);
  else{
   body+='<div class="sagaChain" aria-label="'+b.story+' of 8 episodes complete">'+book.titles.map((_,i)=>'<b class="'+(i<b.story?'done':i===b.story?'now':'')+'">'+(i<b.story?'✓':i+1)+'</b>').join('')+'</div>';
   if(b.story<8){
    const m=sagaRecommend(s,r,false);
-   if(m?.kind!=='story')body+='<div class="sagaLead">◇ Episode '+(b.story+1)+' · 1 seal needed</div><small>Win an errand, ordeal or new contract'+(r?'':' · Or solve a local case')+'</small>';
-   if(typeof regionalLead270==='function')body+=regionalLead270(s,r);
-   if(m)body+='<section class="sagaNext">'+sagaTile(sagaShowDoor(r,m.kind,m.index),sagaPics[m.kind],m.title,m.kind==='story'?(b.story===7?'Choose your ending':'Full expedition')+' · Episode '+(b.story+1)+' of 8':'Full expedition · +1 seal',true)+'</section>';
+   if(!m)body+='<div class="sagaLead">◇ Episode '+(b.story+1)+' · 1 seal needed</div><small>Win an errand, ordeal or new contract'+(r?'':' · Or solve a local case')+'</small>';
+   if(m){
+    const resume=saved&&same270(saved,r,m.kind,m.index);
+    const tag=m.kind==='story'?'Episode '+(b.story+1)+' of 8':'1 seal needed for episode '+(b.story+1);
+    body+='<section class="sagaNext">'+sagaTile(sagaShowDoor(r,m.kind,m.index),sagaPics[m.kind],m.title,(resume?'Resume · ':'')+tag,true)+(m.kind==='story'?'':'<small class="sealHelp290">Win an errand, ordeal or new contract</small>')+'</section>';
+   }
   }else{
    body+='<div class="sagaLead">✓ Story complete</div><small>'+(b.choice?book.right:book.left)+' · +5 '+['wood','stone','food','coins'][r%2*2+b.choice]+' per Saga win</small>';
    if(typeof taleEnding189==='function'&&r===11)body+=taleEnding189(s);
@@ -15272,9 +15301,10 @@ function sagaPanel(r=sagaRegion(state)){
    const marks=[0,1,2,3].filter(f=>b.watch&1<<f).length;
    if(b.contract.length)body+=sagaTile('sagaWatch:'+r,'fire','Watchfires',marks+' / 4 · Permanent gifts',marks<4);
   }
-  body+='<h3>Optional quests</h3><div class="sagaGrid">'+['bond','city','trial','contract'].map(k=>{
+  body+='<div class="sagaGrid">'+['bond','city','trial','contract'].map(k=>{
    const have=b[k].length,active=have<sagaCounts[k]&&b.story<8&&sagaSeals(s,r)<b.story;
-   return sagaTile('sagaList:'+r+':'+k,k==='bond'?sagaRoles15[r%4][1]:sagaPics[k],k==='bond'?book.friend:sagaLabels[k],(active?'+1 seal · ':'')+(k==='bond'?sagaRecruit15(r):k==='contract'?have+' finished':have+' / '+sagaCounts[k]+(have===sagaCounts[k]?' ✓':'')),active);
+   const resume=saved?.k===k,progress=k==='bond'?sagaRecruit15(r):have+' / '+sagaCounts[k]+(have===sagaCounts[k]?' ✓':'');
+   return sagaTile('sagaList:'+r+':'+k,k==='bond'?sagaRoles15[r%4][1]:sagaPics[k],k==='bond'?book.friend:sagaLabels[k],(resume?'Resume · ':active?'+1 seal · ':'')+progress,active||resume);
   }).join('')+'</div>';
   if(caseSeals189(s,r))body+='<small>'+icon('quest')+'Witnesses · '+caseSeals189(s,r)+' seals · '+(priorVerdict189(s,r)===1?'Scout route':'Guard route')+'</small>';
   if(typeof jobsBoard41==='function')body+=jobsBoard41(s,r).replace('<details class="board41" open','<details class="board41"');
@@ -15296,7 +15326,11 @@ function sagaBenefit15(k,r){
 function sagaMenu(r,k,tab=0){
  const a=sagaBooks[r],b=state.saga.books[r],n=sagaBookProgress(b,k);
  let body=sagaBanner(r,sagaLabels[k]+' · '+n+'/'+sagaCounts[k])+'<small class="sagaLead">'+sagaBenefit15(k,r)+'</small>';
+ const saved=state.routes270?.active;
+ if(saved?.r===r&&saved.k===k)body+=resume270(state);
  if(k==='contract'){
+  const origin=worldReturn?.selection;
+  if(origin&&r===sagaRegion(state)&&typeof localContract270==='function')body+=localContract270(state,origin);
   const marks=[0,1,2,3].map(f=>b.contract.filter(i=>i%4===f).length);
   body+='<div class="sagaTabs">'+sagaFactions.map((v,i)=>btn('sagaList:'+r+':'+k+':'+i,v.replace('The ','')+' · '+marks[i]+'/10','sagaTab'+(tab===i?' selected':''))).join('')+'</div>';
  }
@@ -15329,7 +15363,12 @@ function sagaBrief(r,k,i,selection='standard'){
  const mode=k==='contract'&&!m.replay,policy=k==='story'&&i===7;
  const risk=mode&&selection==='risk',outdoor=mode&&selection==='outdoor',price=sagaPay(s,{...m,risk});
  let body=sagaBanner(r,m.title);
- if(!lock&&!m.replay&&typeof routeButton270==='function'&&selection==='standard'&&!policy)body+=routeButton270(s,r,k,i);
+ const routes=choice=>{
+  const short=typeof routeButton270==='function'?routeButton270(s,r,k,i,choice):'';
+  return short?'<div class="routeChoice290"><small>Same progress · Choose one</small>'+short+'<b>Full expedition</b></div>':'';
+ };
+ const choice=!lock&&!m.replay&&selection==='standard'&&!policy?routes(-1):'';
+ body+=choice;
  if(lock){
   body+='<div class="sagaLead">'+lock.replace('Finish chapter','Finish episode')+'</div>';
   if(k==='city'&&lock.startsWith('Build '))body+='<small>'+sagaBenefit15(k,r)+'</small>'+cta('plan:'+sagaWorkers[r][i],'View building plan');
@@ -15353,7 +15392,7 @@ function sagaBrief(r,k,i,selection='standard'){
    if(k==='trial'&&i===1||r===4||m.variant===1&&risk)body+='<small class="sagaLead">Armor · Dodge, then counter</small>';
   }
   if(mode)body+='<small>'+icon('heart')+(risk&&m.variant===0?Math.floor(health(s)*.55):health(s))+'/'+health(s)+' HP · +1 vote · '+sagaFactions[m.variant]+'</small>';
-  body+='<div class="sagaLead">On victory · '+(m.replay?'Replay ¼ · 18 XP':'60 XP')+(outdoor?' + Field loot':'')+'</div>'+prices(price);
+  body+='<div class="sagaLead">'+(choice||policy?'Either route':'On victory')+' · '+(m.replay?'Replay ¼ · 18 XP':'60 XP')+(outdoor?' + Field loot':'')+'</div>'+prices(price);
   if(!outdoor&&!risk&&earlyRoute280(m))body+='<small class="sagaLead">Finish at the goal · Optional last room +'+steelYield({id:a.zone})+' steel +25 XP</small>';
   if(!r&&k!=='contract')body+=s.chapter<10?sagaNote('Later · Restoration grant','Finish the royal story to collect this grant.'+prices(restorationGoods(k==='city'||k==='trial'?2:1))):'<small class="sagaLead">Restoration grant included</small>';
   if(policy){
@@ -15362,7 +15401,7 @@ function sagaBrief(r,k,i,selection='standard'){
     const x=r%2*2+choice;
     return sagaTile(preview+choice,'crown',(String(choice)===selection?'✓ ':'')+v,sagaFactions[x]+' +9 · +5 '+['wood','stone','food','coins'][x]+' per Saga win',String(choice)===selection);
    }).join('')+sagaCourt15(s,chosen?r%2*2+Number(selection):-1);
-   if(chosen)body+=(typeof routeButton270==='function'?routeButton270(s,r,k,i,+selection):'')+cta(start+selection,'Set out · '+(selection==='1'?a.right:a.left));
+   if(chosen)body+=routes(+selection)+cta(start+selection,'Set out · '+(selection==='1'?a.right:a.left));
   }else body+=cta(outdoor?'sagaField:'+r+':contract:'+i:start+'-1'+(risk?':risk':''),outdoor?'Set out · Outdoors':risk?'Set out · Wager':'Set out');
  }
  if(k!=='story'||lock)body+=sagaNote(k==='bond'?a.friend:'Story',m.description+'<p>'+a.rule+'</p>');
@@ -15390,7 +15429,7 @@ function sagaCrew(compare=-1){
  if(governor)h+='<p>Governor · '+governor.name+' · Trust '+governor.loyalty+'/5</p>';
  h+=sagaNote('Court votes',sagaCourt15(state)+(a.ending>=0?'<div>Final verdict · '+sagaFactions[a.ending]+'</div>':'')+f.map((v,i)=>'<div class="sagaFavor">'+sagaFactions[i]+'<b>'+v+'</b></div>').join(''));
  const fromMap=modal.querySelector('.cvChart,.mapParty10');
- sagaSheet('Party','helm',(fromMap?'<div class="mapParty10">'+h+'</div>':cta('sagas','Region','')+h));
+ sagaSheet('Companions','helm',(fromMap?'<div class="mapParty10">'+h+'</div>':cta('sagas','Region','')+h));
 }
 function sagaRecap(j){
  const m=j.saga,a=sagaBooks[m.region];
@@ -15487,7 +15526,10 @@ function sagaAction(a){
   else{toast('Bench an ally to free a seat');return true}
   save();sagaCrew();
  }else if(op==='sagaList'&&sagaAddress(r,k,0))sagaMenu(r,k,i||0);
- else if(op==='sagaShow'&&sagaAddress(r,k,i))sagaBrief(r,k,i);
+ else if(op==='sagaShow'&&sagaAddress(r,k,i)){
+  const saved=state.routes270?.active;
+  sagaBrief(r,k,i,saved&&same270(saved,r,k,i)&&saved.choice>=0?String(saved.choice):'standard');
+ }
  else if(op==='sagaWatch')watchPanel(r);
  else if(op==='sagaVow')watchPanel(r,Number(k));
  else if(op==='sagaLight'&&startWatch(state,r,Number(k)))startRoad();
@@ -19688,7 +19730,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
  a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
- const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Saga party'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
+ const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Companions'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -20212,7 +20254,7 @@ function chartScene(mode,landscape){
  root.add(pennant);
  return {mode,wide,root,mapCam,chunks,ground,points,city,width,height,routes,man,legs,body,horse,hooves,halo,pennant};
 }
-function drawAtlas(t){
+function drawAtlas(t,backdrop=false){
  const a=atlas23,j=state.journey,travel=j?.road,key=travel?trailKey(j):null;
  const mode=travel?atlasMode(key):a.mode,wide=innerWidth>innerHeight*1.25;
  const skyline=state.town.slice(0,10).map(b=>b.l+':'+(b.paint||0)).join(',')+'|'+(typeof heroKit==='function'?heroKit(state)?.wear.join('.'):'')+'|'+state.blade+'|'+state.coat+'|'+(state.calling5?.kits?.[state.hero?.active]?.item??-1);
@@ -20251,7 +20293,7 @@ function drawAtlas(t){
   x=-width*a.offset[0]/sx;z=-height*(rect.top+H/2-innerHeight/2+a.offset[1])/sy;
   const paperMode=/Android/.test(navigator.userAgent);
   const frame=paperMode?[W,H,sx,sy,...a.offset].join('/') : '';
-  if(paperMode&&field.frame179===frame&&v.ground.material.map.image.parentElement===field)return;
+  if(paperMode&&!backdrop&&field.frame179===frame&&v.ground.material.map.image.parentElement===field)return;
   const bearing=modal.querySelector('.north15');
   const dx=city.x*sx/width+a.offset[0],dz=city.z*sy/height+a.offset[1];
   if(bearing){
@@ -20267,7 +20309,7 @@ function drawAtlas(t){
   if(fitCaption175(field,W,H))return drawAtlas(t);
   if(typeof trail239==='function')trail239(field,v,W,H,sx,sy,a);
   // Inspection uses the same ink and scene coordinates without a WebGL upload on mobile.
-  if(/Android/.test(navigator.userAgent)){
+  if(paperMode&&!backdrop){
    field.frame179=frame;
    const paper=v.ground.material.map.image;
    if(paper.parentElement!==field){
@@ -21151,19 +21193,24 @@ function caseXP270(s,i){
 }
 function caseGuide(s,i){
  const c=caseRecord(s,i);
- if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',progress:trailCount270(c),done:false};
- return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
+ if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',phase:'✓ 6/6 clues',progress:trailCount270(c),done:false};
+ return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':(i===0?'Clues ':'')+clueCount(c)+'/6',done:!!c.choice};
+}
+function caseCaption290(s,i){
+ const g=caseGuide(s,i);
+ const place=g.landmark||casePlaces[i];
+ return [i===0?'Kit':'',place,g.phase,g.progress,g.done?'':caseXP270(s,i)+' XP'].filter(Boolean).join(' · ');
 }
 function caseList(s){
  return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
   const g=caseGuide(s,i);
-  const choice=row('inquiry:'+i,g.pic,title,(g.landmark||casePlaces[i])+' · '+g.progress+(g.done?'':' · '+caseXP270(s,i)+' XP'));
+  const choice=row('inquiry:'+i,g.pic,title,caseCaption290(s,i));
   return i===0?choice.replace(icon(g.pic),badge15('quilt')):choice;
  }).join('');
 }
 function caseHint(s,i){
  const c=caseRecord(s,i);
- if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailAction270(c);
+ if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailCount270(c)+' · '+trailAction270(c);
  return 'Tales › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
 }
 function validCases(records){
@@ -21297,7 +21344,10 @@ function casePanel(i){
  const s=state,story=investigations[i],c=caseFiles(s)[i];
  const prize=([,,k,n])=>ledgerIcon(k)+'+'+n+' '+ledger4[k][0];
  const card=(body)=>{
-  panel(caseNames[i],caseGuide(s,i).pic,'<section class="dossier"><div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(caseGuide(s,i).pic))+(i===0&&c.trail270?trailPlace270(c):casePlaces[i])+'</div>'+body+'</section>',false);
+  const g=caseGuide(s,i),place=!i&&c.trail270?trailPlace270(c):casePlaces[i];
+  const phase=i||c.choice?'':g.phase?g.phase+' · '+g.progress:'Kit · Clues → Rescue';
+  const identity='<div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(g.pic))+place+'</div>';
+  panel(caseNames[i],g.pic,'<section class="dossier">'+(phase?'<div class="caseTop290">'+identity+'<span>'+phase+'</span></div>':identity)+body+'</section>',false);
   return modal.querySelector('.dossier');
  };
  if(!i&&c.trail270&&c.trail270.step<4){trailScenePanel270(s,c,card,finish);return}
@@ -32863,7 +32913,7 @@ function validLamps11(s){
 const purposes11={
  best:['map','For you','Tracked goals and fresh routes'],
  steel:['steel','Starsteel','Forge weapons and armor'],
- ore:['ore','Iron ore','3 ore → 1 ingot at the Smithy'],
+ ore:['ore','Iron ore','Smithy · 3 ore + 5 timber + 4 stone → 1 ingot'],
  ink:['ink','Insight','Spend at the Academy to discover skills'],
  keepsake:['gem','Keepsakes','Three unique finds for your Highkeep'],
  tale:['quest','Stories','Follow a silver pennant or investigate a tale']
@@ -32946,7 +32996,7 @@ function travelLedger11(s){
 }
 function specialTrip11(s,filter){
  const g=activeQuest(s);
- if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Tales<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
+ if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Tales<small>'+caseNames.map((title,i)=>caseCaption290(s,i)).join('<br>')+'</small></div>';
  if(filter!=='best')return '';
  if(guides41(s).some(q=>q.key==='pale')){
   const t=routeInfo('zone:0',s);
@@ -33576,7 +33626,7 @@ function bondResolve13(s,i,step,choice){
 }
 function bondsEntry13(s){
  const ready=s.bonds13?.folk.some(p=>p.ready);
- return btn('bonds13:open',icon('heart')+'Companions'+(ready?' ✓':''));
+ return btn('bonds13:open',icon('heart')+'Campfire'+(ready?' ✓':''));
 }
 function bondBust13(i){
  const shirt=fellowship13[i].hue,skin=['#ab6445','#e49d68','#774730'][i];
@@ -33644,7 +33694,7 @@ function bonds13(i,receipt='',offer=-1){
  if(state.journey||!bondsInit13(state))return;
  const b=state.bonds13;
  if(!b.folk[i])i=b.lead<0?Math.max(0,b.folk.findIndex(p=>p.ready)):b.lead;
- panel('Companions','heart',(typeof campDoor219==='function'?campDoor219():'')+bondPage13(b,i,receipt,offer),false);
+ panel('Campfire','heart',(typeof campDoor219==='function'?campDoor219():'')+bondPage13(b,i,receipt,offer),false);
  modal.firstElementChild.classList.add('bondCard13');
  modal.firstElementChild.dataset.person=i;
  modal.firstElementChild.dataset.pick=offer;
@@ -36055,7 +36105,7 @@ function settings151(local){
   group('sound','bell','Sound',soundtrack.options(true)+'<small>'+(state.sound?'Volume · 0 to 100':'Turn sound on above to preview')+'</small><div class="audioDemo15">'+['triumph','lament'].map((cue,i)=>btn('sample15:'+cue,'▶ '+(i?'Defeat':'Victory'),'','Play '+cue,!state.sound)).join('')+'</div>')+
   group('controls','shield','Controls',shellSettings9()+accessOptions43())+
   group('save','chest','Save & recovery','<small>'+local+'</small>'+cta('records','Transfer or recover','')+'<hr>'+cta('reset','New game','red'))+
-  group('about','codex','About & support','<small>Crownvale 28.1 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
+  group('about','codex','About & support','<small>Crownvale 29.0 · Offline guest</small>'+cta('privacy','Privacy & credits','')+support151()+
    '<details class="feedback151"><summary>Optional feedback</summary>'+report1810()+diaryTools10()+diary8(state)+'</details>')+'</div>';
 }
 function gestureDemo151(k){
@@ -36119,7 +36169,7 @@ function probeText1810(){
   const ms=percentile1810(r,.95);
   return scene+' · '+Math.round(r.total/1000)+'s · P95 '+ms+(ms===500?'+':'')+' ms · '+r.slow+' slow · '+Math.round(r.auto/1000)+'s auto';
  });
- return ['Crownvale 28.1 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
+ return ['Crownvale 29.0 · '+(state.quality?'High detail':'Battery saver'),...result].join('\n');
 }
 function report1810(){
  const cmd=(id,label)=>'<button type="button" data-probe1810="'+id+'">'+label+'</button>';
@@ -37913,9 +37963,9 @@ function objective260(s,g=activeQuest(s)){
  }else if(/^case[0-2]$/.test(key)){
   const i=Number(key.slice(4));
   where='Tales › '+casePlaces[i];
-  action=g.done?g.title:caseRecord(s,i).mask===63?'Make a deduction':'Find clues';
   const c=caseRecord(s,i);
-  if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c);progress=trailCount270(c)}
+  action=g.done?g.title:c.mask===63?'Make a deduction':i===0?'Find Kit’s clues':'Find clues';
+  if(i===0&&c.trail270&&!c.choice){where=trailPlace270(c);action=trailAction270(c)}
  }else if(key==='pale'){
   where='Briarwood · Tales › Pale King';
   if(reward)reward='65 XP · Pale Fang · +4 attack';
@@ -37945,7 +37995,7 @@ function focusObjective260(root,g){
   marker.innerHTML=icon(g.pic)+'<span></span>';
   const badge=marker.querySelector('span');
   note.querySelector('b').before(marker);
-  badge.textContent=(obj.action!==g.title?g.title:category161(g))+' · '+obj.progress;
+  badge.textContent=(obj.action!==g.title?g.title:category161(g))+' · '+(g.phase?g.phase+' · ':'')+obj.progress;
   note.querySelector('b').textContent=obj.action;
   const route=note.querySelector(':scope > span');
   if(route)route.textContent=obj.where;
@@ -38261,6 +38311,7 @@ function paintMap175(s,places,data,filter,focus){
     el.setAttribute('aria-label','Tracked quest, '+el.getAttribute('aria-label'));
    }
    const info=g.ready?'':g===tracked?progress17(g):g.progress;
+   if(g.phase)el.setAttribute('aria-description',g.phase+' · '+info);
    el.insertAdjacentHTML('beforeend','<span class="lead175" aria-hidden="true"><b>'+escapeVale(g.title)+'</b>'+(info?'<em>'+escapeVale(info)+'</em>':'')+'</span>');
   }
  }
@@ -38309,7 +38360,8 @@ function mapBook175(){
   const select=!g.local&&(kind==='offer'||kind==='secondary'&&choices.has(g.key));
   const current=g.key===active?.key;
   const next=current&&active.action!==g.title&&!g.ready?active.action+' · ':'';
-  const label=(current?'Tracked · '+next:g.key==='main'?'Campaign · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
+  const subject=g.key==='case0'?'Kit · ':g.key==='lantern250'&&!(state.places219?.i)?'Lamplighter · ':'';
+  const label=subject+(current?'Tracked · '+next:g.key==='main'?'Campaign · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.phase?' · '+g.phase:'')+(g.minRisk?' · Risk '+g.minRisk+'+':'');
   const row='<'+tag+(current?' aria-current="step"':'')+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(progress17(g)||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
@@ -38390,7 +38442,7 @@ function sites179(s,order){
   const art270=key==='case0'&&typeof trailArt270==='function'?trailArt270(s):'';
   const art='<svg class="etch179" viewBox="0 0 40 40" stroke="#4b2c22" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'+(art270||siteArt179[i])+'</svg>';
   const trail=art270?' data-stop270="'+caseRecord(s,0).trail270.step+'"':'';
-  return '<button'+trail+' data-place179="'+key+'" data-index="4" data-site179="'+i+'" class="'+(chosen?'cvPin site175':'hamlet179')+'" data-do="'+(i===3?'nine':'inquiry:'+i)+'" aria-label="'+name+'">'+art+(chosen?'<span class="cvRibbon"><span>'+name+'</span><small>'+(art270?'Rescue':'Side quest')+'</small></span>':'')+'</button>';
+  return '<button'+trail+' data-place179="'+key+'" data-index="4" data-site179="'+i+'" class="'+(chosen?'cvPin site175':'hamlet179')+'" data-do="'+(i===3?'nine':'inquiry:'+i)+'" aria-label="'+name+'">'+art+(chosen?'<span class="cvRibbon"><span>'+name+'</span><small>'+(art270?g.phase:'Side quest')+'</small></span>':'')+'</button>';
  }).join('');
 }
 const trailSeats270=[[[.23,.815],[.235,.665],[.53,.35],[.61,.435],[.3,.575]],[[.49,.692],[.345,.72],[.365,.49],[.475,.58],[.62,.755]]];
@@ -42481,11 +42533,15 @@ function placeGuide219(s){
  const i=s.places219?.i||0,d=scenes219[i];
  return {title:d?.title||'The Lantern Road',clue:d?road219.goal(s.places219||road219.initial(0)):'Ten lamps lit',progress:i+'/10',where:'Briarwood',key:'zone:0',done:i===10};
 }
+function placeCaption290(s,i){
+ const route=i===0?'Lamplighter':'Story';
+ return (s.places219?'Resume':'Enter')+' · '+route+' · '+(i+1)+'/10 · +'+(35+10*i)+' XP';
+}
 function placeOffer219(s,key){
  const q=placeGuide219(s),i=s.places219?.i||0;
  if(key!=='zone:0'&&key!=='zone:'+Math.min(3,Math.floor(i/3)))return '';
  if(q.done)return '<small class="lanternDone219">✓ Ten lamps · '+(s.places219.end==='refuge'?'Refuge funded':'Witnesses safe')+'</small>';
- return btn('enter219',icon('fire')+'<span><b>'+q.title+'</b><small>Lantern Road · '+(i+1)+'/10 · +'+(35+i*10)+' XP</small></span><b>›</b>','enter219');
+ return btn('enter219',icon('fire')+'<span><b>'+q.title+'</b><small>'+placeCaption290(s,i)+'</small></span><b>›</b>','enter219');
 }
 function townLanterns219(s){
  const n=s.places219?.i;if(!n||s.front16)return;
@@ -42993,7 +43049,7 @@ function legendGuide219(s){
  if(i<0||paths[i].length===3)return null;
  const p=paths[i],task=tale219(i,p);
  return {title:legends219[i][0]+' · '+task[0],clue:p.length===2?'Hear the ending':goals219[task[2]]+' · Return alive',
-  where:p.length===2?'Companions · Campfire':'Frontiers · '+regions23[task[1]].name,progress:p.length+'/3'};
+  where:p.length===2?'Campfire · Stories':'Frontiers · '+regions23[task[1]].name,progress:p.length+'/3'};
 }
 function legendPreview219(s,j){
  const g=legendGuide219(s);
@@ -43013,7 +43069,7 @@ function legendReturn219(s,j,won){
  const p=v.paths[i],task=tale219(i,p),name=legends219[i][0];
  let msg='';
  if(p.length===1&&task[1]===j.expanse&&[()=>won&&j.cleared,()=>j.found===3,()=>exploration(j)>=55,()=>won&&j.cleared&&j.hp*2>health(s)][task[2]]()){
-  v.paths[i]+='!';msg=' · Companions › Campfire';s.xp+=30;msg+=' · +30 XP';
+  v.paths[i]+='!';msg=' · Campfire › Stories';s.xp+=30;msg+=' · +30 XP';
  }
  if(won&&j.cleared){
   const rank=rankLegend219(s,i);
@@ -43046,7 +43102,7 @@ function portraitLegend219(i){
 }
 function campDoor219(){
  const v=legendFolk219(state),ready=v.paths.filter(x=>x.length===2).length;
- return btn('legend219:camp-'+Math.max(0,v.lead),icon('fire')+'Campfire · '+(ready?ready+' ready':v.lead<0?'8 stories':legends219[v.lead][0])+' ›','campDoor219');
+ return btn('legend219:camp-'+Math.max(0,v.lead),icon('fire')+'Stories · '+(ready?ready+' ready':v.lead<0?'0/8 started':legends219[v.lead][0])+' ›','campDoor219');
 }
 function camp219(i){
  const {lead,paths}=legendFolk219(state),p=paths[i],meta=legends219[i],partner=legends219[partner219(i,p)],row=tale219(i,p);
@@ -43060,8 +43116,8 @@ function camp219(i){
  const body='<article class="camp219" style="--glow:'+meta[3]+'"><nav>'+faces+'</nav><section><div class="who219">'+icon(meta[2])+'<strong>'+meta[0]+' · '+meta[1]+'</strong><b>'+p.length+'/3</b></div>'+story+
  '<div class="skill219">'+meta[4]+' per rank<small>'+(lead===i?'Traveling · Rank '+rankLegend219(state,i):p?'Resting':'Choose a path to travel')+'</small></div>'+
  (p&&lead!==i&&p.length!==2?choose('lead','Travel with '+meta[0],'Other stories stay saved'):'')+
- '</section>'+btn('bonds13:open','‹ Companions','campDoor219')+'</article>';
- panel('Campfire','fire',body,false);
+ '</section>'+btn('bonds13:open','‹ Campfire','campDoor219')+'</article>';
+ panel('Stories','fire',body,false);
 }
 function legendAction219(arg){
  if(state.journey||modal.hidden||!/^(camp|lead|a|b|0|1)-[0-7]$/.test(arg)||!modal.querySelector('[data-do="legend219:'+arg+'"]'))return;
@@ -43621,8 +43677,8 @@ function activity229(parent,key,guides,destination){
  const story=scroll.querySelector('.enter219');
  if(story){
   const q=placeGuide219(state),i=state.places219?.i||0;
-  story.innerHTML=storyPin229(state,'zone:0')+'<span><b>'+escapeVale(q.title)+'</b><small>'+(state.places219?'Resume':'Enter')+' story · '+(i+1)+'/10 · +'+(35+10*i)+' XP</small></span><b aria-hidden="true">›</b>';
-  story.setAttribute('aria-label',(state.places219?'Resume':'Enter')+' Lantern Road story · '+q.title+' · '+q.clue);
+  story.innerHTML=storyPin229(state,'zone:0')+'<span><b>'+escapeVale(q.title)+'</b><small>'+placeCaption290(state,i)+'</small></span><b aria-hidden="true">›</b>';
+  story.setAttribute('aria-label',(state.places219?'Resume':'Enter')+' Lantern Road story · '+q.title+' · '+(i===0?'Lamplighter · ':'')+q.clue);
   story.dataset.credit229='no';
   scroll.prepend(story);
  }
@@ -45774,22 +45830,16 @@ function routeButton270(s,r,k,i,choice=-1){
  if(!o)return '';
  const [title,pic,goal]=forms270[o.type],active=s.routes270?.active;
  const resume=same270(active,r,k,i)&&active.choice===choice;
- return btn('regional270:start:'+card270(r,k,i)+':'+choice,icon(pic)+'<span><strong>'+(resume?'Resume · ':'')+title+'</strong><small>'+goal+'</small></span><b>+60 XP</b>','route270');
+ return btn('regional270:start:'+card270(r,k,i)+':'+choice,icon(pic)+'<span><strong>'+(resume?'Resume · ':'Short · ')+title+'</strong><small>'+goal+'</small></span><b>+60 XP</b>','route270');
 }
 function resume270(s){
  const o=s.routes270?.active;
  return o?routeButton270(s,o.r,o.k,o.i,o.choice):'';
 }
-function regionalLead270(s,r){
- const o=s.routes270?.active,m=sagaRecommend(s,r,false);
- const next=m&&!same270(o,r,m.kind,m.index)?routeButton270(s,r,m.kind,m.index):'';
- const context=next?'<small>'+(m.kind==='story'?'Episode '+(m.index+1):'Earn 1 seal')+' · '+m.title+'</small>':'';
- return (o?.r===r?resume270(s):'')+context+next;
-}
 function localContract270(s,key){
  if(s.chapter<2||!(/^(zone:[0-3]|land:\d+)$/.test(key)))return '';
  const r=sagaRegion(s),zone=key.startsWith('zone:'),id=+key.split(':')[1];
- const i=sagaList(s,r,'contract').find(i=>zone?i%4===id:fieldOrder(r,i).land===id);
+ const i=sagaList(s,r,'contract').find(i=>!same270(s.routes270?.active,r,'contract',i)&&(zone?i%4===id:fieldOrder(r,i).land===id));
  if(i===undefined)return '';
  return '<details class="local270"><summary>'+routeInfo(key).name+' · '+forms270[style270(s,r,'contract',i)][0]+'</summary>'+routeButton270(s,r,'contract',i)+prices(sagaPay(s,sagaJob(s,r,'contract',i)))+'</details>';
 }
@@ -45920,9 +45970,9 @@ function companionsPanel270(compare=-1){
   h+=btn('sagaCrew','Cancel','crewCancel270');
   return show(h+'</section>');
  }
- h+='<h3>'+(count?'Travelling with you · '+count+'/2':'Each ally brings')+'</h3>';
- const party=count||1;
- h+='<div class="crewPerks270">'+[['sword',party,'Damage'],['map',party*.75,'Sight'],['quest',5*party,'Case XP']].map(([pic,num,label])=>
+ h+='<h3>Travelling with you · '+count+'/2</h3>';
+ h+='<div class="partySeats">'+seats.map(r=>'<span>'+(r<0?'○ Empty':sagaPortrait15(r)+'<b>'+sagaBooks[r].friend+'</b>')+'</span>').join('')+'</div>';
+ if(count)h+='<div class="crewPerks270">'+[['sword',count,'Damage'],['map',count*.75,'Sight'],['quest',5*count,'Case XP']].map(([pic,num,label])=>
   '<span>'+icon(pic)+' +'+num+'<small>'+label+'</small></span>').join('')+'</div>';
  const unlocked=sagaRegion(state);
  const people=a.books.map((b,i)=>i).filter(r=>r<=unlocked||a.books[r].bond.length>=2);
@@ -45936,7 +45986,7 @@ function companionsPanel270(compare=-1){
   if(place!==last)h+='<h3>'+(place===1?'Working in town':'Recruit companions')+'</h3>';
   last=place;
   h+='<article class="crewMember270"><div class="crewName270">'+heading(r)+'</div>';
-  if(typeof allyCard280==='function')h+=allyCard280(state,r);
+  if(typeof allyCard280==='function')h+='<div class="'+(place===0?'active270':'preview270')+'">'+(place===0?'':'<small>When travelling</small>')+allyCard280(state,r)+'</div>';
   if(place===2){
    h+='<div>'+sagaBooks[r].name+' · '+n+'/2 errands to recruit</div>';
   }else{
@@ -46050,11 +46100,11 @@ function animateCompanions270(t){
 
 // The original six clues and final choice remain in the case record.
 const rescueStops270=[
- ['Thimble Row','Match the torn hem'],
- ['Cart road','Follow the wheel marks'],
- ['Reed camp','Reach the watch tent'],
+ ['Thimble Row','Match cloth'],
+ ['Cart road','Track wagon'],
+ ['Reed camp','Reach tent'],
  ['Watch tent','Signal Kit'],
- ['Mill landing','Choose an escape']
+ ['Mill landing','Plan escape']
 ];
 const approach270={
  stealth:['wait','cross','cross','wait','cross'],
@@ -46063,7 +46113,7 @@ const approach270={
 };
 function trailPlace270(c){return rescueStops270[c.trail270.step][0]}
 function trailAction270(c){return rescueStops270[c.trail270.step][1]}
-function trailCount270(c){return (c.trail270.step+1)+'/5'}
+function trailCount270(c){return 'Rescue '+(c.trail270.step+1)+'/'+rescueStops270.length}
 function validTrail270(t){
  if(!t||Object.keys(t).length!==3||!Number.isInteger(t.step)||t.step<0||t.step>=5||!Number.isInteger(t.beat)||t.beat<0)return false;
  const route=typeof t.way==='string'&&Object.hasOwn(approach270,t.way);
@@ -46264,19 +46314,19 @@ function renderStep270(j){
  if(j.stepWon270)area.dataset.do='leave';
 }
 function levelPane270(s,id){
- const done=s.steps270?.[id]||0,stars=medals(s)[id],tier=stars+1;
- const [title,,goal,pic,chapter]=oaths[id],rank=done+1;
- const name=done<3?'Level '+rank+' · '+steps270[id][done][0]:stars<3?'Level '+(3+tier)+' · Bell trial':'All levels won';
- const bar=Array.from({length:6},(_,k)=>'<b class="'+(k<3?k<done?'earned':'':k<3+stars?'earned':'')+'">'+(k<3?k+1:'★')+'</b>').join('');
- const entry=(op,pic,main,cost,off)=>btn(op,icon(pic)+'<span>'+main+'<small>'+cost+'</small></span>'+(off?icon('lock'):'›'),'launch270','',off);
- const quest=done<3?entry('step270:'+id,'map','Start level '+rank,'+'+stepXp270(rank)+' XP · Return after the goal',false):'';
- const after=stars===3?'All 3 stars earned':s.chapter<story.length?'Finish chapter '+story.length:starRoutes280[id][stars][0]+' · 80 XP';
- const challenge=entry('previewTrial15:'+id,'crown','Bell trial · '+(stars===3?'★★★':'Level '+(3+tier)),after,stars===3||s.chapter<story.length);
- const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food',false):'';
- const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · Optional',s.chapter<chapter?'Finish chapter '+chapter:goal+' · 18 food',s.chapter<chapter);
- return '<div class="levels270"><div id="steps270" data-zone="'+id+'"><div class="bars270" aria-label="'+(done+stars)+' of 6 won">'+bar+'</div>'+
-  '<h3>'+zones[id][0]+'</h3><small>'+name+'</small>'+quest+challenge+pledge+food+
-  '<div class="metal270">'+ledgerIcon('ore')+' Trials &amp; oaths · 3 ore on clear<br>Smithy · 3 ore → 1 ingot</div></div></div>';
+ const done=s.steps270?.[id]||0,stars=medals(s)[id];
+ const [title,,goal,pic,chapter]=oaths[id];
+ const entry=(op,pic,main,detail,off=false)=>btn(op,icon(pic)+'<span>'+main+'<small>'+detail+'</small></span>'+(off?icon('lock'):'›'),'launch270','',off);
+ const quest=done<3?entry('step270:'+id,'map','Level '+(done+1)+' · Free · +'+stepXp270(done+1)+' XP',steps270[id][done][0]):'<small>✓ All short levels complete</small>';
+ const bar=Array.from({length:3},(_,k)=>'<b class="'+(k<stars?'earned':'')+'">'+(k<stars?'★':'☆')+'</b>').join('');
+ const after=stars===3?'All stars earned':s.chapter<story.length?'Finish chapter '+story.length:starRoutes280[id][stars][0]+' · 80 XP';
+ const challenge=entry('previewTrial15:'+id,'crown',stars===3?'Mastered':'Star '+(stars+1)+' of 3',after,stars===3||s.chapter<story.length);
+ const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · 18 food',s.chapter<chapter?'Finish chapter '+chapter:goal,s.chapter<chapter);
+ const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food'):'';
+ return '<div class="levels270"><div id="steps270" data-zone="'+id+'">'+
+  '<h3>Short levels · '+done+'/3</h3>'+quest+
+  '<h3>Bell trials'+(s.chapter>=story.length?' · Chapter '+story.length:'')+'<span class="bars270" aria-label="'+stars+' stars of 3">'+bar+'</span></h3>'+challenge+
+  '<h3>Optional oath</h3>'+pledge+food+'<small class="metal270">'+ledgerIcon('ore')+' Trials and oaths · +3 ore on clear</small></div></div>';
 }
 function showLevels270(id){
  if(!Number.isInteger(id)||!zones[id]||state.chapter<zones[id][3]||state.journey)return;
@@ -46669,7 +46719,7 @@ function createVale280(s,id){
 }
 function valleyOffer280(s){
  const n=s.vale280?.ends?.filter(e=>e>=0).length||0;
- return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Explore the valley</small></span>›','valeDoor280');
+ return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · '+(s.vale280?.ends?.[0]>=0?'Explore the valley':'Nell · Village inn')+'</small></span>›','valeDoor280');
 }
 function valeList280(){
  const sites=[
@@ -46700,7 +46750,7 @@ function valeBrief280(id){
  if(!a)return;
  const options=won?'<small>Replay · Your first ending and rewards stay saved.</small>':
   a.ends.map(e=>'<div class="valePay280">'+e.label+prices(e.pay)+'</div>').join('');
- panel(a.title,a.pic,'<p>'+a.blurb+'</p><h3>'+a.goal+'</h3>'+options+cta('vale:start:'+id,'Set out'+(won?'':' · +'+rewards280[id]+' XP')),false);
+ panel(a.title,a.pic,(id===0?'<small>Briarwood · Village inn</small>':'')+'<p>'+a.blurb+'</p><h3>'+a.goal+'</h3>'+options+cta('vale:start:'+id,'Set out'+(won?'':' · +'+rewards280[id]+' XP')),false);
 }
 function nextVale280(j){
  const v=j.vale280,id=v.id,p=v.phase,at=i=>valePoint280(sites280[id][i]);
@@ -46719,7 +46769,7 @@ function valeTask280(j){
  const v=j.vale280,p=v.phase,id=v.id;
  if(v.ready)return 'Mission complete';
  if(v.failed)return 'Defeat';
- if(id===0)return ['Ask at the inn','Find Nell’s prints','Follow the red wool','Reach Nell’s shelter','Lead Nell home'][p];
+ if(id===0)return ['Ask at the village inn','Find Nell’s prints','Follow the red wool','Reach Nell’s shelter','Lead Nell home'][p];
  if(id===1)return p?'Escape to the ferry':'Steal orders or kill the captain';
  if(id===2)return !p?'Start the caravan':v.progress===1?'Unload at the outpost':'Guard the wagons · '+Math.round(v.progress*100)+'%';
  if(id===3)return v.bits!==3?'Trace the spills · '+p+'/2':p===2?'Parley or attack':'Defeat the alchemist';
@@ -47229,6 +47279,8 @@ const chapter=()=>story[state.chapter],complete=()=>chapter()?.[4](state);
 const xpNeed=l=>45*(l-1)**2;
 let worldReturn=null;
 function rememberWorld(){
+ // Android normally paints the chart over the last 3D frame. Replace that frame before hiding the chart.
+ if(modal.querySelector('.paperMode7 .cvTerrain'))drawAtlas(last*.001,true);
  const {mode,scale,offset,selection,tier,under43,filter175,focus175}=atlas23;
  // Keep earlier menus in the bounded stack. Map layers and pin sheets share one entry.
  const entry={a:'travel',page:'travel',top:0};
@@ -47266,7 +47318,10 @@ function panel(title,pic,body,showTrail=true){
  if(modal.querySelector('.cvChart')&&!state.journey)rememberWorld();
  modal.hidden=false;
  modal.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+title+'" class="card"><header><div class="headrow">'+icon(pic)+'<h2>'+title+'</h2>'+btn('close','×','round','Close')+'</div>'+(showTrail&&!worldReturn&&title!=='Privacy'&&title!=='Licenses'?trailBar():'')+'</header>'+body+'</section>';
- if(worldReturn)modal.firstElementChild.classList.add('mapWindow');
+ if(worldReturn){
+  modal.firstElementChild.classList.add('mapWindow');
+  installPaneBack();
+ }
  const nub=document.querySelector('.stick div');if(nub)nub.style.transform='';
 }
 function closePanel(){

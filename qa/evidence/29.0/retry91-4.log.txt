@@ -1,0 +1,20 @@
+
+BEGIN tales290 2027-01-02T02:36:34.567Z
+PASS Tales order, three inn labels, rescue stages and saved progress at 320x568, 568x320, 360x740
+
+PASS tales290 2027-01-02T02:36:39.796Z
+
+BEGIN challenges290 2027-01-02T02:36:39.797Z
+PASS four oaths, eight payout states, independent stars and levels, optional room reward, three viewports
+
+PASS challenges290 2027-01-02T02:36:42.457Z
+
+BEGIN levels280 2027-01-02T02:36:42.459Z
+PASS restored toolbar and live trial via map, 12 routes and 96 simulated completions, legacy medal recovery, maximum rooms and actions [ 6, 14 ]
+
+PASS levels280 2027-01-02T02:36:51.855Z
+
+BEGIN world15-sagas 2027-01-02T02:47:15.524Z
+PASS Saga locks, seals, preview, vote, crew exchange, detour and camp
+
+PASS world15-sagas 2027-01-02T02:47:18.819Z

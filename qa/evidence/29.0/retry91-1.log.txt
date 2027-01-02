@@ -1,0 +1,21 @@
+
+BEGIN sagas-ui 2027-01-02T02:36:34.556Z
+PASS saga touch, brief, fog, map navigation, reload, combat, award, advancement, return, finale choices, companions, typed contract stakes and reload at three viewports
+
+PASS sagas-ui 2027-01-02T02:36:57.517Z
+
+BEGIN campaign270 2027-01-02T02:47:15.514Z
+PASS 96 episodes, 84 seal quests, 15 mechanics, 12 policy decisions, checkpoint round trips and payment guards
+
+PASS campaign270 2027-01-02T02:47:17.371Z
+
+BEGIN sagas 2027-01-02T02:47:17.372Z
+PASS 10000 reachable expeditions 10000 layouts, 8..24 rooms, 10 goals
+PASS 672 first clears, 1054 wings, 96 chapters, ending, migration, hero loot, 4 endings, optional wagers, stage restore, repeat safeguards. Navigation simulation substitutes combat wins and puzzle solutions.
+
+PASS sagas 2027-01-02T02:47:18.764Z
+
+BEGIN oaths 2027-01-02T02:47:18.764Z
+PASS four elite oaths, food cost, vault gate, damage failure, no healing, counter armor, single payouts
+
+PASS oaths 2027-01-02T02:47:18.819Z

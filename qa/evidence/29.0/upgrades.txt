@@ -1,0 +1,14 @@
+    versionCode=51 minSdk=26 targetSdk=36
+    versionName=26.0
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+    versionCode=55 minSdk=26 targetSdk=36
+    versionName=29.0
+    versionCode=54 minSdk=26 targetSdk=36
+    versionName=28.1
+Performing Streamed Install
+Success
+Starting: Intent { cmp=games.crownvale.realm/.RealmActivity }
+    versionCode=55 minSdk=26 targetSdk=36
+    versionName=29.0

@@ -1,0 +1,487 @@
+
+BEGIN outdoor 2027-01-02T02:29:59.059Z
+wood 12 scout treeheart 3 -1.6 -5.1
+PASS wood 69 percent charted, completion and reload
+coast 12 scout wreck 3 4.6 -7.4
+coast 24 landing landing 3 0.8 13.4
+PASS coast 83 percent charted, completion and reload
+dunes 12 scout obelisk 3 -6.8 -9.1
+dunes 24 scout obelisk 3 9.5 -2.1
+PASS dunes 80 percent charted, completion and reload
+
+PASS outdoor 2027-01-02T02:31:05.411Z
+
+BEGIN bestiary23 2027-01-02T02:31:05.412Z
+Bestiary {
+  names: 140,
+  bodies: 23,
+  moves: 21,
+  skilled: 80,
+  hold: 15,
+  rolls: 397,
+  seconds: 920
+}
+PASS 100 base encounters, 40 bosses across two tiers, 5000 stats, dormant lords, sight, patrols, telegraphs, delayed shots, rewards and region saves
+PASS 140 WebGL rigs, live warden warning, suspension, restore and touch strike on actual terrain
+
+PASS bestiary23 2027-01-02T02:31:09.212Z
+
+BEGIN stations23 2027-01-02T02:31:09.213Z
+PASS station ownership, missing building refusals, 9 local services, recipes, persistence, 4 phone sizes, v2.2 import and 5 recovered stations
+
+PASS stations23 2027-01-02T02:31:20.608Z
+
+BEGIN build24 2027-01-02T02:31:20.609Z
+PASS touch masking, pending tools, street routing, camera, resource and reload safety
+
+PASS build24 2027-01-02T02:31:26.917Z
+
+BEGIN roads 2027-01-02T02:31:26.918Z
+PASS 48 logistics maps solvable with minimum strength, locked access, restore and no double reward
+
+PASS roads 2027-01-02T02:31:27.048Z
+
+BEGIN vaults 2027-01-02T02:31:27.049Z
+PASS 10000 boards in 12 families, legal hints, solved replay, invalid inputs and completion locks
+
+PASS vaults 2027-01-02T02:31:27.862Z
+
+BEGIN menus25 2027-01-02T02:31:27.864Z
+320 83 station views visited
+640 83 station views visited
+PASS 2.5 station navigation, production, road integrity, trial and legend cues, art availability
+
+PASS menus25 2027-01-02T02:31:38.564Z
+
+BEGIN arrival25 2027-01-02T02:31:38.567Z
+Entrances 960 doors covering hero 0
+
+PASS arrival25 2027-01-02T02:31:51.356Z
+
+BEGIN input25 2027-01-02T02:31:51.358Z
+PASS multitouch, canceled gestures, target lifetime, reset and settings
+
+PASS input25 2027-01-02T02:31:54.672Z
+
+BEGIN town26 2027-01-02T02:31:54.673Z
+Import failures []
+PASS city editing, district, pin, service, fold, study, civic and route awards, chapter recovery and camp touch
+
+PASS town26 2027-01-02T02:32:03.489Z
+
+BEGIN render26 2027-01-02T02:32:03.490Z
+{ valid: true, center: true, large: 0, writes: 0, hidden: true }
+
+PASS render26 2027-01-02T02:32:06.122Z
+
+BEGIN city27 2027-01-02T02:32:06.123Z
+PASS 2 touch layouts, filter Back, pin replacement, bulk trades, study, duplicate removal, recovery
+City checks 85 []
+
+PASS city27 2027-01-02T02:32:14.711Z
+
+BEGIN gestures27 2027-01-02T02:32:14.711Z
+Gesture faults []
+
+PASS gestures27 2027-01-02T02:32:17.914Z
+
+BEGIN hud28 2027-01-02T02:32:17.916Z
+PASS map message, objective, gate, next floor and victory HUD
+
+PASS hud28 2027-01-02T02:32:20.554Z
+
+BEGIN routes28 2027-01-02T02:32:20.554Z
+PASS 480 alternate field contracts, 20 maps, 5 danger levels, credit, validation, touch launch, reload and retreat
+
+PASS routes28 2027-01-02T02:32:28.494Z
+
+BEGIN doors30 2027-01-02T02:32:28.494Z
+entrance {
+  visible: 0,
+  names: [ 'Salvaged planks', 'Cut stone', 'Bread basket', 'track' ],
+  treeCount: 0,
+  unseen: 0,
+  spoils: false,
+  exits: 3
+}
+{
+  models: [
+    'timber',   'masonry',
+    'bread',    'grain',
+    'firewood', 'millstone',
+    'flour',    'coffer',
+    'tablet',   'crate',
+    'elixir',   'archive',
+    'ore',      'fish',
+    'silver',   'slag',
+    'armory'
+  ],
+  rooms: 28,
+  stock: 48,
+  forests: 2,
+  treasuries: 4,
+  secret: 'W'
+}
+PASS physical tap, joystick, resume, discovered map, indoor loot and forest
+
+PASS doors30 2027-01-02T02:32:35.882Z
+
+BEGIN pack-map30 2027-01-02T02:32:35.882Z
+360 36 []
+320 36 []
+740 36 []
+844 36 []
+PASS 144 recovery pins clear of names and screen edges, 12 pack previews
+
+PASS pack-map30 2027-01-02T02:32:38.990Z
+
+BEGIN consequences30 2027-01-02T02:32:38.991Z
+{
+  stock: 54,
+  wood: 63,
+  steel: 12,
+  xp: 80,
+  label: 'Defeat\n' +
+    '×\n' +
+    'Briar wolf · Rend\n' +
+    '−1\n' +
+    'Briarwood\n' +
+    'Found → Kept → Recover here\n' +
+    '\n' +
+    '12 → 9 → 3\n' +
+    '\n' +
+    '8 → 6 → 2\n' +
+    '\n' +
+    '5 → 4 → 1\n' +
+    '\n' +
+    'Return here to recover your pack\n' +
+    '\n' +
+    'Dodge as the warning fills\n' +
+    '\n' +
+    'Break the four seals\n' +
+    'Different trip · Amber Pass\n' +
+    'Level 1 → 2\n' +
+    'Delivered to Crownvale\n' +
+    '9\n' +
+    '6\n' +
+    '1\n' +
+    '4\n' +
+    '+2\n' +
+    '+5\n' +
+    '\n' +
+    'Briarwood · 1 of 7 rooms explored\n' +
+    '\n' +
+    'Journal\n' +
+    'Pale King escaped · 0/1\n' +
+    'Back to town'
+}
+PASS defeat cause, secured XP and steel, reload, canceled trip, one recovery, malformed saves, 15 return layouts
+
+PASS consequences30 2027-01-02T02:32:57.313Z
+
+BEGIN controls32 2027-01-02T02:32:57.314Z
+PASS search, minimap, no unsolicited map or departure in rooms, wild and frontier
+
+PASS controls32 2027-01-02T02:33:01.020Z
+
+BEGIN atlas4 2027-01-02T02:33:01.020Z
+PASS continuous terrain, tracked tale, rewards, party, road bounds and 270 controls
+
+PASS atlas4 2027-01-02T02:33:05.508Z
+
+BEGIN fieldguide4 2027-01-02T02:33:05.508Z
+PASS unified stock, mobile controls, tracking, correct and wrong trips, party and rewards
+
+PASS fieldguide4 2027-01-02T02:33:09.037Z
+
+BEGIN jobs41 2027-01-02T02:33:09.038Z
+PASS 4 simultaneous goals, real reload, route tags, receipts, 10 invalid saves, 96 chapters with 84 deliveries, 336 orders on 36 destinations, 72 board layouts. Combat, puzzles, stock and field progress simulated.
+
+PASS jobs41 2027-01-02T02:33:14.259Z
+
+BEGIN combat42 2027-01-02T02:33:14.260Z
+PASS relics, phases, weapon counters, save and touch { awards: 60, foes: 80, forms: 10, skills: 6, invalid: 10 }
+
+PASS combat42 2027-01-02T02:33:19.493Z
+
+BEGIN duels43 2027-01-02T02:33:19.494Z
+PASS warden formations and relic skills { bosses: 40, rays: 12000, shapes: 10, pairs: 10 }
+
+PASS duels43 2027-01-02T02:33:24.597Z
+
+BEGIN access43 2027-01-02T02:33:24.598Z
+PASS mobile controls, 5 layouts, text, save, audio compressor
+
+PASS access43 2027-01-02T02:33:27.320Z
+
+BEGIN ios43 2027-01-02T02:33:27.320Z
+Prepared 278 local files and 16 embedded clips for iOS
+PASS iOS source assets, local audio, offline Chromium phone smoke, simulated checkpoint eviction, stale mirror and pause/resume. No native run.
+
+PASS ios43 2027-01-02T02:33:30.534Z
+
+BEGIN campaign5 2027-01-02T02:33:30.534Z
+PASS 8 eras, 45 skill pairs, 6 heirlooms, kit persistence, first recruit and verdict weights
+
+PASS campaign5 2027-01-02T02:33:33.296Z
+
+BEGIN realms5 2027-01-02T02:33:33.297Z
+{ turns: 1200, territoryPatterns: 16, wins: 83 }
+PASS border council touch, trust, intelligence, battle, citizen appeals, reload and four mobile layouts
+
+PASS realms5 2027-01-02T02:33:36.669Z
+
+BEGIN bonds8 2027-01-02T02:33:36.669Z
+PASS 36 settlements and divergent rehearsals, paths 14,13,3,3,4,6,13,18,3,3,8,5,3,4,6,10,13,26,4,3,12,8,22,13,9,10,13,34,5,4,12,11,30,13,4,5
+PASS six puzzle interfaces, five mobile layouts, 44px controls, saved moves and practice
+
+PASS bonds8 2027-01-02T02:33:44.110Z
+
+BEGIN field9 2027-01-02T02:33:44.111Z
+PASS field contracts, escape, touch, handedness, trials { posts: 600, pacts: 320 }
+
+PASS field9 2027-01-02T02:33:49.812Z
+
+BEGIN shell9 2027-01-02T02:33:49.813Z
+PASS shell [ 84, 84, 84, 84, 84, 84 ]
+
+PASS shell9 2027-01-02T02:33:54.599Z
+
+BEGIN combat91 2027-01-02T02:33:54.600Z
+Manual, automatic and manual dodge damage {
+  logs: [
+    { mode: 'dungeon', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'dungeon', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'hunt', assist: false, manual: 14, auto: 14, evade: 0 },
+    { mode: 'hunt', assist: true, manual: 10, auto: 10, evade: 0 },
+    { mode: 'field', assist: false, manual: 92, auto: 92, evade: 0 },
+    { mode: 'field', assist: true, manual: 66, auto: 66, evade: 0 }
+  ],
+  death: true
+}
+One-tap Briarwood {
+  start: 108,
+  low: 80,
+  hits: 2,
+  evades: 0,
+  room: 'lair',
+  kills: 2,
+  stopped: true,
+  handoff: true
+}
+PASS automatic and manual incoming damage, optional assistance, manual dodge, fatal blow, one-tap navigation, healing and boss handoff
+
+PASS combat91 2027-01-02T02:33:58.145Z
+
+BEGIN linked-year7 2027-01-02T02:33:58.145Z
+PASS three linked 365-win histories, weekly serialization, 72 cases, 123 deaths, 1095 save validations [{"plan":0,"combined":false,"cases":24,"orders":365,"events":365,"territories":35,"last100":9,"incomeBands":4,"laws":[1,1,1,1,1,1],"bytes":5121},{"plan":1,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":9,"incomeBands":3,"laws":[2,2,2,2,2,2],"bytes":5056},{"plan":2,"combined":false,"cases":24,"orders":365,"events":365,"territories":38,"last100":14,"incomeBands":4,"laws":[1,2,1,2,1,2],"bytes":5119}]
+
+PASS linked-year7 2027-01-02T02:34:00.384Z
+
+BEGIN mysteries7 2027-01-02T02:34:00.385Z
+PASS 48 solutions, 192 verdicts, 64 councils, 5 distinct epilogues, journey credit and 248 corrupt saves
+PASS five phone layouts, touch, resume and outcomes
+
+PASS mysteries7 2027-01-02T02:34:07.320Z
+
+BEGIN controls6 2027-01-02T02:34:07.320Z
+PASS missing synthetic clicks, saved reduced motion, low HP protection, manual override and audible status
+
+PASS controls6 2027-01-02T02:34:10.549Z
+
+BEGIN living6 2027-01-02T02:34:10.549Z
+{"history":[{"style":0,"territory":13,"events":7,"alignments":4,"rulers":16},{"style":1,"territory":27,"events":7,"alignments":4,"rulers":61},{"style":2,"territory":38,"events":7,"alignments":4,"rulers":16},{"style":3,"territory":22,"events":7,"alignments":3,"rulers":57}],"incidents":15,"mixedOrders":1800}
+PASS 7800 active turns, invalid states, peace and war, interrupted decision, four touch layouts, workshop equipment
+
+PASS living6 2027-01-02T02:34:13.637Z
+
+BEGIN battle10 2027-01-02T02:34:13.637Z
+PASS Auto intent lock, stationary resume, 3 handoff layouts, manual rehearsal, safety boundaries, 2 counter windows, one result across reload
+
+PASS battle10 2027-01-02T02:34:18.436Z
+
+BEGIN story10 2027-01-02T02:34:18.436Z
+PASS field clues, both origins and verdicts, saved jobs, 48 working shortcuts and defense returns
+
+PASS story10 2027-01-02T02:34:21.135Z
+
+BEGIN roundtrip10 2027-01-02T02:34:21.135Z
+PASS trip intent, mismatched release, receipt, management targets across four layouts
+
+PASS roundtrip10 2027-01-02T02:34:24.676Z
+
+BEGIN work11 2027-01-02T02:34:24.677Z
+PASS 128 new field decisions, simultaneous imports and stale workshop quotes
+
+PASS work11 2027-01-02T02:34:26.216Z
+
+BEGIN story11-ui 2027-01-02T02:34:26.217Z
+PASS touch opt-in, cancel, read evidence, reload, verdict, healing and scouting at 360 and 320
+
+PASS story11-ui 2027-01-02T02:34:30.645Z
+
+BEGIN ledgers11 2027-01-02T02:34:30.646Z
+PASS advertised base payout, repeat and conditional road settlement fixtures { routes: 250, wilds: 24, rooms: 4, arcs: 12, offers: 60 }
+
+PASS ledgers11 2027-01-02T02:34:34.667Z
+
+BEGIN regalia13 2027-01-02T02:34:34.668Z
+PASS 9 earned powers, thresholds, silhouettes, direct and delayed combat, 4 layouts, craft, gear and reduced motion
+
+PASS regalia13 2027-01-02T02:34:38.181Z
+
+BEGIN watch13 2027-01-02T02:34:38.181Z
+Watches [unique region/duty/rule, regions, goals, rules, pairs, adjacent same land, longest duty run] {
+  rows: [
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      365, 20, 6, 5,
+       30,  0, 1
+    ],
+    [
+      349, 20, 6, 5,
+       30,  0, 2
+    ]
+  ],
+  checks: 365
+}
+PASS 365 simulated returns, save gates, field rules, touch selection
+
+PASS watch13 2027-01-02T02:34:44.763Z
+
+BEGIN siege14 2027-01-02T02:34:44.764Z
+PASS 12 solvable and losable battles, guarded lanes, raid, resume, stale turn, rewards, layouts and Back [
+  '0101',     '00201',
+  '00011',    '002101',
+  '002202',   '0001021',
+  '2111202',  '1220101',
+  '10202121', '01111100',
+  '01202100', '222112102'
+]
+
+PASS siege14 2027-01-02T02:34:48.228Z
+
+BEGIN bench14 2027-01-02T02:34:48.229Z
+PASS missing workshop and study, multi-term search, research to craft touch purchase, 24 matched recipes, 96 mobile recipe layouts
+
+PASS bench14 2027-01-02T02:34:53.219Z
+
+BEGIN city15 2027-01-02T02:34:53.220Z
+PASS C.31/C.33 preview, cancel, confirm, prices, fallback and reloading
+
+PASS city15 2027-01-02T02:34:56.860Z
+
+BEGIN city151 2027-01-02T02:34:56.861Z
+PASS city gestures, durable chapter claim and dismissal, reduced-motion victory priority, three viewport profiles
+
+PASS city151 2027-01-02T02:35:01.775Z
+
+BEGIN atlas161 2027-01-02T02:35:01.776Z
+PASS primary, secondary, offers, reward, locked, Pale King, parallel goals, three screen sizes, 36 route previews, depleted chests, wild hunt exception and keepsakes
+
+PASS atlas161 2027-01-02T02:35:05.623Z
+
+BEGIN probe1810 2027-01-02T02:35:05.624Z
+PASS local timing controls, real town frames, P95, auto split, pauses, menu exclusion, no persistence
+
+PASS probe1810 2027-01-02T02:35:08.396Z
+
+BEGIN continuity1810 2027-01-02T02:35:08.397Z
+{
+  data: [ 36, 36 ],
+  result: [ 'lands', 'active', 'mystery189', 'main' ]
+}
+PASS optional rotation, case map focus, save validation and primary preserved
+
+PASS continuity1810 2027-01-02T02:35:11.260Z
+
+BEGIN city240 2027-01-02T02:35:11.260Z
+PASS real assignment, delivery, individual site clocks, crew sizes, edit, reduced motion, reload and four viewports
+
+PASS city240 2027-01-02T02:35:15.035Z
+
+BEGIN work240 2027-01-02T02:35:15.037Z
+PASS worker portrait selection, quick send, dual sites, walk, reload, named recall, jobs, Council, capacity, legacy, malformed placements and four touch layouts
+
+PASS work240 2027-01-02T02:35:20.210Z
+
+BEGIN guard239 2027-01-02T02:35:20.211Z
+PASS distinct archers, two taps, reload, council troops, regroup, recorded breach playback
+
+PASS guard239 2027-01-02T02:35:25.874Z
+
+BEGIN score219 2027-01-02T02:35:25.875Z
+PASS Saltwind loop, mute, town return, location reuse 37.58
+
+PASS score219 2027-01-02T02:35:28.819Z
+
+BEGIN guild219 2027-01-02T02:35:28.819Z
+PASS production, saved inputs, 6 chains, 12 careers, scarcity, roads, blocked supply, sales, aid, apprenticeship, 4 layouts
+
+PASS guild219 2027-01-02T02:35:33.533Z
+
+BEGIN city209 2027-01-02T02:35:33.534Z
+PASS Street fairs, distinct shipments, partnerships, touch, reload, four layouts and celebration 72 { actors: 3, celebration: 'Feast' }
+
+PASS city209 2027-01-02T02:35:37.393Z
+
+BEGIN combat190 2027-01-02T02:35:37.394Z
+PASS saved counter and touch interrupt {
+  pulses: 120,
+  patterns: 40,
+  rays: 9720,
+  totalAuto: 45472,
+  totalManual: 0
+}
+
+PASS combat190 2027-01-02T02:35:39.985Z
+
+BEGIN tales189 2027-01-02T02:35:39.986Z
+PASS { paths: 96, people: 30, clues: 48, regions: 20 }
+
+PASS tales189 2027-01-02T02:35:46.214Z
+
+BEGIN journal161 2027-01-02T02:35:46.215Z
+PASS journal tabs, primary + three pins, saved background order credit, promotion, ledger, 12 phone layouts
+
+PASS journal161 2027-01-02T02:35:50.372Z
+
+BEGIN render17 2027-01-02T02:35:50.372Z
+{"vertices":391395,"layers":129,"entry":{"calls":1,"hidden":0,"actors":16},"nearby":{"calls":2,"hidden":0,"actors":16}}
+Pickup, dodge, elite and common warning gains [ 0.19, 6.9, 0.3648, 3.312 ]
+PASS baked geometry parity and hidden, revealed, defeated actor transitions
+
+PASS render17 2027-01-02T02:35:53.413Z
+
+BEGIN living174 2027-01-02T02:35:53.414Z
+PASS five districts, ten paths, first-use controls, commitments, eligibility, death, reload, regional effects and three layouts
+
+PASS living174 2027-01-02T02:35:58.391Z
+
+BEGIN settings151 2027-01-02T02:35:58.391Z
+PASS settings groups, active state, support and licenses, three illustrated gestures, HUD sample and reload
+
+PASS settings151 2027-01-02T02:36:02.238Z
+
+BEGIN sites260 2027-01-02T02:36:02.239Z
+PASS stable city taps, assignment, readiness and editor isolation
+
+PASS sites260 2027-01-02T02:36:04.905Z
+
+BEGIN companions270 2027-01-02T02:36:04.906Z
+PASS companions, Hero Back, recruitment, assignment, combat, exploration, investigation, models and reload
+
+PASS companions270 2027-01-02T02:36:09.832Z
+
+BEGIN allies280 2027-01-02T02:36:09.833Z
+PASS companion field aid, policy reactions, no early attacks, single guard strike, healer reload, oath and pick assist
+
+PASS allies280 2027-01-02T02:36:14.474Z
+
+BEGIN tales290 2027-01-02T02:36:14.475Z
+PASS Tales order, three inn labels, rescue stages and saved progress at 320x568, 568x320, 360x740
+
+PASS tales290 2027-01-02T02:36:19.079Z

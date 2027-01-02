@@ -37,7 +37,7 @@ function worldAtlas(mode='royal',filter='active',focus='',switchLayer=false){
  a.find11=null;a.mode=mode;a.selection=null;a.under43=false;a.scale=camera?.scale||1;a.offset=camera?[...camera.offset]:[0,0];a.drag.clear();
  const royal=mode==='royal',places=atlasPlaces(mode);
  const nav=[['travel','crown','Realm','Dungeons'],['outdoors','map','Wild lands','Explore'],['expeditions','sword','Frontiers','Open fields']];
- const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Saga party'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
+ const tools=[['tales','quest','Tales'],['sagas','crown','Sagas'],['oaths','shield','Oaths'],['steel','steel','Rewards'],['sagaCrew','helm','Companions'],...(state.chapter===10?[['trials','sword','Trials']]:[])];
  const guide=activeQuest(state),tracked=typeof guides41==='function'?guides41(state):[guide];
  const traceMode=mode==='lands'&&state.trace9?.focus>=0;
  const legend=typeof traceLegend9==='function'?traceLegend9(state,mode,guide,tracked):'<strong>✦ '+escapeVale(guide.title)+'</strong><small>'+escapeVale(guide.where)+' · '+escapeVale(guide.progress)+'</small>';
@@ -561,7 +561,7 @@ function chartScene(mode,landscape){
  root.add(pennant);
  return {mode,wide,root,mapCam,chunks,ground,points,city,width,height,routes,man,legs,body,horse,hooves,halo,pennant};
 }
-function drawAtlas(t){
+function drawAtlas(t,backdrop=false){
  const a=atlas23,j=state.journey,travel=j?.road,key=travel?trailKey(j):null;
  const mode=travel?atlasMode(key):a.mode,wide=innerWidth>innerHeight*1.25;
  const skyline=state.town.slice(0,10).map(b=>b.l+':'+(b.paint||0)).join(',')+'|'+(typeof heroKit==='function'?heroKit(state)?.wear.join('.'):'')+'|'+state.blade+'|'+state.coat+'|'+(state.calling5?.kits?.[state.hero?.active]?.item??-1);
@@ -600,7 +600,7 @@ function drawAtlas(t){
   x=-width*a.offset[0]/sx;z=-height*(rect.top+H/2-innerHeight/2+a.offset[1])/sy;
   const paperMode=/Android/.test(navigator.userAgent);
   const frame=paperMode?[W,H,sx,sy,...a.offset].join('/') : '';
-  if(paperMode&&field.frame179===frame&&v.ground.material.map.image.parentElement===field)return;
+  if(paperMode&&!backdrop&&field.frame179===frame&&v.ground.material.map.image.parentElement===field)return;
   const bearing=modal.querySelector('.north15');
   const dx=city.x*sx/width+a.offset[0],dz=city.z*sy/height+a.offset[1];
   if(bearing){
@@ -616,7 +616,7 @@ function drawAtlas(t){
   if(fitCaption175(field,W,H))return drawAtlas(t);
   if(typeof trail239==='function')trail239(field,v,W,H,sx,sy,a);
   // Inspection uses the same ink and scene coordinates without a WebGL upload on mobile.
-  if(/Android/.test(navigator.userAgent)){
+  if(paperMode&&!backdrop){
    field.frame179=frame;
    const paper=v.ground.material.map.image;
    if(paper.parentElement!==field){

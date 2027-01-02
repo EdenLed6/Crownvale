@@ -99,19 +99,24 @@ function caseXP270(s,i){
 }
 function caseGuide(s,i){
  const c=caseRecord(s,i);
- if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',progress:trailCount270(c),done:false};
- return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':clueCount(c)+'/6',done:!!c.choice};
+ if(!i&&c.trail270&&!c.choice)return {key:'case0',pic:'heart',title:caseNames[0],where:'World › '+trailPlace270(c),landmark:trailPlace270(c),tool:'tales',phase:'✓ 6/6 clues',progress:trailCount270(c),done:false};
+ return {key:'case'+i,pic:['heart','brassKey','fire'][i],title:caseNames[i],where:'World › Tales › '+casePlaces[i],tool:'tales',progress:c.choice?'Solved':(i===0?'Clues ':'')+clueCount(c)+'/6',done:!!c.choice};
+}
+function caseCaption290(s,i){
+ const g=caseGuide(s,i);
+ const place=g.landmark||casePlaces[i];
+ return [i===0?'Kit':'',place,g.phase,g.progress,g.done?'':caseXP270(s,i)+' XP'].filter(Boolean).join(' · ');
 }
 function caseList(s){
  return '<h3>Investigations</h3>'+(typeof entryTales189==='function'?entryTales189(s):'')+(typeof wakeEntry42==='function'?wakeEntry42(s):'')+caseNames.map((title,i)=>{
   const g=caseGuide(s,i);
-  const choice=row('inquiry:'+i,g.pic,title,(g.landmark||casePlaces[i])+' · '+g.progress+(g.done?'':' · '+caseXP270(s,i)+' XP'));
+  const choice=row('inquiry:'+i,g.pic,title,caseCaption290(s,i));
   return i===0?choice.replace(icon(g.pic),badge15('quilt')):choice;
  }).join('');
 }
 function caseHint(s,i){
  const c=caseRecord(s,i);
- if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailAction270(c);
+ if(!i&&c.trail270&&!c.choice)return trailPlace270(c)+' · '+trailCount270(c)+' · '+trailAction270(c);
  return 'Tales › '+casePlaces[i]+' · '+(c.mask===63?'Make a deduction':clueCount(c)+'/6 clues · '+caseXP270(s,i)+' XP');
 }
 function validCases(records){
@@ -245,7 +250,10 @@ function casePanel(i){
  const s=state,story=investigations[i],c=caseFiles(s)[i];
  const prize=([,,k,n])=>ledgerIcon(k)+'+'+n+' '+ledger4[k][0];
  const card=(body)=>{
-  panel(caseNames[i],caseGuide(s,i).pic,'<section class="dossier"><div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(caseGuide(s,i).pic))+(i===0&&c.trail270?trailPlace270(c):casePlaces[i])+'</div>'+body+'</section>',false);
+  const g=caseGuide(s,i),place=!i&&c.trail270?trailPlace270(c):casePlaces[i];
+  const phase=i||c.choice?'':g.phase?g.phase+' · '+g.progress:'Kit · Clues → Rescue';
+  const identity='<div class="caseIdentity15">'+(i===0?badge15('quilt'):icon(g.pic))+place+'</div>';
+  panel(caseNames[i],g.pic,'<section class="dossier">'+(phase?'<div class="caseTop290">'+identity+'<span>'+phase+'</span></div>':identity)+body+'</section>',false);
   return modal.querySelector('.dossier');
  };
  if(!i&&c.trail270&&c.trail270.step<4){trailScenePanel270(s,c,card,finish);return}

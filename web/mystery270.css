@@ -1,3 +1,6 @@
+#modal [data-do="inquiry:0"] small{text-wrap:balance}
+#modal .caseTop290{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+#modal .caseTop290>span{font:800 13px/1.25 Nunito,sans-serif;color:#a4ede0}
 #modal .trail270{padding-top:5px}
 #modal .trail270 h3{font:800 17px/1.2 Nunito,sans-serif;margin:7px 0;color:#ffdf96}
 #modal .trail270>svg{display:block;width:100%;border:1px solid #ab8153;border-radius:12px}

@@ -44,9 +44,9 @@ function companionsPanel270(compare=-1){
   h+=btn('sagaCrew','Cancel','crewCancel270');
   return show(h+'</section>');
  }
- h+='<h3>'+(count?'Travelling with you · '+count+'/2':'Each ally brings')+'</h3>';
- const party=count||1;
- h+='<div class="crewPerks270">'+[['sword',party,'Damage'],['map',party*.75,'Sight'],['quest',5*party,'Case XP']].map(([pic,num,label])=>
+ h+='<h3>Travelling with you · '+count+'/2</h3>';
+ h+='<div class="partySeats">'+seats.map(r=>'<span>'+(r<0?'○ Empty':sagaPortrait15(r)+'<b>'+sagaBooks[r].friend+'</b>')+'</span>').join('')+'</div>';
+ if(count)h+='<div class="crewPerks270">'+[['sword',count,'Damage'],['map',count*.75,'Sight'],['quest',5*count,'Case XP']].map(([pic,num,label])=>
   '<span>'+icon(pic)+' +'+num+'<small>'+label+'</small></span>').join('')+'</div>';
  const unlocked=sagaRegion(state);
  const people=a.books.map((b,i)=>i).filter(r=>r<=unlocked||a.books[r].bond.length>=2);
@@ -60,7 +60,7 @@ function companionsPanel270(compare=-1){
   if(place!==last)h+='<h3>'+(place===1?'Working in town':'Recruit companions')+'</h3>';
   last=place;
   h+='<article class="crewMember270"><div class="crewName270">'+heading(r)+'</div>';
-  if(typeof allyCard280==='function')h+=allyCard280(state,r);
+  if(typeof allyCard280==='function')h+='<div class="'+(place===0?'active270':'preview270')+'">'+(place===0?'':'<small>When travelling</small>')+allyCard280(state,r)+'</div>';
   if(place===2){
    h+='<div>'+sagaBooks[r].name+' · '+n+'/2 errands to recruit</div>';
   }else{

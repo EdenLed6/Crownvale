@@ -1,0 +1,85 @@
+Version,Scene,ScrollPx,Title,Buttons
+26,map,0,Map,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+26,pin,0,Briarwood,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld enter219 take179:job0-0-0 take179:job0-2-0 zone:0
+26,wild,0,Map,travel outdoors expeditions find11 close wildBrief:peaks wildBrief:frost wildBrief:ember wildBrief:wood wildBrief:veil wildBrief:thorn wildBrief:coast wildBrief:marsh wildBrief:hollow wildBrief:isles wildBrief:dunes wildBrief:ash quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+26,frontier,0,Map,travel outdoors expeditions find11 close country:0 country:1 country:2 country:3 country:4 country:5 country:6 country:7 country:8 country:9 country:10 country:11 country:12 country:13 country:14 country:15 country:16 country:17 country:18 country:19 quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+26,quests,0,Map quests,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld filter175:active filter175:available filter175:completed show175:chronicle190
+26,find,0,Find a trip,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld purpose11:best purpose11:steel purpose11:ore purpose11:ink purpose11:keepsake purpose11:tale see11:zone:0 see11:wild:wood see11:land:0
+26,tales,0,Tales of the Vale,goBack close nine legend tales189:board wake42 inquiry:0 inquiry:1 inquiry:2
+26,witness,0,Witnesses · 0/24,goBack close tales189:read-0 tales189:read-4 tales189:read-8 tales189:read-12 tales189:read-16 tales189:read-20
+26,charter,0,River Charter · 1 of 5,goBack close close
+26,case,0,The empty bed,goBack close
+26,sagas,0,Sagas,goBack close sagaShow:0:story:0 sagaList:0:bond sagaList:0:city sagaList:0:trial sagaList:0:contract sagaAtlas sagaCrew sagaList:0:story
+26,selected,0,Sagas,goBack close sagaShow:0:story:0 sagaList:0:bond sagaList:0:city sagaList:0:trial sagaList:0:contract sagaAtlas sagaCrew sagaList:0:story
+26,regions,75,Regions,goBack close sagaBook:0 sagaBook:1 sagaBook:2 sagaBook:3 sagaBook:4 sagaBook:5 sagaBook:6 sagaBook:7 sagaBook:8 sagaBook:9 sagaBook:10 sagaBook:11
+26,story,0,Episode 1 · 1 stage,goBack close sagaStart:0:story:0:-1 sagaBook:0 sagaAtlas
+26,contracts,195,Contracts,goBack close sagaList:0:contract:0 sagaList:0:contract:1 sagaList:0:contract:2 sagaList:0:contract:3 sagaShow:0:contract:0 sagaShow:0:contract:4 sagaShow:0:contract:8 sagaShow:0:contract:12 sagaShow:0:contract:16 sagaShow:0:contract:20 sagaShow:0:contract:24 sagaShow:0:contract:28 sagaShow:0:contract:32 sagaShow:0:contract:36 sagaBook:0 sagaCrew
+26,contract,0,Contract 1 · 1 stage,goBack close sagaPreview:0:contract:0:standard sagaPreview:0:contract:0:outdoor sagaPreview:0:contract:0:risk sagaStart:0:contract:0:-1 sagaList:0:contract:0 sagaAtlas
+26,empty,0,Party,goBack close sagaJoin:0
+26,crew,0,Party,goBack close sagaJoin:0
+26,full,0,Party,goBack close sagaJoin:0
+26,oaths,0,Royal oaths,goBack close oathBrief:0 oathBrief:1 oathBrief:2 oathBrief:3
+26,pledge,0,Ironwood,goBack close swear:0 oaths
+26,trials,0,Bell trials,goBack close previewTrial15:0 previewTrial15:1 previewTrial15:2 previewTrial15:3
+26,star,0,Briarwood,goBack close trial:0
+26,rewards,0,Victory rewards,goBack close
+281,map,0,Map,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+281,pin,0,Briarwood,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld enter219 take179:job0-0-0 take179:job0-2-0 zone:0
+281,wild,0,Map,travel outdoors expeditions find11 close wildBrief:peaks wildBrief:frost wildBrief:ember wildBrief:wood wildBrief:veil wildBrief:thorn wildBrief:coast wildBrief:marsh wildBrief:hollow wildBrief:isles wildBrief:dunes wildBrief:ash quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+281,frontier,0,Map,travel outdoors expeditions find11 close country:0 country:1 country:2 country:3 country:4 country:5 country:6 country:7 country:8 country:9 country:10 country:11 country:12 country:13 country:14 country:15 country:16 country:17 country:18 country:19 quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+281,quests,0,Map quests,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld filter175:active filter175:available filter175:completed show175:chronicle190
+281,find,0,Find a trip,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld purpose11:best purpose11:steel purpose11:ore purpose11:ink purpose11:keepsake purpose11:tale see11:zone:0 see11:wild:wood see11:land:0
+281,tales,0,Tales of the Vale,goBack close vale:open nine legend tales189:board wake42 inquiry:0 inquiry:1 inquiry:2
+281,witness,0,Witnesses · 0/24,goBack close tales189:read-0 tales189:read-4 tales189:read-8 tales189:read-12 tales189:read-16 tales189:read-20
+281,charter,0,River Charter · 1 of 5,goBack close close
+281,case,0,The empty bed,goBack close
+281,sagas,91,Sagas,goBack close regional270:start:0:story:0:-1 sagaShow:0:story:0 sagaList:0:bond sagaList:0:city sagaList:0:trial sagaList:0:contract sagaAtlas sagaCrew sagaList:0:story
+281,selected,143,Sagas,goBack close regional270:start:0:contract:0:-1 regional270:start:0:story:0:-1 sagaShow:0:story:0 sagaList:0:bond sagaList:0:city sagaList:0:trial sagaList:0:contract sagaAtlas sagaCrew sagaList:0:story
+281,regions,75,Regions,goBack close sagaBook:0 sagaBook:1 sagaBook:2 sagaBook:3 sagaBook:4 sagaBook:5 sagaBook:6 sagaBook:7 sagaBook:8 sagaBook:9 sagaBook:10 sagaBook:11
+281,story,0,Episode 1 · 1 stage,goBack close regional270:start:0:story:0:-1 sagaStart:0:story:0:-1 sagaBook:0 sagaAtlas
+281,contracts,199,Contracts,goBack close sagaList:0:contract:0 sagaList:0:contract:1 sagaList:0:contract:2 sagaList:0:contract:3 sagaShow:0:contract:0 sagaShow:0:contract:4 sagaShow:0:contract:8 sagaShow:0:contract:12 sagaShow:0:contract:16 sagaShow:0:contract:20 sagaShow:0:contract:24 sagaShow:0:contract:28 sagaShow:0:contract:32 sagaShow:0:contract:36 sagaBook:0 sagaCrew
+281,contract,61,Contract 1 · 1 stage,goBack close regional270:start:0:contract:0:-1 sagaPreview:0:contract:0:standard sagaPreview:0:contract:0:outdoor sagaPreview:0:contract:0:risk sagaStart:0:contract:0:-1 sagaList:0:contract:0 sagaAtlas
+281,empty,0,Companions,goBack close sagaList:0:bond
+281,crew,0,Companions,goBack close sagaJoin:0 sagaList:0:bond
+281,full,0,Companions,goBack close sagaJoin:0 sagaList:0:bond sagaJoin:1
+281,oaths,0,Royal oaths,goBack close levels270 oathBrief:0 oathBrief:1 oathBrief:2 oathBrief:3
+281,pledge,0,Ironwood,goBack close swear:0
+281,trials,0,Bell trials,goBack close previewTrial15:0 previewTrial15:1 previewTrial15:2 previewTrial15:3
+281,star,0,Briarwood,goBack close trial:0
+281,rewards,0,Victory rewards,goBack close
+281,stories,0,Briarwood,goBack close vale:brief:0 vale:brief:1 vale:brief:2 vale:brief:3 vale:brief:4
+281,nell,0,The lost bellringer,goBack close vale:start:0
+281,levels,0,Local challenges,goBack close district281:0 district281:1 district281:2 district281:3 step270:0 previewTrial15:0 oathBrief:0
+281,rescue,0,The empty bed,goBack close
+281,tracked,0,Map,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+281,return,0,Briarwood,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld enter219 take179:job0-0-0 take179:job0-2-0 zone:0
+290,map,0,Map,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+290,pin,0,Briarwood,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld enter219 take179:job0-0-0 take179:job0-2-0 zone:0
+290,wild,0,Map,travel outdoors expeditions find11 close wildBrief:peaks wildBrief:frost wildBrief:ember wildBrief:wood wildBrief:veil wildBrief:thorn wildBrief:coast wildBrief:marsh wildBrief:hollow wildBrief:isles wildBrief:dunes wildBrief:ash quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+290,frontier,0,Map,travel outdoors expeditions find11 close country:0 country:1 country:2 country:3 country:4 country:5 country:6 country:7 country:8 country:9 country:10 country:11 country:12 country:13 country:14 country:15 country:16 country:17 country:18 country:19 quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+290,quests,0,Map quests,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld filter175:active filter175:available filter175:completed show175:chronicle190
+290,find,0,Find a trip,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld purpose11:best purpose11:steel purpose11:ore purpose11:ink purpose11:keepsake purpose11:tale see11:zone:0 see11:wild:wood see11:land:0
+290,tales,0,Tales of the Vale,goBack close nine legend tales189:board wake42 inquiry:0 inquiry:1 inquiry:2 vale:open
+290,witness,0,Witnesses · 0/24,goBack close tales189:read-0 tales189:read-4 tales189:read-8 tales189:read-12 tales189:read-16 tales189:read-20
+290,charter,0,River Charter · 1 of 5,goBack close close
+290,case,0,The empty bed,goBack close
+290,sagas,0,Sagas,goBack close sagaShow:0:story:0 sagaList:0:bond sagaList:0:city sagaList:0:trial sagaList:0:contract sagaAtlas sagaCrew sagaList:0:story
+290,selected,0,Sagas,goBack close sagaShow:0:story:0 sagaList:0:bond sagaList:0:city sagaList:0:trial sagaList:0:contract sagaAtlas sagaCrew sagaList:0:story
+290,regions,75,Regions,goBack close sagaBook:0 sagaBook:1 sagaBook:2 sagaBook:3 sagaBook:4 sagaBook:5 sagaBook:6 sagaBook:7 sagaBook:8 sagaBook:9 sagaBook:10 sagaBook:11
+290,story,59,Episode 1 · 1 stage,goBack close regional270:start:0:story:0:-1 sagaStart:0:story:0:-1 sagaBook:0 sagaAtlas
+290,contracts,251,Contracts,goBack close regional270:start:0:contract:0:-1 sagaList:0:contract:0 sagaList:0:contract:1 sagaList:0:contract:2 sagaList:0:contract:3 sagaShow:0:contract:0 sagaShow:0:contract:4 sagaShow:0:contract:8 sagaShow:0:contract:12 sagaShow:0:contract:16 sagaShow:0:contract:20 sagaShow:0:contract:24 sagaShow:0:contract:28 sagaShow:0:contract:32 sagaShow:0:contract:36 sagaBook:0 sagaCrew
+290,contract,149,Contract 1 · 1 stage,goBack close regional270:start:0:contract:0:-1 sagaPreview:0:contract:0:standard sagaPreview:0:contract:0:outdoor sagaPreview:0:contract:0:risk sagaStart:0:contract:0:-1 sagaList:0:contract:0 sagaAtlas
+290,empty,0,Companions,goBack close sagaList:0:bond
+290,crew,0,Companions,goBack close sagaJoin:0 sagaList:0:bond
+290,full,0,Companions,goBack close sagaJoin:0 sagaList:0:bond sagaJoin:1
+290,oaths,0,Royal oaths,goBack close oathBrief:0 oathBrief:1 oathBrief:2 oathBrief:3 levels270
+290,pledge,0,Ironwood,goBack close swear:0
+290,trials,0,Bell trials,goBack close previewTrial15:0 previewTrial15:1 previewTrial15:2 previewTrial15:3
+290,star,0,Briarwood,goBack close trial:0
+290,rewards,1,Victory rewards,goBack close
+290,stories,0,Briarwood,goBack close vale:brief:0 vale:brief:1 vale:brief:2 vale:brief:3 vale:brief:4
+290,nell,0,The lost bellringer,goBack close vale:start:0
+290,levels,0,Local challenges,goBack close district281:0 district281:1 district281:2 district281:3 step270:0 previewTrial15:0 oathBrief:0
+290,rescue,0,The empty bed,goBack close
+290,tracked,0,Map,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials
+290,return,0,Briarwood,travel outdoors expeditions find11 close brief:2 brief:3 brief:0 brief:1 inquiry:0 inquiry:1 inquiry:2 nine cityMap quests175 atlasOut atlasCenter atlasIn tales sagas oaths steel sagaCrew trials dismissWorld enter219 take179:job0-0-0 take179:job0-2-0 zone:0

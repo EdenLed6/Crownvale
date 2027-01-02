@@ -11,6 +11,11 @@ const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=
   await tap('[data-tab161=available]');
   assert.equal(await p.locator('.folio [data-do=sagas]:visible').count(),1,'Regional quests in the Journal');
   await tap('.folio [data-do=sagas]');
+  assert.equal(await p.locator('.sagaNext [data-do]').count(),1);
+  assert.equal(await p.locator('.sagaSheet .route270').count(),0,'Campaign has one next step, no competing trip');
+  await tap('.sagaNext [data-do]');
+  assert.match(await p.locator('.sagaSheet').innerText(),/same progress/i);
+  assert.equal(await p.locator('[data-do^="sagaStart:"]').count(),1);
   await tap('.route270');
   assert(await p.locator('.land270').isVisible());
   const move=n=>tap('[data-do="regional270:move:'+n+'"]');

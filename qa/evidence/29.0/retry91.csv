@@ -1,0 +1,11 @@
+Test,Result,Log
+tales290,PASS,retry91-4.log
+campaign290,PASS,retry91-3.log
+navigation290,PASS,retry91-2.log
+city-ui,PASS,retry91-0.log
+challenges290,PASS,retry91-4.log
+regional270,PASS,retry91-3.log
+companions270,PASS,retry91-2.log
+atlas281,PASS,retry91-0.log
+levels280,PASS,retry91-4.log
+sagas-ui,PASS,retry91-1.log

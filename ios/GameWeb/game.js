@@ -42,6 +42,8 @@ const chapter=()=>story[state.chapter],complete=()=>chapter()?.[4](state);
 const xpNeed=l=>45*(l-1)**2;
 let worldReturn=null;
 function rememberWorld(){
+ // Android normally paints the chart over the last 3D frame. Replace that frame before hiding the chart.
+ if(modal.querySelector('.paperMode7 .cvTerrain'))drawAtlas(last*.001,true);
  const {mode,scale,offset,selection,tier,under43,filter175,focus175}=atlas23;
  // Keep earlier menus in the bounded stack. Map layers and pin sheets share one entry.
  const entry={a:'travel',page:'travel',top:0};
@@ -79,7 +81,10 @@ function panel(title,pic,body,showTrail=true){
  if(modal.querySelector('.cvChart')&&!state.journey)rememberWorld();
  modal.hidden=false;
  modal.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+title+'" class="card"><header><div class="headrow">'+icon(pic)+'<h2>'+title+'</h2>'+btn('close','×','round','Close')+'</div>'+(showTrail&&!worldReturn&&title!=='Privacy'&&title!=='Licenses'?trailBar():'')+'</header>'+body+'</section>';
- if(worldReturn)modal.firstElementChild.classList.add('mapWindow');
+ if(worldReturn){
+  modal.firstElementChild.classList.add('mapWindow');
+  installPaneBack();
+ }
  const nub=document.querySelector('.stick div');if(nub)nub.style.transform='';
 }
 function closePanel(){

@@ -12,6 +12,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await tap('bag');await shot('hero');
   assert.equal(await p.locator('[data-do="hr:companions"]:visible').count(),1,'Hero must include Companions');
   await tap('hr:companions');await shot('first');
+  const roster=async n=>{
+   assert.equal(await p.locator('.companionPanel270 .partySeats > span').count(),2);
+   assert.equal(await p.locator('.companionPanel270 .partySeats .portrait15').count(),n);
+   assert.equal(await p.locator('.crewPerks270').count(),Number(n>0));
+   assert.equal(await p.locator('.crewMember270 .active270 .crewTalent280').count(),n);
+   if(n)assert.match(await p.locator('.crewPerks270').innerText(),new RegExp('\\+'+5*n+'\\s*Case XP','i'));
+  };
+  await roster(0);
   assert.match(await p.locator('.companionPanel270').innerText(),/chapter 2/i);
   await ev('gameBack()');
   assert(await p.locator('.hrBook').isVisible(),'Back returns to Hero');
@@ -23,8 +31,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await ev("finishBook270(state,{region:0,kind:'bond',index:1});save();screen()");
   assert.deepEqual(await ev('state.saga.followers'),[0,-1]);
   await tap('bag');await tap('hr:companions');await shot('travelling');
+  await roster(1);
   assert.equal(await ev('companionInsight270(state)'),5);
   await tap('sagaJoin:0');
+  await roster(0);
   assert.deepEqual(await ev('state.saga.followers'),[-1,-1]);
   assert.deepEqual(await ev('(()=>{const s=structuredClone(state),before=s.wood;companionReturn270(s);return [s.wood-before,companionInsight270(s)]})()'),[1,0]);
   await p.reload();
@@ -34,6 +44,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.deepEqual(await ev('state.saga.followers'),[0,-1]);
   await ev("closePanel();state.chapter=10;for(let i=0;i<3;i++)Object.assign(state.saga.books[i],{story:8,choice:0,bond:[0,1]});state.saga.followers=[0,1];screen()");
   await tap('bag');await tap('hr:companions');
+  await roster(2);
   for(const [width,height] of [[320,568],[640,360],[412,883]]){
    await p.setViewportSize({width,height});
    assert(await ev("modal.firstChild.scrollWidth<=modal.firstChild.clientWidth+1"));

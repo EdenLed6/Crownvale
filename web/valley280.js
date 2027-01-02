@@ -59,7 +59,7 @@ function createVale280(s,id){
 }
 function valleyOffer280(s){
  const n=s.vale280?.ends?.filter(e=>e>=0).length||0;
- return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · Explore the valley</small></span>›','valeDoor280');
+ return btn('vale:open',icon('quest')+'<span>Briarwood stories<small>'+n+'/5 · '+(s.vale280?.ends?.[0]>=0?'Explore the valley':'Nell · Village inn')+'</small></span>›','valeDoor280');
 }
 function valeList280(){
  const sites=[
@@ -90,7 +90,7 @@ function valeBrief280(id){
  if(!a)return;
  const options=won?'<small>Replay · Your first ending and rewards stay saved.</small>':
   a.ends.map(e=>'<div class="valePay280">'+e.label+prices(e.pay)+'</div>').join('');
- panel(a.title,a.pic,'<p>'+a.blurb+'</p><h3>'+a.goal+'</h3>'+options+cta('vale:start:'+id,'Set out'+(won?'':' · +'+rewards280[id]+' XP')),false);
+ panel(a.title,a.pic,(id===0?'<small>Briarwood · Village inn</small>':'')+'<p>'+a.blurb+'</p><h3>'+a.goal+'</h3>'+options+cta('vale:start:'+id,'Set out'+(won?'':' · +'+rewards280[id]+' XP')),false);
 }
 function nextVale280(j){
  const v=j.vale280,id=v.id,p=v.phase,at=i=>valePoint280(sites280[id][i]);
@@ -109,7 +109,7 @@ function valeTask280(j){
  const v=j.vale280,p=v.phase,id=v.id;
  if(v.ready)return 'Mission complete';
  if(v.failed)return 'Defeat';
- if(id===0)return ['Ask at the inn','Find Nell’s prints','Follow the red wool','Reach Nell’s shelter','Lead Nell home'][p];
+ if(id===0)return ['Ask at the village inn','Find Nell’s prints','Follow the red wool','Reach Nell’s shelter','Lead Nell home'][p];
  if(id===1)return p?'Escape to the ferry':'Steal orders or kill the captain';
  if(id===2)return !p?'Start the caravan':v.progress===1?'Unload at the outpost':'Guard the wagons · '+Math.round(v.progress*100)+'%';
  if(id===3)return v.bits!==3?'Trace the spills · '+p+'/2':p===2?'Parley or attack':'Defeat the alchemist';

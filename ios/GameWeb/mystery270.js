@@ -2,11 +2,11 @@
 
 // The original six clues and final choice remain in the case record.
 const rescueStops270=[
- ['Thimble Row','Match the torn hem'],
- ['Cart road','Follow the wheel marks'],
- ['Reed camp','Reach the watch tent'],
+ ['Thimble Row','Match cloth'],
+ ['Cart road','Track wagon'],
+ ['Reed camp','Reach tent'],
  ['Watch tent','Signal Kit'],
- ['Mill landing','Choose an escape']
+ ['Mill landing','Plan escape']
 ];
 const approach270={
  stealth:['wait','cross','cross','wait','cross'],
@@ -15,7 +15,7 @@ const approach270={
 };
 function trailPlace270(c){return rescueStops270[c.trail270.step][0]}
 function trailAction270(c){return rescueStops270[c.trail270.step][1]}
-function trailCount270(c){return (c.trail270.step+1)+'/5'}
+function trailCount270(c){return 'Rescue '+(c.trail270.step+1)+'/'+rescueStops270.length}
 function validTrail270(t){
  if(!t||Object.keys(t).length!==3||!Number.isInteger(t.step)||t.step<0||t.step>=5||!Number.isInteger(t.beat)||t.beat<0)return false;
  const route=typeof t.way==='string'&&Object.hasOwn(approach270,t.way);

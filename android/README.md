@@ -1,4 +1,4 @@
-# Crownvale 28.1 for Android
+# Crownvale 29.0 for Android
 
 The installable APK uses the project's local debug signer. The Android App Bundle is an **unsigned staging artifact**. Nothing has been uploaded to Google Play.
 
@@ -14,13 +14,13 @@ Run these commands from the project root in PowerShell 7 with a Java 17 JDK, SDK
 | `./android/bundle.ps1` | Builds and validates `release/android/Crownvale-unsigned.aab` without accessing signing credentials. |
 | `./android/bundle.ps1 -CheckUniversal` | Also converts the AAB to an APK in `android/.build/bundle/` with the local debug signer, then verifies it. Run the APK build first. |
 
-Run tests and builds separately so they do not reuse the same working files at once. The APK and bundle share the same manifest, resources, Java source and `web/` assets. The CLI follows the [Android bundle build procedure](https://developer.android.com/build/building-cmdline) and uses [bundletool](https://developer.android.com/tools/bundletool). `build.ps1:36-54` checks the APK signature, alignment, launcher, SDK range, version and absence of permissions. For an existing root APK it checks signing certificate continuity. `build.ps1:110-126` validates the bundle and optionally converts it. `build.ps1:139-164` checks the DEX and compares archived assets against source files.
+Run tests and builds separately so they do not reuse the same working files at once. The APK and bundle share the same manifest, resources, Java source and `web/` assets. The CLI follows the [Android bundle build procedure](https://developer.android.com/build/building-cmdline) and uses [bundletool](https://developer.android.com/tools/bundletool). `build.ps1:36-55` checks the APK signature, alignment, launcher, SDK range, version and absence of permissions. For an existing root APK it checks signing certificate continuity. `build.ps1:110-126` validates the bundle and optionally converts it. `build.ps1:139-164` checks the DEX and compares archived assets against source files.
 
 The project targets **Android 16, API 36** and supports Android 8, API 26 or later, with OpenGL ES 3.0 and a current Android System WebView. The installed compile platform is API 34. Both output manifests declare target 36. See `AndroidManifest.xml:2-16`. Google's [target API requirement](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en-en) for new phone games and updates is API 36 from August 31, 2026.
 
 ## Verification evidence
 
-See [28.1 QA](../qa/Review-28.1.md) for application version 28.1, code 54. The project preserves the test signing identity, asset origin and save key. A v1 backup is retained during migration and Settings > Your save can export or restore a kingdom locally. No keystore is shipped in the source ZIP.
+See [29.0 QA](../qa/Review-29.0.md) for application version 29.0, code 55. The project preserves the test signing identity, asset origin and save key. A v1 backup is retained during migration and Settings > Your save can export or restore a kingdom locally. No keystore is shipped in the source ZIP.
 
 Offline error dialogs display an error code, Android API and WebView version. CV01 indicates an unavailable WebView. CV02 and CV03 identify main page load errors. CV04 means the startup hook is missing. CV05 and CV06 identify renderer crashes and process eviction. Retry recreates the activity without clearing storage. See `RealmActivity.java:109-165`.
 

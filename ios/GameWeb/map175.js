@@ -131,6 +131,7 @@ function paintMap175(s,places,data,filter,focus){
     el.setAttribute('aria-label','Tracked quest, '+el.getAttribute('aria-label'));
    }
    const info=g.ready?'':g===tracked?progress17(g):g.progress;
+   if(g.phase)el.setAttribute('aria-description',g.phase+' · '+info);
    el.insertAdjacentHTML('beforeend','<span class="lead175" aria-hidden="true"><b>'+escapeVale(g.title)+'</b>'+(info?'<em>'+escapeVale(info)+'</em>':'')+'</span>');
   }
  }
@@ -179,7 +180,8 @@ function mapBook175(){
   const select=!g.local&&(kind==='offer'||kind==='secondary'&&choices.has(g.key));
   const current=g.key===active?.key;
   const next=current&&active.action!==g.title&&!g.ready?active.action+' · ':'';
-  const label=(current?'Tracked · '+next:g.key==='main'?'Campaign · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.minRisk?' · Risk '+g.minRisk+'+':'');
+  const subject=g.key==='case0'?'Kit · ':g.key==='lantern250'&&!(state.places219?.i)?'Lamplighter · ':'';
+  const label=subject+(current?'Tracked · '+next:g.key==='main'?'Campaign · ':g.local?(g.key==='lantern250'?'Story':'Explore')+' · ':'')+info+(g.phase?' · '+g.phase:'')+(g.minRisk?' · Risk '+g.minRisk+'+':'');
   const row='<'+tag+(current?' aria-current="step"':'')+' data-id175="'+g.key+'" data-rank175="'+kind+'" '+(mode?'data-do="show175:'+g.key+'"':'')+'><b>'+(g.pic&&kind!=='done'&&kind!=='ready'?'<span class="symbol250">'+icon(g.pic)+'</span>':mapMarks175[kind])+'</b><span><strong>'+escapeVale(g.title)+'</strong><small>'+escapeVale(label)+'</small></span><em>'+escapeVale(progress17(g)||'')+'</em>'+(mode?'<i>⌖</i>':'')+'</'+tag+'>';
   return select?'<div class="pick179">'+row+takeButton179(state,g,kind==='offer')+'</div>':row;
  }).join('');
@@ -260,7 +262,7 @@ function sites179(s,order){
   const art270=key==='case0'&&typeof trailArt270==='function'?trailArt270(s):'';
   const art='<svg class="etch179" viewBox="0 0 40 40" stroke="#4b2c22" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'+(art270||siteArt179[i])+'</svg>';
   const trail=art270?' data-stop270="'+caseRecord(s,0).trail270.step+'"':'';
-  return '<button'+trail+' data-place179="'+key+'" data-index="4" data-site179="'+i+'" class="'+(chosen?'cvPin site175':'hamlet179')+'" data-do="'+(i===3?'nine':'inquiry:'+i)+'" aria-label="'+name+'">'+art+(chosen?'<span class="cvRibbon"><span>'+name+'</span><small>'+(art270?'Rescue':'Side quest')+'</small></span>':'')+'</button>';
+  return '<button'+trail+' data-place179="'+key+'" data-index="4" data-site179="'+i+'" class="'+(chosen?'cvPin site175':'hamlet179')+'" data-do="'+(i===3?'nine':'inquiry:'+i)+'" aria-label="'+name+'">'+art+(chosen?'<span class="cvRibbon"><span>'+name+'</span><small>'+(art270?g.phase:'Side quest')+'</small></span>':'')+'</button>';
  }).join('');
 }
 const trailSeats270=[[[.23,.815],[.235,.665],[.53,.35],[.61,.435],[.3,.575]],[[.49,.692],[.345,.72],[.365,.49],[.475,.58],[.62,.755]]];

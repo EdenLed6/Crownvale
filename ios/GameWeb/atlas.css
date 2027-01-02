@@ -124,3 +124,7 @@ body:has(.cvChart,.mapWindow) :is(#hud,#pins){visibility:hidden}
 
 .card.cvChart.paperMode7{background:#352635}
 .cvTerrain canvas.atlasPaper7{pointer-events:none;position:absolute;inset:auto;transform:translate(-50%,-50%);max-width:none;max-height:none;display:block}
+#modal .cvChart .atlasTools button[data-do="sagaCrew"]{flex-basis:21px}
+@media(max-width:339px){
+ #modal .cvChart .atlasTools button[data-do="sagaCrew"]{font-size:10.5px;letter-spacing:-.35px}
+}

@@ -219,22 +219,16 @@ function routeButton270(s,r,k,i,choice=-1){
  if(!o)return '';
  const [title,pic,goal]=forms270[o.type],active=s.routes270?.active;
  const resume=same270(active,r,k,i)&&active.choice===choice;
- return btn('regional270:start:'+card270(r,k,i)+':'+choice,icon(pic)+'<span><strong>'+(resume?'Resume · ':'')+title+'</strong><small>'+goal+'</small></span><b>+60 XP</b>','route270');
+ return btn('regional270:start:'+card270(r,k,i)+':'+choice,icon(pic)+'<span><strong>'+(resume?'Resume · ':'Short · ')+title+'</strong><small>'+goal+'</small></span><b>+60 XP</b>','route270');
 }
 function resume270(s){
  const o=s.routes270?.active;
  return o?routeButton270(s,o.r,o.k,o.i,o.choice):'';
 }
-function regionalLead270(s,r){
- const o=s.routes270?.active,m=sagaRecommend(s,r,false);
- const next=m&&!same270(o,r,m.kind,m.index)?routeButton270(s,r,m.kind,m.index):'';
- const context=next?'<small>'+(m.kind==='story'?'Episode '+(m.index+1):'Earn 1 seal')+' · '+m.title+'</small>':'';
- return (o?.r===r?resume270(s):'')+context+next;
-}
 function localContract270(s,key){
  if(s.chapter<2||!(/^(zone:[0-3]|land:\d+)$/.test(key)))return '';
  const r=sagaRegion(s),zone=key.startsWith('zone:'),id=+key.split(':')[1];
- const i=sagaList(s,r,'contract').find(i=>zone?i%4===id:fieldOrder(r,i).land===id);
+ const i=sagaList(s,r,'contract').find(i=>!same270(s.routes270?.active,r,'contract',i)&&(zone?i%4===id:fieldOrder(r,i).land===id));
  if(i===undefined)return '';
  return '<details class="local270"><summary>'+routeInfo(key).name+' · '+forms270[style270(s,r,'contract',i)][0]+'</summary>'+routeButton270(s,r,'contract',i)+prices(sagaPay(s,sagaJob(s,r,'contract',i)))+'</details>';
 }

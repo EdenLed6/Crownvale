@@ -77,19 +77,24 @@ function tickTrial280(s){
  if(typeof state!=='undefined'&&s===state&&typeof stopGather==='function')stopGather('');
  return true;
 }
+function clearPay290(id,trial=false){
+ return '+'+steelYield({id,trial})+' starsteel · 3 ore · '+(trial?80:25)+' XP';
+}
 function trialsPanel(){
  const s=state;
- panel('Bell trials','crown','<div class="trialRun15">'+icon('crown')+' Earn one star per objective</div>'+
+ panel('Bell trials','crown','<div class="trialRun15">'+icon('crown')+' One objective per star</div>'+
  zones.map(([name],id)=>{
-  const n=medals(s)[id];
-  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),n===3?'Mastered':s.chapter<10?'Finish chapter 10':starRoutes280[id][n][0],n>=3||s.chapter<10);
+  const n=medals(s)[id],tier=n+1;
+  const status=n===3?'Mastered':s.chapter<story.length?'Finish chapter '+story.length:
+   routeInfo('zone:'+id).seconds+'s · Tier '+tier+' · +'+35*tier+'% HP · +'+4*tier+' damage';
+  return row('previewTrial15:'+id,'crown',name+' · '+'★'.repeat(n)+'☆'.repeat(3-n),status,n>=3||s.chapter<story.length);
  }).join(''));
 }
 function trialPreview15(id){
  const n=medals(state)[id]+1;
- if(state.chapter<10||state.journey||!zones[id]||n>3)return;
+ if(state.chapter<story.length||state.journey||!zones[id]||n>3)return;
  const route=starRoutes280[id][n-1],steps=route.slice(1).map(k=>starTargets280[k][2]).join(' · ');
- panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><h3>'+route[0]+'</h3><p>'+steps+'</p><b>+6 starsteel · 3 ore · 80 XP</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
+ panel(zones[id][0],'crown','<div class="trialRun15">'+icon('crown')+' Star '+n+'/3 · +'+35*n+'% HP · +'+4*n+' damage</div><h3>'+route[0]+'</h3><p>'+steps+'</p><b>'+clearPay290(id,true)+'</b>'+routeTag('zone:'+id)+cta('trial:'+id,'Prepare trial'),false);
 }
 function trialStart(s,id,local=false){
  if(s.chapter!==story.length||medals(s)[id]>=3||!depart(s,id))return false;
@@ -146,10 +151,15 @@ function oathAward(s){
  loot(s,reward,60);return true;
 }
 function oathBoard(){
- panel('Royal oaths','shield',row('levels270','crown','Local challenges','Short routes · No food cost')+'<div class="rank">'+'18 food per oath · '+state.food+' stored'+(state.chapter<2?' · Finish chapter 2':'')+'</div><small>Elite foes · +40% health · +7 damage</small>'+
- oaths.map(([name,info,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),state.chapter<chapter?'Finish chapter '+chapter:zones[id][0]+' · '+prompt+prices(oathPay(id)),state.chapter<chapter)).join('')+((state.food<18&&state.chapter>=2)?cta('market','Buy provisions',''):''));
+ const pledges=oaths.map(([name,,prompt,pic,chapter],id)=>row('oathBrief:'+id,pic,name+(state.writs?.[id]?' ✓':''),
+  state.chapter<chapter?'Finish chapter '+chapter:prompt+prices(oathPay(id)),state.chapter<chapter)).join('');
+ const buy=state.food<18&&state.chapter>=2?cta('market','Buy provisions',''):'';
+ panel('Royal oaths','shield','<div class="rank">18 food per oath · '+state.food+' stored</div><small>Elite foes · +40% health · +7 damage</small>'+
+  pledges+buy+row('levels270','map','Local challenges','Short levels · Trials · Oaths'));
 }
 function oathBrief(id){
- const [name,info,prompt,pic]=oaths[id];
- panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p><h3>Bonus · 60 XP</h3>'+prices(oathPay(id))+'<small>Extra on victory. Full food refund until the first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18));
+ const [name,info,,pic]=oaths[id];
+ panel(name,pic,routeTag('zone:'+id)+'<div class="rank">'+zones[id][0]+' · Elite · +40% HP · +7 damage</div><p>'+info+'</p>'+
+  '<h3>Dungeon clear</h3><b>'+clearPay290(id)+'</b><h3>Oath kept · Bonus +60 XP</h3>'+prices(oathPay(id))+
+  '<small>Refund until your first step.</small>'+cta('swear:'+id,'Pledge 18 food','primary',state.food<18));
 }

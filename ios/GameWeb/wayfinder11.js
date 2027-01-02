@@ -3,7 +3,7 @@
 const purposes11={
  best:['map','For you','Tracked goals and fresh routes'],
  steel:['steel','Starsteel','Forge weapons and armor'],
- ore:['ore','Iron ore','3 ore → 1 ingot at the Smithy'],
+ ore:['ore','Iron ore','Smithy · 3 ore + 5 timber + 4 stone → 1 ingot'],
  ink:['ink','Insight','Spend at the Academy to discover skills'],
  keepsake:['gem','Keepsakes','Three unique finds for your Highkeep'],
  tale:['quest','Stories','Follow a silver pennant or investigate a tale']
@@ -86,7 +86,7 @@ function travelLedger11(s){
 }
 function specialTrip11(s,filter){
  const g=activeQuest(s);
- if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Tales<small>'+caseNames.map((title,i)=>casePlaces[i]+' · '+(caseGuide(s,i).done?'Solved':(75+25*i)+' XP')).join('<br>')+'</small></div>';
+ if(filter==='tale')return '<div class="special11">'+badge15('quilt')+'At home · World → Tales<small>'+caseNames.map((title,i)=>caseCaption290(s,i)).join('<br>')+'</small></div>';
  if(filter!=='best')return '';
  if(guides41(s).some(q=>q.key==='pale')){
   const t=routeInfo('zone:0',s);

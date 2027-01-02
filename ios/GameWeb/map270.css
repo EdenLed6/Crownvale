@@ -12,12 +12,15 @@
 #modal .levels270 button:disabled small{color:#dbc7af}
 #modal .levels270 button[data-do^="step270"]{background:#13514b;color:#fff2bd}
 #modal .levels270 button:active,#modal .routes270 button:active{background:#745032}
-#modal .levels270 .metal270{border-top:1px solid #715744;color:#f8daa3;padding:7px;font:700 13px/1.3 Nunito}
-#modal .bars270{margin:0 8px 7px}
-#modal .bars270 b{flex:1;border-bottom:3px solid #8a7056;color:#e6c999;font:800 14px Nunito;text-align:center}
-#modal .bars270 b.earned{border-color:#5fe1bb;color:#93f4c9}
+#modal .board281 .levels270 h3{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px}
+#modal .bars270 b{color:#e6c999;font:800 16px Nunito}
+#modal .bars270 b.earned{color:#93f4c9}
 #modal .levels270 .ico,#modal .routes270 .ico{width:21px;height:21px;flex:none}
 @media(max-height:365px){#modal .cvChart .book175{overflow:auto}#modal .book175 .questRows175{flex:none}}
+@media(max-height:620px) and (orientation:portrait){
+ #modal .row[data-do^="oathBrief:"],#modal .row[data-do="levels270"]{padding:5px 0}
+ #modal .row[data-do^="oathBrief:"] .prices{margin:2px 0}
+}
 #modal .districts281{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #modal .districts281 button{border:1px solid #876344;background:#261d27;color:#ffecbf;border-radius:8px;display:flex;align-items:center;gap:5px;min-height:48px;padding:5px;font:800 13px Nunito;text-align:left}
 #modal .districts281 .ico{width:20px;height:20px;flex:none}

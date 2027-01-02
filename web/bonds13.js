@@ -153,7 +153,7 @@ function bondResolve13(s,i,step,choice){
 }
 function bondsEntry13(s){
  const ready=s.bonds13?.folk.some(p=>p.ready);
- return btn('bonds13:open',icon('heart')+'Companions'+(ready?' ✓':''));
+ return btn('bonds13:open',icon('heart')+'Campfire'+(ready?' ✓':''));
 }
 function bondBust13(i){
  const shirt=fellowship13[i].hue,skin=['#ab6445','#e49d68','#774730'][i];
@@ -221,7 +221,7 @@ function bonds13(i,receipt='',offer=-1){
  if(state.journey||!bondsInit13(state))return;
  const b=state.bonds13;
  if(!b.folk[i])i=b.lead<0?Math.max(0,b.folk.findIndex(p=>p.ready)):b.lead;
- panel('Companions','heart',(typeof campDoor219==='function'?campDoor219():'')+bondPage13(b,i,receipt,offer),false);
+ panel('Campfire','heart',(typeof campDoor219==='function'?campDoor219():'')+bondPage13(b,i,receipt,offer),false);
  modal.firstElementChild.classList.add('bondCard13');
  modal.firstElementChild.dataset.person=i;
  modal.firstElementChild.dataset.pick=offer;

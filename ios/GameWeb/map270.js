@@ -73,19 +73,19 @@ function renderStep270(j){
  if(j.stepWon270)area.dataset.do='leave';
 }
 function levelPane270(s,id){
- const done=s.steps270?.[id]||0,stars=medals(s)[id],tier=stars+1;
- const [title,,goal,pic,chapter]=oaths[id],rank=done+1;
- const name=done<3?'Level '+rank+' · '+steps270[id][done][0]:stars<3?'Level '+(3+tier)+' · Bell trial':'All levels won';
- const bar=Array.from({length:6},(_,k)=>'<b class="'+(k<3?k<done?'earned':'':k<3+stars?'earned':'')+'">'+(k<3?k+1:'★')+'</b>').join('');
- const entry=(op,pic,main,cost,off)=>btn(op,icon(pic)+'<span>'+main+'<small>'+cost+'</small></span>'+(off?icon('lock'):'›'),'launch270','',off);
- const quest=done<3?entry('step270:'+id,'map','Start level '+rank,'+'+stepXp270(rank)+' XP · Return after the goal',false):'';
- const after=stars===3?'All 3 stars earned':s.chapter<story.length?'Finish chapter '+story.length:starRoutes280[id][stars][0]+' · 80 XP';
- const challenge=entry('previewTrial15:'+id,'crown','Bell trial · '+(stars===3?'★★★':'Level '+(3+tier)),after,stars===3||s.chapter<story.length);
- const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food',false):'';
- const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · Optional',s.chapter<chapter?'Finish chapter '+chapter:goal+' · 18 food',s.chapter<chapter);
- return '<div class="levels270"><div id="steps270" data-zone="'+id+'"><div class="bars270" aria-label="'+(done+stars)+' of 6 won">'+bar+'</div>'+
-  '<h3>'+zones[id][0]+'</h3><small>'+name+'</small>'+quest+challenge+pledge+food+
-  '<div class="metal270">'+ledgerIcon('ore')+' Trials &amp; oaths · 3 ore on clear<br>Smithy · 3 ore → 1 ingot</div></div></div>';
+ const done=s.steps270?.[id]||0,stars=medals(s)[id];
+ const [title,,goal,pic,chapter]=oaths[id];
+ const entry=(op,pic,main,detail,off=false)=>btn(op,icon(pic)+'<span>'+main+'<small>'+detail+'</small></span>'+(off?icon('lock'):'›'),'launch270','',off);
+ const quest=done<3?entry('step270:'+id,'map','Level '+(done+1)+' · Free · +'+stepXp270(done+1)+' XP',steps270[id][done][0]):'<small>✓ All short levels complete</small>';
+ const bar=Array.from({length:3},(_,k)=>'<b class="'+(k<stars?'earned':'')+'">'+(k<stars?'★':'☆')+'</b>').join('');
+ const after=stars===3?'All stars earned':s.chapter<story.length?'Finish chapter '+story.length:starRoutes280[id][stars][0]+' · 80 XP';
+ const challenge=entry('previewTrial15:'+id,'crown',stars===3?'Mastered':'Star '+(stars+1)+' of 3',after,stars===3||s.chapter<story.length);
+ const pledge=entry('oathBrief:'+id,pic,title+(s.writs?.[id]?' ✓':'')+' · 18 food',s.chapter<chapter?'Finish chapter '+chapter:goal,s.chapter<chapter);
+ const food=s.chapter>=chapter&&s.food<18?entry('market','food','Buy provisions','Need '+(18-s.food)+' more food'):'';
+ return '<div class="levels270"><div id="steps270" data-zone="'+id+'">'+
+  '<h3>Short levels · '+done+'/3</h3>'+quest+
+  '<h3>Bell trials'+(s.chapter>=story.length?' · Chapter '+story.length:'')+'<span class="bars270" aria-label="'+stars+' stars of 3">'+bar+'</span></h3>'+challenge+
+  '<h3>Optional oath</h3>'+pledge+food+'<small class="metal270">'+ledgerIcon('ore')+' Trials and oaths · +3 ore on clear</small></div></div>';
 }
 function showLevels270(id){
  if(!Number.isInteger(id)||!zones[id]||state.chapter<zones[id][3]||state.journey)return;

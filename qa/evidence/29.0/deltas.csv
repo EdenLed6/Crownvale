@@ -1,0 +1,49 @@
+Scene,MatchingButtonIDsAndStates,ChangedButtonTextOrARIA,PixelBoundsOutsideFooterToolsAndInn
+320-back,23,sagaCrew,none
+320-brief,26,sagaCrew enter219,none
+320-frontier,34,sagaCrew,none
+320-hunt,29,sagaCrew enter219,"(37, 387, 197, 560)"
+320-quests,27,sagaCrew,none
+320-return,29,sagaCrew enter219,"(56, 555, 72, 560)"
+320-stars,24,sagaCrew,"(0, 72, 320, 560)"
+320-start,23,sagaCrew,none
+320-tracked,23,sagaCrew,"(56, 555, 72, 560)"
+320-wild,26,sagaCrew,none
+320-wolf,26,sagaCrew,"(56, 555, 72, 560)"
+320-zoom,23,sagaCrew,none
+360-back,23,sagaCrew,none
+360-brief,26,sagaCrew enter219,none
+360-frontier,34,sagaCrew,none
+360-hunt,29,sagaCrew enter219,"(64, 727, 80, 732)"
+360-quests,27,sagaCrew,none
+360-return,29,sagaCrew enter219,"(64, 727, 80, 732)"
+360-stars,24,sagaCrew,"(292, 727, 307, 732)"
+360-start,23,sagaCrew,none
+360-tracked,23,sagaCrew,"(64, 727, 80, 732)"
+360-wild,26,sagaCrew,none
+360-wolf,26,sagaCrew,"(64, 727, 80, 732)"
+360-zoom,23,sagaCrew,none
+412-back,23,sagaCrew,none
+412-brief,26,sagaCrew enter219,none
+412-frontier,34,sagaCrew,none
+412-hunt,29,sagaCrew enter219,"(52, 352, 90, 907)"
+412-quests,27,sagaCrew,none
+412-return,29,sagaCrew enter219,"(52, 352, 90, 907)"
+412-stars,24,sagaCrew,"(0, 81, 412, 907)"
+412-start,23,sagaCrew,none
+412-tracked,23,sagaCrew,"(74, 902, 90, 907)"
+412-wild,26,sagaCrew,none
+412-wolf,26,sagaCrew,"(52, 352, 90, 907)"
+412-zoom,23,sagaCrew,none
+640-back,23,sagaCrew,none
+640-brief,26,sagaCrew enter219,none
+640-frontier,34,sagaCrew,none
+640-hunt,29,sagaCrew enter219,none
+640-quests,27,sagaCrew,none
+640-return,29,sagaCrew enter219,none
+640-stars,24,sagaCrew,none
+640-start,23,sagaCrew,none
+640-tracked,23,sagaCrew,none
+640-wild,26,sagaCrew,none
+640-wolf,26,sagaCrew,none
+640-zoom,23,sagaCrew,"(11, 52, 462, 358)"

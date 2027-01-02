@@ -23,6 +23,13 @@ const {chromium}=require('playwright'),path=require('node:path'),{pathToFileURL}
      const actions=await ev(`JSON.stringify([...modal.querySelectorAll('button[data-do]')].filter(el=>el.getClientRects().length)
       .map(el=>[el.dataset.do,el.disabled,el.getAttribute('aria-label'),el.innerText]))`);
      const view=await ev('JSON.stringify([atlas23.mode,atlas23.scale,atlas23.offset,atlas23.selection,atlas23.filter175,state.trackedQuest])');
+     if(process.env.ATLAS_ACTIONS){
+      const bounds=await ev(`['.atlasTools','.enter219'].map(sel=>{
+       const rect=modal.querySelector(sel)?.getBoundingClientRect();
+       return rect?[rect.left,rect.top,rect.right,rect.bottom]:null;
+      })`);
+      fs.writeFileSync(path.join(destination,version+'-'+width+'-'+key+'.json'),JSON.stringify({bounds,view:JSON.parse(view),buttons:JSON.parse(actions)}));
+     }
      if(version==='26')baseline.set(key,{image,actions,view});
      else{
       const old=baseline.get(key),same=image.equals(old.image);

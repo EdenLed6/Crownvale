@@ -126,11 +126,15 @@ function placeGuide219(s){
  const i=s.places219?.i||0,d=scenes219[i];
  return {title:d?.title||'The Lantern Road',clue:d?road219.goal(s.places219||road219.initial(0)):'Ten lamps lit',progress:i+'/10',where:'Briarwood',key:'zone:0',done:i===10};
 }
+function placeCaption290(s,i){
+ const route=i===0?'Lamplighter':'Story';
+ return (s.places219?'Resume':'Enter')+' · '+route+' · '+(i+1)+'/10 · +'+(35+10*i)+' XP';
+}
 function placeOffer219(s,key){
  const q=placeGuide219(s),i=s.places219?.i||0;
  if(key!=='zone:0'&&key!=='zone:'+Math.min(3,Math.floor(i/3)))return '';
  if(q.done)return '<small class="lanternDone219">✓ Ten lamps · '+(s.places219.end==='refuge'?'Refuge funded':'Witnesses safe')+'</small>';
- return btn('enter219',icon('fire')+'<span><b>'+q.title+'</b><small>Lantern Road · '+(i+1)+'/10 · +'+(35+i*10)+' XP</small></span><b>›</b>','enter219');
+ return btn('enter219',icon('fire')+'<span><b>'+q.title+'</b><small>'+placeCaption290(s,i)+'</small></span><b>›</b>','enter219');
 }
 function townLanterns219(s){
  const n=s.places219?.i;if(!n||s.front16)return;

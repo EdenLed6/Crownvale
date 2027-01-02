@@ -15,8 +15,8 @@ function activity229(parent,key,guides,destination){
  const story=scroll.querySelector('.enter219');
  if(story){
   const q=placeGuide219(state),i=state.places219?.i||0;
-  story.innerHTML=storyPin229(state,'zone:0')+'<span><b>'+escapeVale(q.title)+'</b><small>'+(state.places219?'Resume':'Enter')+' story · '+(i+1)+'/10 · +'+(35+10*i)+' XP</small></span><b aria-hidden="true">›</b>';
-  story.setAttribute('aria-label',(state.places219?'Resume':'Enter')+' Lantern Road story · '+q.title+' · '+q.clue);
+  story.innerHTML=storyPin229(state,'zone:0')+'<span><b>'+escapeVale(q.title)+'</b><small>'+placeCaption290(state,i)+'</small></span><b aria-hidden="true">›</b>';
+  story.setAttribute('aria-label',(state.places219?'Resume':'Enter')+' Lantern Road story · '+q.title+' · '+(i===0?'Lamplighter · ':'')+q.clue);
   story.dataset.credit229='no';
   scroll.prepend(story);
  }

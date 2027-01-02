@@ -1,0 +1,9 @@
+Test,Result,Log
+orderpaths270,PASS,retry91-2.log
+campaign270,PASS,retry91-1.log
+sagas,PASS,retry91-1.log
+oaths,PASS,retry91-1.log
+world15-sagas,PASS,retry91-4.log
+world15-oath,PASS,retry91-2.log
+map270,PASS,retry91-0.log
+briefs25,PASS,retry91-3.log

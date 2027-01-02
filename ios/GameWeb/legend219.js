@@ -41,7 +41,7 @@ function legendGuide219(s){
  if(i<0||paths[i].length===3)return null;
  const p=paths[i],task=tale219(i,p);
  return {title:legends219[i][0]+' · '+task[0],clue:p.length===2?'Hear the ending':goals219[task[2]]+' · Return alive',
-  where:p.length===2?'Companions · Campfire':'Frontiers · '+regions23[task[1]].name,progress:p.length+'/3'};
+  where:p.length===2?'Campfire · Stories':'Frontiers · '+regions23[task[1]].name,progress:p.length+'/3'};
 }
 function legendPreview219(s,j){
  const g=legendGuide219(s);
@@ -61,7 +61,7 @@ function legendReturn219(s,j,won){
  const p=v.paths[i],task=tale219(i,p),name=legends219[i][0];
  let msg='';
  if(p.length===1&&task[1]===j.expanse&&[()=>won&&j.cleared,()=>j.found===3,()=>exploration(j)>=55,()=>won&&j.cleared&&j.hp*2>health(s)][task[2]]()){
-  v.paths[i]+='!';msg=' · Companions › Campfire';s.xp+=30;msg+=' · +30 XP';
+  v.paths[i]+='!';msg=' · Campfire › Stories';s.xp+=30;msg+=' · +30 XP';
  }
  if(won&&j.cleared){
   const rank=rankLegend219(s,i);
@@ -94,7 +94,7 @@ function portraitLegend219(i){
 }
 function campDoor219(){
  const v=legendFolk219(state),ready=v.paths.filter(x=>x.length===2).length;
- return btn('legend219:camp-'+Math.max(0,v.lead),icon('fire')+'Campfire · '+(ready?ready+' ready':v.lead<0?'8 stories':legends219[v.lead][0])+' ›','campDoor219');
+ return btn('legend219:camp-'+Math.max(0,v.lead),icon('fire')+'Stories · '+(ready?ready+' ready':v.lead<0?'0/8 started':legends219[v.lead][0])+' ›','campDoor219');
 }
 function camp219(i){
  const {lead,paths}=legendFolk219(state),p=paths[i],meta=legends219[i],partner=legends219[partner219(i,p)],row=tale219(i,p);
@@ -108,8 +108,8 @@ function camp219(i){
  const body='<article class="camp219" style="--glow:'+meta[3]+'"><nav>'+faces+'</nav><section><div class="who219">'+icon(meta[2])+'<strong>'+meta[0]+' · '+meta[1]+'</strong><b>'+p.length+'/3</b></div>'+story+
  '<div class="skill219">'+meta[4]+' per rank<small>'+(lead===i?'Traveling · Rank '+rankLegend219(state,i):p?'Resting':'Choose a path to travel')+'</small></div>'+
  (p&&lead!==i&&p.length!==2?choose('lead','Travel with '+meta[0],'Other stories stay saved'):'')+
- '</section>'+btn('bonds13:open','‹ Companions','campDoor219')+'</article>';
- panel('Campfire','fire',body,false);
+ '</section>'+btn('bonds13:open','‹ Campfire','campDoor219')+'</article>';
+ panel('Stories','fire',body,false);
 }
 function legendAction219(arg){
  if(state.journey||modal.hidden||!/^(camp|lead|a|b|0|1)-[0-7]$/.test(arg)||!modal.querySelector('[data-do="legend219:'+arg+'"]'))return;

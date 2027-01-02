@@ -9,6 +9,9 @@
 .sagaSheet .companionPanel270{font-size:14px;color:#fff0d5;line-height:1.42}
 .sagaSheet .companionPanel270 h3{margin:11px 0 3px}
 .sagaSheet .companionPanel270 h3:first-child{margin-top:0}
+.companionPanel270 .partySeats span{align-content:center;min-height:52px}
+.companionPanel270 .partySeats .portrait15{width:34px;height:38px}
+.crewMember270 .preview270 .crewTalent280{color:#ead0b3}
 .crewPerks270{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;color:#aeefd8;text-align:center;margin:6px 0}
 .crewPerks270 small{display:block;color:#f5e5c3;font-size:13px}
 .crewPerks270 i,.crewMember270 i:not(.portrait15),.crewSwap270 small i{vertical-align:middle;width:19px;height:19px}

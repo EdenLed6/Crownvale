@@ -270,7 +270,11 @@ function domainAction(a){
 
 const paneHistory=[];
 const canNavigate=a=>isPage(a)&&!(modal.querySelector('.cvChart')&&/^(brief|wildBrief):/.test(a))&&(!modal.querySelector('.sitePanel')||a.startsWith('inspect:'));
-const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|levels270|oathBrief|previewTrial15|trials|tales|inquiry|plan|legend|nine)(?::|$)/.test(a);
+const isPage=a=>/^siege14:open-\d+$/.test(a)&&paneHistory.at(-1)?.page!=='siege14'||/^(works13|bonds13|council13):open$/.test(a)||/^(?:cityMap|quest|build|category|bag|hero|hr:companions|vale:(?:open|brief)|regional270:start|sagas|saga(?:List|Book|Show|Atlas|Crew)|charters|brief|travel|training|learn|smith|market|settings|help|records|study|work|vaults|ranks|inspect|steel|realm|districts|outdoors|wildBrief|privacy|licenses|reset|oaths|levels270|oathBrief|previewTrial15|trials|tales|wake42|tales189:(?:board|read-\d+)|inquiry|plan|legend|nine)(?::|$)/.test(a);
+function installPaneBack(){
+ const head=modal.querySelector('.headrow');
+ if(head&&!head.querySelector('.dvBack'))head.insertAdjacentHTML('afterbegin',btn('goBack','‹','dvBack','Go back'));
+}
 function openPane(a,back=false){
  if(a?.startsWith('hr:call:'))return modal.querySelector('.calling5[open]')?.pickCalling(a.slice(8));
  if(a==='goBack'){
@@ -298,10 +302,7 @@ function openPane(a,back=false){
   if(exist!==-1)paneHistory.length=exist;
   paneHistory.push({a,top:0,page});if(paneHistory.length>10)paneHistory.shift();
  }
- if(paneHistory.length>1){
-  const head=modal.querySelector('.headrow');
-  if(head&&!head.querySelector('.dvBack'))head.insertAdjacentHTML('afterbegin',btn('goBack','‹','dvBack','Go back'));
- }
+ if(paneHistory.length>1)installPaneBack();
  if(back||/^(marchCell|marchClaim|marchCamp|marchScout|vaultStep|vaultUndo|vaultHint|vaultReset|craft|bulkBuy|buy|sell|bulkSell|train|forgePick|pinSite|pinStudy|plusCrew|minusCrew|school|smelt|convert|policy|sealCity|get|audio|graphics|up)(:|$)/.test(a)){
   const stored=back?paneHistory.at(-1):{top:pos,folds};
   modal.querySelectorAll('.fold').forEach((f,i)=>f.open=!!stored.folds?.[i]);
